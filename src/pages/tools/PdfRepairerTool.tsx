@@ -3,14 +3,16 @@
 // Engine: repairPdf() in src/lib/tools/pdfRepairer.ts — pdf-lib
 // re-save first (rebuilds the index + footer), pdf.js render-to-
 // picture recovery when pdf-lib cannot load the file at all.
-// 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { repairPdf } from '../../lib/tools/pdfRepairer';
 import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -36,6 +38,8 @@ export function PdfRepairerTool() {
   const [lostPages, setLostPages] = useState<number[]>([]);
   const [renderedNote, setRenderedNote] = useState(false);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
 
   function clearResults(): void {
     setError(null);
@@ -50,16 +54,29 @@ export function PdfRepairerTool() {
     const selected = files?.[0];
     if (!selected) return;
     clearResults();
+    setOutputName('');
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
     if (!/\.pdf$/i.test(selected.name) && selected.type !== 'application/pdf') {
+      setFile(null);
       setError(t({ bn: 'শুধু PDF ফাইল মেরামত করা যায়।', en: 'Only PDF files can be repaired.' }));
       return;
     }
     setFile(selected);
   }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (picked) { e.preventDefault(); void handleFiles([picked] as unknown as FileList); }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -86,7 +103,7 @@ export function PdfRepairerTool() {
         onProgress: (doneCount, total) =>
           setProgress(
             t({
-              bn: `মেরামত হচ্ছে… ${doneCount} / ${total}`,
+              bn: `মেরামত হচ্ছে… ${num(doneCount)} / ${num(total)}`,
               en: `Repairing… ${doneCount} / ${total}`,
             }),
           ),
@@ -112,7 +129,7 @@ export function PdfRepairerTool() {
       }
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'ফাইলটি মেরামত করা যায়নি — এটি সঠিক PDF কি না দেখুন।', en: 'Could not repair the file — check it is a valid PDF.' }));
+      setError(t({ bn: 'ফাইলটি মেরামত করা যায়নি — এটি খুব বেশি নষ্ট হতে পারে, PDF নাও হতে পারে, অথবা পাসওয়ার্ড দেওয়া থাকতে পারে (আগে আনলক করুন)। একবারে সর্বোচ্চ ৫০ পাতা মেরামত হয়।', en: 'Could not repair the file — it may be too damaged, not a PDF, or password-protected (unlock it first). Up to 50 pages are repaired at a time.' }));
     } finally {
       setBusy(false);
     }
@@ -178,14 +195,15 @@ export function PdfRepairerTool() {
             ) : null}
             {lostPages.length > 0 ? (
               <p style={{ margin: '8px 0 0', fontSize: 14, lineHeight: 1.7 }}>
-                {t({ bn: `যে পাতাগুলো পড়া যায়নি: ${lostPages.join(', ')} — সেগুলোর তথ্য ফাইলে ছিল না।`, en: `Pages that could not be read: ${lostPages.join(', ')} — their content was not in the file.` })}
+                {t({ bn: `যে পাতাগুলো পড়া যায়নি: ${lostPages.map(num).join(', ')} — সেগুলোর তথ্য ফাইলে ছিল না।`, en: `Pages that could not be read: ${lostPages.join(', ')} — their content was not in the file.` })}
               </p>
             ) : null}
           </div>
         ) : null}
+        {file ? <PdfOutputNameField id="pdf-repair-output" value={outputName} onChange={setOutputName} /> : null}
         {done && resultBlob && file ? (
           <div style={{ marginTop: 12 }}>
-            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'repaired'), resultBlob)} />
+            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'repaired')), resultBlob)} />
           </div>
         ) : null}
       </PdfBatchLayout>

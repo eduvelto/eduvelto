@@ -16,6 +16,7 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { csvTextHasNonLatin1, csvTextToPdfBytes } from '../../lib/tools/csvToPdf';
 import { langUrl } from '../../lib/langRouting';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -36,6 +37,7 @@ export function CsvToPdfTool() {
   const [orientation, setOrientation] = useState<'portrait' | 'landscape'>('portrait');
   const [title, setTitle] = useState('');
   const [busy, setBusy] = useState(false);
+  const [outputName, setOutputName] = useState('');
 
   function clearResults(): void {
     setError(null);
@@ -54,8 +56,8 @@ export function CsvToPdfTool() {
       const bytes = await csvTextToPdfBytes(text, { orientation, title: title.trim() === '' ? undefined : title.trim() });
       setPdfBytes(bytes);
       setDone(t({ bn: 'PDF তৈরি হয়েছে — নিচে ডাউনলোড করুন।', en: 'The PDF is ready — download it below.' }));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'PDF বানানো যায়নি।', en: 'The PDF could not be built.' }));
+    } catch {
+      setError(t({ bn: 'PDF বানানো যায়নি — CSV-তে অন্তত একটি সারি আছে কি না দেখুন।', en: 'The PDF could not be built — check the CSV has at least one row.' }));
     } finally {
       setBusy(false);
     }
@@ -66,6 +68,8 @@ export function CsvToPdfTool() {
   }
 
   function loadExample(): void {
+    setFileName(null);
+    setOutputName('');
     setInput(EXAMPLE_CSV);
     void run(EXAMPLE_CSV);
   }
@@ -78,14 +82,15 @@ export function CsvToPdfTool() {
     }).catch(() => setError(t({ bn: 'ফাইলটি পড়া যায়নি।', en: 'The file could not be read.' })));
   }
 
-  const downloadName = fileName ? fileName.replace(/\.csv$/i, '.pdf') : 'table.pdf';
+  const derivedName = fileName ? fileName.replace(/\.csv$/i, '.pdf') : 'table.pdf';
+  const downloadName = sanitizePdfFileName(outputName, derivedName);
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
       <ToolHero titleBn="CSV থেকে PDF" titleEn="CSV to PDF" descBn="CSV টেবিল PDF-এ বদলান — পাঠানো, ছাপা বা সংরক্ষণের জন্য সহজ।" descEn="Convert a CSV table into a PDF that is easier to send, print, or archive." />
       <PdfBatchLayout
         hasFile={input.trim().length > 0}
-        onRemoveFiles={() => { setInput(''); setFileName(null); clearResults(); }}
+        onRemoveFiles={() => { setInput(''); setFileName(null); setOutputName(''); clearResults(); }}
         onRun={handleRun}
         runDisabled={input.trim().length === 0}
         busy={busy}
@@ -115,7 +120,11 @@ export function CsvToPdfTool() {
               style={textareaStyle}
               value={input}
               placeholder={'name,age\nAna,31'}
-              onChange={(e) => { setInput(e.target.value); clearResults(); }}
+              onChange={(e) => { setInput(e.target.value); setFileName(null); clearResults(); }}
+              onPaste={(e) => {
+                const f = e.clipboardData?.files?.[0];
+                if (f) { e.preventDefault(); loadFile(f); }
+              }}
             />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={loadExample}>
@@ -128,12 +137,14 @@ export function CsvToPdfTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'PDF-এর নিয়ম', en: 'PDF options' })}</legend>
             <label style={optionLabelStyle} htmlFor="pdf-orientation">{t({ bn: 'পাতার দিক', en: 'Page orientation' })}</label>
-            <select id="pdf-orientation" value={orientation} onChange={(e) => setOrientation(e.target.value as 'portrait' | 'landscape')} style={selectStyle}>
+            <select id="pdf-orientation" value={orientation} onChange={(e) => { setOrientation(e.target.value as 'portrait' | 'landscape'); clearResults(); }} style={selectStyle}>
               <option value="portrait">{t({ bn: 'খাড়া (A4 Portrait)', en: 'Portrait (A4)' })}</option>
               <option value="landscape">{t({ bn: 'আড়াআড়ি (A4 Landscape)', en: 'Landscape (A4)' })}</option>
             </select>
             <label style={optionLabelStyle} htmlFor="pdf-title">{t({ bn: 'শিরোনাম (ঐচ্ছিক)', en: 'Title (optional)' })}</label>
-            <input id="pdf-title" style={inputStyle} value={title} placeholder="Price list" onChange={(e) => setTitle(e.target.value)} />
+            <input id="pdf-title" style={inputStyle} value={title} placeholder="Price list" onChange={(e) => { setTitle(e.target.value); clearResults(); }} />
+            <label style={optionLabelStyle} htmlFor="csv-output-name">{t({ bn: 'নতুন ফাইলের নাম', en: 'New file name' })}</label>
+            <input id="csv-output-name" style={inputStyle} value={outputName} placeholder="table.pdf" maxLength={110} onChange={(e) => setOutputName(e.target.value)} />
             <p style={noteStyle}>{t({ bn: 'PDF হলো স্থির পাতা — প্রতিটি পাতার আকার নির্দিষ্ট, প্রতিটি জিনিস নির্দিষ্ট জায়গায় বসে, তাই সব জায়গায় একইভাবে ছাপে আর দেখায়। স্প্রেডশিটের মতো PDF-এ হিসাব আবার করা যায় না, সাজানো যায় না, বা চুপচাপ সম্পাদনা করা যায় না — দামের তালিকা বা রিপোর্ট পাঠানোর সময় এটাই দরকার।', en: 'A PDF is a fixed page. Each page has a set size and every item sits in a set place, so it prints and displays the same everywhere. A spreadsheet saved as a PDF cannot be recalculated, resorted or quietly edited by the person who receives it.' })}</p>
           </fieldset>
         }

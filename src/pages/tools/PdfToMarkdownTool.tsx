@@ -3,8 +3,7 @@
 // Engine: pdfToMarkdown() in src/lib/tools/pdfToMarkdown.ts (pdf.js
 // text layer + font-size heading detection). A scanned PDF has no
 // text layer — the UI says so instead of offering an empty download.
-// 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, CopyButton, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
@@ -17,6 +16,7 @@ import {
   type MarkdownPageBreakMode,
 } from '../../lib/tools/pdfToMarkdown';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -95,6 +95,8 @@ export function PdfToMarkdownTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [markdown, setMarkdown] = useState('');
+  const [outputName, setOutputName] = useState('');
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
 
   function clearResults(): void {
     setError(null);
@@ -107,7 +109,9 @@ export function PdfToMarkdownTool() {
     const selected = files?.[0];
     if (!selected) return;
     clearResults();
+    setOutputName('');
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null); setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -116,9 +120,20 @@ export function PdfToMarkdownTool() {
       setFile(selected);
       setPageCount(pages);
     } catch {
+      setFile(null); setPageCount(0);
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
   }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (picked) { e.preventDefault(); void handleFiles([picked] as unknown as FileList); }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -149,7 +164,7 @@ export function PdfToMarkdownTool() {
         onProgress: (doneCount, total) =>
           setProgress(
             t({
-              bn: `পাতা পড়া হচ্ছে… ${doneCount} / ${total}`,
+              bn: `পাতা পড়া হচ্ছে… ${num(doneCount)} / ${num(total)}`,
               en: `Reading pages… ${doneCount} / ${total}`,
             }),
           ),
@@ -167,13 +182,13 @@ export function PdfToMarkdownTool() {
       setMarkdown(result.markdown);
       setDone(
         t({
-          bn: `${result.pageCount} পাতার PDF Markdown হয়েছে — নিচে দেখে নিন, কপি করুন বা বিনামূল্যে ডাউনলোড করুন।`,
+          bn: `${num(result.pageCount)} পাতার PDF Markdown হয়েছে — নিচে দেখে নিন, কপি করুন বা বিনামূল্যে ডাউনলোড করুন।`,
           en: `All ${result.pageCount} page(s) converted to Markdown — preview it below, copy it, or download it free.`,
         }),
       );
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'Markdown করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not convert to Markdown — check the file is a valid PDF.' }));
+      setError(t({ bn: 'Markdown করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন। একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর হয়।', en: 'Could not convert to Markdown — check the file is a valid PDF. Unlock it first if it is password-protected. Up to 50 pages are converted at a time.' }));
     } finally {
       setBusy(false);
     }
@@ -221,22 +236,22 @@ export function PdfToMarkdownTool() {
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'শিরোনাম', en: 'Headings' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'শিরোনাম', en: 'Headings' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-headings" value="detect" checked={headings === 'detect'} onChange={() => setHeadings('detect')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="md-headings" value="detect" checked={headings === 'detect'} onChange={() => { setHeadings('detect'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'অক্ষরের আকার দেখে শিরোনাম বানান', en: 'Detect headings from font size' })}</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-headings" value="plain" checked={headings === 'plain'} onChange={() => setHeadings('plain')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="md-headings" value="plain" checked={headings === 'plain'} onChange={() => { setHeadings('plain'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'শুধু অনুচ্ছেদ (শিরোনাম নয়)', en: 'Plain paragraphs only' })}</span>
               </label>
             </div>
             <p style={optionGroupTitleStyle}>{t({ bn: 'পাতার বিরতি', en: 'Page breaks' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার বিরতি', en: 'Page breaks' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-breaks" value="continuous" checked={pageBreaks === 'continuous'} onChange={() => setPageBreaks('continuous')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="md-breaks" value="continuous" checked={pageBreaks === 'continuous'} onChange={() => { setPageBreaks('continuous'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'একটানা একটি ফাইল', en: 'One continuous document' })}</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-breaks" value="rules" checked={pageBreaks === 'rules'} onChange={() => setPageBreaks('rules')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="md-breaks" value="rules" checked={pageBreaks === 'rules'} onChange={() => { setPageBreaks('rules'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>{t({ bn: 'পাতার মাঝে --- লাইন', en: 'Rule (---) between pages' })}</span>
               </label>
             </div>
@@ -254,13 +269,21 @@ export function PdfToMarkdownTool() {
                 <ButtonRow>
                   <CopyButton text={markdown} />
                 </ButtonRow>
+                <div style={{ marginTop: 12, maxWidth: 420 }}>
+                  <label style={{ display: 'block', fontSize: 14, fontWeight: 600, marginBottom: 6 }} htmlFor="pdf-md-output">
+                    {t({ bn: 'নতুন ফাইলের নাম', en: 'New file name' })}
+                  </label>
+                  <input id="pdf-md-output" type="text" value={outputName} maxLength={110}
+                    onChange={(e) => setOutputName(e.target.value)} placeholder="document.md"
+                    style={{ width: '100%', minHeight: 44, padding: '0 12px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15, boxSizing: 'border-box' }} />
+                </div>
                 {file ? (
                   <div style={{ marginTop: 12 }}>
                     <RewardedAdButton
                       lang={lang}
                       onFreeDownload={() =>
                         downloadBlob(
-                          markdownFileName(file.name),
+                          outputName.trim() ? markdownFileName(outputName) : markdownFileName(file.name),
                           new Blob([markdown], { type: 'text/markdown' }),
                         )
                       }

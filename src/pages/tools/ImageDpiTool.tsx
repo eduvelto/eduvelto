@@ -5,10 +5,9 @@
 // are untouched, so the image looks identical. The file is read with a
 // FileReader into an ArrayBuffer and the result downloads via
 // downloadBlob. WebP/GIF carry no DPI field this tool can rewrite, so
-// they get an honest error. All processing is 100% in the browser; the
-// file never leaves the device.
+// they get an honest error.
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -16,6 +15,7 @@ import {
   DPI_PRESETS, validateDpi, detectDpiFileKind, isSupportedDpiFile, readDpi, setDpi, dpiFileName,
 } from '../../lib/tools/imageDpi';
 import { downloadBlob, formatBytes } from '../../lib/tools/imageCanvas';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, noteStyle, errorStyle, resultStyle,
@@ -34,9 +34,20 @@ export function ImageDpiTool() {
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [resultDpi, setResultDpi] = useState<number | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
+  const [outputName, setOutputName] = useState('');
+  const readTokenRef = useRef(0);
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
+
+  function clearResult(): void {
+    setResultBlob(null);
+    setResultDpi(null);
+    setResultBytes(0);
+  }
 
   function handleFile(next: File | null): void {
-    setResultBlob(null);
+    const token = ++readTokenRef.current;
+    clearResult();
+    setOutputName('');
     setResultDpi(null);
     setCurrentKnown(false);
     setCurrentDpi(null);
@@ -57,9 +68,9 @@ export function ImageDpiTool() {
       return;
     }
     setFile(next);
-    // Read the file into an ArrayBuffer (FileReader, per the brief).
     const reader = new FileReader();
     reader.onload = () => {
+      if (readTokenRef.current !== token) return; // a newer file won
       const buf = reader.result as ArrayBuffer | null;
       if (!buf) {
         setError('failed');
@@ -74,13 +85,13 @@ export function ImageDpiTool() {
       setCurrentDpi(readDpi(data));
       setCurrentKnown(true);
     };
-    reader.onerror = () => setError('failed');
+    reader.onerror = () => { if (readTokenRef.current === token) setError('failed'); };
     reader.readAsArrayBuffer(next);
   }
 
   function handleSetDpi(): void {
     if (!file || !bytes) return;
-    const dpi = Number(newDpi);
+    const dpi = parseLocalizedNumber(newDpi) ?? Number.NaN;
     try {
       validateDpi(dpi);
     } catch {
@@ -91,7 +102,8 @@ export function ImageDpiTool() {
     setError(null);
     try {
       const out = setDpi(bytes, dpi);
-      const blob = new Blob([out as BlobPart], { type: file.type });
+      const kind = detectDpiFileKind(bytes);
+      const blob = new Blob([out as BlobPart], { type: kind === 'png' ? 'image/png' : 'image/jpeg' });
       setResultBlob(blob);
       setResultBytes(blob.size);
       setResultDpi(dpi);
@@ -102,7 +114,7 @@ export function ImageDpiTool() {
     }
   }
 
-  const downloadName = file && resultDpi !== null ? dpiFileName(file.name, resultDpi) : 'photo.jpg';
+  const downloadName = file && resultDpi !== null ? dpiFileName(file.name, resultDpi, outputName) : 'photo.jpg';
 
   return (
     <ToolSection
@@ -112,14 +124,29 @@ export function ImageDpiTool() {
       descBn="JPG বা PNG ছবির DPI দেখুন এবং নতুন DPI বসান — শুধু ফাইলের হেডার বদলায়, ছবির পিক্সেল একটুও বদলায় না।"
       descEn="See a JPG or PNG image's DPI and set a new one — only the file header changes, the pixels stay exactly the same."
     >
-      <div style={gridStyle}>
+      <div
+        style={gridStyle}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => { e.preventDefault(); handleFile(e.dataTransfer.files?.[0] ?? null); }}
+        onPaste={(e) => {
+          const f = e.clipboardData?.files?.[0];
+          if (f) { e.preventDefault(); handleFile(f); }
+        }}
+      >
         <div>
-          <label style={labelStyle} htmlFor="image-dpi-file">{t({ bn: 'ছবির ফাইল (JPG/PNG)', en: 'Image file (JPG/PNG)' })}</label>
-          <input id="image-dpi-file" style={inputStyle} type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+          <label style={labelStyle} htmlFor="image-dpi-file">{t({ bn: 'ছবির ফাইল (JPG/PNG) — ছেড়ে দিন, আটকে দিন বা বাছুন', en: 'Image file (JPG/PNG) — drop, paste or choose' })}</label>
+          <input id="image-dpi-file" style={inputStyle} type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" onChange={(e) => { const f = e.target.files?.[0] ?? null; e.target.value = ''; handleFile(f); }} />
+          {file ? (
+            <button type="button" style={{ minHeight: 40, marginTop: 8, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => handleFile(null)}>
+              {t({ bn: 'ফাইল সরান', en: 'Remove file' })}
+            </button>
+          ) : null}
         </div>
         <div>
           <label style={labelStyle} htmlFor="image-dpi-new">{t({ bn: 'নতুন DPI', en: 'New DPI' })}</label>
-          <input id="image-dpi-new" style={inputStyle} type="number" min="1" max="10000" step="1" inputMode="numeric" value={newDpi} onChange={(e) => setNewDpi(e.target.value)} placeholder="300" />
+          <input id="image-dpi-new" style={inputStyle} type="text" inputMode="numeric" value={newDpi} onChange={(e) => { setNewDpi(e.target.value); clearResult(); }} placeholder="300" />
+          <label style={labelStyle} htmlFor="image-dpi-output">{t({ bn: 'নতুন ফাইলের নাম', en: 'New file name' })}</label>
+          <input id="image-dpi-output" style={inputStyle} type="text" value={outputName} maxLength={110} onChange={(e) => setOutputName(e.target.value)} placeholder="photo.jpg" />
         </div>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
@@ -128,7 +155,7 @@ export function ImageDpiTool() {
             key={dpi}
             type="button"
             style={{ minHeight: 44, padding: '8px 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}
-            onClick={() => setNewDpi(String(dpi))}
+            onClick={() => { setNewDpi(String(dpi)); clearResult(); }}
           >
             {dpi} DPI
           </button>
@@ -137,7 +164,7 @@ export function ImageDpiTool() {
       {file && currentKnown ? (
         <p style={noteStyle}>
           {t({ bn: 'এখনকার DPI: ', en: 'Current DPI: ' })}
-          <strong>{currentDpi === null ? t({ bn: 'লেখা নেই', en: 'Not written' }) : `${currentDpi} DPI`}</strong>
+          <strong>{currentDpi === null ? t({ bn: 'লেখা নেই', en: 'Not written' }) : `${num(currentDpi)} DPI`}</strong>
           {t({ bn: ' — ফাইলের আকার: ', en: ' — File size: ' })}
           {formatBytes(file.size)}
         </p>
@@ -170,12 +197,12 @@ export function ImageDpiTool() {
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
             <strong>
               {t({ bn: 'নতুন DPI: ', en: 'New DPI: ' })}
-              {resultDpi} DPI
+              {num(resultDpi)} DPI
             </strong>
           </p>
           <div style={tileGridStyle}>
-            <Tile label={t({ bn: 'আগের DPI', en: 'Previous DPI' })} value={currentDpi === null ? t({ bn: 'লেখা নেই', en: 'Not written' }) : `${currentDpi} DPI`} />
-            <Tile label={t({ bn: 'নতুন DPI', en: 'New DPI' })} value={`${resultDpi} DPI`} />
+            <Tile label={t({ bn: 'আগের DPI', en: 'Previous DPI' })} value={currentDpi === null ? t({ bn: 'লেখা নেই', en: 'Not written' }) : `${num(currentDpi)} DPI`} />
+            <Tile label={t({ bn: 'নতুন DPI', en: 'New DPI' })} value={`${num(resultDpi)} DPI`} />
             <Tile label={t({ bn: 'ফাইলের আকার', en: 'File size' })} value={formatBytes(resultBytes)} />
           </div>
           <RewardedAdButton

@@ -14,7 +14,7 @@
 // weight (same trade-off text-to-pdf already discloses).
 //
 // The user-facing note says this plainly: Latin text is selectable, Bangla lines
-// look right but cannot be selected or copied. 100% in-browser; nothing is uploaded.
+// look right but cannot be selected or copied.
 
 import { marked } from 'marked';
 import type { Token, Tokens } from 'marked';
@@ -38,11 +38,14 @@ export async function markdownToHtml(markdown: string): Promise<string> {
 
 /** "notes.md" -> "notes.pdf"; "my file" -> "my file.pdf". */
 export function markdownPdfFileName(name: string): string {
-  const stem = (name ?? '')
-    .trim()
-    .replace(/\.pdf$/i, '')
-    .replace(/\.md$/i, '')
-    .replace(/[\\/:*?"<>|]/g, '_');
+  let stem = (name ?? '').trim();
+  // Strip stacked .md/.pdf extensions ("notes.pdf.md" -> "notes").
+  for (;;) {
+    const next = stem.replace(/\.(pdf|md|markdown)$/i, '');
+    if (next === stem) break;
+    stem = next;
+  }
+  stem = stem.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, '_').replace(/[\s.]+$/g, '').trim();
   return `${stem || 'document'}.pdf`;
 }
 
@@ -124,7 +127,7 @@ export interface MdRun {
 
 /** Heading font size in points by depth — mirrors MARKDOWN_PREVIEW_CSS. Pure. */
 export function headingSizeForDepth(depth: number): number {
-  if (depth <= 1) return 26;
+  if (!Number.isFinite(depth) || depth <= 1) return 26;
   if (depth === 2) return 21;
   if (depth === 3) return 18;
   return 16;
@@ -149,7 +152,11 @@ export function flattenInlineTokens(tokens: Token[] | undefined): MdRun[] {
       } else if (tok.type === 'codespan') {
         runs.push({ text: (tok as Tokens.Codespan).text, ...style, code: true });
       } else if (tok.type === 'link') {
-        walk((tok as Tokens.Link).tokens, { ...style, link: (tok as Tokens.Link).href });
+        // Only safe schemes become clickable annotations in the PDF;
+        // javascript:/data:/file: links keep their text, lose the target.
+        const href = (tok as Tokens.Link).href ?? '';
+        const safe = /^(https?:|mailto:|tel:|#|\/)/i.test(href) ? href : undefined;
+        walk((tok as Tokens.Link).tokens, { ...style, link: safe });
       } else if (tok.type === 'del') {
         walk((tok as Tokens.Del).tokens, style);
       } else if (tok.type === 'br') {
@@ -302,7 +309,8 @@ export async function markdownToPdf(markdown: string, options: MarkdownPdfOption
       `pageSize must be one of a4, letter, a3, a5, legal, tabloid, got "${options.pageSize}"`,
     );
   }
-  const margin = mmToPt(Math.min(60, Math.max(5, options.marginMm ?? 10)));
+  const marginMm = Number.isFinite(options.marginMm) ? (options.marginMm as number) : 10;
+  const margin = mmToPt(Math.min(60, Math.max(5, marginMm)));
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: [size.width, size.height] });
   const pageWidth = doc.internal.pageSize.getWidth();

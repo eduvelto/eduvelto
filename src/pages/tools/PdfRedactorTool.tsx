@@ -14,14 +14,15 @@
 // Honest scope: no search-and-redact (manual boxes only); metadata,
 // bookmarks and attachments survive — the result note tells the user
 // to run pdf-metadata-remover on the result before sending.
-// 100% in-browser; nothing is uploaded.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
 import { PdfCanvasEditor } from './PdfCanvasEditor';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
+import { getPdfPageCount, sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 import {
   countItems,
   emptyItems,
@@ -56,6 +57,8 @@ export function PdfRedactorTool() {
   const [done, setDone] = useState<string | null>(null);
   const [redactedPages, setRedactedPages] = useState<number[]>([]);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
 
   const itemCount = countItems(items);
 
@@ -72,7 +75,9 @@ export function PdfRedactorTool() {
     if (!selected) return;
     clearResults();
     setItems(emptyItems());
+    setOutputName('');
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null); setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -81,9 +86,21 @@ export function PdfRedactorTool() {
       setFile(selected);
       setPageCount(pages);
     } catch {
+      setFile(null); setPageCount(0);
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
   }
+
+  // Paste a copied PDF file anywhere on the tool page.
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (picked) { e.preventDefault(); void handleFiles([picked] as unknown as FileList); }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -114,7 +131,7 @@ export function PdfRedactorTool() {
         onProgress: (doneCount, total) =>
           setProgress(
             t({
-              bn: `পাতা তৈরি হচ্ছে… ${doneCount} / ${total}`,
+              bn: `পাতা তৈরি হচ্ছে… ${num(doneCount)} / ${num(total)}`,
               en: `Processing pages… ${doneCount} / ${total}`,
             }),
           ),
@@ -130,7 +147,7 @@ export function PdfRedactorTool() {
       );
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'মোছা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not redact — check the file is a valid PDF.' }));
+      setError(t({ bn: 'মোছা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন, আর অন্তত একটি বাক্স চিহ্নিত করুন।', en: 'Could not redact — check the file is a valid PDF. Unlock it first if it is password-protected, and mark at least one box.' }));
     } finally {
       setBusy(false);
     }
@@ -169,9 +186,14 @@ export function PdfRedactorTool() {
               pageCount={pageCount}
               mode="redact"
               items={items}
-              onItemsChange={setItems}
+              onItemsChange={(next) => {
+                // Any box change invalidates the built download.
+                if (resultBlob) { setResultBlob(null); setDone(null); setRedactedPages([]); }
+                setItems(next);
+              }}
             />
           </div>
+          <PdfOutputNameField id="pdf-redact-output" value={outputName} onChange={setOutputName} />
           <div style={{ marginTop: 16 }}>
             <button
               type="button"
@@ -201,7 +223,7 @@ export function PdfRedactorTool() {
       ) : null}
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'redacted'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'redacted')), resultBlob)} />
         </div>
       ) : null}
       <div style={infoSectionStyle}>

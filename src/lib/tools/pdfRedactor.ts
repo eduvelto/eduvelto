@@ -12,7 +12,7 @@
 // bookmarks and attachments survive — run pdf-metadata-remover on the
 // result before sending. No search-and-redact: boxes are manual only.
 //
-// Pure except for the lazy pdf-lib/pdf.js loads. No network, no uploads.
+// Pure except for the lazy pdf-lib/pdf.js loads.
 
 import {
   pageRectToScreenRect,
@@ -69,7 +69,11 @@ function canvasToJpegBytes(
 /** The redaction boxes on one page (rect/highlight items only). */
 export function redactionsOnPage(items: ItemsByPage, pageNumber: number): RectEditorItem[] {
   return (items[pageNumber] ?? []).filter(
-    (it): it is RectEditorItem => it.kind === 'rect' || it.kind === 'highlight',
+    (it): it is RectEditorItem =>
+      (it.kind === 'rect' || it.kind === 'highlight') &&
+      Number.isFinite(it.x) && Number.isFinite(it.y) &&
+      Number.isFinite(it.width) && Number.isFinite(it.height) &&
+      it.width > 0 && it.height > 0,
   );
 }
 
@@ -85,6 +89,16 @@ export async function redactPdf(pdf: Blob, items: ItemsByPage, options: RedactPd
   }
   const scale = options.scale ?? REDACT_RENDER_SCALE;
   const jpegQuality = options.jpegQuality ?? REDACT_JPEG_QUALITY;
+  if (!Number.isFinite(scale) || scale <= 0 || scale > 4) {
+    throw new Error('redactPdf scale must be a number between 0 and 4');
+  }
+  if (!Number.isFinite(jpegQuality) || jpegQuality <= 0 || jpegQuality > 1) {
+    throw new Error('redactPdf jpegQuality must be a number between 0 and 1');
+  }
+  if (options.maxPages !== undefined &&
+      (!Number.isInteger(options.maxPages) || options.maxPages < 1)) {
+    throw new Error('redactPdf maxPages must be a positive whole number');
+  }
   const { PDFDocument } = await import('pdf-lib');
   let source: Awaited<ReturnType<typeof PDFDocument.load>>;
   try {

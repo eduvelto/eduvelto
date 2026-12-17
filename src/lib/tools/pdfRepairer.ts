@@ -1,7 +1,7 @@
 // Eduvelto — Repair PDF logic (6 Dec 2026, PDF batch step 5).
 //
-// Best-effort rebuild of a damaged PDF (spec §2.5), 100% in the
-// browser. Two recovery paths, in order:
+// Best-effort rebuild of a damaged PDF (spec §2.5). Two recovery
+// paths, in order:
 //
 // 1. `resave` — pdf-lib loads the file and saves it again. A plain
 //    re-save rebuilds the cross-reference index and the file footer,
@@ -71,6 +71,9 @@ export async function repairPdf(
     throw new Error(`This PDF is larger than ${PDF_REPAIR_MAX_MB} MB — choose a smaller file`);
   }
   const maxPages = options.maxPages ?? PDF_REPAIR_MAX_PAGES;
+  if (!Number.isInteger(maxPages) || maxPages < 1) {
+    throw new Error('repairPdf maxPages must be a positive whole number');
+  }
 
   // Path 1 — pdf-lib re-save (rebuilds the index + footer).
   const { PDFDocument } = await import('pdf-lib');
@@ -78,6 +81,9 @@ export async function repairPdf(
   try {
     const doc = await PDFDocument.load(bytes, { updateMetadata: false });
     const pageCount = doc.getPageCount();
+    if (pageCount === 0) {
+      throw new Error('Could not read this file at all — it has no pages');
+    }
     if (pageCount > maxPages) {
       throw new Error(
         `This PDF has ${pageCount} pages — this tool repairs up to ${maxPages} pages at a time`,

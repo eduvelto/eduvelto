@@ -24,10 +24,10 @@ export const PLACEHOLDER_MAX_SIDE = 8000;
 /** Validate the size. Throws with a Bangla message when out of range. */
 export function validatePlaceholderSize(width: number, height: number): void {
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) {
-    throw new Error('প্রস্থ ও উচ্চতা ১ বা তার বেশি পূর্ণসংখ্যা হতে হবে।');
+    throw new Error('প্রস্থ ও উচ্চতা ১ বা তার বেশি পূর্ণসংখ্যা হতে হবে। / Width and height must be whole numbers of 1 or more.');
   }
   if (width > PLACEHOLDER_MAX_SIDE || height > PLACEHOLDER_MAX_SIDE) {
-    throw new Error(`এক পাশে সর্বোচ্চ ${PLACEHOLDER_MAX_SIDE} পিক্সেল হতে পারে।`);
+    throw new Error(`এক পাশে সর্বোচ্চ ${PLACEHOLDER_MAX_SIDE} পিক্সেল হতে পারে। / Each side can be at most ${PLACEHOLDER_MAX_SIDE} pixels.`);
   }
 }
 
@@ -60,8 +60,19 @@ function escapeXml(text: string): string {
  * SVG stays sharp at any size; it uses the viewer's system font, so
  * the lettering can look slightly different between computers.
  */
+/** A colour the SVG/canvas can safely carry: #rgb/#rrggbb/#rrggbbaa
+ *  or a plain CSS colour name. Anything else is refused, so a typed
+ *  colour can never inject markup into the downloaded SVG. Pure. */
+export function isValidPlaceholderColour(value: string): boolean {
+  return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(value.trim()) ||
+    /^[a-zA-Z]{3,20}$/.test(value.trim());
+}
+
 export function buildPlaceholderSvg(opts: PlaceholderOptions): string {
   validatePlaceholderSize(opts.width, opts.height);
+  if (!isValidPlaceholderColour(opts.bg) || !isValidPlaceholderColour(opts.fg)) {
+    throw new Error('রং #cccccc-এর মতো হেক্স বা red-এর মতো নাম হতে হবে। / Colour must be a hex value like #cccccc or a name like red.');
+  }
   const label = placeholderLabel(opts);
   const fontSize = placeholderFontSize(opts.width, opts.height, label);
   const cx = opts.width / 2;
@@ -80,6 +91,19 @@ export function placeholderSvgDataUrl(opts: PlaceholderOptions): string {
 }
 
 /** Download file name for the chosen format, e.g. `placeholder-800x600.png`. */
-export function placeholderFileName(opts: PlaceholderOptions, format: PlaceholderFormat): string {
+export function placeholderFileName(
+  opts: PlaceholderOptions,
+  format: PlaceholderFormat,
+  customName?: string,
+): string {
+  if (customName?.trim()) {
+    const stem = customName
+      .split(/[\\/]/).pop()!
+      .replace(/\.(png|jpe?g|svg)$/i, '')
+      .replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, '_')
+      .replace(/[\s.]+$/g, '')
+      .trim();
+    if (stem) return `${stem}.${format}`;
+  }
   return `placeholder-${opts.width}x${opts.height}.${format}`;
 }

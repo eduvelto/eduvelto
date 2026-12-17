@@ -3,7 +3,6 @@
 // PageShell (no own h1 / Breadcrumb). Engine: buildPlaceholderSvg()
 // in src/lib/tools/placeholderImage.ts. Make a placeholder image of
 // any size with your own colours and text, as PNG, JPG or SVG.
-// The file is made in your tab — no outside service, nothing uploaded.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -11,6 +10,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildPlaceholderSvg, placeholderLabel, placeholderFontSize, placeholderFileName, placeholderSvgDataUrl, PLACEHOLDER_MAX_SIDE, type PlaceholderFormat } from '../../lib/tools/placeholderImage';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -19,8 +19,10 @@ const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', border
 
 export function PlaceholderImageTool() {
   const { t, lang } = useLanguage();
-  const [width, setWidth] = useState(800);
-  const [height, setHeight] = useState(600);
+  const [widthText, setWidthText] = useState('800');
+  const [heightText, setHeightText] = useState('600');
+  const width = parseLocalizedNumber(widthText) ?? Number.NaN;
+  const height = parseLocalizedNumber(heightText) ?? Number.NaN;
   const [bg, setBg] = useState('#cccccc');
   const [fg, setFg] = useState('#333333');
   const [text, setText] = useState('');
@@ -28,6 +30,8 @@ export function PlaceholderImageTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [made, setMade] = useState(false);
+  const [outputName, setOutputName] = useState('');
+  const invalidate = () => { setError(null); setDone(null); setMade(false); };
 
   const opts = { width, height, bg, fg, text };
   let previewUrl = '';
@@ -68,13 +72,14 @@ export function PlaceholderImageTool() {
     ctx.textBaseline = 'middle';
     ctx.fillText(label, width / 2, height / 2);
     canvas.toBlob((blob) => {
-      if (blob) downloadBlob(placeholderFileName(opts, fmt), blob);
+      if (blob) downloadBlob(placeholderFileName(opts, fmt, outputName), blob);
+      else setError(t({ bn: 'ছবি আঁকা যায়নি।', en: 'The image could not be drawn.' }));
     }, fmt === 'jpg' ? 'image/jpeg' : 'image/png');
   }
 
   function download(): void {
     if (format === 'svg') {
-      downloadBlob(placeholderFileName(opts, 'svg'), new Blob([buildPlaceholderSvg(opts)], { type: 'image/svg+xml;charset=utf-8' }));
+      downloadBlob(placeholderFileName(opts, 'svg', outputName), new Blob([buildPlaceholderSvg(opts)], { type: 'image/svg+xml;charset=utf-8' }));
     } else {
       downloadRaster(format);
     }
@@ -89,13 +94,13 @@ export function PlaceholderImageTool() {
             id={id}
             type="color"
             value={/^#[0-9a-fA-F]{6}$/.test(value) ? value : '#000000'}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => { setValue(e.target.value); invalidate(); }}
             style={{ width: 48, height: 40, padding: 2, borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', cursor: 'pointer' }}
           />
           <input
             type="text"
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => { setValue(e.target.value); invalidate(); }}
             placeholder="#cccccc"
             aria-label={t({ bn: labelBn, en: labelEn })}
             style={inputStyle}
@@ -117,18 +122,18 @@ export function PlaceholderImageTool() {
         runLabelEn="Make the image"
         busyLabelBn="বানানো হচ্ছে…"
         busyLabelEn="Making…"
-        noteBn=""
-        noteEn="The file is made in your tab, so your mockups do not depend on a placeholder website staying online."
+        noteBn="মকআপে আসল ছবির বদলে ঠিক মাপের অস্থায়ী ছবি বসান।"
+        noteEn="Use an exact-size stand-in image in a mockup until the real artwork is ready."
         dropZone={
           <div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 12px' }}>
               <div>
                 <label style={optionLabelStyle} htmlFor="placeholder-width">{t({ bn: 'প্রস্থ (px)', en: 'Width (px)' })}</label>
-                <input id="placeholder-width" type="number" min={1} max={PLACEHOLDER_MAX_SIDE} step={1} value={width} onChange={(e) => { setWidth(Number(e.target.value)); setError(null); setDone(null); setMade(false); }} style={inputStyle} />
+                <input id="placeholder-width" type="text" inputMode="numeric" value={widthText} onChange={(e) => { setWidthText(e.target.value); invalidate(); }} style={inputStyle} />
               </div>
               <div>
                 <label style={optionLabelStyle} htmlFor="placeholder-height">{t({ bn: 'উচ্চতা (px)', en: 'Height (px)' })}</label>
-                <input id="placeholder-height" type="number" min={1} max={PLACEHOLDER_MAX_SIDE} step={1} value={height} onChange={(e) => { setHeight(Number(e.target.value)); setError(null); setDone(null); setMade(false); }} style={inputStyle} />
+                <input id="placeholder-height" type="text" inputMode="numeric" value={heightText} onChange={(e) => { setHeightText(e.target.value); invalidate(); }} style={inputStyle} />
               </div>
             </div>
             {colorRow('placeholder-bg', 'পটভূমির রং', 'Background colour', bg, setBg)}
@@ -138,7 +143,7 @@ export function PlaceholderImageTool() {
               id="placeholder-text"
               type="text"
               value={text}
-              onChange={(e) => { setText(e.target.value); setMade(false); }}
+              onChange={(e) => { setText(e.target.value); invalidate(); }}
               placeholder="Hero image"
               style={inputStyle}
             />
@@ -148,19 +153,21 @@ export function PlaceholderImageTool() {
                 <img src={previewUrl} alt={placeholderLabel(opts)} style={{ display: 'block', width: '100%', height: 'auto', maxHeight: 320, objectFit: 'contain' }} />
               </div>
             ) : null}
-            <p style={noteStyle}>{t({ bn: `এক পাশে সর্বোচ্চ ${PLACEHOLDER_MAX_SIDE} পিক্সেল। লম্বা লেখা প্রস্থের ভেতরে ধরাতে ছোট হয়ে যায়।`, en: `Up to ${PLACEHOLDER_MAX_SIDE} by ${PLACEHOLDER_MAX_SIDE} pixels. Long labels shrink to fit the width.` })}</p>
+            <p style={noteStyle}>{t({ bn: `এক পাশে সর্বোচ্চ ${toBanglaDigits(PLACEHOLDER_MAX_SIDE)} পিক্সেল। লম্বা লেখা প্রস্থের ভেতরে ধরাতে ছোট হয়ে যায়।`, en: `Up to ${PLACEHOLDER_MAX_SIDE} by ${PLACEHOLDER_MAX_SIDE} pixels. Long labels shrink to fit the width.` })}</p>
           </div>
         }
         options={
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'ফরম্যাটের নিয়ম', en: 'Format options' })}</legend>
             <label style={optionLabelStyle} htmlFor="placeholder-format">{t({ bn: 'ফরম্যাট', en: 'Format' })}</label>
-            <select id="placeholder-format" value={format} onChange={(e) => setFormat(e.target.value as PlaceholderFormat)} style={inputStyle}>
+            <select id="placeholder-format" value={format} onChange={(e) => { setFormat(e.target.value as PlaceholderFormat); invalidate(); }} style={inputStyle}>
               <option value="png">PNG</option>
               <option value="jpg">JPG</option>
               <option value="svg">SVG</option>
             </select>
-            <p style={noteStyle}>{t({ bn: 'PNG আর JPG পিক্সেলের ছবি, ব্রাউজারেই আঁকা হয়। SVG ছোট একটি টেক্সট ফাইল, যেকোনো সাইজে তীক্ষ্ণ থাকে; এটি দেখার প্রোগ্রামের সিস্টেম ফন্ট ব্যবহার করে, তাই অক্ষরগুলো কম্পিউটার ভেদে একটু আলাদা দেখাতে পারে।', en: 'SVG is a tiny text file that stays sharp at any size; it uses the viewer\'s system font, so the lettering can look slightly different between computers.' })}</p>
+            <label style={optionLabelStyle} htmlFor="placeholder-output">{t({ bn: 'নতুন ফাইলের নাম', en: 'New file name' })}</label>
+            <input id="placeholder-output" type="text" value={outputName} maxLength={110} onChange={(e) => setOutputName(e.target.value)} placeholder="placeholder.png" style={inputStyle} />
+            <p style={noteStyle}>{t({ bn: 'SVG ছোট একটি টেক্সট ফাইল, যেকোনো সাইজে তীক্ষ্ণ থাকে; এটি দেখার প্রোগ্রামের সিস্টেম ফন্ট ব্যবহার করে, তাই অক্ষরগুলো কম্পিউটার ভেদে একটু আলাদা দেখাতে পারে।', en: 'SVG is a tiny text file that stays sharp at any size; it uses the viewer\'s system font, so the lettering can look slightly different between computers.' })}</p>
           </fieldset>
         }
       >
@@ -188,7 +195,7 @@ export function PlaceholderImageTool() {
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'কত বড় ছবি বানানো যায়?', en: 'How big can the image be?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: `সর্বোচ্চ ${PLACEHOLDER_MAX_SIDE} × ${PLACEHOLDER_MAX_SIDE} পিক্সেল। লম্বা লেখা প্রস্থের ভেতরে ধরাতে ছোট হয়ে যায়।`, en: `Up to ${PLACEHOLDER_MAX_SIDE} by ${PLACEHOLDER_MAX_SIDE} pixels. Long labels shrink to fit the width.` })}</p>
+          <p style={faqAnswerStyle}>{t({ bn: `সর্বোচ্চ ${toBanglaDigits(PLACEHOLDER_MAX_SIDE)} × ${toBanglaDigits(PLACEHOLDER_MAX_SIDE)} পিক্সেল। লম্বা লেখা প্রস্থের ভেতরে ধরাতে ছোট হয়ে যায়।`, en: `Up to ${PLACEHOLDER_MAX_SIDE} by ${PLACEHOLDER_MAX_SIDE} pixels. Long labels shrink to fit the width.` })}</p>
         </details>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'কোন ফন্ট ব্যবহার হয়?', en: 'Which font is used?' })}</summary>

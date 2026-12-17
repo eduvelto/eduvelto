@@ -14,14 +14,16 @@
 // explicitly NOT a certificate-based digital signature (no tamper
 // seal). A drawn signature can be removed by a determined editor.
 // JPG signatures carry a solid background — use a transparent PNG
-// for a clean look. 100% in-browser; nothing is uploaded.
+// for a clean look.
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchDropZone } from './PdfBatchLayout';
 import { PdfCanvasEditor, type StampImage } from './PdfCanvasEditor';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
+import { getPdfPageCount, sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 import {
   countItems,
   emptyItems,
@@ -90,13 +92,21 @@ function fileToStampImage(file: File): Promise<StampImage> {
     reader.onload = () => {
       const dataUrl = String(reader.result ?? '');
       const img = new Image();
-      img.onload = () =>
-        resolve({
-          dataUrl,
-          mime: file.type === 'image/png' ? 'image/png' : 'image/jpeg',
-          width: img.naturalWidth || 1,
-          height: img.naturalHeight || 1,
-        });
+      img.onload = () => {
+        // WebP (and anything not PNG/JPEG) is re-encoded as PNG on a
+        // canvas — labelling WebP bytes as JPEG made the export fail.
+        if (file.type === 'image/png' || file.type === 'image/jpeg') {
+          resolve({ dataUrl, mime: file.type, width: img.naturalWidth || 1, height: img.naturalHeight || 1 });
+          return;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || 1;
+        canvas.height = img.naturalHeight || 1;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { reject(new Error('Could not read that image')); return; }
+        ctx.drawImage(img, 0, 0);
+        resolve({ dataUrl: canvas.toDataURL('image/png'), mime: 'image/png', width: canvas.width, height: canvas.height });
+      };
       img.onerror = () => reject(new Error('Could not read that image'));
       img.src = dataUrl;
     };
@@ -121,6 +131,9 @@ export function PdfSignerTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
+  const [hasDrawn, setHasDrawn] = useState(false);
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
 
   const drawCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const typeCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -153,7 +166,9 @@ export function PdfSignerTool() {
     if (!selected) return;
     clearResults();
     setItems(emptyItems());
+    setOutputName('');
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null); setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -162,9 +177,22 @@ export function PdfSignerTool() {
       setFile(selected);
       setPageCount(pages);
     } catch {
+      setFile(null); setPageCount(0);
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
   }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (picked && (picked.type === 'application/pdf' || /\.pdf$/i.test(picked.name))) {
+        e.preventDefault(); void handleFiles([picked] as unknown as FileList);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -188,7 +216,12 @@ export function PdfSignerTool() {
 
   function drawPoint(e: React.PointerEvent<HTMLCanvasElement>): { x: number; y: number } {
     const rect = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    // CSS size differs from the 320x160 canvas pixels — scale, or the
+    // stroke lands away from the pointer on wide/narrow screens.
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * e.currentTarget.width,
+      y: ((e.clientY - rect.top) / rect.height) * e.currentTarget.height,
+    };
   }
 
   function onDrawStart(e: React.PointerEvent<HTMLCanvasElement>): void {
@@ -199,6 +232,7 @@ export function PdfSignerTool() {
     const p = drawPoint(e);
     lastPointRef.current = p;
     setDrawing(true);
+    setHasDrawn(true);
     ctx.fillStyle = '#0a3d2c';
     ctx.beginPath();
     ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
@@ -236,11 +270,17 @@ export function PdfSignerTool() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    setHasDrawn(false);
   }
 
   function useDrawnSignature(): void {
     const canvas = drawCanvasRef.current;
     if (!canvas) return;
+    if (!hasDrawn) {
+      setError(t({ bn: 'আগে প্যাডে স্বাক্ষর আঁকুন।', en: 'Draw your signature on the pad first.' }));
+      return;
+    }
+    clearResults();
     setStamp({ dataUrl: canvas.toDataURL('image/png'), mime: 'image/png', width: canvas.width, height: canvas.height });
     setDone(t({ bn: 'স্বাক্ষর তৈরি — এবার পাতায় ক্লিক করে বসান।', en: 'Signature ready — now click the page to place it.' }));
   }
@@ -248,6 +288,7 @@ export function PdfSignerTool() {
   function useTypedSignature(): void {
     const canvas = typeCanvasRef.current;
     if (!canvas || !typedName.trim()) return;
+    clearResults();
     setStamp({ dataUrl: canvas.toDataURL('image/png'), mime: 'image/png', width: canvas.width, height: canvas.height });
     setDone(t({ bn: 'স্বাক্ষর তৈরি — এবার পাতায় ক্লিক করে বসান।', en: 'Signature ready — now click the page to place it.' }));
   }
@@ -255,13 +296,22 @@ export function PdfSignerTool() {
   function handleUpload(files: FileList | null): void {
     const f = files?.[0];
     if (!f) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type) && !/\.(png|jpe?g|webp)$/i.test(f.name)) {
+      setError(t({ bn: 'স্বাক্ষরের ছবি PNG, JPG বা WebP হতে হবে।', en: 'The signature image must be PNG, JPG or WebP.' }));
+      return;
+    }
+    if (f.size > 10 * 1024 * 1024) {
+      setError(t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The image is over 10 MB — choose a smaller image.' }));
+      return;
+    }
     void fileToStampImage(f)
       .then((img) => {
+        clearResults();
         setStamp(img);
         setDone(t({ bn: 'স্বাক্ষর তৈরি — এবার পাতায় ক্লিক করে বসান।', en: 'Signature ready — now click the page to place it.' }));
       })
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : t({ bn: 'ছবিটি পড়া যায়নি।', en: 'Could not read that image.' }));
+      .catch(() => {
+        setError(t({ bn: 'ছবিটি পড়া যায়নি — PNG, JPG বা WebP ছবি বাছুন।', en: 'Could not read that image — choose a PNG, JPG or WebP image.' }));
       });
   }
 
@@ -276,7 +326,7 @@ export function PdfSignerTool() {
       createdAt: Date.now(),
     });
     setSaved(next);
-    setDone(t({ bn: 'স্বাক্ষর সংরক্ষণ করা হয়েছে — এই ব্রাউজারেই থাকবে।', en: 'Signature saved — it stays in this browser.' }));
+    setDone(t({ bn: 'স্বাক্ষর সংরক্ষণ করা হয়েছে — সংরক্ষিত তালিকায় পাবেন।', en: 'Signature saved — find it in the Saved list.' }));
   }
 
   async function handleSave(): Promise<void> {
@@ -288,12 +338,12 @@ export function PdfSignerTool() {
       setResultBlob(result.blob);
       setDone(
         t({
-          bn: `${result.itemCount}টি স্বাক্ষর/তারিখ বসানো হয়েছে — ${result.pageCount} পাতার ফাইলটি নিচে বিনামূল্যে ডাউনলোড করুন।${result.replacedChars > 0 ? ` তারিখের ${result.replacedChars}টি অক্ষর ? হয়ে গেছে।` : ''}`,
+          bn: `${num(result.itemCount)}টি স্বাক্ষর/তারিখ বসানো হয়েছে — ${num(result.pageCount)} পাতার ফাইলটি নিচে বিনামূল্যে ডাউনলোড করুন।${result.replacedChars > 0 ? ` তারিখের ${num(result.replacedChars)}টি অক্ষর ? হয়ে গেছে।` : ''}`,
           en: `${result.itemCount} signature(s)/date(s) placed — download the ${result.pageCount}-page file free below.${result.replacedChars > 0 ? ` ${result.replacedChars} date character(s) became ?.` : ''}`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'সংরক্ষণ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not save — check the file is a valid PDF.' }));
+      setError(t({ bn: 'সংরক্ষণ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not save — check the file is a valid PDF. Unlock it first if it is password-protected.' }));
     } finally {
       setBusy(false);
     }
@@ -366,6 +416,7 @@ export function PdfSignerTool() {
                   id="pdf-sign-name"
                   type="text"
                   value={typedName}
+                  maxLength={40}
                   onChange={(e) => setTypedName(e.target.value)}
                   placeholder={t({ bn: 'যেমন: Ali Hasan', en: 'e.g. Ali Hasan' })}
                   style={{ width: '100%', maxWidth: 420, minHeight: 44, padding: '6px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 15, boxSizing: 'border-box', background: 'var(--surface)', color: 'var(--heading)', fontFamily: 'inherit' }}
@@ -381,7 +432,7 @@ export function PdfSignerTool() {
                 <input
                   type="file"
                   accept="image/png,image/jpeg,.png,.jpg,.jpeg,.webp"
-                  onChange={(e) => handleUpload(e.target.files)}
+                  onChange={(e) => { const f = e.target.files; e.target.value = ''; handleUpload(f); }}
                   style={{ fontSize: 14 }}
                 />
                 <p style={{ margin: '8px 0 0', fontSize: 13, lineHeight: 1.6, color: 'var(--muted)' }}>
@@ -400,7 +451,7 @@ export function PdfSignerTool() {
                         <img src={s.dataUrl} alt={s.name} style={{ display: 'block', maxWidth: 160, maxHeight: 60, objectFit: 'contain' }} />
                         <p style={{ margin: '8px 0', fontSize: 13 }}>{s.name}</p>
                         <div style={{ display: 'flex', gap: 6 }}>
-                          <button type="button" style={smallButtonStyle} onClick={() => { setStamp({ dataUrl: s.dataUrl, mime: s.mime, width: 320, height: 120 }); setDone(t({ bn: 'স্বাক্ষর তৈরি — এবার পাতায় ক্লিক করে বসান।', en: 'Signature ready — now click the page to place it.' })); }}>
+                          <button type="button" style={smallButtonStyle} onClick={() => { clearResults(); setStamp({ dataUrl: s.dataUrl, mime: s.mime, width: 320, height: 120 }); setDone(t({ bn: 'স্বাক্ষর তৈরি — এবার পাতায় ক্লিক করে বসান।', en: 'Signature ready — now click the page to place it.' })); }}>
                             {t({ bn: 'ব্যবহার করুন', en: 'Use' })}
                           </button>
                           <button type="button" style={{ ...smallButtonStyle, color: '#b3261e', borderColor: '#b3261e' }} onClick={() => setSaved(removeSavedSignature(s.id))}>
@@ -432,10 +483,14 @@ export function PdfSignerTool() {
               pageCount={pageCount}
               mode="sign"
               items={items}
-              onItemsChange={setItems}
+              onItemsChange={(next) => {
+                if (resultBlob) { setResultBlob(null); setDone(null); }
+                setItems(next);
+              }}
               stampImage={stamp}
             />
           </div>
+          <PdfOutputNameField id="pdf-sign-output" value={outputName} onChange={setOutputName} />
           <div style={{ marginTop: 16 }}>
             <button
               type="button"
@@ -459,7 +514,7 @@ export function PdfSignerTool() {
       ) : null}
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'signed'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'signed')), resultBlob)} />
         </div>
       ) : null}
     </section>

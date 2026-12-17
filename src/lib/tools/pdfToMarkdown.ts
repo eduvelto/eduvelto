@@ -19,8 +19,7 @@
 // silent empty file; tables come across as lines, NOT Markdown
 // tables; bold/italic are not detected; links are not converted (bare
 // URLs survive as text, linked text loses its address); headings that
-// are only bold at body size come out as plain paragraphs. 100%
-// in-browser; nothing is uploaded.
+// are only bold at body size come out as plain paragraphs.
 
 import { openPdfForRender } from './pdfRender';
 
@@ -47,11 +46,12 @@ export interface PdfToMarkdownResult {
 
 /** "report.pdf" -> "report.md" (same safe-name rules as the text tool). */
 export function markdownFileName(fileName: string): string {
-  const stem = fileName
+  const stem = (fileName ?? '')
     .split(/[\\/]/)
     .pop()
     ?.replace(/\.pdf$/i, '')
-    .replace(/[\\/:*?"<>|]/g, '_')
+    .replace(/[\u0000-\u001f\u007f]/g, '').replace(/[\\/:*?"<>|]/g, '_')
+    .replace(/[\s.]+$/g, '')
     .trim();
   return `${stem || 'document'}.md`;
 }
@@ -77,6 +77,7 @@ export function fontSizeOf(transform: number[]): number {
 export function detectBodyFontSize(lines: TextLine[]): number {
   const counts = new Map<number, number>();
   for (const line of lines) {
+    if (!Number.isFinite(line.fontSize) || line.fontSize <= 0) continue;
     const size = Math.round(line.fontSize);
     counts.set(size, (counts.get(size) ?? 0) + 1);
   }
@@ -96,6 +97,7 @@ export function detectBodyFontSize(lines: TextLine[]): number {
  * (>= 1.15x), 0 (body text). Pure.
  */
 export function headingLevelOf(fontSize: number, bodySize: number): number {
+  if (!Number.isFinite(fontSize) || !Number.isFinite(bodySize) || fontSize <= 0 || bodySize <= 0) return 0;
   const ratio = fontSize / bodySize;
   if (ratio >= 1.6) return 1;
   if (ratio >= 1.35) return 2;
@@ -104,7 +106,7 @@ export function headingLevelOf(fontSize: number, bodySize: number): number {
 }
 
 const BULLET_PREFIX = /^\s*[•–—\-*·▪‣]\s+/;
-const NUMBERED_PREFIX = /^\s*\d{1,3}[.)]\s+/;
+const NUMBERED_PREFIX = /^\s*[\d\u09e6-\u09ef]{1,3}[.)]\s+/;
 
 /** Classify one line: heading / bullet / numbered / paragraph. Pure. */
 export function classifyLine(
@@ -240,6 +242,15 @@ export async function pdfToMarkdown(
     throw new Error('pdfToMarkdown needs a non-empty PDF file');
   }
   const maxPages = options.maxPages ?? 50;
+  if (!Number.isInteger(maxPages) || maxPages < 1) {
+    throw new Error('pdfToMarkdown maxPages must be a positive whole number');
+  }
+  if (options.headings !== undefined && options.headings !== 'detect' && options.headings !== 'plain') {
+    throw new Error('pdfToMarkdown headings must be "detect" or "plain"');
+  }
+  if (options.pageBreaks !== undefined && options.pageBreaks !== 'continuous' && options.pageBreaks !== 'rules') {
+    throw new Error('pdfToMarkdown pageBreaks must be "continuous" or "rules"');
+  }
   const headings = options.headings ?? 'detect';
   const pageBreaks = options.pageBreaks ?? 'continuous';
   const { doc } = await openPdfForRender(pdf, options.standardFontDataUrl);

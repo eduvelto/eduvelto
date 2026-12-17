@@ -9,8 +9,7 @@
 // pieces: the date format, saved signatures (browser localStorage
 // only — Eduvelto has no account tie for them), and the sign wrapper.
 //
-// Pure except for the lazy pdf-lib import and localStorage. No
-// network, no uploads.
+// Pure except for the lazy pdf-lib import and localStorage.
 
 import {
   applyEditorItemsToPdf,
@@ -49,6 +48,7 @@ function defaultStorage(): SignatureStorage | null {
 
 /** Today's date as stamped next to a signature, e.g. "6 December 2026". */
 export function formatSignatureDate(date: Date): string {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return '';
   return date.toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',
@@ -64,16 +64,30 @@ export function loadSavedSignatures(storage?: SignatureStorage | null): SavedSig
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (s): s is SavedSignature =>
-        typeof s === 'object' &&
-        s !== null &&
-        typeof (s as SavedSignature).dataUrl === 'string' &&
-        typeof (s as SavedSignature).id === 'string',
-    );
+    const seen = new Set<string>();
+    return parsed
+      .filter((s): s is SavedSignature => isValidSavedSignature(s))
+      .filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)))
+      .slice(0, MAX_SAVED_SIGNATURES);
   } catch {
     return [];
   }
+}
+
+/** A saved signature is only trusted when every field is well-formed
+ *  and the image is an inline PNG/JPEG data URL (never a remote or
+ *  script URL smuggled through storage). Pure. */
+export function isValidSavedSignature(s: unknown): s is SavedSignature {
+  if (typeof s !== 'object' || s === null) return false;
+  const v = s as SavedSignature;
+  return (
+    typeof v.id === 'string' && v.id !== '' &&
+    typeof v.name === 'string' &&
+    typeof v.createdAt === 'number' && Number.isFinite(v.createdAt) &&
+    (v.mime === 'image/png' || v.mime === 'image/jpeg') &&
+    typeof v.dataUrl === 'string' &&
+    v.dataUrl.startsWith(`data:${v.mime};base64,`)
+  );
 }
 
 export function saveSignature(
@@ -81,6 +95,7 @@ export function saveSignature(
   storage?: SignatureStorage | null,
 ): SavedSignature[] {
   const store = storage ?? defaultStorage();
+  if (!isValidSavedSignature(signature)) return loadSavedSignatures(store);
   const current = loadSavedSignatures(store).filter((s) => s.id !== signature.id);
   const next = [signature, ...current].slice(0, MAX_SAVED_SIGNATURES);
   try {

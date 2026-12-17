@@ -46,14 +46,22 @@ export interface CsvToPdfOptions {
 }
 
 function truncate(text: string, maxChars: number): string {
-  return text.length > maxChars ? `${text.slice(0, Math.max(maxChars - 1, 0))}…` : text;
+  // Slice by code point so emoji / surrogate pairs are never split.
+  const chars = Array.from(text);
+  return chars.length > maxChars ? `${chars.slice(0, Math.max(maxChars - 1, 0)).join('')}…` : text;
 }
 
 /** Build the PDF bytes for a parsed CSV table. */
 export async function csvTableToPdfBytes(table: CsvTable, opts: CsvToPdfOptions = {}): Promise<Uint8Array> {
-  const { jsPDF } = await import('jspdf');
   const orientation = opts.orientation ?? 'portrait';
+  if (orientation !== 'portrait' && orientation !== 'landscape') {
+    throw new Error('orientation must be "portrait" or "landscape"');
+  }
   const fontSize = opts.fontSize ?? 10;
+  if (!Number.isFinite(fontSize) || fontSize < 6 || fontSize > 24) {
+    throw new Error('fontSize must be a number between 6 and 24');
+  }
+  const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ orientation, unit: 'pt', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -61,7 +69,9 @@ export async function csvTableToPdfBytes(table: CsvTable, opts: CsvToPdfOptions 
   const usableWidth = pageWidth - margin * 2;
   const width = Math.max(table.headers.length, ...table.rows.map((r) => r.length), 0);
   if (width === 0) throw new Error('No data found.');
-  const headers = table.headers.length > 0 ? table.headers : Array.from({ length: width }, (_, i) => `Column ${i + 1}`);
+  // Rows may be wider than the header row — pad the header so every
+  // column has a label instead of crashing on a missing cell.
+  const headers = Array.from({ length: width }, (_, i) => table.headers[i] ?? `Column ${i + 1}`);
   const allRows = table.rows.map((r) => Array.from({ length: width }, (_, i) => r[i] ?? ''));
   // Column widths share the page by longest cell, capped so no column
   // takes more than a third of the width.

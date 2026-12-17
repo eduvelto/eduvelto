@@ -37,8 +37,11 @@ export function detectDpiFileKind(bytes: Uint8Array): DpiFileKind | null {
 }
 
 /** True for JPG/PNG files this tool can read and rewrite DPI on. Pure. */
-export function isSupportedDpiFile(file: Blob): boolean {
-  return file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg';
+export function isSupportedDpiFile(file: Blob & { name?: string }): boolean {
+  if (file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg') return true;
+  // Some pickers hand over an empty MIME type — fall back to the name.
+  if (!file.type && file.name) return /\.(jpe?g|png)$/i.test(file.name.trim());
+  return false;
 }
 
 /** Current DPI from the file bytes, or null when none is written. Pure. */
@@ -62,9 +65,12 @@ export function setDpi(bytes: Uint8Array, dpi: number): Uint8Array {
 }
 
 /** 'photo.jpg' + 300 -> 'photo-300dpi.jpg'. Pure. */
-export function dpiFileName(name: string, dpi: number): string {
-  const clean = name.trim() || 'photo.jpg';
+export function dpiFileName(name: string, dpi: number, customName?: string): string {
+  const valid = validateDpi(dpi);
+  const base = (customName?.trim() ? customName : name) ?? '';
+  const clean = base.split(/[\\/]/).pop()?.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, '_').trim() ?? '';
   const dot = clean.lastIndexOf('.');
-  if (dot <= 0) return `${clean}-${dpi}dpi`;
-  return `${clean.slice(0, dot)}-${dpi}dpi${clean.slice(dot)}`;
+  const stem = (dot >= 0 ? clean.slice(0, dot) : clean).replace(/^[\s.]+|[\s.]+$/g, '') || 'photo';
+  const ext = dot > 0 && /^\.(jpe?g|png)$/i.test(clean.slice(dot)) ? clean.slice(dot).toLowerCase() : '.jpg';
+  return `${stem}-${valid}dpi${ext}`;
 }

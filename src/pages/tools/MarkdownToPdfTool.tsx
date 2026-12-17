@@ -5,7 +5,7 @@
 // the PDF is built by the hybrid text builder (markdownToPdf in the
 // same file): Latin text is real jsPDF text (selectable, searchable),
 // Bangla lines are canvas PNG lines that look right but cannot be
-// selected or copied. 100% in-browser; nothing is uploaded.
+// selected or copied.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -123,6 +123,18 @@ export function MarkdownToPdfTool() {
     setMarkdown(SAMPLE_MARKDOWN);
   }
 
+  function loadMarkdownFile(f: File): void {
+    if (f.size > 5 * 1024 * 1024) {
+      setError(t({ bn: 'ফাইলটি ৫ MB-এর বেশি — ছোট .md ফাইল বাছুন।', en: 'The file is over 5 MB — choose a smaller .md file.' }));
+      return;
+    }
+    void f.text().then((text) => {
+      clearResults();
+      setMarkdown(text);
+      setFileName(f.name.replace(/\.(md|markdown|txt)$/i, ''));
+    }).catch(() => setError(t({ bn: 'ফাইলটি পড়া যায়নি।', en: 'The file could not be read.' })));
+  }
+
   function removeInput(): void {
     setMarkdown('');
     setHtml('');
@@ -168,7 +180,14 @@ export function MarkdownToPdfTool() {
         noteBn="লাতিন লেখা সিলেক্ট করা যায়; বাংলা লাইনগুলো দেখতে ঠিক থাকে কিন্তু সিলেক্ট বা কপি করা যায় না।"
         noteEn="Latin text is selectable; Bangla lines look right but cannot be selected or copied."
         dropZone={
-          <div>
+          <div
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              const f = e.dataTransfer.files?.[0];
+              if (f) loadMarkdownFile(f);
+            }}
+          >
             <textarea
               id="md-pdf-input"
               style={textareaStyle}
@@ -176,6 +195,10 @@ export function MarkdownToPdfTool() {
               onChange={(e) => {
                 clearResults();
                 setMarkdown(e.target.value);
+              }}
+              onPaste={(e) => {
+                const f = e.clipboardData?.files?.[0];
+                if (f) { e.preventDefault(); loadMarkdownFile(f); }
               }}
               placeholder={'# শিরোনাম\n\nএখানে Markdown লিখুন…\n\n- প্রথম পয়েন্ট\n- দ্বিতীয় পয়েন্ট'}
               aria-label={t({ bn: 'Markdown লেখা', en: 'Markdown text' })}
@@ -185,7 +208,7 @@ export function MarkdownToPdfTool() {
                 {t({ bn: 'নমুনা Markdown দিয়ে চেষ্টা করুন', en: 'Try with sample Markdown' })}
               </button>
             </ButtonRow>
-            <p style={noteStyle}>{t({ bn: '.md ফাইল থাকলে যেকোনো এডিটরে খুলে এখানে আটকে দিন — ফাইল সরাসরি নেওয়া হয় না।', en: 'If you have a .md file, open it in any editor and paste it here — files are not taken directly.' })}</p>
+            <p style={noteStyle}>{t({ bn: '.md ফাইল এখানে ছেড়ে দিন বা আটকে দিন, অথবা লেখা সরাসরি লিখুন।', en: 'Drop or paste a .md file here, or type the Markdown directly.' })}</p>
           </div>
         }
         options={
@@ -193,11 +216,11 @@ export function MarkdownToPdfTool() {
             <p style={{ ...optionGroupTitleStyle, marginTop: 0 }}>{t({ bn: 'পাতার আকার', en: 'Page size' })}</p>
             <div role="radiogroup" aria-label={t({ bn: 'পাতার আকার', en: 'Page size' })}>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => setPageSize('a4')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="md-pdf-size" value="a4" checked={pageSize === 'a4'} onChange={() => { setPageSize('a4'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>A4</span>
               </label>
               <label style={optionRowStyle}>
-                <input type="radio" name="md-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => setPageSize('letter')} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
+                <input type="radio" name="md-pdf-size" value="letter" checked={pageSize === 'letter'} onChange={() => { setPageSize('letter'); clearResults(); }} style={{ accentColor: 'var(--tool-primary, #0a3d2c)', marginTop: 5 }} />
                 <span>Letter</span>
               </label>
             </div>
