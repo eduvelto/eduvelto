@@ -6,9 +6,23 @@
 // 30% wants, 20% savings), popularised by Warren & Tyagi in
 // "All Your Worth" (2005).
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const savingsRateCalculatorSpec: GeneratedToolSpec = {
@@ -52,8 +66,8 @@ export const savingsRateCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyIncome: 60000, monthlyExpenses: 45000 }, headline: '25%' },
   compute: (inputs) => {
-    const income = Number(inputs.monthlyIncome);
-    const expenses = Number(inputs.monthlyExpenses);
+    const income = num(inputs.monthlyIncome);
+    const expenses = num(inputs.monthlyExpenses);
     if (!Number.isFinite(income) || !Number.isFinite(expenses)) {
       return {
         ok: false,
@@ -83,8 +97,11 @@ export const savingsRateCalculatorSpec: GeneratedToolSpec = {
     }
     const saved = income - expenses;
     const rate = (saved / income) * 100;
+    // Epsilon: saving exactly 20% can compute as 19.999999999999996
+    // (income 3, expenses 2.4) and must not read "20% / Below target"
+    // (depth21C). Overspending follows the sign of the saving itself.
     const assessment =
-      rate >= 20 ? 'লক্ষ্য পূরণ / On target' : rate >= 0 ? 'লক্ষ্যের নিচে / Below target' : 'অতিরিক্ত খরচ / Overspending';
+      rate >= 20 - 1e-9 ? 'লক্ষ্য পূরণ / On target' : saved >= 0 ? 'লক্ষ্যের নিচে / Below target' : 'অতিরিক্ত খরচ / Overspending';
     return {
       ok: true,
       headline: `${fmt(rate)}%`,

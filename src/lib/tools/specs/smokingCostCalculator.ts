@@ -6,9 +6,23 @@
 // per Jackson, Jarvis & West (2025), an update of Shaw et al.
 // (BMJ, 2000), whose figure was 11 minutes per cigarette.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const smokingCostCalculatorSpec: GeneratedToolSpec = {
@@ -68,9 +82,9 @@ export const smokingCostCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { perDay: 10, price: 12, years: 5, sex: 'male' }, headline: '৳219,000' },
   compute: (inputs) => {
-    const perDay = Number(inputs.perDay);
-    const price = Number(inputs.price);
-    const years = Number(inputs.years);
+    const perDay = num(inputs.perDay);
+    const price = num(inputs.price);
+    const years = num(inputs.years);
     const sex = String(inputs.sex);
     if (!Number.isFinite(perDay) || !Number.isFinite(price) || !Number.isFinite(years)) {
       return {
@@ -122,12 +136,20 @@ export const smokingCostCalculatorSpec: GeneratedToolSpec = {
     const minutesPerCigarette = sex === 'male' ? 17 : 22;
     const minutesLost = totalCigarettes * minutesPerCigarette;
     const daysLost = minutesLost / 1440;
-    if (!Number.isFinite(totalSpent) || !Number.isFinite(totalCigarettes)) {
+    // Guard every displayed figure, not just the headline: with a
+    // ৳0 price the money stayed finite while days lost overflowed
+    // to Infinity (depth21C).
+    if (
+      !Number.isFinite(totalSpent) ||
+      !Number.isFinite(totalCigarettes) ||
+      !Number.isFinite(daysLost) ||
+      !Number.isFinite(perDay * 365 * price)
+    ) {
       return {
         ok: false,
         error: {
-          bn: 'সবগুলো সংখ্যা ঠিকভাবে বসান।',
-          en: 'Enter all the numbers correctly.',
+          bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'The result is too large to show exactly — try smaller numbers.',
         },
       };
     }

@@ -4,9 +4,23 @@
 // = d² / 162.2, with d = bar diameter in mm. Total weight = kg/m ×
 // length in metres × quantity.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const steelWeightCalculatorSpec: GeneratedToolSpec = {
@@ -64,9 +78,9 @@ export const steelWeightCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { diameterMm: '12', lengthM: 12.192, quantity: 1 }, headline: '10.82 kg' },
   compute: (inputs) => {
-    const d = Number(inputs.diameterMm);
-    const length = Number(inputs.lengthM);
-    const qty = Number(inputs.quantity);
+    const d = num(inputs.diameterMm);
+    const length = num(inputs.lengthM);
+    const qty = num(inputs.quantity);
     if (!Number.isFinite(d) || !Number.isFinite(length) || !Number.isFinite(qty)) {
       return {
         ok: false,

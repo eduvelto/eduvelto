@@ -6,9 +6,23 @@
 // 2016–2025 average 4.51). This is a planning estimate — shade, roof
 // angle and panel losses change the real output.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const solarPanelCalculatorSpec: GeneratedToolSpec = {
@@ -59,9 +73,9 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { dailyKwh: 10, sunHours: 4.5, panelWatts: 400 }, headline: '6টি প্যানেল' },
   compute: (inputs) => {
-    const dailyKwh = Number(inputs.dailyKwh);
-    const sunHours = Number(inputs.sunHours);
-    const panelWatts = Number(inputs.panelWatts);
+    const dailyKwh = num(inputs.dailyKwh);
+    const sunHours = num(inputs.sunHours);
+    const panelWatts = num(inputs.panelWatts);
     if (
       ![dailyKwh, sunHours, panelWatts].every((v) => Number.isFinite(v) && v > 0) || sunHours > 24
     ) {
@@ -74,9 +88,13 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const kwNeeded = dailyKwh / sunHours;
-    const panels = Math.ceil((kwNeeded * 1000) / panelWatts);
-    const totalKw = (panels * panelWatts) / 1000;
-    if (!Number.isFinite(panels) || !Number.isFinite(totalKw)) {
+    // Relative-epsilon ceil (depth21C): an exact fit such as
+    // 2.7 kWh ÷ 4.5 h with 300 W panels computes as
+    // 2.0000000000000004 and used to demand a third panel.
+    // (1000 / panelWatts) also avoids overflow at huge wattages.
+    const panels = Math.ceil(kwNeeded * (1000 / panelWatts) * (1 - 1e-12));
+    const totalKw = (panels / 1000) * panelWatts; // order avoids overflow at huge wattages
+    if (!Number.isFinite(kwNeeded) || !Number.isFinite(panels) || !Number.isFinite(totalKw)) {
       return {
         ok: false,
         error: {
