@@ -49,8 +49,8 @@ export function lineTotal(item: InvoiceItem): number {
  * tax 5% = 80; grand total = 1680.
  */
 export function calculateInvoice(input: InvoiceInput): InvoiceResult {
-  if (!Number.isFinite(input.taxPercent) || input.taxPercent < 0) {
-    throw new Error(`taxPercent must be a finite number >= 0, got ${input.taxPercent}`);
+  if (!Number.isFinite(input.taxPercent) || input.taxPercent < 0 || input.taxPercent > 100) {
+    throw new Error(`taxPercent must be between 0 and 100, got ${input.taxPercent}`);
   }
   if (!Array.isArray(input.items)) {
     throw new Error('items must be an array');
@@ -66,5 +66,9 @@ export function calculateInvoice(input: InvoiceInput): InvoiceResult {
   });
   const subtotal = roundMoney(lineTotals.reduce((sum, v) => sum + v, 0));
   const tax = roundMoney((subtotal * input.taxPercent) / 100);
-  return { subtotal, tax, grandTotal: roundMoney(subtotal + tax), lineTotals };
+  const grandTotal = roundMoney(subtotal + tax);
+  if (![subtotal, tax, grandTotal, ...lineTotals].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
+  return { subtotal, tax, grandTotal, lineTotals };
 }

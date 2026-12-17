@@ -19,6 +19,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { calculateBudget } from '../../lib/tools/budgetPlanner';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -179,9 +180,8 @@ function presetChipStyle(active: boolean): CSSProperties {
 }
 
 function parseAmount(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits + thousand separators; rejects hex/Infinity text.
+  return parseLocalizedNumber(raw);
 }
 
 function fmtMoney(n: number): string {
@@ -305,9 +305,7 @@ export function BudgetPlannerTool() {
           <input
             id="budget-income"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={income}
             onChange={(e) => setIncome(e.target.value)}
@@ -321,9 +319,7 @@ export function BudgetPlannerTool() {
           <input
             id="budget-housing"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={housing}
             onChange={(e) => setHousing(e.target.value)}
@@ -337,9 +333,7 @@ export function BudgetPlannerTool() {
           <input
             id="budget-food"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={food}
             onChange={(e) => setFood(e.target.value)}
@@ -353,9 +347,7 @@ export function BudgetPlannerTool() {
           <input
             id="budget-transport"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={transport}
             onChange={(e) => setTransport(e.target.value)}
@@ -369,9 +361,7 @@ export function BudgetPlannerTool() {
           <input
             id="budget-utilities"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={utilities}
             onChange={(e) => setUtilities(e.target.value)}
@@ -385,9 +375,7 @@ export function BudgetPlannerTool() {
           <input
             id="budget-other"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={other}
             onChange={(e) => setOther(e.target.value)}
@@ -504,16 +492,28 @@ export function BudgetPlannerTool() {
               </li>
             ))}
           </ul>
-          <p style={formulaStyle}>
-            {t({
-              bn: `সূত্র: মোট খরচ = ৳${fmtMoney(result.totalExpenses)}; হাতে থাকবে = ৳${fmtMoney(incomeV)} − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}; সঞ্চয়ের হার = ৳${fmtMoney(result.remaining)} ÷ ৳${fmtMoney(incomeV)} × ১০০ = ${result.savingsRate}%।`,
-              en: `Formula: total expenses = ৳${fmtMoney(result.totalExpenses)}; remaining = ৳${fmtMoney(incomeV)} − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}; savings rate = ৳${fmtMoney(result.remaining)} ÷ ৳${fmtMoney(incomeV)} × 100 = ${result.savingsRate}%.`,
-            })}
+            <p style={formulaStyle}>
+              {incomeV > 0
+                ? t({
+                    bn: `সূত্র: মোট খরচ = ৳${fmtMoney(result.totalExpenses)}; হাতে থাকবে = ৳${fmtMoney(incomeV)} − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}; সঞ্চয়ের হার = ৳${fmtMoney(result.remaining)} ÷ ৳${fmtMoney(incomeV)} × ১০০ = ${result.savingsRate}%।`,
+                  en: `Formula: total expenses = ৳${fmtMoney(result.totalExpenses)}; remaining = ৳${fmtMoney(incomeV)} − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}; savings rate = ৳${fmtMoney(result.remaining)} ÷ ৳${fmtMoney(incomeV)} × 100 = ${result.savingsRate}%.`,
+                  })
+                : t({
+                    bn: `সূত্র: মোট খরচ = ৳${fmtMoney(result.totalExpenses)}; হাতে থাকবে = ৳০ − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}। আয় ০ হলে সঞ্চয়ের হার বের করা যায় না, তাই ০% দেখানো হয়।`,
+                  en: `Formula: total expenses = ৳${fmtMoney(result.totalExpenses)}; remaining = ৳0 − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}. With no income the savings rate cannot be worked out, so it shows 0%.`,
+                })}
           </p>
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
           {t({ bn: 'সঠিক মান দিন — কোনো পরিমাণ ঋণাত্মক হতে পারবে না।', en: 'Enter valid values — no amount can be negative.' })}
+        </p>
+      ) : ready ? (
+        <p style={errorStyle} role="alert">
+          {t({
+            bn: 'অঙ্কটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট মান দিয়ে চেষ্টা করুন।',
+            en: 'That amount is too large to show exactly — try smaller values.',
+          })}
         </p>
       ) : anyFilled ? (
         <p style={errorStyle} role="alert">

@@ -78,11 +78,24 @@ export function BreakEvenTool() {
 
   const targetUnits =
     result && result.possible && targetV !== null && targetV >= 0 && !invalid
-      ? unitsForTargetProfit(
-          { fixedCosts: fixedV as number, variableCostPerUnit: variableV as number, sellingPricePerUnit: priceV as number },
-          targetV,
-        )
+      ? (() => {
+          try {
+            return unitsForTargetProfit(
+              { fixedCosts: fixedV as number, variableCostPerUnit: variableV as number, sellingPricePerUnit: priceV as number },
+              targetV,
+            );
+          } catch {
+            return null;
+          }
+        })()
       : null;
+  // A margin below one paisa rounds to ৳0 at 2 decimals while the
+  // unit count comes from the raw margin — show more precision then.
+  const rawMargin = priceV !== null && variableV !== null ? priceV - variableV : 0;
+  const fmtMargin = (n: number): string =>
+    Math.abs(rawMargin) > 0 && Math.abs(rawMargin) < 0.01
+      ? rawMargin.toLocaleString('en-IN', { maximumFractionDigits: 6 })
+      : fmtMoney(n);
 
   const profitResult =
     result && unitsV !== null && Number.isInteger(unitsV) && unitsV >= 0 && !invalid
@@ -108,8 +121,8 @@ export function BreakEvenTool() {
 
   const summary = result?.possible
     ? t({
-        bn: `ব্রেক-ইভেন (আনুমানিক): স্থায়ী খরচ ৳${fmtMoney(fixedV as number)}, প্রতি ইউনিট খরচ ৳${fmtMoney(variableV as number)}, বিক্রির দাম ৳${fmtMoney(priceV as number)} — লাভ শুরু হবে ${result.breakEvenUnits} ইউনিট বিক্রির পর (আয় ৳${fmtMoney(result.breakEvenRevenue as number)})। প্রতি ইউনিটে লাভের অংশ ৳${fmtMoney(result.contributionMarginPerUnit)}।`,
-        en: `Break-even (estimate): fixed costs ৳${fmtMoney(fixedV as number)}, variable cost ৳${fmtMoney(variableV as number)}/unit, selling price ৳${fmtMoney(priceV as number)} — profit starts after ${result.breakEvenUnits} units (revenue ৳${fmtMoney(result.breakEvenRevenue as number)}). Contribution per unit ৳${fmtMoney(result.contributionMarginPerUnit)}.`,
+        bn: `ব্রেক-ইভেন (আনুমানিক): স্থায়ী খরচ ৳${fmtMoney(fixedV as number)}, প্রতি ইউনিট খরচ ৳${fmtMoney(variableV as number)}, বিক্রির দাম ৳${fmtMoney(priceV as number)} — লাভ শুরু হবে ${result.breakEvenUnits} ইউনিট বিক্রির পর (আয় ৳${fmtMoney(result.breakEvenRevenue as number)})। প্রতি ইউনিটে লাভের অংশ ৳${fmtMargin(result.contributionMarginPerUnit)}।`,
+        en: `Break-even (estimate): fixed costs ৳${fmtMoney(fixedV as number)}, variable cost ৳${fmtMoney(variableV as number)}/unit, selling price ৳${fmtMoney(priceV as number)} — profit starts after ${result.breakEvenUnits} units (revenue ৳${fmtMoney(result.breakEvenRevenue as number)}). Contribution per unit ৳${fmtMargin(result.contributionMarginPerUnit)}.`,
       })
     : null;
 
@@ -132,9 +145,7 @@ export function BreakEvenTool() {
           <input
             id="breakeven-fixed"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={fixedCosts}
             onChange={(e) => setFixedCosts(e.target.value)}
@@ -148,9 +159,7 @@ export function BreakEvenTool() {
           <input
             id="breakeven-variable"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={variableCost}
             onChange={(e) => setVariableCost(e.target.value)}
@@ -164,9 +173,7 @@ export function BreakEvenTool() {
           <input
             id="breakeven-price"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={sellingPrice}
             onChange={(e) => setSellingPrice(e.target.value)}
@@ -182,9 +189,7 @@ export function BreakEvenTool() {
           <input
             id="breakeven-target"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={targetProfit}
             onChange={(e) => setTargetProfit(e.target.value)}
@@ -198,9 +203,7 @@ export function BreakEvenTool() {
           <input
             id="breakeven-units"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="1"
+            type="text"
             inputMode="numeric"
             value={units}
             onChange={(e) => setUnits(e.target.value)}
@@ -263,7 +266,7 @@ export function BreakEvenTool() {
             <div style={tileGridStyle}>
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'প্রতি ইউনিটে লাভের অংশ', en: 'Contribution per unit' })}</p>
-                <p style={tileValueStyle}>৳{fmtMoney(result.contributionMarginPerUnit)}</p>
+                <p style={tileValueStyle}>৳{fmtMargin(result.contributionMarginPerUnit)}</p>
               </div>
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'মার্জিনের হার', en: 'Contribution margin ratio' })}</p>
@@ -276,8 +279,8 @@ export function BreakEvenTool() {
             </div>
             <p style={formulaStyle}>
               {t({
-                bn: `সূত্র: প্রতি ইউনিটে লাভের অংশ = ৳${fmtMoney(priceV as number)} − ৳${fmtMoney(variableV as number)} = ৳${fmtMoney(result.contributionMarginPerUnit)}; ব্রেক-ইভেন ইউনিট = ৳${fmtMoney(fixedV as number)} ÷ ৳${fmtMoney(result.contributionMarginPerUnit)} = ${result.breakEvenUnits} (ভগ্নাংশ উপরে তোলা হয়েছে); আয় = ${result.breakEvenUnits} × ৳${fmtMoney(priceV as number)} = ৳${fmtMoney(result.breakEvenRevenue as number)}।`,
-                en: `Formula: contribution per unit = ৳${fmtMoney(priceV as number)} − ৳${fmtMoney(variableV as number)} = ৳${fmtMoney(result.contributionMarginPerUnit)}; break-even units = ৳${fmtMoney(fixedV as number)} ÷ ৳${fmtMoney(result.contributionMarginPerUnit)} = ${result.breakEvenUnits} (rounded up); revenue = ${result.breakEvenUnits} × ৳${fmtMoney(priceV as number)} = ৳${fmtMoney(result.breakEvenRevenue as number)}.`,
+                bn: `সূত্র: প্রতি ইউনিটে লাভের অংশ = ৳${fmtMoney(priceV as number)} − ৳${fmtMoney(variableV as number)} = ৳${fmtMargin(result.contributionMarginPerUnit)}; ব্রেক-ইভেন ইউনিট = ৳${fmtMoney(fixedV as number)} ÷ ৳${fmtMargin(result.contributionMarginPerUnit)} = ${result.breakEvenUnits} (ভগ্নাংশ উপরে তোলা হয়েছে); আয় = ${result.breakEvenUnits} × ৳${fmtMoney(priceV as number)} = ৳${fmtMoney(result.breakEvenRevenue as number)}।`,
+                en: `Formula: contribution per unit = ৳${fmtMoney(priceV as number)} − ৳${fmtMoney(variableV as number)} = ৳${fmtMargin(result.contributionMarginPerUnit)}; break-even units = ৳${fmtMoney(fixedV as number)} ÷ ৳${fmtMargin(result.contributionMarginPerUnit)} = ${result.breakEvenUnits} (rounded up); revenue = ${result.breakEvenUnits} × ৳${fmtMoney(priceV as number)} = ৳${fmtMoney(result.breakEvenRevenue as number)}.`,
               })}
             </p>
             <SummaryDownload filename="break-even-summary.txt" text={summary} durationSeconds={15} />
@@ -291,8 +294,8 @@ export function BreakEvenTool() {
             </p>
             <p style={{ margin: 0, fontSize: 15 }}>
               {t({
-                bn: `বিক্রির দাম ৳${fmtMoney(priceV as number)} প্রতি ইউনিটের খরচ ৳${fmtMoney(variableV as number)}-এর সমান বা কম — প্রতি ইউনিট বিক্রিতে লাভের অংশ ৳${fmtMoney(result.contributionMarginPerUnit)}। দাম বাড়ান বা খরচ কমান।`,
-                en: `The selling price of ৳${fmtMoney(priceV as number)} is at or below the variable cost of ৳${fmtMoney(variableV as number)} — contribution per unit is ৳${fmtMoney(result.contributionMarginPerUnit)}. Raise the price or lower the cost.`,
+                bn: `বিক্রির দাম ৳${fmtMoney(priceV as number)} প্রতি ইউনিটের খরচ ৳${fmtMoney(variableV as number)}-এর সমান বা কম — প্রতি ইউনিট বিক্রিতে লাভের অংশ ৳${fmtMargin(result.contributionMarginPerUnit)}। দাম বাড়ান বা খরচ কমান।`,
+                en: `The selling price of ৳${fmtMoney(priceV as number)} is at or below the variable cost of ৳${fmtMoney(variableV as number)} — contribution per unit is ৳${fmtMargin(result.contributionMarginPerUnit)}. Raise the price or lower the cost.`,
               })}
             </p>
           </div>
@@ -300,6 +303,13 @@ export function BreakEvenTool() {
       ) : invalid ? (
         <p style={errorStyle} role="alert">
           {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, ইউনিট পূর্ণসংখ্যা হতে হবে।', en: 'Enter valid values — no value can be negative, and units must be a whole number.' })}
+        </p>
+      ) : ready ? (
+        <p style={errorStyle} role="alert">
+          {t({
+            bn: 'অঙ্কটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট মান দিয়ে চেষ্টা করুন।',
+            en: 'That amount is too large to show exactly — try smaller values.',
+          })}
         </p>
       ) : null}
     </section>

@@ -101,6 +101,9 @@ export function calculateBreakEven(input: BreakEvenInput): BreakEvenResult {
     };
   }
   const units = Math.ceil(input.fixedCosts / rawMargin);
+  if (!Number.isFinite(units) || !Number.isFinite(units * input.sellingPricePerUnit)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     possible: true,
     contributionMarginPerUnit: margin,
@@ -124,7 +127,9 @@ export function unitsForTargetProfit(input: BreakEvenInput, targetProfit: number
   }
   const margin = input.sellingPricePerUnit - input.variableCostPerUnit;
   if (margin <= 0) return null;
-  return Math.ceil((input.fixedCosts + targetProfit) / margin);
+  const units = Math.ceil((input.fixedCosts + targetProfit) / margin);
+  if (!Number.isFinite(units)) throw new Error('result is too large to show exactly');
+  return units;
 }
 
 /**
@@ -140,5 +145,9 @@ export function profitAtUnits(input: ProfitAtUnitsInput): ProfitAtUnitsResult {
   }
   const revenue = roundMoney(input.units * input.sellingPricePerUnit);
   const totalCost = roundMoney(input.fixedCosts + input.units * input.variableCostPerUnit);
-  return { revenue, totalCost, profit: roundMoney(revenue - totalCost) };
+  const profit = roundMoney(revenue - totalCost);
+  if (![revenue, totalCost, profit].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
+  return { revenue, totalCost, profit };
 }

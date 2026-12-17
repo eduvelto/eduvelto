@@ -19,6 +19,7 @@ import {
   type CashOutMethod,
   type CashOutProvider,
 } from '../../lib/tools/bkashNagad';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -170,9 +171,8 @@ const rateInputStyle: CSSProperties = {
 };
 
 function parseAmount(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits + thousand separators; rejects hex/Infinity text.
+  return parseLocalizedNumber(raw);
 }
 
 function fmtMoney(n: number): string {
@@ -212,12 +212,12 @@ export function BkashNagadTool() {
   const targetV = parseAmount(targetInHand);
   const invalid =
     (amountV !== null && amountV < 0) ||
-    (rateV !== null && rateV < 0) ||
+    (rateV !== null && (rateV < 0 || rateV > 100)) ||
     (targetV !== null && targetV < 0) ||
     (amount.trim() !== '' && amountV === null) ||
     (rate.trim() !== '' && rateV === null) ||
     (targetInHand.trim() !== '' && targetV === null);
-  const ready = amountV !== null && amountV >= 0 && rateV !== null && rateV >= 0;
+  const ready = !invalid && amountV !== null && amountV >= 0 && rateV !== null && rateV >= 0;
 
   const result = useMemo(() => {
     if (!ready) return null;
@@ -229,13 +229,15 @@ export function BkashNagadTool() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, amountV, rateV]);
 
-  // Reverse mode: to receive `target` in hand, how much must be sent?
-  // send = target / (1 - rate/100); charge = send - target.
+  // Reverse mode: to receive `target` in hand, how much balance is
+  // needed? Same model as the forward calculation — the charge is
+  // added on top of the cash received: charge = target x rate / 100,
+  // balance needed = target + charge.
   const reverse =
-    targetV !== null && targetV >= 0 && rateV !== null && rateV >= 0 && rateV < 100
+    targetV !== null && targetV >= 0 && rateV !== null && rateV >= 0 && rateV <= 100 && !invalid
       ? {
-          send: targetV / (1 - rateV / 100),
-          charge: targetV / (1 - rateV / 100) - targetV,
+          send: targetV + (targetV * rateV) / 100,
+          charge: (targetV * rateV) / 100,
         }
       : null;
 
@@ -249,6 +251,25 @@ export function BkashNagadTool() {
     } catch {
       setCopied('');
     }
+  }
+
+  // Example starting rates per provider/method, taken from the
+  // comparison table below (labelled example-only there). Combos
+  // with no table entry keep the rate the user typed.
+  const EXAMPLE_RATES: Record<string, string> = {
+    'bkash-agent': '1.85',
+    'bkash-app': '1.49',
+    'nagad-app': '1.299',
+  };
+  function chooseProvider(next: CashOutProvider): void {
+    setProvider(next);
+    const example = EXAMPLE_RATES[`${next}-${method}`];
+    if (example) setRate(example);
+  }
+  function chooseMethod(next: CashOutMethod): void {
+    setMethod(next);
+    const example = EXAMPLE_RATES[`${provider}-${next}`];
+    if (example) setRate(example);
   }
 
   function loadExample(): void {
@@ -279,9 +300,7 @@ export function BkashNagadTool() {
           <input
             id="bkash-nagad-amount"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
@@ -296,7 +315,7 @@ export function BkashNagadTool() {
             id="bkash-nagad-provider"
             style={inputStyle}
             value={provider}
-            onChange={(e) => setProvider(e.target.value as CashOutProvider)}
+            onChange={(e) => chooseProvider(e.target.value as CashOutProvider)}
           >
             <option value="bkash">{t({ bn: 'বিকাশ', en: 'bKash' })}</option>
             <option value="nagad">{t({ bn: 'নগদ', en: 'Nagad' })}</option>
@@ -310,7 +329,7 @@ export function BkashNagadTool() {
             id="bkash-nagad-method"
             style={inputStyle}
             value={method}
-            onChange={(e) => setMethod(e.target.value as CashOutMethod)}
+            onChange={(e) => chooseMethod(e.target.value as CashOutMethod)}
           >
             <option value="agent">{t({ bn: 'এজেন্ট', en: 'Agent' })}</option>
             <option value="personal">{t({ bn: 'পার্সোনাল নম্বর', en: 'Personal number' })}</option>
@@ -324,9 +343,7 @@ export function BkashNagadTool() {
           <input
             id="bkash-nagad-rate"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={rate}
             onChange={(e) => setRate(e.target.value)}
@@ -341,9 +358,7 @@ export function BkashNagadTool() {
           <input
             id="bkash-nagad-reverse"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={targetInHand}
             onChange={(e) => setTargetInHand(e.target.value)}
@@ -360,8 +375,8 @@ export function BkashNagadTool() {
         <div style={{ ...resultStyle, background: 'var(--amber-soft)' }}>
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
-              bn: `হাতে ৳${fmtMoney(targetV)} পেতে পাঠাতে হবে ৳${fmtMoney(reverse.send)} (চার্জ ৳${fmtMoney(reverse.charge)} সহ)।`,
-              en: `To receive ৳${fmtMoney(targetV)} in hand, send ৳${fmtMoney(reverse.send)} (including ৳${fmtMoney(reverse.charge)} charge).`,
+              bn: `হাতে ৳${fmtMoney(targetV)} পেতে ব্যালেন্সে লাগবে ৳${fmtMoney(reverse.send)} (চার্জ ৳${fmtMoney(reverse.charge)} সহ)।`,
+              en: `To receive ৳${fmtMoney(targetV)} in hand, you need ৳${fmtMoney(reverse.send)} in your balance (including ৳${fmtMoney(reverse.charge)} charge).`,
             })}
           </p>
         </div>
@@ -437,9 +452,7 @@ export function BkashNagadTool() {
                     <td style={cellStyle}>
                       <input
                         style={rateInputStyle}
-                        type="number"
-                        min="0"
-                        step="0.01"
+                        type="text"
                         inputMode="decimal"
                         aria-label={t({ bn: `${c.bn} হার`, en: `${c.en} rate` })}
                         value={compareRates[c.key] ?? ''}
@@ -463,7 +476,7 @@ export function BkashNagadTool() {
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না।', en: 'Enter valid values — no value can be negative.' })}
+          {t({ bn: 'সঠিক মান দিন — কোনো মান ঋণাত্মক হতে পারবে না, হার ০–১০০% হতে হবে।', en: 'Enter valid values — no value can be negative, and the rate must be 0–100%.' })}
         </p>
       ) : null}
     </section>

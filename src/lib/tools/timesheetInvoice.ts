@@ -83,7 +83,17 @@ export function parseTimeEntries(text: string): TimeEntry[] {
   text.split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (line === '') return;
-    const parts = line.split('|').map((p) => p.trim());
+    // Description may itself contain "|" — only the first two split.
+    const firstPipe = line.indexOf('|');
+    const secondPipe = firstPipe === -1 ? -1 : line.indexOf('|', firstPipe + 1);
+    const parts =
+      secondPipe === -1
+        ? []
+        : [
+            line.slice(0, firstPipe).trim(),
+            line.slice(firstPipe + 1, secondPipe).trim(),
+            line.slice(secondPipe + 1).trim(),
+          ];
     if (parts.length !== 3 || parts[0] === '' || parts[2] === '') {
       throw new Error(`Line ${i + 1}: write "date | hours | description".`);
     }
@@ -113,6 +123,9 @@ export function calculateTimesheetInvoice(input: TimesheetInvoiceInput): Timeshe
   const subtotal = roundMoney(lineAmounts.reduce((a, b) => a + b, 0));
   const tax = roundMoney((subtotal * input.taxPercent) / 100);
   const total = roundMoney(subtotal + tax);
+  if (![totalHours, subtotal, tax, total].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
   const replaced = new Set<string>();
   [input.businessName, input.businessLines, input.clientName, input.clientLines, ...entries.map((e) => e.description)].forEach(
     (text) => sanitizePdfText(text).replaced.forEach((c) => replaced.add(c)),

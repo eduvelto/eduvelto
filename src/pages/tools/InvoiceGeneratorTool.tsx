@@ -15,9 +15,10 @@
 // PDF split were skipped — they need a product decision and a
 // rework of the finished PDF flow (noted in the batch report).
 
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { calculateInvoice, lineTotal, type InvoiceItem } from '../../lib/tools/invoice';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import RewardedAdButton from '../../components/RewardedAdButton';
 
 const inputStyle: CSSProperties = {
@@ -186,9 +187,8 @@ const totalRowStyle: CSSProperties = {
 };
 
 function parseAmount(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits + thousand separators; rejects hex/Infinity text.
+  return parseLocalizedNumber(raw);
 }
 
 function fmtMoney(n: number): string {
@@ -227,7 +227,12 @@ function takaInWords(amount: number): string {
   const lakh = Math.floor((whole % 10000000) / 100000);
   const thousand = Math.floor((whole % 100000) / 1000);
   const rest = whole % 1000;
-  if (crore > 0) parts.push(`${underThousand(crore)} crore`);
+  // The crore count itself can exceed 999 (e.g. 12,345 crore) — spell
+  // it with the same lakh/thousand grouping instead of underThousand.
+  if (crore > 0) {
+    const croreWords = takaInWords(crore).replace(/ taka only$/, '');
+    parts.push(`${croreWords.charAt(0).toLowerCase() + croreWords.slice(1)} crore`);
+  }
   if (lakh > 0) parts.push(`${underThousand(lakh)} lakh`);
   if (thousand > 0) parts.push(`${underThousand(thousand)} thousand`);
   if (rest > 0) parts.push(underThousand(rest));
@@ -265,7 +270,7 @@ export function InvoiceGeneratorTool() {
     return { description: row.description, quantity: qty, unitPrice: price };
   });
   const invalid =
-    (taxV !== null && taxV < 0) ||
+    (taxV !== null && (taxV < 0 || taxV > 100)) ||
     (taxPercent.trim() !== '' && taxV === null) ||
     parsedItems.some(
       (item, i) =>
@@ -273,7 +278,7 @@ export function InvoiceGeneratorTool() {
     ) ||
     parsedItems.some((item) => item !== null && (item.quantity < 0 || item.unitPrice < 0));
   const filledItems = parsedItems.filter((item): item is InvoiceItem => item !== null);
-  const ready = taxV !== null && taxV >= 0 && filledItems.length > 0;
+  const ready = !invalid && taxV !== null && taxV >= 0 && filledItems.length > 0;
 
   const result = useMemo(() => {
     if (!ready) return null;
@@ -284,6 +289,13 @@ export function InvoiceGeneratorTool() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, taxV, JSON.stringify(filledItems)]);
+
+  // A created PDF must never outlive an edit — otherwise the
+  // download button silently serves the old invoice.
+  useEffect(() => {
+    setInvoiceBlob(null);
+    setPdfError('');
+  }, [businessName, clientName, items, taxPercent]);
 
   function setItem(index: number, patch: Partial<ItemRow>): void {
     setItems((prev) => prev.map((row, i) => (i === index ? { ...row, ...patch } : row)));
@@ -409,9 +421,7 @@ export function InvoiceGeneratorTool() {
           <input
             id="invoice-tax"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={taxPercent}
             onChange={(e) => setTaxPercent(e.target.value)}
@@ -441,9 +451,7 @@ export function InvoiceGeneratorTool() {
               <input
                 id={`invoice-item-qty-${i}`}
                 style={inputStyle}
-                type="number"
-                min="0"
-                step="0.01"
+                type="text"
                 inputMode="decimal"
                 value={row.qty}
                 onChange={(e) => setItem(i, { qty: e.target.value })}
@@ -456,9 +464,7 @@ export function InvoiceGeneratorTool() {
               <input
                 id={`invoice-item-price-${i}`}
                 style={inputStyle}
-                type="number"
-                min="0"
-                step="0.01"
+                type="text"
                 inputMode="decimal"
                 value={row.price}
                 onChange={(e) => setItem(i, { price: e.target.value })}
@@ -573,8 +579,15 @@ export function InvoiceGeneratorTool() {
       ) : invalid ? (
         <p style={errorStyle} role="alert">
           {t({
-            bn: 'সঠিক মান দিন — পরিমাণ, দাম ও করের হার ঋণাত্মক হতে পারবে না।',
-            en: 'Enter valid values — quantity, price and tax rate cannot be negative.',
+            bn: 'সঠিক মান দিন — পরিমাণ ও দাম ঋণাত্মক হতে পারবে না, করের হার ০–১০০% হতে হবে।',
+            en: 'Enter valid values — quantity and price cannot be negative, and the tax rate must be 0–100%.',
+          })}
+        </p>
+      ) : ready ? (
+        <p style={errorStyle} role="alert">
+          {t({
+            bn: 'অঙ্কটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট মান দিয়ে চেষ্টা করুন।',
+            en: 'That amount is too large to show exactly — try smaller values.',
           })}
         </p>
       ) : (

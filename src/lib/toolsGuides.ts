@@ -607,15 +607,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `এই টুলটি এজেন্টের মাধ্যমে বিকাশ বা নগদ অ্যাকাউন্ট থেকে নগদ টাকা তুলতে কত চার্জ লাগবে তা বের করে দেয়। চার্জের হার বদলাতে পারে, তাই টুলটি কোনো হার নির্দিষ্ট করে রাখে না — আপনি বর্তমান হারটি নিজে লিখবেন।`,
       howTo: [
         `টাকার পরিমাণের ঘরে কত টাকা তুলতে চান তা লিখুন।`,
-        `বিকাশ বা নগদ বেছে নিন, আর পদ্ধতি থেকে এজেন্ট, পার্সোনাল নম্বর বা অ্যাপ বেছে নিন।`,
+        `বিকাশ বা নগদ ও পদ্ধতি বেছে নিন — কয়েকটিতে উদাহরণ হার বসে, বদলে নিন।`,
         `চার্জের হারের ঘরে অ্যাপে দেখা বর্তমান হারটি লিখুন।`,
         `ফলাফলে চার্জ, মোট খরচ ও হাতে কত পাবেন তা দেখুন।`,
       ],
       formula: `সূত্র: চার্জ = টাকার পরিমাণ × হার ÷ ১০০; মোট খরচ = টাকার পরিমাণ + চার্জ।`,
-      example: `উদাহরণ: ৫,০০০ টাকা ক্যাশ আউট করতে চান, হার ১.৫%। চার্জ = ৫,০০০ × ১.৫ ÷ ১০০ = ৭৫ টাকা; মোট মূল্য ৫,০৭৫ টাকা। চার্জ টাকা থেকে কাটা হলে হাতে পাবেন ৪,৯২৫ টাকা। একই হারে ২০,০০০ টাকা তুললে চার্জ ৩০০ টাকা।`,
+      example: `উদাহরণ: ৫,০০০ টাকা ক্যাশ আউট করতে চান, হার ১.৫%। চার্জ = ৫,০০০ × ১.৫ ÷ ১০০ = ৭৫ টাকা; হাতে পাবেন ৫,০০০ টাকা, ব্যালেন্স থেকে কাটবে মোট ৫,০৭৫ টাকা। একই হারে ২০,০০০ টাকা তুললে চার্জ ৩০০ টাকা।`,
       faq: [
         { q: `হারটি কোথা থেকে জানব?`, a: `অ্যাপে বা এজেন্ট পয়েন্টে দেখা বর্তমান হারটি লিখুন; হার বদলাতে পারে, তাই আগে যাচাই করে নিন।` },
-        { q: `হাতে ১০,০০০ টাকা পেতে কত তুলতে হবে?`, a: `উল্টো ঘরে হাতে কত চান তা লিখুন। ১.৫% হারে ১০,০০০ টাকা পেতে তুলতে হবে প্রায় ১০,১৫২ টাকা, চার্জ প্রায় ১৫২ টাকা।` },
+        { q: `হাতে ১০,০০০ টাকা পেতে কত ব্যালেন্স লাগবে?`, a: `উল্টো ঘরে হাতে কত চান তা লিখুন। ১.৫% হারে চার্জ ১৫০ টাকা, তাই ব্যালেন্সে লাগবে ১০,১৫০ টাকা।` },
         { q: `সেন্ড মানি আর ক্যাশ আউট কি একই?`, a: `না, দুটি আলাদা লেনদেন, চার্জও আলাদা হতে পারে। আপনি যে লেনদেন করছেন তার হারটিই লিখুন।` },
         { q: `সরাসরি দিলে কি খরচ কম হয়?`, a: `অনেক সময় সরাসরি অ্যাকাউন্ট থেকে দিলে খরচ কম হয়, তাই দুটি উপায়ের চার্জ তুলনা করে নিন।` },
       ],
@@ -625,15 +625,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `This tool works out the charge for withdrawing cash from a bKash or Nagad account through an agent. The charge rate can change, so the tool never fixes a rate — you enter the current rate yourself.`,
       howTo: [
         `Enter the amount you want to withdraw.`,
-        `Choose bKash or Nagad and the method: agent, personal number or app.`,
+        `Choose bKash or Nagad and the method — some fill an example rate; edit it.`,
         `Enter the current rate from the app or agent point.`,
         `Read the charge, total cost and cash in hand.`,
       ],
       formula: `Formula: charge = amount × rate ÷ 100; total cost = amount + charge.`,
-      example: `Example: you cash out 5,000 taka at a rate of 1.5%. Charge = 5,000 × 1.5 ÷ 100 = 75 taka; total value 5,075 taka. If the charge is taken from the amount, you receive 4,925 taka.`,
+      example: `Example: you cash out 5,000 taka at a rate of 1.5%. Charge = 5,000 × 1.5 ÷ 100 = 75 taka; you receive 5,000 taka in hand and 5,075 taka leaves your balance in total.`,
       faq: [
         { q: `Where do I find the current rate?`, a: `Use the rate shown in the app or at the agent point, and check it before you calculate.` },
-        { q: `How much must I withdraw to receive 10,000 taka in hand?`, a: `Enter the cash you want in hand in the reverse box. At 1.5%, 10,000 taka in hand needs about 10,152 taka, a charge of about 152 taka.` },
+        { q: `How much balance do I need to receive 10,000 taka in hand?`, a: `Enter the cash you want in hand in the reverse box. At 1.5% the charge is 150 taka, so you need 10,150 taka in your balance.` },
         { q: `Is send money the same as cash out?`, a: `No. They are different transactions with different charges, so enter the rate for the one you are doing.` },
         { q: `Is paying directly cheaper than withdrawing cash first?`, a: `Often yes. Compare the cash out charge with paying directly from your account where the shop accepts it.` },
       ],
@@ -3859,7 +3859,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `এই টুল দিয়ে পণ্য বা সেবার ইনভয়েস (বিল) বানানো যায় — প্রতিটি আইটেমের পরিমাণ ও দাম লিখলে মোট, কর ও সর্বমোট নিজে থেকেই বের হয়। ছোট দোকান, ফ্রিল্যান্সার ও টিউটরদের জন্য এটি কাজে লাগে।`,
       howTo: [
         `প্রতিটি আইটেমের নাম, পরিমাণ ও একক দাম লিখুন।`,
-        `করের হার লিখুন (না থাকলে ০)।`,
+        `করের হার লিখুন ০–১০০% (না থাকলে ০); বাংলা সংখ্যাও চলবে।`,
         `সাবটোটাল, কর ও সর্বমোট দেখুন।`,
         `ইনভয়েসটি PDF হিসেবে ডাউনলোড করুন বা কপি করুন।`,
       ],
@@ -3876,7 +3876,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `This tool makes an invoice (bill) for goods or services — type each item's quantity and price, and the subtotal, tax and grand total work themselves out. It is handy for small shops, freelancers and tutors.`,
       howTo: [
         `Type each item's name, quantity and unit price.`,
-        `Enter the tax rate (0 if none).`,
+        `Enter the tax rate, 0–100% (0 if none); Bangla digits work too.`,
         `Read the subtotal, tax and grand total.`,
         `Download the invoice as a PDF or copy it.`,
       ],
@@ -3895,7 +3895,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `এই টুল দিয়ে মাসের বাজেট পরিকল্পনা করা যায় — আয় ও খরচের খাতগুলো লিখলে মোট খরচ, বাকি টাকা ও সঞ্চয়ের হার বের হয়। টাকা কোথায় যাচ্ছে তা বুঝতে এটি কাজে লাগে।`,
       howTo: [
         `মাসের আয় লিখুন।`,
-        `খরচের খাতগুলো লিখুন — বাড়ি ভাড়া, খাবার, যাতায়াত, বিদ্যুৎ-পানি, অন্যান্য।`,
+        `খরচের খাতগুলো লিখুন — বাড়ি, খাবার, যাতায়াত, বিল, অন্যান্য (খালি খাত ০)।`,
         `মোট খরচ ও বাকি টাকা দেখুন।`,
         `সঞ্চয়ের হার দেখুন।`,
       ],
@@ -3912,7 +3912,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `This tool plans a monthly budget — type your income and spending by category, and it works out the total spending, the money left over, and the savings rate. It shows where the money goes.`,
       howTo: [
         `Enter the monthly income.`,
-        `Enter the spending categories — housing, food, transport, utilities, other.`,
+        `Enter the spending categories — housing, food, transport, utilities, other (blank counts as 0).`,
         `Read the total spending and the money left.`,
         `Read the savings rate.`,
       ],
@@ -3969,7 +3969,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মাসের স্থির খরচ লিখুন (ভাড়া, বেতন)।`,
         `প্রতি পণ্যের পরিবর্তনশীল খরচ লিখুন।`,
         `প্রতি পণ্যের বিক্রির দাম লিখুন।`,
-        `ব্রেক-ইভেন সংখ্যা ও টাকা দেখুন।`,
+        `ব্রেক-ইভেন সংখ্যা দেখুন; চাইলে লক্ষ্য লাভ বা বিক্রির সংখ্যাও বসান।`,
       ],
       formula: `সূত্র: অবদান (contribution margin) = বিক্রির দাম − পরিবর্তনশীল খরচ। ব্রেক-ইভেন সংখ্যা = স্থির খরচ ÷ অবদান (ওপরের পূর্ণ সংখ্যায়)। লক্ষ্য লাভের জন্য সংখ্যা = (স্থির খরচ + লক্ষ্য লাভ) ÷ অবদান। দাম খরচের চেয়ে কম হলে ব্রেক-ইভেন সম্ভব নয়।`,
       example: `উদাহরণ: স্থির খরচ ৫০,০০০, পরিবর্তনশীল খরচ ১০০, দাম ২৫০ — অবদান ১৫০, ব্রেক-ইভেন ৫০,০০০ ÷ ১৫০ = ৩৩৪টি পণ্য। ৩০,০০০ টাকা লাভ চাইলে (৫০,০০০ + ৩০,০০০) ÷ ১৫০ = ৫৩৪টি পণ্য।`,
@@ -3987,7 +3987,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the monthly fixed costs (rent, salaries).`,
         `Enter the variable cost per product.`,
         `Enter the selling price per product.`,
-        `Read the break-even number of units and revenue.`,
+        `Read the break-even units; optionally add a target profit or planned units.`,
       ],
       formula: `Formula: contribution margin = selling price − variable cost. Break-even units = fixed costs ÷ margin (rounded up). For a target profit: units = (fixed costs + target profit) ÷ margin. If the price is below the cost, break-even is impossible.`,
       example: `Example: fixed costs 50,000, variable cost 100, price 250 — margin 150, break-even 50,000 ÷ 150 = 334 products. For a 30,000 profit: (50,000 + 30,000) ÷ 150 = 534 products.`,
@@ -6863,7 +6863,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `আপনার ব্যাংকের হার ও মেয়াদ লিখুন।`,
         `মাসিক কিস্তি, মেয়াদপূর্তির মূল্য বা মুনাফা দেখুন।`,
       ],
-      formula: `ইএমআই = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), যেখানে r মাসিক হার ও n কিস্তির সংখ্যা। ডিপিএস = PMT × ((1 + r)^n − 1) ÷ r। এফডিআর = P × (1 + r ÷ 4)^(4 × t), ত্রৈমাসিক চক্রবৃদ্ধি।`,
+      formula: `ইএমআই = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), যেখানে r মাসিক হার ও n কিস্তির সংখ্যা। ডিপিএস = PMT × ((1 + r)^n − 1) ÷ r। এফডিআর = P × (1 + r ÷ m)^(m × t), যেখানে m বছরে চক্রবৃদ্ধির সংখ্যা (সাধারণত ৪, ত্রৈমাসিক)।`,
       example: `উদাহরণ: 500,000 টাকা ঋণ 12% হারে 1 বছরে নিলে ইএমআই 44,424 টাকা, মোট 533,093 টাকা, সুদ 33,093 টাকা। 0% হারে ইএমআই হয় শুধু ঋণ ভাগ কিস্তির সংখ্যা।`,
       faq: [
         { q: `ডিপিএসে কত পাওয়া যায়?`, a: `8% হারে 5 বছর ধরে মাসে 5,000 টাকা জমা দিলে মেয়াদপূর্তিতে হয় প্রায় 367,384 টাকা, মুনাফা প্রায় 67,384 টাকা।` },
@@ -6881,7 +6881,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter your bank's rate and the term.`,
         `Read the monthly instalment, maturity value, or profit.`,
       ],
-      formula: `EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where r is the monthly rate and n is the number of payments. DPS = PMT × ((1 + r)^n − 1) ÷ r. FDR = P × (1 + r ÷ 4)^(4 × t), compounded quarterly.`,
+      formula: `EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where r is the monthly rate and n is the number of payments. DPS = PMT × ((1 + r)^n − 1) ÷ r. FDR = P × (1 + r ÷ m)^(m × t), where m is compoundings per year (usually 4, quarterly).`,
       example: `Example: a loan of 500,000 at 12% for 1 year gives an EMI of 44,424, a total of 533,093, and interest of 33,093. At 0% the EMI is the loan divided by the number of payments.`,
       faq: [
         { q: `What does a DPS pay at maturity?`, a: `Depositing 5,000 a month at 8% for 5 years gives about 367,384 at maturity, a profit of about 67,384.` },
@@ -11606,7 +11606,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `প্রতিটি লোনের পরিমাণ লিখুন।`,
         `প্রতিটির বার্ষিক সুদের হার লিখুন।`,
-        `মেয়াদ মাসে লিখুন।`,
+        `মেয়াদ বছরে লিখুন (যেমন ৫ বা ৫.৫)।`,
         `কিস্তি, মোট সুদ ও মোট খরচ তুলনা করে সস্তা লোনটি দেখুন।`,
       ],
       formula: `নিয়ম: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − ১), যেখানে r মাসিক হার ও n মোট মাস। মোট সুদ = EMI × n − আসল। প্রসেসিং ফি না বসালে বাংলাদেশ ব্যাংকের সীমা ধরা হয়: ৫০ লাখ টাকা পর্যন্ত সর্বোচ্চ ০.৫০% (সর্বোচ্চ ১৫,০০০ টাকা), তার ওপরে ০.৩০% (সর্বোচ্চ ২০,০০০ টাকা)।`,
@@ -11624,7 +11624,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter the amount of each loan.`,
         `Enter each loan's annual interest rate.`,
-        `Enter the term in months.`,
+        `Enter the term in years (such as 5 or 5.5).`,
         `Compare the EMI, total interest and total cost to find the cheaper loan.`,
       ],
       formula: `Rule: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where r is the monthly rate and n the number of months. Total interest = EMI × n − principal. If no processing fee is entered, the Bangladesh Bank cap is used: up to 0.50% (maximum ৳15,000) for loans up to ৳50 lakh, and 0.30% (maximum ৳20,000) above that.`,
@@ -19110,7 +19110,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: খাবারের খরচ = অতিথি × প্রতি প্লেটের দাম। উপমোট হলো সব খাতের যোগফল; আপৎকালীন খরচ উপমোটের শতাংশ; মোট = উপমোট + আপৎকালীন। অতিথিপ্রতি খরচ = মোট ÷ অতিথির সংখ্যা।`,
       example: `উদাহরণ: ৩০০ অতিথি ও প্লেটপ্রতি ৮০০ টাকায় খাবার ২,৪০,০০০ টাকা। অন্য খাত মিলিয়ে উপমোট ৬,০০,০০০ হলে ১০ শতাংশ আপৎকালীন ৬০,০০০, মোট ৬,৬০,০০০ টাকা, অতিথিপ্রতি ২,২০০ টাকা।`,
       faq: [
-        { q: `কোনো খাত খালি রাখা যায় কি?`, a: `হ্যাঁ, শূন্য বসালে সেই খাত হিসাব থেকে বাদ থাকে।` },
+        { q: `কোনো খাত বাদ দেওয়া যায় কি?`, a: `হ্যাঁ, সেই খাতে শূন্য বসান; ঘর খালি রাখলে হিসাব হবে না।` },
         { q: `আপৎকালীন খরচ কেন রাখব?`, a: `শেষ মুহূর্তের বাড়তি খরচ সামলাতে; শতাংশ নিজের মতো বদলানো যায়।` },
         { q: `অতিথি শূন্য হলে অতিথিপ্রতি খরচ?`, a: `তখন অতিথিপ্রতি খরচ শূন্য দেখায়, বাকি হিসাব ঠিক থাকে।` },
         { q: `ঋণাত্মক অঙ্ক দেওয়া যায় কি?`, a: `না, সব অঙ্ক শূন্য বা তার বেশি হতে হবে।` },
@@ -19128,7 +19128,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: food cost = guests × cost per plate. The subtotal adds all categories; contingency is a percentage of the subtotal; total = subtotal + contingency. Cost per guest = total ÷ guests.`,
       example: `Example: 300 guests at 800 taka a plate makes food 240,000 taka. With other categories bringing the subtotal to 600,000, 10 percent contingency is 60,000, the total 660,000 taka, and cost per guest 2,200 taka.`,
       faq: [
-        { q: `Can a category be left out?`, a: `Yes, enter zero and it adds nothing to the budget.` },
+        { q: `Can a category be left out?`, a: `Yes, enter zero for it; leaving a field blank stops the calculation.` },
         { q: `Why keep a contingency?`, a: `For last-minute extras; change the percentage to suit you.` },
         { q: `What if guests are zero?`, a: `Cost per guest shows zero; the rest still calculates.` },
         { q: `Can amounts be negative?`, a: `No, every amount must be zero or more.` },
@@ -19863,7 +19863,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `এই টুল ঘণ্টা হিসেবে কাজের তালিকা থেকে ইনভয়েসের PDF বানায় — তারিখ, ঘণ্টা, টাকা, মোট ঘণ্টা, কর ও মোট পাওনাসহ। সব কাজে একটি ঘণ্টাপ্রতি হার ধরা হয়। এটি সাধারণ ছক মাত্র, কর-পরামর্শ নয়।`,
       howTo: [
         `নিজের ও ক্রেতার নাম-ঠিকানা এবং ইনভয়েসের নম্বর লিখুন।`,
-        `প্রতি লাইনে কাজ লিখুন এইভাবে: তারিখ | ঘণ্টা | বিবরণ।`,
+        `প্রতি লাইনে কাজ লিখুন: তারিখ | ঘণ্টা | বিবরণ (বিবরণে | থাকতে পারে)।`,
         `ঘণ্টাপ্রতি হার, মুদ্রা, করের শতকরা হার ও পরিশোধের তারিখ ঠিক করুন।`,
         `তৈরি করে মোট দেখুন, তারপর PDF ডাউনলোড করুন।`,
       ],
@@ -19881,7 +19881,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `This tool turns timed work into an invoice PDF: each entry's date, hours and amount, plus total hours, tax and total due. One hourly rate covers all entries. A plain template, not tax advice.`,
       howTo: [
         `Enter your/client details and invoice number.`,
-        `Write one entry per line as: date | hours | description.`,
+        `Write one entry per line: date | hours | description (the description may contain |).`,
         `Set rate, currency, tax percentage and due date.`,
         `Create it, check the total, then download the PDF.`,
       ],
@@ -24243,8 +24243,8 @@ export const TOOLS_GUIDES: Record<string, { guideBn: string; guideEn: string }> 
     guideBn: `অবসর সঞ্চয় পরিকল্পনাকারী আপনাকে হিসাব করতে সাহায্য করে প্রতি মাসে কত টাকা জমাতে হবে, যাতে কাজ বন্ধ করার পর জীবনযাপনের জন্য যথেষ্ট টাকা থাকে। ধারণাটি সহজ: নিয়মিত অল্প অল্প জমা, কয়েক দশক ধরে বাড়তে দিলে, বড় অঙ্কে পরিণত হতে পারে, কারণ প্রতিটি জমা বহু বছর ধরে লাভ দেয়। এই টুলটি আপনার বর্তমান বয়স, কত বছর বয়সে অবসর নিতে চান, এখন কত জমা আছে, প্রতি মাসে কত যোগ করতে পারেন এবং ধরে নেওয়া বার্ষিক লাভের হার নিয়ে শেষের পরিমাণের পূর্বাভাস দেয়। হিসাবটি মাসিক জমার ভবিষ্যৎ মূল্যের সূত্রে করা হয়। মাসিক হার r-এ n মাস ধরে প্রতি মাসে একই টাকা জমা দিলে জমাগুলো বেড়ে হয় PMT গুণ ((1 + r) এর n ঘাত বিয়োগ 1) ভাগ r, যেখানে PMT মাসিক জমা। আপনার আগের সঞ্চয় আলাদাভাবে চক্রবৃদ্ধি হারে বাড়ে। একটি উদাহরণ দেখা যাক: ধরা যাক আপনি 8 শতাংশ বার্ষিক লাভের ধারণায়, অর্থাৎ মাসিক হার প্রায় 0.00667-এ, 20 বছর বা 240 মাস ধরে প্রতি মাসে 10,000 টাকা করে জমা দিচ্ছেন। জমাগুলো বেড়ে হয় প্রায় 5,893,000 টাকা, অথচ আপনি জমা দিয়েছেন মাত্র 2,400,000 টাকা, অর্থাৎ প্রায় 3,493,000 টাকা আসে শুধু বৃদ্ধি থেকে। দশ বছর আগে শুরু করলে, 30 বছরে একই মাসিক জমা বেড়ে হতো প্রায় 14,916,000 টাকা, যা দেখায় জমার অঙ্কের চেয়ে সময় বেশি গুরুত্বপূর্ণ। পরিকল্পনাকারী উল্টোভাবেও কাজ করে: অবসরের সময় কত টাকা চান তা লিখলে সেখানে পৌঁছাতে মাসে কত জমাতে হবে তা দেখায়। মূল্যস্ফীতিই সেই অংশ যা মানুষ ভুলে যায়। সময়ের সঙ্গে দাম বাড়ে, তাই বিশ বছর পরের 5,890,000 টাকায় আজকের সমান টাকার চেয়ে কম জিনিস কেনা যাবে। এ জন্য কিছু পরিকল্পনাকারীতে কম বাস্তব লাভের হার লেখা যায়, যা বিনিয়োগের লাভ থেকে মূল্যস্ফীতি বাদ দিলে থাকে, আর তাতে আজকের ক্রয়ক্ষমতায় হিসাব পাওয়া যায়। একটি বহুল প্রচলিত ধারণা হলো অবসরে প্রতি বছর সঞ্চয়ের প্রায় 4 শতাংশ তুলে খরচ করা যায়, আর তাতে টাকা দ্রুত শেষ হয় না, তাই 5,893,000 টাকা থেকে বছরে প্রায় 235,700 টাকা বা মাসে প্রায় 19,600 টাকা পাওয়া যাবে, করের আগে। ব্যবহারিক পরামর্শ হলো প্রতি বছর মাসিক জমা সামান্য বাড়ান, যেমন বেতন বাড়লে, কারণ বিশ বছরে সামান্য বার্ষিক বৃদ্ধিও চক্রবৃদ্ধি হয়ে বড় পার্থক্য তৈরি করে। মনে রাখবেন, আপনি যে লাভের হার লিখবেন তা একটি ধারণা, কোনো নিশ্চয়তা নয়: বাস্তবে লাভ কমবেশি হয়, আর এই টুলটি কর, ফি বা পেনশনের নিয়ম হিসাব করে না, তাই ফলাফলকে পরিকল্পনার একটি নির্দেশিকা হিসেবে নিন।`,
   },
   'bank-emi-dps-fdr-calculator': {
-    guideEn: `A bank EMI, DPS, and FDR calculator covers the three most common bank products in one place, so you can compare borrowing against saving before deciding. The EMI part works out the fixed monthly instalment on a loan, using the standard formula EMI equals P times r times (1 + r) to the power n, divided by ((1 + r) to the power n minus 1), where P is the loan amount, r is the monthly rate, and n is the number of payments. A DPS, or deposit pension scheme, is the opposite direction: you deposit a fixed amount every month for a set term, and the bank pays back the deposits plus profit at maturity. Its maturity value uses the future value of monthly deposits: PMT times ((1 + r) to the power n minus 1) divided by r, where PMT is the monthly deposit and r is the monthly rate. For a worked example, deposit 5,000 a month at an 8 percent annual rate, which is a monthly rate of about 0.00667, for 5 years, or 60 months. The maturity value is about 367,423, while you paid in 300,000, so the profit is about 67,423. An FDR, or fixed deposit receipt, is a single lump sum kept with the bank for a fixed term. Its value is A equals P times (1 + r) to the power t, where P is the deposit, r is the annual rate, and t is the years. For example, 100,000 kept for one year at 8 percent grows to 108,000, a profit of 8,000, and for two years with yearly compounding it grows to about 116,640. The three products answer different questions: EMI tells you what borrowing costs, DPS builds savings by habit, and FDR locks a lump sum away at a known return. A practical tip is to compare the return after tax and fees, not the headline rate, because profit on deposits may be taxed and deducted at source, and breaking an FDR early usually loses part of the profit, so check the early-encashment rule before locking money away. Also compare the DPS maturity value with the total EMI cost of a loan of the same size, because saving first and buying later is often cheaper than borrowing. Enter the rates your own bank quotes, since rates differ between banks and change over time.`,
-    guideBn: `ব্যাংক ইএমআই, ডিপিএস ও এফডিআর ক্যালকুলেটর তিনটি সবচেয়ে প্রচলিত ব্যাংক পণ্যের হিসাব এক জায়গায় দেয়, যাতে সিদ্ধান্ত নেওয়ার আগে ধার নেওয়ার সঙ্গে সঞ্চয়ের তুলনা করা যায়। ইএমআই অংশে ঋণের নির্দিষ্ট মাসিক কিস্তি বের করা হয় প্রচলিত সূত্রে: ইএমআই সমান P গুণ r গুণ (1 + r) এর n ঘাত, ভাগ করে ((1 + r) এর n ঘাত বিয়োগ 1) দিয়ে, যেখানে P ঋণের পরিমাণ, r মাসিক হার এবং n কিস্তির সংখ্যা। ডিপিএস বা ডিপোজিট পেনশন স্কিম হলো উল্টো দিক: আপনি নির্দিষ্ট মেয়াদের জন্য প্রতি মাসে নির্দিষ্ট টাকা জমা দেন, আর মেয়াদ শেষে ব্যাংক জমা টাকার সঙ্গে মুনাফা ফেরত দেয়। এর মেয়াদপূর্তির মূল্য মাসিক জমার ভবিষ্যৎ মূল্যের সূত্রে বের হয়: PMT গুণ ((1 + r) এর n ঘাত বিয়োগ 1) ভাগ r, যেখানে PMT মাসিক জমা এবং r মাসিক হার। একটি উদাহরণ দেখা যাক: 8 শতাংশ বার্ষিক হারে, অর্থাৎ মাসিক হার প্রায় 0.00667-এ, 5 বছর বা 60 মাস ধরে প্রতি মাসে 5,000 টাকা জমা দিলে মেয়াদপূর্তির মূল্য হয় প্রায় 367,423 টাকা, অথচ আপনি জমা দিয়েছেন 300,000 টাকা, অর্থাৎ মুনাফা প্রায় 67,423 টাকা। এফডিআর বা ফিক্সড ডিপোজিট রিসিপ্ট হলো নির্দিষ্ট মেয়াদের জন্য ব্যাংকে রাখা এককালীন টাকা। এর মূল্য A সমান P গুণ (1 + r) এর t ঘাত, যেখানে P জমার টাকা, r বার্ষিক হার এবং t বছর। যেমন 100,000 টাকা এক বছরের জন্য 8 শতাংশ হারে রাখলে হয় 108,000 টাকা, মুনাফা 8,000 টাকা, আর দুই বছর বার্ষিক চক্রবৃদ্ধিতে রাখলে হয় প্রায় 116,640 টাকা। তিনটি পণ্য তিনটি আলাদা প্রশ্নের উত্তর দেয়: ইএমআই জানায় ধার নিতে কত খরচ, ডিপিএস অভ্যাসে সঞ্চয় গড়ে তোলে, আর এফডিআর এককালীন টাকা নির্দিষ্ট লাভে আটকে রাখে। ব্যবহারিক পরামর্শ হলো মূল হারের বদলে কর ও ফি বাদ দিয়ে আসল লাভের তুলনা করুন, কারণ আমানতের মুনাফায় কর কাটা হতে পারে, আর এফডিআর মেয়াদের আগে ভাঙলে সাধারণত মুনাফার একটি অংশ নষ্ট হয়, তাই টাকা আটকে রাখার আগে আগাম ভাঙার নিয়ম দেখে নিন। একই অঙ্কের ঋণের মোট ইএমআই খরচের সঙ্গে ডিপিএসের মেয়াদপূর্তির মূল্যের তুলনা করুন, কারণ আগে সঞ্চয় করে পরে কেনা প্রায়ই ধার নেওয়ার চেয়ে সস্তা হয়। আপনার নিজের ব্যাংকের জানানো হার লিখুন, কারণ ব্যাংকভেদে হার আলাদা হয় এবং সময়ের সঙ্গে বদলায়।`,
+    guideEn: `A bank EMI, DPS, and FDR calculator covers the three most common bank products in one place, so you can compare borrowing against saving before deciding. The EMI part works out the fixed monthly instalment on a loan, using the standard formula EMI equals P times r times (1 + r) to the power n, divided by ((1 + r) to the power n minus 1), where P is the loan amount, r is the monthly rate, and n is the number of payments. A DPS, or deposit pension scheme, is the opposite direction: you deposit a fixed amount every month for a set term, and the bank pays back the deposits plus profit at maturity. Its maturity value uses the future value of monthly deposits: PMT times ((1 + r) to the power n minus 1) divided by r, where PMT is the monthly deposit and r is the monthly rate. For a worked example, deposit 5,000 a month at an 8 percent annual rate, which is a monthly rate of about 0.00667, for 5 years, or 60 months. The maturity value is about 367,384, while you paid in 300,000, so the profit is about 67,384. An FDR, or fixed deposit receipt, is a single lump sum kept with the bank for a fixed term. Its value is A equals P times (1 + r) to the power t, where P is the deposit, r is the annual rate, and t is the years. For example, 100,000 kept for one year at 8 percent with quarterly compounding grows to about 108,243, a profit of about 8,243, and for two years with yearly compounding it grows to about 116,640. The three products answer different questions: EMI tells you what borrowing costs, DPS builds savings by habit, and FDR locks a lump sum away at a known return. A practical tip is to compare the return after tax and fees, not the headline rate, because profit on deposits may be taxed and deducted at source, and breaking an FDR early usually loses part of the profit, so check the early-encashment rule before locking money away. Also compare the DPS maturity value with the total EMI cost of a loan of the same size, because saving first and buying later is often cheaper than borrowing. Enter the rates your own bank quotes, since rates differ between banks and change over time.`,
+    guideBn: `ব্যাংক ইএমআই, ডিপিএস ও এফডিআর ক্যালকুলেটর তিনটি সবচেয়ে প্রচলিত ব্যাংক পণ্যের হিসাব এক জায়গায় দেয়, যাতে সিদ্ধান্ত নেওয়ার আগে ধার নেওয়ার সঙ্গে সঞ্চয়ের তুলনা করা যায়। ইএমআই অংশে ঋণের নির্দিষ্ট মাসিক কিস্তি বের করা হয় প্রচলিত সূত্রে: ইএমআই সমান P গুণ r গুণ (1 + r) এর n ঘাত, ভাগ করে ((1 + r) এর n ঘাত বিয়োগ 1) দিয়ে, যেখানে P ঋণের পরিমাণ, r মাসিক হার এবং n কিস্তির সংখ্যা। ডিপিএস বা ডিপোজিট পেনশন স্কিম হলো উল্টো দিক: আপনি নির্দিষ্ট মেয়াদের জন্য প্রতি মাসে নির্দিষ্ট টাকা জমা দেন, আর মেয়াদ শেষে ব্যাংক জমা টাকার সঙ্গে মুনাফা ফেরত দেয়। এর মেয়াদপূর্তির মূল্য মাসিক জমার ভবিষ্যৎ মূল্যের সূত্রে বের হয়: PMT গুণ ((1 + r) এর n ঘাত বিয়োগ 1) ভাগ r, যেখানে PMT মাসিক জমা এবং r মাসিক হার। একটি উদাহরণ দেখা যাক: 8 শতাংশ বার্ষিক হারে, অর্থাৎ মাসিক হার প্রায় 0.00667-এ, 5 বছর বা 60 মাস ধরে প্রতি মাসে 5,000 টাকা জমা দিলে মেয়াদপূর্তির মূল্য হয় প্রায় 367,384 টাকা, অথচ আপনি জমা দিয়েছেন 300,000 টাকা, অর্থাৎ মুনাফা প্রায় 67,384 টাকা। এফডিআর বা ফিক্সড ডিপোজিট রিসিপ্ট হলো নির্দিষ্ট মেয়াদের জন্য ব্যাংকে রাখা এককালীন টাকা। এর মূল্য A সমান P গুণ (1 + r) এর t ঘাত, যেখানে P জমার টাকা, r বার্ষিক হার এবং t বছর। যেমন 100,000 টাকা এক বছরের জন্য 8 শতাংশ হারে ত্রৈমাসিক চক্রবৃদ্ধিতে রাখলে হয় প্রায় 108,243 টাকা, মুনাফা প্রায় 8,243 টাকা, আর দুই বছর বার্ষিক চক্রবৃদ্ধিতে রাখলে হয় প্রায় 116,640 টাকা। তিনটি পণ্য তিনটি আলাদা প্রশ্নের উত্তর দেয়: ইএমআই জানায় ধার নিতে কত খরচ, ডিপিএস অভ্যাসে সঞ্চয় গড়ে তোলে, আর এফডিআর এককালীন টাকা নির্দিষ্ট লাভে আটকে রাখে। ব্যবহারিক পরামর্শ হলো মূল হারের বদলে কর ও ফি বাদ দিয়ে আসল লাভের তুলনা করুন, কারণ আমানতের মুনাফায় কর কাটা হতে পারে, আর এফডিআর মেয়াদের আগে ভাঙলে সাধারণত মুনাফার একটি অংশ নষ্ট হয়, তাই টাকা আটকে রাখার আগে আগাম ভাঙার নিয়ম দেখে নিন। একই অঙ্কের ঋণের মোট ইএমআই খরচের সঙ্গে ডিপিএসের মেয়াদপূর্তির মূল্যের তুলনা করুন, কারণ আগে সঞ্চয় করে পরে কেনা প্রায়ই ধার নেওয়ার চেয়ে সস্তা হয়। আপনার নিজের ব্যাংকের জানানো হার লিখুন, কারণ ব্যাংকভেদে হার আলাদা হয় এবং সময়ের সঙ্গে বদলায়।`,
   },
   'discount-vat-profit-calculator': {
     guideEn: `A discount, VAT, and profit calculator helps shopkeepers, online sellers, and buyers check prices quickly and avoid mistakes at the till. The three calculations look similar but answer different questions, and mixing them up is a common source of lost money. A discount reduces the marked price: the price you pay equals the marked price times (1 minus the discount rate). For a worked example, a marked price of 2,000 with a 25 percent discount means you pay 2,000 times 0.75, which is 1,500, saving 500. Two discounts do not simply add up: a 20 percent discount followed by another 10 percent gives 2,000 times 0.8 times 0.9, which is 1,440, not 1,400, because the second discount applies to the already reduced price. VAT, or value added tax, is charged at the rate you enter, because rates differ by place and product and change over time. If the price excludes VAT, the VAT amount is the price times the rate, so a price of 1,000 at a user-entered rate of 15 percent adds 150, making the total 1,150. If the price already includes VAT, the VAT inside it is the total times the rate divided by (1 plus the rate): 1,150 times 15 divided by 115 equals 150. Profit is the difference between selling price and cost, and it is measured two ways that are often confused. Profit margin is profit divided by selling price, while markup is profit divided by cost. For example, buying at 800 and selling at 1,000 gives a profit of 200, a margin of 200 divided by 1,000, which is 20 percent, and a markup of 200 divided by 800, which is 25 percent. A practical tip is to set your selling price from the margin you need, not from a markup you guessed: if you need a 20 percent margin and the cost is 800, the price must be 800 divided by 0.8, which is 1,000. Check the VAT rate that applies to your product before quoting a price, and always write the rate you used next to the result.`,

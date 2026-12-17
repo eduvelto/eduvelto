@@ -121,8 +121,8 @@ function validateTerms(principal: number, annualRatePercent: number, months: num
   if (!Number.isFinite(principal) || principal < 0) {
     throw new Error('principal must be a number of 0 or more');
   }
-  if (!Number.isFinite(annualRatePercent) || annualRatePercent < 0) {
-    throw new Error('annualRatePercent must be a number of 0 or more');
+  if (!Number.isFinite(annualRatePercent) || annualRatePercent < 0 || annualRatePercent > 100) {
+    throw new Error('annualRatePercent must be between 0 and 100');
   }
   if (!Number.isFinite(months) || months <= 0 || !Number.isInteger(months) || months > 1200) {
     throw new Error('months must be a positive integer up to 1200');
@@ -170,6 +170,9 @@ export function flatRateEmi(
   validateTerms(principal, annualRatePercent, months);
   const interest = (principal * annualRatePercent * months) / 100 / 12;
   const total = principal + interest;
+  if (!Number.isFinite(interest) || !Number.isFinite(total)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     emi: roundMoney(total / months),
     totalPayment: roundMoney(total),

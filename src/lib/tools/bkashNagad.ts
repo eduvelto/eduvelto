@@ -43,11 +43,19 @@ export function calculateCashOutCharge(input: CashOutInput): CashOutResult {
   if (!Number.isFinite(input.amount) || input.amount < 0) {
     throw new Error(`amount must be a finite number >= 0, got ${input.amount}`);
   }
-  if (!Number.isFinite(input.chargeRatePercent) || input.chargeRatePercent < 0) {
+  if (
+    !Number.isFinite(input.chargeRatePercent) ||
+    input.chargeRatePercent < 0 ||
+    input.chargeRatePercent > 100
+  ) {
     throw new Error(
-      `chargeRatePercent must be a finite number >= 0, got ${input.chargeRatePercent}`,
+      `chargeRatePercent must be between 0 and 100, got ${input.chargeRatePercent}`,
     );
   }
   const charge = roundMoney((input.amount * input.chargeRatePercent) / 100);
-  return { charge, total: roundMoney(input.amount + charge) };
+  const total = roundMoney(input.amount + charge);
+  if (!Number.isFinite(charge) || !Number.isFinite(total)) {
+    throw new Error('result is too large to show exactly');
+  }
+  return { charge, total };
 }
