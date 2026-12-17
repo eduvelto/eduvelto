@@ -38,15 +38,35 @@ export interface BcsMarksInput {
   viva: number;
 }
 
+export interface BcsBreakdownRow {
+  key: string;
+  bn: string;
+  en: string;
+  marks: number;
+  max: number;
+  /** marks as a percentage of max, 1 decimal place. */
+  pct: number;
+  /** max − marks (marks not obtained in this row). */
+  lost: number;
+}
+
 export interface BcsMarksResult {
   prelimScore: number;
+  /** Prelim questions neither correct nor wrong: 200 − correct − wrong. */
+  prelimUnattempted: number;
   writtenTotal: number;
   viva: number;
   grandTotal: number;
   prelimPct: number;
   writtenPct: number;
+  vivaPct: number;
   overallPct: number;
+  /** Prelim, each written subject, then viva — marks/max/%/lost. */
+  breakdown: BcsBreakdownRow[];
 }
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+const pct1 = (marks: number, max: number) => Math.round((marks / max) * 1000) / 10;
 
 /**
  * Hand-check: prelim 150 correct, 30 wrong -> 150 - 15 = 135;
@@ -64,22 +84,55 @@ export function calculateBcsMarks(input: BcsMarksInput): BcsMarksResult {
     throw new Error(`Viva marks must be 0–${BCS_STRUCTURE.vivaTotal}`);
   }
   let writtenTotal = 0;
+  const subjectRows: BcsBreakdownRow[] = [];
   for (const subject of BCS_STRUCTURE.writtenSubjects) {
     const m = written[subject.key] ?? 0;
     if (!Number.isFinite(m) || m < 0 || m > subject.max) {
       throw new Error(`${subject.en} marks must be 0–${subject.max}`);
     }
     writtenTotal += m;
+    subjectRows.push({
+      key: subject.key,
+      bn: subject.bn,
+      en: subject.en,
+      marks: round2(m),
+      max: subject.max,
+      pct: pct1(m, subject.max),
+      lost: round2(subject.max - m),
+    });
   }
-  const prelimScore = Math.round((prelimCorrect - prelimWrong * BCS_STRUCTURE.negativePerWrong) * 100) / 100;
-  const grandTotal = Math.round((prelimScore + writtenTotal + viva) * 100) / 100;
+  const prelimScore = round2(prelimCorrect - prelimWrong * BCS_STRUCTURE.negativePerWrong);
+  const grandTotal = round2(prelimScore + writtenTotal + viva);
   return {
     prelimScore,
-    writtenTotal,
+    prelimUnattempted: BCS_STRUCTURE.prelimTotal - prelimCorrect - prelimWrong,
+    writtenTotal: round2(writtenTotal),
     viva,
     grandTotal,
-    prelimPct: Math.round((prelimScore / 200) * 1000) / 10,
-    writtenPct: Math.round((writtenTotal / 900) * 1000) / 10,
-    overallPct: Math.round((grandTotal / 1200) * 1000) / 10,
+    prelimPct: pct1(prelimScore, BCS_STRUCTURE.prelimTotal),
+    writtenPct: pct1(writtenTotal, BCS_STRUCTURE.writtenTotal),
+    vivaPct: pct1(viva, BCS_STRUCTURE.vivaTotal),
+    overallPct: pct1(grandTotal, BCS_STRUCTURE.grandTotal),
+    breakdown: [
+      {
+        key: 'prelim',
+        bn: 'প্রিলিমিনারি',
+        en: 'Preliminary',
+        marks: prelimScore,
+        max: BCS_STRUCTURE.prelimTotal,
+        pct: pct1(prelimScore, BCS_STRUCTURE.prelimTotal),
+        lost: round2(BCS_STRUCTURE.prelimTotal - prelimScore),
+      },
+      ...subjectRows,
+      {
+        key: 'viva',
+        bn: 'ভাইভা',
+        en: 'Viva',
+        marks: round2(viva),
+        max: BCS_STRUCTURE.vivaTotal,
+        pct: pct1(viva, BCS_STRUCTURE.vivaTotal),
+        lost: round2(BCS_STRUCTURE.vivaTotal - viva),
+      },
+    ],
   };
 }
