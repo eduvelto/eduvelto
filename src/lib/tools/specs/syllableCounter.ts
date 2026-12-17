@@ -6,15 +6,30 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals (or exponential form)
+  // so they never display as a fake 0 (depth22A).
+  const a = Math.abs(n);
+  if (n !== 0 && a < 1e-12) return n.toExponential(2);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+function cleanWord(word: string): string {
+  // Strip accents (café -> cafe) so accented letters still count (depth22A).
+  return word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 }
 
 function countSyllables(word: string): number {
-  const clean = word.toLowerCase().replace(/[^a-z]/g, '');
+  const clean = cleanWord(word);
   if (clean.length === 0) return 0;
   const groups = clean.match(/[aeiouy]+/g);
   let count = groups ? groups.length : 0;
-  if (clean.endsWith('e') && count > 1) count -= 1;
+  // A trailing silent "e" is dropped — except consonant + "le"
+  // (table, apple, syllable), where the "le" is its own syllable (depth22A).
+  if (clean.endsWith('e') && count > 1 && !/[^aeiouy]le$/.test(clean)) count -= 1;
   return Math.max(1, count);
 }
 
@@ -48,7 +63,7 @@ export const syllableCounterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { text: 'Education opens doors' }, headline: '7' },
   compute: (inputs) => {
-    const text = String(inputs.text ?? '');
+    const text = typeof inputs.text === 'string' ? inputs.text : '';
     const words = text.trim().split(/\s+/).filter((w) => w.length > 0);
     if (words.length === 0) {
       return {
@@ -59,7 +74,7 @@ export const syllableCounterSpec: GeneratedToolSpec = {
         },
       };
     }
-    const letterWords = words.filter((w) => /[A-Za-z]/.test(w));
+    const letterWords = words.filter((w) => cleanWord(w).length > 0);
     if (letterWords.length === 0) {
       return {
         ok: false,
