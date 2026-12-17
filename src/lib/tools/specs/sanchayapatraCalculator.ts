@@ -12,9 +12,23 @@
 // tax up to ৳5 lakh. Rates are fixed on the day of purchase and reviewed
 // every six months — this tool labels them indicative.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 type Scheme = { rateLow: number; rateHigh: number; years: number; payBn: string; payEn: string };
@@ -69,15 +83,29 @@ export const sanchayapatraCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { scheme: 'five-year', amount: 100000 }, headline: '৳53,235' },
   compute: (inputs) => {
-    const schemeKey = String(inputs.scheme ?? '');
-    const amount = Number(inputs.amount);
-    const scheme = SCHEMES[schemeKey];
+    // Own-key lookup only: 'constructor'/'__proto__'/'toString' used
+    // to pass through the prototype chain and crash compute()
+    // (depth21C).
+    const schemeKey = typeof inputs.scheme === 'string' ? inputs.scheme : '';
+    const amount = num(inputs.amount);
+    const scheme = Object.prototype.hasOwnProperty.call(SCHEMES, schemeKey)
+      ? SCHEMES[schemeKey]
+      : undefined;
     if (!scheme || !Number.isFinite(amount)) {
       return {
         ok: false,
         error: {
           bn: 'সঞ্চয়পত্রের ধরন ও জমার পরিমাণ ঠিকভাবে বসান।',
           en: 'Choose the scheme and enter the investment amount correctly.',
+        },
+      };
+    }
+    if (!Number.isInteger(amount)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'জমার পরিমাণ পূর্ণ টাকায় বসান।',
+          en: 'Enter the investment amount in whole taka.',
         },
       };
     }
@@ -120,7 +148,7 @@ export const sanchayapatraCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মেয়াদ শেষে মোট প্রাপ্য', en: 'Total received at maturity' }, value: `৳${fmt(totalReceived)}` },
         {
           label: { bn: 'নিয়মিত মুনাফা', en: 'Regular profit' },
-          value: periods > 0 ? `৳${fmt(periodic)}` : scheme.payBn,
+          value: periods > 0 ? `৳${fmt(periodic)}` : `${scheme.payBn} / ${scheme.payEn}`,
         },
       ],
       note: {
