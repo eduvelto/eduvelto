@@ -5,10 +5,30 @@
 // ambient sound mixer. All sounds are SYNTHESIZED with Web Audio
 // (noise buffers + filters) — NO audio files are needed, and the mixer
 // works offline. Volume per sound + a master volume.
+//
+// 17 Dec 2026 (Focus Room completion): 25/5 and 50/10 preset buttons,
+// plus a no-login to-do list and quick notes kept in localStorage.
+// Pure preset/storage logic lives in src/lib/tools/focusWorkspace.ts.
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Tiles, ToolSection, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { formatHMS } from '../../lib/tools/timerEngine';
+import {
+  FOCUS_NOTES_STORAGE_KEY,
+  FOCUS_PRESETS,
+  FOCUS_TASKS_STORAGE_KEY,
+  addTask,
+  clearDoneTasks,
+  matchPreset,
+  parseNotes,
+  parseTasks,
+  removeTask,
+  serializeNotes,
+  serializeTasks,
+  toggleTask,
+  type FocusPreset,
+  type FocusTask,
+} from '../../lib/tools/focusWorkspace';
 
 type Phase = 'focus' | 'break';
 type SoundId = 'rain' | 'wind' | 'white' | 'brown';
@@ -56,6 +76,14 @@ export function FocusWorkspaceTool() {
   const [enabled, setEnabled] = useState<Record<SoundId, boolean>>({ rain: false, wind: false, white: false, brown: false });
   const [volumes, setVolumes] = useState<Record<SoundId, number>>({ rain: 70, wind: 60, white: 50, brown: 50 });
   const [audioNote, setAudioNote] = useState('');
+  const [tasks, setTasks] = useState<FocusTask[]>([]);
+  const [newTask, setNewTask] = useState('');
+  const [notes, setNotes] = useState('');
+  // Saved tasks/notes load after mount (prerender has no localStorage,
+  // and loading in an effect avoids a hydration mismatch). Saving is
+  // gated on this flag so the initial empty state cannot overwrite
+  // what was saved before it has been read.
+  const [storageLoaded, setStorageLoaded] = useState(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const masterRef = useRef<GainNode | null>(null);
   const nodesRef = useRef<Partial<Record<SoundId, SoundNodes>>>({});
@@ -88,6 +116,32 @@ export function FocusWorkspaceTool() {
     chime();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remaining, running]);
+
+  // Load the saved to-do list and notes once, after mount.
+  useEffect(() => {
+    try {
+      setTasks(parseTasks(window.localStorage.getItem(FOCUS_TASKS_STORAGE_KEY)));
+      setNotes(parseNotes(window.localStorage.getItem(FOCUS_NOTES_STORAGE_KEY)));
+    } catch {
+      // Storage unavailable (blocked/full): start empty, tool still works.
+    }
+    setStorageLoaded(true);
+  }, []);
+
+  // Autosave tasks and notes whenever they change (after the load).
+  useEffect(() => {
+    if (!storageLoaded) return;
+    try {
+      window.localStorage.setItem(FOCUS_TASKS_STORAGE_KEY, serializeTasks(tasks));
+    } catch { /* storage unavailable — list still works for this visit */ }
+  }, [tasks, storageLoaded]);
+
+  useEffect(() => {
+    if (!storageLoaded) return;
+    try {
+      window.localStorage.setItem(FOCUS_NOTES_STORAGE_KEY, serializeNotes(notes));
+    } catch { /* storage unavailable — notes still work for this visit */ }
+  }, [notes, storageLoaded]);
 
   // Stop all audio when the tool unmounts.
   useEffect(() => () => {
@@ -231,10 +285,43 @@ export function FocusWorkspaceTool() {
     setRemaining(p === 'focus' ? (Number(focusMin) || 25) * 60 : (Number(breakMin) || 5) * 60);
   }
 
+  // A preset fills the custom inputs and resets to a fresh focus phase.
+  function applyPreset(preset: FocusPreset) {
+    setRunning(false);
+    setFocusMin(String(preset.focusMin));
+    setBreakMin(String(preset.breakMin));
+    setPhase('focus');
+    setRemaining(preset.focusMin * 60);
+  }
+
+  const activePreset = matchPreset(Number(focusMin), Number(breakMin));
+
+  function submitTask() {
+    const text = newTask.trim();
+    if (text === '') return;
+    const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    setTasks((prev) => addTask(prev, text, id));
+    setNewTask('');
+  }
+
   return (
     <ToolSection id="focus-workspace-title" titleBn="ফোকাস ওয়ার্কস্পেস" titleEn="Focus Workspace"
-      descBn="টাইমার + পরিবেশের শব্দের মিক্সার — বৃষ্টি, বাতাস, সাদা শব্দ। কোনো অডিও ফাইল লাগে না।"
-      descEn="Timer + ambient sound mixer — rain, wind, white noise. Sounds are synthesized in the browser; no audio files needed.">
+      descBn="টাইমার + পরিবেশের শব্দের মিক্সার — বৃষ্টি, বাতাস, সাদা শব্দ। সঙ্গে কাজের তালিকা ও দ্রুত নোট। কোনো অডিও ফাইল লাগে না।"
+      descEn="Timer + ambient sound mixer — rain, wind, white noise, plus a to-do list and quick notes. Sounds are synthesized in the browser; no audio files needed.">
+      <div style={{ marginBottom: 12 }}>
+        <p style={labelStyle}>{t({ bn: 'প্রিসেট', en: 'Presets' })}</p>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {FOCUS_PRESETS.map((preset) => (
+            <button key={preset.id} type="button" onClick={() => applyPreset(preset)}
+              className={activePreset?.id === preset.id ? 'ev-btn ev-btn-primary' : 'ev-btn ev-btn-outline'}
+              style={{ minHeight: 44, minWidth: 120 }} aria-pressed={activePreset?.id === preset.id}>
+              {lang === 'bn'
+                ? `${preset.focusMin}/${preset.breakMin} — মনোযোগ ${preset.focusMin} মিনিট, বিরতি ${preset.breakMin} মিনিট`
+                : `${preset.focusMin}/${preset.breakMin} — focus ${preset.focusMin} min, break ${preset.breakMin} min`}
+            </button>
+          ))}
+        </div>
+      </div>
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="fw-focus">{t({ bn: 'মনোযোগ (মিনিট)', en: 'Focus (minutes)' })}</label>
@@ -290,6 +377,56 @@ export function FocusWorkspaceTool() {
         </div>
         {audioNote ? <p style={noteStyle} role="alert">{audioNote}</p> : null}
         <p style={noteStyle}>{t({ bn: 'শব্দগুলো Web Audio দিয়ে তৈরি হয় — কোনো অডিও ফাইল ডাউনলোড হয় না।', en: 'The sounds are synthesized with Web Audio — no audio file is downloaded.' })}</p>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginTop: 20 }}>
+        <div>
+          <p style={labelStyle}>{t({ bn: 'কাজের তালিকা', en: 'To-do list' })}</p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <input id="fw-new-task" style={{ ...inputStyle, flex: '1 1 180px', width: 'auto' }} type="text" maxLength={200}
+              value={newTask} onChange={(e) => setNewTask(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); submitTask(); } }}
+              placeholder={t({ bn: 'নতুন কাজ লিখুন', en: 'Write a new task' })}
+              aria-label={t({ bn: 'নতুন কাজ', en: 'New task' })} />
+            <button type="button" className="ev-btn ev-btn-primary" style={{ minHeight: 44 }} onClick={submitTask}>
+              {t({ bn: 'যোগ করুন', en: 'Add' })}
+            </button>
+          </div>
+          {tasks.length === 0 ? (
+            <p style={noteStyle}>{t({ bn: 'এখনো কোনো কাজ যোগ করা হয়নি।', en: 'No tasks added yet.' })}</p>
+          ) : (
+            <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0 }}>
+              {tasks.map((task) => (
+                <li key={task.id} style={{ display: 'flex', alignItems: 'center', gap: 6, borderBottom: '1px solid var(--line)' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minHeight: 44, cursor: 'pointer', color: 'var(--heading)', fontSize: 15 }}>
+                    <input type="checkbox" checked={task.done} onChange={() => setTasks((prev) => toggleTask(prev, task.id))}
+                      style={{ width: 20, height: 20, flexShrink: 0, accentColor: '#0a3d2c' }} />
+                    <span style={{ textDecoration: task.done ? 'line-through' : 'none', overflowWrap: 'anywhere' }}>{task.text}</span>
+                  </label>
+                  <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, minWidth: 44 }}
+                    onClick={() => setTasks((prev) => removeTask(prev, task.id))}
+                    aria-label={t({ bn: `মুছুন: ${task.text}`, en: `Delete: ${task.text}` })}>
+                    ✕
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44, marginTop: 10 }}
+            disabled={!tasks.some((task) => task.done)}
+            onClick={() => setTasks((prev) => clearDoneTasks(prev))}>
+            {t({ bn: 'সম্পন্ন কাজ মুছুন', en: 'Clear done' })}
+          </button>
+        </div>
+        <div>
+          <label style={labelStyle} htmlFor="fw-notes">{t({ bn: 'দ্রুত নোট', en: 'Quick notes' })}</label>
+          <textarea id="fw-notes" style={{ ...inputStyle, minHeight: 160, resize: 'vertical', lineHeight: 1.6 }}
+            value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={10000}
+            placeholder={t({ bn: 'এখানে নোট লিখুন — লেখা নিজে থেকে সংরক্ষিত হয়', en: 'Write notes here — they save as you type' })} />
+          <p style={noteStyle}>{t({
+            bn: 'কাজের তালিকা ও নোট এই ব্রাউজারেই সংরক্ষিত থাকে; অন্য ডিভাইস বা অন্য ব্রাউজারে এগুলো দেখা যাবে না।',
+            en: 'Your to-do list and notes are saved in this browser; they will not appear on another device or in another browser.',
+          })}</p>
+        </div>
       </div>
     </ToolSection>
   );
