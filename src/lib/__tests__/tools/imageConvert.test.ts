@@ -2,6 +2,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   computeCropRect,
+  cropForAspectRatio,
+  assertImageFile,
   computeRotatedDimensions,
   convertImage,
   dataUrlToBlob,
@@ -165,5 +167,35 @@ describe('base64 helpers', () => {
   it('looksLikeBase64 accepts padded base64 and rejects plain words', () => {
     expect(looksLikeBase64('aGVsbG8=')).toBe(true);
     expect(looksLikeBase64('hello world!')).toBe(false);
+  });
+});
+
+describe('cropForAspectRatio + empty-MIME acceptance (depth-4, 17 Dec 2026)', () => {
+  it('square preset is a true 1:1 on a wide photo', () => {
+    const crop = cropForAspectRatio(2000, 1500, 1);
+    expect(crop).toEqual({ x: 0.125, y: 0, w: 0.75, h: 1 });
+    const rect = computeCropRect(2000, 1500, crop);
+    expect(rect.w).toBe(rect.h);
+  });
+
+  it('16:9 in a square photo and 9:16 in a wide photo', () => {
+    expect(cropForAspectRatio(1000, 1000, 16 / 9)).toEqual({ x: 0, y: 0.21875, w: 1, h: 0.5625 });
+    const tall = cropForAspectRatio(1920, 1080, 9 / 16);
+    const rect = computeCropRect(1920, 1080, tall);
+    expect(rect.w / rect.h).toBeCloseTo(9 / 16, 2);
+  });
+
+  it('rejects bad dimensions and ratios', () => {
+    expect(() => cropForAspectRatio(0, 100, 1)).toThrow(/positive/);
+    expect(() => cropForAspectRatio(100, 100, 0)).toThrow(/positive/);
+  });
+
+  it('assertImageFile accepts an empty MIME type with an image extension', () => {
+    const file = new File([new Uint8Array([1, 2, 3])], 'photo.JPG', { type: '' });
+    expect(() => assertImageFile(file)).not.toThrow();
+    const noName = new Blob([new Uint8Array([1])], { type: '' });
+    expect(() => assertImageFile(noName)).toThrow(/Expected an image/);
+    const doc = new File([new Uint8Array([1])], 'notes.txt', { type: '' });
+    expect(() => assertImageFile(doc)).toThrow(/Expected an image/);
   });
 });

@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
-  heicJpegFileName, isHeicFile, validateHeicQuality,
+  convertHeicToJpg, heicJpegFileName, isHeicFile, validateHeicQuality,
 } from '../../tools/heicToJpg';
 
 const SAMPLE_HEIC = fileURLToPath(
@@ -55,5 +55,16 @@ describe('sample.heic fixture (real HEIC file)', () => {
     // Compatible brands include the HEIF base brand.
     const compat = Buffer.from(bytes.subarray(16, 28)).toString('latin1');
     expect(compat).toContain('mif1');
+  });
+});
+
+describe('convertHeicToJpg input validation (depth-4, 17 Dec 2026)', () => {
+  it('rejects a named non-HEIC file before loading the decoder', async () => {
+    const jpg = new File([new Uint8Array([1, 2, 3])], 'photo.jpg', { type: 'image/jpeg' });
+    await expect(convertHeicToJpg(jpg, 0.92, jpg.name)).rejects.toThrow(/Only HEIC/);
+  });
+
+  it('rejects an empty file', async () => {
+    await expect(convertHeicToJpg(new Blob([]), 0.92, 'photo.heic')).rejects.toThrow(/non-empty/);
   });
 });

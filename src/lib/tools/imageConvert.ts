@@ -73,16 +73,21 @@ export const FILTER_LABELS: Record<string, { bn: string; en: string }> = {
   'pixel-art': { bn: 'পিক্সেল আর্ট', en: 'Pixel art' },
 };
 
-/** Throw unless the file is an image. */
+/**
+ * Throw unless the file is an image. An empty MIME type (common for
+ * Android downloads) is accepted when the file name ends in a known
+ * image extension — the decoder still has the final say.
+ */
 export function assertImageFile(file: unknown): asserts file is Blob {
   if (!(file instanceof Blob) || file.size === 0) {
     throw new Error('An image file is required (got an empty or missing file)');
   }
-  if (typeof file.type !== 'string' || !file.type.startsWith('image/')) {
-    throw new Error(
-      `Expected an image file, got "${(file as Blob).type || 'unknown type'}" — choose a JPG, PNG, WebP or similar image`,
-    );
-  }
+  if (typeof file.type === 'string' && file.type.startsWith('image/')) return;
+  const name = (file as File).name;
+  if (typeof name === 'string' && /\.(jpe?g|png|webp|avif|jfif|bmp|gif)$/i.test(name)) return;
+  throw new Error(
+    `Expected an image file, got "${(file as Blob).type || 'unknown type'}" — choose a JPG, PNG, WebP or similar image`,
+  );
 }
 
 /** Real browser DOM deps: loadImage resolves the actual Image element. */
@@ -151,6 +156,35 @@ export function computeCropRect(
     w: Math.max(1, Math.round(crop.w * width)),
     h: Math.max(1, Math.round(crop.h * height)),
   };
+}
+
+/**
+ * Largest centred crop (fractions 0..1) with a true aspect ratio
+ * (width/height, e.g. 1 for square, 16/9 for wide) inside a
+ * width×height image. Pure. Hand-check: square in 2000×1500 ->
+ * { x: 0.125, y: 0, w: 0.75, h: 1 } (1500×1500 px); 16:9 in
+ * 1000×1000 -> w 1, h 0.5625. (Depth-4, 17 Dec 2026: the cropper
+ * presets used fixed fractions, so "Square (1:1)" was only square
+ * on square photos.)
+ */
+export function cropForAspectRatio(
+  width: number,
+  height: number,
+  ratio: number,
+): { x: number; y: number; w: number; h: number } {
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+    throw new Error(`Image dimensions must be positive numbers, got ${width}x${height}`);
+  }
+  if (!Number.isFinite(ratio) || ratio <= 0) {
+    throw new Error(`Aspect ratio must be a positive number, got ${ratio}`);
+  }
+  const imageRatio = width / height;
+  if (ratio <= imageRatio) {
+    const w = ratio / imageRatio;
+    return { x: (1 - w) / 2, y: 0, w, h: 1 };
+  }
+  const h = imageRatio / ratio;
+  return { x: 0, y: (1 - h) / 2, w: 1, h };
 }
 
 export interface ConvertOptions {

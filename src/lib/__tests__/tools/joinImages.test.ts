@@ -120,6 +120,26 @@ describe('renderJoinedImages (fake-DOM wiring)', () => {
     expect(result.width).toBe(100);
     expect(result.height).toBe(170);
   });
+  it('exports WebP and accepts empty-MIME files with image names (depth-4)', async () => {
+    const sizes = [{ width: 100, height: 50 }, { width: 100, height: 50 }];
+    const { deps } = fakeDeps(sizes);
+    const files = [
+      new File([new Uint8Array(10)], 'a.jpg', { type: '' }),
+      new File([new Uint8Array(10)], 'b.png', { type: '' }),
+    ];
+    const result = await renderJoinedImages(files, { outputType: 'image/webp', quality: 0.8 }, deps);
+    expect(result.blob.type).toBe('image/webp');
+  });
+
+  it('rejects a non-image file in the list (depth-4)', async () => {
+    const { deps } = fakeDeps([{ width: 10, height: 10 }, { width: 10, height: 10 }]);
+    const files = [
+      new Blob([new Uint8Array(10)], { type: 'image/jpeg' }),
+      new Blob([new Uint8Array(10)], { type: 'text/plain' }),
+    ];
+    await expect(renderJoinedImages(files, {}, deps)).rejects.toThrow(/Expected an image/);
+  });
+
   it('rejects fewer than 2 files', async () => {
     const { deps } = fakeDeps([]);
     await expect(

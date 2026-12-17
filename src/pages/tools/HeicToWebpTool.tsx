@@ -15,6 +15,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { HEIC_CONVERT_MAX_MB, convertHeicToWebp, heicOutputFileName } from '../../lib/tools/heicConvert';
 import { isHeicFile } from '../../lib/tools/heicToJpg';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { fmtBytes } from './toolShared';
+import { localNum, usePasteFiles } from './imageToolShared';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
@@ -43,8 +45,8 @@ export function HeicToWebpTool() {
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(0.85);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<string | null>(null);
+  const [error, setError] = useState<'not-heic' | 'too-big' | 'failed' | null>(null);
+  const [done, setDone] = useState<boolean>(false);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
@@ -53,7 +55,7 @@ export function HeicToWebpTool() {
 
   function clearResults(): void {
     setError(null);
-    setDone(null);
+    setDone(false);
     setDims(null);
     if (urlRef.current) {
       URL.revokeObjectURL(urlRef.current);
@@ -71,16 +73,18 @@ export function HeicToWebpTool() {
     }
     if (!isHeicFile(next, next.name)) {
       setFile(null);
-      setError(t({ bn: 'শুধু HEIC/HEIF ছবি চলবে — .heic বা .heif ফাইল বাছুন।', en: 'Only HEIC/HEIF photos work — choose a .heic or .heif file.' }));
+      setError('not-heic');
       return;
     }
     if (next.size > HEIC_CONVERT_MAX_MB * 1024 * 1024) {
       setFile(null);
-      setError(t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' }));
+      setError('too-big');
       return;
     }
     setFile(next);
   }
+
+  usePasteFiles((files) => handleFile(files[0] ?? null));
 
   function removeFiles(): void {
     setFile(null);
@@ -105,14 +109,9 @@ export function HeicToWebpTool() {
         img.src = url;
       });
       setDims(size);
-      setDone(
-        t({
-          bn: `WebP তৈরি হয়েছে — আসল ছবির তুলনায় ফাইল ছোট হয়েছে।`,
-          en: `WebP created — a smaller file than the original photo.`,
-        }),
-      );
+      setDone(true);
     } catch {
-      setError(t({ bn: 'রূপান্তর করা যায়নি — ছবিটি নষ্ট হতে পারে বা HEIC নয়। আবার চেষ্টা করুন।', en: 'Could not convert — the photo may be corrupt or not a HEIC file. Please try again.' }));
+      setError('failed');
     } finally {
       setBusy(false);
     }
@@ -138,13 +137,13 @@ export function HeicToWebpTool() {
             inputId="heic-webp-file"
             labelBn="HEIC ছবি এখানে ছাড়ুন"
             labelEn="Drop your HEIC photo here"
-            hintBn="একটি.heic বা.heif ফাইল, সর্বোচ্চ ১০ MB।"
-            hintEn="One.heic or.heif file, at most 10 MB."
+            hintBn="একটি .heic বা .heif ফাইল, সর্বোচ্চ ১০ MB।"
+            hintEn="One .heic or .heif file, at most 10 MB. You can also paste one (Ctrl+V)."
             accept=".heic,.heif,image/heic,image/heif"
             onFiles={(list) => handleFile(list[0] ?? null)}
             below={
               file ? (
-                <p style={{ ...noteStyle, marginTop: 12 }}>{t({ bn: 'ফাইল: ', en: 'File: ' })}{file.name} — {(file.size / 1024).toFixed(1)} KB</p>
+                <p style={{ ...noteStyle, marginTop: 12 }}>{t({ bn: 'ফাইল: ', en: 'File: ' })}{file.name} — {fmtBytes(file.size)}</p>
               ) : null
             }
           />
@@ -152,16 +151,16 @@ export function HeicToWebpTool() {
         options={
           <>
             <label style={optionLabelStyle} htmlFor="heic-webp-quality">
-              {t({ bn: 'WebP কোয়ালিটি', en: 'WebP quality' })} — {Math.round(quality * 100)}%
+              {t({ bn: 'WebP কোয়ালিটি', en: 'WebP quality' })} — {localNum(lang, Math.round(quality * 100))}%
             </label>
             <input
               id="heic-webp-quality"
-              style={{ width: '100%' }}
+              style={{ width: '100%', minHeight: 44 }}
               type="range"
               min={40}
               max={100}
               value={Math.round(quality * 100)}
-              onChange={(e) => setQuality(Number(e.target.value) / 100)}
+              onChange={(e) => { clearResults(); setQuality(Number(e.target.value) / 100); }}
             />
             <p style={noteStyle}>
               {t({
@@ -172,13 +171,21 @@ export function HeicToWebpTool() {
           </>
         }
       >
-        {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+        {error ? (
+            <p style={errorStyle} role="alert">
+              {error === 'not-heic'
+                ? t({ bn: 'শুধু HEIC/HEIF ছবি চলবে — .heic বা .heif ফাইল বাছুন।', en: 'Only HEIC/HEIF photos work — choose a .heic or .heif file.' })
+                : error === 'too-big'
+                  ? t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' })
+                  : t({ bn: 'রূপান্তর করা যায়নি — ছবিটি নষ্ট হতে পারে বা HEIC নয়। আবার চেষ্টা করুন।', en: 'Could not convert — the photo may be corrupt or not a HEIC file. Please try again.' })}
+            </p>
+          ) : null}
         {done && resultUrl && resultBlob && file ? (
           <div style={resultStyle} role="status">
-            <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.7 }}>{done}</p>
+            <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.7 }}>{t({ bn: 'WebP তৈরি হয়েছে — আগের ও নতুন আকার নিচে দেখুন।', en: 'WebP created — compare the original and new sizes below.' })}</p>
             <p style={{ margin: '0 0 8px', fontSize: 15 }}>
-              <strong>{heicOutputFileName(file.name, 'webp')}</strong> — {(resultBytes / 1024).toFixed(1)} KB
-              {dims ? `, ${dims.width}×${dims.height} px` : ''}
+              <strong>{heicOutputFileName(file.name, 'webp')}</strong> — {fmtBytes(file.size)} → {fmtBytes(resultBytes)}
+              {dims ? `, ${localNum(lang, dims.width)}×${localNum(lang, dims.height)} px` : ''}
             </p>
             <img src={resultUrl} alt={heicOutputFileName(file.name, 'webp')} style={{ width: '100%', maxWidth: 320, borderRadius: 8, display: 'block', marginBottom: 10 }} />
             <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(heicOutputFileName(file.name, 'webp'), resultBlob)} />

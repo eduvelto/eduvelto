@@ -49,7 +49,7 @@ async function renderTool(stored?: string | null): Promise<string> {
 
 describe('HeicToJpgTool rendered HTML', () => {
   it('renders the form in Bangla with the HEIC file input', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('id="heic-jpg-file"');
     expect(html).toContain('এইচইআইসি থেকে জেপিজি');
     expect(html).toContain('HEIC ছবি');
@@ -72,7 +72,7 @@ describe('HeicToJpgTool rendered HTML', () => {
   });
 
   it('empty state shows no result, preview or download link', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');
     expect(html).not.toContain('<img');

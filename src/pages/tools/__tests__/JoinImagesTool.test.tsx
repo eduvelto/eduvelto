@@ -42,7 +42,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('JoinImagesTool rendered HTML', () => {
   it('renders the form in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Join multiple images');
@@ -59,7 +59,7 @@ describe('JoinImagesTool rendered HTML', () => {
   });
 
   it('empty state shows no download link, preview or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');
     expect(html).not.toContain('<img');

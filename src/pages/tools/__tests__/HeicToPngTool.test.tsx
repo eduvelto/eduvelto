@@ -51,7 +51,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('HeicToPngTool rendered HTML', () => {
   it('renders the drop zone and options panel side by side in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('HEIC to PNG');
     expect(html).toContain('আইফোনের HEIC ছবিকে PNG-তে');
     expect(html).toContain('id="heic-png-file"');
@@ -67,7 +67,7 @@ describe('HeicToPngTool rendered HTML', () => {
   });
 
   it('empty state shows no download link and no result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('PNG তৈরি হয়েছে');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');
@@ -77,7 +77,7 @@ describe('HeicToPngTool rendered HTML', () => {
   it('follows the selected language (English)', async () => {
     const html = await renderTool('en');
     expect(html).toContain('HEIC to PNG');
-    expect(html).toContain('Turn HEIC or HEIF photos');
+    expect(html).toContain('Convert an iPhone HEIC photo to PNG');
     expect(html).toContain('Set your options');
     expect(html).toContain('Convert to PNG');
     // How-to / About / FAQ live in the shell (toolsMeta) since the
