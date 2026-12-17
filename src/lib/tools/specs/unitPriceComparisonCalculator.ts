@@ -4,9 +4,24 @@
 // item in the same unit. The cheaper pack and the saving against the
 // dearer pack's unit price are shown. Prices are user-entered.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const UNIT_LABELS: Record<string, { bn: string; en: string }> = {
@@ -91,11 +106,16 @@ export const unitPriceComparisonCalculatorSpec: GeneratedToolSpec = {
     headline: 'প্যাক B',
   },
   compute: (inputs) => {
-    const priceA = Number(inputs.priceA);
-    const quantityA = Number(inputs.quantityA);
-    const priceB = Number(inputs.priceB);
-    const quantityB = Number(inputs.quantityB);
-    const unit = UNIT_LABELS[String(inputs.unit)];
+    const priceA = num(inputs.priceA);
+    const quantityA = num(inputs.quantityA);
+    const priceB = num(inputs.priceB);
+    const quantityB = num(inputs.quantityB);
+    // Own keys only: 'constructor'/'toString' must not resolve through
+    // the prototype chain into a fake unit (depth22B).
+    const unitKey = String(inputs.unit);
+    const unit = Object.prototype.hasOwnProperty.call(UNIT_LABELS, unitKey)
+      ? UNIT_LABELS[unitKey]
+      : undefined;
     if (![priceA, quantityA, priceB, quantityB].every(Number.isFinite) || !unit) {
       return {
         ok: false,
@@ -109,16 +129,18 @@ export const unitPriceComparisonCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'দাম শূন্য বা তার বেশি এবং পরিমাণ শূন্যের বেশি হতে হবে।',
-          en: 'Prices must be zero or more and quantities must be more than zero.',
+          bn: 'দাম ০ থেকে ১,০০,০০,০০০ টাকার মধ্যে এবং পরিমাণ ০.০১ থেকে ১০,০০,০০০-এর মধ্যে হতে হবে।',
+          en: 'Prices must be between 0 and 10,000,000 taka and quantities between 0.01 and 1,000,000.',
         },
       };
     }
     const perUnitA = priceA / quantityA;
     const perUnitB = priceB / quantityB;
-    const equal = Math.abs(perUnitA - perUnitB) < 1e-9;
-    const cheaperIsA = perUnitA < perUnitB;
     const dearer = Math.max(perUnitA, perUnitB);
+    // Relative tolerance: an absolute 1e-9 called tiny unit prices
+    // "equal" even when one was many times the other (depth22B).
+    const equal = Math.abs(perUnitA - perUnitB) <= dearer * 1e-12;
+    const cheaperIsA = perUnitA < perUnitB;
     const savingPercent = dearer === 0 ? 0 : (Math.abs(perUnitA - perUnitB) / dearer) * 100;
     return {
       ok: true,

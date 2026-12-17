@@ -3,9 +3,25 @@
 // Total chapters, chapters completed, days left and hours per chapter ->
 // chapters per day + hours per day needed. Days left of 0 returns ok:false.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber, toBanglaDigits } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals (or exponential form)
+  // so they never display as a fake 0 (depth22A).
+  const a = Math.abs(n);
+  if (n !== 0 && a < 1e-12) return n.toExponential(2);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const studyHoursPlannerSpec: GeneratedToolSpec = {
@@ -63,10 +79,10 @@ export const studyHoursPlannerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { totalChapters: 20, completedChapters: 8, daysLeft: 6, hoursPerChapter: 2 }, headline: '2' },
   compute: (inputs) => {
-    const total = Number(inputs.totalChapters);
-    const completed = Number(inputs.completedChapters);
-    const days = Number(inputs.daysLeft);
-    const hoursPer = Number(inputs.hoursPerChapter);
+    const total = num(inputs.totalChapters);
+    const completed = num(inputs.completedChapters);
+    const days = num(inputs.daysLeft);
+    const hoursPer = num(inputs.hoursPerChapter);
     if (
       !Number.isFinite(total) || !Number.isFinite(completed) || !Number.isFinite(days)
       || !Number.isFinite(hoursPer) || total <= 0 || completed < 0 || days < 0 || hoursPer < 0
@@ -79,12 +95,15 @@ export const studyHoursPlannerSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (!Number.isInteger(total) || !Number.isInteger(completed) || total > 100000) {
+    if (
+      !Number.isInteger(total) || !Number.isInteger(completed)
+      || !Number.isInteger(days) || total > 100000 || days > 100000
+    ) {
       return {
         ok: false,
         error: {
-          bn: 'অধ্যায়ের সংখ্যা পূর্ণ সংখ্যায় বসান।',
-          en: 'Enter the chapter counts as whole numbers.',
+          bn: 'অধ্যায় ও দিনের সংখ্যা পূর্ণ সংখ্যায় বসান (সর্বোচ্চ ১,০০,০০০)।',
+          en: 'Enter the chapter and day counts as whole numbers (at most 100,000).',
         },
       };
     }
@@ -124,6 +143,15 @@ export const studyHoursPlannerSpec: GeneratedToolSpec = {
         },
       };
     }
+    if (hoursPer <= 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'প্রতি অধ্যায়ে ঘণ্টা ০-এর বেশি হতে হবে — নাহলে প্রতিদিনের ঘণ্টা শূন্য দেখাবে।',
+          en: 'Hours per chapter must be more than 0 — otherwise the daily hours would show as zero.',
+        },
+      };
+    }
     const perDay = remaining / days;
     const hoursPerDay = perDay * hoursPer;
     if (!Number.isFinite(perDay) || !Number.isFinite(hoursPerDay)) {
@@ -145,7 +173,7 @@ export const studyHoursPlannerSpec: GeneratedToolSpec = {
         { label: { bn: 'বাকি দিন', en: 'Days left' }, value: fmt(days) },
       ],
       note: {
-        bn: `${fmt(remaining)}টি অধ্যায় ${fmt(days)} দিনে শেষ করতে প্রতিদিন ${fmt(perDay)}টি অধ্যায়, অর্থাৎ ${fmt(hoursPerDay)} ঘণ্টা পড়তে হবে।`,
+        bn: `${toBanglaDigits(fmt(remaining))}টি অধ্যায় ${toBanglaDigits(fmt(days))} দিনে শেষ করতে প্রতিদিন ${toBanglaDigits(fmt(perDay))}টি অধ্যায়, অর্থাৎ ${toBanglaDigits(fmt(hoursPerDay))} ঘণ্টা পড়তে হবে।`,
         en: `To finish ${fmt(remaining)} chapters in ${fmt(days)} days, study ${fmt(perDay)} chapters a day — ${fmt(hoursPerDay)} hours a day.`,
       },
       copyText: `Study plan: ${fmt(perDay)} chapters/day (${fmt(hoursPerDay)} hours/day) for ${fmt(days)} days`,

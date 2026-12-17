@@ -7,10 +7,23 @@
 // user's own figures — no cost is stated here.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  // Lakh grouping (en-IN); tiny non-zero values keep 6 decimals so
-  // they never display as exactly 0 (depth15B).
-  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  // Lakh grouping (en-IN); tiny non-zero values keep enough decimals
+  // so they never display as exactly 0 (depth15B, depth23A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
   return n.toLocaleString('en-IN', { maximumFractionDigits: digits });
 }
 
@@ -70,9 +83,9 @@ export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
     headline: '1,000',
   },
   compute: (inputs) => {
-    const demand = Number(inputs.annualDemand);
-    const orderCost = Number(inputs.orderCost);
-    const holdingCost = Number(inputs.holdingCostPerUnitYear);
+    const demand = num(inputs.annualDemand);
+    const orderCost = num(inputs.orderCost);
+    const holdingCost = num(inputs.holdingCostPerUnitYear);
     if (![demand, orderCost, holdingCost].every(Number.isFinite)) {
       return {
         ok: false,
@@ -83,13 +96,13 @@ export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
       };
     }
     if (demand <= 0 || demand > 100000000 || !Number.isInteger(demand)
-      || orderCost <= 0 || orderCost > 100000000
-      || holdingCost <= 0 || holdingCost > 100000000) {
+      || orderCost < 0.01 || orderCost > 100000000
+      || holdingCost < 0.01 || holdingCost > 100000000) {
       return {
         ok: false,
         error: {
-          bn: 'তিনটি মানই শূন্যের বেশি ও সীমার মধ্যে হতে হবে — বার্ষিক চাহিদা পূর্ণ সংখ্যায় বসান।',
-          en: 'All three values must be above zero and within their limits — annual demand must be a whole number of units.',
+          bn: 'বার্ষিক চাহিদা পূর্ণ সংখ্যায় ও দুটি খরচই কমপক্ষে ০.০১ টাকা এবং সীমার মধ্যে হতে হবে।',
+          en: 'Annual demand must be a whole number of units, and both costs at least 0.01 taka and within their limits.',
         },
       };
     }
@@ -118,6 +131,9 @@ export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'বার্ষিক অর্ডার খরচ', en: 'Annual ordering cost' }, value: `৳${fmt(annualOrderingCost)}` },
         { label: { bn: 'বার্ষিক ধারণ খরচ', en: 'Annual holding cost' }, value: `৳${fmt(annualHoldingCost)}` },
         { label: { bn: 'মোট বার্ষিক খরচ (অর্ডার + ধারণ)', en: 'Total annual cost (ordering + holding)' }, value: `৳${fmt(totalCost)}` },
+        // Units are whole: the practical order is the EOQ rounded to
+        // the nearest whole unit, at least 1 (depth23A).
+        { label: { bn: 'পূর্ণ এককে অর্ডার (নিকটতম)', en: 'Whole units to order (nearest)' }, value: fmt(Math.max(1, Math.round(eoq))) },
       ],
       note: {
         bn: 'সূত্র: EOQ = √(২ × চাহিদা × অর্ডার খরচ ÷ ধারণ খরচ)। EOQ-তে বার্ষিক অর্ডার খরচ ও ধারণ খরচ সমান হয়। এই হিসাব ধরে নেয় চাহিদা সারা বছর প্রায় সমান, পণ্য শেষ হয়ে যায় না এবং বেশি কিনলে দামে ছাড় নেই — মৌসুমি চাহিদা বা পরিমাণভিত্তিক ছাড় থাকলে ফলাফল শুধু শুরুর ধারণা হিসেবে নিন।',

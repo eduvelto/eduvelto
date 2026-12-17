@@ -107,7 +107,8 @@ describe('wedding-guest-food-calculator', () => {
 
   it('an item set to 0 is left out; all items 0 is an error', () => {
     const r = compute({ ...base, riceGrams: 0 });
-    expect(r.ok && r.headline).toBe('0 kg');
+    // depth23B: headline is the first included item, not a fake "0 kg" rice.
+    expect(r.ok && r.headline).toBe('33 kg');
     if (r.ok) expect(r.tiles[0].value).toBe('33 kg');
     expect(compute({
       guests: 200, riceGrams: 0, meatGrams: 0, potatoGrams: 0,

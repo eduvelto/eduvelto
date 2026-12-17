@@ -3,9 +3,24 @@
 // From a tyre marking like 205/55 R16: sidewall height = width × aspect ÷ 100,
 // overall diameter = rim × 25.4 + 2 × sidewall (mm), circumference = π × diameter.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const tyreSizeCalculatorSpec: GeneratedToolSpec = {
@@ -55,9 +70,9 @@ export const tyreSizeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { width: 205, aspect: 55, rim: 16 }, headline: '631.9 mm' },
   compute: (inputs) => {
-    const width = Number(inputs.width);
-    const aspect = Number(inputs.aspect);
-    const rim = Number(inputs.rim);
+    const width = num(inputs.width);
+    const aspect = num(inputs.aspect);
+    const rim = num(inputs.rim);
     if (!Number.isFinite(width) || !Number.isFinite(aspect) || !Number.isFinite(rim)) {
       return {
         ok: false,
@@ -79,7 +94,8 @@ export const tyreSizeCalculatorSpec: GeneratedToolSpec = {
     const sidewall = (width * aspect) / 100;
     const diameter = rim * 25.4 + 2 * sidewall;
     const circumference = Math.PI * diameter;
-    if (!Number.isFinite(diameter) || !Number.isFinite(circumference)) {
+    const revPerKm = 1000000 / circumference;
+    if (!Number.isFinite(diameter) || !Number.isFinite(circumference) || !Number.isFinite(revPerKm)) {
       return {
         ok: false,
         error: {
@@ -95,7 +111,7 @@ export const tyreSizeCalculatorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'সাইডওয়ালের উচ্চতা', en: 'Sidewall height' }, value: `${fmt(sidewall)} mm` },
         { label: { bn: 'পরিধি', en: 'Circumference' }, value: `${fmt(circumference)} mm` },
-        { label: { bn: 'প্রতি কিমিতে ঘূর্ণন', en: 'Revolutions per km' }, value: fmt(1000000 / circumference) },
+        { label: { bn: 'প্রতি কিমিতে ঘূর্ণন', en: 'Revolutions per km' }, value: fmt(revPerKm) },
       ],
       note: {
         bn: 'টায়ারের গায়ে লেখা ২০৫/৫৫ R16-এর অর্থ: প্রস্থ ২০৫ মিমি, সাইডওয়াল প্রস্থের ৫৫%, রিম ১৬ ইঞ্চি।',

@@ -6,14 +6,28 @@
 // the paisa by the largest-remainder method, so the parts always add
 // up exactly to the total bill.
 import type { GeneratedToolSpec } from './types';
-import { normalizeBanglaDigits } from '../banglaDigits';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth23B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function fmtTrim(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth23B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 /** Split totalPaisa by weights; largest remainder keeps the sum exact. */
@@ -100,7 +114,7 @@ export const sharedElectricityBillSplitterSpec: GeneratedToolSpec = {
     headline: '৳3,000.00',
   },
   compute: (inputs) => {
-    const totalBill = Number(inputs.totalBill);
+    const totalBill = num(inputs.totalBill);
     const mode = String(inputs.mode ?? 'units');
     if (!Number.isFinite(totalBill) || totalBill <= 0 || totalBill > 10000000) {
       return {
@@ -111,10 +125,33 @@ export const sharedElectricityBillSplitterSpec: GeneratedToolSpec = {
         },
       };
     }
+    // Only the two real modes: anything else (including prototype-chain
+    // strings) is rejected, never silently treated as by-units (depth23B).
+    if (mode !== 'units' && mode !== 'equal') {
+      return {
+        ok: false,
+        error: {
+          bn: 'ভাগের নিয়ম বেছে নিন — ইউনিট অনুযায়ী বা সমান ভাগ।',
+          en: 'Choose how to split — by units or in equal shares.',
+        },
+      };
+    }
+    // The bill must be a whole number of paisa and at least 1 paisa:
+    // a sub-paisa bill used to round to ৳0.00 with every share 0 (depth23B).
+    const totalPaisa = Math.round(totalBill * 100);
+    if (totalPaisa < 1 || Math.abs(totalBill * 100 - totalPaisa) > 1e-6) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মোট বিল কমপক্ষে ১ পয়সা এবং পয়সা পর্যন্ত নির্ভুল অঙ্কে লিখুন।',
+          en: 'Enter the total bill to the nearest paisa, at least 1 paisa.',
+        },
+      };
+    }
     let weights: number[];
     let weightLabels: { bn: string; en: string }[];
     if (mode === 'equal') {
-      const people = Number(inputs.personCount);
+      const people = num(inputs.personCount);
       if (!Number.isFinite(people) || !Number.isInteger(people) || people < 1 || people > 100) {
         return {
           ok: false,
@@ -127,9 +164,12 @@ export const sharedElectricityBillSplitterSpec: GeneratedToolSpec = {
       weights = Array.from({ length: people }, () => 1);
       weightLabels = weights.map(() => ({ bn: 'সমান ভাগ', en: 'equal share' }));
     } else {
-      const text = normalizeBanglaDigits(String(inputs.unitsList ?? ''));
+      const rawList = inputs.unitsList;
+      const text = typeof rawList === 'string' || typeof rawList === 'number' ? String(rawList) : '';
       const parts = text.split(/[\s,;]+/).filter((p) => p !== '');
-      const units = parts.map((p) => Number(p));
+      // parseLocalizedNumber accepts Bangla digits and rejects hex or
+      // other Number() quirks such as "0x10" (depth23B).
+      const units = parts.map((p) => parseLocalizedNumber(p) ?? Number.NaN);
       if (
         parts.length === 0 || parts.length > 100
         || !units.every((u) => Number.isFinite(u) && u >= 0 && u <= 1000000)
@@ -157,7 +197,6 @@ export const sharedElectricityBillSplitterSpec: GeneratedToolSpec = {
         en: `${fmtTrim(u)} units`,
       }));
     }
-    const totalPaisa = Math.round(totalBill * 100);
     const sharesPaisa = splitPaisa(totalPaisa, weights);
     const shares = sharesPaisa.map((p) => p / 100);
     const totalUnits = mode === 'equal' ? null : weights.reduce((sum, w) => sum + w, 0);
@@ -177,10 +216,10 @@ export const sharedElectricityBillSplitterSpec: GeneratedToolSpec = {
       })),
       note: {
         bn: totalUnits !== null
-          ? `মোট ${fmtTrim(totalUnits)} ইউনিটে প্রতি ইউনিটে পড়েছে প্রায় ৳${fmt(totalBill / totalUnits)}। পয়সা পর্যন্ত হিসাব মেলাতে বড় ভগ্নাংশ যাদের, তাদের ভাগে এক পয়সা করে যোগ হয়েছে — সব ভাগ যোগ করলে ঠিক মোট বিলই হয়। কারও ইউনিট শূন্য হলে তার ভাগ শূন্য; মিটার ভাড়ার মতো নির্দিষ্ট খরচ আলাদা করে ভাগ করতে চাইলে সমান ভাগের নিয়ম ব্যবহার করুন।`
+          ? `মোট ${fmtTrim(totalUnits)} ইউনিটে প্রতি ইউনিটে পড়েছে প্রায় ৳${fmtTrim(totalBill / totalUnits)}। পয়সা পর্যন্ত হিসাব মেলাতে বড় ভগ্নাংশ যাদের, তাদের ভাগে এক পয়সা করে যোগ হয়েছে — সব ভাগ যোগ করলে ঠিক মোট বিলই হয়। কারও ইউনিট শূন্য হলে তার ভাগ শূন্য; মিটার ভাড়ার মতো নির্দিষ্ট খরচ আলাদা করে ভাগ করতে চাইলে সমান ভাগের নিয়ম ব্যবহার করুন।`
           : 'পয়সা পর্যন্ত হিসাব মেলাতে বড় ভগ্নাংশ যাদের, তাদের ভাগে এক পয়সা করে যোগ হয়েছে — সব ভাগ যোগ করলে ঠিক মোট বিলই হয়।',
         en: totalUnits !== null
-          ? `Across ${fmtTrim(totalUnits)} units that is about ৳${fmt(totalBill / totalUnits)} per unit. Shares are rounded to the paisa by largest remainder, so they add up exactly to the total bill. A person with zero units pays zero; use equal shares if fixed charges such as meter rent should be shared by everyone.`
+          ? `Across ${fmtTrim(totalUnits)} units that is about ৳${fmtTrim(totalBill / totalUnits)} per unit. Shares are rounded to the paisa by largest remainder, so they add up exactly to the total bill. A person with zero units pays zero; use equal shares if fixed charges such as meter rent should be shared by everyone.`
           : 'Shares are rounded to the paisa by largest remainder, so they add up exactly to the total bill.',
       },
       copyText: [

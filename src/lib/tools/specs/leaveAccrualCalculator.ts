@@ -6,16 +6,36 @@
 // entitlement is stated or assumed here.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth23A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero balances keep enough decimals so they never
+  // display as a fake 0 or -0 (depth23A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 function parseDate(value: string): number | undefined {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return undefined;
   const [, y, m, d] = match;
-  const time = Date.UTC(Number(y), Number(m) - 1, Number(d));
-  const date = new Date(time);
+  // setUTCFullYear, not Date.UTC: Date.UTC maps years 0-99 onto
+  // 1900-1999, wrongly rejecting e.g. 0099-01-01 (depth23A).
+  const date = new Date(0);
+  date.setUTCFullYear(Number(y), Number(m) - 1, Number(d));
+  date.setUTCHours(0, 0, 0, 0);
+  const time = date.getTime();
   // Reject overflow dates such as 2026-02-31 rolling into March.
   if (date.getUTCFullYear() !== Number(y) || date.getUTCMonth() !== Number(m) - 1
     || date.getUTCDate() !== Number(d)) {
@@ -109,10 +129,10 @@ export const leaveAccrualCalculatorSpec: GeneratedToolSpec = {
     headline: '7 দিন',
   },
   compute: (inputs) => {
-    const annual = Number(inputs.annualLeaveDays);
+    const annual = num(inputs.annualLeaveDays);
     const mode = String(inputs.mode ?? 'months');
-    const months = Number(inputs.monthsWorked);
-    const used = Number(inputs.usedLeaveDays);
+    const months = num(inputs.monthsWorked);
+    const used = num(inputs.usedLeaveDays);
     if (!Number.isFinite(annual) || annual < 1 || annual > 365
       || !Number.isFinite(used) || used < 0 || used > 365) {
       return {
@@ -148,7 +168,9 @@ export const leaveAccrualCalculatorSpec: GeneratedToolSpec = {
           },
         };
       }
-      fraction = days / 365;
+      // Cap at a full year: a 366-day leap-year span must not accrue
+      // more than the annual entitlement (depth23A).
+      fraction = Math.min(1, days / 365);
       periodLabel = { bn: 'কাজের সময়', en: 'Time worked' };
       periodValue = `${fmt(days)} days`;
     } else if (mode === 'months') {
