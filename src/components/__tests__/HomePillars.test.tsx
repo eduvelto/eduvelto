@@ -321,3 +321,91 @@ describe('homepage pillar cards', () => {
     expect(CSS_SRC).toContain('background: #0a3d2c; border-color: #0a3d2c;');
   });
 });
+
+describe('global homepage pillars + tagline (owner brief, 17 Dec 2026)', () => {
+  function globalPillarsBlock(): string {
+    const m = PAGE_SRC.match(/const GLOBAL_PILLARS = \[([\s\S]*?)\n\];/);
+    expect(m, 'GLOBAL_PILLARS array not found in HomePage.tsx').not.toBeNull();
+    return m![1];
+  }
+
+  it('brand tagline is the hero subheading, headline/search/pills kept', () => {
+    expect(PAGE_SRC).toContain("en: 'Smart Tools & Learning Hub for Everyone'");
+    expect(PAGE_SRC).toContain("bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব'");
+    expect(PAGE_SRC).toContain('className="ev-hero3-tagline"');
+    // Owner headline, search and popular pills are untouched.
+    expect(PAGE_SRC).toContain("en: 'Learn Without Limits,'");
+    expect(PAGE_SRC).toContain("en: 'Grow Beyond Horizons.'");
+    expect(PAGE_SRC).toContain('className="ev-hero3-search"');
+    expect(PAGE_SRC).toContain('className="ev-hero3-popular"');
+    // Tagline sits inside the hero, above the search form.
+    const tagline = PAGE_SRC.indexOf('ev-hero3-tagline');
+    expect(tagline).toBeGreaterThan(PAGE_SRC.indexOf('className="ev-hero3-title"'));
+    expect(tagline).toBeLessThan(PAGE_SRC.indexOf('className="ev-hero3-search"'));
+  });
+
+  it('three pillars in brief order, each to its live destination', () => {
+    const block = globalPillarsBlock();
+    const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
+    expect(ids).toEqual(['utility-tools', 'study-focus-hub', 'brain-games']);
+    const expected: [string, string, string, string][] = [
+      ['utility-tools', '/tools', 'Utility Tools', 'ইউটিলিটি টুলস'],
+      ['study-focus-hub', '/tools/focus-workspace', 'Study & Focus Hub', 'স্টাডি ও ফোকাস হাব'],
+      ['brain-games', '/games', 'Brain Games', 'ব্রেইন গেমস'],
+    ];
+    for (const [id, to, titleEn, titleBn] of expected) {
+      const entry = block.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
+      expect(entry, `${id} global pillar entry not found`).not.toBeNull();
+      expect(entry![1]).toContain(`to: '${to}'`);
+      expect(entry![1]).toContain(`titleEn: '${titleEn}'`);
+      expect(entry![1]).toContain(`titleBn: '${titleBn}'`);
+      expect(entry![1]).toContain("descBn: '");
+      expect(entry![1]).toContain("descEn: '");
+      expect(entry![1]).toContain("ctaBn: '");
+      expect(entry![1]).toContain("ctaEn: '");
+    }
+  });
+
+  it('trio renders below the Explore row, above the Digital Store', () => {
+    expect(PAGE_SRC).toContain('className="ev-global-pillars"');
+    expect(PAGE_SRC).toContain('{GLOBAL_PILLARS.map((p) => (');
+    const order = [
+      PAGE_SRC.indexOf('className="ev-rd-hubs"'),
+      PAGE_SRC.indexOf('className="ev-global-pillars"'),
+      PAGE_SRC.indexOf("en: 'Digital Store' })"),
+    ];
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('no displayed counts and no browser/no-upload claim in the trio', () => {
+    const block = globalPillarsBlock();
+    // Owner no-numbers rule (1 Dec 2026): no digits in the copy.
+    expect(block).not.toMatch(/[0-9০-৯]/);
+    // Owner ban (16 Dec 2026): no browser-processing/no-upload claim.
+    expect(block).not.toContain('ব্রাউজারেই হয়');
+    expect(block.toLowerCase()).not.toContain('no upload');
+    expect(block.toLowerCase()).not.toContain('never uploaded');
+  });
+
+  it('trio styles use Eduvelto colours only and cannot overflow mobile', () => {
+    const start = CSS_SRC.indexOf('.ev-hero3-tagline');
+    const end = CSS_SRC.indexOf('/* ---------- education grid ---------- */');
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const block = CSS_SRC.slice(start, end);
+    expect(block).toContain('#0a3d2c');
+    expect(block).toContain('#d9a441');
+    expect(block).toContain('#f4f1e9');
+    expect(block).toContain('background: #fff');
+    // No orange, no pastel tints in the new block.
+    expect(block).not.toContain('#e6f4ea');
+    expect(block).not.toContain('#e8eefc');
+    expect(block).not.toContain('#fdf3d7');
+    expect(block.toLowerCase()).not.toMatch(/#f[0-9a-f]6[0-9a-f]{3}/);
+    // 390px: single shrinkable column; three columns on desktop.
+    expect(block).toContain('grid-template-columns: minmax(0, 1fr)');
+    expect(block).toContain('grid-template-columns: repeat(3, minmax(0, 1fr))');
+    expect(block).toContain('min-width: 0');
+  });
+});

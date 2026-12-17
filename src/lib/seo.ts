@@ -100,7 +100,9 @@ function newsMetaDescription(summary: string, suffix: string): string {
  *  and Facebook facebook.com/EduveltoBD (verified to exist
  *  22 Nov 2026). The founder's personal profiles
  *  (facebook.com/ahmmmizan etc.) belong to the Person, not to the
- *  Organization, so they are NOT listed here. */
+ *  Organization, so they are NOT listed here. Slogan: the brand
+ *  tagline (owner brief, 17 Dec 2026), mirrored in
+ *  scripts/prerender.mjs ORGANIZATION_JSON_LD. */
 export const ORGANIZATION_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -109,7 +111,7 @@ export const ORGANIZATION_JSON_LD = {
   alternateName: 'এডুভেল্টো',
   url: SITE_URL,
   logo: LOGO_URL,
-  slogan: 'Learn • Grow • Achieve',
+  slogan: 'Smart Tools & Learning Hub for Everyone',
   description:
     'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',

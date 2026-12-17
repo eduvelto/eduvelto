@@ -1296,6 +1296,9 @@ describe('resolveRouteSeo — public routes', () => {
       'https://www.facebook.com/EduveltoBD',
     ]);
     expect((org['areaServed'] as Record<string, unknown>)['name']).toBe('Bangladesh');
+    // Brand tagline (owner brief, 17 Dec 2026) replaces the retired
+    // "Learn • Grow • Achieve" slogan in the Organization JSON-LD.
+    expect(org['slogan']).toBe('Smart Tools & Learning Hub for Everyone');
     const flat = JSON.stringify(ORGANIZATION_JSON_LD);
     expect(flat).not.toContain('2005');
     expect(flat).not.toContain('birthDate');
