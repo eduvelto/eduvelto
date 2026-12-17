@@ -117,7 +117,17 @@ export const babyNameGeneratorSpec: GeneratedToolSpec = {
   example: { inputs: { gender: 'girl', letter: 'A' }, headline: 'Anisa' },
   compute: (inputs) => {
     const gender = String(inputs.gender ?? 'any');
-    const letter = String(inputs.letter ?? 'any');
+    const rawLetter = String(inputs.letter ?? 'any');
+    const letter = rawLetter === 'any' ? 'any' : rawLetter.toUpperCase();
+    if (!['girl', 'boy', 'any'].includes(gender) || (letter !== 'any' && !/^[A-Z]$/.test(letter))) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ছেলে-মেয়ে ও শুরুর অক্ষর ঠিকভাবে বাছুন।',
+          en: 'Choose the gender and starting letter correctly.',
+        },
+      };
+    }
     const pool = gender === 'girl' ? GIRL_NAMES : gender === 'boy' ? BOY_NAMES : [...GIRL_NAMES, ...BOY_NAMES];
     let list = pool;
     if (letter !== 'any') {
@@ -126,8 +136,11 @@ export const babyNameGeneratorSpec: GeneratedToolSpec = {
     }
     const index = hashIndex(`${gender}|${letter}`, list.length);
     const picked = list[index];
-    const next = list[(index + 1) % list.length];
-    const after = list[(index + 2) % list.length];
+    // A one- or two-name filtered list must not repeat the picked
+    // name as its own "more names" (e.g. girl + P has only Priya).
+    const more = [1, 2]
+      .map((off) => list[(index + off) % list.length])
+      .filter((entry, i, arr) => entry.name !== picked.name && arr.findIndex((e) => e.name === entry.name) === i);
     const genderLabel = gender === 'girl' ? 'Girl' : gender === 'boy' ? 'Boy' : 'Any';
     return {
       ok: true,
@@ -136,13 +149,13 @@ export const babyNameGeneratorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'অর্থ', en: 'Meaning' }, value: picked.meaning },
         { label: { bn: 'ছেলে / মেয়ে', en: 'Gender' }, value: genderLabel },
-        { label: { bn: 'আরও নাম', en: 'More names' }, value: `${next.name}, ${after.name}` },
+        { label: { bn: 'আরও নাম', en: 'More names' }, value: more.length > 0 ? more.map((e) => e.name).join(', ') : '—' },
       ],
       note: {
         bn: 'একই পছন্দে সবসময় একই নাম আসে। অক্ষর বদলালে অন্য নাম পাবেন; কোনো অক্ষরে নাম না থাকলে পুরো তালিকা থেকে নাম দেওয়া হয়।',
         en: 'The same choices always give the same name. Change the letter to see another name; if no name starts with a letter, the full list is used.',
       },
-      copyText: `Baby name suggestion (${genderLabel}): ${picked.name} — ${picked.meaning}. Also: ${next.name}, ${after.name}.`,
+      copyText: `Baby name suggestion (${genderLabel}): ${picked.name} — ${picked.meaning}.${more.length > 0 ? ` Also: ${more.map((e) => e.name).join(', ')}.` : ''}`,
     };
   },
 };

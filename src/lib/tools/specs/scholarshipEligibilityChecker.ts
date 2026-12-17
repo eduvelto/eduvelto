@@ -5,10 +5,19 @@
 // Every scholarship sets its own thresholds, so all thresholds
 // here are user-entered — no fixed official thresholds are claimed.
 // Always check the official circular for the real conditions.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false result);
+// Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const scholarshipEligibilityCheckerSpec: GeneratedToolSpec = {
@@ -68,12 +77,12 @@ export const scholarshipEligibilityCheckerSpec: GeneratedToolSpec = {
       defaultValue: 300000,
     },
   ],
-  example: { inputs: { applicantGpa: 4.5, minimumGpa: 4, familyIncome: 200000, maximumIncome: 300000 }, headline: 'Eligible' },
+  example: { inputs: { applicantGpa: 4.5, minimumGpa: 4, familyIncome: 200000, maximumIncome: 300000 }, headline: 'Conditions Met' },
   compute: (inputs) => {
-    const gpa = Number(inputs.applicantGpa);
-    const minGpa = Number(inputs.minimumGpa);
-    const income = Number(inputs.familyIncome);
-    const maxIncome = Number(inputs.maximumIncome);
+    const gpa = num(inputs.applicantGpa);
+    const minGpa = num(inputs.minimumGpa);
+    const income = num(inputs.familyIncome);
+    const maxIncome = num(inputs.maximumIncome);
     if (![gpa, minGpa, income, maxIncome].every((v) => Number.isFinite(v))) {
       return {
         ok: false,
@@ -100,10 +109,12 @@ export const scholarshipEligibilityCheckerSpec: GeneratedToolSpec = {
     const gpaMarginText = `${gpaMargin >= 0 ? '+' : ''}${fmt(gpaMargin)}`;
     return {
       ok: true,
-      headline: eligible ? 'Eligible' : 'Not Eligible',
-      headlineLabel: { bn: 'যোগ্যতার ফলাফল', en: 'Eligibility result' },
+      // Honesty wording: only the two user-entered conditions are
+      // checked, so the headline must not promise eligibility itself.
+      headline: eligible ? 'Conditions Met' : 'Conditions Not Met',
+      headlineLabel: { bn: 'শর্তের ফলাফল', en: 'Conditions result' },
       tiles: [
-        { label: { bn: 'যোগ্যতার ফলাফল', en: 'Eligibility result' }, value: eligible ? 'Eligible' : 'Not Eligible' },
+        { label: { bn: 'শর্তের ফলাফল', en: 'Conditions result' }, value: eligible ? 'Conditions Met' : 'Conditions Not Met' },
         { label: { bn: 'জিপিএ ব্যবধান', en: 'GPA margin' }, value: gpaMarginText },
         { label: { bn: 'আয়ের ব্যবধান', en: 'Income margin' }, value: `৳${fmt(incomeMargin)}` },
       ],
@@ -116,8 +127,8 @@ export const scholarshipEligibilityCheckerSpec: GeneratedToolSpec = {
           : 'Not all conditions are met. Thresholds differ by scholarship — always check the official circular before applying.',
       },
       copyText: eligible
-        ? `Scholarship eligibility: eligible (GPA ${fmt(gpa)} vs minimum ${fmt(minGpa)}, income ৳${fmt(income)} vs maximum ৳${fmt(maxIncome)}).`
-        : `Scholarship eligibility: not eligible (GPA ${fmt(gpa)} vs minimum ${fmt(minGpa)}, income ৳${fmt(income)} vs maximum ৳${fmt(maxIncome)}).`,
+        ? `Scholarship conditions check: both conditions met (GPA ${fmt(gpa)} vs minimum ${fmt(minGpa)}, income ৳${fmt(income)} vs maximum ৳${fmt(maxIncome)}).`
+        : `Scholarship conditions check: conditions not met (GPA ${fmt(gpa)} vs minimum ${fmt(minGpa)}, income ৳${fmt(income)} vs maximum ৳${fmt(maxIncome)}).`,
     };
   },
 };

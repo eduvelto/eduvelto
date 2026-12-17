@@ -3,10 +3,19 @@
 // Bangladesh education board grade table (SSC/HSC): 80+ A+ (5.00),
 // 70–79 A (4.00), 60–69 A− (3.50), 50–59 B (3.00), 40–49 C (2.00),
 // 33–39 D (1.00), 0–32 F (0.00). Per-subject grade point only.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false result);
+// Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 function gradeFor(marks: number): { grade: string; point: number } {
@@ -51,7 +60,7 @@ export const gradePointCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { marks: 72 }, headline: 'A (4.00)' },
   compute: (inputs) => {
-    const marks = Number(inputs.marks);
+    const marks = num(inputs.marks);
     if (!Number.isFinite(marks)) {
       return {
         ok: false,

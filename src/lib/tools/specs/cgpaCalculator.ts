@@ -2,10 +2,19 @@
 //
 // CGPA = Σ(credit × grade point) / Σ(credit), on the 4.00 scale,
 // for three courses.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false result);
+// Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const cgpaCalculatorSpec: GeneratedToolSpec = {
@@ -88,8 +97,8 @@ export const cgpaCalculatorSpec: GeneratedToolSpec = {
     headline: '3.56',
   },
   compute: (inputs) => {
-    const credits = [Number(inputs.credits1), Number(inputs.credits2), Number(inputs.credits3)];
-    const grades = [Number(inputs.grade1), Number(inputs.grade2), Number(inputs.grade3)];
+    const credits = [num(inputs.credits1), num(inputs.credits2), num(inputs.credits3)];
+    const grades = [num(inputs.grade1), num(inputs.grade2), num(inputs.grade3)];
     if (credits.some((c) => !Number.isFinite(c)) || grades.some((g) => !Number.isFinite(g))) {
       return {
         ok: false,

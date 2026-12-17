@@ -4,10 +4,25 @@
 // 1 m³ = 1,000 litres. Days of supply = litres / daily usage.
 // CORRECTION to the brief: the cylinder example (d 1 m, h 1.5 m) is
 // π × 0.25 × 1.5 × 1000 = 1,178.1 L, not the rounded 1,178 L.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Cubic metres need more decimals: a small tank is 0.0008 m³, which
+// fmt would show as a false "0 m³" beside a non-zero litre headline.
+function fmtM3(n: number): string {
+  return n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false result);
+// Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const waterTankCalculatorSpec: GeneratedToolSpec = {
@@ -88,11 +103,11 @@ export const waterTankCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { shape: 'cylinder', diameter: 1, height: 1.5, length: 2, width: 1, dailyUsage: 200 }, headline: '1,178.1 L' },
   compute: (inputs) => {
     const shape = String(inputs.shape);
-    const diameter = Number(inputs.diameter);
-    const height = Number(inputs.height);
-    const length = Number(inputs.length);
-    const width = Number(inputs.width);
-    const dailyUsage = Number(inputs.dailyUsage);
+    const diameter = num(inputs.diameter);
+    const height = num(inputs.height);
+    const length = num(inputs.length);
+    const width = num(inputs.width);
+    const dailyUsage = num(inputs.dailyUsage);
     if (shape !== 'cylinder' && shape !== 'rectangular') {
       return {
         ok: false,
@@ -145,7 +160,7 @@ export const waterTankCalculatorSpec: GeneratedToolSpec = {
       headline: `${fmt(litres)} L`,
       headlineLabel: { bn: 'ধারণক্ষমতা', en: 'Tank capacity' },
       tiles: [
-        { label: { bn: 'ঘনমিটার', en: 'Cubic metres' }, value: `${fmt(volumeM3)} m³` },
+        { label: { bn: 'ঘনমিটার', en: 'Cubic metres' }, value: `${fmtM3(volumeM3)} m³` },
         { label: { bn: 'কত দিন চলবে', en: 'Days of supply' }, value: `${fmt(days)} দিন` },
         { label: { bn: 'দৈনিক ব্যবহার', en: 'Daily usage' }, value: `${fmt(dailyUsage)} L` },
       ],
@@ -153,7 +168,7 @@ export const waterTankCalculatorSpec: GeneratedToolSpec = {
         bn: 'দিনের হিসাব ধরে নেয় ট্যাংক পুরো ভরা আর ব্যবহার প্রতিদিন সমান। বাস্তবে ট্যাংক পুরোপুরি খালি করা যায় না, তাই কিছু পানি সবসময় থেকে যায়।',
         en: 'Days of supply assumes a full tank and steady daily use. In practice a tank is never fully emptied, so some water always remains.',
       },
-      copyText: `Water tank (${shape}): capacity ${fmt(litres)} L (${fmt(volumeM3)} m³), about ${fmt(days)} days at ${fmt(dailyUsage)} L/day`,
+      copyText: `Water tank (${shape}): capacity ${fmt(litres)} L (${fmtM3(volumeM3)} m³), about ${fmt(days)} days at ${fmt(dailyUsage)} L/day`,
     };
   },
 };

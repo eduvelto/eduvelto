@@ -21700,7 +21700,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `পরীক্ষা পর্যন্ত বাকি দিন লিখুন; অন্তত ১, শুরুতে ১০ থাকে।`,
         `সমাপ্তির শতাংশ পড়ুন; সঙ্গে বাকি অধ্যায়, প্রতিদিনের লক্ষ্য ও অবস্থা থাকে।`,
       ],
-      formula: `নিয়ম: সমাপ্তি = শেষ করা ÷ মোট × ১০০। প্রতিদিনের লক্ষ্য = (মোট − শেষ করা) ÷ বাকি দিন। লক্ষ্য দিনে ১ অধ্যায় বা কম হলে অবস্থা ঠিক পথে, বেশি হলে চাপে আছে।`,
+      formula: `নিয়ম: অধ্যায় ও দিন পূর্ণ সংখ্যায় বসাতে হয়। সমাপ্তি = শেষ করা ÷ মোট × ১০০। প্রতিদিনের লক্ষ্য = (মোট − শেষ করা) ÷ বাকি দিন। লক্ষ্য দিনে ১ অধ্যায় বা কম হলে অবস্থা ঠিক পথে, বেশি হলে চাপে আছে।`,
       example: `উদাহরণ: ১২ অধ্যায়ের মধ্যে ৭টি শেষ হলে সমাপ্তি ৭ ÷ ১২ × ১০০ ≈ ৫৮.৩৩%। বাকি ৫ অধ্যায় ১০ দিনে পড়তে প্রতিদিন ০.৫ অধ্যায় লাগবে, তাই অবস্থা ঠিক পথে।`,
       faq: [
         { q: `অধ্যায়গুলো সমান বড় না হলে?`, a: `টুলটি সমান ধরে; বড় অধ্যায়কে দুটি ধরে গুনলে হিসাব বাস্তবের কাছাকাছি হবে।` },
@@ -21718,7 +21718,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the days left before the exam, at least 1; it starts at 10.`,
         `Read the completion percentage, with chapters left, the daily target and your status.`,
       ],
-      formula: `Rule: completion = done ÷ total × 100. Daily target = (total − done) ÷ days left. A target of one chapter a day or less is on track; more than that is a tight schedule.`,
+      formula: `Rule: chapters and days are entered as whole numbers. Completion = done ÷ total × 100. Daily target = (total − done) ÷ days left. A target of one chapter a day or less is on track; more than that is a tight schedule.`,
       example: `Example: 7 of 12 chapters done is 7 ÷ 12 × 100 ≈ 58.33% complete. The remaining 5 chapters over 10 days need 0.5 chapters a day, so the status is on track.`,
       faq: [
         { q: `What if chapters are not equally sized?`, a: `The tool treats them as equal; counting a long chapter as two brings the plan closer to reality.` },
@@ -22567,14 +22567,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'baby-name-generator': {
     bn: {
       title: `শিশুর নাম জেনারেটর`,
-      intro: `ছেলে, মেয়ে বা যেকোনো বেছে শুরুর অক্ষর দিলে এই টুল তৈরি তালিকা থেকে অর্থসহ একটি নামের পরামর্শ ও আরও দুটি নাম দেখায়। একই পছন্দে সবসময় একই নাম আসে, কারণ বাছাইটি এলোমেলো নয়, নির্দিষ্ট হিসাবভিত্তিক।`,
+      intro: `ছেলে, মেয়ে বা যেকোনো বেছে শুরুর অক্ষর দিলে এই টুল তৈরি তালিকা থেকে অর্থসহ একটি নামের পরামর্শ ও আরও সর্বোচ্চ দুটি নাম দেখায়। একই পছন্দে সবসময় একই নাম আসে, কারণ বাছাইটি এলোমেলো নয়, নির্দিষ্ট হিসাবভিত্তিক।`,
       howTo: [
         `ছেলে, মেয়ে নাকি যেকোনো — একটি বাছুন।`,
         `শুরুর অক্ষর বাছুন, অথবা যেকোনো রেখে দিন।`,
         `নামের পরামর্শ ও তার অর্থ পড়ুন; অর্থ ইংরেজিতে দেখায়।`,
         `অন্য নাম পেতে অক্ষর বা ছেলে-মেয়ে পছন্দ বদলান।`,
       ],
-      formula: `নিয়ম: প্রথমে পছন্দ অনুযায়ী নামের তালিকা ছোট হয়, অক্ষর দেওয়া থাকলে সেই অক্ষরে শুরু হওয়া নামগুলোই থাকে। তারপর ছেলে-মেয়ে ও অক্ষরের লেখা থেকে একটি নির্দিষ্ট সংখ্যা বের করে সেই অনুযায়ী একটি নাম বাছা হয়, পরের দুটি নামও দেখানো হয়।`,
+      formula: `নিয়ম: প্রথমে পছন্দ অনুযায়ী নামের তালিকা ছোট হয়, অক্ষর দেওয়া থাকলে সেই অক্ষরে শুরু হওয়া নামগুলোই থাকে। তারপর ছেলে-মেয়ে ও অক্ষরের লেখা থেকে একটি নির্দিষ্ট সংখ্যা বের করে সেই অনুযায়ী একটি নাম বাছা হয়, পরের নামগুলোও দেখানো হয় (তালিকা ছোট হলে কম)।`,
       example: `উদাহরণ: মেয়ে ও শুরুর অক্ষর A বাছলে পরামর্শ আসে Anisa, অর্থ Friendly, আর আরও নাম হিসেবে থাকে Aisha ও Anika। একই পছন্দ আবার দিলেও একই নামই আসবে।`,
       faq: [
         { q: `প্রতিবার কি নতুন নাম আসবে?`, a: `না, একই পছন্দে সবসময় একই নাম আসে; বদলাতে অক্ষর বা পছন্দ বদলান।` },
@@ -22585,14 +22585,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Baby Name Generator`,
-      intro: `Pick girl, boy or any, plus a starting letter, and this tool suggests a name with its meaning and two more names from its built-in list. The same choices always give the same name, because the pick follows a fixed calculation, not chance.`,
+      intro: `Pick girl, boy or any, plus a starting letter, and this tool suggests a name with its meaning and up to two more names from its built-in list. The same choices always give the same name, because the pick follows a fixed calculation, not chance.`,
       howTo: [
         `Choose girl, boy or any.`,
         `Choose a starting letter, or leave it on any.`,
         `Read the suggested name and its meaning.`,
         `Change the letter or gender choice to see a different name.`,
       ],
-      formula: `Rule: the name list is first narrowed by your choices; with a letter, only names starting with it stay. A fixed number is then worked out from the gender and letter text to pick one name, and the next two names are shown as well.`,
+      formula: `Rule: the name list is first narrowed by your choices; with a letter, only names starting with it stay. A fixed number is then worked out from the gender and letter text to pick one name, and the next names are shown as well (fewer when the list is small).`,
       example: `Example: girl with starting letter A suggests Anisa, meaning Friendly, with Aisha and Anika as more names. Entering the same choices again gives the same name.`,
       faq: [
         { q: `Will I get a new name each time?`, a: `No, the same choices always give the same name; change the letter or choice for another.` },
@@ -23603,7 +23603,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: জিপিএ ন্যূনতম জিপিএর সমান বা বেশি এবং আয় সর্বোচ্চ আয়সীমার সমান বা কম হলে দুটি শর্ত মিলেছে ধরা হয়। জিপিএ ব্যবধান = আপনার জিপিএ − ন্যূনতম জিপিএ, আর আয়ের ব্যবধান = সর্বোচ্চ আয়সীমা − আপনার আয়।`,
       example: `উদাহরণ: জিপিএ ৪.৫, ন্যূনতম ৪.০, আয় ২,০০,০০০ টাকা ও আয়সীমা ৩,০০,০০০ টাকা হলে দুটি শর্তই মেলে — জিপিএ ব্যবধান +০.৫ আর আয়ের ব্যবধান ১,০০,০০০ টাকা। তবু আবেদনের আগে বিজ্ঞপ্তির বাকি শর্ত দেখে নিন।`,
       faq: [
-        { q: `যোগ্য দেখালে কি বৃত্তি পাবই?`, a: `না, এটি শুধু দুটি শর্তের হিসাব; চূড়ান্ত সিদ্ধান্ত কর্তৃপক্ষের, নিশ্চয়তা দেওয়া হয় না।` },
+        { q: `শর্ত মিলেছে দেখালে কি বৃত্তি পাবই?`, a: `না, এটি শুধু আপনার বসানো দুটি শর্তের হিসাব; চূড়ান্ত সিদ্ধান্ত কর্তৃপক্ষের, নিশ্চয়তা দেওয়া হয় না।` },
         { q: `শর্তগুলো কোথা থেকে পাব?`, a: `সেই বৃত্তির অফিসিয়াল বিজ্ঞপ্তি থেকে; টুলে কোনো নির্দিষ্ট বৃত্তির শর্ত বসানো নেই।` },
         { q: `জিপিএ ঠিক ন্যূনতমের সমান হলে?`, a: `শর্ত মিলেছে ধরা হয়, কারণ সমান বা বেশি হলেই চলে।` },
         { q: `আয় ঠিক আয়সীমার সমান হলে?`, a: `সেটিও মিলেছে ধরা হয়, কারণ সমান বা কম হলেই চলে।` },
@@ -23621,7 +23621,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: both conditions count as met when your GPA is at least the minimum and your income is at most the maximum. GPA margin = your GPA − minimum GPA, and income margin = maximum income − your income.`,
       example: `Example: GPA 4.5 against a minimum of 4.0, and income of 200,000 taka against a maximum of 300,000, meets both conditions — a GPA margin of +0.5 and an income margin of 100,000 taka. Still check the circular's other conditions before applying.`,
       faq: [
-        { q: `If it says eligible, will I get the scholarship?`, a: `No, it checks only these two conditions; the authority decides, with no guarantee.` },
+        { q: `If it says conditions met, will I get the scholarship?`, a: `No, it checks only the two conditions you entered; the authority decides, with no guarantee.` },
         { q: `Where do the thresholds come from?`, a: `From that scholarship's official circular; no specific scholarship is built in.` },
         { q: `What if my GPA exactly equals the minimum?`, a: `It counts as met, since equal or higher passes.` },
         { q: `What if income exactly equals the maximum?`, a: `That also counts as met, since equal or lower passes.` },

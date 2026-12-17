@@ -6,10 +6,19 @@
 // (ENERGY STAR bare-lamp minimum) and LED ≈ 90 lm/W (FTC guidance: an
 // 800-lumen bulb draws about 9 W). All figures are approximate — the
 // package label governs.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false result);
+// Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 const INC_POINTS: Array<[number, number]> = [
@@ -73,7 +82,7 @@ export const bulbWattageConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { lumens: 800, type: 'incandescent' }, headline: '60 W' },
   compute: (inputs) => {
-    const lumens = Number(inputs.lumens);
+    const lumens = num(inputs.lumens);
     const type = String(inputs.type);
     if (!Number.isFinite(lumens) || !['incandescent', 'cfl', 'led'].includes(type)) {
       return {

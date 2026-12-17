@@ -4,10 +4,19 @@
 // Chapters per day needed = (total − done) ÷ days left.
 // On track means 1 chapter a day or less is enough; more than that
 // is a tight schedule. Pure arithmetic on the user's own numbers.
+import { parseLocalizedNumber } from '../banglaDigits';
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+
+// Blank/missing/boolean inputs must never become 0 (a false result);
+// Bangla-digit strings parse like the UI.
+function num(v: unknown): number {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 export const syllabusCompletionCalculatorSpec: GeneratedToolSpec = {
@@ -57,15 +66,24 @@ export const syllabusCompletionCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { total: 12, done: 7, days: 10 }, headline: '58.33%' },
   compute: (inputs) => {
-    const total = Number(inputs.total);
-    const done = Number(inputs.done);
-    const days = Number(inputs.days);
+    const total = num(inputs.total);
+    const done = num(inputs.done);
+    const days = num(inputs.days);
     if (!Number.isFinite(total) || !Number.isFinite(done) || !Number.isFinite(days)) {
       return {
         ok: false,
         error: {
           bn: 'তিনটি সংখ্যাই ঠিকভাবে বসান।',
           en: 'Enter all three numbers correctly.',
+        },
+      };
+    }
+    if (!Number.isInteger(total) || !Number.isInteger(done) || !Number.isInteger(days)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'অধ্যায় ও দিনের সংখ্যা পূর্ণ সংখ্যা হতে হবে।',
+          en: 'Chapters and days must be whole numbers.',
         },
       };
     }
