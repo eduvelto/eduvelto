@@ -4,7 +4,7 @@
 // equal grid (cell rectangles, with leftover pixels spread over the
 // leading rows/columns so the cells cover the image exactly) and
 // sizing a PNG from an SVG's aspect ratio. Canvas rasterization and
-// downloads live in the page components; files never leave the device.
+// downloads live in the page components.
 // Pure logic: no React, no network, no storage.
 
 /** Upload size guard shared by the image tools (10 MB). */
@@ -36,9 +36,12 @@ export function gridCells(
   cols: number,
 ): GridCell[] | null {
   if (
-    !Number.isFinite(imageWidth) || !Number.isFinite(imageHeight) ||
+    !Number.isInteger(imageWidth) || !Number.isInteger(imageHeight) ||
     !Number.isInteger(rows) || !Number.isInteger(cols) ||
-    imageWidth <= 0 || imageHeight <= 0 || rows < 1 || rows > 10 || cols < 1 || cols > 10
+    imageWidth <= 0 || imageHeight <= 0 || rows < 1 || rows > 10 || cols < 1 || cols > 10 ||
+    // A grid finer than the pixels would make zero-size pieces,
+    // which canvas cannot encode.
+    cols > imageWidth || rows > imageHeight
   ) {
     return null;
   }

@@ -12,7 +12,6 @@
 // drawn with a counter-rotation about its anchor). Width is in
 // millimetres; height follows width, never stretched. An image wider
 // than the page at the chosen width is scaled down to fit.
-// 100% in-browser; nothing is uploaded.
 
 import { parsePageSelection } from './pdfSplitter';
 import { mmToPt, displayedSize } from './pdfPrintLayout';
@@ -67,8 +66,12 @@ export async function stampImageOnPdf(
     throw new Error('Choose an image file (PNG or JPG) to stamp');
   }
   const imageType = (image.type || '').toLowerCase();
-  const isPng = imageType === 'image/png';
-  const isJpg = imageType === 'image/jpeg' || imageType === 'image/jpg';
+  const imageName = (image as File).name?.toLowerCase() ?? '';
+  const isPng = imageType === 'image/png' || (imageType === '' && imageName.endsWith('.png'));
+  const isJpg =
+    imageType === 'image/jpeg' ||
+    imageType === 'image/jpg' ||
+    (imageType === '' && /\.(jpe?g)$/.test(imageName));
   if (!isPng && !isJpg) {
     throw new Error('The image must be a PNG or JPG file');
   }
@@ -85,6 +88,13 @@ export async function stampImageOnPdf(
     throw new Error(`Distance from the edge must be between 0 and 100 mm, got ${edgeMm}`);
   }
   const position = options.position ?? 'bottom-right';
+  const POSITIONS: ImageStampPosition[] = [
+    'top-left', 'top-center', 'top-right',
+    'bottom-left', 'bottom-center', 'bottom-right', 'center',
+  ];
+  if (!POSITIONS.includes(position)) {
+    throw new Error(`Stamp position must be one of ${POSITIONS.join(', ')}, got "${position}"`);
+  }
 
   const { PDFDocument, degrees } = await import('pdf-lib');
   let source: Awaited<ReturnType<typeof PDFDocument.load>>;
@@ -105,10 +115,14 @@ export async function stampImageOnPdf(
   >;
   let embedded: EmbeddedImage;
   const output = await PDFDocument.create();
-  if (isPng) {
-    embedded = await output.embedPng(await image.arrayBuffer());
-  } else {
-    embedded = await output.embedJpg(await image.arrayBuffer());
+  try {
+    if (isPng) {
+      embedded = await output.embedPng(await image.arrayBuffer());
+    } else {
+      embedded = await output.embedJpg(await image.arrayBuffer());
+    }
+  } catch {
+    throw new Error('Could not read this image — it may be corrupt or not really a PNG/JPG');
   }
   const naturalWidth = embedded.width;
   const naturalHeight = embedded.height;

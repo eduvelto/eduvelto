@@ -6,7 +6,7 @@
 // content, so most password-protected files count without the
 // password. Unreadable files are listed as "could not read" instead
 // of a number; the others are still counted. CSV is built by hand
-// (no lib). 100% in-browser; nothing is uploaded.
+// (no lib).
 
 export interface PdfPageCountRow {
   name: string;
@@ -23,6 +23,7 @@ export interface PdfPageCountResult {
   totalPages: number;
   totalSheets: number;
   countedFiles: number;
+  totalSizeBytes: number;
 }
 
 export const PDF_PAGE_COUNTER_MAX_FILES = 100;
@@ -30,6 +31,9 @@ export const PDF_PAGE_COUNTER_MAX_MB = 50;
 
 /** Sheets for double-sided printing: each document starts on a fresh sheet. */
 export function sheetsFor(pages: number): number {
+  if (!Number.isInteger(pages) || pages < 0) {
+    throw new Error(`Page count must be a whole number of 0 or more, got ${pages}`);
+  }
   return Math.ceil(pages / 2);
 }
 
@@ -38,7 +42,10 @@ export function sheetsFor(pages: number): number {
  * that file gets a null count and an error note. Throws only when
  * the file list itself is empty or over the cap.
  */
-export async function countPdfPages(files: File[]): Promise<PdfPageCountResult> {
+export async function countPdfPages(
+  files: File[],
+  onProgress?: (done: number, total: number) => void,
+): Promise<PdfPageCountResult> {
   if (!Array.isArray(files) || files.length === 0) {
     throw new Error('Choose at least one PDF file');
   }
@@ -47,7 +54,10 @@ export async function countPdfPages(files: File[]): Promise<PdfPageCountResult> 
   }
   const { PDFDocument } = await import('pdf-lib');
   const rows: PdfPageCountRow[] = [];
+  let done = 0;
   for (const file of files) {
+    done += 1;
+    onProgress?.(done, files.length);
     if (!(file instanceof Blob) || file.size === 0) {
       rows.push({ name: file?.name ?? 'file', pages: null, sheets: null, sizeBytes: 0, error: 'Empty file' });
       continue;
@@ -81,13 +91,18 @@ export async function countPdfPages(files: File[]): Promise<PdfPageCountResult> 
     totalPages: rows.reduce((sum, r) => sum + (r.pages ?? 0), 0),
     totalSheets: rows.reduce((sum, r) => sum + (r.sheets ?? 0), 0),
     countedFiles: rows.filter((r) => r.pages !== null).length,
+    totalSizeBytes: rows.reduce((sum, r) => sum + r.sizeBytes, 0),
   };
 }
 
 /** CSV for the count table (opens in Excel / Sheets). */
 export function pageCountCsv(result: PdfPageCountResult): string {
-  const esc = (v: string): string =>
-    /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  const esc = (v: string): string => {
+    // Spreadsheet formula injection: a name starting = + - @ (after
+    // optional spaces/tabs) can run as a formula in Excel/Sheets.
+    const safe = /^[\s\t]*[=+\-@]/.test(v) ? `'${v}` : v;
+    return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  };
   const lines = ['File,Pages,Double-sided sheets,Size (bytes)'];
   for (const row of result.rows) {
     lines.push(
@@ -99,6 +114,6 @@ export function pageCountCsv(result: PdfPageCountResult): string {
       ].join(','),
     );
   }
-  lines.push(`Total,${result.totalPages},${result.totalSheets},`);
+  lines.push(`Total,${result.totalPages},${result.totalSheets},${result.totalSizeBytes ?? ''}`);
   return lines.join('\n');
 }

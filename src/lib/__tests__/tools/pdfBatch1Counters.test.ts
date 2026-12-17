@@ -121,6 +121,6 @@ describe('countPdfPages', () => {
     const lines = csv.split('\n');
     expect(lines[0]).toBe('File,Pages,Double-sided sheets,Size (bytes)');
     expect(lines[1]).toMatch(/^x\.pdf,3,2,\d+$/);
-    expect(lines[2]).toBe('Total,3,2,');
+    expect(lines[2]).toMatch(/^Total,3,2,\d+$/);
   });
 });

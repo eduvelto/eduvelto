@@ -5,7 +5,7 @@
 // positions only, no free drag placement (pdf-editor covers free
 // placement). Transparent PNGs stay transparent; JPGs always carry
 // a solid (usually white) rectangle. Width in millimetres; height
-// follows width, never stretched. 100% in-browser; nothing is uploaded.
+// follows width, never stretched.
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
@@ -18,6 +18,10 @@ import {
   type ImageStampPosition,
 } from '../../lib/tools/pdfImageStamper';
 import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -88,9 +92,10 @@ export function PdfImageStamperTool() {
   const [image, setImage] = useState<File | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [position, setPosition] = useState<ImageStampPosition>('bottom-right');
-  const [widthMm, setWidthMm] = useState(30);
+  const [widthMm, setWidthMm] = useState('30');
   const [opacity, setOpacity] = useState(100);
-  const [edgeMm, setEdgeMm] = useState(10);
+  const [edgeMm, setEdgeMm] = useState('10');
+  const [outputName, setOutputName] = useState('');
   const [pagesText, setPagesText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -108,6 +113,26 @@ export function PdfImageStamperTool() {
     return () => URL.revokeObjectURL(url);
   }, [image]);
 
+  /** Any option change makes a previous download stale. */
+  function optionChanged(): void {
+    setDone(null);
+    setResultBlob(null);
+    setScaledToFit(false);
+  }
+
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (!picked) return;
+      e.preventDefault();
+      if (picked.type.startsWith('image/')) handleImageFiles(e.clipboardData!.files);
+      else void handlePdfFiles(e.clipboardData!.files);
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function clearResults(): void {
     setError(null);
     setDone(null);
@@ -120,6 +145,8 @@ export function PdfImageStamperTool() {
     if (!selected) return;
     clearResults();
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -127,6 +154,7 @@ export function PdfImageStamperTool() {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
+      setOutputName(pdfOutputName(selected.name, 'stamped'));
     } catch {
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
@@ -136,7 +164,8 @@ export function PdfImageStamperTool() {
     const selected = files?.[0];
     if (!selected) return;
     clearResults();
-    if (!/^image\/(png|jpe?g)$/i.test(selected.type)) {
+    if (!/^image\/(png|jpe?g)$/i.test(selected.type) && !/\.(png|jpe?g)$/i.test(selected.name)) {
+      setImage(null);
       setError(t({ bn: 'ছবিটি PNG বা JPG হতে হবে।', en: 'The image must be a PNG or JPG file.' }));
       return;
     }
@@ -154,6 +183,7 @@ export function PdfImageStamperTool() {
       const logo = await makeSampleLogo();
       setFile(sample);
       setPageCount(2);
+      setOutputName(pdfOutputName(sample.name, 'stamped'));
       setImage(logo);
       setDone(t({ bn: 'নমুনা PDF ও লোগো তৈরি হয়েছে — ছবি বসিয়ে দেখুন।', en: 'Sample PDF and logo created — try stamping the image.' }));
     } catch {
@@ -177,21 +207,21 @@ export function PdfImageStamperTool() {
     try {
       const result = await stampImageOnPdf(file, image, {
         position,
-        widthMm,
+        widthMm: parseLocalizedNumber(widthMm) ?? Number.NaN,
         opacity: opacity / 100,
-        edgeMm,
+        edgeMm: parseLocalizedNumber(edgeMm) ?? Number.NaN,
         pages: pagesText.trim() !== '' ? pagesText : undefined,
       });
       setResultBlob(result.blob);
       setScaledToFit(result.scaledToFit);
       setDone(
         t({
-          bn: `${result.stampedPages.length} পাতায় ছবি বসানো হয়েছে — ${result.pageCount} পাতার মধ্যে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          bn: `${toBanglaDigits(result.stampedPages.length)} পাতায় ছবি বসানো হয়েছে — ${toBanglaDigits(result.pageCount)} পাতার মধ্যে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
           en: `Image stamped on ${result.stampedPages.length} of ${result.pageCount} page(s). Download it free below.`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'ছবি বসানো যায়নি — ফাইলগুলো সঠিক কি না দেখুন।', en: 'Could not stamp the image — check the files are valid.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -281,7 +311,7 @@ export function PdfImageStamperTool() {
               id="stamp-position"
               style={inputStyle}
               value={position}
-              onChange={(e) => setPosition(e.target.value as ImageStampPosition)}
+              onChange={(e) => { setPosition(e.target.value as ImageStampPosition); optionChanged(); }}
             >
               {(Object.keys(POSITION_LABELS) as ImageStampPosition[]).map((key) => (
                 <option key={key} value={key}>{t(POSITION_LABELS[key])}</option>
@@ -293,12 +323,10 @@ export function PdfImageStamperTool() {
             <input
               id="stamp-width"
               style={inputStyle}
-              type="number"
-              min={5}
-              max={500}
-              step={1}
+              type="text"
+              inputMode="decimal"
               value={widthMm}
-              onChange={(e) => setWidthMm(Number(e.target.value))}
+              onChange={(e) => { setWidthMm(e.target.value); optionChanged(); }}
             />
             <label style={optionLabelStyle} htmlFor="stamp-opacity">
               {t({ bn: `স্বচ্ছতা — ${opacity}%`, en: `Opacity — ${opacity}%` })}
@@ -311,7 +339,7 @@ export function PdfImageStamperTool() {
               max={100}
               step={5}
               value={opacity}
-              onChange={(e) => setOpacity(Number(e.target.value))}
+              onChange={(e) => { setOpacity(Number(e.target.value)); optionChanged(); }}
             />
             <p style={noteStyle}>
               {t({ bn: 'লেটারহেডের লোগোর জন্য ১০০%, আর মাঝখানে হালকা চিহ্নের জন্য ২০–৩০% ভালো।', en: '100% suits a letterhead logo; 20–30% suits a faint mark in the centre.' })}
@@ -322,12 +350,10 @@ export function PdfImageStamperTool() {
             <input
               id="stamp-edge"
               style={inputStyle}
-              type="number"
-              min={0}
-              max={100}
-              step={1}
+              type="text"
+              inputMode="decimal"
               value={edgeMm}
-              onChange={(e) => setEdgeMm(Number(e.target.value))}
+              onChange={(e) => { setEdgeMm(e.target.value); optionChanged(); }}
             />
             <label style={optionLabelStyle} htmlFor="stamp-pages">
               {t({ bn: 'পাতা (খালি রাখলে সব পাতা, যেমন 1 বা 2-5)', en: 'Pages (empty = every page, e.g. 1 or 2-5)' })}
@@ -338,8 +364,9 @@ export function PdfImageStamperTool() {
               type="text"
               placeholder="1, 2-5"
               value={pagesText}
-              onChange={(e) => setPagesText(e.target.value)}
+              onChange={(e) => { setPagesText(e.target.value); optionChanged(); }}
             />
+            <PdfOutputNameField id="stamp-output" value={outputName} onChange={setOutputName} />
           </>
         }
       >
@@ -356,7 +383,7 @@ export function PdfImageStamperTool() {
         ) : null}
         {done && resultBlob && file ? (
           <div style={{ marginTop: 12 }}>
-            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'stamped'), resultBlob)} />
+            <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'stamped')), resultBlob)} />
           </div>
         ) : null}
       </PdfBatchLayout>

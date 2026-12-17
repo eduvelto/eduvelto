@@ -15,9 +15,9 @@
 // Engine: resizePdfPages() in src/lib/tools/pdfPrintLayout.ts (pdf-lib,
 // dynamic import). Content is a scaled VECTOR copy — text stays sharp
 // and selectable. Warns BEFORE running when "keep size" would cut a
-// page's edges on a smaller target. 100% in-browser; nothing is uploaded.
+// page's edges on a smaller target.
 // Alias: /bn/tools/pdf-resizer redirects here (TOOL_SLUG_ALIASES).
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, labelStyle, cardStyle, noteStyle, shortInputStyle, buttonStyle } from './toolUi';
 import { PdfBatchDropZone, ToolStepHeader, COLUMNS_CSS, optionsCardStyle, goldRunButtonStyle, ghostButtonStyle } from './PdfBatchLayout';
@@ -33,6 +33,10 @@ import {
 } from '../../lib/tools/pdfPrintLayout';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -84,8 +88,24 @@ export function PdfPageResizerTool() {
   const [pageSizes, setPageSizes] = useState<Array<{ widthPt: number; heightPt: number }>>([]);
   const [fileKey, setFileKey] = useState(0);
   const [size, setSize] = useState<SizeChoice>('a4');
-  const [customW, setCustomW] = useState(200);
-  const [customH, setCustomH] = useState(200);
+  const [customW, setCustomW] = useState('200');
+  const [customH, setCustomH] = useState('200');
+  const [outputName, setOutputName] = useState('');
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+
+  function optionChanged(): void {
+    setDone(null);
+    setResultBlob(null);
+  }
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (picked) { e.preventDefault(); void handleFile(picked); }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [direction, setDirection] = useState<ResizeDirection>('match');
   const [content, setContent] = useState<ResizeContentMode>('fit');
   const [busy, setBusy] = useState(false);
@@ -99,6 +119,8 @@ export function PdfPageResizerTool() {
     setDone(null);
     setResultBlob(null);
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -108,6 +130,7 @@ export function PdfPageResizerTool() {
       setFile(selected);
       setPageCount(pages);
       setPageSizes(sizes);
+      setOutputName(pdfOutputName(selected.name, 'resized'));
     } catch {
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
@@ -115,9 +138,12 @@ export function PdfPageResizerTool() {
 
   async function makeSample(): Promise<void> {
     setError(null);
+    setDone(null);
+    setResultBlob(null);
     try {
       const sample = await makeSamplePdf(3);
       setFile(sample);
+      setOutputName(pdfOutputName(sample.name, 'resized'));
       setPageCount(3);
       setPageSizes(await getPdfPageSizes(sample));
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — এবার আকার বদলান।', en: 'Sample PDF created — now resize its pages.' }));
@@ -139,7 +165,7 @@ export function PdfPageResizerTool() {
   /** Target size in points, or null while the custom size is invalid. */
   function targetSize(): [number, number] | null {
     try {
-      return resizeTargetSize({ size, customWidthMm: customW, customHeightMm: customH });
+      return resizeTargetSize({ size, customWidthMm: parseLocalizedNumber(customW) ?? Number.NaN, customHeightMm: parseLocalizedNumber(customH) ?? Number.NaN });
     } catch {
       return null;
     }
@@ -173,24 +199,26 @@ export function PdfPageResizerTool() {
     setResultBlob(null);
     setBusy(true);
     try {
+      setProgress({ done: 0, total: pageCount });
       const r = await resizePdfPages(file, {
         size,
-        customWidthMm: customW,
-        customHeightMm: customH,
+        customWidthMm: parseLocalizedNumber(customW) ?? Number.NaN,
+        customHeightMm: parseLocalizedNumber(customH) ?? Number.NaN,
         direction,
         content,
-      });
+      }, (done, total) => setProgress({ done, total }));
       setResultBlob(r.blob);
       setDone(
         t({
-          bn: `${r.pageCount}টি পাতার আকার বদলানো হয়েছে।${r.croppedAny ? ' কিছু পাতার কিনারা কেটে গেছে — “মানানসই” মোডে আবার করুন।' : ''} নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          bn: `${toBanglaDigits(r.pageCount)}টি পাতার আকার বদলানো হয়েছে।${r.croppedAny ? ' কিছু পাতার কিনারা কেটে গেছে — “মানানসই” মোডে আবার করুন।' : ''} নিচে বিনামূল্যে ডাউনলোড করুন।`,
           en: `${r.pageCount} page(s) resized.${r.croppedAny ? ' Some pages had their edges cut off — run again in “Scale to fit” mode.' : ''} Download it free below.`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'আকার বদলানো যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not resize — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
+      setProgress(null);
     }
   }
 
@@ -239,7 +267,7 @@ export function PdfPageResizerTool() {
           <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'একটি PDF — সর্বোচ্চ ৫০ MB। সব পাতার আকার বদলাবে; শুধু কিছু পাতা বদলাতে চাইলে আগে পাতা আলাদা করে নিন।', en: 'One PDF — at most 50 MB. Every page will be resized; to resize only some pages, extract them first.' })}</p>
           <div style={optionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-resize-size">{t({ bn: 'নতুন পাতার আকার', en: 'New page size' })}</label>
-            <select id="pdf-resize-size" style={shortInputStyle} value={size} onChange={(e) => setSize(e.target.value as SizeChoice)}>
+            <select id="pdf-resize-size" style={shortInputStyle} value={size} onChange={(e) => { setSize(e.target.value as SizeChoice); optionChanged(); }}>
               {SHEET_KEYS.map((k) => (
                 <option key={k} value={k}>{STANDARD_SIZE_LABELS[k]}</option>
               ))}
@@ -251,18 +279,18 @@ export function PdfPageResizerTool() {
               <div style={optionPairStyle}>
                 <div style={optionPairCellStyle}>
                   <label style={labelStyle} htmlFor="pdf-resize-w">{t({ bn: 'প্রস্থ (মিমি)', en: 'Width (mm)' })}</label>
-                  <input id="pdf-resize-w" style={shortInputStyle} type="number" min={20} max={5000} step={1} value={customW} onChange={(e) => setCustomW(Number(e.target.value))} />
+                  <input id="pdf-resize-w" style={shortInputStyle} type="text" inputMode="decimal" value={customW} onChange={(e) => { setCustomW(e.target.value); optionChanged(); }} />
                 </div>
                 <div style={optionPairCellStyle}>
                   <label style={labelStyle} htmlFor="pdf-resize-h">{t({ bn: 'উচ্চতা (মিমি)', en: 'Height (mm)' })}</label>
-                  <input id="pdf-resize-h" style={shortInputStyle} type="number" min={20} max={5000} step={1} value={customH} onChange={(e) => setCustomH(Number(e.target.value))} />
+                  <input id="pdf-resize-h" style={shortInputStyle} type="text" inputMode="decimal" value={customH} onChange={(e) => { setCustomH(e.target.value); optionChanged(); }} />
                 </div>
               </div>
             </div>
           ) : null}
           <div style={optionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-resize-direction">{t({ bn: 'পাতার দিক', en: 'Page direction' })}</label>
-            <select id="pdf-resize-direction" style={shortInputStyle} value={direction} onChange={(e) => setDirection(e.target.value as ResizeDirection)}>
+            <select id="pdf-resize-direction" style={shortInputStyle} value={direction} onChange={(e) => { setDirection(e.target.value as ResizeDirection); optionChanged(); }}>
               <option value="match">{t({ bn: 'প্রতিটি পাতার মতো (লম্বা লম্বাই থাকবে)', en: 'Match each page (landscape stays landscape)' })}</option>
               <option value="portrait">{t({ bn: 'সবসময় লম্বা (Portrait)', en: 'Always portrait' })}</option>
               <option value="landscape">{t({ bn: 'সবসময় চওড়া (Landscape)', en: 'Always landscape' })}</option>
@@ -270,11 +298,13 @@ export function PdfPageResizerTool() {
           </div>
           <div style={optionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-resize-content">{t({ bn: 'লেখার আকার', en: 'Content size' })}</label>
-            <select id="pdf-resize-content" style={shortInputStyle} value={content} onChange={(e) => setContent(e.target.value as ResizeContentMode)}>
+            <select id="pdf-resize-content" style={shortInputStyle} value={content} onChange={(e) => { setContent(e.target.value as ResizeContentMode); optionChanged(); }}>
               <option value="fit">{t({ bn: 'মানানসই করে ছোট/বড় করুন (অনুপাত ঠিক থাকবে)', en: 'Scale to fit, keep proportions' })}</option>
               <option value="keep">{t({ bn: 'আসল আকারেই রাখুন, মাঝখানে বসান', en: 'Keep its size, centre it' })}</option>
             </select>
           </div>
+          <PdfOutputNameField id="pdf-resize-output" value={outputName} onChange={setOutputName} />
+          {progress ? <p style={noteStyle} role="status">{t({ bn: `আকার বদলানো হচ্ছে… ${toBanglaDigits(progress.done)}/${toBanglaDigits(progress.total)} পাতা`, en: `Resizing… page ${progress.done} of ${progress.total}` })}</p> : null}
           {showWarning ? (
             <p style={warnStyle} role="alert">{t({ bn: 'সতর্কতা: নতুন আকার কিছু পাতার চেয়ে ছোট — “আসল আকার” মোডে সেই পাতার কিনারা কেটে যাবে। কাটা এড়াতে “মানানসই” মোড বাছুন।', en: 'Warning: the new size is smaller than some pages — in “Keep its size” mode those pages will have their edges cut off. Choose “Scale to fit” to avoid cutting.' })}</p>
           ) : null}
@@ -305,7 +335,7 @@ export function PdfPageResizerTool() {
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
           {/* Ads rollout B2 (27 Nov 2026): this download goes through RewardedAdButton — Free Download is live, the 30s Unlock stays disabled until AdSense approval (never a fake timer). */}
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'resized'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'resized')), resultBlob)} />
         </div>
       ) : null}
     </section>

@@ -4,11 +4,14 @@
 // pdfToText.ts — same lazy legacy build + standard-font setup) and
 // counts words, characters and sentences. Scanned PDFs have no text
 // layer: the result carries charCount 0 and the UI says so instead
-// of showing a zero count. 100% in-browser; nothing is uploaded.
+// of showing a zero count.
 //
-// Counting rules (PrintxPDF parity, documented in the UI footnote):
-// - Word = a whitespace-separated token.
-// - Sentences = segments split on terminal punctuation (. ! ?).
+// Counting rules (documented in the UI footnote; depth11 aligned
+// with the shared Word Counter in textUtils.ts):
+// - Word = a whitespace-separated token containing a letter/digit
+//   (a lone dash or bullet is not a word).
+// - Sentences split on . ! ? and the Bangla danda (।); decimal
+//   points (3.14) do not split. Characters are code points.
 // - Reading time = words / 238 per minute (PrintxPDF's adult
 //   silent-reading speed, reused so results match).
 // - The count INCLUDES headers, footers and page numbers on every
@@ -16,6 +19,7 @@
 //   count. Hyphenated line-breaks can split one word into two.
 
 import { extractPdfText } from './pdfToText';
+import { countText } from './textUtils';
 
 export const PDF_WORD_COUNTER_READING_WPM = 238;
 export const PDF_WORD_COUNTER_MAX_PAGES = 50;
@@ -31,23 +35,14 @@ export interface TextStats {
 
 /** Pure counting over already-extracted text. */
 export function countTextStats(text: string): TextStats {
-  const trimmed = (text ?? '').trim();
-  const words = trimmed === '' ? 0 : trimmed.split(/\s+/).length;
-  const characters = (text ?? '').length;
-  const charactersWithoutSpaces = (text ?? '').replace(/\s/g, '').length;
-  const sentences =
-    trimmed === ''
-      ? 0
-      : trimmed
-          .split(/(?<=[.!?])\s+/)
-          .map((s) => s.trim())
-          .filter((s) => s.length > 0).length;
+  const c = countText(text ?? '');
   return {
-    words,
-    characters,
-    charactersWithoutSpaces,
-    sentences,
-    readingMinutes: words === 0 ? 0 : Math.ceil(words / PDF_WORD_COUNTER_READING_WPM),
+    words: c.words,
+    characters: c.characters,
+    charactersWithoutSpaces: c.charactersNoSpaces,
+    sentences: c.sentences,
+    readingMinutes:
+      c.words === 0 ? 0 : Math.ceil(c.words / PDF_WORD_COUNTER_READING_WPM),
   };
 }
 

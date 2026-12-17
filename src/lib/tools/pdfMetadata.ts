@@ -6,7 +6,7 @@
 // values; the UI says so). Remove clears the Info dict AND the
 // document-level XMP stream from the catalog. Dates are written as
 // 1 Jan 1970 rather than a broken entry (PDF apps expect a date
-// value). 100% in-browser; nothing is uploaded.
+// value).
 //
 // Latin-only note: pdf-lib's standard fonts are irrelevant here —
 // metadata is stored as PDF strings, so Bangla text survives in the
@@ -95,17 +95,30 @@ export interface EditPdfMetadataOptions {
  */
 export async function editPdfMetadata(pdf: Blob, options: EditPdfMetadataOptions): Promise<Blob> {
   const doc = await loadDoc(pdf);
+  // Strip control characters (a pasted NUL/newline would be stored
+  // raw in the Info dict and break some readers' display).
+  const clean = (v: string): string =>
+    v.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
   const set = (value: string | undefined, setter: (v: string) => void): void => {
-    if (value !== undefined) setter(value.trim());
+    if (value !== undefined) setter(clean(value));
   };
   set(options.title, (v) => doc.setTitle(v));
   set(options.author, (v) => doc.setAuthor(v));
   set(options.subject, (v) => doc.setSubject(v));
   if (options.keywords !== undefined) {
-    const words = options.keywords
-      .split(',')
-      .map((w) => w.trim())
-      .filter(Boolean);
+    // pdf-lib reads keywords back space-joined, so accept commas
+    // AND spaces as separators — otherwise re-saving an untouched
+    // file would fuse "routine class 6" into one keyword. A
+    // multi-word keyword therefore cannot be kept as one phrase;
+    // the UI/guide say so. Duplicates are dropped.
+    const words = [
+      ...new Set(
+        clean(options.keywords)
+          .split(/[,;\s]+/)
+          .map((w) => w.trim())
+          .filter(Boolean),
+      ),
+    ];
     doc.setKeywords(words);
   }
   doc.setModificationDate(new Date());

@@ -5,8 +5,8 @@
 // cut, text keeps its exact size and stays selectable. Layout: drop
 // zone left, options panel right on desktop, stacked on mobile
 // (printToolLayout.tsx, Eduvelto brand only — gold Run button, no
-// orange). 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+// orange).
+import { useEffect, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, labelStyle, cardStyle, noteStyle, shortInputStyle, buttonStyle } from './toolUi';
 import {
@@ -37,6 +37,10 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { addPdfMargins } from '../../lib/tools/pdfPrintLayout';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
 import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { PdfOutputNameField } from './pdfSingleFileShared';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -58,10 +62,26 @@ export function PdfMarginAdderTool() {
   const [pageCount, setPageCount] = useState(0);
   const [fileKey, setFileKey] = useState(0);
   const [dragOver, setDragOver] = useState(false);
-  const [topMm, setTopMm] = useState(10);
-  const [rightMm, setRightMm] = useState(10);
-  const [bottomMm, setBottomMm] = useState(10);
-  const [leftMm, setLeftMm] = useState(20);
+  const [topMm, setTopMm] = useState('10');
+  const [rightMm, setRightMm] = useState('10');
+  const [bottomMm, setBottomMm] = useState('10');
+  const [leftMm, setLeftMm] = useState('20');
+  const [outputName, setOutputName] = useState('');
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+
+  function optionChanged(): void {
+    setDone(null);
+    setResultBlob(null);
+  }
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (picked) { e.preventDefault(); void handleFile(picked); }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [mirror, setMirror] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,6 +94,8 @@ export function PdfMarginAdderTool() {
     setDone(null);
     setResultBlob(null);
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -81,6 +103,7 @@ export function PdfMarginAdderTool() {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
+      setOutputName(pdfOutputName(selected.name, 'margins'));
     } catch {
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
@@ -88,9 +111,12 @@ export function PdfMarginAdderTool() {
 
   async function makeSample(): Promise<void> {
     setError(null);
+    setDone(null);
+    setResultBlob(null);
     try {
       const sample = await makeSamplePdf(4);
       setFile(sample);
+      setOutputName(pdfOutputName(sample.name, 'margins'));
       setPageCount(4);
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — এবার মার্জিন যোগ করুন।', en: 'Sample PDF created — now add the margins.' }));
     } catch {
@@ -114,18 +140,26 @@ export function PdfMarginAdderTool() {
     setResultBlob(null);
     setBusy(true);
     try {
-      const r = await addPdfMargins(file, { topMm, rightMm, bottomMm, leftMm, mirror });
+      setProgress({ done: 0, total: pageCount });
+      const r = await addPdfMargins(file, {
+        topMm: parseLocalizedNumber(topMm) ?? Number.NaN,
+        rightMm: parseLocalizedNumber(rightMm) ?? Number.NaN,
+        bottomMm: parseLocalizedNumber(bottomMm) ?? Number.NaN,
+        leftMm: parseLocalizedNumber(leftMm) ?? Number.NaN,
+        mirror,
+      }, (done, total) => setProgress({ done, total }));
       setResultBlob(r.blob);
       setDone(
         t({
-          bn: `${r.pageCount}টি পাতায় মার্জিন যোগ হয়েছে — নতুন আকার ${Math.round(r.newWidthMm)} × ${Math.round(r.newHeightMm)} মিমি। লেখার আকার একই আছে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
-          en: `Margins added to ${r.pageCount} page(s) — new size ${Math.round(r.newWidthMm)} × ${Math.round(r.newHeightMm)} mm. Text size is unchanged. Download it free below.`,
+          bn: `${toBanglaDigits(r.pageCount)}টি পাতায় মার্জিন যোগ হয়েছে — ${r.mixedPageSizes ? 'প্রথম পাতার ' : ''}নতুন আকার ${toBanglaDigits(Math.round(r.newWidthMm))} × ${toBanglaDigits(Math.round(r.newHeightMm))} মিমি${r.mixedPageSizes ? ' (পাতাগুলোর আকার ভিন্ন, তাই বাকি পাতার আকারও ভিন্ন হবে)' : ''}। লেখার আকার একই আছে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          en: `Margins added to ${r.pageCount} page(s) — ${r.mixedPageSizes ? 'first page ' : ''}new size ${Math.round(r.newWidthMm)} × ${Math.round(r.newHeightMm)} mm${r.mixedPageSizes ? ' (pages differ in size, so other pages end at different sizes)' : ''}. Text size is unchanged. Download it free below.`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'মার্জিন যোগ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not add the margins — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
+      setProgress(null);
     }
   }
 
@@ -158,11 +192,11 @@ export function PdfMarginAdderTool() {
             <div style={printOptionPairStyle}>
               <div style={printOptionPairCellStyle}>
                 <label style={labelStyle} htmlFor="pdf-margin-top">{t({ bn: 'উপরে (মিমি)', en: 'Top (mm)' })}</label>
-                <input id="pdf-margin-top" style={shortInputStyle} type="number" min={0} max={200} step={1} value={topMm} onChange={(e) => setTopMm(Number(e.target.value))} />
+                <input id="pdf-margin-top" style={shortInputStyle} type="text" inputMode="decimal" value={topMm} onChange={(e) => { setTopMm(e.target.value); optionChanged(); }} />
               </div>
               <div style={printOptionPairCellStyle}>
                 <label style={labelStyle} htmlFor="pdf-margin-bottom">{t({ bn: 'নিচে (মিমি)', en: 'Bottom (mm)' })}</label>
-                <input id="pdf-margin-bottom" style={shortInputStyle} type="number" min={0} max={200} step={1} value={bottomMm} onChange={(e) => setBottomMm(Number(e.target.value))} />
+                <input id="pdf-margin-bottom" style={shortInputStyle} type="text" inputMode="decimal" value={bottomMm} onChange={(e) => { setBottomMm(e.target.value); optionChanged(); }} />
               </div>
             </div>
           </div>
@@ -170,19 +204,21 @@ export function PdfMarginAdderTool() {
             <div style={printOptionPairStyle}>
               <div style={printOptionPairCellStyle}>
                 <label style={labelStyle} htmlFor="pdf-margin-left">{t({ bn: 'বামে (মিমি)', en: 'Left (mm)' })}</label>
-                <input id="pdf-margin-left" style={shortInputStyle} type="number" min={0} max={200} step={1} value={leftMm} onChange={(e) => setLeftMm(Number(e.target.value))} />
+                <input id="pdf-margin-left" style={shortInputStyle} type="text" inputMode="decimal" value={leftMm} onChange={(e) => { setLeftMm(e.target.value); optionChanged(); }} />
               </div>
               <div style={printOptionPairCellStyle}>
                 <label style={labelStyle} htmlFor="pdf-margin-right">{t({ bn: 'ডানে (মিমি)', en: 'Right (mm)' })}</label>
-                <input id="pdf-margin-right" style={shortInputStyle} type="number" min={0} max={200} step={1} value={rightMm} onChange={(e) => setRightMm(Number(e.target.value))} />
+                <input id="pdf-margin-right" style={shortInputStyle} type="text" inputMode="decimal" value={rightMm} onChange={(e) => { setRightMm(e.target.value); optionChanged(); }} />
               </div>
             </div>
             <p style={noteStyle}>{t({ bn: 'বামে ২০ মিমি আগে থেকে দেওয়া — বাঁধাইয়ের দিকটা চওড়া থাকে।', en: 'Left starts at 20 mm — the binding side is wider by default.' })}</p>
           </div>
           <label style={printCheckRowStyle}>
-            <input type="checkbox" checked={mirror} onChange={(e) => setMirror(e.target.checked)} />
+            <input type="checkbox" checked={mirror} onChange={(e) => { setMirror(e.target.checked); optionChanged(); }} />
             {t({ bn: 'জোড় পাতায় উল্টিয়ে দিন (দুই পাশে ছাপার বইয়ের জন্য — চওড়া মার্জিন সবসময় বাঁধাইয়ের দিকে থাকবে)', en: 'Mirror on even pages (for double-sided documents — the wide margin stays on the spine side)' })}
           </label>
+          <PdfOutputNameField id="pdf-margin-output" value={outputName} onChange={setOutputName} />
+          {progress ? <p style={noteStyle} role="status">{t({ bn: `মার্জিন যোগ করা হচ্ছে… ${toBanglaDigits(progress.done)}/${toBanglaDigits(progress.total)} পাতা`, en: `Adding margins… page ${progress.done} of ${progress.total}` })}</p> : null}
           <div>
             <button type="button" style={buttonStyle} onClick={removeFile} disabled={!file}>
               {t({ bn: 'ফাইল সরান', en: 'Remove files' })}
@@ -202,7 +238,7 @@ export function PdfMarginAdderTool() {
       ) : null}
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'margins'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'margins')), resultBlob)} />
         </div>
       ) : null}
       <div style={printInfoSectionStyle}>

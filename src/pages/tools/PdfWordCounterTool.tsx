@@ -3,11 +3,15 @@
 // Engine: countPdfWords() in src/lib/tools/pdfWordCounter.ts (pdf.js
 // text layer via extractPdfText). Scanned PDFs have no text layer —
 // the UI says so instead of showing a zero count. Reading time =
-// words / 238 per minute. 100% in-browser; nothing is uploaded.
+// words / 238 per minute.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, ButtonRow, Tiles, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { ToolHero, ButtonRow, Tiles, cardStyle, noteStyle } from './toolUi';
 import { countPdfWords, type PdfWordCountResult } from '../../lib/tools/pdfWordCounter';
+import { PdfFilePicker } from './pdfSingleFileShared';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -24,17 +28,25 @@ const errorStyle: CSSProperties = {
 };
 
 export function PdfWordCounterTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n.toLocaleString('en-US')) : n.toLocaleString('en-US'));
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PdfWordCountResult | null>(null);
+
+  function clearAll(): void {
+    setFile(null);
+    setResult(null);
+    setError(null);
+  }
 
   async function handleFile(selected: File | null): Promise<void> {
     if (!selected) return;
     setError(null);
     setResult(null);
     if (selected.size > 20 * 1024 * 1024) {
+      setFile(null);
       setError(t({ bn: 'ফাইলটি ২০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 20 MB — choose a smaller file.' }));
       return;
     }
@@ -44,7 +56,7 @@ export function PdfWordCounterTool() {
       const r = await countPdfWords(selected);
       setResult(r);
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'গোনা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not count — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -52,6 +64,7 @@ export function PdfWordCounterTool() {
 
   async function makeSample(): Promise<void> {
     setError(null);
+    setResult(null);
     try {
       // A sample with real text lines, so the count is meaningful.
       const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
@@ -67,7 +80,7 @@ export function PdfWordCounterTool() {
       try {
         setResult(await countPdfWords(sample));
       } catch (e) {
-        setError(e instanceof Error ? e.message : t({ bn: 'গোনা যায়নি।', en: 'Could not count.' }));
+        setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
       } finally {
         setBusy(false);
       }
@@ -79,10 +92,15 @@ export function PdfWordCounterTool() {
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="PDF শব্দ গুনুন" titleEn="PDF Word Counter" descBn="PDF-এর শব্দ, অক্ষর ও বাক্য গুনুন এবং পড়তে কতক্ষণ লাগবে দেখুন।" descEn="Count the words, characters and sentences in a PDF and see how long it takes to read." />
-      <div>
-        <label style={labelStyle} htmlFor="pdf-wc-file">{t({ bn: 'PDF ফাইল (সর্বোচ্চ ২০ MB, ৫০ পাতা পর্যন্ত)', en: 'PDF file (at most 20 MB, up to 50 pages)' })}</label>
-        <input id="pdf-wc-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-wc-file"
+        labelBn="PDF ফাইল (সর্বোচ্চ ২০ MB, ৫০ পাতা পর্যন্ত)"
+        labelEn="PDF file (at most 20 MB, up to 50 pages)"
+        file={file}
+        maxMb={20}
+        onFile={(f) => void handleFile(f)}
+        onClear={clearAll}
+      />
       <ButtonRow>
         <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => void makeSample()}>
           {t({ bn: 'নমুনা PDF দিয়ে চেষ্টা করুন', en: 'Try with a sample PDF' })}
@@ -94,29 +112,45 @@ export function PdfWordCounterTool() {
         result.hasNoText ? (
           <div style={resultStyle} role="status">
             <p style={{ margin: 0, fontSize: 16 }}><strong>{t({ bn: 'এই PDF-এ কোনো লেখার স্তর পাওয়া যায়নি — সম্ভবত এটি স্ক্যান করা ফাইল। স্ক্যান করা পাতায় শব্দ গোনা যায় না; আগে OCR করতে হয়।', en: 'No text layer was found in this PDF — it is probably a scanned file. Words cannot be counted on scanned pages; OCR is needed first.' })}</strong></p>
-            <p style={noteStyle}>{t({ bn: `মোট ${result.pageCount} পাতা পড়া হয়েছে — কোনো পাতাতেই লেখা মেলেনি।`, en: `${result.pageCount} page(s) read — no text found on any page.` })}</p>
+            <p style={noteStyle}>{t({ bn: `মোট ${num(result.pageCount)} পাতা পড়া হয়েছে — কোনো পাতাতেই লেখা মেলেনি।`, en: `${result.pageCount} page(s) read — no text found on any page.` })}</p>
           </div>
         ) : (
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 6px', fontSize: 16 }}>{t({ bn: 'মোট শব্দ', en: 'Total words' })}</p>
             <p style={{ margin: '0 0 6px', fontSize: 30, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
-              {result.words.toLocaleString('en-US')}
+              {num(result.words)}
             </p>
             <Tiles
               items={[
-                { labelBn: 'অক্ষর', labelEn: 'Characters', value: result.characters.toLocaleString('en-US') },
-                { labelBn: 'অক্ষর (ফাঁকা ছাড়া)', labelEn: 'Characters without spaces', value: result.charactersWithoutSpaces.toLocaleString('en-US') },
-                { labelBn: 'বাক্য', labelEn: 'Sentences', value: result.sentences.toLocaleString('en-US') },
-                { labelBn: 'পড়ার সময়', labelEn: 'Reading time', value: t({ bn: `প্রায় ${result.readingMinutes} মিনিট`, en: `about ${result.readingMinutes} min` }) },
+                { labelBn: 'অক্ষর', labelEn: 'Characters', value: num(result.characters) },
+                { labelBn: 'অক্ষর (ফাঁকা ছাড়া)', labelEn: 'Characters without spaces', value: num(result.charactersWithoutSpaces) },
+                { labelBn: 'বাক্য', labelEn: 'Sentences', value: num(result.sentences) },
+                { labelBn: 'পড়ার সময়', labelEn: 'Reading time', value: t({ bn: `প্রায় ${num(result.readingMinutes)} মিনিট`, en: `about ${result.readingMinutes} min` }) },
               ]}
             />
+            <ButtonRow>
+              <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => {
+                const text = lang === 'bn'
+                  ? `শব্দ: ${num(result.words)}\nঅক্ষর: ${num(result.characters)}\nঅক্ষর (ফাঁকা ছাড়া): ${num(result.charactersWithoutSpaces)}\nবাক্য: ${num(result.sentences)}\nপড়ার সময়: প্রায় ${num(result.readingMinutes)} মিনিট`
+                  : `Words: ${result.words}\nCharacters: ${result.characters}\nCharacters without spaces: ${result.charactersWithoutSpaces}\nSentences: ${result.sentences}\nReading time: about ${result.readingMinutes} min`;
+                void navigator.clipboard?.writeText(text);
+              }}>
+                {t({ bn: 'সারাংশ কপি করুন', en: 'Copy the summary' })}
+              </button>
+              <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => {
+                const text = `Words: ${result.words}\nCharacters: ${result.characters}\nCharacters without spaces: ${result.charactersWithoutSpaces}\nSentences: ${result.sentences}\nReading time: about ${result.readingMinutes} min\n`;
+                downloadBlob('pdf-word-count.txt', new Blob([text], { type: 'text/plain;charset=utf-8' }));
+              }}>
+                {t({ bn: 'সারাংশ .txt ডাউনলোড করুন', en: 'Download summary (.txt)' })}
+              </button>
+            </ButtonRow>
             {result.emptyPages > 0 ? (
-              <p style={noteStyle}>{t({ bn: `${result.emptyPages}টি পাতায় কোনো লেখা মেলেনি (ফাঁকা বা স্ক্যান করা পাতা)।`, en: `${result.emptyPages} page(s) had no text (blank or scanned pages).` })}</p>
+              <p style={noteStyle}>{t({ bn: `${num(result.emptyPages)}টি পাতায় কোনো লেখা মেলেনি (ফাঁকা বা স্ক্যান করা পাতা)।`, en: `${result.emptyPages} page(s) had no text (blank or scanned pages).` })}</p>
             ) : null}
           </div>
         )
       ) : null}
-      <p style={noteStyle}>{t({ bn: 'উপরের শিরোনাম, ফুটার ও পাতার নম্বরও গোনায় ধরা হয় — তাই মোট সংখ্যা আসল লেখার চেয়ে বেশি হতে পারে। হাইফেন দিয়ে ভাঙা শব্দ দুটি শব্দ হিসেবে গোনা হতে পারে। পড়ার সময় ধরা হয়েছে মিনিটে ২৩৮ শব্দ।', en: 'Headers, footers and page numbers are counted too, so the total can run higher than the source document’s count. A word split by a hyphenated line-break may count as two. Reading time assumes 238 words per minute.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'উপরের শিরোনাম, ফুটার ও পাতার নম্বরও গোনায় ধরা হয় — তাই মোট সংখ্যা আসল লেখার চেয়ে বেশি হতে পারে। বাংলা দাঁড়ি (।) বাক্যের শেষ ধরা হয়; শুধু চিহ্ন থাকা টুকরো শব্দ নয়। হাইফেন দিয়ে ভাঙা শব্দ দুটি শব্দ হিসেবে গোনা হতে পারে। পড়ার সময় ধরা হয়েছে মিনিটে ২৩৮ শব্দ।', en: 'Headers, footers and page numbers are counted too, so the total can run higher than the source document’s count. The Bangla danda (।) ends a sentence; a punctuation-only token is not a word. A word split by a hyphenated line-break may count as two. Reading time assumes 238 words per minute.' })}</p>
       {file ? <p style={noteStyle}>{t({ bn: `ফাইল: ${file.name}`, en: `File: ${file.name}` })}</p> : null}
     </section>
   );

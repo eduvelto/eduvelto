@@ -136,7 +136,8 @@ type EmbeddedPage = Awaited<ReturnType<PdfDoc['embedPage']>>;
 
 /** One source page embedded with its displayed orientation applied. */
 export interface PlacedSourcePage {
-  embedded: EmbeddedPage;
+  /** Null for a blank page (no content stream to embed). */
+  embedded: EmbeddedPage | null;
   /** Raw MediaBox size (what drawPage scales from). */
   mediaWidth: number;
   mediaHeight: number;
@@ -163,11 +164,17 @@ export async function embedPageAsDisplayed(
     height: mediaBox.height,
   };
   const rotationAngle = srcPage.getRotation().angle;
-  const embedded = await output.embedPage(
-    srcPage,
-    { left: box.x, bottom: box.y, right: box.x + box.width, top: box.y + box.height },
-    rotationMatrixFor(box, rotationAngle),
-  );
+  // A truly blank page has no /Contents stream and pdf-lib's
+  // embedPage throws MissingPageContentsEmbeddingError — a blank
+  // page in a scan must resize/margin as a blank page, not fail
+  // the whole file (depth11).
+  const embedded = !srcPage.node.Contents()
+    ? null
+    : await output.embedPage(
+        srcPage,
+        { left: box.x, bottom: box.y, right: box.x + box.width, top: box.y + box.height },
+        rotationMatrixFor(box, rotationAngle),
+      );
   const { width: displayWidth, height: displayHeight } = displayedSize(
     box.width,
     box.height,
@@ -203,6 +210,7 @@ export function drawPlacedPage(
   const drawHeight = placed.mediaHeight * scale;
   const shownWidth = placed.displayWidth * scale;
   const shownHeight = placed.displayHeight * scale;
+  if (!placed.embedded) return; // blank page: nothing to draw
   outPage.drawPage(placed.embedded, {
     x: rect.x + (rect.width - shownWidth) / 2,
     y: rect.y + (rect.height - shownHeight) / 2,
@@ -509,7 +517,15 @@ export function resizeTargetSize(options: ResizeOptions): [number, number] {
     checkMm(h, 'Custom height', 20, 5000);
     return [mmToPt(w), mmToPt(h)];
   }
-  return STANDARD_PAGE_SIZES[options.size];
+  const size = STANDARD_PAGE_SIZES[options.size];
+  if (!size) {
+    throw new Error(
+      `Page size must be one of ${Object.keys(STANDARD_PAGE_SIZES).join(', ')} or custom, got "${options.size}"`,
+    );
+  }
+  // Copy: returning the table entry let a caller mutate the shared
+  // standard sizes for every later call.
+  return [size[0], size[1]];
 }
 
 /**
@@ -519,17 +535,30 @@ export function resizeTargetSize(options: ResizeOptions): [number, number] {
  * — content larger than the new page gets its edges cut off).
  * Text stays sharp and selectable (vector copies).
  */
-export async function resizePdfPages(pdf: Blob, options: ResizeOptions): Promise<ResizeResult> {
+export async function resizePdfPages(
+  pdf: Blob,
+  options: ResizeOptions,
+  onProgress?: (done: number, total: number) => void,
+): Promise<ResizeResult> {
   const [targetW, targetH] = resizeTargetSize(options);
   const direction = options.direction ?? 'match';
+  if (direction !== 'match' && direction !== 'portrait' && direction !== 'landscape') {
+    throw new Error(`Resize direction must be match, portrait or landscape, got "${direction}"`);
+  }
   const content = options.content ?? 'fit';
+  if (content !== 'fit' && content !== 'keep') {
+    throw new Error(`Resize content mode must be fit or keep, got "${content}"`);
+  }
 
   const source = await loadSource(pdf);
   const pageCount = source.getPageCount();
   const { PDFDocument } = await import('pdf-lib');
   const output = await PDFDocument.create();
   let croppedAny = false;
+  let donePages = 0;
   for (const srcPage of source.getPages()) {
+    donePages += 1;
+    onProgress?.(donePages, pageCount);
     const placed = await embedPageAsDisplayed(output, srcPage);
     let [w, h] = [targetW, targetH];
     if (direction === 'match') {
@@ -564,9 +593,12 @@ export interface MarginOptions {
 export interface MarginResult {
   blob: Blob;
   pageCount: number;
-  /** New size of the first page, in mm (all pages grow the same way). */
+  /** New size of the first page, in mm. */
   newWidthMm: number;
   newHeightMm: number;
+  /** True when source pages differ in size, so later pages end at
+   *  different sizes than the first-page figure above. */
+  mixedPageSizes: boolean;
 }
 
 /**
@@ -576,7 +608,11 @@ export interface MarginResult {
  * Mirror swaps left/right on every even page so the wide margin is
  * always on the spine side for double-sided documents.
  */
-export async function addPdfMargins(pdf: Blob, options: MarginOptions): Promise<MarginResult> {
+export async function addPdfMargins(
+  pdf: Blob,
+  options: MarginOptions,
+  onProgress?: (done: number, total: number) => void,
+): Promise<MarginResult> {
   const topMm = options.topMm ?? 10;
   const rightMm = options.rightMm ?? 10;
   const bottomMm = options.bottomMm ?? 10;
@@ -596,7 +632,10 @@ export async function addPdfMargins(pdf: Blob, options: MarginOptions): Promise<
   const output = await PDFDocument.create();
   let firstWidthMm = 0;
   let firstHeightMm = 0;
+  let firstDisplay: [number, number] | null = null;
+  let mixedPageSizes = false;
   for (let i = 0; i < pageCount; i++) {
+    onProgress?.(i + 1, pageCount);
     const srcPage = source.getPage(i);
     const placed = await embedPageAsDisplayed(output, srcPage);
     const pageNo = i + 1;
@@ -607,6 +646,13 @@ export async function addPdfMargins(pdf: Blob, options: MarginOptions): Promise<
     if (i === 0) {
       firstWidthMm = ptToMm(newW);
       firstHeightMm = ptToMm(newH);
+      firstDisplay = [placed.displayWidth, placed.displayHeight];
+    } else if (
+      firstDisplay &&
+      (Math.abs(placed.displayWidth - firstDisplay[0]) > 0.5 ||
+        Math.abs(placed.displayHeight - firstDisplay[1]) > 0.5)
+    ) {
+      mixedPageSizes = true;
     }
     const outPage = output.addPage([newW, newH]);
     // Scale 1, placed at the margin offset — content is never resized.
@@ -618,5 +664,5 @@ export async function addPdfMargins(pdf: Blob, options: MarginOptions): Promise<
     );
   }
   const blob = await saveDoc(output);
-  return { blob, pageCount, newWidthMm: firstWidthMm, newHeightMm: firstHeightMm };
+  return { blob, pageCount, newWidthMm: firstWidthMm, newHeightMm: firstHeightMm, mixedPageSizes };
 }

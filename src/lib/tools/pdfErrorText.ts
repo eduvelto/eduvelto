@@ -126,6 +126,26 @@ export function localizePdfError(error: unknown, lang: PdfErrorLang): string {
       'Rotation can only be 90°, 180° or 270°.',
     );
   }
+  // Depth11 slice A: image-stamper / resizer / margin messages.
+  if (/Could not read this image/.test(message)) {
+    return pick(lang, 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট হতে পারে, বা আসলে PNG/JPG নয়।', 'That image could not be read — it may be corrupt, or not really a PNG/JPG.');
+  }
+  if (/image must be a PNG or JPG|Choose an image file/.test(message)) {
+    return pick(lang, 'ছবিটি PNG বা JPG হতে হবে।', 'The image must be a PNG or JPG file.');
+  }
+  const mmRange = message.match(/must be between ([\d.]+) and ([\d.]+) mm/);
+  if (mmRange) {
+    return pick(lang, `মাপ ${mmRange[1]} থেকে ${mmRange[2]} মিমি-র মধ্যে লিখুন (বাংলা সংখ্যাও চলবে)।`, `Write a size between ${mmRange[1]} and ${mmRange[2]} mm (Bangla digits work too).`);
+  }
+  if (/Opacity must be between/.test(message)) {
+    return pick(lang, 'স্বচ্ছতা ১০% থেকে ১০০%-এর মধ্যে রাখুন।', 'Keep the opacity between 10% and 100%.');
+  }
+  if (/Stamp position must be|Resize direction must be|Resize content mode must be|Page size must be/.test(message)) {
+    return pick(lang, 'বেছে নেওয়া বিকল্পটি ঠিক নয় — তালিকা থেকে আবার বাছুন।', 'That option is not valid — choose again from the list.');
+  }
+  if (/Add at least one margin/.test(message)) {
+    return pick(lang, 'অন্তত এক দিকে মার্জিন দিন — চার দিকেই ০ হলে কিছু বদলাবে না।', 'Add at least one margin — with 0 on all four sides nothing changes.');
+  }
   if (/Could not read this file as a PDF|not a PDF|corrupt/.test(message)) {
     return pick(
       lang,

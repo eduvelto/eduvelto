@@ -2,14 +2,14 @@
 //
 // Upload an image, pick rows × cols (2×2 to 5×5), and the browser
 // splits it on a canvas into equal pieces — each with its own PNG
-// download. The file never leaves the device. Grid geometry lives in
+// download. Grid geometry lives in
 // src/lib/tools/imageTools.ts.
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { MAX_IMAGE_FILE_BYTES, gridCells, type GridCell } from '../../lib/tools/imageTools';
 
-const ROW_COL_OPTIONS = [2, 3, 4, 5];
+const ROW_COL_OPTIONS = [1, 2, 3, 4, 5];
 
 interface Piece {
   cell: GridCell;
@@ -25,6 +25,37 @@ const previewGridStyle = (cols: number): CSSProperties => ({
 
 export function ImageGridSplitterTool() {
   const { t } = useLanguage();
+  const [dragOver, setDragOver] = useState(false);
+  const [builtGrid, setBuiltGrid] = useState<{ rows: number; cols: number } | null>(null);
+
+  function revokePieces(list: Piece[]): void {
+    list.forEach((piece) => URL.revokeObjectURL(piece.url));
+  }
+  /** Rows/cols change makes built pieces stale. */
+  function clearPieces(): void {
+    setPieces((prev) => { revokePieces(prev); return []; });
+    setBuiltGrid(null);
+  }
+  function clearAll(): void {
+    clearPieces();
+    setFile(null);
+    setFileName('');
+    setSourceSize(null);
+    setError(null);
+    imageRef.current = null;
+  }
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const picked = e.clipboardData?.files?.[0];
+      if (picked && picked.type.startsWith('image/')) {
+        e.preventDefault();
+        handleFile(picked);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState('');
   const [rows, setRows] = useState('2');
@@ -37,7 +68,7 @@ export function ImageGridSplitterTool() {
 
   function handleFile(next: File | null): void {
     setError(null);
-    setPieces([]);
+    clearPieces();
     setSourceSize(null);
     imageRef.current = null;
     if (!next) {
@@ -106,6 +137,7 @@ export function ImageGridSplitterTool() {
         next.push({ cell, url });
       }
       setPieces(next);
+      setBuiltGrid({ rows: Number(rows), cols: Number(cols) });
     } catch {
       setError('split-failed');
     } finally {
@@ -123,8 +155,21 @@ export function ImageGridSplitterTool() {
           <label style={labelStyle} htmlFor="grid-file">
             {t({ bn: 'ছবির ফাইল', en: 'Image file' })}
           </label>
-          <input id="grid-file" style={inputStyle} type="file" accept="image/*"
-            onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
+          <div
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFile(e.dataTransfer.files?.[0] ?? null); }}
+            style={{ border: `2px dashed ${dragOver ? '#d9a441' : 'var(--line)'}`, borderRadius: 12, padding: '12px', background: dragOver ? 'var(--amber-soft)' : 'var(--surface)' }}
+          >
+            <input id="grid-file" style={inputStyle} type="file" accept="image/*"
+              onChange={(e) => { handleFile(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+            <p style={noteStyle}>{t({ bn: 'ছবিটি এখানে টেনে ছাড়তে বা পেস্টও করতে পারেন।', en: 'You can also drag the image here or paste it.' })}</p>
+            {file ? (
+              <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 40 }} onClick={clearAll}>
+                {t({ bn: 'ছবি সরান', en: 'Remove image' })}
+              </button>
+            ) : null}
+          </div>
           {fileName ? (
             <p style={noteStyle}>
               {t({ bn: 'ফাইল: ', en: 'File: ' })}{fileName}
@@ -136,7 +181,7 @@ export function ImageGridSplitterTool() {
           <label style={labelStyle} htmlFor="grid-rows">
             {t({ bn: 'সারি', en: 'Rows' })}
           </label>
-          <select id="grid-rows" style={inputStyle} value={rows} onChange={(e) => setRows(e.target.value)}>
+          <select id="grid-rows" style={inputStyle} value={rows} onChange={(e) => { setRows(e.target.value); clearPieces(); }}>
             {ROW_COL_OPTIONS.map((n) => (
               <option key={n} value={String(n)}>{n}</option>
             ))}
@@ -146,7 +191,7 @@ export function ImageGridSplitterTool() {
           <label style={labelStyle} htmlFor="grid-cols">
             {t({ bn: 'কলাম', en: 'Columns' })}
           </label>
-          <select id="grid-cols" style={inputStyle} value={cols} onChange={(e) => setCols(e.target.value)}>
+          <select id="grid-cols" style={inputStyle} value={cols} onChange={(e) => { setCols(e.target.value); clearPieces(); }}>
             {ROW_COL_OPTIONS.map((n) => (
               <option key={n} value={String(n)}>{n}</option>
             ))}
@@ -173,7 +218,7 @@ export function ImageGridSplitterTool() {
               : error === 'unreadable'
                 ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not read the image — it may be corrupt or in an unsupported format.' })
                 : error === 'bad-grid'
-                  ? t({ bn: 'সারি ও কলাম ২ থেকে ৫-এর মধ্যে হতে হবে।', en: 'Rows and columns must be between 2 and 5.' })
+                  ? t({ bn: 'সারি ও কলাম ১ থেকে ৫-এর মধ্যে হতে হবে, আর ছবির পিক্সেলের চেয়ে বেশি ভাগ করা যায় না।', en: 'Rows and columns must be between 1 and 5, and the grid cannot be finer than the image pixels.' })
                   : t({ bn: 'ছবি ভাগ করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not split the image — try again.' })}
         </p>
       ) : null}
@@ -185,7 +230,7 @@ export function ImageGridSplitterTool() {
               {t({ bn: 'ভাগ করা হয়েছে — প্রতিটি টুকরো আলাদাভাবে ডাউনলোড করুন', en: 'Split done — download each piece separately' })}
             </strong>
           </p>
-          <div style={previewGridStyle(Number(cols))}>
+          <div style={previewGridStyle(builtGrid?.cols ?? Number(cols))}>
             {pieces.map((piece) => (
               <div key={piece.cell.index}
                 style={{ border: '1px solid var(--line)', borderRadius: 8, overflow: 'hidden', background: 'var(--surface)' }}>
@@ -196,7 +241,7 @@ export function ImageGridSplitterTool() {
                   <a className="ev-btn ev-btn-outline"
                     style={{ minHeight: 36, padding: '6px 12px', fontSize: 14, display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}
                     href={piece.url}
-                    download={`piece-row-${piece.cell.row + 1}-col-${piece.cell.col + 1}.png`}>
+                    download={`${(fileName.replace(/\.[^.]+$/, '') || 'image')}-row-${piece.cell.row + 1}-col-${piece.cell.col + 1}.png`}>
                     {t({ bn: 'ডাউনলোড', en: 'Download' })}
                   </a>
                 </div>
