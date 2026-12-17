@@ -16,14 +16,14 @@ Ayesha,22,Dhaka
 "Rahim, Jr.",30,Chittagong`;
 
 export function CsvToJsonTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [input, setInput] = useState(EXAMPLE_CSV);
   const [pretty, setPretty] = useState(true);
   const result = useMemo(() => csvToJson(input, pretty), [input, pretty]);
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="CSV থেকে JSON কনভার্টার" titleEn="CSV to JSON Converter" descBn="CSV তথ্যকে JSON-এ বদলান — উদ্ধৃতি-চিহ্নযুক্ত ক্ষেত্র ও হেডার সারি ঠিকভাবে ধরা হয়।" descEn="Convert CSV data to JSON — quoted fields and the header row are handled correctly." />
+      <ToolHero titleBn="CSV থেকে JSON কনভার্টার" titleEn="CSV to JSON Converter" descBn="CSV তথ্যকে JSON-এ বদলান — উদ্ধৃতি-চিহ্নযুক্ত ক্ষেত্র (নতুন লাইনসহ), সেমিকোলন/ট্যাব ও হেডার সারি ঠিকভাবে ধরা হয়।" descEn="Convert CSV data to JSON — quoted fields (even with new lines), semicolon/tab delimiters and the header row are handled correctly." />
       <div>
         <label style={labelStyle} htmlFor="csv-input">{t({ bn: 'CSV লেখা দিন (প্রথম সারি হেডার)', en: 'Enter CSV text (first row is the header)' })}</label>
         <textarea id="csv-input" style={{ ...inputStyle, fontFamily: 'monospace' }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="name,age,city&#10;Mizan,24,Dhaka" />
@@ -33,7 +33,7 @@ export function CsvToJsonTool() {
         <ExampleButton onLoad={() => setInput(EXAMPLE_CSV)} />
         <ClearButton onClear={() => setInput('')} />
       </ButtonRow>
-      {result.error ? <p style={errorStyle} role="alert">{result.error}</p> : null}
+      {result.error ? <p style={errorStyle} role="alert">{lang === 'bn' && result.errorBn ? result.errorBn : result.error}</p> : null}
       {result.json ? (
         <>
           <Tiles items={[{ labelBn: 'সারি', labelEn: 'Rows', value: String(result.rows) }]} />
@@ -44,7 +44,7 @@ export function CsvToJsonTool() {
           </div>
         </>
       ) : null}
-      <p style={noteStyle}>{t({ bn: 'সব মান লেখা (string) হিসেবে রাখা হয় — সংখ্যায় বদলানো হয় না। কমার ভেতরে থাকা মান ডাবল কোটে লিখুন ("Rahim, Jr.") আর কোটের ভেতরে কোট লিখতে "" ব্যবহার করুন। সারির ক্ষেত্রসংখ্যা হেডারের সমান না হলে ভুল দেখানো হবে। উল্টো কাজের (JSON থেকে CSV) জন্য json-to-csv টুল দেখুন।', en: 'All values are kept as strings — nothing is converted to numbers. Wrap a value containing a comma in double quotes ("Rahim, Jr.") and write "" for a quote inside a quoted value. A row with a different field count than the header is reported as an error. For the reverse job (JSON to CSV), see the json-to-csv tool.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'সব মান লেখা (string) হিসেবে রাখা হয় — সংখ্যায় বদলানো হয় না। কমার ভেতরে থাকা মান ডাবল কোটে লিখুন ("Rahim, Jr.") আর কোটের ভেতরে কোট লিখতে "" ব্যবহার করুন; কোটের ভেতরে নতুন লাইনও থাকতে পারে। কমা, সেমিকোলন বা ট্যাব দিয়ে আলাদা করা CSV চলবে, ফাঁকা লাইন বাদ যাবে। সারির ক্ষেত্রসংখ্যা হেডারের সমান না হলে ভুল দেখানো হবে। উল্টো কাজের (JSON থেকে CSV) জন্য json-to-csv টুল দেখুন।', en: 'All values are kept as strings — nothing is converted to numbers. Wrap a value containing a comma in double quotes ("Rahim, Jr.") and write "" for a quote inside a quoted value; a quoted value may even contain a new line. Comma, semicolon and tab CSV all work, and blank lines are skipped. A row with a different field count than the header is reported as an error. For the reverse job (JSON to CSV), see the json-to-csv tool.' })}</p>
     </section>
   );
 }

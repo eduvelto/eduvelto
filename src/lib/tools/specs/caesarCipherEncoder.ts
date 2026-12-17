@@ -82,6 +82,15 @@ export const caesarCipherEncoderSpec: GeneratedToolSpec = {
         },
       };
     }
+    if (!/[A-Za-z]/.test(text)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'লেখায় অন্তত একটি ইংরেজি অক্ষর থাকতে হবে — শুধু বাংলা অক্ষর, সংখ্যা বা চিহ্ন সরানো যায় না।',
+          en: 'The text needs at least one English letter — Bangla letters, digits and symbols alone cannot be shifted.',
+        },
+      };
+    }
     if (!Number.isFinite(shift) || shift < 1 || shift > 25 || !Number.isInteger(shift)) {
       return {
         ok: false,

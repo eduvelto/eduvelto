@@ -1,6 +1,6 @@
 // Eduvelto — XML Formatter tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: formatXml() + minifyXml() in src/lib/tools/docConverters.ts (hand-rolled tokenizer, no dependency). 100% in-browser; nothing is uploaded.
+// Engine: formatXml() + minifyXml() in src/lib/tools/docConverters.ts (hand-rolled tokenizer, no dependency).
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -27,6 +27,28 @@ function downloadText(filename: string, text: string, type = 'text/plain'): void
 }
 
 
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+const bnNum = (n: string): string => n.replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+
+/** Bangla version of an engine error (the engine throws English). */
+function errorBn(message: string): string {
+  const line = /line (\d+)/i.exec(message);
+  const at = line ? ` (${bnNum(line[1])} নম্বর লাইন)` : '';
+  const mismatch = /Mismatched tag: expected "(<\/[^"]+>)" but found "([^"]+)"/.exec(message);
+  if (mismatch) return `ট্যাগ মেলেনি: ${mismatch[1]} আশা করা হয়েছিল, পাওয়া গেছে ${mismatch[2]}${at}।`;
+  const unclosed = /Unclosed tag: "(<[^"]+>)"/.exec(message);
+  if (unclosed) return `${unclosed[1]} ট্যাগটি খোলা হয়েছে কিন্তু বন্ধ করা হয়নি${at}।`;
+  if (/Bare "&"/.test(message)) return `খালি & চিহ্ন XML-এ চলে না — &amp; লিখুন${at}।`;
+  const entity = /Unknown entity "(&[^"]+;)"/.exec(message);
+  if (entity) return `অচেনা এনটিটি ${entity[1]} — XML-এ শুধু amp, lt, gt, quot ও apos চলে${at}।`;
+  const dupe = /Duplicate attribute "([^"]+)"/.exec(message);
+  if (dupe) return `একই ট্যাগে "${dupe[1]}" অ্যাট্রিবিউট দুবার আছে${at}।`;
+  if (/stray/.test(message)) return `ট্যাগের বাইরে বাড়তি "<" বা ">" আছে — মার্কআপ মিলিয়ে দেখুন${at}।`;
+  if (/Paste some XML/.test(message)) return 'আগে কিছু XML বসান।';
+  if (/does not look like XML/.test(message)) return 'এটি XML মনে হচ্ছে না — "<" দিয়ে শুরু হওয়া উচিত।';
+  return `XML ঠিক নয়: ${message}`;
+}
+
 const SAMPLE_XML = '<note><to>Rahim</to><from>Karim</from><heading>Reminder</heading><body>Class starts at 10am.</body></note>';
 
 export function XmlFormatterTool() {
@@ -34,12 +56,13 @@ export function XmlFormatterTool() {
   const [input, setInput] = useState(SAMPLE_XML);
   const [indent, setIndent] = useState(2);
   const [minify, setMinify] = useState(false);
-  const result = useMemo(() => {
+  const result = useMemo<{ output: string } | { errorBn: string; errorEn: string }>(() => {
     try {
       if (minify) return { output: minifyXml(input).minified };
       return { output: formatXml(input, indent).formatted };
     } catch (e) {
-      return { error: e instanceof Error ? e.message : 'Invalid XML' };
+      const message = e instanceof Error ? e.message : 'Invalid XML';
+      return { errorBn: errorBn(message), errorEn: message };
     }
   }, [input, indent, minify]);
 
@@ -67,8 +90,8 @@ export function XmlFormatterTool() {
           {t({ bn: 'ছোট করুন (মিনিফাই)', en: 'Minify' })}
         </label>
       </div>
-      {'error' in result ? (
-        <p style={errorStyle} role="alert">{result.error}</p>
+      {'errorEn' in result ? (
+        <p style={errorStyle} role="alert">{t({ bn: result.errorBn, en: result.errorEn })}</p>
       ) : (
         <>
           <div style={{ marginTop: 14 }}>
@@ -82,7 +105,7 @@ export function XmlFormatterTool() {
           </ButtonRow>
         </>
       )}
-      <p style={noteStyle}>{t({ bn: 'কমেন্ট, CDATA ও &amp;-এর মতো এনটিটি হুবহু থাকে। বন্ধ না হওয়া ট্যাগ বা ভুল বন্ধ ট্যাগের ক্ষেত্রে কোন লাইনে সমস্যা তা জানানো হয় — শুধু “ভুল XML” বলা হয় না।', en: 'Comments, CDATA and entities like &amp; are kept verbatim. An unclosed or mismatched tag is reported with its line — never just “invalid XML”.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'কমেন্ট, CDATA ও &amp;-এর মতো এনটিটি হুবহু থাকে। বন্ধ না হওয়া ট্যাগ, ভুল বন্ধ ট্যাগ, খালি & চিহ্ন বা একই অ্যাট্রিবিউট দুবার থাকলে কোন লাইনে সমস্যা তা জানানো হয় — শুধু “ভুল XML” বলা হয় না।', en: 'Comments, CDATA and entities like &amp; are kept verbatim. An unclosed or mismatched tag, a bare & or a duplicated attribute is reported with its line — never just “invalid XML”.' })}</p>
     </section>
   );
 }

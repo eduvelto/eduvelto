@@ -27,7 +27,7 @@ function downloadText(filename: string, text: string, type = 'text/plain'): void
 }
 
 
-const SAMPLE_MD = '# স্বাগতম\n\nEduvelto is a **free** learning platform for Bangladesh.\n\n- পড়াশোনা\n- চাকরির প্রস্তুতি\n- দরকারি টুলস\n\n[Eduvelto](https://eduvelto.com) দেখুন।\n\n> প্রতিদিন একটু একটু করে পড়ুন।';
+const SAMPLE_MD = '# স্বাগতম\n\nEduvelto is a **free** learning platform for Bangladesh.\n\n- পড়াশোনা\n- চাকরির প্রস্তুতি\n- দরকারি টুলস\n\n| বিষয় | নম্বর |\n| :--- | ---: |\n| বাংলা | ৮৫ |\n| English | 90 |\n\n[Eduvelto](https://eduvelto.com) দেখুন।\n\n> প্রতিদিন একটু একটু করে পড়ুন।';
 
 export function MarkdownToHtmlTool() {
   const { t, lang } = useLanguage();
@@ -68,7 +68,7 @@ export function MarkdownToHtmlTool() {
           </ButtonRow>
         </>
       )}
-      <p style={noteStyle}>{t({ bn: 'শিরোনাম, মোটা/বাঁকা লেখা, লিংক (আপেক্ষিক ও mailto লিংকসহ), লাইনের ভেতরে ছবি, ভেতরে-তালিকাসহ তালিকা, কোড ব্লক, উদ্ধৃতি ও অনুভূমিক রেখা সমর্থিত। টেবিল সমর্থিত নয়। Markdown-এর ভেতরে লেখা HTML নিরাপত্তার জন্য লেখা হিসেবে দেখানো হয় — চালানো হয় না।', en: 'Headings, bold/italic, links (including relative and mailto links), inline images, lists with nested items, code blocks, quotes and horizontal rules are supported. Tables are not supported. Raw HTML inside Markdown is shown as text for safety — never executed.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'শিরোনাম, মোটা/বাঁকা লেখা, লিংক (আপেক্ষিক ও mailto লিংকসহ), লাইনের ভেতরে ছবি, ভেতরে-তালিকাসহ তালিকা, কোড ব্লক, উদ্ধৃতি, অনুভূমিক রেখা ও টেবিল সমর্থিত। টেবিলে :---, ---: ও :---: দিয়ে বাঁয়ে/ডানে/মাঝে সাজানো যায়; ঘরের ভেতরে | লিখতে \| ব্যবহার করুন। Markdown-এর ভেতরে লেখা HTML নিরাপত্তার জন্য লেখা হিসেবে দেখানো হয় — চালানো হয় না।', en: 'Headings, bold/italic, links (including relative and mailto links), inline images, lists with nested items, code blocks, quotes, horizontal rules and tables are supported. In a table, :---, ---: and :---: align left, right and centre; write \| for a pipe inside a cell. Raw HTML inside Markdown is shown as text for safety — never executed.' })}</p>
     </section>
   );
 }

@@ -60,6 +60,9 @@ export function parseCsv(text: string, delimiter = ','): string[][] {
       i += 1;
     }
   }
+  if (inQuotes) {
+    throw new Error('A quoted CSV field was never closed — check the double quotes');
+  }
   pushRow();
   // Drop the single trailing empty row produced by a final newline.
   if (rows.length > 0 && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') {
@@ -70,11 +73,18 @@ export function parseCsv(text: string, delimiter = ','): string[][] {
 
 export function detectDelimiter(text: string): ',' | ';' | '\t' {
   const firstLine = text.replace(/^\uFEFF/, '').split(/\r?\n/)[0] ?? '';
-  const counts = {
-    ',': (firstLine.match(/,/g) ?? []).length,
-    ';': (firstLine.match(/;/g) ?? []).length,
-    '\t': (firstLine.match(/\t/g) ?? []).length,
-  };
+  // Count only outside quoted fields, so "a;b",c still reads as comma CSV.
+  const counts = { ',': 0, ';': 0, '\t': 0 };
+  let inQuotes = false;
+  for (let i = 0; i < firstLine.length; i += 1) {
+    const ch = firstLine[i];
+    if (ch === '"') {
+      if (inQuotes && firstLine[i + 1] === '"') i += 1;
+      else inQuotes = !inQuotes;
+    } else if (!inQuotes && (ch === ',' || ch === ';' || ch === '\t')) {
+      counts[ch] += 1;
+    }
+  }
   if (counts[';'] > counts[','] && counts[';'] >= counts['\t']) return ';';
   if (counts['\t'] > counts[',']) return '\t';
   return ',';
@@ -102,7 +112,17 @@ export function jsonToCsv(jsonText: string): { csv: string; columns: string[]; r
     parsed = JSON.parse(jsonText.replace(/^\uFEFF/, ''));
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'invalid JSON';
-    throw new Error(`Could not parse the JSON: ${msg}`);
+    // V8 reports a character position; turn it into line/column so the
+    // reader can find the spot (the guide promises the line).
+    const pos = /position (\d+)/i.exec(msg);
+    let where = '';
+    if (pos) {
+      const upto = jsonText.slice(0, Number(pos[1]));
+      const line = upto.split('\n').length;
+      const col = Number(pos[1]) - upto.lastIndexOf('\n');
+      where = ` (line ${line}, column ${col})`;
+    }
+    throw new Error(`Could not parse the JSON: ${msg}${where}`);
   }
   let arr: unknown[] = [];
   if (Array.isArray(parsed)) arr = parsed;
@@ -119,6 +139,9 @@ export function jsonToCsv(jsonText: string): { csv: string; columns: string[]; r
     for (const key of Object.keys(item as Record<string, unknown>)) {
       if (!columns.includes(key)) columns.push(key);
     }
+  }
+  if (columns.length === 0) {
+    throw new Error('The JSON objects have no keys — there are no columns to convert');
   }
   const rows: string[][] = [columns];
   for (const item of arr) {
@@ -137,18 +160,25 @@ export function jsonToCsv(jsonText: string): { csv: string; columns: string[]; r
   return { csv: toCsv(rows), columns, rowCount: arr.length };
 }
 
-export function csvToJson(csvText: string, delimiter = ','): { json: string; rowCount: number } {
-  const rows = parseCsv(csvText, delimiter);
+export function csvToJson(csvText: string, delimiter?: string): { json: string; rowCount: number } {
+  const delim = delimiter ?? detectDelimiter(csvText);
+  const allRows = parseCsv(csvText, delim);
+  // Blank lines are not data rows (a lone empty field); a row of empty
+  // fields (,,) is data and stays.
+  const rows = allRows.filter((row) => !(row.length === 1 && row[0].trim() === ''));
   if (rows.length === 0) throw new Error('The CSV is empty');
-  const header = rows[0];
-  if (header.some((h) => h.trim() === '')) {
+  const header = rows[0].map((h) => h.trim());
+  if (header.some((h) => h === '')) {
     throw new Error('The first row must be a header row with a name in every column');
   }
   if (new Set(header).size !== header.length) {
     throw new Error('The header row has a repeated column name — rename one so no data is lost');
   }
+  if (rows.length === 1) {
+    throw new Error('Only a header row was found — add at least one data row');
+  }
   const out = rows.slice(1).map((row, rowIndex) => {
-    if (row.length > header.length) {
+    if (row.length !== header.length) {
       throw new Error(
         `Row ${rowIndex + 2} has ${row.length} fields but the header has ${header.length} — check for an unquoted comma`,
       );
@@ -165,18 +195,44 @@ export function csvToJson(csvText: string, delimiter = ','): { json: string; row
 /* ------------------------------------------------------------------ XML */
 
 export function formatXml(xmlText: string, indentSpaces = 2): { formatted: string } {
+  const lead = xmlText.length - xmlText.trimStart().length;
   const src = xmlText.trim();
   if (src === '') throw new Error('Paste some XML first');
   if (!src.startsWith('<')) throw new Error('This does not look like XML — it should start with "<"');
+  const lineAt = (index: number): number =>
+    xmlText.slice(0, lead + index).split('\n').length;
   const indent = ' '.repeat(indentSpaces);
-  // Tokenize: comments, CDATA, processing instructions, doctype, tags, text.
-  const tokens = src.match(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>|<\/?[^\s\/>]+(?:\s+(?:[^<>"']|"[^"]*"|'[^']*')*?)?\/?>|[^<>]+/g) ?? [];
-  if (tokens.join('') !== src) {
-    throw new Error('This XML has a stray "<" or ">" that is not part of a tag — check the markup');
+  // Tokenize: comments, CDATA, processing instructions, doctype (with an
+  // optional internal subset [...] holding ENTITY declarations), tags, text.
+  const tokenRe = /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE(?:[^>\[]|\[[\s\S]*?\])*>|<\/?[^\s\/>]+(?:\s+(?:[^<>"']|"[^"]*"|'[^']*')*?)?\/?>|[^<>]+/g;
+  const tokens = [...src.matchAll(tokenRe)].map((m) => ({ text: m[0], index: m.index ?? 0 }));
+  if (tokens.map((t) => t.text).join('') !== src) {
+    const covered = tokens.reduce((n, t) => n + t.text.length, 0);
+    throw new Error(
+      `This XML has a stray "<" or ">" that is not part of a tag — check the markup (line ${lineAt(covered)})`,
+    );
   }
+  // Entities declared in a DOCTYPE internal subset are legal references.
+  const declared = new Set<string>();
+  for (const t of tokens) {
+    if (/^<!DOCTYPE/i.test(t.text)) {
+      for (const m of t.text.matchAll(/<!ENTITY\s+([^\s]+)\s/g)) declared.add(m[1]);
+    }
+  }
+  const checkEntities = (text: string, index: number): void => {
+    for (const m of text.matchAll(/&(#\d+|#x[0-9a-fA-F]+|[A-Za-z][\w.-]*);|&/g)) {
+      const body = m[1];
+      if (body === undefined) {
+        throw new Error(`Bare "&" is not valid XML — write it as &amp; (line ${lineAt(index + (m.index ?? 0))})`);
+      }
+      if (!body.startsWith('#') && !['amp', 'lt', 'gt', 'quot', 'apos'].includes(body) && !declared.has(body)) {
+        throw new Error(`Unknown entity "&${body};" — XML only defines amp, lt, gt, quot and apos (line ${lineAt(index + (m.index ?? 0))})`);
+      }
+    }
+  };
   let depth = 0;
   const lines: string[] = [];
-  let openStack: string[] = [];
+  const openStack: { name: string; line: number }[] = [];
   // Inline text: <leaf>1</leaf> stays on one line (standard pretty-printer
   // behaviour). Set when a text token is appended to an open-tag line; the
   // following close tag then appends to the same line.
@@ -187,15 +243,16 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
   };
   const isOpenTagLine = (line: string): boolean =>
     /^<[^/!?][^>]*[^/]>$/.test(line.trim()) && !line.trim().endsWith('/>');
-  for (let ti = 0; ti < tokens.length; ti += 1) {
-    const raw = tokens[ti];
+  for (const { text: raw, index } of tokens) {
     const tok = raw.trim();
     if (tok === '') continue;
+    const tokIndex = index + (raw.length - raw.trimStart().length);
     if (tok.startsWith('</')) {
       const name = tagName(tok);
-      if (openStack.length === 0 || openStack[openStack.length - 1] !== name) {
-        const expected = openStack.length > 0 ? openStack[openStack.length - 1] : '(nothing open)';
-        throw new Error(`Mismatched tag: expected "</${expected}>" but found "${tok}"`);
+      const top = openStack[openStack.length - 1];
+      if (!top || top.name !== name) {
+        const expected = top ? top.name : '(nothing open)';
+        throw new Error(`Mismatched tag: expected "</${expected}>" but found "${tok}" (line ${lineAt(tokIndex)})`);
       }
       openStack.pop();
       depth = Math.max(0, depth - 1);
@@ -205,17 +262,27 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
       } else {
         lines.push(indent.repeat(depth) + tok);
       }
-    } else if (tok.startsWith('<') && !tok.startsWith('<!--') && !tok.startsWith('<![CDATA[') && !tok.startsWith('<?') && !tok.startsWith('<!DOCTYPE')) {
+    } else if (tok.startsWith('<') && !tok.startsWith('<!--') && !tok.startsWith('<![CDATA[') && !tok.startsWith('<?') && !/^<!DOCTYPE/i.test(tok)) {
+      checkEntities(tok, tokIndex);
+      // Duplicate attributes are invalid XML; names sit outside quotes.
+      const attrText = tok.replace(/"[^"]*"|'[^']*'/g, '""');
+      const attrNames = [...attrText.matchAll(/\s([^\s=\/>]+)\s*=/g)].map((m) => m[1]);
+      const dupe = attrNames.find((n, i) => attrNames.indexOf(n) !== i);
+      if (dupe) {
+        throw new Error(`Duplicate attribute "${dupe}" on the same tag (line ${lineAt(tokIndex)})`);
+      }
       const selfClosing = tok.endsWith('/>');
       const name = tagName(tok);
       lines.push(indent.repeat(depth) + tok);
       inlineOpen = false;
       if (!selfClosing && name) {
-        openStack.push(name);
+        openStack.push({ name, line: lineAt(tokIndex) });
         depth += 1;
       }
     } else {
-      // Text / comment / CDATA / PI / doctype.
+      // Text / comment / CDATA / PI / doctype. CDATA and comments may
+      // hold a bare & legally; text may not.
+      if (!tok.startsWith('<')) checkEntities(tok, tokIndex);
       if (lines.length > 0 && isOpenTagLine(lines[lines.length - 1]) && !tok.startsWith('<!--')) {
         lines[lines.length - 1] += tok;
         inlineOpen = true;
@@ -226,18 +293,32 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
     }
   }
   if (openStack.length > 0) {
-    throw new Error(`Unclosed tag: "<${openStack[openStack.length - 1]}>" was opened but never closed`);
+    const top = openStack[openStack.length - 1];
+    throw new Error(`Unclosed tag: "<${top.name}>" was opened but never closed (opened on line ${top.line})`);
   }
   return { formatted: lines.join('\n') };
 }
 
 export function minifyXml(xmlText: string): { minified: string } {
   const { formatted } = formatXml(xmlText, 0);
-  // Remove the formatter's line breaks, but never inside CDATA —
-  // those newlines are the data itself.
+  // Remove the formatter's line breaks and tighten spacing inside tags,
+  // but never inside CDATA, comments or quoted attribute values — those
+  // spaces are the data itself.
   const minified = formatted
-    .split(/(<!\[CDATA\[[\s\S]*?\]\]>)/g)
-    .map((part, i) => (i % 2 === 1 ? part : part.replace(/\n/g, '')))
+    .split(/(<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->)/g)
+    .map((part, i) => {
+      if (i % 2 === 1) return part;
+      return part
+        .replace(/\n/g, '')
+        .replace(/<\/?[^\s\/>]+(?:\s+(?:[^<>"']|"[^"]*"|'[^']*')*?)?\/?>/g, (tag) =>
+          tag
+            .split(/("[^"]*"|'[^']*')/g)
+            .map((seg, j) =>
+              j % 2 === 1 ? seg : seg.replace(/\s+/g, ' ').replace(/\s*=\s*/g, '=').replace(/\s+(\/?>)$/, '$1'),
+            )
+            .join(''),
+        );
+    })
     .join('');
   return { minified };
 }
@@ -292,10 +373,42 @@ function inlineMarkdown(s: string): string {
   return out;
 }
 
+/** Split a GFM table row on unescaped pipes outside inline code. */
+function splitTableRow(line: string): string[] {
+  let src = line.trim();
+  if (src.startsWith('|')) src = src.slice(1);
+  if (src.endsWith('|') && !src.endsWith('\\|')) src = src.slice(0, -1);
+  const cells: string[] = [];
+  let cur = '';
+  let inCode = false;
+  for (let i = 0; i < src.length; i += 1) {
+    const ch = src[i];
+    if (ch === '`') inCode = !inCode;
+    if (ch === '|' && !inCode && src[i - 1] !== '\\') {
+      cells.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+type TableAlign = 'left' | 'right' | 'center' | null;
+
+/** Alignments when `line` is a GFM separator row, else null. */
+function tableSeparator(line: string): TableAlign[] | null {
+  if (!line.includes('-')) return null;
+  const cells = splitTableRow(line);
+  if (cells.length === 0 || cells.some((c) => !/^:?-+:?$/.test(c))) return null;
+  return cells.map((c) => (c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : c.startsWith(':') ? 'left' : null));
+}
+
 /**
  * Safe-subset Markdown -> HTML. Raw HTML in the input is ESCAPED, never
  * rendered (XSS rule). Supports headings, bold/italic/strikethrough, links,
- * images, lists, code blocks, blockquotes, hr, paragraphs.
+ * images, lists, code blocks, blockquotes, hr, GFM tables, paragraphs.
  */
 export function markdownToHtml(md: string): { html: string } {
   if (md.trim() === '') throw new Error('Type or paste some Markdown first');
@@ -367,10 +480,35 @@ export function markdownToHtml(md: string): { html: string } {
       out.push(render(roots));
       continue;
     }
+    // GFM table: header row, separator row (same column count), body rows.
+    const aligns = i + 1 < lines.length && line.includes('|') ? tableSeparator(lines[i + 1]) : null;
+    if (aligns) {
+      const header = splitTableRow(line);
+      if (header.length === aligns.length) {
+        const cell = (tag: 'th' | 'td', text: string, align: TableAlign): string =>
+          `<${tag}${align ? ` style="text-align:${align}"` : ''}>${inlineMarkdown(text)}</${tag}>`;
+        const head = header.map((h, c) => cell('th', h, aligns[c])).join('');
+        i += 2;
+        const body: string[] = [];
+        while (i < lines.length && lines[i].trim() !== '' && lines[i].includes('|')) {
+          const row = splitTableRow(lines[i]);
+          const cells = aligns.map((align, c) => cell('td', row[c] ?? '', align)).join('');
+          body.push(`<tr>${cells}</tr>`);
+          i += 1;
+        }
+        out.push(`<table><thead><tr>${head}</tr></thead>${body.length ? `<tbody>${body.join('')}</tbody>` : ''}</table>`);
+        continue;
+      }
+    }
     // Paragraph: gather consecutive plain lines.
     const buf: string[] = [line];
     i += 1;
-    while (i < lines.length && lines[i].trim() !== '' && !lines[i].match(/^(#{1,6}\s|```|\s*[-*+]\s|\s*\d+\.\s|>\s?)/)) {
+    while (
+      i < lines.length &&
+      lines[i].trim() !== '' &&
+      !lines[i].match(/^(#{1,6}\s|```|\s*[-*+]\s|\s*\d+\.\s|>\s?)/) &&
+      !(lines[i].includes('|') && i + 1 < lines.length && tableSeparator(lines[i + 1]) !== null)
+    ) {
       buf.push(lines[i]);
       i += 1;
     }

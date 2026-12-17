@@ -2,6 +2,7 @@
 // Pure functions only: HTML entities, CSV→JSON, SQL formatting and the
 // worked-example calculators behind the Math & Physics Formulas tool.
 // No React, no DOM, no network.
+import { csvToJson as csvToJsonRows } from './docConverters';
 
 /* ---------------- HTML entities ---------------- */
 
@@ -146,7 +147,7 @@ export function parseCsvLine(line: string): string[] {
       } else {
         cur += ch;
       }
-    } else if (ch === '"') {
+    } else if (ch === '"' && cur === '') {
       inQuotes = true;
     } else if (ch === ',') {
       fields.push(cur);
@@ -163,38 +164,48 @@ export interface CsvToJsonResult {
   json: string | null;
   rows: number;
   error: string | null;
+  /** Same error in Bangla (Bangla digits), for the bn UI. */
+  errorBn: string | null;
+}
+
+const BN_DIGIT_CHARS = '০১২৩৪৫৬৭৮৯';
+const bnNum = (n: string | number): string => String(n).replace(/\d/g, (d) => BN_DIGIT_CHARS[Number(d)]);
+
+/** Bangla version of a docConverters CSV error; generic fallback keeps the detail. */
+function csvErrorBn(message: string): string {
+  const row = /^Row (\d+) has (\d+) fields but the header has (\d+)/.exec(message);
+  if (row) return `${bnNum(row[1])} নম্বর সারিতে ${bnNum(row[2])}টি ক্ষেত্র আছে, কিন্তু হেডারে আছে ${bnNum(row[3])}টি। কমা ও উদ্ধৃতি চিহ্ন মিলিয়ে দেখুন।`;
+  if (/never closed/.test(message)) return 'একটি উদ্ধৃতি চিহ্ন বন্ধ করা হয়নি — ডাবল কোটগুলো মিলিয়ে দেখুন।';
+  if (/repeated column/.test(message)) return 'হেডারে একই কলামের নাম দুবার আছে — একটির নাম বদলে দিন, নইলে তথ্য হারাবে।';
+  if (/header row with a name/.test(message)) return 'প্রথম সারিটি হেডার হতে হবে এবং প্রতিটি কলামের নাম থাকতে হবে।';
+  if (/Only a header row/.test(message)) return 'শুধু হেডার সারি পাওয়া গেছে — অন্তত একটি তথ্যের সারি যোগ করুন।';
+  if (/CSV is empty/.test(message)) return 'আগে CSV লেখা বসান।';
+  return `CSV পড়া যায়নি: ${message}`;
 }
 
 export function csvToJson(csv: string, pretty = true): CsvToJsonResult {
-  const lines = csv.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter((l) => l.trim() !== '');
-  if (lines.length === 0) return { json: null, rows: 0, error: 'Empty input — paste CSV text first.' };
-  if (lines.length === 1) return { json: null, rows: 0, error: 'Only a header row was found — add at least one data row.' };
-  const headers = parseCsvLine(lines[0]).map((h) => h.trim());
-  if (headers.some((h) => h === '')) {
-    return { json: null, rows: 0, error: 'The header row has an empty column name.' };
+  try {
+    // Shared RFC-4180 parser: quoted fields may hold commas AND newlines,
+    // semicolon/tab delimiters are detected, blank lines are skipped.
+    const { json, rowCount } = csvToJsonRows(csv);
+    return {
+      json: pretty ? json : JSON.stringify(JSON.parse(json)),
+      rows: rowCount,
+      error: null,
+      errorBn: null,
+    };
+  } catch (e) {
+    const message = e instanceof Error ? e.message : 'Could not convert the CSV.';
+    // Keep the long-standing English wordings the tests and guide quote.
+    const error = /CSV is empty/.test(message)
+      ? 'Empty input — paste CSV text first.'
+      : /Only a header row/.test(message)
+        ? 'Only a header row was found — add at least one data row.'
+        : /repeated column/.test(message)
+          ? `Duplicate header name — rename one so no data is lost.`
+          : message.replace(' — check for an unquoted comma', '. Check commas and quotes');
+    return { json: null, rows: 0, error, errorBn: csvErrorBn(message) };
   }
-  const seen = new Set<string>();
-  for (const h of headers) {
-    if (seen.has(h)) return { json: null, rows: 0, error: `Duplicate header name: "${h}".` };
-    seen.add(h);
-  }
-  const rows: Record<string, string>[] = [];
-  for (let i = 1; i < lines.length; i++) {
-    const fields = parseCsvLine(lines[i]);
-    if (fields.length !== headers.length) {
-      return {
-        json: null,
-        rows: 0,
-        error: `Row ${i + 1} has ${fields.length} fields but the header has ${headers.length}. Check commas and quotes.`,
-      };
-    }
-    const obj: Record<string, string> = Object.create(null);
-    headers.forEach((h, j) => {
-      obj[h] = fields[j];
-    });
-    rows.push(obj);
-  }
-  return { json: pretty ? JSON.stringify(rows, null, 2) : JSON.stringify(rows), rows: rows.length, error: null };
 }
 
 /* ---------------- SQL formatter ---------------- */

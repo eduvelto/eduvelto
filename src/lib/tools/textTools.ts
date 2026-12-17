@@ -154,9 +154,18 @@ export function textToBinary(text: string): string {
 
 /** Null when the input is not valid 8-bit binary groups. */
 export function binaryToText(binary: string): string | null {
-  const cleaned = binary.trim().replace(/\s+/g, ' ');
+  // Bangla digits (০১) read as 01; groups may be split by spaces, commas
+  // or new lines, or pasted as one continuous run of 8-bit groups.
+  const cleaned = binary
+    .replace(/[০১]/g, (d) => (d === '০' ? '0' : '1'))
+    .trim()
+    .replace(/[,;]+/g, ' ')
+    .replace(/\s+/g, ' ');
   if (cleaned === '') return '';
-  const groups = cleaned.split(' ');
+  const groups =
+    !cleaned.includes(' ') && cleaned.length % 8 === 0 && /^[01]+$/.test(cleaned)
+      ? (cleaned.match(/.{8}/g) ?? [])
+      : cleaned.split(' ');
   if (groups.some((g) => !/^[01]{8}$/.test(g))) return null;
   try {
     const bytes = new Uint8Array(groups.map((g) => parseInt(g, 2)));
@@ -185,24 +194,31 @@ const MORSE_REVERSE: Record<string, string> = Object.fromEntries(
   Object.entries(MORSE_MAP).map(([ch, code]) => [code, ch]),
 );
 
-export function textToMorse(text: string): string {
-  if (text === '') return '';
-  return text
-    .toUpperCase()
-    .split(' ')
-    .map((word) =>
-      [...word]
-        .map((ch) => MORSE_MAP[ch] ?? '')
-        .filter((c) => c !== '')
-        .join(' '),
-    )
-    .filter((w) => w !== '')
-    .join(' / ');
+/**
+ * Null when the text holds a character with no Morse sign (Bangla
+ * letters, # and the like) — silently dropping it would change the
+ * message. Bangla digits encode as their Latin digit.
+ */
+export function textToMorse(text: string): string | null {
+  if (text.trim() === '') return '';
+  const latin = text.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  const words: string[] = [];
+  for (const word of latin.toUpperCase().split(/\s+/).filter((w) => w !== '')) {
+    const codes: string[] = [];
+    for (const ch of word) {
+      const code = MORSE_MAP[ch];
+      if (!code) return null;
+      codes.push(code);
+    }
+    words.push(codes.join(' '));
+  }
+  return words.join(' / ');
 }
 
 /** Null when any Morse token is unknown. */
 export function morseToText(morse: string): string | null {
-  const cleaned = morse.trim();
+  // Underscore is a common written dash (... ___ ... = SOS).
+  const cleaned = morse.trim().replace(/_/g, '-');
   if (cleaned === '') return '';
   if (/[^.\-/\s]/.test(cleaned)) return null;
   const words = cleaned.split(/\s*\/\s*/);
