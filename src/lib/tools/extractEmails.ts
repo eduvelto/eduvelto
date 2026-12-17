@@ -34,12 +34,13 @@ export interface ExtractEmailsResult {
  * "mail ana@example.com." matches "ana@example.com", not the dot.
  */
 // \p{M} (combining marks) included so Bangla addresses match whole.
-const EMAIL_RE = /[\p{L}\p{M}\p{N}._%+-]+@[\p{L}\p{M}\p{N}.-]+\.[\p{L}]{2,}/gu;
+const EMAIL_RE = /[\p{L}\p{M}\p{N}._%+'-]+@[\p{L}\p{M}\p{N}.-]+\.[\p{L}]{2,}/gu;
 
 function isPlausibleEmail(email: string): boolean {
   const [local, domain] = email.split('@');
   if (!local || !domain) return false;
   if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  if (local.startsWith("'") || local.endsWith("'")) return false;
   return domain
     .split('.')
     .every((label) => label !== '' && !label.startsWith('-') && !label.endsWith('-'));
@@ -48,7 +49,14 @@ function isPlausibleEmail(email: string): boolean {
 export function extractEmails(text: string, options?: ExtractEmailsOptions): ExtractEmailsResult {
   const dedupe = options?.dedupe ?? true;
   const sort = options?.sort ?? 'none';
-  const found = (text.match(EMAIL_RE) ?? []).filter(isPlausibleEmail);
+  // A quotation apostrophe glued to the front ("'ana@x.com'") is
+  // punctuation, not part of the mailbox — strip it instead of
+  // dropping the address. An apostrophe INSIDE the name
+  // (o'brien@x.com) is part of it and is kept; a leading dot stays
+  // implausible and is dropped, as before.
+  const found = (text.match(EMAIL_RE) ?? [])
+    .map((m) => m.replace(/^'+/, ''))
+    .filter(isPlausibleEmail);
   let items = [...found];
   let duplicatesRemoved = 0;
   if (dedupe) {

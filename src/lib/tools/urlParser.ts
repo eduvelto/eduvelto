@@ -53,6 +53,11 @@ function tryParse(text: string): URL | null {
 export function parseUrl(raw: string): ParsedUrl | null {
   const input = raw.trim();
   if (input.length === 0) return null;
+  // The URL API silently DELETES tabs/newlines anywhere in the text,
+  // so "https://exa\tmple.com" would be reported as example.com — a
+  // different host than the one pasted. Reject embedded whitespace
+  // instead of rewriting the address.
+  if (/\s/.test(input)) return null;
   let url = tryParse(input);
   let assumedScheme = false;
   // "example.com:8080/x" parses as protocol "example.com:" — that is
@@ -88,8 +93,10 @@ export function parseUrl(raw: string): ParsedUrl | null {
 }
 
 function csvCell(value: string): string {
+  // Spreadsheet formula injection: a leading =, +, -, @ or | can run
+  // as a formula, including when hidden behind spaces/tabs.
   const guarded =
-    /^[=+\-@]/.test(value) && !/^-\d+(\.\d+)?$/.test(value) ? `'${value}` : value;
+    /^[ \t]*[=+\-@|]/.test(value) && !/^-\d+(\.\d+)?$/.test(value.trim()) ? `'${value}` : value;
   return /[",\r\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 

@@ -7,6 +7,41 @@
 // twice appears twice.
 
 import { parseCsv, serializeCsv, type CsvTable } from './csvData';
+import { normalizeBanglaDigits } from './banglaDigits';
+
+/**
+ * Split the column spec on commas, honouring double-quoted names so a
+ * header that itself contains a comma can be named: "Last, First", age.
+ * A quoted name is matched by name only, never read as a position.
+ */
+function parseSpec(spec: string): Array<{ name: string; quoted: boolean }> {
+  const out: Array<{ name: string; quoted: boolean }> = [];
+  let i = 0;
+  while (i < spec.length) {
+    while (i < spec.length && (spec[i] === ' ' || spec[i] === '\t' || spec[i] === ',')) i += 1;
+    if (i >= spec.length) break;
+    if (spec[i] === '"') {
+      i += 1;
+      let name = '';
+      while (i < spec.length) {
+        if (spec[i] === '"') {
+          if (spec[i + 1] === '"') { name += '"'; i += 2; continue; }
+          i += 1;
+          break;
+        }
+        name += spec[i];
+        i += 1;
+      }
+      if (name.trim() !== '') out.push({ name: name.trim(), quoted: true });
+      while (i < spec.length && spec[i] !== ',') i += 1;
+    } else {
+      let name = '';
+      while (i < spec.length && spec[i] !== ',') { name += spec[i]; i += 1; }
+      if (name.trim() !== '') out.push({ name: name.trim(), quoted: false });
+    }
+  }
+  return out;
+}
 
 export interface ExtractColumnsResult {
   table: CsvTable;
@@ -19,11 +54,11 @@ export function extractCsvColumns(text: string, spec: string, opts: { hasHeader?
   const hasHeader = opts.hasHeader ?? true;
   const table = parseCsv(text, { hasHeader });
   const width = Math.max(table.headers.length, ...table.rows.map((r) => r.length), 0);
-  const names = spec.split(',').map((s) => s.trim()).filter((s) => s !== '');
+  const names = parseSpec(spec);
   if (names.length === 0) throw new Error('List the columns to keep, separated by commas.');
   const indexes: number[] = [];
   const picked: string[] = [];
-  for (const name of names) {
+  for (const { name, quoted } of names) {
     let idx = -1;
     if (hasHeader) {
       const exact = table.headers.findIndex((h) => h === name);
@@ -31,8 +66,9 @@ export function extractCsvColumns(text: string, spec: string, opts: { hasHeader?
       if (exact >= 0) idx = exact;
       else if (ci >= 0) idx = ci;
     }
-    if (idx < 0) {
-      const n = Number(name);
+    if (idx < 0 && !quoted) {
+      // Column numbers may be typed in Bangla digits (২ = column 2).
+      const n = Number(normalizeBanglaDigits(name));
       if (Number.isInteger(n) && n >= 1 && n <= width) idx = n - 1;
     }
     if (idx < 0) {
