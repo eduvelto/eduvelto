@@ -701,7 +701,7 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   {
     docId: 'turkiye-scholarships-2027', type: 'scholarship',
     titleBn: 'তুরস্ক সরকারি বৃত্তি (Türkiye Bursları) ২০২৭',
-    titleEn: 'Türkiye Scholarships 2027 — Turkish Government Scholarships',
+    titleEn: 'Türkiye Scholarships 2027',
     organizationBn: 'তুরস্ক সরকার / YTB', organizationEn: 'Government of Türkiye / YTB',
     countryBn: 'তুরস্ক (আন্তর্জাতিক শিক্ষার্থীদের জন্য)', countryEn: 'Türkiye (for international students)',
     eligibilityBn: 'অ্যাসোসিয়েট, স্নাতক, মাস্টার্স ও পিএইচডি পর্যায়ের আন্তর্জাতিক আবেদনকারী; স্নাতকোত্তরে স্বাস্থ্যবিজ্ঞান বাদ।',
@@ -717,8 +717,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'jj-wbgsp-2027', type: 'scholarship',
-    titleBn: 'জাপান-বিশ্বব্যাংক যৌথ স্নাতক বৃত্তি ২০২৭ (JJ/WBGSP)',
-    titleEn: 'Joint Japan/World Bank Graduate Scholarship 2027 (JJ/WBGSP)',
+    titleBn: 'জাপান-বিশ্বব্যাংক স্নাতক বৃত্তি ২০২৭',
+    titleEn: 'Japan/World Bank Graduate Scholarship 2027',
     organizationBn: 'বিশ্বব্যাংক / জাপান সরকার', organizationEn: 'World Bank / Government of Japan',
     countryBn: 'যুক্তরাষ্ট্র, ইউরোপ, আফ্রিকা, ওশেনিয়া ও জাপান (বাংলাদেশ যোগ্য)', countryEn: 'US, Europe, Africa, Oceania and Japan (Bangladesh eligible)',
     eligibilityBn: 'যোগ্য দেশের নাগরিক (বাংলাদেশসহ), প্রাসঙ্গিক পেশাগত অভিজ্ঞতা এবং অংশগ্রহণকারী মাস্টার্স প্রোগ্রামে শর্তহীন ভর্তি ও বিশ্ববিদ্যালয়ের সংক্ষিপ্ত তালিকায় থাকা আবশ্যক।',
@@ -751,8 +751,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'manchester-presidents-doctoral-2027', type: 'scholarship',
-    titleBn: 'ম্যানচেস্টার প্রেসিডেন্টস ডক্টরাল স্কলার অ্যাওয়ার্ড ২০২৭',
-    titleEn: 'University of Manchester President’s Doctoral Scholar Award 2027',
+    titleBn: 'ম্যানচেস্টার ডক্টরাল স্কলার অ্যাওয়ার্ড ২০২৭',
+    titleEn: 'Manchester Doctoral Scholar Award 2027',
     organizationBn: 'ম্যানচেস্টার বিশ্ববিদ্যালয়, যুক্তরাজ্য', organizationEn: 'University of Manchester, UK',
     countryBn: 'যুক্তরাজ্য (আন্তর্জাতিক আবেদনকারীদের জন্য)', countryEn: 'UK (international applicants)',
     eligibilityBn: '২০২৭ সালে ভর্তিচ্ছু পিএইচডি গবেষক; অনুষদভেদে শর্ত আলাদা।',
@@ -768,8 +768,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'sfu-uses-2027', type: 'scholarship',
-    titleBn: 'সাইমন ফ্রেজার বিশ্ববিদ্যালয় প্রবেশ বৃত্তি (USES) ২০২৭',
-    titleEn: 'Simon Fraser University Undergraduate Scholars Entrance Scholarships 2027',
+    titleBn: 'সাইমন ফ্রেজার প্রবেশ বৃত্তি ২০২৭',
+    titleEn: 'Simon Fraser Entrance Scholarships 2027',
     organizationBn: 'সাইমন ফ্রেজার বিশ্ববিদ্যালয়, কানাডা', organizationEn: 'Simon Fraser University, Canada',
     countryBn: 'কানাডা (আন্তর্জাতিক শিক্ষার্থীদের ধারা রয়েছে)', countryEn: 'Canada (international stream available)',
     eligibilityBn: '২০২৭ সালের ফল সেমিস্টারে স্নাতক ভর্তিচ্ছু শিক্ষার্থী; আন্তর্জাতিক ধারা রয়েছে।',
