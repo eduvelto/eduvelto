@@ -3,6 +3,15 @@
 // Ohm's law: V = I × R, so I = V / R and P = V × I = V² / R.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   if (n === 0) return '0';
   // Tiny results must not display as 0: switch to significant digits.
@@ -51,8 +60,8 @@ export const ohmsLawCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { voltage: 12, resistance: 6 }, headline: '2 A' },
   compute: (inputs) => {
-    const voltage = Number(inputs.voltage);
-    const resistance = Number(inputs.resistance);
+    const voltage = num(inputs.voltage);
+    const resistance = num(inputs.resistance);
     if (!Number.isFinite(voltage) || !Number.isFinite(resistance)) {
       return {
         ok: false,

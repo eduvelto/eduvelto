@@ -7,8 +7,24 @@
 // group 720p 1.35 GB/h, 1:1 1080p 1.62 GB/h, group 1080p 2.4 GB/h.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 /** Megabytes per hour for each class quality (Zoom's published bandwidth requirements). */
@@ -35,8 +51,8 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
   category: 'education',
   titleBn: 'অনলাইন ক্লাসের ডেটা ক্যালকুলেটর',
   titleEn: 'Online Class Data Calculator',
-  descriptionBn: 'সপ্তাহে কত ঘণ্টা অনলাইন ক্লাস ও কোন মানের ভিডিও — তা থেকে সপ্তাহে ও মাসে কত ডেটা লাগবে, বের করুন।',
-  descriptionEn: 'Work out how much data your online classes use per week and per month, from weekly hours and video quality.',
+  descriptionBn: 'সপ্তাহে কত ঘণ্টা অনলাইন ক্লাস ও কোন মানের ভিডিও — তা থেকে সপ্তাহে ও বেছে নেওয়া সপ্তাহগুলোতে মোট কত ডেটা লাগবে, বের করুন।',
+  descriptionEn: 'Work out how much data your online classes use per week and over your chosen number of weeks, from weekly hours and video quality.',
   crumbBn: 'ক্লাসের ডেটা',
   crumbEn: 'Class Data',
   relatedSlugs: ['data-storage-converter', 'internet-speed-test', 'study-hours-planner'],
@@ -75,9 +91,14 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { hours: 10, quality: '1080', weeks: 4 }, headline: '10.8 GB/সপ্তাহ' },
   compute: (inputs) => {
-    const hours = Number(inputs.hours);
-    const rateMB = Number(inputs.quality);
-    const weeks = Number(inputs.weeks);
+    const hours = num(inputs.hours);
+    const weeks = num(inputs.weeks);
+    // Rate comes only from the allowlisted option values, so a
+    // prototype-chain or boolean quality can never become a rate.
+    const qualityKey = String(inputs.quality ?? '');
+    const rateMB = QUALITY_OPTIONS.some((o) => o.value === qualityKey)
+      ? Number(qualityKey)
+      : Number.NaN;
     if (!Number.isFinite(hours) || !Number.isFinite(rateMB) || !Number.isFinite(weeks)) {
       return {
         ok: false,
@@ -105,15 +126,6 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (!QUALITY_OPTIONS.some((o) => o.value === String(inputs.quality))) {
-      return {
-        ok: false,
-        error: {
-          bn: 'ক্লাসের মান ঠিকভাবে বেছে নিন।',
-          en: 'Choose the class quality correctly.',
-        },
-      };
-    }
     const weeklyMB = hours * rateMB;
     const weeklyGB = weeklyMB / 1000;
     const monthlyGB = weeklyGB * weeks;
@@ -122,7 +134,7 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
       headline: `${fmt(weeklyGB)} GB/সপ্তাহ`,
       headlineLabel: { bn: 'সপ্তাহে ডেটা লাগবে', en: 'Data needed per week' },
       tiles: [
-        { label: { bn: 'মাসে ডেটা লাগবে', en: 'Data needed per month' }, value: `${fmt(monthlyGB)} GB` },
+        { label: { bn: `${fmt(weeks)} সপ্তাহে মোট ডেটা`, en: `Total data for ${fmt(weeks)} weeks` }, value: `${fmt(monthlyGB)} GB` },
         { label: { bn: 'সপ্তাহে (MB)', en: 'Per week (MB)' }, value: `${fmt(weeklyMB)} MB` },
         { label: { bn: 'প্রতি ঘণ্টায়', en: 'Per hour' }, value: `${fmt(rateMB)} MB` },
       ],
@@ -130,7 +142,7 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
         bn: `এখানে ১ GB = ১,০০০ MB ধরা হয়েছে। আসল ব্যবহার কিছুটা কম-বেশি হতে পারে — ভিডিও বন্ধ রাখলে শুধু অডিওর হার (৩০ MB/ঘণ্টা) প্রযোজ্য হয়।`,
         en: `Here 1 GB = 1,000 MB. Real usage can vary a little — with video off, only the audio-only rate (30 MB/hour) applies.`,
       },
-      copyText: `${fmt(hours)} hours/week of ${QUALITY_LABEL[String(inputs.quality)] ?? 'online class'} for ${fmt(weeks)} weeks = ${fmt(weeklyGB)} GB/week, ${fmt(monthlyGB)} GB/month`,
+      copyText: `${fmt(hours)} hours/week of ${QUALITY_LABEL[qualityKey] ?? 'online class'} for ${fmt(weeks)} weeks = ${fmt(weeklyGB)} GB/week, ${fmt(monthlyGB)} GB in total`,
     };
   },
 };

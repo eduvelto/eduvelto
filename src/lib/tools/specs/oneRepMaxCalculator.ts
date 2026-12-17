@@ -5,8 +5,24 @@
 // warm up and use a spotter.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const oneRepMaxCalculatorSpec: GeneratedToolSpec = {
@@ -50,8 +66,8 @@ export const oneRepMaxCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { weightKg: 60, reps: 8 }, headline: '76' },
   compute: (inputs) => {
-    const weight = Number(inputs.weightKg);
-    const reps = Number(inputs.reps);
+    const weight = num(inputs.weightKg);
+    const reps = num(inputs.reps);
     if (!Number.isFinite(weight) || !Number.isFinite(reps) || weight <= 0 || weight > 1000 || reps < 1 || reps > 12 || !Number.isInteger(reps)) {
       return {
         ok: false,
@@ -61,7 +77,9 @@ export const oneRepMaxCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const epley = weight * (1 + reps / 30);
+    // One rep IS the tested max: raw Epley would inflate it by
+    // 1/30 above the weight actually lifted (depth20B).
+    const epley = reps === 1 ? weight : weight * (1 + reps / 30);
     const brzycki = (weight * 36) / (37 - reps);
     return {
       ok: true,
