@@ -14590,7 +14590,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ব্যবহারের মেয়াদ বছর হিসেবে বসান, কমপক্ষে ১ বছর।`,
         `পদ্ধতি বাছুন — সরলরৈখিক বা দ্বিগুণ ক্রমহ্রাসমান — তারপর ফলাফল দেখুন।`,
       ],
-      formula: `সরলরৈখিক পদ্ধতিতে প্রতি বছরের অবচয় = (ক্রয়মূল্য − অবশিষ্ট মূল্য) ÷ মেয়াদ — প্রতি বছর সমান। দ্বিগুণ ক্রমহ্রাসমান পদ্ধতিতে প্রথম বছরের অবচয় = (২ ÷ মেয়াদ) × ক্রয়মূল্য; প্রথম বছরে অবশিষ্ট মূল্য ধরা হয় না।`,
+      formula: `সরলরৈখিক পদ্ধতিতে প্রতি বছরের অবচয় = (ক্রয়মূল্য − অবশিষ্ট মূল্য) ÷ মেয়াদ — প্রতি বছর সমান। দ্বিগুণ ক্রমহ্রাসমান পদ্ধতিতে প্রথম বছরের অবচয় = (২ ÷ মেয়াদ) × ক্রয়মূল্য; প্রথম বছরে অবশিষ্ট মূল্য ধরা হয় না, তবে বই মূল্য অবশিষ্ট মূল্যের নিচে নামে না।`,
       example: `উদাহরণ: ১,০০,০০০ টাকার মেশিন, অবশিষ্ট মূল্য ১০,০০০ টাকা, মেয়াদ ৫ বছর। সরলরৈখিকে বছরে অবচয় = (১,০০,০০০ − ১০,০০০) ÷ ৫ = ১৮,০০০ টাকা, এক বছর পর বই মূল্য ৮২,০০০ টাকা। দ্বিগুণ পদ্ধতিতে প্রথম বছরেই (২ ÷ ৫) × ১,০০,০০০ = ৪০,০০০ টাকা।`,
       faq: [
         { q: `কোন পদ্ধতি বাছব?`, a: `সরলরৈখিক সহজ ও প্রতি বছর সমান খরচ দেখায়। দ্বিগুণ পদ্ধতিতে প্রথম বছরগুলোতে বেশি অবচয় ধরা হয় — হিসাবরক্ষণের নীতি অনুযায়ী বাছুন।` },
@@ -14608,7 +14608,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the useful life in years, at least 1 year.`,
         `Choose the method — straight-line or double-declining-balance — and read the result.`,
       ],
-      formula: `Straight-line: yearly depreciation = (cost − salvage value) ÷ useful life, the same every year. Double-declining-balance, year 1: depreciation = (2 ÷ useful life) × cost; the salvage value is ignored in the first year.`,
+      formula: `Straight-line: yearly depreciation = (cost − salvage value) ÷ useful life, the same every year. Double-declining-balance, year 1: depreciation = (2 ÷ useful life) × cost; the salvage value is ignored in the first year, but the book value never falls below it.`,
       example: `Example: a machine costing ৳100,000, salvage value ৳10,000, life 5 years. Straight-line gives (100,000 − 10,000) ÷ 5 = ৳18,000 a year, and a book value of ৳82,000 after year 1. Double-declining gives (2 ÷ 5) × 100,000 = ৳40,000 in the first year alone.`,
       faq: [
         { q: `Which method should I choose?`, a: `Straight-line is simple and spreads the cost evenly. Double-declining charges more in the early years — choose according to your accounting policy.` },
@@ -23068,7 +23068,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `প্রতি ওভারে বর্তমান রান রেট পড়ুন; হয়ে যাওয়া ওভারও দেখানো হয়।`,
         `লক্ষ্য তাড়া করলে প্রয়োজনীয় রান রেটের সঙ্গে মিলিয়ে দেখুন দল এগিয়ে না পিছিয়ে।`,
       ],
-      formula: `নিয়ম: হয়ে যাওয়া ওভার = বল ÷ ৬, আর বর্তমান রান রেট = করা রান ÷ হয়ে যাওয়া ওভার। রান ০ থেকে ৫০০ এবং বল ১ থেকে ৬০০-এর মধ্যে হতে হবে।`,
+      formula: `নিয়ম: হয়ে যাওয়া ওভার = বল ÷ ৬, আর বর্তমান রান রেট = করা রান ÷ হয়ে যাওয়া ওভার। ওভার ক্রিকেটের নিয়মে লেখা হয়: 4.1 মানে ৪ ওভার ১ বল, দশমিক নয়। রান ০ থেকে ৫০০ এবং বল ১ থেকে ৬০০-এর মধ্যে হতে হবে।`,
       example: `উদাহরণ: ১২০ বলে ১৫০ রান হলে ওভার ১২০ ÷ ৬ = ২০, তাই বর্তমান রান রেট ১৫০ ÷ ২০ = প্রতি ওভারে ৭.৫০ রান।`,
       faq: [
         { q: `ওভার দিয়ে হিসাব করা যায় কি?`, a: `না, এখানে বল বসাতে হয়; ২০ ওভার মানে ১২০ বল বসান।` },
@@ -23086,7 +23086,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the current rate per over; overs bowled are shown too.`,
         `In a chase, compare it with the required rate to see if the team is ahead or behind.`,
       ],
-      formula: `Rule: overs bowled = balls ÷ 6, and current run rate = runs scored ÷ overs bowled. Runs must be 0 to 500 and balls 1 to 600.`,
+      formula: `Rule: overs bowled = balls ÷ 6, and current run rate = runs scored ÷ overs bowled. Overs use cricket notation: 4.1 means 4 overs and 1 ball, not a decimal. Runs must be 0 to 500 and balls 1 to 600.`,
       example: `Example: 150 runs off 120 balls means 120 ÷ 6 = 20 overs, so the current rate is 150 ÷ 20 = 7.50 runs per over.`,
       faq: [
         { q: `Can I enter overs instead?`, a: `No, enter balls; 20 overs means entering 120 balls.` },
@@ -23410,7 +23410,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ইকোনমি রেট পড়ুন; ওভারের সংখ্যাও দেখানো হয়।`,
         `রেট যত কম, বোলিং তত কৃপণ — এভাবে তুলনা করুন।`,
       ],
-      formula: `নিয়ম: ওভার = বল ÷ ৬, আর ইকোনমি রেট = দেওয়া রান ÷ ওভার। ফল দুই দশমিক ঘর পর্যন্ত দেখানো হয়। উইকেটের সংখ্যা এই হিসাবে ধরা হয় না।`,
+      formula: `নিয়ম: ওভার = বল ÷ ৬, আর ইকোনমি রেট = দেওয়া রান ÷ ওভার। ফল দুই দশমিক ঘর পর্যন্ত দেখানো হয়। ওভার ক্রিকেটের নিয়মে লেখা হয়: 4.1 মানে ৪ ওভার ১ বল, দশমিক নয়। উইকেটের সংখ্যা এই হিসাবে ধরা হয় না।`,
       example: `উদাহরণ: ২৪ বলে ৩০ রান দিলে ওভার হয় ২৪ ÷ ৬ = ৪, তাই ইকোনমি রেট ৩০ ÷ ৪ = ৭.৫০, অর্থাৎ প্রতি ওভারে গড়ে সাড়ে সাত রান।`,
       faq: [
         { q: `ইকোনমি রেট কম ভালো না বেশি?`, a: `কম ভালো; কম মানে প্রতি ওভারে কম রান দেওয়া।` },
@@ -23428,7 +23428,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the economy rate; the overs bowled are shown too.`,
         `The lower the rate, the tighter the bowling — compare that way.`,
       ],
-      formula: `Rule: overs = balls ÷ 6, and economy rate = runs conceded ÷ overs, shown to two decimal places. Wickets taken are not part of this calculation.`,
+      formula: `Rule: overs = balls ÷ 6, and economy rate = runs conceded ÷ overs, shown to two decimal places. Overs use cricket notation: 4.1 means 4 overs and 1 ball, not a decimal. Wickets taken are not part of this calculation.`,
       example: `Example: conceding 30 runs off 24 balls is 24 ÷ 6 = 4 overs, so the economy rate is 30 ÷ 4 = 7.50, seven and a half runs per over on average.`,
       faq: [
         { q: `Is a low or high economy rate better?`, a: `Low is better; it means fewer runs conceded per over.` },

@@ -5,8 +5,24 @@
 // enters — no pump price is stated here, prices change by notice.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth19A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const bikeMileageCalculatorSpec: GeneratedToolSpec = {
@@ -72,10 +88,10 @@ export const bikeMileageCalculatorSpec: GeneratedToolSpec = {
     headline: '45 কিমি/লিটার',
   },
   compute: (inputs) => {
-    const distance = Number(inputs.distanceKm);
-    const litres = Number(inputs.fuelLitres);
-    const price = Number(inputs.fuelPricePerLitre);
-    const monthlyKm = Number(inputs.monthlyKm);
+    const distance = num(inputs.distanceKm);
+    const litres = num(inputs.fuelLitres);
+    const price = num(inputs.fuelPricePerLitre);
+    const monthlyKm = num(inputs.monthlyKm);
     if (![distance, litres, price, monthlyKm].every(Number.isFinite)) {
       return {
         ok: false,
@@ -90,8 +106,8 @@ export const bikeMileageCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'দূরত্ব ১–১,০০,০০০ কিমি, তেল ০.১–১,০০০ লিটার ও দাম ০–১,০০০ টাকার মধ্যে হতে হবে।',
-          en: 'Distance must be 1–100,000 km, fuel 0.1–1,000 litres and price 0–1,000 taka.',
+          bn: 'দূরত্ব ১–১,০০,০০০ কিমি, তেল ০.১–১,০০০ লিটার, দাম ০–১,০০০ টাকা ও মাসিক চলা ০–১,০০,০০০ কিমির মধ্যে হতে হবে।',
+          en: 'Distance must be 1–100,000 km, fuel 0.1–1,000 litres, price 0–1,000 taka and monthly distance 0–100,000 km.',
         },
       };
     }

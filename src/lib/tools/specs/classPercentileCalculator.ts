@@ -7,8 +7,26 @@
 // (60 − 5) ÷ 60 × 100 = 91.67 — so 91.67 is used here.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero percentiles never display as a fake 0, and a rank-1
+  // percentile just under 100 never rounds up to a fake 100 (depth19A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : n < 100 && n > 99.99
+        ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(100 - n)) + 1))
+        : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const classPercentileCalculatorSpec: GeneratedToolSpec = {
@@ -50,8 +68,8 @@ export const classPercentileCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { rank: 5, total: 60 }, headline: '91.67' },
   compute: (inputs) => {
-    const rank = Number(inputs.rank);
-    const total = Number(inputs.total);
+    const rank = num(inputs.rank);
+    const total = num(inputs.total);
     if (!Number.isFinite(rank) || !Number.isFinite(total)) {
       return {
         ok: false,
@@ -65,8 +83,8 @@ export const classPercentileCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'মোট শিক্ষার্থীর সংখ্যা ০-এর বেশি হতে হবে।',
-          en: 'The total number of students must be greater than 0.',
+          bn: 'মোট শিক্ষার্থীর সংখ্যা ১ থেকে ১,০০,০০,০০,০০০-এর মধ্যে হতে হবে।',
+          en: 'The total number of students must be between 1 and 1,000,000,000.',
         },
       };
     }

@@ -6,9 +6,33 @@
 // current-rate intent was served by neither.)
 import type { GeneratedToolSpec } from './types';
 
-function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
 }
+
+function fmt(n: number): string {
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth19A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+/** Cricket overs notation: 25 balls is "4.1" (4 overs, 1 ball), not 4.17 (depth19A). */
+function oversText(balls: number): string {
+  const overs = Math.floor(balls / 6);
+  const rest = balls % 6;
+  return rest === 0 ? `${overs}` : `${overs}.${rest}`;
+}
+
 
 export const cricketRunRateCalculatorSpec: GeneratedToolSpec = {
   slug: 'cricket-run-rate-calculator',
@@ -51,8 +75,8 @@ export const cricketRunRateCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { runsScored: 150, ballsBowled: 120 }, headline: '7.50' },
   compute: (inputs) => {
-    const runs = Number(inputs.runsScored);
-    const balls = Number(inputs.ballsBowled);
+    const runs = num(inputs.runsScored);
+    const balls = num(inputs.ballsBowled);
     if (!Number.isFinite(runs) || !Number.isFinite(balls)) {
       return {
         ok: false,
@@ -81,13 +105,13 @@ export const cricketRunRateCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'বর্তমান রান রেট', en: 'Current run rate' }, value: `${rate.toFixed(2)} runs per over` },
         { label: { bn: 'করা রান', en: 'Runs scored' }, value: fmt(runs) },
         { label: { bn: 'হয়ে যাওয়া বল', en: 'Balls bowled' }, value: fmt(balls) },
-        { label: { bn: 'হয়ে যাওয়া ওভার', en: 'Overs bowled' }, value: fmt(overs) },
+        { label: { bn: 'হয়ে যাওয়া ওভার', en: 'Overs bowled' }, value: oversText(balls) },
       ],
       note: {
-        bn: 'এটি এখন পর্যন্ত গড় রান রেট। জিততে প্রতি ওভারে কত দরকার তা জানতে প্রয়োজনীয় রান রেট ক্যালকুলেটর ব্যবহার করুন।',
-        en: 'This is the average scoring rate so far. For the rate needed to win, use the Required Run Rate Calculator.',
+        bn: 'এটি এখন পর্যন্ত গড় রান রেট। জিততে প্রতি ওভারে কত দরকার তা জানতে প্রয়োজনীয় রান রেট ক্যালকুলেটর ব্যবহার করুন। ওভার ক্রিকেটের নিয়মে লেখা হয়: 4.1 মানে ৪ ওভার ১ বল, দশমিক নয়।',
+        en: 'This is the average scoring rate so far. For the rate needed to win, use the Required Run Rate Calculator. Overs use cricket notation: 4.1 means 4 overs and 1 ball, not a decimal.',
       },
-      copyText: `Current run rate: ${fmt(runs)} runs scored off ${fmt(balls)} balls (${fmt(overs)} overs) → ${rate.toFixed(2)} runs per over.`,
+      copyText: `Current run rate: ${fmt(runs)} runs scored off ${fmt(balls)} balls (${oversText(balls)} overs) → ${rate.toFixed(2)} runs per over.`,
     };
   },
 };

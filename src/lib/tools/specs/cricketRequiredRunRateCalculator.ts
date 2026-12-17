@@ -5,8 +5,24 @@
 // into a per-over rate.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth19A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const cricketRequiredRunRateCalculatorSpec: GeneratedToolSpec = {
@@ -50,8 +66,8 @@ export const cricketRequiredRunRateCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { runsNeeded: 60, ballsRemaining: 36 }, headline: '10.00' },
   compute: (inputs) => {
-    const runs = Number(inputs.runsNeeded);
-    const balls = Number(inputs.ballsRemaining);
+    const runs = num(inputs.runsNeeded);
+    const balls = num(inputs.ballsRemaining);
     if (!Number.isFinite(runs) || !Number.isFinite(balls)) {
       return {
         ok: false,

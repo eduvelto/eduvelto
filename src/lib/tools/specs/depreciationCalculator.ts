@@ -2,11 +2,28 @@
 //
 // Year-1 depreciation by straight-line ((cost − salvage) / life) or
 // double-declining-balance (2 / life × cost). DDB ignores the salvage
-// value in year 1, as the method defines it.
+// value in year 1, as the method defines it, but is capped so the book
+// value never falls below the salvage value (depth19A note/guide fix).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth19A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const depreciationCalculatorSpec: GeneratedToolSpec = {
@@ -65,9 +82,9 @@ export const depreciationCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { cost: 100000, salvage: 10000, life: 5, method: 'straight-line' }, headline: '৳18,000' },
   compute: (inputs) => {
-    const cost = Number(inputs.cost);
-    const salvage = Number(inputs.salvage);
-    const life = Number(inputs.life);
+    const cost = num(inputs.cost);
+    const salvage = num(inputs.salvage);
+    const life = num(inputs.life);
     const method = String(inputs.method ?? 'straight-line');
     if (![cost, salvage, life].every(Number.isFinite) || cost < 0 || cost > 1e12 || salvage < 0 || life < 1 || life > 100
       || (method !== 'straight-line' && method !== 'double-declining')) {
@@ -106,10 +123,10 @@ export const depreciationCalculatorSpec: GeneratedToolSpec = {
       note: {
         bn: method === 'straight-line'
           ? 'সরলরৈখিক সূত্র: (ক্রয়মূল্য − অবশিষ্ট মূল্য) ÷ মেয়াদ।'
-          : 'দ্বিগুণ ক্রমহ্রাসমান সূত্র (১ম বছর): (২ ÷ মেয়াদ) × ক্রয়মূল্য — প্রথম বছরে অবশিষ্ট মূল্য ধরা হয় না।',
+          : 'দ্বিগুণ ক্রমহ্রাসমান সূত্র (১ম বছর): (২ ÷ মেয়াদ) × ক্রয়মূল্য — প্রথম বছরে অবশিষ্ট মূল্য ধরা হয় না, তবে বই মূল্য অবশিষ্ট মূল্যের নিচে নামে না।',
         en: method === 'straight-line'
           ? 'Straight-line formula: (cost − salvage value) ÷ useful life.'
-          : 'Double-declining formula (year 1): (2 ÷ useful life) × cost — salvage value is ignored in year 1.',
+          : 'Double-declining formula (year 1): (2 ÷ useful life) × cost — salvage value is ignored in year 1, but the book value never falls below it.',
       },
       copyText: `Year 1 depreciation (${methodName}): ৳${fmt(depreciation)}; book value after year 1: ৳${fmt(bookValue)}`,
     };

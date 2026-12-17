@@ -4,8 +4,24 @@
 // pages per day = total pages ÷ 365; days per book = 365 ÷ books per year.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth19A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const bookReadingGoalCalculatorSpec: GeneratedToolSpec = {
@@ -47,14 +63,14 @@ export const bookReadingGoalCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { books: 24, pages: 300 }, headline: '19.73' },
   compute: (inputs) => {
-    const books = Number(inputs.books);
-    const pages = Number(inputs.pages);
-    if (!Number.isFinite(books) || !Number.isFinite(pages) || books <= 0 || books > 10000 || pages <= 0 || pages > 100000) {
+    const books = num(inputs.books);
+    const pages = num(inputs.pages);
+    if (!Number.isFinite(books) || !Number.isFinite(pages) || !Number.isInteger(books) || !Number.isInteger(pages) || books <= 0 || books > 10000 || pages <= 0 || pages > 100000) {
       return {
         ok: false,
         error: {
-          bn: 'বইয়ের সংখ্যা ও পৃষ্ঠা ঠিকভাবে বসান।',
-          en: 'Enter the number of books and pages correctly.',
+          bn: 'বইয়ের সংখ্যা ও পৃষ্ঠা পূর্ণসংখ্যায় ঠিকভাবে বসান।',
+          en: 'Enter the number of books and pages as whole numbers.',
         },
       };
     }

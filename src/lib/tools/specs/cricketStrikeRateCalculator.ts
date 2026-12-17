@@ -3,8 +3,24 @@
 // Strike rate = runs scored ÷ balls faced × 100.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth19A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const cricketStrikeRateCalculatorSpec: GeneratedToolSpec = {
@@ -48,8 +64,8 @@ export const cricketStrikeRateCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { runsScored: 65, ballsFaced: 42 }, headline: '154.76' },
   compute: (inputs) => {
-    const runs = Number(inputs.runsScored);
-    const balls = Number(inputs.ballsFaced);
+    const runs = num(inputs.runsScored);
+    const balls = num(inputs.ballsFaced);
     if (!Number.isFinite(runs) || !Number.isFinite(balls)) {
       return {
         ok: false,
