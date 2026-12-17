@@ -12735,7 +12735,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'daily-protein-calculator': {
     bn: {
       title: `দৈনিক প্রোটিন ক্যালকুলেটর`,
-      intro: `দৈনিক প্রোটিন ক্যালকুলেটর আপনার ওজন ও কাজের ধরন অনুযায়ী প্রতিদিন কত গ্রাম প্রোটিন দরকার, তার একটি পরিসর হিসাব করে। খাবারের পরিকল্পনা বা ব্যায়ামের ডায়েট ঠিক করার সময় এটি কাজে লাগে। এটি সাধারণ নির্দেশিকা, চিকিৎসা পরামর্শ নয়।`,
+      intro: `দৈনিক প্রোটিন ক্যালকুলেটর আপনার ওজন ও কাজের ধরন অনুযায়ী প্রতিদিন কত গ্রাম প্রোটিন দরকার, তার একটি পরিসর হিসাব করে। খাবারের পরিকল্পনা বা ব্যায়ামের ডায়েট ঠিক করার সময় এটি কাজে লাগে। এই হার প্রাপ্তবয়স্কদের জন্য; এটি সাধারণ নির্দেশিকা, চিকিৎসা পরামর্শ নয় — শিশু, গর্ভাবস্থা বা কিডনির সমস্যায় ডাক্তারের পরামর্শ নিন।`,
       howTo: [
         `ওজনের ঘরে আপনার শরীরের ওজন কেজিতে লিখুন।`,
         `কাজের ধরনের ঘরে আপনার সক্রিয়তার স্তর বেছে নিন — বসে থাকা, হালকা সক্রিয়, মাঝারি সক্রিয় বা খেলোয়াড় / ভারী ব্যায়াম।`,
@@ -12753,7 +12753,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Daily Protein Calculator`,
-      intro: `The Daily Protein Calculator works out a daily protein range in grams from your body weight and activity level. It is useful when planning meals or a training diet. It is general guidance, not medical advice.`,
+      intro: `The Daily Protein Calculator works out a daily protein range in grams from your body weight and activity level. It is useful when planning meals or a training diet. These rates are for adults; this is general guidance, not medical advice — for children, pregnancy or a kidney condition, ask a doctor.`,
       howTo: [
         `Enter your body weight in kilograms.`,
         `Choose your activity level — sedentary, lightly active, moderately active, or athlete / heavy training.`,
@@ -12819,7 +12819,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফলাফলে অনুপাত, আপনার WHO সীমা ও ঝুঁকির শ্রেণি দেখুন।`,
       ],
       formula: `সূত্র: অনুপাত = কোমরের মাপ (সেমি) ÷ নিতম্বের মাপ (সেমি)। WHO সীমা: পুরুষের ক্ষেত্রে ০.৯০ বা বেশি এবং নারীর ক্ষেত্রে ০.৮৫ বা বেশি হলে বিপাকীয় জটিলতার ঝুঁকি উল্লেখযোগ্যভাবে বেশি ধরা হয়। সীমার নিচে থাকলে ঝুঁকি বাড়েনি ধরা হয়।`,
-      example: `উদাহরণ: একজন পুরুষের কোমর ৮৫ সেমি ও নিতম্ব ১০০ সেমি হলে অনুপাত = ৮৫ ÷ ১০০ = ০.৮৫। পুরুষের সীমা ০.৯০, অনুপাত তার নিচে — অর্থাৎ WHO অনুযায়ী ঝুঁকি বাড়েনি।`,
+      example: `উদাহরণ: একজন পুরুষের কোমর ৮৫ সেমি ও নিতম্ব ১০০ সেমি হলে অনুপাত = ৮৫ ÷ ১০০ = ০.৮৫০। পুরুষের সীমা ০.৯০, অনুপাত তার নিচে — অর্থাৎ WHO অনুযায়ী ঝুঁকি বাড়েনি।`,
       faq: [
         { q: `লিঙ্গ কেন বেছে নিতে হয়?`, a: `কারণ WHO সীমা আলাদা — পুরুষের জন্য ০.৯০ ও নারীর জন্য ০.৮৫। একই অনুপাত একজনের জন্য সীমার নিচে, অন্যজনের জন্য ওপরে হতে পারে।` },
         { q: `মাপ ইঞ্চিতে নিলে কী করব?`, a: `এই টুলে মাপ সেন্টিমিটারে দিতে হয়। ইঞ্চিকে ২.৫৪ দিয়ে গুণ করলে সেন্টিমিটার পাবেন; দুটি মাপ একই এককে থাকলে অনুপাত একই থাকে।` },
@@ -12837,7 +12837,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the ratio, your WHO cutoff and the risk category.`,
       ],
       formula: `Formula: ratio = waist (cm) ÷ hip (cm). WHO cut-offs: 0.90 or more in men and 0.85 or more in women means substantially increased risk of metabolic complications. Below the cut-off, risk is taken as not increased.`,
-      example: `Example: a man with a waist of 85 cm and hips of 100 cm has a ratio of 85 ÷ 100 = 0.85. The men's cutoff is 0.90, and the ratio is below it, so by WHO the risk is not increased.`,
+      example: `Example: a man with a waist of 85 cm and hips of 100 cm has a ratio of 85 ÷ 100 = 0.850. The men's cutoff is 0.90, and the ratio is below it, so by WHO the risk is not increased.`,
       faq: [
         { q: `Why do I have to choose a sex?`, a: `Because the WHO cut-offs differ — 0.90 for men and 0.85 for women. The same ratio can be below the cut-off for one and above it for the other.` },
         { q: `What if I measured in inches?`, a: `This tool takes centimetres. Multiply inches by 2.54 to get centimetres; as long as both measurements use the same unit, the ratio stays the same.` },
@@ -13223,8 +13223,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `টাইলস ক্যালকুলেটর`,
       intro: `টাইলস ক্যালকুলেটর ঘরের মাপ ও টাইলের মাপ থেকে কতগুলো টাইলস কিনতে হবে তা হিসাব করে, কাটছাঁটের জন্য বাড়তি হারসহ। টাইলস কেনার আগে সংখ্যাটা জানা থাকলে কম পড়া বা অযথা বেশি কেনা — দুটোই এড়ানো যায়।`,
       howTo: [
-        `ঘরের দৈর্ঘ্য ও প্রস্থ মিটারে লিখুন।`,
-        `একটি টাইলের দৈর্ঘ্য ও প্রস্থ সেন্টিমিটারে লিখুন।`,
+        `ঘরের দৈর্ঘ্য ও প্রস্থ মিটারে লিখুন, ০.১ থেকে ১০০-এর মধ্যে।`,
+        `একটি টাইলের দৈর্ঘ্য ও প্রস্থ সেন্টিমিটারে লিখুন, ১ থেকে ৫০০-এর মধ্যে।`,
         `বাড়তি হারের ঘরে শতাংশ বসান — সোজা বসানোর জন্য সাধারণত ১০%, তির্যক বসানোর জন্য ১৫%।`,
         `ফলাফলে মোট কতগুলো টাইলস লাগবে, মেঝের ক্ষেত্রফল ও বাড়তি ছাড়া সংখ্যা দেখুন।`,
       ],
@@ -13241,8 +13241,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Tile Calculator`,
       intro: `The Tile Calculator works out how many tiles to buy from the room size and the tile size, including a wastage allowance for cuts. Knowing the number before buying avoids both running short mid-job and buying far too many.`,
       howTo: [
-        `Enter the room length and width in metres.`,
-        `Enter one tile's length and width in centimetres.`,
+        `Enter the room length and width in metres, between 0.1 and 100.`,
+        `Enter one tile's length and width in centimetres, between 1 and 500.`,
         `Set the wastage allowance — usually 10% for straight-lay and 15% for diagonal.`,
         `Read the total tiles needed, the floor area and the count before wastage.`,
       ],
@@ -21857,7 +21857,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `ফুলনেস কোনটা বাছব?`, a: `সাধারণ ঢেউয়ের জন্য ২×-ই প্রচলিত; হালকা পর্দায় ১.৫×, ঘন ভাঁজ চাইলে ২.৫× নিন।` },
         { q: `দুই পাশে দুটি প্যানেল হলে হিসাব বদলায়?`, a: `মোট কাপড়ের প্রস্থ একই থাকে; দুটি প্যানেল করলে সেই মোটকে দুই ভাগে ভাগ করে নিন।` },
-        { q: `প্যাটার্নওয়ালা কাপড়ে কি বেশি লাগবে?`, a: `হতে পারে; প্যাটার্ন মেলাতে গেলে এই হিসাবের চেয়ে কিছুটা বেশি কাপড় লাগতে পারে।` },
+        { q: `প্যাটার্নওয়ালা কাপড়ে কি বেশি লাগবে?`, a: `হতে পারে; প্যাটার্ন মেলাতে গেলে এই হিসাবের চেয়ে কিছুটা বেশি কাপড় লাগতে পারে। কাপড়ের থানের প্রস্থ দরকারি প্রস্থের চেয়ে কম হলেও প্যানেল জোড়া দিতে দৈর্ঘ্যে বেশি লাগবে।` },
         { q: `হেমের ২০ সেমি কি বদলানো যায়?`, a: `না, এই টুলে উপরে-নিচে মিলিয়ে ২০ সেমিই ধরা থাকে; আলাদা হেম চাইলে দৈর্ঘ্য নিজে মিলিয়ে নিন।` },
       ],
     },
@@ -21875,7 +21875,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Which fullness should I pick?`, a: `2× is the usual standard gather; 1.5× for a light curtain, 2.5× for deep folds.` },
         { q: `Does two panels change the answer?`, a: `The total fabric width stays the same; split that total into two for two panels.` },
-        { q: `Will patterned fabric need more?`, a: `It can; pattern matching may take a little more fabric than this figure.` },
+        { q: `Will patterned fabric need more?`, a: `It can; pattern matching may take a little more fabric than this figure. A fabric roll narrower than the width needed also takes more length, to join panels.` },
         { q: `Can I change the 20 cm hem allowance?`, a: `No, the tool always allows 20 cm in total; adjust the length yourself for a different hem.` },
       ],
     },
@@ -22073,7 +22073,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'carpet-calculator': {
     bn: {
       title: `কার্পেট ক্যালকুলেটর`,
-      intro: `ঘরের দৈর্ঘ্য ও প্রস্থ দিলে কার্পেটের ক্ষেত্রফল বের করে এই টুল, আর রোলের প্রস্থ অনুযায়ী কয়টি ড্রপ বা টুকরো ও কত লিনিয়ার মিটার কিনতে হবে তাও জানায়। অপচয়ের হিসাব এতে ধরা হয়নি, তাই কেনার সময় কিছুটা বেশি ধরা ভালো।`,
+      intro: `ঘরের দৈর্ঘ্য ও প্রস্থ দিলে কার্পেটের ক্ষেত্রফল বের করে এই টুল, আর রোলের প্রস্থ অনুযায়ী কয়টি ড্রপ বা টুকরো ও কত লিনিয়ার মিটার কিনতে হবে তাও জানায়। ড্রপের হিসাবের বাইরে প্যাটার্ন মেলানোর বাড়তি ধরা হয়নি, তাই কেনার সময় কিছুটা বেশি ধরা ভালো।`,
       howTo: [
         `ঘরের দৈর্ঘ্য মিটারে লিখুন, ০.৫ থেকে ১০০-এর মধ্যে; শুরুতে ৪ থাকে।`,
         `ঘরের প্রস্থ মিটারে লিখুন, ০.৫ থেকে ১০০-এর মধ্যে; শুরুতে ৩ থাকে।`,
@@ -22091,7 +22091,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Carpet Calculator`,
-      intro: `Enter your room's length and width to find the carpet area, and from the roll width, how many drops and linear metres to buy. No waste allowance is included, so allow a little extra when buying.`,
+      intro: `Enter your room's length and width to find the carpet area, and from the roll width, how many drops and linear metres to buy. Beyond the drop rounding, no pattern-matching extra is included, so allow a little extra when buying.`,
       howTo: [
         `Enter the room length in metres, 0.5 to 100; it starts at 4.`,
         `Enter the room width in metres, 0.5 to 100; it starts at 3.`,
@@ -22273,7 +22273,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: ওয়াটসন সূত্রে (১৯৮০) পুরুষের মোট পানি (লিটার) = ২.৪৪৭ − ০.০৯১৫৬ × বয়স + ০.১০৭৪ × উচ্চতা (সেমি) + ০.৩৩৬২ × ওজন (কেজি)। নারীর ক্ষেত্রে = −২.০৯৭ + ০.১০৬৯ × উচ্চতা + ০.২৪৬৬ × ওজন; নারীদের সূত্রে বয়সের পদ নেই।`,
       example: `উদাহরণ: ৩০ বছর বয়সী, ১৭০ সেমি লম্বা ও ৭০ কেজি ওজনের পুরুষের ক্ষেত্রে হিসাব হয় ২.৪৪৭ − ২.৭৪৬৮ + ১৮.২৫৮ + ২৩.৫৩৪ ≈ ৪১.৪৯ লিটার, যা ওজনের প্রায় ৫৯.২৭%।`,
       faq: [
-        { q: `সাধারণ সীমা কত?`, a: `টুলে পুরুষের জন্য ৫০–৬৬% ও নারীর জন্য ৪২–৫৪% দেখায়; গড়ে পুরুষের শরীরের প্রায় ৫৮% ও নারীর প্রায় ৪৮% পানি।` },
+        { q: `সাধারণ সীমা কত?`, a: `টুলে পুরুষের জন্য ৫০–৬৬% ও নারীর জন্য ৪২–৫৪% দেখায়; গড়ে পুরুষের শরীরের প্রায় ৫৮% ও নারীর প্রায় ৪৮% পানি। উচ্চতা-ওজনের জুটি অবাস্তব হলে টুল ফল না দেখিয়ে মাপ যাচাই করতে বলে।` },
         { q: `নারীদের ক্ষেত্রে বয়স লাগে না কেন?`, a: `ওয়াটসন সূত্রের নারী-সংস্করণে বয়সের কোনো পদ নেই, তাই বয়স বদলালেও ফল বদলায় না।` },
         { q: `এটি দিয়ে কি পানিশূন্যতা বোঝা যায়?`, a: `না, এটি সুস্থ শরীরের গড় অনুমান; অসুস্থতা বা পানিশূন্যতার সন্দেহে ডাক্তারের পরামর্শ নিন।` },
         { q: `সূত্রের গুণাঙ্ক নিয়ে মতভেদ আছে কি?`, a: `পুরুষের বয়স-গুণাঙ্ক কিছু উৎসে ০.০৯৫১৬ ছাপা হয়; এই টুল ০.০৯১৫৬ ব্যবহার করে, পার্থক্য খুবই সামান্য।` },
@@ -22291,7 +22291,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: in the Watson formula (1980), male total body water in litres = 2.447 − 0.09156 × age + 0.1074 × height (cm) + 0.3362 × weight (kg). For women it is −2.097 + 0.1069 × height + 0.2466 × weight, with no age term.`,
       example: `Example: a man aged 30, 170 cm tall and 70 kg gives 2.447 − 2.7468 + 18.258 + 23.534 ≈ 41.49 litres, about 59.27% of his body weight.`,
       faq: [
-        { q: `What is the typical range?`, a: `The tool shows 50–66% for men and 42–54% for women; on average about 58% of a man's and 48% of a woman's body weight is water.` },
+        { q: `What is the typical range?`, a: `The tool shows 50–66% for men and 42–54% for women; on average about 58% of a man's and 48% of a woman's body weight is water. If a height–weight pair is impossible, the tool asks you to check the measurements instead of showing a result.` },
         { q: `Why is age not needed for women?`, a: `The female Watson formula has no age term, so changing age does not change the result.` },
         { q: `Can this detect dehydration?`, a: `No, it estimates a healthy average; see a doctor if illness or dehydration is a concern.` },
         { q: `Is there disagreement over a coefficient?`, a: `Some sources print 0.09516 for the male age term; this tool uses 0.09156, a very small difference.` },

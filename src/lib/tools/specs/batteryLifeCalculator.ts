@@ -6,7 +6,10 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Small runtimes/energies must not round to a fake 0
+  // (e.g. 0.003145 h, 0.0037 Wh).
+  const digits = n !== 0 && Math.abs(n) < 0.1 ? 4 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
@@ -34,6 +37,7 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
       kind: 'number',
       label: { bn: 'ব্যাটারির ক্ষমতা (mAh)', en: 'Battery capacity (mAh)' },
       min: 0,
+      max: 10000000,
       step: 1,
       defaultValue: 10000,
     },
@@ -42,6 +46,7 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
       kind: 'number',
       label: { bn: 'ভোল্টেজ (V)', en: 'Voltage (V)' },
       min: 0,
+      max: 1000,
       step: 0.1,
       defaultValue: 3.7,
     },
@@ -50,6 +55,7 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
       kind: 'number',
       label: { bn: 'লোড (ওয়াট)', en: 'Load (watts)' },
       min: 0,
+      max: 1000000,
       step: 0.1,
       defaultValue: 5,
     },
@@ -82,8 +88,8 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'ব্যাটারির ক্ষমতা ও ভোল্টেজ দুটোই ০-এর বেশি হতে হবে।',
-          en: 'The battery capacity and voltage must both be greater than 0.',
+          bn: 'ক্ষমতা ০-এর বেশি ও ১,০০,০০,০০০ mAh-এর মধ্যে এবং ভোল্টেজ ০-এর বেশি ও ১,০০০ V-এর মধ্যে হতে হবে।',
+          en: 'Capacity must be over 0 and up to 10,000,000 mAh, and voltage over 0 and up to 1,000 V.',
         },
       };
     }
@@ -91,12 +97,12 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'লোড ০-এর বেশি হতে হবে — লোড ছাড়া সময়ের হিসাবের মানে হয় না।',
-          en: 'The load must be greater than 0 — with no load the runtime is not defined.',
+          bn: 'লোড ০-এর বেশি ও ১০,০০,০০০ ওয়াটের মধ্যে হতে হবে — লোড ছাড়া সময়ের হিসাবের মানে হয় না।',
+          en: 'The load must be over 0 and up to 1,000,000 watts — with no load the runtime is not defined.',
         },
       };
     }
-    if (efficiency <= 0 || efficiency > 100) {
+    if (efficiency < 1 || efficiency > 100) {
       return {
         ok: false,
         error: {
@@ -118,8 +124,8 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মিনিটে', en: 'In minutes' }, value: `${fmt(hours * 60)} মিনিট` },
       ],
       note: {
-        bn: 'দক্ষতা ১০০% হয় না — রূপান্তরে কিছু শক্তি তাপ হিসেবে নষ্ট হয়, তাই ৮৫% ধরা হয়েছে। আসল ব্যাটারিতে বয়স ও তাপমাত্রার প্রভাবও থাকে।',
-        en: 'Efficiency is never 100% — some energy is lost as heat in conversion, so 85% is assumed. A real battery is also affected by age and temperature.',
+        bn: `দক্ষতা ১০০% হয় না — রূপান্তরে কিছু শক্তি তাপ হিসেবে নষ্ট হয়; এখানে আপনার দেওয়া ${fmt(efficiency)}% ধরা হয়েছে। আসল ব্যাটারিতে বয়স ও তাপমাত্রার প্রভাবও থাকে।`,
+        en: `Efficiency is never 100% — some energy is lost as heat in conversion; this uses the ${fmt(efficiency)}% you entered. A real battery is also affected by age and temperature.`,
       },
       copyText: `Battery ${fmt(capacity)} mAh at ${fmt(voltage)} V, ${fmt(load)} W load, ${fmt(efficiency)}% efficiency = ${fmt(hours)} hours`,
     };

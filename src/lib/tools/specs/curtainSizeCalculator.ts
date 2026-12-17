@@ -111,8 +111,8 @@ export const curtainSizeCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'ফুলনেস', en: 'Fullness' }, value: `${fmt(fullness)}×` },
       ],
       note: {
-        bn: 'দৈর্ঘ্যে উপরে-নিচে হেমের জন্য মোট ২০ সেমি ধরা হয়েছে। প্যাটার্ন মেলাতে হলে আরও কিছু কাপড় লাগতে পারে।',
-        en: 'The length includes 20 cm in total for top and bottom hems. Pattern matching may need a little extra fabric.',
+        bn: 'দৈর্ঘ্যে উপরে-নিচে হেমের জন্য মোট ২০ সেমি ধরা হয়েছে। কাপড়ের থান/রোলের প্রস্থ দরকারি প্রস্থের চেয়ে কম হলে প্যানেল জোড়া দিতে হবে ও দৈর্ঘ্যে বেশি কাপড় লাগবে; প্যাটার্ন মেলাতেও বাড়তি লাগতে পারে।',
+        en: 'The length includes 20 cm in total for top and bottom hems. If your fabric roll is narrower than the width needed, panels must be joined and more length bought; pattern matching may also need extra.',
       },
       copyText: `Curtains for a ${fmt(width)} cm window, fullness ${fmt(fullness)}×, drop ${fmt(drop)} cm → fabric ${fmt(fabricWidth)} cm wide × ${fmt(fabricLength)} cm long`,
     };
