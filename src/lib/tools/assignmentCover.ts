@@ -5,6 +5,7 @@
  */
 
 import { parseIsoDate } from './addDaysToDate';
+import { formatCertificateDate } from './certificateMaker';
 
 export interface AssignmentCoverData {
   studentName: string;
@@ -34,4 +35,21 @@ function slugify(value: string): string {
 export function buildAssignmentCoverFilename(studentName: string): string {
   const slug = slugify(studentName);
   return slug === '' ? 'assignment-cover.pdf' : `assignment-cover-${slug}.pdf`;
+}
+
+/**
+ * Label/value rows printed on the cover, in order. Empty optional
+ * fields (ID, teacher) are omitted; the date is shown in long form
+ * ("17 December 2026"), matching the on-screen preview.
+ */
+export function assignmentCoverLines(data: AssignmentCoverData): [string, string][] {
+  const rows: [string, string][] = [
+    ['Assignment Title', data.assignmentTitle.trim()],
+    ['Course', data.courseTitle.trim()],
+    ['Student Name', data.studentName.trim()],
+    ['Student ID', data.studentId.trim()],
+    ['Teacher', data.teacherName.trim()],
+    ['Date', formatCertificateDate(data.date)],
+  ];
+  return rows.filter(([, value]) => value !== '');
 }

@@ -181,7 +181,8 @@ export function CertificateMakerTool() {
   // timer is used for it (see the component test).
   useEffect(() => {
     setCopied(false);
-  }, [recipient, courseTitle, issuer, date, verificationId, achievementLine, template]);
+    setDownloaded(false);
+  }, [recipient, courseTitle, issuer, date, verificationId, achievementLine, template, format]);
 
   const missing = useMemo(
     () => validateCertificateData({ recipient, courseTitle, issuer, date }),

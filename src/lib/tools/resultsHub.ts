@@ -23,6 +23,8 @@ export interface ResultLink {
   category: ResultCategory;
   noteBn: string;
   noteEn: string;
+  /** Extra search words (bn/en abbreviations users actually type). */
+  searchTerms?: string;
 }
 
 export const RESULT_LINKS: readonly ResultLink[] = [
@@ -30,6 +32,7 @@ export const RESULT_LINKS: readonly ResultLink[] = [
     nameBn: 'শিক্ষা বোর্ড ফলাফল (এসএসসি / এইচএসসি)',
     nameEn: 'Education Board Results (SSC / HSC)',
     url: 'https://educationboardresults.gov.bd',
+    searchTerms: 'SSC HSC এসএসসি এইচএসসি board বোর্ড',
     category: 'board',
     noteBn: 'সব বোর্ডের এসএসসি ও এইচএসসি ফলাফল — রোল ও রেজিস্ট্রেশন নম্বর লাগে। SMS: SSC/HSC <বোর্ড> <রোল> <বছর> পাঠান 16140 নম্বরে।',
     noteEn: 'SSC and HSC results for all boards — roll and registration numbers needed. SMS: SSC/HSC <board> <roll> <year> to 16140.',
@@ -38,6 +41,7 @@ export const RESULT_LINKS: readonly ResultLink[] = [
     nameBn: 'শিক্ষা বোর্ড মার্কশিট',
     nameEn: 'Education Board Marksheet',
     url: 'https://eduboardresults.gov.bd',
+    searchTerms: 'marksheet মার্কশিট নম্বরপত্র',
     category: 'board',
     noteBn: 'বিষয়ভিত্তিক নম্বরসহ পূর্ণ মার্কশিট দেখার সরকারি সাইট।',
     noteEn: 'Official site for the full marksheet with subject-wise marks.',
@@ -46,6 +50,7 @@ export const RESULT_LINKS: readonly ResultLink[] = [
     nameBn: 'জাতীয় বিশ্ববিদ্যালয় ফলাফল',
     nameEn: 'National University Results',
     url: 'https://results.nu.ac.bd',
+    searchTerms: 'NU জাতীয় বিশ্ববিদ্যালয় honours degree masters অনার্স ডিগ্রি মাস্টার্স',
     category: 'university',
     noteBn: 'অনার্স, ডিগ্রি ও মাস্টার্স পরীক্ষার ফলাফল — রোল ও রেজিস্ট্রেশন নম্বর লাগে। SMS: 16222।',
     noteEn: 'Honours, Degree and Masters results — roll and registration numbers needed. SMS: 16222.',
@@ -54,6 +59,7 @@ export const RESULT_LINKS: readonly ResultLink[] = [
     nameBn: 'কারিগরি শিক্ষা বোর্ড ফলাফল',
     nameEn: 'Technical Education Board (BTEB) Results',
     url: 'https://result.bteb.gov.bd',
+    searchTerms: 'BTEB diploma ডিপ্লোমা কারিগরি vocational ভোকেশনাল',
     category: 'technical',
     noteBn: 'ডিপ্লোমা ও এইচএসসি (বিএমটি/ভোকেশনাল) ফলাফল দেখার সরকারি পোর্টাল।',
     noteEn: 'Official portal for Diploma and HSC (BMT/Vocational) results.',
@@ -62,6 +68,7 @@ export const RESULT_LINKS: readonly ResultLink[] = [
     nameBn: 'বাংলাদেশ সরকারী কর্ম কমিশন (বিপিএসসি)',
     nameEn: 'Bangladesh Public Service Commission (BPSC)',
     url: 'https://bpsc.gov.bd',
+    searchTerms: 'BCS বিসিএস BPSC বিপিএসসি',
     category: 'job',
     noteBn: 'বিসিএস পরীক্ষার ফলাফল ও নোটিশ।',
     noteEn: 'BCS exam results and notices.',
@@ -70,6 +77,7 @@ export const RESULT_LINKS: readonly ResultLink[] = [
     nameBn: 'বেসরকারি শিক্ষক নিবন্ধন (NTRCA)',
     nameEn: 'Non-Govt Teachers’ Registration (NTRCA)',
     url: 'https://ntrca.gov.bd',
+    searchTerms: 'NTRCA শিক্ষক নিবন্ধন teacher registration',
     category: 'job',
     noteBn: 'শিক্ষক নিবন্ধন পরীক্ষার ফলাফল ও মেধাতালিকা।',
     noteEn: 'Teacher registration exam results and merit lists.',
@@ -89,14 +97,13 @@ export function filterResultLinks(
   query: string,
   category: ResultCategory | 'all',
 ): ResultLink[] {
-  const q = query.trim().toLowerCase();
+  const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return links.filter((link) => {
     if (category !== 'all' && link.category !== category) return false;
-    if (q === '') return true;
-    return (
-      link.nameBn.toLowerCase().includes(q) ||
-      link.nameEn.toLowerCase().includes(q) ||
-      link.url.toLowerCase().includes(q)
-    );
+    if (tokens.length === 0) return true;
+    const haystack = [link.nameBn, link.nameEn, link.noteBn, link.noteEn, link.url, link.searchTerms ?? '']
+      .join(' ')
+      .toLowerCase();
+    return tokens.every((token) => haystack.includes(token));
   });
 }

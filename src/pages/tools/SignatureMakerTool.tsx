@@ -1,9 +1,8 @@
 // Eduvelto — Signature Maker & PDF E-Sign tool UI (28 Nov 2026, global batch item 2).
 //
 // Draw a signature on canvas (mouse + touch) or type to sign, then
-// place the signature image onto an uploaded PDF client-side with
-// pdf-lib (dynamic import) and download the signed PDF. Everything
-// happens in the browser — the PDF is never uploaded.
+// place the signature image onto a chosen PDF with pdf-lib
+// (dynamic import) and download the signed PDF.
 //
 // HONEST LABEL, permanently visible: a drawn signature is NOT a
 // certified/legal digital signature.
@@ -11,10 +10,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Tiles, ToolSection, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle, errorStyle } from './eduToolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
+import { clampSignaturePage, signaturePlacement, type SignaturePosition } from '../../lib/tools/signatureMaker';
 
-type Position = 'bottom-right' | 'bottom-left' | 'bottom-center';
-
-const POSITIONS: Position[] = ['bottom-right', 'bottom-left', 'bottom-center'];
+const POSITIONS: SignaturePosition[] = ['bottom-right', 'bottom-left', 'bottom-center'];
 
 export function SignatureMakerTool() {
   const { t, lang } = useLanguage();
@@ -29,7 +27,7 @@ export function SignatureMakerTool() {
   const [pdfBytes, setPdfBytes] = useState<ArrayBuffer | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [page, setPage] = useState(1);
-  const [position, setPosition] = useState<Position>('bottom-right');
+  const [position, setPosition] = useState<SignaturePosition>('bottom-right');
   const [signedUrl, setSignedUrl] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -59,6 +57,7 @@ export function SignatureMakerTool() {
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     drawingRef.current = true;
     lastRef.current = canvasPos(e);
+    invalidateSigned();
   }
 
   function draw(e: React.PointerEvent<HTMLCanvasElement>) {
@@ -84,6 +83,13 @@ export function SignatureMakerTool() {
     lastRef.current = null;
   }
 
+  // Any change to signature/PDF/page/position invalidates the
+  // previously signed download, so it never goes stale.
+  function invalidateSigned() {
+    if (signedUrl) URL.revokeObjectURL(signedUrl);
+    setSignedUrl('');
+  }
+
   function clearCanvas() {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
@@ -91,6 +97,7 @@ export function SignatureMakerTool() {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     setHasDrawn(false);
+    invalidateSigned();
   }
 
   function typeToSign() {
@@ -105,6 +112,7 @@ export function SignatureMakerTool() {
     ctx.textBaseline = 'middle';
     ctx.fillText(typedName.trim(), canvas.width / 2, canvas.height / 2, canvas.width - 40);
     setHasDrawn(true);
+    invalidateSigned();
   }
 
   async function onPdfFile(file: File | undefined) {
@@ -113,6 +121,7 @@ export function SignatureMakerTool() {
     if (!file) return;
     if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
       setError(t({ bn: 'শুধু PDF ফাইল দিন।', en: 'Please choose a PDF file.' }));
+      setPdfBytes(null); setPdfName(''); setPageCount(0);
       return;
     }
     try {
@@ -125,7 +134,7 @@ export function SignatureMakerTool() {
       setPdfName(file.name);
     } catch {
       setError(t({ bn: 'PDFটি পড়া যায়নি — ফাইলটি ভাঙা বা পাসওয়ার্ড-সুরক্ষিত হতে পারে।', en: 'This PDF could not be read — it may be damaged or password-protected.' }));
-      setPdfBytes(null);
+      setPdfBytes(null); setPdfName(''); setPageCount(0);
     }
   }
 
@@ -138,16 +147,13 @@ export function SignatureMakerTool() {
       const { PDFDocument } = await import('pdf-lib');
       const doc = await PDFDocument.load(pdfBytes);
       const pages = doc.getPages();
-      const target = pages[Math.min(Math.max(page - 1, 0), pages.length - 1)];
+      const targetPage = clampSignaturePage(page, pages.length);
+      setPage(targetPage);
+      const target = pages[targetPage - 1];
       const png = await doc.embedPng(canvas.toDataURL('image/png'));
-      const sigW = 180;
-      const sigH = (png.height / png.width) * sigW;
-      const { width } = target.getSize();
-      const margin = 36;
-      const x = position === 'bottom-right' ? width - sigW - margin
-        : position === 'bottom-left' ? margin
-        : (width - sigW) / 2;
-      target.drawImage(png, { x, y: margin, width: sigW, height: sigH });
+      const size = target.getSize();
+      const place = signaturePlacement(size.width, size.height, position);
+      target.drawImage(png, place);
       const out = await doc.save();
       const blob = new Blob([out as unknown as BlobPart], { type: 'application/pdf' });
       if (signedUrl) URL.revokeObjectURL(signedUrl);
@@ -208,7 +214,7 @@ export function SignatureMakerTool() {
         </div>
       </div>
       <div style={{ marginTop: 16 }}>
-        <p style={labelStyle}>{t({ bn: '২. PDF আপলোড করুন', en: '2. Upload a PDF' })}</p>
+        <p style={labelStyle}>{t({ bn: '২. PDF ফাইল বেছে নিন', en: '2. Choose a PDF file' })}</p>
         <input style={inputStyle} type="file" accept="application/pdf,.pdf"
           onChange={(e) => void onPdfFile(e.target.files?.[0])} aria-label={t({ bn: 'PDF ফাইল', en: 'PDF file' })} />
         {pdfBytes ? (
@@ -221,11 +227,12 @@ export function SignatureMakerTool() {
               <div>
                 <label style={labelStyle} htmlFor="sig-page">{t({ bn: 'কোন পাতায় বসবে', en: 'Page to sign' })}</label>
                 <input id="sig-page" style={inputStyle} type="number" min="1" max={pageCount} value={page}
-                  onChange={(e) => setPage(Number(e.target.value) || 1)} />
+                  onChange={(e) => { setPage(Number(e.target.value) || 1); invalidateSigned(); }}
+                  onBlur={() => setPage((p) => clampSignaturePage(p, pageCount))} />
               </div>
               <div>
                 <label style={labelStyle} htmlFor="sig-pos">{t({ bn: 'পাতার কোথায়', en: 'Position on page' })}</label>
-                <select id="sig-pos" style={inputStyle} value={position} onChange={(e) => setPosition(e.target.value as Position)}>
+                <select id="sig-pos" style={inputStyle} value={position} onChange={(e) => { setPosition(e.target.value as SignaturePosition); invalidateSigned(); }}>
                   {POSITIONS.map((p) => (
                     <option key={p} value={p}>{t({
                       bn: p === 'bottom-right' ? 'নিচে ডানে' : p === 'bottom-left' ? 'নিচে বামে' : 'নিচে মাঝখানে',

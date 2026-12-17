@@ -102,8 +102,8 @@ export function LessonPlanMakerTool() {
         {outcome.kind === 'error' ? (
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
-              bn: 'শ্রেণি, বিষয় ও পাঠের বিষয় লিখুন এবং সময় ১০ থেকে ২৪০ মিনিটের মধ্যে দিন — তাহলে এখানে প্ল্যান দেখা যাবে।',
-              en: 'Enter the class, subject and topic, and a duration between 10 and 240 minutes — the plan will appear here.',
+              bn: 'শ্রেণি, বিষয় ও পাঠের বিষয় লিখুন এবং সময় ১০ থেকে ২৪০ মিনিটের মধ্যে পূর্ণ সংখ্যায় দিন — তাহলে এখানে প্ল্যান দেখা যাবে।',
+              en: 'Enter the class, subject and topic, and a whole-number duration between 10 and 240 minutes — the plan will appear here.',
             })}
           </p>
         ) : (

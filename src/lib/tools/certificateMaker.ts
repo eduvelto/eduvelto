@@ -16,6 +16,8 @@
  * renderer. Pure functions only: no network, no storage, no DOM.
  */
 
+import { parseIsoDate } from './addDaysToDate';
+
 export interface CertificateData {
   recipient: string;
   courseTitle: string;
@@ -34,7 +36,9 @@ export function validateCertificateData(data: CertificateData): string[] {
   if (data.recipient.trim() === '') missing.push('recipient');
   if (data.courseTitle.trim() === '') missing.push('courseTitle');
   if (data.issuer.trim() === '') missing.push('issuer');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date) || Number.isNaN(Date.parse(data.date))) {
+  // parseIsoDate rejects impossible dates (30 Feb) that Date.parse
+  // silently rolls into the next month.
+  if (!parseIsoDate(data.date)) {
     missing.push('date');
   }
   return missing;
@@ -62,8 +66,8 @@ export function formatCertificateDate(isoDate: string): string {
   const parts = isoDate.split('-');
   if (parts.length !== 3) return isoDate;
   const [y, m, d] = parts;
-  const monthIndex = Number(m) - 1;
-  if (!Number.isInteger(monthIndex) || monthIndex < 0 || monthIndex > 11) return isoDate;
-  if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(d)) return isoDate;
-  return `${Number(d)} ${months[monthIndex]} ${y}`;
+  if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m) || !/^\d{1,2}$/.test(d)) return isoDate;
+  const padded = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  if (!parseIsoDate(padded)) return isoDate;
+  return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
 }
