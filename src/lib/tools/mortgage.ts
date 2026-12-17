@@ -68,8 +68,11 @@ function roundMoney(value: number): number {
  * asserts the engine-consistent rounded values.)
  */
 export function calculateMortgage(input: MortgageInput): MortgageResult {
-  if (!Number.isFinite(input.homePrice) || input.homePrice < 0) {
-    throw new Error(`homePrice must be a finite number >= 0, got ${input.homePrice}`);
+  if (!Number.isFinite(input.homePrice) || input.homePrice <= 0) {
+    throw new Error(`homePrice must be a finite number > 0, got ${input.homePrice}`);
+  }
+  if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0 || input.annualRatePercent > 100) {
+    throw new Error(`annualRatePercent must be between 0 and 100, got ${input.annualRatePercent}`);
   }
   if (!Number.isFinite(input.downPayment) || input.downPayment < 0) {
     throw new Error(`downPayment must be a finite number >= 0, got ${input.downPayment}`);
@@ -77,8 +80,8 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
   if (input.downPayment > input.homePrice) {
     throw new Error('downPayment cannot exceed homePrice');
   }
-  if (!Number.isFinite(input.years) || input.years <= 0 || !Number.isInteger(input.years)) {
-    throw new Error(`years must be a positive integer, got ${input.years}`);
+  if (!Number.isFinite(input.years) || input.years <= 0 || !Number.isInteger(input.years) || input.years > 50) {
+    throw new Error(`years must be a positive integer of at most 50, got ${input.years}`);
   }
   const loanAmount = roundMoney(input.homePrice - input.downPayment);
   const months = input.years * 12;
@@ -103,13 +106,20 @@ export function affordableHomePrice(input: AffordableHomeInput): AffordableHomeR
   if (!Number.isFinite(input.downPayment) || input.downPayment < 0) {
     throw new Error(`downPayment must be a finite number >= 0, got ${input.downPayment}`);
   }
-  if (!Number.isFinite(input.years) || input.years <= 0 || !Number.isInteger(input.years)) {
-    throw new Error(`years must be a positive integer, got ${input.years}`);
+  if (!Number.isFinite(input.annualRatePercent) || input.annualRatePercent < 0 || input.annualRatePercent > 100) {
+    throw new Error(`annualRatePercent must be between 0 and 100, got ${input.annualRatePercent}`);
+  }
+  if (!Number.isFinite(input.years) || input.years <= 0 || !Number.isInteger(input.years) || input.years > 50) {
+    throw new Error(`years must be a positive integer of at most 50, got ${input.years}`);
   }
   const maxLoanAmount = affordablePrincipal({
     monthlyPayment: input.monthlyBudget,
     annualRatePercent: input.annualRatePercent,
     months: input.years * 12,
   });
-  return { maxLoanAmount, maxHomePrice: roundMoney(maxLoanAmount + input.downPayment) };
+  const maxHomePrice = roundMoney(maxLoanAmount + input.downPayment);
+  if (!Number.isFinite(maxLoanAmount) || !Number.isFinite(maxHomePrice)) {
+    throw new Error('result is too large to show exactly');
+  }
+  return { maxLoanAmount, maxHomePrice };
 }

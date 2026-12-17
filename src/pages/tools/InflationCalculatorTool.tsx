@@ -1,10 +1,11 @@
 // Eduvelto — Inflation Calculator tool UI.
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: calculateInflation() in src/lib/tools/financeHealthTools.ts. 100% in-browser.
+// Engine: calculateInflation() in src/lib/tools/financeHealthTools.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { calculateInflation } from '../../lib/tools/financeHealthTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,11 +21,7 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+const parseNum = parseLocalizedNumber;
 
 const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
@@ -59,15 +56,15 @@ export function InflationCalculatorTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="inf-amount">{t({ bn: 'টাকার পরিমাণ', en: 'Amount (taka)' })}</label>
-          <input id="inf-amount" style={shortInputStyle} type="number" min="0" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="10000" />
+          <input id="inf-amount" style={shortInputStyle} type="text" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="10000" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="inf-rate">{t({ bn: 'মুদ্রাস্ফীতির হার (%) — আপনি নিজে দিন', en: 'Inflation rate (%) — enter it yourself' })}</label>
-          <input id="inf-rate" style={shortInputStyle} type="number" min="0" max="100" step="0.1" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="6" />
+          <input id="inf-rate" style={shortInputStyle} type="text" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="6" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="inf-years">{t({ bn: 'বছর', en: 'Years' })}</label>
-          <input id="inf-years" style={shortInputStyle} type="number" min="0" step="0.5" inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)} placeholder="5" />
+          <input id="inf-years" style={shortInputStyle} type="text" inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)} placeholder="5" />
         </div>
       </div>
       {result ? (
@@ -89,7 +86,7 @@ export function InflationCalculatorTool() {
           </ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — টাকা ০ বা তার বেশি, হার ০ থেকে ১০০-এর মধ্যে, বছর ০ বা তার বেশি হতে হবে।', en: 'Enter valid values — amount 0 or above, rate 0–100, years 0 or above.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — টাকা ০ বা তার বেশি, হার ০ থেকে ১০০-এর মধ্যে, বছর ০ থেকে ২০০-এর মধ্যে হতে হবে।', en: 'Enter valid values — amount 0 or above, rate 0–100, years between 0 and 200.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: 'মুদ্রাস্ফীতির হারটি আপনি নিজে দেবেন — এটি কোনো লাইভ বা সরকারি হার নয়, এবং ভবিষ্যতের হার একই থাকবে এমন কোনো নিশ্চয়তা নেই।', en: 'You enter the inflation rate yourself — it is not a live or official rate, and there is no guarantee the future rate will stay the same.' })}</p>
     </section>

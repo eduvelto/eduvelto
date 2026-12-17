@@ -85,9 +85,7 @@ export function WaterIntakeTool() {
           <input
             id="water-weight"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
@@ -101,8 +99,7 @@ export function WaterIntakeTool() {
           <input
             id="water-exercise"
             style={inputStyle}
-            type="number"
-            min="0"
+            type="text"
             inputMode="numeric"
             value={exercise}
             onChange={(e) => setExercise(e.target.value)}
@@ -125,6 +122,9 @@ export function WaterIntakeTool() {
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (৭০ কেজি, ৩০ মিনিট ব্যায়াম)', en: 'Load example (70 kg, 30 min exercise)' })}
+        </button>
+        <button type="button" className="ev-btn-outline" onClick={() => { setWeight(''); setExercise(''); setHot(false); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
         </button>
       </div>
       {result ? (
@@ -162,9 +162,9 @@ export function WaterIntakeTool() {
             })}
           </p>
         </div>
-      ) : invalid ? (
+      ) : invalid || (ready && result === null) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — ওজন শূন্যের বেশি হতে হবে, ব্যায়াম ঋণাত্মক হতে পারবে না।', en: 'Enter valid values — weight must be greater than zero and exercise cannot be negative.' })}
+          {t({ bn: 'সঠিক মান দিন — ওজন সর্বোচ্চ ৫০০ কেজি ও ব্যায়াম দিনে সর্বোচ্চ ১৪৪০ মিনিট হতে হবে।', en: 'Enter valid values — weight at most 500 kg and exercise at most 1440 minutes a day.' })}
         </p>
       ) : null}
     </section>

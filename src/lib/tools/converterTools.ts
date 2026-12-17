@@ -37,7 +37,9 @@ export function convertLinear(
   const toFactor = table[to];
   if (fromFactor === undefined || toFactor === undefined) return null;
   if (fromFactor <= 0 || toFactor <= 0) return null;
-  return (value * fromFactor) / toFactor;
+  const result = (value * fromFactor) / toFactor;
+  // Overflow used to return Infinity as a "result" (shown as —).
+  return Number.isFinite(result) ? result : null;
 }
 
 /** Trim a result for display: up to 6 decimal places, no trailing noise. */
@@ -153,6 +155,9 @@ export const PRESSURE_UNITS: UnitOption[] = [
   { id: 'torr', bn: 'টর', en: 'Torr' },
 ];
 export function convertPressure(value: number, from: string, to: string): number | null {
+  // These are absolute-pressure units (atm, bar, psi…): a negative
+  // value is a typing error, not a physical pressure.
+  if (!isValidValue(value) || value < 0) return null;
   return convertLinear(value, from, to, PRESSURE_TABLE);
 }
 

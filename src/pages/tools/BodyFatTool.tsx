@@ -127,9 +127,7 @@ export function BodyFatTool() {
           <input
             id="body-fat-height"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={height}
             onChange={(e) => setHeight(e.target.value)}
@@ -143,9 +141,7 @@ export function BodyFatTool() {
           <input
             id="body-fat-neck"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={neck}
             onChange={(e) => setNeck(e.target.value)}
@@ -159,9 +155,7 @@ export function BodyFatTool() {
           <input
             id="body-fat-waist"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={waist}
             onChange={(e) => setWaist(e.target.value)}
@@ -176,9 +170,7 @@ export function BodyFatTool() {
             <input
               id="body-fat-hip"
               style={inputStyle}
-              type="number"
-              min="0"
-              step="0.1"
+              type="text"
               inputMode="decimal"
               value={hip}
               onChange={(e) => setHip(e.target.value)}
@@ -193,9 +185,7 @@ export function BodyFatTool() {
           <input
             id="body-fat-weight"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
@@ -206,6 +196,9 @@ export function BodyFatTool() {
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (পুরুষ, ১৭৫ সেমি, গলা ৩৮, কোমর ৮৫, ৭০ কেজি)', en: 'Load example (male, 175 cm, neck 38, waist 85, 70 kg)' })}
+        </button>
+        <button type="button" className="ev-btn-outline" onClick={() => { setHeight(''); setNeck(''); setWaist(''); setHip(''); setWeight(''); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
         </button>
       </div>
       {result ? (
@@ -247,9 +240,9 @@ export function BodyFatTool() {
             })}
           </p>
         </div>
-      ) : invalid ? (
+      ) : invalid || (ready && result === null) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — সব মাপ শূন্যের বেশি হতে হবে, আর কোমর গলার চেয়ে বড় হতে হবে।', en: 'Enter valid values — every measurement must be greater than zero, and waist must be larger than neck.' })}
+          {t({ bn: 'সঠিক মান দিন — সব মাপ সেন্টিমিটারে, কোমর গলার চেয়ে বড় হতে হবে, আর মাপগুলো বাস্তব সীমার মধ্যে (উচ্চতা সর্বোচ্চ ২৫০ সেমি) হতে হবে।', en: 'Enter valid values — measurements in centimetres, waist larger than neck, and within realistic limits (height at most 250 cm).' })}
         </p>
       ) : null}
     </section>

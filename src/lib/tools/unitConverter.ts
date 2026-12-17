@@ -152,7 +152,12 @@ export function convertLinear(
   assertFinite(value, 'value');
   assertKnownUnit(table, from);
   assertKnownUnit(table, to);
-  return (value * table[from]) / table[to];
+  // Every linear family here (length, weight, speed, area) is a
+  // magnitude: a negative amount is a typing error, not a result.
+  if (value < 0) throw new Error('value must be 0 or above');
+  const result = (value * table[from]) / table[to];
+  if (!Number.isFinite(result)) throw new Error('result is too large to show exactly');
+  return result;
 }
 
 /** Factor table for one linear family (base unit per family). */
@@ -206,7 +211,9 @@ export function convertTemperature(value: number, from: string, to: string): num
   if (celsius < ABSOLUTE_ZERO_CELSIUS - 1e-9) {
     throw new Error('Temperature cannot be below absolute zero (-273.15 °C)');
   }
-  return fromCelsius(celsius, to);
+  const result = fromCelsius(celsius, to);
+  if (!Number.isFinite(result)) throw new Error('result is too large to show exactly');
+  return result;
 }
 
 export interface ConvertedUnit {

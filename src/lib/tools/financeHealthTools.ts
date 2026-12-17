@@ -273,13 +273,20 @@ export function calculateInflation(
   direction: 'future' | 'past',
 ): InflationResult | null {
   if (!isValid(amount) || !isValid(ratePercent) || !isValid(years)) return null;
-  if (amount < 0 || ratePercent < 0 || ratePercent > 100 || years < 0) return null;
+  if (amount < 0 || ratePercent < 0 || ratePercent > 100 || years < 0 || years > 200) return null;
   if (direction !== 'future' && direction !== 'past') return null;
   const factor = Math.pow(1 + ratePercent / 100, years);
-  const result = direction === 'future' ? round2(amount * factor) : round2(amount / factor);
+  // An overflowed factor made 'past' silently return 0 / -100%
+  // (amount / Infinity) instead of an error.
+  if (!Number.isFinite(factor) || factor <= 0) return null;
+  const rawResult = direction === 'future' ? amount * factor : amount / factor;
+  const result = round2(rawResult);
   if (!Number.isFinite(result)) return null;
-  const changePercent = round2(((result - amount) / (amount === 0 ? 1 : amount)) * 100);
-  return { result, changePercent: amount === 0 ? 0 : changePercent };
+  // Percent from the UNROUNDED result: a tiny amount rounding to
+  // 0.00 used to report -100% even when the value had grown.
+  const changePercent = amount === 0 ? 0 : round2(((rawResult - amount) / amount) * 100);
+  if (!Number.isFinite(changePercent)) return null;
+  return { result, changePercent };
 }
 
 // -------------------------------------------------------------- CPM (#163)

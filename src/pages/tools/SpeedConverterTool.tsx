@@ -2,11 +2,11 @@
 //
 // Converts speed units through metres per second: 60 km/h =
 // 16.6667 m/s, 1 mph = 0.44704 m/s, 1 knot = 0.514444 m/s.
-// Pure conversion in the browser — no network, no upload.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { SPEED_UNITS, convertAll, convertLinear, tableForFamily, type UnitDefinition } from '../../lib/tools/unitConverter';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 function fmt(value: number): string {
   if (value === 0) return '0';
@@ -27,8 +27,8 @@ export function SpeedConverterTool() {
   const table = useMemo(() => tableForFamily('speed'), []);
 
   const outcome = useMemo(() => {
-    const value = Number(amount);
-    if (amount.trim() === '' || !Number.isFinite(value)) {
+    const value = parseLocalizedNumber(amount);
+    if (value === null) {
       return { kind: 'error' as const };
     }
     try {
@@ -68,7 +68,7 @@ export function SpeedConverterTool() {
           <label style={labelStyle} htmlFor="speed-amount">
             {t({ bn: 'পরিমাণ', en: 'Amount' })}
           </label>
-          <input id="speed-amount" style={inputStyle} type="number" step="any" value={amount}
+          <input id="speed-amount" style={inputStyle} type="text" inputMode="decimal" value={amount}
             onChange={(e) => setAmount(e.target.value)} />
         </div>
         <div>
@@ -105,12 +105,16 @@ export function SpeedConverterTool() {
           {t({ bn: 'অদলবদল করুন', en: 'Swap units' })}
         </button>
         <LoadExampleBtn onLoad={loadExample} />
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          onClick={() => setAmount('')}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
+        </button>
       </div>
 
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
-            {t({ bn: 'একটি সঠিক সংখ্যা লিখুন — তারপর সব এককে ফল দেখাবে।', en: 'Enter a valid number — the result will then show in every unit.' })}
+            {t({ bn: '০ বা তার বেশি একটি সঠিক সংখ্যা লিখুন — তারপর সব এককে ফল দেখাবে।', en: 'Enter a valid number, 0 or above — the result will then show in every unit.' })}
           </p>
         ) : (
           <>

@@ -4,12 +4,12 @@
 // Bangladesh standard: 1 katha = 720 sq ft, 1 bigha = 20 katha,
 // 1 decimal = 435.6 sq ft, 1 acre = 100 decimal. Katha/bigha/chatak
 // values VARY BY REGION — the deed / land office is the authority
-// for legal use. Pure conversion in the browser — no network,
-// no upload.
+// for legal use.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { AREA_UNITS, convertAll, convertLinear, tableForFamily, type UnitDefinition } from '../../lib/tools/unitConverter';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 function fmt(value: number): string {
   if (value === 0) return '0';
@@ -30,8 +30,8 @@ export function AreaUnitConverterTool() {
   const table = useMemo(() => tableForFamily('area'), []);
 
   const outcome = useMemo(() => {
-    const value = Number(amount);
-    if (amount.trim() === '' || !Number.isFinite(value)) {
+    const value = parseLocalizedNumber(amount);
+    if (value === null) {
       return { kind: 'error' as const };
     }
     try {
@@ -71,7 +71,7 @@ export function AreaUnitConverterTool() {
           <label style={labelStyle} htmlFor="area-amount">
             {t({ bn: 'পরিমাণ', en: 'Amount' })}
           </label>
-          <input id="area-amount" style={inputStyle} type="number" step="any" value={amount}
+          <input id="area-amount" style={inputStyle} type="text" inputMode="decimal" value={amount}
             onChange={(e) => setAmount(e.target.value)} />
         </div>
         <div>
@@ -108,12 +108,16 @@ export function AreaUnitConverterTool() {
           {t({ bn: 'অদলবদল করুন', en: 'Swap units' })}
         </button>
         <LoadExampleBtn onLoad={loadExample} />
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          onClick={() => setAmount('')}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
+        </button>
       </div>
 
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
-            {t({ bn: 'একটি সঠিক সংখ্যা লিখুন — তারপর সব এককে ফল দেখাবে।', en: 'Enter a valid number — the result will then show in every unit.' })}
+            {t({ bn: '০ বা তার বেশি একটি সঠিক সংখ্যা লিখুন — তারপর সব এককে ফল দেখাবে।', en: 'Enter a valid number, 0 or above — the result will then show in every unit.' })}
           </p>
         ) : (
           <>
