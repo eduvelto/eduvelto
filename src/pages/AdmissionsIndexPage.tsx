@@ -53,9 +53,11 @@ export default function AdmissionsIndexPage() {
           marginBottom: 20,
         }}
       >
-        <h1 style={{ margin: '0 0 8px', fontSize: 22, color: '#fff' }}>
+        {/* h2, not h1: PageShell already renders the page H1 title;
+            two H1s on /admissions flagged in mobile check 17 Dec 2026. */}
+        <h2 style={{ margin: '0 0 8px', fontSize: 22, color: '#fff' }}>
           {t({ bn: 'ভর্তি প্রস্তুতি — এক জায়গায়', en: 'Admission preparation — in one place' })}
-        </h1>
+        </h2>
         <p style={{ margin: 0, lineHeight: 1.8, opacity: 0.92 }}>
           {t({
             bn: 'প্রতিষ্ঠান ও ইউনিট অনুযায়ী সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট — জাতীয় বিশ্ববিদ্যালয় দিয়ে শুরু।',
