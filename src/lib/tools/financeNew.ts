@@ -79,31 +79,41 @@ export interface FuelCostResult {
   litresPerMonth: number;
 }
 
+function round2Honest(n: number): number {
+  const r = Math.round(n * 100) / 100;
+  // A short trip can need 0.004 L — showing 0 litres is wrong.
+  return r === 0 && n !== 0 ? Number(n.toPrecision(4)) : r;
+}
+
 export function fuelCost(input: FuelCostInput): FuelCostResult {
   const { distanceKm, mileageKmPerLitre, pricePerLitre } = input;
   const trips = input.tripsPerMonth ?? 26;
-  if (!(distanceKm >= 0)) throw new Error(`Distance must be 0 or more, got ${distanceKm}`);
-  if (!(mileageKmPerLitre > 0)) throw new Error(`Mileage must be more than 0 km/L, got ${mileageKmPerLitre}`);
-  if (!(pricePerLitre >= 0)) throw new Error(`Price must be 0 or more, got ${pricePerLitre}`);
-  if (!(trips >= 0)) throw new Error(`Trips per month must be 0 or more, got ${trips}`);
+  if (!Number.isFinite(distanceKm) || distanceKm < 0) throw new Error(`Distance must be 0 or more, got ${distanceKm}`);
+  if (!Number.isFinite(mileageKmPerLitre) || mileageKmPerLitre <= 0) throw new Error(`Mileage must be more than 0 km/L, got ${mileageKmPerLitre}`);
+  if (!Number.isFinite(pricePerLitre) || pricePerLitre < 0) throw new Error(`Price must be 0 or more, got ${pricePerLitre}`);
+  if (!Number.isInteger(trips) || trips < 0 || trips > 1000) throw new Error(`Trips per month must be a whole number from 0 to 1000, got ${trips}`);
   const litres = distanceKm / mileageKmPerLitre;
   const costPerTrip = litres * pricePerLitre;
-  const round2 = (n: number) => Math.round(n * 100) / 100;
-  return {
-    litres: round2(litres),
-    costPerTrip: round2(costPerTrip),
-    costPerKm: round2(pricePerLitre / mileageKmPerLitre),
-    costPerMonth: round2(costPerTrip * trips),
-    litresPerMonth: round2(litres * trips),
+  const result = {
+    litres: round2Honest(litres),
+    costPerTrip: round2Honest(costPerTrip),
+    costPerKm: round2Honest(pricePerLitre / mileageKmPerLitre),
+    costPerMonth: round2Honest(costPerTrip * trips),
+    litresPerMonth: round2Honest(litres * trips),
   };
+  if (!Object.values(result).every(Number.isFinite)) throw new Error('Result is too large to show exactly');
+  return result;
 }
 
 /** Max distance (km) a monthly fuel budget buys. */
 export function distanceForBudget(budgetPerMonth: number, mileageKmPerLitre: number, pricePerLitre: number): number {
-  if (!(budgetPerMonth >= 0)) throw new Error(`Budget must be 0 or more, got ${budgetPerMonth}`);
-  if (!(mileageKmPerLitre > 0)) throw new Error(`Mileage must be more than 0 km/L, got ${mileageKmPerLitre}`);
-  if (!(pricePerLitre > 0)) throw new Error(`Price must be more than 0, got ${pricePerLitre}`);
-  return Math.round((budgetPerMonth / pricePerLitre) * mileageKmPerLitre * 10) / 10;
+  if (!Number.isFinite(budgetPerMonth) || budgetPerMonth < 0) throw new Error(`Budget must be 0 or more, got ${budgetPerMonth}`);
+  if (!Number.isFinite(mileageKmPerLitre) || mileageKmPerLitre <= 0) throw new Error(`Mileage must be more than 0 km/L, got ${mileageKmPerLitre}`);
+  if (!Number.isFinite(pricePerLitre) || pricePerLitre <= 0) throw new Error(`Price must be more than 0, got ${pricePerLitre}`);
+  const km = (budgetPerMonth / pricePerLitre) * mileageKmPerLitre;
+  if (!Number.isFinite(km)) throw new Error('Result is too large to show exactly');
+  const rounded = Math.round(km * 10) / 10;
+  return rounded === 0 && km !== 0 ? Number(km.toPrecision(4)) : rounded;
 }
 
 /* ------------------------------------------------------------ Savings goal */
@@ -135,7 +145,7 @@ export function savingsGoalMonthly(input: SavingsGoalInput): SavingsGoalResult {
   const saved = input.alreadySaved ?? 0;
   if (!(target > 0) || !Number.isFinite(target)) throw new Error(`Target must be more than 0, got ${target}`);
   if (!Number.isInteger(months) || months < 1 || months > 1200) throw new Error(`Months must be a whole number from 1 to 1200, got ${months}`);
-  if (!(rate >= 0) || rate > 100) throw new Error(`Annual rate must be from 0 to 100, got ${rate}`);
+  if (!Number.isFinite(rate) || rate < 0 || rate > 100) throw new Error(`Annual rate must be from 0 to 100, got ${rate}`);
   if (!(saved >= 0) || !Number.isFinite(saved)) throw new Error(`Already saved must be 0 or more, got ${saved}`);
   if (saved >= target) {
     return { monthlyNeeded: 0, totalContributions: 0, interestEarned: 0, goalAlreadyReached: true };
@@ -157,11 +167,13 @@ export function savingsGoalMonthly(input: SavingsGoalInput): SavingsGoalResult {
   if (!Number.isFinite(monthly)) throw new Error('Result is too large to show exactly');
   monthly = Math.ceil(monthly);
   const totalContributions = monthly * months;
+  if (!Number.isFinite(totalContributions)) throw new Error('Result is too large to show exactly');
   // Interest earned = final balance - already saved - contributions.
   let balance = saved;
   for (let m = 0; m < months; m += 1) {
     balance = balance * (1 + r) + monthly;
   }
+  if (!Number.isFinite(balance)) throw new Error('Result is too large to show exactly');
   const interest = Math.max(0, Math.round((balance - saved - totalContributions) * 100) / 100);
   return { monthlyNeeded: monthly, totalContributions, interestEarned: interest, goalAlreadyReached: false };
 }
@@ -179,9 +191,12 @@ export function savingsGoalProjection(input: SavingsGoalInput, monthly: number):
   if (!Number.isFinite(monthly) || monthly < 0) throw new Error(`Monthly saving must be 0 or more, got ${monthly}`);
   const rate = input.annualRatePercent ?? 0;
   if (!Number.isFinite(rate) || rate < 0 || rate > 100) throw new Error(`Annual rate must be from 0 to 100, got ${rate}`);
+  if (!Number.isFinite(input.target) || input.target <= 0) throw new Error(`Target must be more than 0, got ${input.target}`);
+  const saved0 = input.alreadySaved ?? 0;
+  if (!Number.isFinite(saved0) || saved0 < 0) throw new Error(`Already saved must be 0 or more, got ${saved0}`);
   const r = rate / 12 / 100;
   const rows: SavingsProjectionRow[] = [];
-  let balance = input.alreadySaved ?? 0;
+  let balance = saved0;
   for (let m = 1; m <= input.months; m += 1) {
     balance = balance * (1 + r) + monthly;
     rows.push({ month: m, balance: Math.round(balance * 100) / 100 });
@@ -201,8 +216,12 @@ export function monthsToReachTarget(target: number, monthly: number, annualRateP
   }
   if (alreadySaved >= target) return 0;
   const r = annualRatePercent / 12 / 100;
-  if (r === 0) return Math.ceil((target - alreadySaved) / monthly);
-  // n = ln((target*r + monthly) / (saved*r + monthly)) / ln(1+r)
-  const n = Math.log((target * r + monthly) / (alreadySaved * r + monthly)) / Math.log(1 + r);
-  return Math.ceil(n);
+  const months = r === 0
+    ? Math.ceil((target - alreadySaved) / monthly)
+    // n = ln((target*r + monthly) / (saved*r + monthly)) / ln(1+r)
+    : Math.ceil(Math.log((target * r + monthly) / (alreadySaved * r + monthly)) / Math.log(1 + r));
+  // A tiny monthly saving against a huge target is not a plan the
+  // tool can state usefully — say so instead of "8 billion months".
+  if (!Number.isFinite(months) || months > 120000) throw new Error('That monthly saving takes too long to reach the target — increase the monthly amount');
+  return months;
 }

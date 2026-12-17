@@ -18,6 +18,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { settleUp, splitByShares, splitEqually } from '../../lib/tools/expenseSplitter';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   buttonRowStyle,
   cardStyle,
@@ -49,9 +50,9 @@ function parseNumberList(raw: string): number[] | null {
   if (raw.trim() === '') return null;
   const parts = raw.split(',').map((p) => p.trim());
   if (parts.some((p) => p === '')) return null;
-  const values = parts.map((p) => Number(p));
-  if (values.some((v) => !Number.isFinite(v))) return null;
-  return values;
+  const values = parts.map((p) => parseLocalizedNumber(p));
+  if (values.some((v) => v === null)) return null;
+  return values as number[];
 }
 
 export function ExpenseSplitterTool() {
@@ -155,9 +156,7 @@ export function ExpenseSplitterTool() {
           <input
             id="splitter-total"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={total}
             onChange={(e) => setTotal(e.target.value)}
@@ -171,9 +170,7 @@ export function ExpenseSplitterTool() {
           <input
             id="splitter-people"
             style={inputStyle}
-            type="number"
-            min="1"
-            step="1"
+            type="text"
             inputMode="numeric"
             value={peopleCount}
             onChange={(e) => setPeopleCount(e.target.value)}
@@ -240,6 +237,9 @@ export function ExpenseSplitterTool() {
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (মোট ৳৩,০০০, ৩ জন)', en: 'Load example (total ৳3,000, 3 people)' })}
+        </button>
+        <button type="button" className="ev-btn-outline" onClick={() => { setTotal(''); setPeopleCount('3'); setSharesRaw(''); setPaidRaw(''); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
         </button>
       </div>
       {settleResult ? (
@@ -330,8 +330,8 @@ export function ExpenseSplitterTool() {
           <p style={formulaStyle}>
             {mode === 'equal'
               ? t({
-                  bn: `সূত্র: জনপ্রতি = ৳${fmtMoney(totalV as number)} ÷ ${peopleV} = ৳${fmtMoney((equalResult as { perPerson: number }).perPerson)}।`,
-                  en: `Formula: per person = ৳${fmtMoney(totalV as number)} ÷ ${peopleV} = ৳${fmtMoney((equalResult as { perPerson: number }).perPerson)}.`,
+                  bn: `সূত্র: জনপ্রতি = ৳${fmtMoney(totalV as number)} ÷ ${peopleV} = ৳${fmtMoney((equalResult as { perPerson: number }).perPerson)}।${equalResult && new Set(equalResult.amounts).size > 1 ? ` পয়সা মেলাতে ভাগগুলো: ${equalResult.amounts.map((a) => `৳${fmtMoney(a)}`).join(', ')} — যোগফল মোটের সমান।` : ''}`,
+                  en: `Formula: per person = ৳${fmtMoney(totalV as number)} ÷ ${peopleV} = ৳${fmtMoney((equalResult as { perPerson: number }).perPerson)}.${equalResult && new Set(equalResult.amounts).size > 1 ? ` To the paisa the shares are: ${equalResult.amounts.map((a) => `৳${fmtMoney(a)}`).join(', ')} — they add up to the total.` : ''}`,
                 })
               : t({
                   bn: `সূত্র: প্রতিটি ভাগ = মোট ৳${fmtMoney(totalV as number)} × (নিজের অনুপাত ÷ সব অনুপাতের যোগফল)। ভাগগুলোর যোগফল মোটের সমান হয়।`,
@@ -342,7 +342,7 @@ export function ExpenseSplitterTool() {
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — লোকের সংখ্যা পূর্ণসংখ্যা হতে হবে; ভাগ ও পরিশোধের তালিকায় শুধু সংখ্যা (কমা দিয়ে) দিন।', en: 'Enter valid values — the number of people must be a whole number; shares and payments take numbers only, separated by commas.' })}
+          {t({ bn: 'সঠিক মান দিন — লোকের সংখ্যা পূর্ণসংখ্যা হতে হবে; ভাগ ও পরিশোধের তালিকায় শুধু সংখ্যা (কমা দিয়ে) দিন। বাংলা সংখ্যাও চলবে।', en: 'Enter valid values — the number of people must be a whole number; shares and payments take numbers only, separated by commas. Bangla digits work too.' })}
         </p>
       ) : null}
     </section>

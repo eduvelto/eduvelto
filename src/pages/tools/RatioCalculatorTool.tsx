@@ -5,21 +5,13 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { simplifyRatio, solveRatio } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
-function parseIntOrNull(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isInteger(n) ? n : null;
-}
+const parseNum = parseLocalizedNumber;
 
 export function RatioCalculatorTool() {
   const { t } = useLanguage();
@@ -27,8 +19,8 @@ export function RatioCalculatorTool() {
   const [a, setA] = useState('12');
   const [b, setB] = useState('18');
   const [c, setC] = useState('4');
-  const ai = parseIntOrNull(a);
-  const bi = parseIntOrNull(b);
+  const ai = parseNum(a);
+  const bi = parseNum(b);
   const cn = parseNum(c);
   const simplified = useMemo(() => (ai !== null && bi !== null ? simplifyRatio(ai, bi) : null), [ai, bi]);
   const solved = useMemo(() => (mode === 'solve' && ai !== null && bi !== null && cn !== null ? solveRatio(ai, bi, cn) : null), [mode, ai, bi, cn]);
@@ -46,16 +38,16 @@ export function RatioCalculatorTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="ratio-a">{t({ bn: 'প্রথম পদ', en: 'First term' })}</label>
-          <input id="ratio-a" style={shortInputStyle} type="number" step="1" inputMode="numeric" value={a} onChange={(e) => setA(e.target.value)} placeholder="12" />
+          <input id="ratio-a" style={shortInputStyle} type="text" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="12" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="ratio-b">{t({ bn: 'দ্বিতীয় পদ', en: 'Second term' })}</label>
-          <input id="ratio-b" style={shortInputStyle} type="number" step="1" inputMode="numeric" value={b} onChange={(e) => setB(e.target.value)} placeholder="18" />
+          <input id="ratio-b" style={shortInputStyle} type="text" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="18" />
         </div>
         {mode === 'solve' ? (
           <div>
             <label style={labelStyle} htmlFor="ratio-c">{t({ bn: 'নতুন প্রথম পদ', en: 'New first term' })}</label>
-            <input id="ratio-c" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={c} onChange={(e) => setC(e.target.value)} placeholder="4" />
+            <input id="ratio-c" style={shortInputStyle} type="text" inputMode="decimal" value={c} onChange={(e) => setC(e.target.value)} placeholder="4" />
           </div>
         ) : null}
       </div>
@@ -65,6 +57,7 @@ export function RatioCalculatorTool() {
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'সরল অনুপাত', en: 'Simplified ratio' })}</p>
             <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{simplified.text}</p>
           </div>
+          <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `ধাপ: দুটি পদকেই একই সংখ্যা দিয়ে ভাগ করে সরল করা হয়েছে — ${a} : ${b} = ${simplified.text}। দশমিক পদও চলবে, যেমন 1.5 : 2.5 = 3 : 5।`, en: `Steps: both terms are divided by the same number — ${a} : ${b} = ${simplified.text}. Decimal terms work too, e.g. 1.5 : 2.5 = 3 : 5.` })}</p>
           <Tiles items={[
             { labelBn: 'আসল অনুপাত', labelEn: 'Original ratio', value: `${a} : ${b}` },
             { labelBn: 'সরল অনুপাত', labelEn: 'Simplified ratio', value: simplified.text },
@@ -83,7 +76,7 @@ export function RatioCalculatorTool() {
         </>
       ) : null}
       {((mode === 'simplify' && !simplified) || (mode === 'solve' && solved === null)) ? (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক পূর্ণসংখ্যা দিন — অনুপাতের কোনো পদই ০ হতে পারবে না।', en: 'Enter whole numbers — no ratio term can be 0.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক সংখ্যা দিন — অনুপাতের কোনো পদই ০ হতে পারবে না। দশমিক ও বাংলা সংখ্যা চলবে।', en: 'Enter valid numbers — no ratio term can be 0. Decimals and Bangla digits work.' })}</p>
       ) : null}
       <p style={noteStyle}>{t({ bn: 'অনুপাত সরল করতে দুটি পদকেই তাদের গরিষ্ঠ সাধারণ গুণনীয়ক দিয়ে ভাগ করা হয়। অনুপস্থিত পদ বের করতে বজ্রগুণন (cross-multiplication) ব্যবহার করা হয়।', en: 'To simplify a ratio both terms are divided by their greatest common divisor. Cross-multiplication finds the missing term.' })}</p>
     </section>

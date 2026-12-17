@@ -22,11 +22,17 @@ export function lcmTwo(a: number, b: number): number {
 }
 
 /** Parse a pasted list of numbers (commas, spaces or new lines). */
+/** Cap so a pasted mega-list cannot freeze the tab (UI states it). */
+export const NUMBER_LIST_LIMIT = 10000;
+
 export function parseNumberList(text: string): number[] | null {
   const parts = normalizeBanglaDigits(text).split(/[\s,;]+/).filter((p) => p.length > 0);
-  if (parts.length === 0) return null;
+  if (parts.length === 0 || parts.length > NUMBER_LIST_LIMIT) return null;
   const nums: number[] = [];
   for (const p of parts) {
+    // Decimal notation only: Number() would also accept hex ("0x10")
+    // and "Infinity", which are never what a marks/expense list means.
+    if (!/^-?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(p)) return null;
     const n = Number(p);
     if (!Number.isFinite(n)) return null;
     nums.push(n);
@@ -39,8 +45,14 @@ function isInt(n: number): boolean {
 }
 
 function round6(n: number): number {
+  if (!Number.isFinite(n) || Math.abs(n) >= 1e15) return n === 0 ? 0 : n;
   const r = Math.round(n * 1e6) / 1e6;
-  return r === 0 ? 0 : r;
+  if (r === 0) {
+    // Never display a non-zero value as 0 (tiny mean/root/ratio):
+    // fall back to significant digits, like simplifyFraction does.
+    return n === 0 ? 0 : Number(n.toPrecision(6));
+  }
+  return r;
 }
 
 // ---------------------------------------------------------------- fractions
@@ -250,8 +262,26 @@ export interface AverageResult {
 
 export function averageOf(values: number[]): AverageResult | null {
   if (values.length === 0 || values.some((v) => !Number.isFinite(v))) return null;
-  const sum = values.reduce((a, b) => a + b, 0);
-  return { mean: round6(sum / values.length), sum: round6(sum), count: values.length, min: Math.min(...values), max: Math.max(...values) };
+  // Scale by the largest magnitude first: a plain sum of two 1e308
+  // values overflows to Infinity even though their mean is finite.
+  // The sum itself may still overflow (mean representable, sum not);
+  // it is then Infinity and the UI labels it "too large" honestly.
+  // Loop min/max: Math.min(...values) throws on very long lists.
+  let min = values[0];
+  let max = values[0];
+  let scale = 0;
+  for (const v of values) {
+    if (v < min) min = v;
+    if (v > max) max = v;
+    if (Math.abs(v) > scale) scale = Math.abs(v);
+  }
+  if (scale === 0) return { mean: 0, sum: 0, count: values.length, min, max };
+  let scaledSum = 0;
+  for (const v of values) scaledSum += v / scale;
+  const mean = scale * (scaledSum / values.length);
+  const sum = scale * scaledSum;
+  if (!Number.isFinite(mean)) return null;
+  return { mean: round6(mean), sum: Number.isFinite(sum) ? round6(sum) : sum, count: values.length, min, max };
 }
 
 export interface MedianModeResult {
@@ -306,20 +336,53 @@ export interface RatioResult {
   text: string;
 }
 
+/** Exact rational for a finite decimal double, via its shortest string. */
+function toRational(n: number): { num: bigint; den: bigint } | null {
+  const m = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(String(n));
+  if (!m) return null;
+  const frac = m[3] ?? '';
+  let num = BigInt(m[2] + frac);
+  let den = 10n ** BigInt(frac.length);
+  const exp = m[4] ? Number(m[4]) : 0;
+  if (exp > 400 || exp < -400) return null;
+  if (exp > 0) num *= 10n ** BigInt(exp);
+  if (exp < 0) den *= 10n ** BigInt(-exp);
+  return { num: m[1] === '-' ? -num : num, den };
+}
+
+/**
+ * Simplify a : b. Decimals are welcome (1.5 : 2.5 = 3 : 5) — the
+ * old integer-only rule rejected the ratio form school problems
+ * actually use. Exact BigInt reduction; null if the reduced terms
+ * exceed the safe-integer range rather than a wrong answer.
+ */
 export function simplifyRatio(a: number, b: number): RatioResult | null {
-  if (!isInt(a) || !isInt(b) || a === 0 || b === 0) return null;
-  const g = gcd(a, b);
-  const x = a / g;
-  const y = b / g;
-  const sign = x * y < 0 ? '-' : '';
-  return { a: Math.abs(x), b: Math.abs(y), text: `${sign}${Math.abs(x)} : ${Math.abs(y)}` };
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a === 0 || b === 0) return null;
+  const ra = toRational(a);
+  const rb = toRational(b);
+  if (!ra || !rb) return null;
+  let x = ra.num * rb.den;
+  let y = ra.den * rb.num;
+  const g = gcdBig(x, y);
+  x /= g;
+  y /= g;
+  const sign = (x < 0n) !== (y < 0n) ? '-' : '';
+  const ax = x < 0n ? -x : x;
+  const ay = y < 0n ? -y : y;
+  const maxSafe = BigInt(Number.MAX_SAFE_INTEGER);
+  if (ax > maxSafe || ay > maxSafe) return null;
+  return { a: Number(ax), b: Number(ay), text: `${sign}${ax} : ${ay}` };
 }
 
 /** Solve a/b = c/x for x. */
 export function solveRatio(a: number, b: number, c: number): number | null {
   if (![a, b, c].every((v) => Number.isFinite(v)) || a === 0 || b === 0 || c === 0) return null;
-  const x = (b * c) / a;
-  return Number.isFinite(x) ? round6(x) : null;
+  // Try orderings that avoid intermediate overflow: b*c can overflow
+  // even when x itself is representable (b=c=a=1e200 -> x=1e200).
+  for (const x of [(b / a) * c, (c / a) * b, (b * c) / a]) {
+    if (Number.isFinite(x) && x !== 0) return round6(x);
+  }
+  return null;
 }
 
 /** Solve a/b = c/x for x (proportion form). */
@@ -394,31 +457,59 @@ export interface QuadraticResult {
   nature: 'two-real' | 'one-real' | 'complex';
   /** [root1, root2]; for complex roots the imaginary part is in `im`. */
   roots: Array<{ re: number; im: number }>;
+  /** Worked steps in Bangla. */
   steps: string[];
+  /** Worked steps in English. */
+  stepsEn: string[];
 }
 
 export function solveQuadratic(a: number, b: number, c: number): QuadraticResult | null {
   if (![a, b, c].every((v) => Number.isFinite(v)) || a === 0) return null;
-  const d = round6(b * b - 4 * a * c);
-  const stepsBn: string[] = [
-    `D = b² − 4ac = ${b}² − 4 × ${a} × ${c} = ${d}`,
-  ];
-  if (d > 0) {
-    const s = Math.sqrt(d);
-    const r1 = round6((-b + s) / (2 * a));
-    const r2 = round6((-b - s) / (2 * a));
-    stepsBn.push(`x = (−b ± √D) ÷ 2a = (${-b} ± ${round6(s)}) ÷ ${2 * a}`);
-    return { discriminant: d, nature: 'two-real', roots: [{ re: r1, im: 0 }, { re: r2, im: 0 }], steps: stepsBn };
+  // Scale coefficients down first: b*b overflows for |b| > ~1e154
+  // even though the roots are ordinary. Nature/roots come from the
+  // scaled discriminant; the reported D is rescaled and may honestly
+  // be Infinity when the true D exceeds the double range (UI labels
+  // it). A relative tolerance snaps float-noise discriminants (the
+  // repeated-root case 0.2/0.01) to 0 without hiding a real sign.
+  const scale = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
+  const as = a / scale;
+  const bs = b / scale;
+  const cs = c / scale;
+  const dScaledRaw = bs * bs - 4 * as * cs;
+  const tol = 8 * Number.EPSILON * (bs * bs + Math.abs(4 * as * cs));
+  const dScaled = Math.abs(dScaledRaw) <= tol ? 0 : dScaledRaw;
+  const dTrue = dScaled * scale * scale;
+  const discriminant = Number.isFinite(dTrue) ? round6(dTrue) : dTrue;
+  const dText = Number.isFinite(discriminant) ? `${discriminant}` : 'too large to show exactly';
+  const dTextBn = Number.isFinite(discriminant) ? `${discriminant}` : 'ঠিকমতো দেখানোর পক্ষে খুব বড়';
+  const steps: string[] = [`D = b² − 4ac = ${b}² − 4 × ${a} × ${c} = ${dTextBn}`];
+  const stepsEn: string[] = [`D = b² − 4ac = ${b}² − 4 × ${a} × ${c} = ${dText}`];
+  if (dScaled > 0) {
+    const sRoot = Math.sqrt(dScaled);
+    // Numerically stable form: q/as and cs/q avoid the cancellation
+    // in (-b + sqrt(D)) when sqrt(D) is close to |b|.
+    const q = -0.5 * (bs + (bs >= 0 ? sRoot : -sRoot));
+    const r1 = round6(q / as);
+    const r2 = round6(q === 0 ? 0 : cs / q);
+    if (!Number.isFinite(r1) || !Number.isFinite(r2)) return null;
+    steps.push(`x = (−b ± √D) ÷ 2a — মূল দুটি ${r1} ও ${r2}।`);
+    stepsEn.push(`x = (−b ± √D) ÷ 2a — the roots are ${r1} and ${r2}.`);
+    return { discriminant, nature: 'two-real', roots: [{ re: r1, im: 0 }, { re: r2, im: 0 }], steps, stepsEn };
   }
-  if (d === 0) {
-    const r = round6(-b / (2 * a));
-    stepsBn.push(`x = −b ÷ 2a = ${-b} ÷ ${2 * a} = ${r}`);
-    return { discriminant: d, nature: 'one-real', roots: [{ re: r, im: 0 }, { re: r, im: 0 }], steps: stepsBn };
+  if (dScaled === 0) {
+    const r = round6(-bs / (2 * as));
+    if (!Number.isFinite(r)) return null;
+    steps.push(`D = ০, তাই একটি পুনরাবৃত্ত মূল: x = −b ÷ 2a = ${r}।`);
+    stepsEn.push(`D = 0, so one repeated root: x = −b ÷ 2a = ${r}.`);
+    return { discriminant, nature: 'one-real', roots: [{ re: r, im: 0 }, { re: r, im: 0 }], steps, stepsEn };
   }
-  const re = round6(-b / (2 * a));
-  const im = round6(Math.sqrt(-d) / (2 * a));
-  stepsBn.push(`D < 0, তাই বাস্তব মূল নেই — জটিল মূল: x = ${re} ± ${im}i`);
-  return { discriminant: d, nature: 'complex', roots: [{ re, im }, { re, im: -im }], steps: stepsBn };
+  const re = round6(-bs / (2 * as));
+  // Imaginary part is reported positive; the pair is re ± im·i.
+  const im = round6(Math.sqrt(-dScaled) / (2 * Math.abs(as)));
+  if (!Number.isFinite(re) || !Number.isFinite(im)) return null;
+  steps.push(`D < ০, তাই বাস্তব মূল নেই — জটিল মূল: x = ${re} ± ${im}i।`);
+  stepsEn.push(`D < 0, so no real roots — complex roots: x = ${re} ± ${im}i.`);
+  return { discriminant, nature: 'complex', roots: [{ re, im }, { re, im: -im }], steps, stepsEn };
 }
 
 export interface LinearResult {

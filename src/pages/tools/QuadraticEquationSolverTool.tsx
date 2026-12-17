@@ -5,16 +5,13 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { solveQuadratic } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+const parseNum = parseLocalizedNumber;
 
 function formatRoot(re: number, im: number): string {
   if (im === 0) return `${re}`;
@@ -23,7 +20,7 @@ function formatRoot(re: number, im: number): string {
 }
 
 export function QuadraticEquationSolverTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [a, setA] = useState('1');
   const [b, setB] = useState('-3');
   const [c, setC] = useState('2');
@@ -42,15 +39,15 @@ export function QuadraticEquationSolverTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="quad-a">{t({ bn: 'a (x²-এর সহগ)', en: 'a (coefficient of x²)' })}</label>
-          <input id="quad-a" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="1" />
+          <input id="quad-a" style={shortInputStyle} type="text" inputMode="decimal" value={a} onChange={(e) => setA(e.target.value)} placeholder="1" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="quad-b">{t({ bn: 'b (x-এর সহগ)', en: 'b (coefficient of x)' })}</label>
-          <input id="quad-b" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="-3" />
+          <input id="quad-b" style={shortInputStyle} type="text" inputMode="decimal" value={b} onChange={(e) => setB(e.target.value)} placeholder="-3" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="quad-c">{t({ bn: 'c (ধ্রুবক)', en: 'c (constant)' })}</label>
-          <input id="quad-c" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={c} onChange={(e) => setC(e.target.value)} placeholder="2" />
+          <input id="quad-c" style={shortInputStyle} type="text" inputMode="decimal" value={c} onChange={(e) => setC(e.target.value)} placeholder="2" />
         </div>
       </div>
       {result ? (
@@ -58,12 +55,12 @@ export function QuadraticEquationSolverTool() {
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: natureBn, en: natureEn })}</p>
             <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>x = {formatRoot(result.roots[0].re, result.roots[0].im)}{result.nature === 'two-real' || result.nature === 'complex' ? `, ${formatRoot(result.roots[1].re, result.roots[1].im)}` : ''}</p>
-            {result.steps.map((s) => (
+            {(lang === 'bn' ? result.steps : result.stepsEn).map((s) => (
               <p key={s} style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{s}</p>
             ))}
           </div>
           <Tiles items={[
-            { labelBn: 'নির্ণায়ক (D)', labelEn: 'Discriminant (D)', value: `${result.discriminant}` },
+            { labelBn: 'নির্ণায়ক (D)', labelEn: 'Discriminant (D)', value: Number.isFinite(result.discriminant) ? `${result.discriminant}` : '—' },
             { labelBn: 'মূল ১', labelEn: 'Root 1', value: formatRoot(result.roots[0].re, result.roots[0].im) },
             { labelBn: 'মূল ২', labelEn: 'Root 2', value: formatRoot(result.roots[1].re, result.roots[1].im) },
           ]} />

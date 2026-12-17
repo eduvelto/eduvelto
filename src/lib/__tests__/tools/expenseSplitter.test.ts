@@ -5,7 +5,7 @@ import { splitEqually, splitByShares, settleUp } from '../../tools/expenseSplitt
 
 describe('splitEqually', () => {
   it('3,000 among 4 people -> 750 each', () => {
-    expect(splitEqually(3000, 4)).toEqual({ perPerson: 750, peopleCount: 4 });
+    expect(splitEqually(3000, 4)).toEqual({ perPerson: 750, peopleCount: 4, amounts: [750, 750, 750, 750] });
   });
 
   it('rejects zero people', () => {
@@ -37,7 +37,7 @@ describe('settleUp', () => {
     expect(r.total).toBe(4000);
     expect(r.sharePerPerson).toBe(1333.33);
     expect(r.balances).toEqual([
-      { name: 'A', paid: 3000, share: 1333.33, net: 1666.67 },
+      { name: 'A', paid: 3000, share: 1333.34, net: 1666.66 },
       { name: 'B', paid: 1000, share: 1333.33, net: -333.33 },
       { name: 'C', paid: 0, share: 1333.33, net: -1333.33 },
     ]);

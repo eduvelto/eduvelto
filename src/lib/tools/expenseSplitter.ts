@@ -18,10 +18,17 @@
  */
 
 export interface EqualSplitResult {
-  /** What each person pays. */
+  /** What each person pays (the common rounded share). */
   perPerson: number;
   /** Number of people. */
   peopleCount: number;
+  /**
+   * Cent-exact amounts per person: when the total does not divide
+   * evenly, the first people pay one paisa more, so the amounts
+   * always add up to the total exactly (100 among 3 is
+   * 33.34/33.33/33.33, not 33.33 three times = 99.99).
+   */
+  amounts: number[];
 }
 
 export interface ShareSplitResult {
@@ -81,7 +88,12 @@ export function splitEqually(total: number, peopleCount: number): EqualSplitResu
   if (!Number.isFinite(peopleCount) || peopleCount <= 0 || !Number.isInteger(peopleCount)) {
     throw new Error(`peopleCount must be a positive integer, got ${peopleCount}`);
   }
-  return { perPerson: roundMoney(total / peopleCount), peopleCount };
+  if (total > Number.MAX_SAFE_INTEGER / 100) throw new Error('Result is too large to show exactly');
+  const totalCents = Math.round(total * 100);
+  const baseCents = Math.floor(totalCents / peopleCount);
+  const extra = totalCents - baseCents * peopleCount;
+  const amounts = Array.from({ length: peopleCount }, (_, i) => (baseCents + (i < extra ? 1 : 0)) / 100);
+  return { perPerson: roundMoney(total / peopleCount), peopleCount, amounts };
 }
 
 /**
@@ -104,11 +116,17 @@ export function splitByShares(total: number, shares: number[]): ShareSplitResult
     }
   });
   const sum = shares.reduce((a, b) => a + b, 0);
-  if (sum <= 0) throw new Error('shares must add up to more than 0');
-  const amounts = shares.map((s) => roundMoney((total * s) / sum));
-  // Fold rounding drift into the last share so parts sum to total.
+  if (!Number.isFinite(sum) || sum <= 0) throw new Error('shares must add up to more than 0');
+  // Scale shares down so total*s cannot overflow on huge shares.
+  const maxShare = Math.max(...shares);
+  const amounts = shares.map((sh) => roundMoney(total * (sh / maxShare) / (sum / maxShare)));
+  if (!amounts.every(Number.isFinite)) throw new Error('Result is too large to show exactly');
+  // Fold rounding drift into the last POSITIVE share so parts sum
+  // to the total — a zero share must never receive the drift paisa.
   const drift = roundMoney(total - amounts.reduce((a, b) => a + b, 0));
-  amounts[amounts.length - 1] = roundMoney(amounts[amounts.length - 1] + drift);
+  let driftIdx = amounts.length - 1;
+  while (driftIdx > 0 && shares[driftIdx] === 0) driftIdx -= 1;
+  amounts[driftIdx] = roundMoney(amounts[driftIdx] + drift);
   return { amounts };
 }
 
@@ -140,14 +158,28 @@ export function settleUp(payments: PersonPayment[]): SettleUpResult {
     }
     seenNames.add(key);
   }
-  const total = roundMoney(payments.reduce((a, p) => a + p.paid, 0));
+  const rawTotal = payments.reduce((a, p) => a + p.paid, 0);
+  if (!Number.isFinite(rawTotal) || rawTotal > Number.MAX_SAFE_INTEGER / 100) {
+    throw new Error('Result is too large to show exactly');
+  }
+  const total = roundMoney(rawTotal);
   const sharePerPerson = roundMoney(total / payments.length);
-  const balances: PersonBalance[] = payments.map((p) => ({
-    name: p.name,
-    paid: roundMoney(p.paid),
-    share: sharePerPerson,
-    net: roundMoney(p.paid - sharePerPerson),
-  }));
+  // Cent-exact shares (first people owe a paisa more when the total
+  // does not divide evenly) so nets sum to exactly zero and the
+  // transfers really settle everyone — with one rounded share for
+  // all, 100 paid by A among 3 left A a paisa short.
+  const totalCents = Math.round(total * 100);
+  const baseCents = Math.floor(totalCents / payments.length);
+  const extra = totalCents - baseCents * payments.length;
+  const balances: PersonBalance[] = payments.map((p, i) => {
+    const share = (baseCents + (i < extra ? 1 : 0)) / 100;
+    return {
+      name: p.name,
+      paid: roundMoney(p.paid),
+      share,
+      net: roundMoney(roundMoney(p.paid) - share),
+    };
+  });
   // Greedy settle: debtors (net < 0) pay creditors (net > 0).
   const debtors = balances
     .filter((b) => b.net < -0.004)
