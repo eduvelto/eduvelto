@@ -284,6 +284,35 @@ html[data-theme="dark"] .ev-hero3-title-blue { color: #a9c8ff; text-shadow: 0 2p
 html[data-theme="dark"] .ev-hero3-sub { color: #f2f7f4; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
 html[data-theme="dark"] .ev-home-game-cta { color: var(--teal-text); }
 
+/* ---------- global pillars trio (owner brief, 17 Dec 2026) ---------- */
+/* Brand tagline in the hero subheading + the three-pillar trio
+   (Utility Tools / Study & Focus Hub / Brain Games) below the
+   Explore row. Eduvelto colours only: dark green #0a3d2c, gold
+   #d9a441, cream #f4f1e9, white cards — no orange, no pastel.
+   Mobile-first: one column on phones (390px, min-width: 0 so the
+   cards shrink instead of overflowing), three columns ≥769px. */
+.ev-hero3-tagline { color: #0a3d2c; font-weight: 800; }
+html[data-theme="dark"] .ev-hero3-tagline { color: #b9f2cd; }
+.ev-global-pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; align-items: stretch; }
+.ev-global-pillar { display: flex; gap: 12px; align-items: flex-start; min-width: 0; padding: 14px; border: 1px solid var(--line); border-top: 3px solid #d9a441; border-radius: var(--radius); background: #fff; color: var(--ink); text-decoration: none; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.ev-global-pillar:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); transform: translateY(-1px); text-decoration: none; }
+.ev-global-pillar-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #f4f1e9; color: #0a3d2c; }
+.ev-global-pillar-icon svg { width: 26px; height: 26px; }
+.ev-global-pillar-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ev-global-pillar-body h3 { margin: 0; font-size: 16px; color: #0a3d2c; }
+.ev-global-pillar-body p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted-ivory); }
+.ev-global-pillar-cta { margin-top: 2px; font-size: 13.5px; font-weight: 700; color: #0a3d2c; }
+@media (min-width: 769px) {
+  .ev-global-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Dark mode: white cards / cream icon discs would glare and the
+   dark-green text would vanish — follow the theme card surface
+   with mint headings, gold top border kept. */
+html[data-theme="dark"] .ev-global-pillar { background: var(--card); }
+html[data-theme="dark"] .ev-global-pillar-icon { background: var(--home-tint-green); color: #a7d8b5; }
+html[data-theme="dark"] .ev-global-pillar-body h3 { color: #a7d8b5; }
+html[data-theme="dark"] .ev-global-pillar-cta { color: #a7d8b5; }
+
 /* ---------- education grid ---------- */
 .ev-rd-edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .ev-rd-edu-tile { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 14px; text-decoration: none; color: var(--ink); transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }

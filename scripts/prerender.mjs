@@ -1771,7 +1771,7 @@ const ORGANIZATION_JSON_LD = {
   alternateName: 'এডুভেল্টো',
   url: SITE_URL,
   logo: 'https://eduvelto.com/logo.png',
-  slogan: 'Learn • Grow • Achieve',
+  slogan: 'Smart Tools & Learning Hub for Everyone',
   foundingDate: '2026',
   founder: { '@type': 'Person', '@id': 'https://eduvelto.com/founder#person', name: 'Ali Hasan Mohammed Mizan', jobTitle: 'Founder & CEO' },
   areaServed: { '@type': 'Country', name: 'Bangladesh' },

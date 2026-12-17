@@ -233,6 +233,15 @@ function TrophyIcon({ size = 22 }: { size?: number }) {
     </svg>
   );
 }
+function TargetIcon({ size = 30 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 function CheckIcon({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -420,6 +429,51 @@ const PILLARS = [
     descEn: 'Verified answers to hard questions — with official sources.',
     statBn: `অফিসিয়াল উৎস · যাচাইয়ের তারিখসহ`,
     statEn: `Official sources · with verification dates`,
+  },
+];
+
+// Global pillars (owner brief, 17 Dec 2026): the brand tagline
+// "Smart Tools & Learning Hub for Everyone" stands on three
+// pillars — Utility Tools, Study & Focus Hub, Brain Games. This
+// compact trio sits below the Explore row and points at the live
+// destinations (/tools hub, the Focus Workspace tool, /games hub).
+// It frames the same real sections for a global audience; it does
+// not duplicate the Explore cards' copy. No displayed counts
+// (owner no-numbers rule, 1 Dec 2026) and no browser/no-upload
+// privacy claim (owner ban, 16 Dec 2026).
+const GLOBAL_PILLARS = [
+  {
+    id: 'utility-tools',
+    to: '/tools',
+    icon: <WrenchIcon />,
+    titleBn: 'ইউটিলিটি টুলস',
+    titleEn: 'Utility Tools',
+    descBn: 'কাজ ও পড়াশোনার জন্য ক্যালকুলেটর, কনভার্টার আর PDF টুল।',
+    descEn: 'Calculators, converters and PDF tools for work and study.',
+    ctaBn: 'টুল খুলুন →',
+    ctaEn: 'Open tools →',
+  },
+  {
+    id: 'study-focus-hub',
+    to: '/tools/focus-workspace',
+    icon: <TargetIcon />,
+    titleBn: 'স্টাডি ও ফোকাস হাব',
+    titleEn: 'Study & Focus Hub',
+    descBn: 'মনোযোগ দিয়ে পড়ার জন্য ফোকাস টাইমার ও শান্ত পরিবেশের শব্দ।',
+    descEn: 'A focus timer with calm ambient sounds for concentrated study.',
+    ctaBn: 'মনোযোগ শুরু করুন →',
+    ctaEn: 'Start focusing →',
+  },
+  {
+    id: 'brain-games',
+    to: '/games',
+    icon: <TrophyIcon />,
+    titleBn: 'ব্রেইন গেমস',
+    titleEn: 'Brain Games',
+    descBn: 'মনকে সজাগ রাখতে শব্দ, সংখ্যা ও যুক্তির গেম।',
+    descEn: 'Word, number and logic games to keep your mind sharp.',
+    ctaBn: 'গেম খেলুন →',
+    ctaEn: 'Play games →',
   },
 ];
 
@@ -1191,7 +1245,11 @@ export default function HomePage() {
             <span className="ev-hero3-title-blue">{t({ bn: 'দিগন্ত পেরিয়ে এগিয়ে যান।', en: 'Grow Beyond Horizons.' })}</span>
           </h1>
           <p className="ev-hero3-sub">
-            {t({ bn: 'শেখো, জানো, এগিয়ে চলার সঙ্গী — Eduvelto', en: 'Learn, know — your companion for moving forward — Eduvelto' })}
+            {/* Brand tagline (owner brief, 17 Dec 2026) as the hero
+                subheading, under the owner's headline. */}
+            <span className="ev-hero3-tagline">
+              {t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}
+            </span>
             {/* Direct answer (12 Dec 2026): one factual sentence
                 saying what Eduvelto is — the hero previously never
                 stated it, so neither visitors nor search snippets
@@ -1283,6 +1341,31 @@ export default function HomePage() {
                 <h2>{t({ bn: p.titleBn, en: p.titleEn })}</h2>
                 <p>{t({ bn: p.descBn, en: p.descEn })}</p>
                 {p.statBn ? <span className="ev-rd-hub-stat">{t({ bn: p.statBn, en: p.statEn })}</span> : null}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Global pillars (owner brief, 17 Dec 2026): the three
+            pillars under the brand tagline — Utility Tools, Study
+            & Focus Hub, Brain Games — as one compact trio below
+            the Explore row. Static JSX (prerender-safe), live
+            destinations only, no displayed counts. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto যেভাবে ব্যবহার করবেন', en: 'Ways to use Eduvelto' })}>
+          <div className="ev-rd-head">
+            <h2>{t({ bn: 'Eduvelto যেভাবে ব্যবহার করবেন', en: 'Ways to use Eduvelto' })}</h2>
+          </div>
+          <div className="ev-global-pillars">
+            {GLOBAL_PILLARS.map((p) => (
+              <Link key={p.id} to={p.to} className="ev-global-pillar">
+                <span className="ev-global-pillar-icon" aria-hidden="true">
+                  {p.icon}
+                </span>
+                <span className="ev-global-pillar-body">
+                  <h3>{t({ bn: p.titleBn, en: p.titleEn })}</h3>
+                  <p>{t({ bn: p.descBn, en: p.descEn })}</p>
+                  <span className="ev-global-pillar-cta">{t({ bn: p.ctaBn, en: p.ctaEn })}</span>
+                </span>
               </Link>
             ))}
           </div>
