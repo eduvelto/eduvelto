@@ -5,8 +5,21 @@
 // and revising answers at the end. Pure arithmetic.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth19B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as 0 (depth19B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const examTimePerQuestionCalculatorSpec: GeneratedToolSpec = {
@@ -64,9 +77,9 @@ export const examTimePerQuestionCalculatorSpec: GeneratedToolSpec = {
     headline: '23.57 মিনিট',
   },
   compute: (inputs) => {
-    const total = Number(inputs.totalMinutes);
-    const questions = Number(inputs.questionCount);
-    const reserve = Number(inputs.reserveMinutes);
+    const total = num(inputs.totalMinutes);
+    const questions = num(inputs.questionCount);
+    const reserve = num(inputs.reserveMinutes);
     if (![total, questions, reserve].every(Number.isFinite)) {
       return {
         ok: false,

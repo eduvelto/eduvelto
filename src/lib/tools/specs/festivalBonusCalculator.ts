@@ -6,8 +6,21 @@
 // 2015 cap each bonus at one month's basic. Private-sector practice varies.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth19B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as 0 (depth19B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const TOO_LARGE = {
@@ -57,8 +70,8 @@ export const festivalBonusCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyBasic: 20000, bonusesPerYear: '2' }, headline: '৳40,000' },
   compute: (inputs) => {
-    const basic = Number(inputs.monthlyBasic);
-    const count = Number(inputs.bonusesPerYear);
+    const basic = num(inputs.monthlyBasic);
+    const count = num(inputs.bonusesPerYear);
     if (!Number.isFinite(basic) || basic < 0 || ![1, 2, 3].includes(count)) {
       return {
         ok: false,
@@ -70,7 +83,7 @@ export const festivalBonusCalculatorSpec: GeneratedToolSpec = {
     }
     const perBonus = basic;
     const yearlyTotal = basic * count;
-    if (!Number.isFinite(yearlyTotal)) return { ok: false, error: TOO_LARGE };
+    if (!Number.isFinite(yearlyTotal) || basic > 1e15) return { ok: false, error: TOO_LARGE };
     return {
       ok: true,
       headline: `৳${fmt(yearlyTotal)}`,

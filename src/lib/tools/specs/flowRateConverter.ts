@@ -5,6 +5,15 @@
 // 1 ft³ = 28.316846592 L (NIST SP 811).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth19B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   if (n === 0) return '0';
   // Tiny results must not display as 0: switch to significant digits.
@@ -12,9 +21,12 @@ function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
-/** Factors can be tiny (0.0000167) — show up to 6 decimals so they never round to 0. */
+/** Factors can be tiny (0.000016667) — keep enough decimals to stay accurate, never 0.000017 or 0 (depth19B). */
 function fmtFactor(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 6 });
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01 ? Math.min(15, Math.max(9, Math.ceil(-Math.log10(a)) + 5)) : 6;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 /** Litres per minute carried by one unit of each flow rate. */
@@ -88,9 +100,12 @@ export const flowRateConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { value: 100, from: 'L/min', to: 'm3/h' }, headline: '6' },
   compute: (inputs) => {
-    const value = Number(inputs.value);
-    const from = UNITS[String(inputs.from ?? 'L/min')];
-    const to = UNITS[String(inputs.to ?? 'm3/h')];
+    const value = num(inputs.value);
+    const fromKey = String(inputs.from ?? 'L/min');
+    const toKey = String(inputs.to ?? 'm3/h');
+    // Own-property check rejects prototype-chain values like 'constructor'/'toString' (depth19B).
+    const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
+    const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {
       return {
         ok: false,
@@ -101,7 +116,7 @@ export const flowRateConverterSpec: GeneratedToolSpec = {
       };
     }
     const result = (value * from.factor) / to.factor;
-    if (!Number.isFinite(result)) {
+    if (!Number.isFinite(result) || value > 1e15 || result > 1e18) {
       return { ok: false, error: { bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।', en: 'The result is too large to show exactly — try smaller numbers.' } };
     }
     return {

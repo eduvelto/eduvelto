@@ -5,8 +5,26 @@
 // remaining marks, the target is impossible and compute returns ok:false.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth19B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display as 0 (depth19B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+/** Needed marks/% round UP to 2 decimals so the shown figure is enough (depth19B). */
+function fmtCeil(n: number): string {
+  return fmt(Math.max(0, Math.ceil(n * 100 - 1e-7)) / 100);
 }
 
 export const examMarksNeededCalculatorSpec: GeneratedToolSpec = {
@@ -65,10 +83,10 @@ export const examMarksNeededCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { totalMarks: 1000, obtainedSoFar: 320, remainingMarks: 500, targetPct: 80 }, headline: '96%' },
   compute: (inputs) => {
-    const total = Number(inputs.totalMarks);
-    const obtained = Number(inputs.obtainedSoFar);
-    const remaining = Number(inputs.remainingMarks);
-    const targetPct = Number(inputs.targetPct);
+    const total = num(inputs.totalMarks);
+    const obtained = num(inputs.obtainedSoFar);
+    const remaining = num(inputs.remainingMarks);
+    const targetPct = num(inputs.targetPct);
     if (
       !Number.isFinite(total) || !Number.isFinite(obtained) || !Number.isFinite(remaining)
       || !Number.isFinite(targetPct) || total <= 0 || obtained < 0 || remaining < 0
@@ -82,17 +100,19 @@ export const examMarksNeededCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (obtained > total || remaining > total) {
+    // Obtained marks come from finished exams and remaining marks are
+    // still to come, so together they cannot exceed the total (depth19B).
+    if (obtained > total || remaining > total || obtained + remaining > total * (1 + 1e-9)) {
       return {
         ok: false,
         error: {
-          bn: 'পাওয়া নম্বর ও বাকি পরীক্ষার নম্বর মোট নম্বরের বেশি হতে পারে না।',
-          en: 'Marks obtained and marks remaining cannot be more than the total marks.',
+          bn: 'পাওয়া নম্বর ও বাকি পরীক্ষার নম্বর মিলিয়ে মোট নম্বরের বেশি হতে পারে না।',
+          en: 'Marks obtained plus marks remaining cannot be more than the total marks.',
         },
       };
     }
-    const targetMarks = (total * targetPct) / 100;
-    if (!Number.isFinite(targetMarks)) {
+    const targetMarks = total * (targetPct / 100);
+    if (!Number.isFinite(targetMarks) || total > 1e15) {
       return {
         ok: false,
         error: {
@@ -123,26 +143,26 @@ export const examMarksNeededCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: `এই লক্ষ্য সম্ভব নয় — দরকার ${fmt(needed)} নম্বর, কিন্তু বাকি পরীক্ষায় আছে মাত্র ${fmt(remaining)} নম্বর। লক্ষ্য কমান বা মোট নম্বর ঠিক করুন।`,
-          en: `This target is not possible — you need ${fmt(needed)} marks, but only ${fmt(remaining)} marks remain. Lower the target or check the totals.`,
+          bn: `এই লক্ষ্য সম্ভব নয় — দরকার ${fmtCeil(needed)} নম্বর, কিন্তু বাকি পরীক্ষায় আছে মাত্র ${fmt(remaining)} নম্বর। লক্ষ্য কমান বা মোট নম্বর ঠিক করুন।`,
+          en: `This target is not possible — you need ${fmtCeil(needed)} marks, but only ${fmt(remaining)} marks remain. Lower the target or check the totals.`,
         },
       };
     }
     const neededPct = (needed / remaining) * 100;
     return {
       ok: true,
-      headline: `${fmt(neededPct)}%`,
+      headline: `${fmtCeil(neededPct)}%`,
       headlineLabel: { bn: 'বাকি পরীক্ষায় দরকার', en: 'Needed in remaining exams' },
       tiles: [
-        { label: { bn: 'দরকার নম্বর', en: 'Marks needed' }, value: fmt(needed) },
+        { label: { bn: 'দরকার নম্বর', en: 'Marks needed' }, value: fmtCeil(needed) },
         { label: { bn: 'বাকি পরীক্ষার নম্বর', en: 'Remaining marks' }, value: fmt(remaining) },
         { label: { bn: 'লক্ষ্য নম্বর', en: 'Target marks' }, value: fmt(targetMarks) },
       ],
       note: {
-        bn: `লক্ষ্য ${fmt(targetPct)}% মানে মোট ${fmt(targetMarks)} নম্বর; এখন পর্যন্ত পেয়েছেন ${fmt(obtained)}। বাকি ${fmt(remaining)} নম্বরের মধ্যে ${fmt(needed)} নম্বর (${fmt(neededPct)}%) পেতে হবে।`,
-        en: `A ${fmt(targetPct)}% target means ${fmt(targetMarks)} marks in total; you have ${fmt(obtained)} so far. You need ${fmt(needed)} of the remaining ${fmt(remaining)} marks (${fmt(neededPct)}%).`,
+        bn: `লক্ষ্য ${fmt(targetPct)}% মানে মোট ${fmt(targetMarks)} নম্বর; এখন পর্যন্ত পেয়েছেন ${fmt(obtained)}। বাকি ${fmt(remaining)} নম্বরের মধ্যে অন্তত ${fmtCeil(needed)} নম্বর (${fmtCeil(neededPct)}%) পেতে হবে।`,
+        en: `A ${fmt(targetPct)}% target means ${fmt(targetMarks)} marks in total; you have ${fmt(obtained)} so far. You need at least ${fmtCeil(needed)} of the remaining ${fmt(remaining)} marks (${fmtCeil(neededPct)}%).`,
       },
-      copyText: `Need ${fmt(needed)} of ${fmt(remaining)} remaining marks (${fmt(neededPct)}%) to reach ${fmt(targetPct)}% of ${fmt(total)}`,
+      copyText: `Need at least ${fmtCeil(needed)} of ${fmt(remaining)} remaining marks (${fmtCeil(neededPct)}%) to reach ${fmt(targetPct)}% of ${fmt(total)}`,
     };
   },
 };
