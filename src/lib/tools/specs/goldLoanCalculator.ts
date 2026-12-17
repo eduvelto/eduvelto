@@ -5,6 +5,15 @@
 // daily; the loan-to-value ratio is set by the lender.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth16A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -59,9 +68,9 @@ export const goldLoanCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { goldWeightGrams: 11.664, pricePerGram: 12000, ltvPercent: 70 }, headline: '৳97,977.6' },
   compute: (inputs) => {
-    const weight = Number(inputs.goldWeightGrams);
-    const price = Number(inputs.pricePerGram);
-    const ltv = Number(inputs.ltvPercent);
+    const weight = num(inputs.goldWeightGrams);
+    const price = num(inputs.pricePerGram);
+    const ltv = num(inputs.ltvPercent);
     if (!Number.isFinite(weight) || !Number.isFinite(price) || !Number.isFinite(ltv)) {
       return {
         ok: false,

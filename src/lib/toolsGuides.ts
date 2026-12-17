@@ -12065,7 +12065,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `বাস ভাড়া ক্যালকুলেটর`,
       intro: `বাস ভাড়া ক্যালকুলেটর রুটের ধরন ও দূরত্ব থেকে প্রতি কিলোমিটারের হার অনুযায়ী বাস ভাড়া হিসাব করে। যাত্রার আগে ভাড়া কত হতে পারে তা জানতে এটি কাজে লাগে। ভাড়া বদলাতে পারে, তাই বাসে টাঙানো ভাড়ার তালিকায় চলতি হার দেখে নিন।`,
       howTo: [
-        `রুটের ধরন বেছে নিন — ঢাকা ও চট্টগ্রাম মহানগর বাস, ঢাকা পরিবহন সমন্বয় এলাকার বাস-মিনিবাস, বা আন্তঃজেলা ও দূরপাল্লার বাস।`,
+        `রুটের ধরন বেছে নিন — ঢাকা ও চট্টগ্রাম মহানগর বাস, ঢাকা পরিবহন সমন্বয় এলাকার বাস বা মিনিবাস (সর্বনিম্ন ভাড়া আলাদা), বা আন্তঃজেলা ও দূরপাল্লার বাস।`,
         `দূরত্বের ঘরে যাত্রার দূরত্ব কিলোমিটারে লিখুন।`,
         `ফলাফলে ভাড়া ও প্রতি কিলোমিটারের হার দেখুন।`,
         `অন্য রুটের জন্য ধরন বদলে আবার হিসাব করুন।`,
@@ -12083,7 +12083,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Bus Fare Calculator`,
       intro: `The Bus Fare Calculator works out the fare from the route type and distance using the per-kilometre rate. It helps you know roughly what a journey should cost before you travel. Fares can change, so check the fare chart displayed in the bus for the current rate.`,
       howTo: [
-        `Choose the route type — Dhaka and Chattogram city bus, DTCA-area bus and minibus, or inter-district and long-distance bus.`,
+        `Choose the route type — Dhaka and Chattogram city bus, DTCA-area bus or minibus (their minimum fares differ), or inter-district and long-distance bus.`,
         `Enter the journey distance in kilometres.`,
         `Read the fare and the rate per kilometre.`,
         `Change the route type to calculate for another route.`,
@@ -14666,7 +14666,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফলাফলে কার্যকর বার্ষিক হার দেখুন।`,
         `দুটি অফার তুলনা করতে দুটোরই কার্যকর হার বের করে মেলান।`,
       ],
-      formula: `সূত্র: কার্যকর হার = (১ + নামমাত্র হার ÷ n)^n − ১, যেখানে n হলো বছরে চক্রবৃদ্ধির সংখ্যা। বছরে একবার চক্রবৃদ্ধি হলেই কার্যকর ও নামমাত্র হার সমান হয়; এর বেশি হলে কার্যকর হার সবসময় বড়।`,
+      formula: `সূত্র: কার্যকর হার = (১ + নামমাত্র হার ÷ n)^n − ১, যেখানে n হলো বছরে চক্রবৃদ্ধির সংখ্যা। নামমাত্র হার শূন্যের বেশি হলে বছরে একবার চক্রবৃদ্ধিতেই কার্যকর ও নামমাত্র হার সমান হয় (হার শূন্য হলেও সমান); এর বেশি ঘন চক্রবৃদ্ধিতে কার্যকর হার বড় হয়।`,
       example: `উদাহরণ: নামমাত্র হার ১২% মাসিক চক্রবৃদ্ধিতে কার্যকর হার = (১ + ০.১২ ÷ ১২)^১২ − ১ = (১.০১)^১২ − ১ ≈ ১২.৬৮%। অর্থাৎ মাসে মাসে সুদ যোগ হওয়ায় বছরের আসল হার নামমাত্র হারের চেয়ে ০.৬৮ শতাংশ-পয়েন্ট বেশি, আর মাসিক সমতুল্য হার ঠিক ১%।`,
       faq: [
         { q: `ঋণের ক্ষেত্রে কোন হার দেখব?`, a: `কার্যকর হার — কারণ সেটাই বছরে আসলে কত সুদ দিতে হবে তার কাছাকাছি ধারণা দেয়। ফি বা অন্য খরচ থাকলে তা আলাদা করে যোগ করতে হয়।` },
@@ -14684,7 +14684,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the effective annual rate in the result.`,
         `To compare two offers, work out the effective rate of each and compare those.`,
       ],
-      formula: `Formula: effective rate = (1 + nominal rate ÷ n)^n − 1, where n is the number of compounding periods per year. The two rates are equal only with yearly compounding; more often than that, the effective rate is always higher.`,
+      formula: `Formula: effective rate = (1 + nominal rate ÷ n)^n − 1, where n is the number of compounding periods per year. For a nominal rate above zero, the two rates are equal only with yearly compounding (they are also equal when the rate is zero); more often than that, the effective rate is higher.`,
       example: `Example: a nominal 12% compounded monthly gives (1 + 0.12 ÷ 12)^12 − 1 = (1.01)^12 − 1 ≈ 12.68%. Because interest is added every month, the true yearly rate is 0.68 percentage points above the nominal rate, and the monthly-equivalent rate is exactly 1%.`,
       faq: [
         { q: `Which rate should I look at for a loan?`, a: `The effective rate — it is closer to what you will really pay over a year. Fees and other charges still need to be added separately.` },

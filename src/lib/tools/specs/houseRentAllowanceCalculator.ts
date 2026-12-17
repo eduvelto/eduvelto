@@ -8,6 +8,15 @@
 // fixation for the basic pay and posting.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth16A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -62,7 +71,7 @@ export const houseRentAllowanceCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { basicPay: 30000, area: 'dhaka' }, headline: '৳16,500' },
   compute: (inputs) => {
-    const basic = Number(inputs.basicPay);
+    const basic = num(inputs.basicPay);
     const area = String(inputs.area);
     const rate = HRA_RATES[area];
     if (!Number.isFinite(basic) || rate === undefined) {

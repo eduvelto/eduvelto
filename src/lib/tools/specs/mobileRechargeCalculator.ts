@@ -7,8 +7,20 @@
 // with budget changes, so the operator's current rule applies.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth16A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep 6 decimals so they never display as
+  // exactly 0 (depth16A, same pattern as depth15B dividend).
+  const digits = n !== 0 && Math.abs(n) < 0.01 ? 6 : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const mobileRechargeCalculatorSpec: GeneratedToolSpec = {
@@ -53,8 +65,8 @@ export const mobileRechargeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { rechargeAmount: 100, deductionPercent: 28 }, headline: '৳72' },
   compute: (inputs) => {
-    const amount = Number(inputs.rechargeAmount);
-    const deduction = Number(inputs.deductionPercent);
+    const amount = num(inputs.rechargeAmount);
+    const deduction = num(inputs.deductionPercent);
     if (!Number.isFinite(amount) || !Number.isFinite(deduction)) {
       return {
         ok: false,

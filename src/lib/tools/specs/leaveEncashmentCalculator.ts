@@ -4,6 +4,15 @@
 // one-thirtieth of the monthly basic pay.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth16A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -49,8 +58,8 @@ export const leaveEncashmentCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { basicPay: 30000, unusedDays: 30 }, headline: '৳30,000' },
   compute: (inputs) => {
-    const basic = Number(inputs.basicPay);
-    const days = Number(inputs.unusedDays);
+    const basic = num(inputs.basicPay);
+    const days = num(inputs.unusedDays);
     if (!Number.isFinite(basic) || !Number.isFinite(days)) {
       return {
         ok: false,
@@ -84,7 +93,7 @@ export const leaveEncashmentCalculatorSpec: GeneratedToolSpec = {
         bn: 'ছুটির টাকার নিয়ম প্রতিষ্ঠানভেদে আলাদা হয় — কত দিনের ছুটি নগদায়ন করা যায়, তা এইচআর-এর কাছ থেকে জেনে নিন।',
         en: 'Encashment rules differ by employer — confirm with HR how many days of leave can be encashed.',
       },
-      copyText: `Leave encashment: ৳${fmt(perDay)} per day × ${fmt(days)} unused days = ৳${fmt(encashment)}.`,
+      copyText: `Leave encashment: (৳${fmt(basic)} ÷ 30) × ${fmt(days)} unused days ≈ ৳${fmt(encashment)} (per-day pay ≈ ৳${fmt(perDay)}).`,
     };
   },
 };

@@ -5,6 +5,15 @@
 // LPG price is set every month.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth16A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -50,8 +59,8 @@ export const gasCylinderCostCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { cylinderPrice: 1200, cylindersPerMonth: 1 }, headline: '৳1,200' },
   compute: (inputs) => {
-    const price = Number(inputs.cylinderPrice);
-    const count = Number(inputs.cylindersPerMonth);
+    const price = num(inputs.cylinderPrice);
+    const count = num(inputs.cylindersPerMonth);
     if (!Number.isFinite(price) || !Number.isFinite(count)) {
       return {
         ok: false,

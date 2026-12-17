@@ -7,13 +7,25 @@
 // fare is ৳10 for buses and ৳8 for minibuses.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth16A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
 const BUS_RATES: Record<string, { rate: number; minFare: number }> = {
   'dhaka-city': { rate: 2.7, minFare: 10 },
-  dtca: { rate: 2.6, minFare: 8 },
+  // Bus and minibus share the per-km rate but not the minimum fare
+  // (৳10 vs ৳8), so they are separate options (depth16A).
+  'dtca-bus': { rate: 2.6, minFare: 10 },
+  'dtca-minibus': { rate: 2.6, minFare: 8 },
   'inter-district': { rate: 2.4, minFare: 10 },
 };
 
@@ -43,7 +55,8 @@ export const busFareCalculatorSpec: GeneratedToolSpec = {
       label: { bn: 'রুটের ধরন', en: 'Route type' },
       options: [
         { value: 'dhaka-city', label: { bn: 'ঢাকা ও চট্টগ্রাম মহানগর বাস', en: 'Dhaka & Chattogram city bus' } },
-        { value: 'dtca', label: { bn: 'ঢাকা পরিবহন সমন্বয় এলাকার বাস ও মিনিবাস', en: 'DTCA-area bus & minibus' } },
+        { value: 'dtca-bus', label: { bn: 'ঢাকা পরিবহন সমন্বয় এলাকার বাস', en: 'DTCA-area bus' } },
+        { value: 'dtca-minibus', label: { bn: 'ঢাকা পরিবহন সমন্বয় এলাকার মিনিবাস', en: 'DTCA-area minibus' } },
         { value: 'inter-district', label: { bn: 'আন্তঃজেলা ও দূরপাল্লার বাস', en: 'Inter-district & long-distance bus' } },
       ],
     },
@@ -60,7 +73,7 @@ export const busFareCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { routeType: 'dhaka-city', distanceKm: 10 }, headline: '৳27' },
   compute: (inputs) => {
     const route = String(inputs.routeType);
-    const km = Number(inputs.distanceKm);
+    const km = num(inputs.distanceKm);
     const entry = BUS_RATES[route];
     if (!entry || !Number.isFinite(km)) {
       return {
@@ -81,7 +94,9 @@ export const busFareCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const rawFare = entry.rate * km;
-    const fare = Math.max(Math.ceil(rawFare), entry.minFare);
+    // Epsilon: 2.70 × 20 km is 54.00000000000005 in floats and must
+    // not ceil to ৳55 (depth16A).
+    const fare = Math.max(Math.ceil(rawFare - 1e-9), entry.minFare);
     return {
       ok: true,
       headline: `৳${fmt(fare)}`,
@@ -95,7 +110,7 @@ export const busFareCalculatorSpec: GeneratedToolSpec = {
         bn: 'ভাড়া বদলাতে পারে — চলতি হার বাসে টাঙানো ভাড়ার তালিকায় দেখে নিন। গ্যাসচালিত বাস ও এসি বাস এই হারের আওতায় পড়ে না; দূরপাল্লায় সেতু ও সড়কের টোল আলাদা যোগ হয়।',
         en: 'Fares can change — check the fare chart displayed in the bus for the current rate. Gas-run and air-conditioned buses are not covered by these rates; bridge and road tolls are added separately on long routes.',
       },
-      copyText: `Bus fare: ${fmt(km)} km × ৳${entry.rate.toFixed(2)}/km = ৳${fmt(fare)}.`,
+      copyText: `Bus fare: ${fmt(km)} km × ৳${entry.rate.toFixed(2)}/km, rounded up to whole taka with the ৳${fmt(entry.minFare)} minimum fare, = ৳${fmt(fare)}.`,
     };
   },
 };
