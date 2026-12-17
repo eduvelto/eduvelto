@@ -78,7 +78,7 @@ describe('withLangPrefix / canonicalUrl / hreflangUrls', () => {
     expect(canonicalUrl('/', 'en')).toBe('https://eduvelto.com/en');
   });
 
-  it('emits reciprocal hreflang for all 8 languages with x-default -> bn', () => {
+  it('emits reciprocal hreflang for all 8 languages with x-default -> en', () => {
     const h = hreflangUrls('/jobs/bcs', 'en');
     expect(h.bn).toBe('https://eduvelto.com/bn/jobs/bcs');
     expect(h.en).toBe('https://eduvelto.com/en/jobs/bcs');
@@ -88,7 +88,7 @@ describe('withLangPrefix / canonicalUrl / hreflangUrls', () => {
     expect(h.pt).toBe('https://eduvelto.com/pt/jobs/bcs');
     expect(h.fr).toBe('https://eduvelto.com/fr/jobs/bcs');
     expect(h.id).toBe('https://eduvelto.com/id/jobs/bcs');
-    expect(h.xDefault).toBe('https://eduvelto.com/bn/jobs/bcs');
+    expect(h.xDefault).toBe('https://eduvelto.com/en/jobs/bcs');
   });
 
   it('swaps the lang segment of an absolute canonical', () => {
@@ -113,17 +113,17 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
     expect('ar' in h).toBe(false);
     expect(h.bn).toBe('https://eduvelto.com/bn/tools/bmi-calculator');
     expect(h.en).toBe('https://eduvelto.com/en/tools/bmi-calculator');
-    expect(h.xDefault).toBe('https://eduvelto.com/bn/tools/bmi-calculator');
+    expect(h.xDefault).toBe('https://eduvelto.com/en/tools/bmi-calculator');
     const hp = hreflangUrlsForPage('/privacy-policy', 'bn');
     expect(hp.es).toBe('https://eduvelto.com/es/privacy-policy');
     const ht = hreflangUrlsForPage('/tools', 'es');
     expect(ht.es).toBe('https://eduvelto.com/es/tools');
     expect(ht.bn).toBe('https://eduvelto.com/bn/tools');
     expect(ht.en).toBe('https://eduvelto.com/en/tools');
-    expect(hp.xDefault).toBe('https://eduvelto.com/bn/privacy-policy');
+    expect(hp.xDefault).toBe('https://eduvelto.com/en/privacy-policy');
   });
 
-  it('non-phased pages advertise bn/en only, x-default -> bn', () => {
+  it('non-phased pages advertise bn/en only, x-default -> en', () => {
     expect([...langsForBarePath('/jobs/bcs')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/library')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/guides/bcs-bangla-preparation')]).toEqual(['bn', 'en']);
@@ -134,7 +134,7 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
     expect(h.en).toBe('https://eduvelto.com/en/jobs/bcs');
     expect('hi' in h).toBe(false);
     expect('ar' in h).toBe(false);
-    expect(h.xDefault).toBe('https://eduvelto.com/bn/jobs/bcs');
+    expect(h.xDefault).toBe('https://eduvelto.com/en/jobs/bcs');
   });
 
   it('the src phased list matches the prerender sitemap list exactly', async () => {
@@ -148,86 +148,75 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
 });
 
 describe('resolveRootLang', () => {
-  it('follows ?lang > localStorage > profile > browser > bn', () => {
-    expect(resolveRootLang({ queryLang: 'en', storedLang: 'bn', profileLang: 'bn' })).toBe('en');
-    expect(resolveRootLang({ queryLang: null, storedLang: 'en', profileLang: 'bn' })).toBe('en');
-    expect(resolveRootLang({ queryLang: null, storedLang: null, profileLang: 'en' })).toBe('en');
-    expect(resolveRootLang({})).toBe('bn');
-    // 'de' is registered but NOT live (28 Nov 2026 phased rollout) —
-    // it falls through, like an unknown code.
-    expect(resolveRootLang({ queryLang: 'de', storedLang: 'xx', profileLang: null })).toBe('bn');
+  it('follows ?lang > localStorage > profile > en (English default, 17 Dec 2026)', () => {
+    expect(resolveRootLang({ queryLang: 'bn', storedLang: 'en', profileLang: 'en' })).toBe('bn');
+    expect(resolveRootLang({ queryLang: null, storedLang: 'bn', profileLang: 'en' })).toBe('bn');
+    expect(resolveRootLang({ queryLang: null, storedLang: null, profileLang: 'bn' })).toBe('bn');
+    expect(resolveRootLang({})).toBe('en');
+    expect(resolveRootLang({ queryLang: 'de', storedLang: 'xx', profileLang: null })).toBe('en');
   });
 
-  it('uses the browser language only when nothing else is set', () => {
-    expect(resolveRootLang({ browserLang: 'hi-IN' })).toBe('hi');
-    expect(resolveRootLang({ browserLang: 'es-MX' })).toBe('es');
-    expect(resolveRootLang({ browserLang: 'pt-BR' })).toBe('pt');
-    expect(resolveRootLang({ browserLang: 'ar-EG' })).toBe('ar');
-    expect(resolveRootLang({ browserLang: 'fr-FR' })).toBe('fr');
-    expect(resolveRootLang({ browserLang: 'id-ID' })).toBe('id');
-    expect(resolveRootLang({ browserLang: 'en-US' })).toBe('en');
-    expect(resolveRootLang({ browserLang: 'bn-BD' })).toBe('bn');
-    // A stored choice beats the browser language.
+  it('browser language no longer overrides the English default', () => {
+    expect(resolveRootLang({ browserLang: 'bn-BD' })).toBe('en');
+    expect(resolveRootLang({ browserLang: 'hi-IN' })).toBe('en');
+    expect(resolveRootLang({ browserLang: 'es-MX' })).toBe('en');
+    // A stored choice still beats the default.
     expect(resolveRootLang({ storedLang: 'bn', browserLang: 'es-ES' })).toBe('bn');
-    // Unsupported browser languages (de, ja, ko) fall through to bn.
-    expect(resolveRootLang({ browserLang: 'de-DE' })).toBe('bn');
-    expect(resolveRootLang({ browserLang: 'ja-JP' })).toBe('bn');
-    expect(resolveRootLang({ browserLang: 'ko-KR' })).toBe('bn');
-    expect(resolveRootLang({ browserLang: null })).toBe('bn');
+    expect(resolveRootLang({ browserLang: null })).toBe('en');
   });
 });
 
 describe('legacyRedirectTarget', () => {
-  it('redirects legacy public URLs to /bn/...', () => {
-    expect(legacyRedirectTarget('/jobs/bcs')).toBe('/bn/jobs/bcs');
-    expect(legacyRedirectTarget('/jobs/bcs/practice/english')).toBe('/bn/jobs/bcs/practice/english');
-    expect(legacyRedirectTarget('/learn/bcs-preparation-guide')).toBe('/bn/learn/bcs-preparation-guide');
-    expect(legacyRedirectTarget('/books/hons-211001/chapters/c1')).toBe('/bn/books/hons-211001/chapters/c1');
-    expect(legacyRedirectTarget('/about')).toBe('/bn/about');
+  it('redirects legacy public URLs to /en/... (English default)', () => {
+    expect(legacyRedirectTarget('/jobs/bcs')).toBe('/en/jobs/bcs');
+    expect(legacyRedirectTarget('/jobs/bcs/practice/english')).toBe('/en/jobs/bcs/practice/english');
+    expect(legacyRedirectTarget('/learn/bcs-preparation-guide')).toBe('/en/learn/bcs-preparation-guide');
+    expect(legacyRedirectTarget('/books/hons-211001/chapters/c1')).toBe('/en/books/hons-211001/chapters/c1');
+    expect(legacyRedirectTarget('/about')).toBe('/en/about');
     expect(legacyRedirectTarget('/jobs/bcs', 'en')).toBe('/en/jobs/bcs');
   });
 
-  it('redirects the bare generator/pricing/OMR URLs to /bn/... (23:00 check, 25 Nov 2026)', () => {
+  it('redirects the bare generator/pricing/OMR URLs to /en/... (23:00 check, 25 Nov 2026)', () => {
     // The bare URLs are linked from the homepage; firebase.json
     // 301s them server-side and this is the client-side half of the
     // same contract (see the firebaseHosting agreement test).
-    expect(legacyRedirectTarget('/question-maker')).toBe('/bn/question-maker');
-    expect(legacyRedirectTarget('/question-paper-generator')).toBe('/bn/question-paper-generator');
-    expect(legacyRedirectTarget('/pricing')).toBe('/bn/pricing');
-    expect(legacyRedirectTarget('/omr-evaluator')).toBe('/bn/omr-evaluator');
-    expect(legacyRedirectTarget('/custom-paper')).toBe('/bn/custom-paper');
+    expect(legacyRedirectTarget('/question-maker')).toBe('/en/question-maker');
+    expect(legacyRedirectTarget('/question-paper-generator')).toBe('/en/question-paper-generator');
+    expect(legacyRedirectTarget('/pricing')).toBe('/en/pricing');
+    expect(legacyRedirectTarget('/omr-evaluator')).toBe('/en/omr-evaluator');
+    expect(legacyRedirectTarget('/custom-paper')).toBe('/en/custom-paper');
   });
 
-  it('redirects the bare /tools hub and tool pages to /bn/... (100-Tools, Phase 1, 26 Nov 2026)', () => {
+  it('redirects the bare /tools hub and tool pages to /en/... (100-Tools, Phase 1, 26 Nov 2026)', () => {
     // /tools is a real lang-prefixed route now (/bn/tools +
     // /bn/tools/:slug); firebase.json 301s the bare URLs
     // server-side and this is the client-side half of the same
     // contract (see the firebaseHosting agreement test).
-    expect(legacyRedirectTarget('/tools')).toBe('/bn/tools');
-    expect(legacyRedirectTarget('/tools/pdf-merger')).toBe('/bn/tools/pdf-merger');
+    expect(legacyRedirectTarget('/tools')).toBe('/en/tools');
+    expect(legacyRedirectTarget('/tools/pdf-merger')).toBe('/en/tools/pdf-merger');
     expect(legacyRedirectTarget('/tools/bmi-calculator', 'en')).toBe('/en/tools/bmi-calculator');
   });
 
   it('maps the old book hub /library to the canonical /books', () => {
-    expect(legacyRedirectTarget('/library')).toBe('/bn/books');
-    expect(legacyRedirectTarget('/library/hons-211001')).toBe('/bn/books/hons-211001');
+    expect(legacyRedirectTarget('/library')).toBe('/en/books');
+    expect(legacyRedirectTarget('/library/hons-211001')).toBe('/en/books/hons-211001');
   });
 
   it('maps the short aliases to real pages', () => {
-    expect(legacyRedirectTarget('/bcs')).toBe('/bn/jobs/bcs');
-    expect(legacyRedirectTarget('/bank')).toBe('/bn/jobs/bank');
-    expect(legacyRedirectTarget('/primary')).toBe('/bn/jobs/primary-teacher');
-    expect(legacyRedirectTarget('/ntrca')).toBe('/bn/jobs/ntrca');
-    expect(legacyRedirectTarget('/admission')).toBe('/bn/admissions');
-    expect(legacyRedirectTarget('/guides')).toBe('/bn/guides');
+    expect(legacyRedirectTarget('/bcs')).toBe('/en/jobs/bcs');
+    expect(legacyRedirectTarget('/bank')).toBe('/en/jobs/bank');
+    expect(legacyRedirectTarget('/primary')).toBe('/en/jobs/primary-teacher');
+    expect(legacyRedirectTarget('/ntrca')).toBe('/en/jobs/ntrca');
+    expect(legacyRedirectTarget('/admission')).toBe('/en/admissions');
+    expect(legacyRedirectTarget('/guides')).toBe('/en/guides');
     // Phase 3 (25 Nov 2026): /support is a real page now — the old
     // alias to /bn/contact is replaced by the /bn/support route.
-    expect(legacyRedirectTarget('/support')).toBe('/bn/support');
+    expect(legacyRedirectTarget('/support')).toBe('/en/support');
   });
 
   it('keeps the pre-existing /jobs/primary 301 target', () => {
-    expect(legacyRedirectTarget('/jobs/primary')).toBe('/bn/jobs/primary-teacher');
-    expect(legacyRedirectTarget('/jobs/primary/')).toBe('/bn/jobs/primary-teacher');
+    expect(legacyRedirectTarget('/jobs/primary')).toBe('/en/jobs/primary-teacher');
+    expect(legacyRedirectTarget('/jobs/primary/')).toBe('/en/jobs/primary-teacher');
   });
 
   it('never redirects what must not move', () => {

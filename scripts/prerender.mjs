@@ -82,7 +82,8 @@
 // - dist/sitemap.xml — canonical /bn URLs, with reciprocal hreflang:
 //   phased URLs (homepage, tools hub, /free-quiz, /about, /support,
 //   /contact + top-20 tools) carry all 8 language alternates; the
-//   rest carry bn/en. x-default -> bn everywhere.
+//   rest carry bn/en. x-default -> en everywhere (default language,
+//   owner order 17 Dec 2026).
 // - __INITIAL_DATA__ (Phase 2b, 25 Nov 2026): book pages carry a
 //   JSON data block with the book + its public preview chapters;
 //   /books + /library carry page 1 (50 books); /class carries the
@@ -1844,7 +1845,7 @@ export function buildBookHead(book, lang) {
     `<link rel="canonical" href="${canonical}" />`,
     `<link rel="alternate" hreflang="bn" href="${canonicalUrl(path, 'bn')}" />`,
     `<link rel="alternate" hreflang="en" href="${canonicalUrl(path, 'en')}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${canonicalUrl(path, 'bn')}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${canonicalUrl(path, 'en')}" />`,
     `<meta property="og:title" content="${e(title)}" />`,
     `<meta property="og:description" content="${e(description)}" />`,
     `<meta property="og:type" content="website" />`,
@@ -2289,7 +2290,8 @@ export function rewriteInternalHrefs(html, lang) {
 
 /** Sitemap: canonical /bn URLs, with reciprocal hreflang. Phased URLs
  *  (entries carrying all 8 language keys) get all 8 alternates; the
- *  rest keep bn/en. x-default always points at the Bangla URL. */
+ *  rest keep bn/en. x-default always points at the English URL
+ *  (default language, owner order 17 Dec 2026). */
 export function buildSitemapXml(urls) {
   // F7 (8 Dec 2026): no <lastmod> — the build date stamped every URL
   // with "today", a false per-page signal (every build rewrote all
@@ -2304,7 +2306,7 @@ export function buildSitemapXml(urls) {
       return (
         `  <url>\n    <loc>${u.loc}</loc>\n` +
         alternates +
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${u.bn}" />\n  </url>`
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${u.en ?? u.bn}" />\n  </url>`
       );
     })
     .join('\n');
@@ -2782,7 +2784,7 @@ async function main() {
       ? '\n    <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/hero-campus-640.webp 640w, /hero-campus-800.webp 800w, /hero-campus-960.webp 960w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w" imagesizes="100vw" />'
       : '';
     let out = template.slice(0, headStart + '<head>'.length) + headInner + '\n    ' + headTags + heroPreload + '\n  ' + template.slice(headEnd);
-    out = out.replace('<html lang="bn">', `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`);
+    out = out.replace(/<html lang="[a-z]+">/, `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`);
     const rewritten = rewriteInternalHrefs(appHtml, lang);
     const body = (prependHtml ?? '') + rewritten;
     const outRootStart = out.indexOf(rootMarker);

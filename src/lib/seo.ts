@@ -308,7 +308,7 @@ export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {
     // hreflang (Phase 1, 25 Nov 2026, SSG + bilingual; widened to 8
     // languages 28 Nov 2026; scoped 30 Nov 2026): reciprocal URLs
     // only for the languages the page exists in as static content
-    // (phased → all 8, else bn/en), x-default -> the Bangla URL.
+    // (phased → all 8, else bn/en), x-default -> the English URL (default language).
     // Stale alternate links for non-advertised languages are removed,
     // so a route change from a phased page cannot leave hi/ar/…
     // links behind on a bn/en-only page. The canonical itself is

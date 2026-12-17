@@ -237,7 +237,7 @@ describe('buildBookHead agrees with bookSeoData', () => {
       expect(head).toContain(`rel="canonical" href="${expected.canonical}"`);
       expect(head).toContain('hreflang="bn" href="https://eduvelto.com/bn/books/hons-211001"');
       expect(head).toContain('hreflang="en" href="https://eduvelto.com/en/books/hons-211001"');
-      expect(head).toContain('hreflang="x-default" href="https://eduvelto.com/bn/books/hons-211001"');
+      expect(head).toContain('hreflang="x-default" href="https://eduvelto.com/en/books/hons-211001"');
       expect(head).toContain('"@type":"Book"');
       expect(head).toContain('"isAccessibleForFree":true');
       expect(head).toContain('History and Culture of Bangladesh and Bengalees');
@@ -436,7 +436,7 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     ]);
     expect(xml.match(/<loc>/g)?.length).toBe(2);
     expect(xml).not.toMatch(/<loc>https:\/\/eduvelto\.com\/(jobs|books)\//);
-    expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/bn/jobs/bcs"');
+    expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/en/jobs/bcs"');
   });
 
   it('allows / and disallows /app/ + /login, with a Sitemap line, and does not block /books/', () => {
@@ -538,7 +538,7 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
     for (const lang of ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']) {
       expect(xml).toContain(`hreflang="${lang}" href="https://eduvelto.com/${lang}/free-quiz"`);
     }
-    expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/bn/free-quiz"');
+    expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/en/free-quiz"');
     // The bn/en-only URL must NOT gain phased alternates.
     expect(xml).not.toContain('https://eduvelto.com/hi/jobs/bcs');
   });

@@ -88,11 +88,11 @@ async function renderProbe(
 }
 
 describe('LanguageContext — full-site language (24 Nov 2026 brief)', () => {
-  it('defaults to Bangla with no stored choice and no ?lang=', async () => {
+  it('defaults to English with no stored choice and no ?lang= (17 Dec 2026)', async () => {
     const { html } = await renderProbe({ bn: 'হোম', en: 'Home' });
-    expect(html).toContain('data-lang="bn"');
-    expect(html).toContain('হোম');
-    expect(html).not.toContain('Home');
+    expect(html).toContain('data-lang="en"');
+    expect(html).toContain('Home');
+    expect(html).not.toContain('হোম');
   });
 
   it('adopts the stored choice (localStorage)', async () => {

@@ -38,35 +38,35 @@ describe('firebase.json hosting', () => {
     expect(hosting().cleanUrls).toBe(true);
   });
 
-  it('301s the root to /bn', () => {
+  it('301s the root to /en (English default)', () => {
     const root = hosting().redirects.find((r) => r.source === '/');
-    expect(root).toEqual({ source: '/', destination: '/bn', type: 301 });
+    expect(root).toEqual({ source: '/', destination: '/en', type: 301 });
   });
 
   it('keeps the /jobs/primary 301, now to the lang-prefixed target', () => {
     const rule = hosting().redirects.find((r) => r.source === '/jobs/primary');
-    expect(rule?.destination).toBe('/bn/jobs/primary-teacher');
+    expect(rule?.destination).toBe('/en/jobs/primary-teacher');
     expect(rule?.type).toBe(301);
   });
 
   it('has glob 301s for legacy book URLs (correction (b))', () => {
     const redirects = hosting().redirects;
-    expect(redirects).toContainEqual({ source: '/books/:id*', destination: '/bn/books/:id*', type: 301 });
-    expect(redirects).toContainEqual({ source: '/library/:id*', destination: '/bn/books/:id*', type: 301 });
-    expect(redirects).toContainEqual({ source: '/jobs/:rest*', destination: '/bn/jobs/:rest*', type: 301 });
-    expect(redirects).toContainEqual({ source: '/learn/:rest*', destination: '/bn/learn/:rest*', type: 301 });
-    expect(redirects).toContainEqual({ source: '/guides/:rest*', destination: '/bn/guides/:rest*', type: 301 });
-    expect(redirects).toContainEqual({ source: '/class/:rest*', destination: '/bn/class/:rest*', type: 301 });
+    expect(redirects).toContainEqual({ source: '/books/:id*', destination: '/en/books/:id*', type: 301 });
+    expect(redirects).toContainEqual({ source: '/library/:id*', destination: '/en/books/:id*', type: 301 });
+    expect(redirects).toContainEqual({ source: '/jobs/:rest*', destination: '/en/jobs/:rest*', type: 301 });
+    expect(redirects).toContainEqual({ source: '/learn/:rest*', destination: '/en/learn/:rest*', type: 301 });
+    expect(redirects).toContainEqual({ source: '/guides/:rest*', destination: '/en/guides/:rest*', type: 301 });
+    expect(redirects).toContainEqual({ source: '/class/:rest*', destination: '/en/class/:rest*', type: 301 });
   });
 
-  it('301s the bare generator/pricing/OMR URLs to /bn/... (23:00 check, 25 Nov 2026)', () => {
+  it('301s the bare generator/pricing/OMR URLs to /en/... (23:00 check, 25 Nov 2026)', () => {
     // The bare URLs are linked from the homepage but returned HTTP
     // 404 on direct load (no prerendered file, no redirect rule).
     // The redirect is evaluated before the rewrites, so the direct
     // load 301s instead of serving 404.html.
     const redirects = hosting().redirects;
     for (const source of ['/question-maker', '/question-paper-generator', '/pricing', '/omr-evaluator', '/custom-paper']) {
-      expect(redirects).toContainEqual({ source, destination: `/bn${source}`, type: 301 });
+      expect(redirects).toContainEqual({ source, destination: `/en${source}`, type: 301 });
     }
     // The matching rewrites stay as belt-and-braces (same pattern as
     // /about, /support, /install): the sitemap rewrite-coverage test
@@ -77,12 +77,12 @@ describe('firebase.json hosting', () => {
     }
   });
 
-  it('301s the bare /suggestions store URL to /bn/suggestions, with a rewrite (Day 6, 26 Nov 2026)', () => {
+  it('301s the bare /suggestions store URL to /en/suggestions, with a rewrite (Day 6, 26 Nov 2026)', () => {
     // Same pattern as the generator pages above: the bare URL is
     // linked from the footer but would 404 on direct load without
     // the redirect (evaluated before the rewrites) + the rewrite.
     const redirects = hosting().redirects;
-    expect(redirects).toContainEqual({ source: '/suggestions', destination: '/bn/suggestions', type: 301 });
+    expect(redirects).toContainEqual({ source: '/suggestions', destination: '/en/suggestions', type: 301 });
     const rewrites = hosting().rewrites;
     expect(rewrites).toContainEqual({ source: '/suggestions', destination: '/index.html' });
   });
@@ -102,12 +102,12 @@ describe('firebase.json hosting', () => {
   });
 
   it('agrees with legacyRedirectTarget() on glob samples', () => {
-    expect(legacyRedirectTarget('/books/hons-211001')).toBe('/bn/books/hons-211001');
-    expect(legacyRedirectTarget('/books/hons-211001/chapters/c1')).toBe('/bn/books/hons-211001/chapters/c1');
-    expect(legacyRedirectTarget('/jobs/bcs/subjects/english')).toBe('/bn/jobs/bcs/subjects/english');
-    expect(legacyRedirectTarget('/learn/bcs-preparation-guide')).toBe('/bn/learn/bcs-preparation-guide');
-    expect(legacyRedirectTarget('/guides/bcs-bangla-preparation')).toBe('/bn/guides/bcs-bangla-preparation');
-    expect(legacyRedirectTarget('/guides')).toBe('/bn/guides');
+    expect(legacyRedirectTarget('/books/hons-211001')).toBe('/en/books/hons-211001');
+    expect(legacyRedirectTarget('/books/hons-211001/chapters/c1')).toBe('/en/books/hons-211001/chapters/c1');
+    expect(legacyRedirectTarget('/jobs/bcs/subjects/english')).toBe('/en/jobs/bcs/subjects/english');
+    expect(legacyRedirectTarget('/learn/bcs-preparation-guide')).toBe('/en/learn/bcs-preparation-guide');
+    expect(legacyRedirectTarget('/guides/bcs-bangla-preparation')).toBe('/en/guides/bcs-bangla-preparation');
+    expect(legacyRedirectTarget('/guides')).toBe('/en/guides');
   });
 
   it('rewrites /bn, /bn/**, /en, /en/** to /index.html and keeps the legacy rewrites', () => {

@@ -785,7 +785,7 @@ export function buildDictionaryWordPage(shell, lang, slug, entry) {
     `<link rel="canonical" href="${canonical}" />`,
     `<link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
     `<link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/${slug}" />`,
-    `<link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
+    `<link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/dictionary/${slug}" />`,
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="Eduvelto" />',
     `<meta property="og:locale" content="${lang === 'bn' ? 'bn_BD' : 'en_US'}" />`,
@@ -813,7 +813,7 @@ export function buildDictionaryWordPage(shell, lang, slug, entry) {
     '</main>',
   ].filter(Boolean).join('\n');
   return shell
-    .replace('<html lang="bn">', `<html lang="${lang}" dir="ltr">`)
+    .replace(/<html lang="[a-z]+">/, `<html lang="${lang}" dir="ltr">`)
     .replace('<!--DICT_HEAD-->', head)
     .replace('<!--DICT_BODY-->', body);
 }
@@ -833,6 +833,12 @@ export async function onRequest(context) {
     return Response.redirect(`https://eduvelto.com${url.pathname}${url.search}`, 301);
   }
   const path = url.pathname;
+  // Default language (owner order 17 Dec 2026): English. A visitor's
+  // explicit eduvelto-lang cookie choice still wins for bare/root
+  // redirects; with no cookie the target language is English.
+  const cookieLangMatch = (context.request.headers.get('cookie') ?? '').match(/(?:^|;\s*)eduvelto-lang=([^;]+)/);
+  const cookieLang = cookieLangMatch && SUPPORTED_LANGS.has(cookieLangMatch[1]) ? cookieLangMatch[1] : null;
+  const defaultLang = cookieLang ?? 'en';
   // 28 Nov 2026 (completeness audit, owner-approved duplicate removal):
   // the removed duplicate tools 301 to their canonical tools. This lives
   // HERE, not in public/_redirects — the catch-all Function intercepts
@@ -1042,7 +1048,12 @@ export async function onRequest(context) {
     // Fragment targets (e.g. /bn/store#p10): a query string must go
     // BEFORE the fragment, or it becomes part of the fragment and is
     // lost — plain targets have no '#', so this is identical for them.
-    const target = TOOL_REDIRECTS[cleanPath];
+    let target = TOOL_REDIRECTS[cleanPath];
+    // Bare legacy key whose canonical target was written under /bn:
+    // send it to the visitor's language (English by default).
+    if (!SUPPORTED_LANGS.has(cleanPath.split('/')[1]) && target.startsWith('/bn/')) {
+      target = `/${defaultLang}${target.slice(3)}`;
+    }
     const hashIdx = target.indexOf('#');
     const targetUrl = hashIdx === -1 ? `${target}${url.search}` : `${target.slice(0, hashIdx)}${url.search}${target.slice(hashIdx)}`;
     return Response.redirect(new URL(targetUrl, url), 301);
@@ -1095,14 +1106,14 @@ export async function onRequest(context) {
     const [bareFirst, bareSecond] = bareSegs;
     let bareTarget = null;
     if (bareSegs.length === 1 && BARE_LANG_REDIRECTS.has(bareFirst)) {
-      bareTarget = `/bn/${bareFirst}`;
+      bareTarget = `/${defaultLang}/${bareFirst}`;
     } else if (BARE_PREFIX_REDIRECTS.has(bareFirst)) {
       if ((bareFirst === 'store' || bareFirst === 'convert') && bareSegs.length <= 2) {
-        bareTarget = `/bn${cleanPath}`;
+        bareTarget = `/${defaultLang}${cleanPath}`;
       } else if (bareFirst === 'dictionary' && bareSegs.length <= 2) {
-        bareTarget = `/bn${cleanPath}`;
+        bareTarget = `/${defaultLang}${cleanPath}`;
       } else if (bareFirst === 'smartboard' && bareSegs.length <= 2) {
-        bareTarget = `/bn${cleanPath}`;
+        bareTarget = `/${defaultLang}${cleanPath}`;
       } else if (bareFirst === 'english-course') {
         const englishOk =
           bareSegs.length === 1 ||
@@ -1112,21 +1123,21 @@ export async function onRequest(context) {
           (bareSegs.length === 4 && bareSecond === 'speak' &&
             (['unit', 'lesson', 'guidebook', 'exam'].includes(bareSegs[2]) ||
               (bareSegs[2] === 'games' && SPEAK_GAME_SLUGS.has(bareSegs[3]))));
-        if (englishOk) bareTarget = `/bn${cleanPath}`;
+        if (englishOk) bareTarget = `/${defaultLang}${cleanPath}`;
       } else if (bareFirst === 'verified-answers') {
         // Day 4 (1 Dec 2026): hub + known answer slugs only.
         if (bareSegs.length === 1 || (bareSegs.length === 2 && VERIFIED_ANSWERS_SLUGS.has(bareSecond))) {
-          bareTarget = `/bn${cleanPath}`;
+          bareTarget = `/${defaultLang}${cleanPath}`;
         }
       } else if (bareFirst === 'news') {
         // Eduvelto News (2 Dec 2026): hub + known story slugs only.
         if (bareSegs.length === 1 || (bareSegs.length === 2 && NEWS_SLUGS.has(bareSecond))) {
-          bareTarget = `/bn${cleanPath}`;
+          bareTarget = `/${defaultLang}${cleanPath}`;
         }
       } else if (bareFirst === 'services') {
         // Bangladesh Services hub (3 Dec 2026): hub + known guide slugs only.
         if (bareSegs.length === 1 || (bareSegs.length === 2 && SERVICES_SLUGS.has(bareSecond))) {
-          bareTarget = `/bn${cleanPath}`;
+          bareTarget = `/${defaultLang}${cleanPath}`;
         }
       } else if (bareFirst === 'sports') {
         // Eduvelto Sports (2 Dec 2026): hub + match pages only
@@ -1137,7 +1148,7 @@ export async function onRequest(context) {
             bareSegs[1] === 'match' &&
             (bareSegs[2] === 'cricket' || bareSegs[2] === 'soccer'))
         ) {
-          bareTarget = `/bn${cleanPath}`;
+          bareTarget = `/${defaultLang}${cleanPath}`;
         }
       } else if (bareFirst === 'games') {
         // Eduvelto Games (2 Dec 2026): hub + all seventeen games.
@@ -1148,7 +1159,7 @@ export async function onRequest(context) {
           (bareSegs.length === 2 &&
             ['wordle', 'circle', 'amar-jibon', 'amar-jibon-3d', '2048', 'sudoku', 'reaction', 'math-duel', 'perfect-circle', 'infinite-alchemy', 'human-benchmark', 'spend-billionaire-money', 'suika', 'password-game', 'higher-or-lower', 'map-pin', 'runner', 'color-blind', 'drive-3d'].includes(bareSegs[1]))
         ) {
-          bareTarget = `/bn${cleanPath}`;
+          bareTarget = `/${defaultLang}${cleanPath}`;
         }
       }
     } else if (BARE_WILDCARD_FAMILIES.has(bareFirst)) {
@@ -1157,61 +1168,36 @@ export async function onRequest(context) {
       // these families as known, and the client LegacyRedirect maps
       // them to /bn/..., so redirect every bare path under them to
       // /bn/... (query preserved by the shared redirect below).
-      bareTarget = `/bn${cleanPath}`;
+      bareTarget = `/${defaultLang}${cleanPath}`;
     } else if (bareFirst === 'guides' && bareSegs.length === 2 && GUIDE_SLUGS.has(bareSecond)) {
-      bareTarget = `/bn${cleanPath}`;
+      bareTarget = `/${defaultLang}${cleanPath}`;
     }
     if (bareTarget) {
-      return Response.redirect(new URL(`${bareTarget}${url.search}`, url), 301);
+      return new Response(null, {
+        status: 301,
+        headers: { Location: new URL(`${bareTarget}${url.search}`, url).toString(), Vary: 'Cookie' },
+      });
     }
   }
-  // FIRST-VISIT GEO-LANGUAGE REDIRECT (28 Nov 2026, phased 8-language
-  // rollout). ONLY when ALL of these hold:
+  // FIRST-VISIT DEFAULT-LANGUAGE REDIRECT (owner order 17 Dec 2026:
+  // English is the default language — replaces the 28 Nov 2026
+  // geo-language redirect). ONLY when ALL of these hold:
   //   - the path is exactly '/' (never a deeper path),
   //   - NO `eduvelto-lang` cookie is present (a returning visitor, or
   //     anyone who already picked a language, is never redirected —
-  //     this is what prevents loops),
+  //     their stored choice wins client-side; this prevents loops),
   //   - no explicit ?lang= is given (an explicit choice always wins),
   //   - the user-agent is NOT a bot (bots must always see the same
-  //     URL — a redirect would split crawling and hide content),
-  //   - Cloudflare supplies a country (context.request.cf.country).
+  //     URL — a redirect would split crawling and hide content).
   // The redirect is a 302 (temporary — it must never be cached as
-  // permanent) to /<lang>/, and it SETS the `eduvelto-lang` cookie on
+  // permanent) to /en, and it SETS the `eduvelto-lang` cookie on
   // the redirect response, so the next visit goes straight to the
   // language URL. Placed AFTER host unification + tool redirects and
   // BEFORE asset/prerender logic.
-  //
-  // COUNTRY -> LANGUAGE MAP (ISO 3166-1 alpha-2, context.request.cf.country):
-  //   BD -> bn (Bangladesh — the default audience)
-  //   IN -> hi
-  //   SA, AE, EG, QA, KW, OM, JO, LB, IQ, YE, MA, DZ, TN, LY, SD -> ar
-  //   ES, MX, AR, CL, CO, PE, VE, UY, PY, BO, GT, CU, DO, HN, NI, SV,
-  //     CR, PA, EC -> es
-  //   BR, PT -> pt
-  //   FR, BE, LU, MC -> fr (NOT CA — Canada's French speakers are a
-  //     minority and CA -> en, the site's second language)
-  //   ID -> id
-  //   everything else -> en
-  const GEO_LANG_BY_COUNTRY = {
-    BD: 'bn',
-    IN: 'hi',
-    SA: 'ar', AE: 'ar', EG: 'ar', QA: 'ar', KW: 'ar', OM: 'ar', JO: 'ar',
-    LB: 'ar', IQ: 'ar', YE: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', LY: 'ar', SD: 'ar',
-    ES: 'es', MX: 'es', AR: 'es', CL: 'es', CO: 'es', PE: 'es', VE: 'es',
-    UY: 'es', PY: 'es', BO: 'es', GT: 'es', CU: 'es', DO: 'es', HN: 'es',
-    NI: 'es', SV: 'es', CR: 'es', PA: 'es', EC: 'es',
-    BR: 'pt', PT: 'pt',
-    FR: 'fr', BE: 'fr', LU: 'fr', MC: 'fr',
-    ID: 'id',
-  };
   const BOT_RE = /bot|crawler|spider|googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot/i;
   if (cleanPath === '/') {
-    const cookies = context.request.headers.get('cookie') ?? '';
-    const hasLangCookie = /(?:^|;\s*)eduvelto-lang=/.test(cookies);
     const ua = context.request.headers.get('user-agent') ?? '';
-    const country = context.request.cf?.country;
-    if (!hasLangCookie && !url.searchParams.has('lang') && country && !BOT_RE.test(ua)) {
-      const geoLang = GEO_LANG_BY_COUNTRY[country] ?? 'en';
+    if (!cookieLang && !url.searchParams.has('lang') && !BOT_RE.test(ua)) {
       // NOTE: Response.redirect() returns a Response with IMMUTABLE
       // headers — headers.set('Set-Cookie') on it throws TypeError
       // (live 1101 on '/' after the 28 Nov 2026 deploy). Build the
@@ -1219,8 +1205,9 @@ export async function onRequest(context) {
       return new Response(null, {
         status: 302,
         headers: {
-          Location: `/${geoLang}${url.search}`,
-          'Set-Cookie': `eduvelto-lang=${geoLang}; Path=/; Max-Age=31536000; SameSite=Lax`,
+          Location: `/en${url.search}`,
+          'Set-Cookie': 'eduvelto-lang=en; Path=/; Max-Age=31536000; SameSite=Lax',
+          Vary: 'Cookie',
         },
       });
     }

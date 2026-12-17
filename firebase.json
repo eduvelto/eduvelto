@@ -111,272 +111,272 @@
     "redirects": [
       {
         "source": "/",
-        "destination": "/bn",
+        "destination": "/en",
         "type": 301
       },
       {
         "source": "/jobs/primary",
-        "destination": "/bn/jobs/primary-teacher",
+        "destination": "/en/jobs/primary-teacher",
         "type": 301
       },
       {
         "source": "/jobs/primary/",
-        "destination": "/bn/jobs/primary-teacher",
+        "destination": "/en/jobs/primary-teacher",
         "type": 301
       },
       {
         "source": "/bcs",
-        "destination": "/bn/jobs/bcs",
+        "destination": "/en/jobs/bcs",
         "type": 301
       },
       {
         "source": "/bank",
-        "destination": "/bn/jobs/bank",
+        "destination": "/en/jobs/bank",
         "type": 301
       },
       {
         "source": "/primary",
-        "destination": "/bn/jobs/primary-teacher",
+        "destination": "/en/jobs/primary-teacher",
         "type": 301
       },
       {
         "source": "/ntrca",
-        "destination": "/bn/jobs/ntrca",
+        "destination": "/en/jobs/ntrca",
         "type": 301
       },
       {
         "source": "/admission",
-        "destination": "/bn/admissions",
+        "destination": "/en/admissions",
         "type": 301
       },
       {
         "source": "/guides",
-        "destination": "/bn/guides",
+        "destination": "/en/guides",
         "type": 301
       },
       {
         "source": "/support",
-        "destination": "/bn/support",
+        "destination": "/en/support",
         "type": 301
       },
       {
         "source": "/suggestions",
-        "destination": "/bn/suggestions",
+        "destination": "/en/suggestions",
         "type": 301
       },
       {
         "source": "/books/:id*",
-        "destination": "/bn/books/:id*",
+        "destination": "/en/books/:id*",
         "type": 301
       },
       {
         "source": "/library/:id*",
-        "destination": "/bn/books/:id*",
+        "destination": "/en/books/:id*",
         "type": 301
       },
       {
         "source": "/class",
-        "destination": "/bn/class",
+        "destination": "/en/class",
         "type": 301
       },
       {
         "source": "/skills",
-        "destination": "/bn/skills",
+        "destination": "/en/skills",
         "type": 301
       },
       {
         "source": "/admissions",
-        "destination": "/bn/admissions",
+        "destination": "/en/admissions",
         "type": 301
       },
       {
         "source": "/jobs",
-        "destination": "/bn/jobs",
+        "destination": "/en/jobs",
         "type": 301
       },
       {
         "source": "/learn",
-        "destination": "/bn/learn",
+        "destination": "/en/learn",
         "type": 301
       },
       {
         "source": "/opportunities",
-        "destination": "/bn/opportunities",
+        "destination": "/en/opportunities",
         "type": 301
       },
       {
         "source": "/library",
-        "destination": "/bn/books",
+        "destination": "/en/books",
         "type": 301
       },
       {
         "source": "/books",
-        "destination": "/bn/books",
+        "destination": "/en/books",
         "type": 301
       },
       {
         "source": "/health",
-        "destination": "/bn/health",
+        "destination": "/en/health",
         "type": 301
       },
       {
         "source": "/life",
-        "destination": "/bn/life",
+        "destination": "/en/life",
         "type": 301
       },
       {
         "source": "/tools",
-        "destination": "/bn/tools",
+        "destination": "/en/tools",
         "type": 301
       },
       {
         "source": "/search",
-        "destination": "/bn/search",
+        "destination": "/en/search",
         "type": 301
       },
       {
         "source": "/about",
-        "destination": "/bn/about",
+        "destination": "/en/about",
         "type": 301
       },
       {
         "source": "/why-eduvelto",
-        "destination": "/bn/why-eduvelto",
+        "destination": "/en/why-eduvelto",
         "type": 301
       },
       {
         "source": "/founder",
-        "destination": "/bn/founder",
+        "destination": "/en/founder",
         "type": 301
       },
       {
         "source": "/contact",
-        "destination": "/bn/contact",
+        "destination": "/en/contact",
         "type": 301
       },
       {
         "source": "/privacy",
-        "destination": "/bn/privacy-policy",
+        "destination": "/en/privacy-policy",
         "type": 301
       },
       {
         "source": "/terms",
-        "destination": "/bn/terms",
+        "destination": "/en/terms",
         "type": 301
       },
       {
         "source": "/editorial-policy",
-        "destination": "/bn/editorial-policy",
+        "destination": "/en/editorial-policy",
         "type": 301
       },
       {
         "source": "/content-accuracy",
-        "destination": "/bn/content-accuracy",
+        "destination": "/en/content-accuracy",
         "type": 301
       },
       {
         "source": "/certificate-policy",
-        "destination": "/bn/certificate-policy",
+        "destination": "/en/certificate-policy",
         "type": 301
       },
       {
         "source": "/disclaimer",
-        "destination": "/bn/disclaimer",
+        "destination": "/en/disclaimer",
         "type": 301
       },
       {
         "source": "/install",
-        "destination": "/bn/install",
+        "destination": "/en/install",
         "type": 301
       },
       {
         "source": "/ai-teacher",
-        "destination": "/bn/ai-teacher",
+        "destination": "/en/ai-teacher",
         "type": 301
       },
       {
         "source": "/ai-assistant",
-        "destination": "/bn/ai-assistant",
+        "destination": "/en/ai-assistant",
         "type": 301
       },
       {
         "source": "/question-maker",
-        "destination": "/bn/question-maker",
+        "destination": "/en/question-maker",
         "type": 301
       },
       {
         "source": "/question-paper-generator",
-        "destination": "/bn/question-paper-generator",
+        "destination": "/en/question-paper-generator",
         "type": 301
       },
       {
         "source": "/pricing",
-        "destination": "/bn/pricing",
+        "destination": "/en/pricing",
         "type": 301
       },
       {
         "source": "/omr-evaluator",
-        "destination": "/bn/omr-evaluator",
+        "destination": "/en/omr-evaluator",
         "type": 301
       },
       {
         "source": "/custom-paper",
-        "destination": "/bn/custom-paper",
+        "destination": "/en/custom-paper",
         "type": 301
       },
       {
         "source": "/class/:rest*",
-        "destination": "/bn/class/:rest*",
+        "destination": "/en/class/:rest*",
         "type": 301
       },
       {
         "source": "/admissions/:rest*",
-        "destination": "/bn/admissions/:rest*",
+        "destination": "/en/admissions/:rest*",
         "type": 301
       },
       {
         "source": "/jobs/:rest*",
-        "destination": "/bn/jobs/:rest*",
+        "destination": "/en/jobs/:rest*",
         "type": 301
       },
       {
         "source": "/learn/:rest*",
-        "destination": "/bn/learn/:rest*",
+        "destination": "/en/learn/:rest*",
         "type": 301
       },
       {
         "source": "/opportunities/:rest*",
-        "destination": "/bn/opportunities/:rest*",
+        "destination": "/en/opportunities/:rest*",
         "type": 301
       },
       {
         "source": "/lessons/:rest*",
-        "destination": "/bn/lessons/:rest*",
+        "destination": "/en/lessons/:rest*",
         "type": 301
       },
       {
         "source": "/health/:rest*",
-        "destination": "/bn/health/:rest*",
+        "destination": "/en/health/:rest*",
         "type": 301
       },
       {
         "source": "/life/:rest*",
-        "destination": "/bn/life/:rest*",
+        "destination": "/en/life/:rest*",
         "type": 301
       },
       {
         "source": "/tools/:rest*",
-        "destination": "/bn/tools/:rest*",
+        "destination": "/en/tools/:rest*",
         "type": 301
       },
       {
         "source": "/privacy-policy",
-        "destination": "/bn/privacy-policy",
+        "destination": "/en/privacy-policy",
         "type": 301
       },
       {
         "source": "/guides/:rest*",
-        "destination": "/bn/guides/:rest*",
+        "destination": "/en/guides/:rest*",
         "type": 301
       },
       {

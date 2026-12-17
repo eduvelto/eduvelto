@@ -1,5 +1,5 @@
 // Pages Function bare-route 301s (Day-2, M-AUDIT-2, 1 Dec 2026).
-// Bare (locale-less) URLs of live sections must 301 to /bn/... instead
+// Bare (locale-less) URLs of live sections must 301 to /en/... (English default, 17 Dec 2026; a stored-language cookie wins) instead
 // of 404ing to search engines. Unknown bare paths must still 404, and
 // isKnownRoute itself is untouched (bare paths stay "unknown" to the
 // matcher — the redirect fires first).
@@ -30,21 +30,21 @@ function mockContext(url: string) {
 
 describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
   it.each([
-    ['/pricing', '/bn/pricing'],
-    ['/pricing/', '/bn/pricing'],
-    ['/question-paper-generator', '/bn/question-paper-generator'],
-    ['/question-maker', '/bn/question-maker'],
-    ['/omr-evaluator', '/bn/omr-evaluator'],
-    ['/custom-paper', '/bn/custom-paper'],
-    ['/sheet-builder', '/bn/sheet-builder'],
-    ['/contribute', '/bn/contribute'],
-    ['/my-orders', '/bn/my-orders'],
-    ['/whatsapp', '/bn/whatsapp'],
-    ['/store', '/bn/store'],
-    ['/dictionary', '/bn/dictionary'],
-    ['/dictionary/time', '/bn/dictionary/time'],
-    ['/dictionary/academic-dictionary', '/bn/dictionary/academic-dictionary'],
-    ['/english-course', '/bn/english-course'],
+    ['/pricing', '/en/pricing'],
+    ['/pricing/', '/en/pricing'],
+    ['/question-paper-generator', '/en/question-paper-generator'],
+    ['/question-maker', '/en/question-maker'],
+    ['/omr-evaluator', '/en/omr-evaluator'],
+    ['/custom-paper', '/en/custom-paper'],
+    ['/sheet-builder', '/en/sheet-builder'],
+    ['/contribute', '/en/contribute'],
+    ['/my-orders', '/en/my-orders'],
+    ['/whatsapp', '/en/whatsapp'],
+    ['/store', '/en/store'],
+    ['/dictionary', '/en/dictionary'],
+    ['/dictionary/time', '/en/dictionary/time'],
+    ['/dictionary/academic-dictionary', '/en/dictionary/academic-dictionary'],
+    ['/english-course', '/en/english-course'],
     // Batch 6 (3 Dec 2026): the Academy is deleted — its bare URLs
     // 301 to the course hub (TOOL_REDIRECTS), not to /bn/... .
     ['/english-course/level-2', '/english-course'],
@@ -60,18 +60,18 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/english-course/level-2/lesson/present-continuous', '/english-course/speak/unit/present-continuous'],
     // F3 (8 Dec 2026): the 11 LegacyRedirect families serve 200 +
     // shell at bare URLs without this branch — every bare path under
-    // them now 301s to /bn/...
-    ['/jobs/bcs', '/bn/jobs/bcs'],
-    ['/tools/weather', '/bn/tools/weather'],
-    ['/learn/bcs-english-tense', '/bn/learn/bcs-english-tense'],
-    ['/class/class-6-8', '/bn/class/class-6-8'],
-    ['/admissions', '/bn/admissions'],
-    ['/opportunities', '/bn/opportunities'],
-    ['/library', '/bn/library'],
-    ['/books', '/bn/books'],
-    ['/lessons', '/bn/lessons'],
-    ['/health', '/bn/health'],
-    ['/life', '/bn/life'],
+    // them now 301s to /en/... (English default)
+    ['/jobs/bcs', '/en/jobs/bcs'],
+    ['/tools/weather', '/en/tools/weather'],
+    ['/learn/bcs-english-tense', '/en/learn/bcs-english-tense'],
+    ['/class/class-6-8', '/en/class/class-6-8'],
+    ['/admissions', '/en/admissions'],
+    ['/opportunities', '/en/opportunities'],
+    ['/library', '/en/library'],
+    ['/books', '/en/books'],
+    ['/lessons', '/en/lessons'],
+    ['/health', '/en/health'],
+    ['/life', '/en/life'],
     ['/english-course/level-2/lesson/future-plans', '/english-course/speak/unit/plans-and-future'],
     ['/english-course/level-1/lesson/alphabet-sounds', '/english-course/speak/unit/alphabet-sounds'],
     // Batch 6: unknown Academy lesson slugs 404 (see the 404 list below).
@@ -79,77 +79,77 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     // review + placement — bare URLs 301 to /bn/... like the rest
     // of the English course.
     ['/english-course/speak', '/english-course'],
-    ['/english-course/speak/unit/greetings', '/bn/english-course/speak/unit/greetings'],
+    ['/english-course/speak/unit/greetings', '/en/english-course/speak/unit/greetings'],
     // Batch 6 (3 Dec 2026): new-unit bare URLs 301 to /bn/... .
-    ['/english-course/speak/unit/alphabet-sounds', '/bn/english-course/speak/unit/alphabet-sounds'],
-    ['/english-course/speak/lesson/alphabet-sounds-1', '/bn/english-course/speak/lesson/alphabet-sounds-1'],
-    ['/english-course/speak/guidebook/articles', '/bn/english-course/speak/guidebook/articles'],
-    ['/english-course/speak/exam/short-story', '/bn/english-course/speak/exam/short-story'],
-    ['/english-course/speak/lesson/greetings-1', '/bn/english-course/speak/lesson/greetings-1'],
-    ['/english-course/speak/guidebook/greetings', '/bn/english-course/speak/guidebook/greetings'],
-    ['/english-course/speak/review', '/bn/english-course/speak/review'],
-    ['/english-course/speak/placement', '/bn/english-course/speak/placement'],
+    ['/english-course/speak/unit/alphabet-sounds', '/en/english-course/speak/unit/alphabet-sounds'],
+    ['/english-course/speak/lesson/alphabet-sounds-1', '/en/english-course/speak/lesson/alphabet-sounds-1'],
+    ['/english-course/speak/guidebook/articles', '/en/english-course/speak/guidebook/articles'],
+    ['/english-course/speak/exam/short-story', '/en/english-course/speak/exam/short-story'],
+    ['/english-course/speak/lesson/greetings-1', '/en/english-course/speak/lesson/greetings-1'],
+    ['/english-course/speak/guidebook/greetings', '/en/english-course/speak/guidebook/greetings'],
+    ['/english-course/speak/review', '/en/english-course/speak/review'],
+    ['/english-course/speak/placement', '/en/english-course/speak/placement'],
     // Eduvelto Speak Phase B (1 Dec 2026): daily, roleplay, shop,
     // games hub + 8 games — bare URLs 301 to /bn/... like the rest.
-    ['/english-course/speak/daily', '/bn/english-course/speak/daily'],
-    ['/english-course/speak/roleplay', '/bn/english-course/speak/roleplay'],
-    ['/english-course/speak/shop', '/bn/english-course/speak/shop'],
-    ['/english-course/speak/games', '/bn/english-course/speak/games'],
+    ['/english-course/speak/daily', '/en/english-course/speak/daily'],
+    ['/english-course/speak/roleplay', '/en/english-course/speak/roleplay'],
+    ['/english-course/speak/shop', '/en/english-course/speak/shop'],
+    ['/english-course/speak/games', '/en/english-course/speak/games'],
     // Spoken certificate (2 Dec 2026): exam + certificate pages —
     // bare URLs 301 to /bn/... like the rest of the English course.
-    ['/english-course/speak/exam/greetings', '/bn/english-course/speak/exam/greetings'],
-    ['/english-course/speak/certificate', '/bn/english-course/speak/certificate'],
-    ['/english-course/speak/games/word-matching', '/bn/english-course/speak/games/word-matching'],
-    ['/english-course/speak/games/spelling', '/bn/english-course/speak/games/spelling'],
-    ['/english-course/speak/games/sentence-builder', '/bn/english-course/speak/games/sentence-builder'],
-    ['/english-course/speak/games/listen-choose', '/bn/english-course/speak/games/listen-choose'],
-    ['/english-course/speak/games/knowledge-quest', '/bn/english-course/speak/games/knowledge-quest'],
-    ['/english-course/speak/games/word-catch', '/bn/english-course/speak/games/word-catch'],
-    ['/english-course/speak/games/speed-quiz', '/bn/english-course/speak/games/speed-quiz'],
-    ['/english-course/speak/games/adventure-path', '/bn/english-course/speak/games/adventure-path'],
+    ['/english-course/speak/exam/greetings', '/en/english-course/speak/exam/greetings'],
+    ['/english-course/speak/certificate', '/en/english-course/speak/certificate'],
+    ['/english-course/speak/games/word-matching', '/en/english-course/speak/games/word-matching'],
+    ['/english-course/speak/games/spelling', '/en/english-course/speak/games/spelling'],
+    ['/english-course/speak/games/sentence-builder', '/en/english-course/speak/games/sentence-builder'],
+    ['/english-course/speak/games/listen-choose', '/en/english-course/speak/games/listen-choose'],
+    ['/english-course/speak/games/knowledge-quest', '/en/english-course/speak/games/knowledge-quest'],
+    ['/english-course/speak/games/word-catch', '/en/english-course/speak/games/word-catch'],
+    ['/english-course/speak/games/speed-quiz', '/en/english-course/speak/games/speed-quiz'],
+    ['/english-course/speak/games/adventure-path', '/en/english-course/speak/games/adventure-path'],
     // Day 4 (1 Dec 2026): Verified Answers Hub + known answer slugs.
-    ['/verified-answers', '/bn/verified-answers'],
-    ['/verified-answers/bcs-preliminary-pattern', '/bn/verified-answers/bcs-preliminary-pattern'],
+    ['/verified-answers', '/en/verified-answers'],
+    ['/verified-answers/bcs-preliminary-pattern', '/en/verified-answers/bcs-preliminary-pattern'],
     // Eduvelto News (2 Dec 2026): hub + known story slugs.
-    ['/news', '/bn/news'],
-    ['/news/hsc-supplementary-exams-begin-2026', '/bn/news/hsc-supplementary-exams-begin-2026'],
-    ['/news/medical-admission-test-18-december-2026', '/bn/news/medical-admission-test-18-december-2026'],
+    ['/news', '/en/news'],
+    ['/news/hsc-supplementary-exams-begin-2026', '/en/news/hsc-supplementary-exams-begin-2026'],
+    ['/news/medical-admission-test-18-december-2026', '/en/news/medical-admission-test-18-december-2026'],
     // Bangladesh Services hub (3 Dec 2026): hub + known guide slugs.
-    ['/services', '/bn/services'],
-    ['/services/nid-correction', '/bn/services/nid-correction'],
-    ['/services/e-passport-guide', '/bn/services/e-passport-guide'],
+    ['/services', '/en/services'],
+    ['/services/nid-correction', '/en/services/nid-correction'],
+    ['/services/e-passport-guide', '/en/services/e-passport-guide'],
     // Eduvelto Sports (2 Dec 2026): hub + match pages.
-    ['/sports', '/bn/sports'],
-    ['/sports/match/cricket/2627153', '/bn/sports/match/cricket/2627153'],
-    ['/sports/match/soccer/2426842', '/bn/sports/match/soccer/2426842'],
+    ['/sports', '/en/sports'],
+    ['/sports/match/cricket/2627153', '/en/sports/match/cricket/2627153'],
+    ['/sports/match/soccer/2426842', '/en/sports/match/soccer/2426842'],
     // Eduvelto Games (2 Dec 2026): hub + Wordle + Life + 2048 + Sudoku + Reaction + Math Duel.
-    ['/games', '/bn/games'],
-    ['/games/wordle', '/bn/games/wordle'],
-    ['/games/amar-jibon', '/bn/games/amar-jibon'],
-    ['/games/2048', '/bn/games/2048'],
-    ['/games/sudoku', '/bn/games/sudoku'],
-    ['/games/reaction', '/bn/games/reaction'],
-    ['/games/math-duel', '/bn/games/math-duel'],
-    ['/games/suika', '/bn/games/suika'],
-    ['/games/password-game', '/bn/games/password-game'],
-    ['/games/higher-or-lower', '/bn/games/higher-or-lower'],
-    ['/games/map-pin', '/bn/games/map-pin'],
-    ['/games/runner', '/bn/games/runner'],
-    ['/games/color-blind', '/bn/games/color-blind'],
-    ['/smartboard', '/bn/smartboard'],
-    ['/smartboard/abc123', '/bn/smartboard/abc123'],
-    ['/guides/bcs-bangla-preparation', '/bn/guides/bcs-bangla-preparation'],
+    ['/games', '/en/games'],
+    ['/games/wordle', '/en/games/wordle'],
+    ['/games/amar-jibon', '/en/games/amar-jibon'],
+    ['/games/2048', '/en/games/2048'],
+    ['/games/sudoku', '/en/games/sudoku'],
+    ['/games/reaction', '/en/games/reaction'],
+    ['/games/math-duel', '/en/games/math-duel'],
+    ['/games/suika', '/en/games/suika'],
+    ['/games/password-game', '/en/games/password-game'],
+    ['/games/higher-or-lower', '/en/games/higher-or-lower'],
+    ['/games/map-pin', '/en/games/map-pin'],
+    ['/games/runner', '/en/games/runner'],
+    ['/games/color-blind', '/en/games/color-blind'],
+    ['/smartboard', '/en/smartboard'],
+    ['/smartboard/abc123', '/en/smartboard/abc123'],
+    ['/guides/bcs-bangla-preparation', '/en/guides/bcs-bangla-preparation'],
     // Phase 1 links fix (15 Dec 2026): footer policy pages + store/convert subpaths 404ed bare.
-    ['/faq', '/bn/faq'],
-    ['/accessibility', '/bn/accessibility'],
-    ['/copyright-policy', '/bn/copyright-policy'],
-    ['/store/medical-last-minute-note', '/bn/store/medical-last-minute-note'],
-    ['/store/bcs-preliminary-question-bank', '/bn/store/bcs-preliminary-question-bank'],
+    ['/faq', '/en/faq'],
+    ['/accessibility', '/en/accessibility'],
+    ['/copyright-policy', '/en/copyright-policy'],
+    ['/store/medical-last-minute-note', '/en/store/medical-last-minute-note'],
+    ['/store/bcs-preliminary-question-bank', '/en/store/bcs-preliminary-question-bank'],
     // Alias consolidation (16 Dec 2026): legacy hub URLs 301 to canonical tools.
-    ['/jobs/grade-11-20/typing', '/bn/tools/typing-speed-test'],
+    ['/jobs/grade-11-20/typing', '/en/tools/typing-speed-test'],
     ['/bn/jobs/grade-11-20/typing', '/bn/tools/typing-speed-test'],
     ['/en/jobs/grade-11-20/typing', '/en/tools/typing-speed-test'],
-    ['/opportunities/cv-builder', '/bn/tools/cv-builder'],
+    ['/opportunities/cv-builder', '/en/tools/cv-builder'],
     ['/bn/opportunities/cv-builder', '/bn/tools/cv-builder'],
     ['/en/opportunities/cv-builder', '/en/tools/cv-builder'],
   ])('%s 301s to %s', async (bare, target) => {
@@ -161,7 +161,7 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
   it('preserves the query string on the redirect', async () => {
     const res = await onRequest(mockContext('https://eduvelto.com/pricing?x=1'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/pricing?x=1');
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/en/pricing?x=1');
   });
 
   it.each([
@@ -329,7 +329,7 @@ describe('removed English Course levels 301 to the hub (AdSense fix, 1 Dec 2026)
 
 describe('removed /games/life 301s to /games/amar-jibon (life-sim rebuild, 2 Dec 2026)', () => {
   it.each([
-    ['/games/life', '/bn/games/amar-jibon'],
+    ['/games/life', '/en/games/amar-jibon'],
     ['/bn/games/life', '/bn/games/amar-jibon'],
     ['/en/games/life', '/en/games/amar-jibon'],
   ])('%s 301s to %s', async (from, target) => {
@@ -347,7 +347,7 @@ describe('removed /games/life 301s to /games/amar-jibon (life-sim rebuild, 2 Dec
 
 describe('removed /games/circle 301s to /games/perfect-circle (duplicate removal, 7 Dec 2026)', () => {
   it.each([
-    ['/games/circle', '/bn/games/perfect-circle'],
+    ['/games/circle', '/en/games/perfect-circle'],
     ['/bn/games/circle', '/bn/games/perfect-circle'],
     ['/en/games/circle', '/en/games/perfect-circle'],
   ])('%s 301s to %s', async (from, target) => {
@@ -367,7 +367,7 @@ describe('old /privacy 301s to the canonical /privacy-policy (policy build, 5 De
   // Before this, /privacy returned HTTP 200 with the SPA shell and
   // only redirected client-side, so both URLs looked live to crawlers.
   it.each([
-    ['/privacy', '/bn/privacy-policy'],
+    ['/privacy', '/en/privacy-policy'],
     ['/bn/privacy', '/bn/privacy-policy'],
     ['/en/privacy', '/en/privacy-policy'],
   ])('%s 301s to %s', async (from, target) => {
@@ -379,7 +379,7 @@ describe('old /privacy 301s to the canonical /privacy-policy (policy build, 5 De
   it('preserves the query string on the privacy redirect', async () => {
     const res = await onRequest(mockContext('https://eduvelto.com/privacy?x=1'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/privacy-policy?x=1');
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/en/privacy-policy?x=1');
   });
 });
 
@@ -443,20 +443,20 @@ describe('short links /s/<code> 301 to the static map (mission, 8 Dec 2026)', ()
   // The map lives in public/short-links.json; the mock serves the same
   // 14 codes so the branch is exercised without a live asset fetch.
   const SHORT_MAP: Record<string, string> = {
-    about: '/bn/about',
-    admission: '/bn/admissions',
-    answers: '/bn/verified-answers',
-    cert: '/bn/tools/testimonial-certificate-maker',
-    contact: '/bn/contact',
-    dict: '/bn/dictionary',
-    install: '/bn/install',
-    jobs: '/bn/jobs',
-    library: '/bn/library',
-    news: '/bn/news',
-    qp: '/bn/question-paper-generator',
-    speak: '/bn/speak',
-    store: '/bn/store',
-    tools: '/bn/tools',
+    about: '/en/about',
+    admission: '/en/admissions',
+    answers: '/en/verified-answers',
+    cert: '/en/tools/testimonial-certificate-maker',
+    contact: '/en/contact',
+    dict: '/en/dictionary',
+    install: '/en/install',
+    jobs: '/en/jobs',
+    library: '/en/library',
+    news: '/en/news',
+    qp: '/en/question-paper-generator',
+    speak: '/en/speak',
+    store: '/en/store',
+    tools: '/en/tools',
   };
   function shortMockContext(url: string) {
     return {
@@ -477,10 +477,10 @@ describe('short links /s/<code> 301 to the static map (mission, 8 Dec 2026)', ()
     } as any;
   }
   it.each([
-    ['/s/tools', '/bn/tools'],
-    ['/s/admission', '/bn/admissions'],
-    ['/s/qp', '/bn/question-paper-generator'],
-    ['/s/cert', '/bn/tools/testimonial-certificate-maker'],
+    ['/s/tools', '/en/tools'],
+    ['/s/admission', '/en/admissions'],
+    ['/s/qp', '/en/question-paper-generator'],
+    ['/s/cert', '/en/tools/testimonial-certificate-maker'],
   ])('%s 301s to %s', async (from, target) => {
     const res = await onRequest(shortMockContext(`https://eduvelto.com${from}`));
     expect(res.status).toBe(301);
@@ -536,7 +536,7 @@ describe('trailing-slash duplicates 301 to the clean path (F6, 8 Dec 2026)', () 
 
 describe('/dictionary/vocabulary tab moved to /dictionary/my-vocabulary (F2, 8 Dec 2026)', () => {
   it.each([
-    ['/dictionary/vocabulary', '/bn/dictionary/my-vocabulary'],
+    ['/dictionary/vocabulary', '/en/dictionary/my-vocabulary'],
     ['/bn/dictionary/vocabulary', '/bn/dictionary/my-vocabulary'],
     ['/en/dictionary/vocabulary', '/en/dictionary/my-vocabulary'],
   ])('%s 301s to %s', async (from, target) => {
@@ -583,7 +583,7 @@ describe('dictionary word pages served by the Function (15 Dec 2026, 20k file li
     expect(html).toContain('<html lang="en"');
     expect(html).toContain('<title>infection Meaning in Bengali (সংক্রমণ) | Eduvelto</title>');
     expect(html).toContain('<link rel="canonical" href="https://eduvelto.com/en/dictionary/infection" />');
-    expect(html).toContain('hreflang="x-default" href="https://eduvelto.com/bn/dictionary/infection"');
+    expect(html).toContain('hreflang="x-default" href="https://eduvelto.com/en/dictionary/infection"');
     expect(html).toContain('"@type":"DefinedTerm"');
     expect(html).toContain('Bengali meaning: সংক্রমণ; সংক্রামণ');
     expect(html).not.toContain('noindex');
@@ -613,5 +613,33 @@ describe('dictionary word pages served by the Function (15 Dec 2026, 20k file li
     // Prerender lookup misses in this mock, so the SPA shell serves —
     // the point is it is not a dictionary-word 404.
     expect(res.status).toBe(200);
+  });
+});
+
+describe('English default language (owner order 17 Dec 2026)', () => {
+  function cookieContext(url: string, cookie: string) {
+    const ctx = mockContext(url);
+    ctx.request.headers = { get: (name: string) => (name.toLowerCase() === 'cookie' ? cookie : '') };
+    return ctx;
+  }
+
+  it('root with no language cookie 302s to /en and sets the cookie', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/'));
+    expect(res.status).toBe(302);
+    expect(res.headers.get('Location')).toBe('/en');
+    expect(res.headers.get('Set-Cookie')).toContain('eduvelto-lang=en');
+  });
+
+  it('root with a Bangla cookie is not redirected (stored choice wins)', async () => {
+    const res = await onRequest(cookieContext('https://eduvelto.com/', 'eduvelto-lang=bn'));
+    expect(res.status).not.toBe(302);
+  });
+
+  it('bare URL with a Bangla cookie 301s to /bn, without one to /en', async () => {
+    const bn = await onRequest(cookieContext('https://eduvelto.com/pricing', 'eduvelto-lang=bn'));
+    expect(bn.status).toBe(301);
+    expect(bn.headers.get('Location')).toBe('https://eduvelto.com/bn/pricing');
+    const en = await onRequest(mockContext('https://eduvelto.com/pricing'));
+    expect(en.headers.get('Location')).toBe('https://eduvelto.com/en/pricing');
   });
 });

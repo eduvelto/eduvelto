@@ -33,7 +33,9 @@ export const SUPPORTED_LANGS: LanguageDef[] = [
   { code: 'ja', nameEn: 'Japanese', nameNative: '日本語', rtl: false, locale: 'ja-JP', contentReady: false },
 ];
 
-export const DEFAULT_LANG: Lang = 'bn';
+/** Owner order 17 Dec 2026: English is the default language. A stored /
+ *  profile / URL language choice still wins over this fallback. */
+export const DEFAULT_LANG: Lang = 'en';
 
 /** Languages a user may actually pick today (content exists). The cast
  * is safe by construction: exactly the 8 contentReady entries have a

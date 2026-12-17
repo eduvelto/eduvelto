@@ -8,8 +8,8 @@
 // and mirrors these formulas — see scripts/prerender.mjs).
 //
 // URL model:
-// - Public content lives under /:lang — /bn/... (default, x-default)
-//   and /en/... . The lang segment is the source of truth for the
+// - Public content lives under /:lang — /en/... (default, x-default;
+//   owner order 17 Dec 2026) and /bn/... . The lang segment is the source of truth for the
 //   page language; LanguageProvider follows it (see LangLayout in
 //   App.tsx + syncLanguageFromPath).
 // - /app/* protected routes stay OUTSIDE /:lang (client-only,
@@ -20,7 +20,7 @@
 //   render under /:lang as duplicate routes (App.tsx, 8fdd9d1) so
 //   /bn/exam etc. work instead of falling through to NotFound.
 // - Legacy public URLs (e.g. /jobs/bcs, /library/<id>) 301-redirect
-//   to /bn/... — in the browser via the LegacyRedirect routes in
+//   to /en/... (or the visitor's stored language) — in the browser via the LegacyRedirect routes in
 //   App.tsx, and on the server via firebase.json redirects (which
 //   evaluate BEFORE rewrites). legacyRedirectTarget() is the single
 //   mapping both layers implement; the firebase.json test asserts
@@ -31,7 +31,8 @@ export type SupportedLang = 'bn' | 'en' | 'hi' | 'ar' | 'es' | 'pt' | 'fr' | 'id
 /** The 8 live languages (owner order 28 Nov 2026): bn + en + the six
  *  phased languages. de/ja stay NOT ready; ko stays out entirely. */
 export const SUPPORTED_LANGS: readonly SupportedLang[] = ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'];
-export const DEFAULT_LANG: SupportedLang = 'bn';
+/** Owner order 17 Dec 2026: English is the default language. */
+export const DEFAULT_LANG: SupportedLang = 'en';
 
 /** Canonical site origin. seo.ts re-exports this (single source). */
 export const SITE_URL = 'https://eduvelto.com';
@@ -92,7 +93,8 @@ export function canonicalUrl(path: string, lang: SupportedLang): string {
 }
 
 /** Reciprocal hreflang set for a page: all 8 language variants and
-//  x-default, which always points at the Bangla URL. Accepts a bare
+//  x-default, which always points at the English URL (default
+//  language, owner order 17 Dec 2026). Accepts a bare
 //  path or an absolute canonical URL.
 //
 //  NOTE: this is the "all languages" helper — SeoHead does NOT use
@@ -107,7 +109,7 @@ export function hreflangUrls(
     : stripLangPrefix(pathOrCanonical).path;
   const out = {} as Record<SupportedLang, string> & { xDefault: string };
   for (const lang of SUPPORTED_LANGS) out[lang] = canonicalUrl(bare, lang);
-  out.xDefault = out.bn;
+  out.xDefault = out.en;
   return out;
 }
 
@@ -168,7 +170,7 @@ export function langsForBarePath(barePath: string): readonly SupportedLang[] {
 /** Reciprocal hreflang set for a page, scoped to the languages the
  *  page actually exists in as static content (indexable locales
  *  only — bn/en, plus es for /privacy-policy and /tools — otherwise bn/en +
- *  x-default → bn). This is what SeoHead emits — it must agree
+ *  x-default → en). This is what SeoHead emits — it must agree
  *  with the sitemap, which scopes alternates the same way. Accepts
  *  a bare path or an absolute canonical URL. */
 export function hreflangUrlsForPage(
@@ -180,7 +182,7 @@ export function hreflangUrlsForPage(
     : stripLangPrefix(pathOrCanonical).path;
   const out = {} as Record<string, string> & { xDefault: string };
   for (const lang of langsForBarePath(bare)) out[lang] = canonicalUrl(bare, lang);
-  out.xDefault = out.bn;
+  out.xDefault = out.en;
   return out;
 }
 
@@ -214,10 +216,10 @@ export function withoutLangParam(search: string): string {
   }
 }
 
-/** Root '/' redirect language. Priority (owner order for the root
-//  redirect): ?lang > localStorage > user profile > browser language
-//  (navigator.language mapped to one of the 8 — used ONLY when no
-//  ?lang, no stored and no profile language), default 'bn'.
+/** Root '/' redirect language. Priority: ?lang > localStorage >
+//  user profile > default 'en' (owner order 17 Dec 2026: English is
+//  the default language — browser/geo language no longer overrides
+//  it; only an explicit choice does).
 //  NOTE: this differs deliberately from LanguageProvider's runtime
 //  priority (?lang > profile > localStorage) — at first landing the
 //  profile is not loaded yet, so the stored device choice is the
@@ -232,8 +234,6 @@ export function resolveRootLang(opts: {
   if (isSupportedLang(opts.queryLang)) return opts.queryLang;
   if (isSupportedLang(opts.storedLang)) return opts.storedLang;
   if (isSupportedLang(opts.profileLang)) return opts.profileLang;
-  const fromBrowser = browserLangToSupported(opts.browserLang);
-  if (fromBrowser) return fromBrowser;
   return DEFAULT_LANG;
 }
 

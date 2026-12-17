@@ -4,7 +4,8 @@
 // rule): the whole site follows the user's selected language — Bangla or
 // English. Selecting English changes ALL UI text (headings, buttons,
 // navigation, menu, forms, toasts, labels, placeholders), not just the
-// navigation tab labels. Bangla is the default.
+// navigation tab labels. English is the default (owner order
+// 17 Dec 2026); a stored/profile/URL choice still wins.
 //
 // How this is enforced — a single choke point, do not work around it:
 // - `lang` is the selected language (one of the 8 live codes:
@@ -29,7 +30,7 @@
 //   (localStorage + `eduvelto-lang` cookie) carries those) → this
 //   browser's localStorage (`eduvelto-language`, the logged-out-visitor
 //   fallback) + the `eduvelto-lang` cookie (same value, also read by
-//   the server-side first-visit geo redirect so it never loops) → `'bn'`.
+//   the server-side first-visit redirect so it never loops) → `'en'`.
 // - `t()` / `<T>` fall back to the English string when a phased
 //   translation is missing, then to Bangla — never render blank.
 // - `document.documentElement.lang` follows `lang` (screen readers, SEO)
@@ -104,8 +105,8 @@ function readStored(): Lang | null {
   try {
     const v = window.localStorage.getItem(STORAGE_KEY);
     if (!v) return null;
-    // Via the registry: unknown codes resolve to 'bn'; non-live codes
-    // (de/ja) are not accepted yet and fall through to 'bn'.
+    // Via the registry: unknown codes resolve to the default 'en';
+    // non-live codes (de/ja) are not accepted yet.
     const resolved = resolveLang(v);
     return (LIVE_LANGS as readonly string[]).includes(resolved) ? (resolved as Lang) : null;
   } catch {
@@ -199,13 +200,13 @@ export type LanguageState = {
 };
 
 export const LanguageContext = createContext<LanguageState>({
-  lang: 'bn',
-  tabLang: 'bn',
+  lang: 'en',
+  tabLang: 'en',
   setLanguage: () => {},
   enforceAppEnglish: () => {},
   syncLanguageFromPath: () => {},
-  t: (entry) => entry.bn,
-  tTab: (entry) => entry.bn,
+  t: (entry) => entry.en,
+  tTab: (entry) => entry.en,
 });
 
 export function LanguageProvider({
@@ -260,7 +261,7 @@ export function LanguageProvider({
       stripLegacyLangParamAtStartup();
       return fromUrl;
     }
-    return readStored() ?? 'bn';
+    return readStored() ?? 'en';
   });
 
   // The selected language is also the tab language (alias, kept so the

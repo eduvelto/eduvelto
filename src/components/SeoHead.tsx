@@ -12,7 +12,7 @@
 // - <title>, <meta name="description">
 // - <link rel="canonical"> (the lang-prefixed URL itself)
 // - reciprocal hreflang: bn -> /bn{path}, en -> /en{path},
-//   x-default -> /bn{path}
+//   x-default -> /en{path}
 // - Open Graph (title, description, type, url, locale + alternate
 //   locale, image + dimensions) and Twitter summary_large_image
 // - <meta name="robots"> only when `robots` is passed (e.g. the
@@ -70,7 +70,7 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
       {/* No fragment wrapper: react-helmet-async drops fragment
           children, so each alternate is a direct conditional child.
           Phased 8-language rollout (28 Nov 2026): one hreflang link
-          per live language + x-default -> bn. */}
+          per live language + x-default -> en. */}
       {hreflang
         ? Object.entries(hreflang)
             .filter(([k]) => k !== 'xDefault')

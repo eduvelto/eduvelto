@@ -1207,7 +1207,7 @@ describe('resolveRouteSeo — public routes', () => {
     }[];
     const hit = redirects.find((r) => r.source === '/jobs/primary');
     expect(hit).toBeDefined();
-    expect(hit!.destination).toBe('/bn/jobs/primary-teacher');
+    expect(hit!.destination).toBe('/en/jobs/primary-teacher');
     expect(hit!.type).toBe(301);
   });
 
@@ -2745,11 +2745,11 @@ describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 
       expect(seo.description).toBe(lang === 'bn' ? group.descriptionBn : group.descriptionEn);
       expect(seo.description.length).toBeLessThanOrEqual(160);
       expect(seo.canonical).toBe(`${SITE_URL}/${lang}/${hub}/practice-drafts/${slug}`);
-      // hreflang bn/en via the existing helpers, x-default → bn.
+      // hreflang bn/en via the existing helpers, x-default → en (default).
       const hreflang = hreflangUrlsForPage(seo.canonical, lang);
       expect(hreflang.bn).toBe(`${SITE_URL}/bn/${hub}/practice-drafts/${slug}`);
       expect(hreflang.en).toBe(`${SITE_URL}/en/${hub}/practice-drafts/${slug}`);
-      expect(hreflang.xDefault).toBe(`${SITE_URL}/bn/${hub}/practice-drafts/${slug}`);
+      expect(hreflang.xDefault).toBe(`${SITE_URL}/en/${hub}/practice-drafts/${slug}`);
       // Breadcrumb: Home > practice hub > exam > subject.
       expect(breadcrumbNames(seo)).toEqual(
         lang === 'bn'

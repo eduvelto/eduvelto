@@ -461,15 +461,15 @@ function LangLayout() {
     const suffix = params.toString() ? `?${params.toString()}` : '';
     const target = isSupportedLang(lang)
       ? `${location.pathname}${suffix}`
-      : (legacyRedirectTarget(location.pathname) ?? `/bn${location.pathname}`) + suffix;
+      : (legacyRedirectTarget(location.pathname) ?? `/en${location.pathname}`) + suffix;
     return <Navigate to={target} replace />;
   }
   if (!isSupportedLang(lang)) {
     // A non-language first segment reached the :lang route (a legacy
     // URL the static redirect routes did not outrank): send it
-    // through the legacy mapping, else to /bn + the same path.
+    // through the legacy mapping, else to /en + the same path.
     const stored = getStoredLanguage();
-    const target = legacyRedirectTarget(location.pathname, isSupportedLang(stored) ? stored : 'bn') ?? `/${isSupportedLang(stored) ? stored : 'bn'}${location.pathname}`;
+    const target = legacyRedirectTarget(location.pathname, isSupportedLang(stored) ? stored : 'en') ?? `/${isSupportedLang(stored) ? stored : 'en'}${location.pathname}`;
     return <Navigate to={`${target}${location.search}`} replace />;
   }
   return <Outlet />;
@@ -483,10 +483,10 @@ function LegacyRedirect() {
   const params = new URLSearchParams(location.search);
   const queryLang = params.get('lang');
   const stored = getStoredLanguage();
-  const lang = isSupportedLang(queryLang) ? queryLang : isSupportedLang(stored) ? stored : 'bn';
+  const lang = isSupportedLang(queryLang) ? queryLang : isSupportedLang(stored) ? stored : 'en';
   params.delete('lang');
   const suffix = params.toString() ? `?${params.toString()}` : '';
-  const target = legacyRedirectTarget(location.pathname, lang) ?? '/bn';
+  const target = legacyRedirectTarget(location.pathname, lang) ?? '/en';
   return <Navigate to={`${target}${suffix}`} replace />;
 }
 
