@@ -14,7 +14,7 @@ import {
 
 describe('classifyBloodPressure', () => {
   it('118/76 is normal', () => {
-    expect(classifyBloodPressure(118, 76)).toEqual({ systolic: 118, diastolic: 76, category: 'normal' });
+    expect(classifyBloodPressure(118, 76)).toEqual({ systolic: 118, diastolic: 76, category: 'normal', pulsePressure: 42, meanArterialPressure: 90 });
   });
 
   it('135/85 is stage 1 (diastolic 85)', () => {

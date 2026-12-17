@@ -39,6 +39,17 @@ export const DEFAULT_GAS_RATES: GasRates = {
   meteredRatePerM3: METERED_RATE_PER_M3_BDT,
 };
 
+function validateBurner(burner: BurnerType): void {
+  if (burner !== 'double' && burner !== 'single') {
+    throw new Error('burner must be double or single');
+  }
+}
+
+function finiteResult(value: number): number {
+  if (!Number.isFinite(value)) throw new Error('result is too large to show exactly');
+  return value;
+}
+
 function validateRates(rates: GasRates): void {
   if (!Number.isFinite(rates.doubleBurnerMonthly) || rates.doubleBurnerMonthly < 0) {
     throw new Error('doubleBurnerMonthly must be a number of 0 or more');
@@ -53,6 +64,7 @@ function validateRates(rates: GasRates): void {
 
 /** Fixed monthly bill for a burner type. Hand-check: double → ৳1,080. */
 export function fixedBill(burner: BurnerType, rates: GasRates = DEFAULT_GAS_RATES): number {
+  validateBurner(burner);
   validateRates(rates);
   return burner === 'double' ? rates.doubleBurnerMonthly : rates.singleBurnerMonthly;
 }
@@ -63,7 +75,7 @@ export function meteredBill(cubicMetres: number, rates: GasRates = DEFAULT_GAS_R
   if (!Number.isFinite(cubicMetres) || cubicMetres < 0) {
     throw new Error('cubicMetres must be a number of 0 or more');
   }
-  return Math.round((cubicMetres * rates.meteredRatePerM3 + Number.EPSILON) * 100) / 100;
+  return finiteResult(Math.round((cubicMetres * rates.meteredRatePerM3 + Number.EPSILON) * 100) / 100);
 }
 
 /**
@@ -74,7 +86,7 @@ export function meteredBill(cubicMetres: number, rates: GasRates = DEFAULT_GAS_R
 export function breakEvenM3(burner: BurnerType, rates: GasRates = DEFAULT_GAS_RATES): number {
   validateRates(rates);
   const fixed = fixedBill(burner, rates);
-  return Math.round((fixed / rates.meteredRatePerM3 + Number.EPSILON) * 100) / 100;
+  return finiteResult(Math.round((fixed / rates.meteredRatePerM3 + Number.EPSILON) * 100) / 100);
 }
 
 export interface GasComparison {
@@ -111,7 +123,7 @@ export function prepaidDaysRemaining(topUpBdt: number, dailyM3: number, rates: G
     throw new Error('dailyM3 must be a number greater than 0');
   }
   const dailyCost = dailyM3 * rates.meteredRatePerM3;
-  return Math.round((topUpBdt / dailyCost + Number.EPSILON) * 10) / 10;
+  return finiteResult(Math.round((topUpBdt / dailyCost + Number.EPSILON) * 10) / 10);
 }
 
 /** Daily prepaid cost at a daily use. Hand-check: 2 m³/day → ৳36/day. */
@@ -120,5 +132,5 @@ export function prepaidDailyCost(dailyM3: number, rates: GasRates = DEFAULT_GAS_
   if (!Number.isFinite(dailyM3) || dailyM3 < 0) {
     throw new Error('dailyM3 must be a number of 0 or more');
   }
-  return Math.round((dailyM3 * rates.meteredRatePerM3 + Number.EPSILON) * 100) / 100;
+  return finiteResult(Math.round((dailyM3 * rates.meteredRatePerM3 + Number.EPSILON) * 100) / 100);
 }

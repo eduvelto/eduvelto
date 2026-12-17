@@ -9,6 +9,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { calculatePace, paceForTarget, timeForPace } from '../../lib/tools/bodyMetrics';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 import {
   inputStyle,
   labelStyle,
@@ -39,7 +40,10 @@ const DISTANCE_PRESETS: { km: number; bn: string; en: string }[] = [
 ];
 
 export function PaceSpeedTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
+  const fmt = (n: number, d = 2): string => num(fmtNum(n, d));
   const [distance, setDistance] = useState('');
   const [hours, setHours] = useState('');
   const [minutes, setMinutes] = useState('');
@@ -54,6 +58,7 @@ export function PaceSpeedTool() {
   const secondsV = parseAmount(seconds);
   const targetV = parseAmount(targetMinutes);
   const whatIfV = parseAmount(whatIfPace);
+  const junk = (raw: string, v: number | null): boolean => raw.trim() !== '' && v === null;
   const invalid =
     (distanceV !== null && distanceV <= 0) ||
     (hoursV !== null && hoursV < 0) ||
@@ -61,7 +66,8 @@ export function PaceSpeedTool() {
     (secondsV !== null && secondsV < 0) ||
     (targetV !== null && targetV <= 0) ||
     (whatIfV !== null && whatIfV <= 0) ||
-    (distance.trim() !== '' && distanceV === null);
+    junk(distance, distanceV) || junk(hours, hoursV) || junk(minutes, minutesV) ||
+    junk(seconds, secondsV) || junk(targetMinutes, targetV) || junk(whatIfPace, whatIfV);
   const ready =
     distanceV !== null && distanceV > 0 &&
     (hoursV !== null || minutesV !== null || secondsV !== null) &&
@@ -83,14 +89,14 @@ export function PaceSpeedTool() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, distanceV, hoursV, minutesV, secondsV]);
 
-  const reverse =
-    distanceV !== null && distanceV > 0 && targetV !== null && targetV > 0
-      ? paceForTarget(distanceV, targetV)
-      : null;
-  const whatIf =
-    distanceV !== null && distanceV > 0 && whatIfV !== null && whatIfV > 0
-      ? timeForPace(distanceV, whatIfV)
-      : null;
+  const reverse = (() => {
+    if (distanceV === null || distanceV <= 0 || targetV === null || targetV <= 0) return null;
+    try { return paceForTarget(distanceV, targetV); } catch { return null; }
+  })();
+  const whatIf = (() => {
+    if (distanceV === null || distanceV <= 0 || whatIfV === null || whatIfV <= 0) return null;
+    try { return timeForPace(distanceV, whatIfV); } catch { return null; }
+  })();
 
   function loadExample(): void {
     setDistance('5');
@@ -120,9 +126,7 @@ export function PaceSpeedTool() {
           <input
             id="pace-distance"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={distance}
             onChange={(e) => setDistance(e.target.value)}
@@ -136,8 +140,7 @@ export function PaceSpeedTool() {
           <input
             id="pace-hours"
             style={inputStyle}
-            type="number"
-            min="0"
+            type="text"
             inputMode="numeric"
             value={hours}
             onChange={(e) => setHours(e.target.value)}
@@ -151,8 +154,7 @@ export function PaceSpeedTool() {
           <input
             id="pace-minutes"
             style={inputStyle}
-            type="number"
-            min="0"
+            type="text"
             inputMode="numeric"
             value={minutes}
             onChange={(e) => setMinutes(e.target.value)}
@@ -166,8 +168,7 @@ export function PaceSpeedTool() {
           <input
             id="pace-seconds"
             style={inputStyle}
-            type="number"
-            min="0"
+            type="text"
             inputMode="numeric"
             value={seconds}
             onChange={(e) => setSeconds(e.target.value)}
@@ -189,6 +190,10 @@ export function PaceSpeedTool() {
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (৫ কিমি, ৩০ মিনিট)', en: 'Load example (5 km, 30 min)' })}
         </button>
+        <button type="button" className="ev-btn-outline"
+          onClick={() => { setDistance(''); setHours(''); setMinutes(''); setSeconds(''); setTargetMinutes(''); setWhatIfPace(''); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
+        </button>
       </div>
       <div style={gridStyle}>
         <div style={{ marginTop: 12 }}>
@@ -198,9 +203,7 @@ export function PaceSpeedTool() {
           <input
             id="pace-target"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={targetMinutes}
             onChange={(e) => setTargetMinutes(e.target.value)}
@@ -214,9 +217,7 @@ export function PaceSpeedTool() {
           <input
             id="pace-whatif"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={whatIfPace}
             onChange={(e) => setWhatIfPace(e.target.value)}
@@ -228,8 +229,8 @@ export function PaceSpeedTool() {
         <div style={{ ...resultStyle, background: 'var(--amber-soft)' }}>
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
-              bn: `${fmtNum(distanceV as number, 1)} কিমি ${fmtNum(targetV, 1)} মিনিটে শেষ করতে পেস লাগবে ${reverse.paceFormatted} /কিমি (গতি ${fmtNum(reverse.speedKmh)} কিমি/ঘণ্টা)।`,
-              en: `To finish ${fmtNum(distanceV as number, 1)} km in ${fmtNum(targetV, 1)} minutes you need a pace of ${reverse.paceFormatted} /km (speed ${fmtNum(reverse.speedKmh)} km/h).`,
+              bn: `${fmt(distanceV as number, 1)} কিমি ${fmt(targetV, 1)} মিনিটে শেষ করতে পেস লাগবে ${num(reverse.paceFormatted)} /কিমি (গতি ${fmt(reverse.speedKmh)} কিমি/ঘণ্টা)।`,
+              en: `To finish ${fmt(distanceV as number, 1)} km in ${fmt(targetV, 1)} minutes you need a pace of ${reverse.paceFormatted} /km (speed ${fmt(reverse.speedKmh)} km/h).`,
             })}
           </p>
         </div>
@@ -238,8 +239,8 @@ export function PaceSpeedTool() {
         <div style={{ ...resultStyle, background: 'var(--amber-soft)' }}>
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
-              bn: `${fmtNum(whatIfV as number, 1)} মিনিট/কিমি পেসে ${fmtNum(distanceV as number, 1)} কিমি শেষ হবে প্রায় ${fmtNum(whatIf, 1)} মিনিটে।`,
-              en: `At ${fmtNum(whatIfV as number, 1)} min/km, ${fmtNum(distanceV as number, 1)} km would take about ${fmtNum(whatIf, 1)} minutes.`,
+              bn: `${fmt(whatIfV as number, 1)} মিনিট/কিমি পেসে ${fmt(distanceV as number, 1)} কিমি শেষ হবে প্রায় ${fmt(whatIf, 1)} মিনিটে।`,
+              en: `At ${fmt(whatIfV as number, 1)} min/km, ${fmt(distanceV as number, 1)} km would take about ${fmt(whatIf, 1)} minutes.`,
             })}
           </p>
         </div>
@@ -247,7 +248,7 @@ export function PaceSpeedTool() {
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'পেস (প্রতি কিলোমিটার)', en: 'Pace (per kilometre)' })}</p>
-          <p style={headlineStyle}>{result.paceFormatted} {t({ bn: '/কিমি', en: '/km' })}</p>
+          <p style={headlineStyle}>{num(result.paceFormatted)} {t({ bn: '/কিমি', en: '/km' })}</p>
           <div style={buttonRowStyle}>
             <CopyButton
               copied={copied === 'pace'}
@@ -259,27 +260,27 @@ export function PaceSpeedTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'গতি', en: 'Speed' })}</p>
-              <p style={tileValueStyle}>{fmtNum(result.speedKmh)} {t({ bn: 'কিমি/ঘণ্টা', en: 'km/h' })}</p>
+              <p style={tileValueStyle}>{fmt(result.speedKmh)} {t({ bn: 'কিমি/ঘণ্টা', en: 'km/h' })}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'গতি (মিটার/সেকেন্ড)', en: 'Speed (m/s)' })}</p>
-              <p style={tileValueStyle}>{fmtNum(result.speedMs)} {t({ bn: 'মি/সে', en: 'm/s' })}</p>
+              <p style={tileValueStyle}>{fmt(result.speedMs)} {t({ bn: 'মি/সে', en: 'm/s' })}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট সময়', en: 'Total time' })}</p>
-              <p style={tileValueStyle}>{fmtNum(result.totalMinutes, 1)} {t({ bn: 'মিনিট', en: 'min' })}</p>
+              <p style={tileValueStyle}>{fmt(result.totalMinutes, 1)} {t({ bn: 'মিনিট', en: 'min' })}</p>
             </div>
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: পেস = ${fmtNum(result.totalMinutes, 1)} মিনিট ÷ ${fmtNum(distanceV as number, 1)} কিমি = ${fmtNum(result.paceMinPerKm)} মিনিট/কিমি; গতি = ${fmtNum(distanceV as number, 1)} ÷ ${fmtNum(result.totalMinutes / 60)} ঘণ্টা = ${fmtNum(result.speedKmh)} কিমি/ঘণ্টা।`,
-              en: `Formula: pace = ${fmtNum(result.totalMinutes, 1)} min ÷ ${fmtNum(distanceV as number, 1)} km = ${fmtNum(result.paceMinPerKm)} min/km; speed = ${fmtNum(distanceV as number, 1)} ÷ ${fmtNum(result.totalMinutes / 60)} h = ${fmtNum(result.speedKmh)} km/h.`,
+              bn: `সূত্র: পেস = ${fmt(result.totalMinutes, 1)} মিনিট ÷ ${fmt(distanceV as number, 1)} কিমি = ${fmt(result.paceMinPerKm)} মিনিট/কিমি; গতি = ${fmt(distanceV as number, 1)} ÷ ${fmt(result.totalMinutes / 60)} ঘণ্টা = ${fmt(result.speedKmh)} কিমি/ঘণ্টা।`,
+              en: `Formula: pace = ${fmt(result.totalMinutes, 1)} min ÷ ${fmt(distanceV as number, 1)} km = ${fmt(result.paceMinPerKm)} min/km; speed = ${fmt(distanceV as number, 1)} ÷ ${fmt(result.totalMinutes / 60)} h = ${fmt(result.speedKmh)} km/h.`,
             })}
           </p>
         </div>
       ) : invalid ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — দূরত্ব শূন্যের বেশি হতে হবে, সময় ঋণাত্মক হতে পারবে না।', en: 'Enter valid values — distance must be greater than zero and time cannot be negative.' })}
+          {t({ bn: 'সঠিক মান দিন — দূরত্ব শূন্যের বেশি হতে হবে, সময় ঋণাত্মক হতে পারবে না। বাংলা সংখ্যায়ও লেখা যায়।', en: 'Enter valid values — distance must be greater than zero and time cannot be negative. Bangla digits are accepted.' })}
         </p>
       ) : null}
     </section>

@@ -6,15 +6,19 @@
 // The result is an estimate only.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { ClearBtn, CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 import { calculateGoldValue, type GoldKarat } from '../../lib/tools/goldValue';
 
-function fmtBdt(value: number): string {
-  return `৳${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+function fmtBdt(value: number, bn: boolean): string {
+  const s = `৳${value.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+  return bn ? toBanglaDigits(s) : s;
 }
 
 export function GoldValueCalculatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
   const [bhori, setBhori] = useState('2');
   const [ana, setAna] = useState('0');
   const [ratti, setRatti] = useState('0');
@@ -24,12 +28,22 @@ export function GoldValueCalculatorTool() {
 
   const outcome = useMemo(() => {
     try {
+      // Blank weight parts count as 0; junk or a blank rate is an
+      // error, never a silent 0. Bangla digits are accepted.
+      const part = (raw: string): number => {
+        if (raw.trim() === '') return 0;
+        const v = parseLocalizedNumber(raw);
+        if (v === null) throw new Error('invalid weight');
+        return v;
+      };
+      const rateValue = parseLocalizedNumber(rate);
+      if (rateValue === null) throw new Error('invalid rate');
       const result = calculateGoldValue({
-        bhori: Number(bhori),
-        ana: Number(ana),
-        ratti: Number(ratti),
-        grams: Number(grams),
-        ratePerBhori: Number(rate),
+        bhori: part(bhori),
+        ana: part(ana),
+        ratti: part(ratti),
+        grams: part(grams),
+        ratePerBhori: rateValue,
         karat,
       });
       return { kind: 'ok' as const, result };
@@ -62,7 +76,7 @@ export function GoldValueCalculatorTool() {
         {([24, 22, 21, 18] as GoldKarat[]).map((k) => (
           <button key={k} type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
             aria-pressed={karat === k} onClick={() => setKarat(k)}>
-            {t({ bn: `${k} ক্যারেট`, en: `${k} karat` })}
+            {t({ bn: `${num(k)} ক্যারেট`, en: `${k} karat` })}
           </button>
         ))}
       </div>
@@ -72,35 +86,35 @@ export function GoldValueCalculatorTool() {
           <label style={labelStyle} htmlFor="gold-bhori">
             {t({ bn: 'ওজন — ভরি', en: 'Weight — bhori' })}
           </label>
-          <input id="gold-bhori" style={inputStyle} type="number" min="0" step="any" value={bhori}
+          <input id="gold-bhori" style={inputStyle} type="text" inputMode="decimal" value={bhori}
             onChange={(e) => setBhori(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="gold-ana">
             {t({ bn: 'ওজন — আনা (১ ভরি = ১৬ আনা)', en: 'Weight — ana (1 bhori = 16 ana)' })}
           </label>
-          <input id="gold-ana" style={inputStyle} type="number" min="0" step="any" value={ana}
+          <input id="gold-ana" style={inputStyle} type="text" inputMode="decimal" value={ana}
             onChange={(e) => setAna(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="gold-ratti">
             {t({ bn: 'ওজন — রতি (১ আনা = ৬ রতি)', en: 'Weight — ratti (1 ana = 6 ratti)' })}
           </label>
-          <input id="gold-ratti" style={inputStyle} type="number" min="0" step="any" value={ratti}
+          <input id="gold-ratti" style={inputStyle} type="text" inputMode="decimal" value={ratti}
             onChange={(e) => setRatti(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="gold-grams">
             {t({ bn: 'ওজন — গ্রাম (অতিরিক্ত)', en: 'Weight — grams (extra)' })}
           </label>
-          <input id="gold-grams" style={inputStyle} type="number" min="0" step="any" value={grams}
+          <input id="gold-grams" style={inputStyle} type="text" inputMode="decimal" value={grams}
             onChange={(e) => setGrams(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="gold-rate">
             {t({ bn: 'আজকের হার — প্রতি ভরি (৳, আপনি বসান)', en: 'Today\u2019s rate — per bhori (৳, you enter it)' })}
           </label>
-          <input id="gold-rate" style={inputStyle} type="number" min="0" step="any" value={rate}
+          <input id="gold-rate" style={inputStyle} type="text" inputMode="decimal" value={rate}
             placeholder={t({ bn: 'যেমন ১৫০০০০', en: 'e.g. 150000' })}
             onChange={(e) => setRate(e.target.value)} />
         </div>
@@ -108,14 +122,15 @@ export function GoldValueCalculatorTool() {
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
         <LoadExampleBtn onLoad={loadExample} />
+        <ClearBtn onClear={() => { setBhori(''); setAna(''); setRatti(''); setGrams(''); setRate(''); }} />
       </div>
 
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
             {t({
-              bn: 'হিসাব করা যায়নি — ওজন ০ বা তার বেশি হতে হবে, আর প্রতি ভরির হার ০-এর বেশি হতে হবে।',
-              en: 'Could not calculate — weights must be 0 or more, and the per-bhori rate must be above 0.',
+              bn: 'হিসাব করা যায়নি — মোট ওজন ০-এর বেশি হতে হবে, আর প্রতি ভরির হারও ০-এর বেশি হতে হবে। বাংলা সংখ্যায়ও লেখা যায়।',
+              en: 'Could not calculate — the total weight and the per-bhori rate must both be above 0. Bangla digits are accepted.',
             })}
           </p>
         ) : (
@@ -124,22 +139,22 @@ export function GoldValueCalculatorTool() {
               {t({ bn: 'আনুমানিক মূল্য', en: 'Approximate value' })}
             </p>
             <p style={{ margin: '0 0 6px', fontSize: 30, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
-              {fmtBdt(outcome.result.valueBdt)}
+              {fmtBdt(outcome.result.valueBdt, bn)}
             </p>
             <Tiles items={[
-              { label: t({ bn: 'মোট ওজন', en: 'Total weight' }), value: t({ bn: `${outcome.result.grams} গ্রাম (${outcome.result.bhori} ভরি)`, en: `${outcome.result.grams} g (${outcome.result.bhori} bhori)` }) },
-              { label: t({ bn: 'কার্যকর হার / ভরি', en: 'Effective rate / bhori' }), value: fmtBdt(outcome.result.effectiveRatePerBhori) },
-              { label: t({ bn: 'বিশুদ্ধতা', en: 'Purity' }), value: t({ bn: `${karat} ক্যারেট`, en: `${karat} karat` }) },
+              { label: t({ bn: 'মোট ওজন', en: 'Total weight' }), value: t({ bn: `${num(outcome.result.grams)} গ্রাম (${num(outcome.result.bhori)} ভরি)`, en: `${outcome.result.grams} g (${outcome.result.bhori} bhori)` }) },
+              { label: t({ bn: 'কার্যকর হার / ভরি', en: 'Effective rate / bhori' }), value: fmtBdt(outcome.result.effectiveRatePerBhori, bn) },
+              { label: t({ bn: 'বিশুদ্ধতা', en: 'Purity' }), value: t({ bn: `${num(karat)} ক্যারেট (${num(karat)}/${num(24)})`, en: `${karat} karat (${karat}/24)` }) },
             ]} />
             <p style={noteStyle}>
               {t({
-                bn: 'হিসাব: মোট ওজন (ভরিতে) × প্রতি ভরির হার × বিশুদ্ধতার হার। ১ ভরি = ১১.৬৬৪ গ্রাম; ২২ ক্যারেট = ২৪ ভাগের ২২ ভাগ বিশুদ্ধ।',
-                en: 'Maths: total weight (in bhori) × rate per bhori × purity factor. 1 bhori = 11.664 g; 22 karat is 22/24 pure.',
+                bn: `হিসাব: ${num(outcome.result.grams)} গ্রাম ÷ ১১.৬৬৪ = ${num(outcome.result.bhori)} ভরি; ${num(outcome.result.bhori)} × ${fmtBdt(parseLocalizedNumber(rate) ?? 0, true)} × ${num(karat)}/২৪ = ${fmtBdt(outcome.result.valueBdt, true)}।`,
+                en: `Maths: ${outcome.result.grams} g ÷ 11.664 = ${outcome.result.bhori} bhori; ${outcome.result.bhori} × ${fmtBdt(parseLocalizedNumber(rate) ?? 0, false)} × ${karat}/24 = ${fmtBdt(outcome.result.valueBdt, false)}.`,
               })}
             </p>
             <div style={{ marginTop: 12 }}>
               <CopyBtn
-                text={`Gold value: ${fmtBdt(outcome.result.valueBdt)} for ${outcome.result.bhori} bhori (${outcome.result.grams} g) of ${karat} karat gold at ${fmtBdt(Number(rate))} per bhori. Estimate only; rate entered by the user.`}
+                text={`Gold value: ${fmtBdt(outcome.result.valueBdt, false)} for ${outcome.result.bhori} bhori (${outcome.result.grams} g) of ${karat} karat gold at ${fmtBdt(parseLocalizedNumber(rate) ?? 0, false)} per bhori. Estimate only; rate entered by the user.`}
                 labelBn="ফল কপি করুন" labelEn="Copy result" />
             </div>
           </>

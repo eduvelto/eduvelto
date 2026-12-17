@@ -73,6 +73,9 @@ export function calculateOvertimePay(input: OvertimePayInput): OvertimePayResult
   if (!Number.isFinite(input.overtimeHours) || input.overtimeHours < 0) {
     throw new Error('overtimeHours must be a number of 0 or more');
   }
+  if (input.overtimeHours > 744) {
+    throw new Error('overtimeHours cannot exceed 744 (the hours in a 31-day month)');
+  }
   if (!Number.isFinite(multiplier) || multiplier <= 0) {
     throw new Error('multiplier must be a number greater than 0');
   }
@@ -81,11 +84,15 @@ export function calculateOvertimePay(input: OvertimePayInput): OvertimePayResult
   }
   const ordinaryHourlyRate = input.monthlyBasic / divisor;
   const overtimeHourlyRate = ordinaryHourlyRate * multiplier;
-  return {
+  const result = {
     ordinaryHourlyRate: roundMoney(ordinaryHourlyRate),
     overtimeHourlyRate: roundMoney(overtimeHourlyRate),
     overtimePay: roundMoney(overtimeHourlyRate * input.overtimeHours),
     multiplier,
     divisor,
   };
+  if (![result.ordinaryHourlyRate, result.overtimeHourlyRate, result.overtimePay].every(Number.isFinite)) {
+    throw new Error('result is too large to show exactly');
+  }
+  return result;
 }

@@ -443,7 +443,11 @@ export interface PaceResult {
 }
 
 export function formatPace(paceMinPerKm: number): string {
+  if (!Number.isFinite(paceMinPerKm) || paceMinPerKm < 0) {
+    throw new Error('pace must be a number of 0 or more');
+  }
   const totalSeconds = Math.round(paceMinPerKm * 60);
+  if (!Number.isFinite(totalSeconds)) throw new Error('result is too large to show exactly');
   const m = Math.floor(totalSeconds / 60);
   const s = totalSeconds % 60;
   return `${m}:${s.toString().padStart(2, '0')}`;
@@ -459,8 +463,12 @@ export function calculatePace(input: PaceInput): PaceResult {
   requireNonNegative(input.seconds, 'seconds');
   const totalMinutes = input.hours * 60 + input.minutes + input.seconds / 60;
   if (totalMinutes <= 0) throw new Error('time must be greater than zero');
+  if (!Number.isFinite(totalMinutes)) throw new Error('result is too large to show exactly');
   const paceMinPerKm = round2(totalMinutes / input.distanceKm);
   const speedKmh = round2(input.distanceKm / (totalMinutes / 60));
+  if (!Number.isFinite(paceMinPerKm) || !Number.isFinite(speedKmh) || paceMinPerKm <= 0 || speedKmh <= 0) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     totalMinutes: round2(totalMinutes),
     paceMinPerKm,
@@ -479,7 +487,9 @@ export function paceForTarget(distanceKm: number, targetMinutes: number): PaceRe
 export function timeForPace(distanceKm: number, paceMinPerKm: number): number {
   requirePositive(distanceKm, 'distanceKm');
   requirePositive(paceMinPerKm, 'paceMinPerKm');
-  return round1(distanceKm * paceMinPerKm);
+  const minutes = round1(distanceKm * paceMinPerKm);
+  if (!Number.isFinite(minutes)) throw new Error('result is too large to show exactly');
+  return minutes;
 }
 
 // ---------------------------------------------------------------------------
