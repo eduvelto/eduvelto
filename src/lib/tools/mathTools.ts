@@ -124,6 +124,121 @@ export function fractionDivide(aNum: number, aDen: number, bNum: number, bDen: n
   return simplifyFraction(an * bd, ad * bn);
 }
 
+export type FractionOp = 'add' | 'sub' | 'mul' | 'div';
+
+const BN_DIGIT_CHARS = '০১২৩৪৫৬৭৮৯';
+function bnDigits(text: string): string {
+  return text.replace(/[0-9]/g, (d) => BN_DIGIT_CHARS[Number(d)]);
+}
+
+/** Percentage form of a fraction result, e.g. 5/6 -> "83.3333%". */
+export function fractionToPercent(result: FractionResult): string {
+  const pct = Math.round((result.num / result.den) * 100 * 10000) / 10000;
+  return `${pct === 0 ? 0 : pct}%`;
+}
+
+/**
+ * Worked steps for a fraction calculation (depth upgrade 17 Dec
+ * 2026, slice B), in English and Bangla (Bangla digits). Addition
+ * and subtraction go through the LCM of the denominators — the
+ * school method — and every intermediate value is exact BigInt
+ * arithmetic, so the steps always match the result. Returns null
+ * exactly when the matching fraction* function returns null.
+ */
+export function fractionSteps(
+  op: FractionOp,
+  aNum: number,
+  aDen: number,
+  bNum: number,
+  bDen: number,
+): { en: string[]; bn: string[] } | null {
+  const result = op === 'add'
+    ? fractionAdd(aNum, aDen, bNum, bDen)
+    : op === 'sub'
+      ? fractionSubtract(aNum, aDen, bNum, bDen)
+      : op === 'mul'
+        ? fractionMultiply(aNum, aDen, bNum, bDen)
+        : fractionDivide(aNum, aDen, bNum, bDen);
+  if (!result) return null;
+  // Normalise signs onto the numerators so steps read cleanly.
+  let an = BigInt(aNum);
+  let ad = BigInt(aDen);
+  let bn = BigInt(bNum);
+  let bd = BigInt(bDen);
+  if (ad < 0n) { an = -an; ad = -ad; }
+  if (bd < 0n) { bn = -bn; bd = -bd; }
+  const en: string[] = [];
+  let rawNum: bigint;
+  let rawDen: bigint;
+  if (op === 'add' || op === 'sub') {
+    const g = gcdBig(ad, bd);
+    const lcm = (ad / g) * bd;
+    const aScaled = an * (lcm / ad);
+    const bScaled = bn * (lcm / bd);
+    rawNum = op === 'add' ? aScaled + bScaled : aScaled - bScaled;
+    rawDen = lcm;
+    en.push(`LCM of the denominators ${ad} and ${bd} is ${lcm}.`);
+    en.push(`Rewrite with denominator ${lcm}: ${an}/${ad} = ${aScaled}/${lcm} and ${bn}/${bd} = ${bScaled}/${lcm}.`);
+    en.push(`${op === 'add' ? 'Add' : 'Subtract'} the numerators: (${aScaled} ${op === 'add' ? '+' : '−'} ${bScaled}) / ${lcm} = ${rawNum}/${rawDen}.`);
+  } else if (op === 'mul') {
+    rawNum = an * bn;
+    rawDen = ad * bd;
+    en.push(`Multiply numerator by numerator: ${an} × ${bn} = ${rawNum}.`);
+    en.push(`Multiply denominator by denominator: ${ad} × ${bd} = ${rawDen}.`);
+    en.push(`So the product is ${rawNum}/${rawDen}.`);
+  } else {
+    rawNum = an * bd;
+    rawDen = ad * bn;
+    en.push(`Flip the second fraction and multiply: ${an}/${ad} ÷ ${bn}/${bd} = ${an}/${ad} × ${bd}/${bn}.`);
+    en.push(`Numerators: ${an} × ${bd} = ${rawNum}. Denominators: ${ad} × ${bn} = ${rawDen}.`);
+    en.push(`So the quotient is ${rawNum}/${rawDen}.`);
+  }
+  if (rawNum === 0n) {
+    en.push('The numerator is 0, so the result is 0.');
+  } else {
+    const g = gcdBig(rawNum, rawDen);
+    if (g > 1n) {
+      en.push(`Simplify by dividing numerator and denominator by their GCD ${g}: ${result.num}/${result.den}.`);
+    } else if (`${rawNum}/${rawDen}` !== `${result.num}/${result.den}`) {
+      en.push(`Move the minus sign to the numerator: ${result.num}/${result.den}.`);
+    } else {
+      en.push(`${result.num}/${result.den} is already in simplest form (GCD 1).`);
+    }
+    if (result.text !== `${result.num}/${result.den}`) {
+      en.push(`As a mixed number: ${result.text}.`);
+    }
+  }
+  en.push(`Decimal value: ${result.decimal} (${fractionToPercent(result)}).`);
+  // Bangla steps mirror the English ones with Bangla digits; the
+  // wording is translated, the numbers are identical.
+  const bnSteps = en.map((step) => bnDigits(step));
+  const bnPhrases: Array<[RegExp, string]> = [
+    [/^LCM of the denominators (.+) and (.+) is (.+)\.$/, 'হর $1 ও $2-এর লসাগু $3।'],
+    [/^Rewrite with denominator (.+): (.+) and (.+)\.$/, 'হর $1 করে লিখলে: $2 এবং $3।'],
+    [/^Add the numerators: (.+)$/, 'লব দুটি যোগ করুন: $1'],
+    [/^Subtract the numerators: (.+)$/, 'লব দুটি বিয়োগ করুন: $1'],
+    [/^Multiply numerator by numerator: (.+)$/, 'লবের সঙ্গে লব গুণ করুন: $1'],
+    [/^Multiply denominator by denominator: (.+)$/, 'হরের সঙ্গে হর গুণ করুন: $1'],
+    [/^So the product is (.+)$/, 'তাই গুণফল $1'],
+    [/^Flip the second fraction and multiply: (.+)$/, 'দ্বিতীয় ভগ্নাংশটি উল্টে গুণ করুন: $1'],
+    [/^Numerators: (.+)\. Denominators: (.+)$/, 'লব: $1। হর: $2'],
+    [/^So the quotient is (.+)$/, 'তাই ভাগফল $1'],
+    [/^The numerator is ০, so the result is ০\.$/, 'লব ০, তাই ফলাফল ০।'],
+    [/^Simplify by dividing numerator and denominator by their GCD (.+): (.+)$/, 'লব ও হরকে তাদের গসাগু $1 দিয়ে ভাগ করে সরল করুন: $2'],
+    [/^Move the minus sign to the numerator: (.+)$/, 'বিয়োগ চিহ্নটি লবের কাছে আনুন: $1'],
+    [/^(.+) is already in simplest form \(GCD ১\)\.$/, '$1 ইতিমধ্যেই সরলতম আকারে আছে (গসাগু ১)।'],
+    [/^As a mixed number: (.+)$/, 'মিশ্র ভগ্নাংশে: $1'],
+    [/^Decimal value: (.+)$/, 'দশমিক মান: $1'],
+  ];
+  const bnOut = bnSteps.map((step) => {
+    for (const [pattern, replacement] of bnPhrases) {
+      if (pattern.test(step)) return step.replace(pattern, replacement);
+    }
+    return step;
+  });
+  return { en, bn: bnOut };
+}
+
 // ---------------------------------------------------------------- statistics
 export interface AverageResult {
   mean: number;
