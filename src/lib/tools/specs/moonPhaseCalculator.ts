@@ -20,7 +20,14 @@
 import type { GeneratedToolSpec } from './types';
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const SYNODIC_MONTH = 29.53058867;
@@ -79,7 +86,7 @@ export const moonPhaseCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { date: '2026-12-02' }, headline: 'Waning Crescent' },
   compute: (inputs) => {
-    const raw = String(inputs.date ?? '');
+    const raw = typeof inputs.date === 'string' ? inputs.date : '';
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
     if (!match) {
       return {
@@ -93,8 +100,11 @@ export const moonPhaseCalculatorSpec: GeneratedToolSpec = {
     const year = Number(match[1]);
     const month = Number(match[2]);
     const day = Number(match[3]);
-    const noonMs = Date.UTC(year, month - 1, day, 12, 0, 0);
-    const check = new Date(noonMs);
+    // Date.UTC maps years 0-99 to 1900-1999, so set the year
+    // explicitly or valid early years are rejected (depth20B).
+    const check = new Date(Date.UTC(2000, month - 1, day, 12, 0, 0));
+    check.setUTCFullYear(year);
+    const noonMs = check.getTime();
     if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
       return {
         ok: false,
@@ -109,7 +119,7 @@ export const moonPhaseCalculatorSpec: GeneratedToolSpec = {
     const illumination = ((1 - Math.cos((2 * Math.PI * age) / SYNODIC_MONTH)) / 2) * 100;
     const remaining = (((FULL_MOON_AGE - age) % SYNODIC_MONTH) + SYNODIC_MONTH) % SYNODIC_MONTH;
     const nextFullDate = new Date(noonMs + remaining * 86400000);
-    const nextFull = `${nextFullDate.getUTCFullYear()}-${String(nextFullDate.getUTCMonth() + 1).padStart(2, '0')}-${String(nextFullDate.getUTCDate()).padStart(2, '0')}`;
+    const nextFull = `${String(nextFullDate.getUTCFullYear()).padStart(4, '0')}-${String(nextFullDate.getUTCMonth() + 1).padStart(2, '0')}-${String(nextFullDate.getUTCDate()).padStart(2, '0')}`;
     return {
       ok: true,
       headline: phase.en,

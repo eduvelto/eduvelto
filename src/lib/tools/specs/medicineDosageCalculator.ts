@@ -8,8 +8,24 @@
 // calculator's say-so.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const medicineDosageCalculatorSpec: GeneratedToolSpec = {
@@ -63,9 +79,9 @@ export const medicineDosageCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { weight: 20, dosePerKg: 15, dosesPerDay: 3 }, headline: '300 mg' },
   compute: (inputs) => {
-    const weight = Number(inputs.weight);
-    const dosePerKg = Number(inputs.dosePerKg);
-    const doses = Number(inputs.dosesPerDay);
+    const weight = num(inputs.weight);
+    const dosePerKg = num(inputs.dosePerKg);
+    const doses = num(inputs.dosesPerDay);
     if (!Number.isFinite(weight) || !Number.isFinite(dosePerKg) || !Number.isFinite(doses)) {
       return {
         ok: false,
@@ -114,8 +130,8 @@ export const medicineDosageCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'ওজন', en: 'Body weight' }, value: `${fmt(weight)} kg` },
       ],
       note: {
-        bn: 'এই হিসাব শুধু তথ্যের জন্য — ওষুধ সবসময় চিকিৎসকের প্রেসক্রিপশন অনুযায়ী খাবেন। ক্যালকুলেটরের কথায় কখনো ওষুধ খাবেন না, ডোজ বদলাবেন না।',
-        en: 'This is for reference only — always take medicine exactly as your doctor prescribed. Never take medicine, or change a dose, on a calculator’s say-so.',
+        bn: 'এই হিসাব শুধু তথ্যের জন্য — ওষুধ সবসময় চিকিৎসকের প্রেসক্রিপশন অনুযায়ী খাবেন। ক্যালকুলেটরের কথায় কখনো ওষুধ খাবেন না, ডোজ বদলাবেন না। সংখ্যা বসানোর সময় দশমিকের জায়গা প্রেসক্রিপশনের সঙ্গে মিলিয়ে নিন — দশমিক সরে গেলে হিসাব দশ গুণ বদলে যায়।',
+        en: 'This is for reference only — always take medicine exactly as your doctor prescribed. Never take medicine, or change a dose, on a calculator’s say-so. Check the decimal point against the prescription — a misplaced decimal changes the arithmetic tenfold.',
       },
       copyText: `Dose: ${fmt(perDose)} mg per dose, ${fmt(perDay)} mg per day (${fmt(weight)} kg × ${fmt(dosePerKg)} mg/kg, ${fmt(doses)} doses a day). Reference only — follow your doctor.`,
     };

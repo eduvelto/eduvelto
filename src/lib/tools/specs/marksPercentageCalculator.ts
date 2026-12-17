@@ -3,8 +3,24 @@
 // Percentage = obtained marks / total marks × 100.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const marksPercentageCalculatorSpec: GeneratedToolSpec = {
@@ -48,8 +64,8 @@ export const marksPercentageCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { obtainedMarks: 425, totalMarks: 500 }, headline: '85%' },
   compute: (inputs) => {
-    const obtained = Number(inputs.obtainedMarks);
-    const total = Number(inputs.totalMarks);
+    const obtained = num(inputs.obtainedMarks);
+    const total = num(inputs.totalMarks);
     if (!Number.isFinite(obtained) || !Number.isFinite(total)) {
       return {
         ok: false,

@@ -5,8 +5,24 @@
 // Pure arithmetic on the figures the user enters.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const netWorthCalculatorSpec: GeneratedToolSpec = {
@@ -52,8 +68,8 @@ export const netWorthCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { totalAssets: 2500000, totalLiabilities: 800000 }, headline: '৳1,700,000' },
   compute: (inputs) => {
-    const assets = Number(inputs.totalAssets);
-    const liabilities = Number(inputs.totalLiabilities);
+    const assets = num(inputs.totalAssets);
+    const liabilities = num(inputs.totalLiabilities);
     if (!Number.isFinite(assets) || !Number.isFinite(liabilities)) {
       return {
         ok: false,
@@ -82,7 +98,7 @@ export const netWorthCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মোট দায়', en: 'Total liabilities' }, value: `৳${fmt(liabilities)}` },
         {
           label: { bn: 'অবস্থা', en: 'Status' },
-          value: netWorth >= 0 ? 'ধনাত্মক / Positive' : 'ঋণাত্মক / Negative',
+          value: netWorth > 0 ? 'ধনাত্মক / Positive' : netWorth < 0 ? 'ঋণাত্মক / Negative' : 'শূন্য / Zero',
         },
       ],
       note: {

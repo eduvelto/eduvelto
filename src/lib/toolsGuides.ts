@@ -11120,7 +11120,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মোট সম্পদের ঘরে নগদ, সঞ্চয়, জমি-বাড়ি ও বিনিয়োগ মিলিয়ে লিখুন।`,
         `মোট দায়ের ঘরে ঋণ, বাকি কিস্তি ও ধার মিলিয়ে লিখুন।`,
         `ফলাফলে নিট সম্পদের পরিমাণ দেখুন।`,
-        `অবস্থা ধনাত্মক নাকি ঋণাত্মক তা মিলিয়ে নিন।`,
+        `অবস্থা ধনাত্মক, ঋণাত্মক নাকি শূন্য তা মিলিয়ে নিন — সম্পদ ও দায় সমান হলে নিট সম্পদ শূন্য।`,
       ],
       formula: `সূত্র: নিট সম্পদ = মোট সম্পদ − মোট দায়। ফল ধনাত্মক হলে আপনার যা আছে তা দায়ের চেয়ে বেশি; ঋণাত্মক হলে দায় সম্পদের চেয়ে বেশি। সম্পদের বাজারমূল্য বদলালে হিসাবও বদলে যায়।`,
       example: `উদাহরণ: মোট সম্পদ ২৫,০০,০০০ টাকা ও মোট দায় ৮,০০,০০০ টাকা হলে নিট সম্পদ = ২৫,০০,০০০ − ৮,০০,০০০ = ১৭,০০,০০০ টাকা, অর্থাৎ অবস্থা ধনাত্মক।`,
@@ -11138,7 +11138,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter total assets: cash, savings, land and property, and investments together.`,
         `Enter total liabilities: loans, unpaid instalments and borrowings together.`,
         `Read the net worth amount in the result.`,
-        `Check whether the status is positive or negative.`,
+        `Check whether the status is positive, negative or zero — equal assets and liabilities give a net worth of zero.`,
       ],
       formula: `Formula: net worth = total assets − total liabilities. A positive result means what you own is more than what you owe; a negative result means debts are larger than assets. If asset values change, the result changes too.`,
       example: `Example: with total assets of ৳2,500,000 and total liabilities of ৳800,000, net worth = 2,500,000 − 800,000 = ৳1,700,000, a positive position.`,
@@ -15276,7 +15276,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `এপলে সূত্রের অনুমান মূল ফলাফলে দেখুন।`,
         `পাশের টাইলে ব্রজিকি সূত্রের অনুমানও মিলিয়ে নিন।`,
       ],
-      formula: `এপলে সূত্র: 1RM = ওজন × (১ + রেপ ÷ ৩০)। ব্রজিকি সূত্র: 1RM = ওজন × ৩৬ ÷ (৩৭ − রেপ)। দুটি সূত্রই কাছাকাছি অনুমান দেয়; রেপ যত কম, অনুমান তত নির্ভরযোগ্য, তাই টুলটি ১–১২ রেপের মধ্যেই সীমাবদ্ধ।`,
+      formula: `এপলে সূত্র: 1RM = ওজন × (১ + রেপ ÷ ৩০)। ব্রজিকি সূত্র: 1RM = ওজন × ৩৬ ÷ (৩৭ − রেপ)। দুটি সূত্রই কাছাকাছি অনুমান দেয়; রেপ যত কম, অনুমান তত নির্ভরযোগ্য, তাই টুলটি ১–১২ রেপের মধ্যেই সীমাবদ্ধ। রেপ ১ হলে তোলা ওজনটাই সর্বোচ্চ, তাই ফল সেই ওজনই দেখায় — সূত্রের বাড়তি হিসাব যোগ হয় না।`,
       example: `উদাহরণ: ৬০ কেজি ওজনে ৮টি রেপ। এপলে অনুমান = ৬০ × (১ + ৮ ÷ ৩০) = ৬০ × ১.২৬৭ ≈ ৭৬ কেজি। ব্রজিকি অনুমান = ৬০ × ৩৬ ÷ (৩৭ − ৮) = ২১৬০ ÷ ২৯ ≈ ৭৪.৪৮ কেজি। দুটি অনুমান কাছাকাছি, প্রায় ৭৪–৭৬ কেজি।`,
       faq: [
         { q: `অনুমান ধরে কি সরাসরি সেই ওজন তুলব?`, a: `না। ওয়ার্ম আপ করুন, স্পটার রাখুন এবং ধীরে ধীরে ওজন বাড়ান — অনুমান পরীক্ষিত সর্বোচ্চ ওজন নয়।` },
@@ -15294,7 +15294,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the Epley estimate as the main result.`,
         `Compare it with the Brzycki estimate in the tile beside it.`,
       ],
-      formula: `Epley formula: 1RM = weight × (1 + reps ÷ 30). Brzycki formula: 1RM = weight × 36 ÷ (37 − reps). Both give similar estimates; the fewer the reps, the more reliable the estimate, so the tool accepts 1–12 reps only.`,
+      formula: `Epley formula: 1RM = weight × (1 + reps ÷ 30). Brzycki formula: 1RM = weight × 36 ÷ (37 − reps). Both give similar estimates; the fewer the reps, the more reliable the estimate, so the tool accepts 1–12 reps only. At 1 rep the weight lifted is itself the maximum, so the result is that weight, with no formula uplift added.`,
       example: `Example: 60 kg lifted for 8 reps. Epley estimate = 60 × (1 + 8 ÷ 30) = 60 × 1.267 ≈ 76 kg. Brzycki estimate = 60 × 36 ÷ (37 − 8) = 2160 ÷ 29 ≈ 74.48 kg. The two estimates are close, around 74–76 kg.`,
       faq: [
         { q: `Should I lift the estimated weight straight away?`, a: `No. Warm up, use a spotter and build up gradually — an estimate is not a tested maximum.` },
@@ -23179,7 +23179,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `মোবাইল বাজেট গাইড`,
       intro: `বাজেট বসালে এই টুল জানায় সেই বাজেটে কেমন র‍্যাম, স্টোরেজ, ক্যামেরা, ব্যাটারি ও ডিসপ্লে খোঁজা উচিত। এখানে কোনো ফোনের মডেল বা দাম দেওয়া হয় না, কারণ দাম প্রতিদিন বদলায় — কেনার আগে অফিসিয়াল ব্র্যান্ড স্টোরে আজকের দাম মিলিয়ে নিন।`,
       howTo: [
-        `বাজেট বসান, ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে।`,
+        `বাজেট পূর্ণ টাকায় বসান, ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে।`,
         `কোনটা বেশি জরুরি বাছুন — সবদিক মিলিয়ে, ব্যাটারি, ক্যামেরা বা গেমিং।`,
         `সেই বাজেটের শ্রেণি আর খোঁজার মতো স্পেসিফিকেশনগুলো পড়ুন।`,
         `অগ্রাধিকার অনুযায়ী পরামর্শটি দেখে দোকানে দাম ও ওয়ারেন্টি মিলিয়ে নিন।`,
@@ -23197,7 +23197,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Mobile Budget Guide`,
       intro: `Enter your budget to see what RAM, storage, camera, battery and display to look for at that level. No phone model or price is listed, because prices change daily — check today's price at an official brand store before buying.`,
       howTo: [
-        `Enter your budget, between 5,000 and 200,000 taka.`,
+        `Enter your budget in whole taka, between 5,000 and 200,000 taka.`,
         `Pick what matters most: balanced overall, battery, camera or gaming.`,
         `Read the tier for that budget and the specifications to look for.`,
         `Follow the priority tip, then confirm price and warranty at the store.`,

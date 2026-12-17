@@ -7,6 +7,15 @@
 // official brand store before buying.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth20B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
 }
@@ -133,8 +142,13 @@ export const mobileBudgetPickerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { budget: 20000, priority: 'general' }, headline: 'মিড-রেঞ্জ' },
   compute: (inputs) => {
-    const budget = Number(inputs.budget);
-    const priority = PRIORITY_NOTES[String(inputs.priority ?? '')];
+    const budget = num(inputs.budget);
+    // Own-key lookup only: 'constructor'/'__proto__' must not pass
+    // through the prototype chain as a fake priority (depth20B).
+    const priorityKey = typeof inputs.priority === 'string' ? inputs.priority : '';
+    const priority = Object.prototype.hasOwnProperty.call(PRIORITY_NOTES, priorityKey)
+      ? PRIORITY_NOTES[priorityKey]
+      : undefined;
     if (!Number.isFinite(budget) || !priority) {
       return {
         ok: false,
@@ -144,12 +158,14 @@ export const mobileBudgetPickerSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (budget < 5000 || budget > 200000) {
+    // Whole taka only: a fractional budget displayed rounded to the
+    // next tier boundary while classified in the tier below (depth20B).
+    if (budget < 5000 || budget > 200000 || !Number.isInteger(budget)) {
       return {
         ok: false,
         error: {
-          bn: 'বাজেট ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে হতে হবে।',
-          en: 'The budget must be between ৳5,000 and ৳200,000.',
+          bn: 'বাজেট ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে পূর্ণ টাকায় হতে হবে।',
+          en: 'The budget must be a whole number of taka between ৳5,000 and ৳200,000.',
         },
       };
     }
