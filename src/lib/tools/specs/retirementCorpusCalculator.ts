@@ -6,9 +6,24 @@
 // 1994) and the Trinity study (AAII Journal, 1998), tested on US
 // stock and bond data for a 30-year retirement.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber, toBanglaDigits } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const retirementCorpusCalculatorSpec: GeneratedToolSpec = {
@@ -53,8 +68,8 @@ export const retirementCorpusCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { annualExpenses: 600000, withdrawalRate: 4 }, headline: '৳15,000,000' },
   compute: (inputs) => {
-    const expenses = Number(inputs.annualExpenses);
-    const rate = Number(inputs.withdrawalRate);
+    const expenses = num(inputs.annualExpenses);
+    const rate = num(inputs.withdrawalRate);
     if (!Number.isFinite(expenses) || !Number.isFinite(rate)) {
       return {
         ok: false,
@@ -93,9 +108,11 @@ export const retirementCorpusCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'বার্ষিক খরচের গুণিতক', en: 'Multiple of yearly spending' }, value: `${fmt(multiple)}×` },
         { label: { bn: 'উত্তোলনের হার', en: 'Withdrawal rate' }, value: `${fmt(rate)}%` },
       ],
+      // Name the rate actually chosen — at 3% or 6% the note must
+      // not still talk about the 4% rule (depth21B).
       note: {
-        bn: '৪% নিয়ম একটি অভিজ্ঞতালব্ধ ধারণা, নিশ্চয়তা নয় — মূল্যস্ফীতি, কর ও বাজারের ওঠানামা হিসাবে ধরা হয়নি।',
-        en: 'The 4% rule is a rule of thumb, not a guarantee — inflation, tax and market swings are not counted here.',
+        bn: `${toBanglaDigits(fmt(rate))}% উত্তোলনের হার একটি অভিজ্ঞতালব্ধ ধারণা, নিশ্চয়তা নয় — মূল্যস্ফীতি, কর ও বাজারের ওঠানামা হিসাবে ধরা হয়নি।`,
+        en: `A ${fmt(rate)}% withdrawal rate is a rule of thumb, not a guarantee — inflation, tax and market swings are not counted here.`,
       },
       copyText: `Retirement corpus: ৳${fmt(corpus)} for ৳${fmt(expenses)}/year spending at a ${fmt(rate)}% withdrawal rate (${fmt(multiple)}× yearly spending).`,
     };

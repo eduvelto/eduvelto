@@ -4,9 +4,24 @@
 // and annual rise. Pure arithmetic on gross salary — tax, provident
 // fund and other deductions are not included.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber, toBanglaDigits } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const salaryIncrementCalculatorSpec: GeneratedToolSpec = {
@@ -49,8 +64,8 @@ export const salaryIncrementCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { oldSalary: 50000, percent: 10 }, headline: '৳55,000' },
   compute: (inputs) => {
-    const oldSalary = Number(inputs.oldSalary);
-    const percent = Number(inputs.percent);
+    const oldSalary = num(inputs.oldSalary);
+    const percent = num(inputs.percent);
     if (!Number.isFinite(oldSalary) || !Number.isFinite(percent)) {
       return {
         ok: false,
@@ -73,13 +88,16 @@ export const salaryIncrementCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'বৃদ্ধির হার −১০০%-এর বেশি হতে হবে — নাহলে বেতন শূন্য বা ঋণাত্মক হয়ে যায়।',
-          en: 'The increment must be above −100% — otherwise the salary becomes zero or negative.',
+          bn: 'বৃদ্ধির হার −১০০%-এর বেশি ও সর্বোচ্চ ১০০০% হতে হবে — নাহলে বেতন শূন্য বা ঋণাত্মক হয়ে যায়।',
+          en: 'The increment must be above −100% and at most 1000% — otherwise the salary becomes zero or negative.',
         },
       };
     }
     const newSalary = oldSalary * (1 + percent / 100);
     const monthlyRise = newSalary - oldSalary;
+    // A negative rate is a pay cut — label it a decrease, not an
+    // "increase" of a negative amount (depth21B).
+    const cut = percent < 0;
     if (!Number.isFinite(newSalary) || !Number.isFinite(newSalary * 12)) {
       return {
         ok: false,
@@ -94,15 +112,23 @@ export const salaryIncrementCalculatorSpec: GeneratedToolSpec = {
       headline: `৳${fmt(newSalary)}`,
       headlineLabel: { bn: 'নতুন মাসিক বেতন', en: 'New monthly salary' },
       tiles: [
-        { label: { bn: 'মাসিক বৃদ্ধি', en: 'Monthly increase' }, value: `৳${fmt(monthlyRise)}` },
-        { label: { bn: 'বার্ষিক বৃদ্ধি', en: 'Annual increase' }, value: `৳${fmt(monthlyRise * 12)}` },
+        {
+          label: cut ? { bn: 'মাসিক কমতি', en: 'Monthly decrease' } : { bn: 'মাসিক বৃদ্ধি', en: 'Monthly increase' },
+          value: `৳${fmt(cut ? -monthlyRise : monthlyRise)}`,
+        },
+        {
+          label: cut ? { bn: 'বার্ষিক কমতি', en: 'Annual decrease' } : { bn: 'বার্ষিক বৃদ্ধি', en: 'Annual increase' },
+          value: `৳${fmt(cut ? -monthlyRise * 12 : monthlyRise * 12)}`,
+        },
         { label: { bn: 'নতুন বার্ষিক বেতন', en: 'New annual salary' }, value: `৳${fmt(newSalary * 12)}` },
       ],
       note: {
-        bn: `নতুন বেতন = আগের বেতন × (১ + ${fmt(percent)} ÷ ১০০)। এটি মোট (গ্রস) বেতন — কর, প্রভিডেন্ট ফান্ড ও অন্যান্য কাটা এতে ধরা হয়নি।`,
+        bn: `নতুন বেতন = আগের বেতন × (১ + ${toBanglaDigits(fmt(percent))} ÷ ১০০)। এটি মোট (গ্রস) বেতন — কর, প্রভিডেন্ট ফান্ড ও অন্যান্য কাটা এতে ধরা হয়নি।`,
         en: `New salary = old salary × (1 + ${fmt(percent)} ÷ 100). This is gross salary — tax, provident fund and other deductions are not included.`,
       },
-      copyText: `Salary increment: ৳${fmt(oldSalary)} + ${fmt(percent)}% = ৳${fmt(newSalary)} per month (+৳${fmt(monthlyRise)})`,
+      copyText: cut
+        ? `Salary change: ৳${fmt(oldSalary)} ${fmt(percent)}% = ৳${fmt(newSalary)} per month (−৳${fmt(-monthlyRise)})`
+        : `Salary increment: ৳${fmt(oldSalary)} + ${fmt(percent)}% = ৳${fmt(newSalary)} per month (+৳${fmt(monthlyRise)})`,
     };
   },
 };

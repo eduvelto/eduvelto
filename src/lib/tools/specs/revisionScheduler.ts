@@ -10,13 +10,28 @@
 // 1-3-7-14-30 optimal; what the evidence supports is that spacing
 // beats cramming (Cepeda et al., 2006).
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits, parseLocalizedNumber, toBanglaDigits } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth21B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 const OFFSETS = [1, 3, 7, 14, 30];
 
-function addDays(dateStr: string, days: number): string {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const ms = Date.UTC(y, m - 1, d, 12, 0, 0) + days * 86400000;
-  return new Date(ms).toISOString().slice(0, 10);
+function addDays(year: number, month: number, day: number, days: number): string {
+  // Date.UTC maps years 0-99 to 1900-1999, so set the year
+  // explicitly; format manually so years past 9999 stay readable
+  // instead of an ISO slice like "+010000-01" (depth21B).
+  const date = new Date(Date.UTC(2000, month - 1, day, 12, 0, 0));
+  date.setUTCFullYear(year);
+  const shifted = new Date(date.getTime() + days * 86400000);
+  const y = String(shifted.getUTCFullYear()).padStart(4, '0');
+  const m = String(shifted.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(shifted.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 export const revisionSchedulerSpec: GeneratedToolSpec = {
@@ -57,8 +72,9 @@ export const revisionSchedulerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { startDate: '2026-12-03', topics: 5 }, headline: '2026-12-04' },
   compute: (inputs) => {
-    const raw = String(inputs.startDate ?? '');
-    const topics = Number(inputs.topics);
+    const raw =
+      typeof inputs.startDate === 'string' ? normalizeBanglaDigits(inputs.startDate.trim()) : '';
+    const topics = num(inputs.topics);
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
     if (!match) {
       return {
@@ -72,8 +88,8 @@ export const revisionSchedulerSpec: GeneratedToolSpec = {
     const year = Number(match[1]);
     const month = Number(match[2]);
     const day = Number(match[3]);
-    const noonMs = Date.UTC(year, month - 1, day, 12, 0, 0);
-    const check = new Date(noonMs);
+    const check = new Date(Date.UTC(2000, month - 1, day, 12, 0, 0));
+    check.setUTCFullYear(year);
     if (check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) {
       return {
         ok: false,
@@ -92,7 +108,7 @@ export const revisionSchedulerSpec: GeneratedToolSpec = {
         },
       };
     }
-    const dates = OFFSETS.map((off) => addDays(raw, off));
+    const dates = OFFSETS.map((off) => addDays(year, month, day, off));
     const ordinalsBn = ['১ম', '২য়', '৩য়', '৪র্থ', '৫ম'];
     const ordinalsEn = ['1st', '2nd', '3rd', '4th', '5th'];
     return {
@@ -101,7 +117,7 @@ export const revisionSchedulerSpec: GeneratedToolSpec = {
       headlineLabel: { bn: 'প্রথম রিভিশন', en: 'First review' },
       tiles: dates.map((date, i) => ({
         label: {
-          bn: `${ordinalsBn[i]} রিভিশন (${OFFSETS[i]} দিন পর)`,
+          bn: `${ordinalsBn[i]} রিভিশন (${toBanglaDigits(OFFSETS[i])} দিন পর)`,
           en: `Review ${ordinalsEn[i]} (after ${OFFSETS[i]} day${OFFSETS[i] === 1 ? '' : 's'})`,
         },
         value: date,
@@ -110,7 +126,7 @@ export const revisionSchedulerSpec: GeneratedToolSpec = {
         bn: 'প্রতিটি রিভিশনে নিজে মনে করার চেষ্টা করুন, তারপর নোট মিলিয়ে দেখুন। ১-৩-৭-১৪-৩০ ধারা একটি প্রচলিত নিয়ম — উপযুক্ত ব্যবধান বিষয় ও পরীক্ষার দূরত্বের ওপর নির্ভর করে।',
         en: 'At each review, try to recall the material yourself before checking your notes. The 1-3-7-14-30 ladder is a common convention — the ideal gap depends on the subject and how far away the exam is.',
       },
-      copyText: `Revision plan for ${topics} topics from ${raw}: reviews on ${dates.join(', ')}.`,
+      copyText: `Revision plan for ${topics} topic${topics === 1 ? '' : 's'} from ${raw}: reviews on ${dates.join(', ')}.`,
     };
   },
 };
