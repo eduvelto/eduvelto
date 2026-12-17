@@ -4,9 +4,25 @@
 // fee and the semester fee. All fees are user-entered; the admission fee
 // is counted once (first year only) in the yearly and 4-year totals.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals (or exponential form)
+  // so they never display as a fake 0 (depth22A).
+  const a = Math.abs(n);
+  if (n !== 0 && a < 1e-12) return n.toExponential(2);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const tuitionFeeCalculatorSpec: GeneratedToolSpec = {
@@ -64,10 +80,10 @@ export const tuitionFeeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { perCreditFee: 5000, credits: 12, admissionFee: 10000, semesterFee: 5000 }, headline: '৳75,000' },
   compute: (inputs) => {
-    const perCredit = Number(inputs.perCreditFee);
-    const credits = Number(inputs.credits);
-    const admission = Number(inputs.admissionFee);
-    const semester = Number(inputs.semesterFee);
+    const perCredit = num(inputs.perCreditFee);
+    const credits = num(inputs.credits);
+    const admission = num(inputs.admissionFee);
+    const semester = num(inputs.semesterFee);
     if (![perCredit, credits, admission, semester].every(Number.isFinite)
       || perCredit < 0 || credits < 0 || admission < 0 || semester < 0) {
       return {
@@ -82,7 +98,7 @@ export const tuitionFeeCalculatorSpec: GeneratedToolSpec = {
     const semesterTotal = recurring + admission;
     const perYear = recurring * 2 + admission;
     const fourYear = recurring * 8 + admission;
-    if (!Number.isFinite(semesterTotal) || !Number.isFinite(fourYear)) {
+    if (!Number.isFinite(semesterTotal) || !Number.isFinite(perYear) || !Number.isFinite(fourYear)) {
       return {
         ok: false,
         error: {

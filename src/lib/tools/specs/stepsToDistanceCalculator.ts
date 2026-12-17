@@ -4,9 +4,25 @@
 // female 0.413, average 0.414. Distance = steps × step length.
 // 1 mile = 1.60934 km.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals (or exponential form)
+  // so they never display as a fake 0 (depth22A).
+  const a = Math.abs(n);
+  if (n !== 0 && a < 1e-12) return n.toExponential(2);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const stepsToDistanceCalculatorSpec: GeneratedToolSpec = {
@@ -59,9 +75,9 @@ export const stepsToDistanceCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { steps: 10000, height: 170, sex: 'average' }, headline: '7.04 km' },
   compute: (inputs) => {
-    const steps = Number(inputs.steps);
-    const height = Number(inputs.height);
-    const sex = String(inputs.sex);
+    const steps = num(inputs.steps);
+    const height = num(inputs.height);
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : '';
     if (!Number.isFinite(steps) || !Number.isFinite(height)) {
       return {
         ok: false,
@@ -71,12 +87,12 @@ export const stepsToDistanceCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (steps < 0) {
+    if (steps < 0 || !Number.isInteger(steps)) {
       return {
         ok: false,
         error: {
-          bn: 'ধাপের সংখ্যা ০ বা তার বেশি হতে হবে।',
-          en: 'The step count must be 0 or more.',
+          bn: 'ধাপের সংখ্যা ০ বা তার বেশি পূর্ণ সংখ্যা হতে হবে।',
+          en: 'The step count must be a whole number, 0 or more.',
         },
       };
     }
@@ -102,7 +118,7 @@ export const stepsToDistanceCalculatorSpec: GeneratedToolSpec = {
     const stepLengthCm = height * factor;
     const km = (steps * stepLengthCm) / 100000;
     const miles = km / 1.60934;
-    if (!Number.isFinite(km)) {
+    if (!Number.isFinite(km) || (steps > 0 && km === 0)) {
       return {
         ok: false,
         error: {

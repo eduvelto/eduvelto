@@ -5,14 +5,36 @@
 // (4.4482216152605 N × 0.3048 m), 1 kgf·m = 9.80665 N·m,
 // 1 ozf·in = 1/192 lbf·ft = 0.0070615518142260435 N·m.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
 
-function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
 }
 
-/** Factors can be tiny (0.001) — show up to 6 decimals so they never round to 0. */
+function fmt(n: number): string {
+  // Tiny non-zero values keep enough decimals (or exponential form)
+  // so they never display as a fake 0 (depth22A).
+  const a = Math.abs(n);
+  if (n !== 0 && a < 1e-12) return n.toExponential(2);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+/** Factors can be tiny — keep enough decimals so they never round to 0 (depth22A). */
 function fmtFactor(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 6 });
+  const a = Math.abs(n);
+  if (n !== 0 && a < 1e-12) return n.toExponential(2);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 6;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const UNITS: Record<string, { factor: number; symbol: string }> = {
@@ -82,9 +104,13 @@ export const torqueConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { value: 100, from: 'N·m', to: 'lbf·ft' }, headline: '73.76' },
   compute: (inputs) => {
-    const value = Number(inputs.value);
-    const from = UNITS[String(inputs.from ?? 'N·m')];
-    const to = UNITS[String(inputs.to ?? 'lbf·ft')];
+    const value = num(inputs.value);
+    // Own keys only — prototype-chain values ('constructor', '__proto__')
+    // are not units and must be rejected, not looked up (depth22A).
+    const fromKey = typeof inputs.from === 'string' ? inputs.from : '';
+    const toKey = typeof inputs.to === 'string' ? inputs.to : '';
+    const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
+    const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {
       return {
         ok: false,
@@ -95,7 +121,7 @@ export const torqueConverterSpec: GeneratedToolSpec = {
       };
     }
     const result = (value * from.factor) / to.factor;
-    if (!Number.isFinite(result)) {
+    if (!Number.isFinite(result) || (value > 0 && result === 0)) {
       return {
         ok: false,
         error: {

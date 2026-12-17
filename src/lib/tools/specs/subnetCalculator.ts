@@ -4,13 +4,29 @@
 // broadcast address, subnet mask and usable hosts = 2^(32 − prefix) − 2.
 // The address is validated as 4 octets, each 0–255.
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits, parseLocalizedNumber, toBanglaDigits } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals (or exponential form)
+  // so they never display as a fake 0 (depth22A).
+  const a = Math.abs(n);
+  if (n !== 0 && a < 1e-12) return n.toExponential(2);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 function parseIp(text: string): number[] | null {
-  const parts = text.trim().split('.');
+  const parts = normalizeBanglaDigits(text).trim().split('.');
   if (parts.length !== 4) return null;
   const octets: number[] = [];
   for (const part of parts) {
@@ -72,8 +88,8 @@ export const subnetCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { ip: '192.168.1.10', prefix: 24 }, headline: '192.168.1.0' },
   compute: (inputs) => {
-    const octets = parseIp(String(inputs.ip ?? ''));
-    const prefix = Number(inputs.prefix);
+    const octets = typeof inputs.ip === 'string' ? parseIp(inputs.ip) : null;
+    const prefix = num(inputs.prefix);
     if (!octets) {
       return {
         ok: false,
@@ -110,10 +126,10 @@ export const subnetCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'ব্যবহারযোগ্য হোস্ট', en: 'Usable hosts' }, value: fmt(usableHosts) },
       ],
       note: {
-        bn: `/${prefix} নেটওয়ার্কে মোট ${fmt(Math.pow(2, hostBits))}টি ঠিকানা থাকে — নেটওয়ার্ক ও ব্রডকাস্ট ঠিকানা বাদ দিলে ব্যবহারযোগ্য থাকে ${fmt(usableHosts)}টি।`,
+        bn: `/${toBanglaDigits(prefix)} নেটওয়ার্কে মোট ${toBanglaDigits(fmt(Math.pow(2, hostBits)))}টি ঠিকানা থাকে — নেটওয়ার্ক ও ব্রডকাস্ট ঠিকানা বাদ দিলে ব্যবহারযোগ্য থাকে ${toBanglaDigits(fmt(usableHosts))}টি।`,
         en: `A /${prefix} network holds ${fmt(Math.pow(2, hostBits))} addresses in total — excluding the network and broadcast addresses leaves ${fmt(usableHosts)} usable.`,
       },
-      copyText: `${String(inputs.ip)}/${prefix}: network ${networkText}, broadcast ${broadcastText}, mask ${maskText}, ${fmt(usableHosts)} usable hosts`,
+      copyText: `${octets.join('.')}/${prefix}: network ${networkText}, broadcast ${broadcastText}, mask ${maskText}, ${fmt(usableHosts)} usable hosts`,
     };
   },
 };

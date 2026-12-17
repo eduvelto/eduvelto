@@ -4,9 +4,24 @@
 // 15% under the VAT and Supplementary Duty Act, 2012 (NBR); reduced rates
 // apply to some goods and services.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const vatCalculatorSpec: GeneratedToolSpec = {
@@ -59,8 +74,8 @@ export const vatCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { mode: 'add', amount: 1000, rate: 15 }, headline: '৳1,150' },
   compute: (inputs) => {
     const mode = String(inputs.mode ?? 'add');
-    const amount = Number(inputs.amount);
-    const rate = Number(inputs.rate);
+    const amount = num(inputs.amount);
+    const rate = num(inputs.rate);
     if (!Number.isFinite(amount) || !Number.isFinite(rate) || amount < 0 || rate < 0 || rate > 100 || (mode !== 'add' && mode !== 'remove')) {
       return {
         ok: false,

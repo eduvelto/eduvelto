@@ -4,9 +4,24 @@
 // size (MB) = bitrate (Mbps) × duration (seconds) ÷ 8 (8 bits per byte).
 // Assumes a constant bitrate that already includes audio.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22B).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return (n === 0 ? 0 : n).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const videoFileSizeCalculatorSpec: GeneratedToolSpec = {
@@ -48,8 +63,8 @@ export const videoFileSizeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { bitrate: 8, duration: 10 }, headline: '600 MB' },
   compute: (inputs) => {
-    const bitrate = Number(inputs.bitrate);
-    const durationMin = Number(inputs.duration);
+    const bitrate = num(inputs.bitrate);
+    const durationMin = num(inputs.duration);
     if (!Number.isFinite(bitrate) || !Number.isFinite(durationMin)) {
       return {
         ok: false,
