@@ -110,7 +110,7 @@ describe('depth21A blank / boolean / Bangla-digit inputs (all 8)', () => {
   });
   it('boolean is not 1 (and non-string text/select values are rejected)', () => {
     expect(presentationTimeCalculatorSpec.compute({ mode: 'words', words: true }).ok).toBe(false);
-    expect(presentationTimeCalculatorSpec.compute({ mode: ['words'], words: 650 }).ok).toBe(false);
+    expect(presentationTimeCalculatorSpec.compute({ mode: ['words'] as unknown as string, words: 650 }).ok).toBe(false);
     expect(presentationTimeCalculatorSpec.compute({ mode: true, words: 650 }).ok).toBe(false);
     expect(printCostCalculatorSpec.compute({
       pages: true, copies: 2, pricePerPage: 3, bindingPerCopy: 50,
@@ -136,7 +136,7 @@ describe('depth21A blank / boolean / Bangla-digit inputs (all 8)', () => {
       tenantName: 'A', landlordName: 'B', rentMonth: 'Dec', amount: true, receiptDate: '2026-12-03',
     }).ok).toBe(false);
     expect(rentReceiptGeneratorSpec.compute({
-      tenantName: ['A'], landlordName: 'B', rentMonth: 'Dec', amount: 12000, receiptDate: '2026-12-03',
+      tenantName: ['A'] as unknown as string, landlordName: 'B', rentMonth: 'Dec', amount: 12000, receiptDate: '2026-12-03',
     }).ok).toBe(false);
   });
   it('Bangla digits are accepted', () => {
