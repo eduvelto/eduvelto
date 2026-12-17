@@ -7,6 +7,15 @@
 // so this is information only, never a guarantee.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -67,11 +76,13 @@ export const bloodDonationEligibilityCheckerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { age: 25, weight: 60, sex: 'male', daysSince: 100 }, headline: 'Eligible' },
   compute: (inputs) => {
-    const age = Number(inputs.age);
-    const weight = Number(inputs.weight);
+    const age = num(inputs.age);
+    const weight = num(inputs.weight);
     const sex = String(inputs.sex ?? 'male');
-    const daysSince = Number(inputs.daysSince);
+    const daysSince = num(inputs.daysSince);
+    // Blank daysSince previously became 0 = "never donated" -> Eligible.
     if (![age, weight, daysSince].every((v) => Number.isFinite(v) && v >= 0)
+      || !Number.isInteger(age) || !Number.isInteger(daysSince)
       || age > 120 || weight > 500 || daysSince > 36500 || (sex !== 'male' && sex !== 'female')) {
       return {
         ok: false,

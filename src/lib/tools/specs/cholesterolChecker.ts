@@ -7,6 +7,15 @@
 // This is general information only, not a diagnosis.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth18B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -78,15 +87,27 @@ export const cholesterolCheckerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { total: 220, ldl: 140, hdl: 45 }, headline: 'সীমান্ত উচ্চ' },
   compute: (inputs) => {
-    const total = Number(inputs.total);
-    const ldl = Number(inputs.ldl);
-    const hdl = Number(inputs.hdl);
+    const total = num(inputs.total);
+    const ldl = num(inputs.ldl);
+    const hdl = num(inputs.hdl);
     if (![total, ldl, hdl].every((v) => Number.isFinite(v) && v > 0 && v <= 2000)) {
       return {
         ok: false,
         error: {
           bn: 'তিনটি মানই ঠিকভাবে বসান।',
           en: 'Enter all three values correctly.',
+        },
+      };
+    }
+    // Total cholesterol is made up of LDL + HDL + VLDL, so it cannot sit
+    // well below LDL + HDL — that combination previously headlined
+    // "Desirable" over a borderline-high LDL (5 mg/dL rounding allowed).
+    if (ldl + hdl > total + 5) {
+      return {
+        ok: false,
+        error: {
+          bn: 'মানগুলো মিলছে না — মোট কোলেস্টেরল সাধারণত এলডিএল ও এইচডিএলের যোগফলের চেয়ে কম হয় না। রিপোর্টের মান আবার দেখুন।',
+          en: 'The values do not add up — total cholesterol is normally at least LDL + HDL. Check the values on your report.',
         },
       };
     }

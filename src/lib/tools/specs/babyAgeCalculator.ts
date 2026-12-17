@@ -5,12 +5,15 @@
 // deterministic.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits } from '../banglaDigits';
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
-function parseDate(raw: string): { y: number; m: number; d: number } | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+function parseDate(raw: unknown): { y: number; m: number; d: number } | null {
+  if (typeof raw !== 'string') return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(normalizeBanglaDigits(raw.trim()));
   if (!match) return null;
   const y = Number(match[1]);
   const m = Number(match[2]);
@@ -57,8 +60,8 @@ export const babyAgeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { birthDate: '2025-06-15', asOfDate: '2026-12-03' }, headline: '1 বছর, 5 মাস, 18 দিন' },
   compute: (inputs) => {
-    const birth = parseDate(String(inputs.birthDate ?? ''));
-    const asOf = parseDate(String(inputs.asOfDate ?? ''));
+    const birth = parseDate(inputs.birthDate);
+    const asOf = parseDate(inputs.asOfDate);
     if (birth === null || asOf === null) {
       return {
         ok: false,
@@ -70,22 +73,40 @@ export const babyAgeCalculatorSpec: GeneratedToolSpec = {
     }
     const birthMs = Date.UTC(birth.y, birth.m - 1, birth.d);
     const asOfMs = Date.UTC(asOf.y, asOf.m - 1, asOf.d);
+    if (birth.y < 1900 || asOf.y > 2200) {
+      return {
+        ok: false,
+        error: {
+          bn: 'তারিখ বাস্তবসম্মত সীমার বাইরে — জন্মতারিখ ঠিক আছে কি না দেখুন।',
+          en: 'The dates are outside a realistic range — check the birth date.',
+        },
+      };
+    }
     if (asOfMs < birthMs) {
       return {
         ok: false,
         error: {
-          bn: '"কোন তারিখ পর্যন্ত" জন্মতারিখের পরে হতে হবে।',
-          en: 'The “as of” date must be after the birth date.',
+          bn: '"কোন তারিখ পর্যন্ত" জন্মতারিখের দিন বা তার পরে হতে হবে।',
+          en: 'The “as of” date must be on or after the birth date.',
         },
       };
     }
     let years = asOf.y - birth.y;
     let months = asOf.m - birth.m;
     let days = asOf.d - birth.d;
-    if (days < 0) {
+    // Borrow repeatedly: 31 Jan -> 1 Mar borrows February (28) and is
+    // still negative, so January (31) must be borrowed too — a single
+    // borrow headlined "-2 days" (depth18B).
+    let borrowY = asOf.y;
+    let borrowM = asOf.m;
+    while (days < 0) {
       months -= 1;
-      const prevMonthDays = new Date(Date.UTC(asOf.y, asOf.m - 1, 0)).getUTCDate();
-      days += prevMonthDays;
+      borrowM -= 1;
+      if (borrowM === 0) {
+        borrowM = 12;
+        borrowY -= 1;
+      }
+      days += new Date(Date.UTC(borrowY, borrowM, 0)).getUTCDate();
     }
     if (months < 0) {
       years -= 1;
