@@ -6,9 +6,23 @@
 // the result is shown in both °C and °F. Outside the formula's rated
 // range (above 10 °C, or wind below 4.8 km/h) it refuses honestly.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const windChillCalculatorSpec: GeneratedToolSpec = {
@@ -52,8 +66,8 @@ export const windChillCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { tempC: 0, windKmh: 20 }, headline: '-5.22°C' },
   compute: (inputs) => {
-    const tempC = Number(inputs.tempC);
-    const windKmh = Number(inputs.windKmh);
+    const tempC = num(inputs.tempC);
+    const windKmh = num(inputs.windKmh);
     if (!Number.isFinite(tempC) || !Number.isFinite(windKmh) || tempC < -50 || tempC > 50 || windKmh < 0 || windKmh > 300) {
       return {
         ok: false,
@@ -65,7 +79,10 @@ export const windChillCalculatorSpec: GeneratedToolSpec = {
     }
     const tempF = (tempC * 9) / 5 + 32;
     const windMph = windKmh / 1.609344;
-    if (tempF > 50) {
+    // Rated range in the units the user entered: 10 °C and
+    // 4.8 km/h exactly must be accepted — 4.8 km/h is 2.98 mph, so
+    // a "windMph < 3" test wrongly rejected the stated minimum.
+    if (tempC > 10) {
       return {
         ok: false,
         error: {
@@ -74,7 +91,7 @@ export const windChillCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (windMph < 3) {
+    if (windKmh < 4.8) {
       return {
         ok: false,
         error: {
@@ -86,6 +103,15 @@ export const windChillCalculatorSpec: GeneratedToolSpec = {
     const vPow = Math.pow(windMph, 0.16);
     const wcF = 35.74 + 0.6215 * tempF - 35.75 * vPow + 0.4275 * tempF * vPow;
     const wcC = ((wcF - 32) * 5) / 9;
+    if (!Number.isFinite(wcC) || !Number.isFinite(wcF)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'তাপমাত্রা ও বাতাসের গতিবেগ ঠিকভাবে বসান।',
+          en: 'Enter the temperature and wind speed correctly.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `${fmt(wcC)}°C`,
@@ -96,8 +122,8 @@ export const windChillCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'বাতাসের গতিবেগ', en: 'Wind speed' }, value: `${fmt(windKmh)} km/h` },
       ],
       note: {
-        bn: `বাতাসের কারণে ${fmt(tempC - wcC)}°সে বেশি ঠান্ডা অনুভূত হচ্ছে। সূত্র: NWS ২০০১ — 35.74 + 0.6215T − 35.75V^0.16 + 0.4275T·V^0.16 (T ফারেনহাইটে, V মাইল/ঘণ্টায়)।`,
-        en: `The wind makes it feel ${fmt(tempC - wcC)} °C colder than the air temperature. Formula: NWS 2001 — 35.74 + 0.6215T − 35.75V^0.16 + 0.4275T·V^0.16 (T in °F, V in mph).`,
+        bn: `বাতাসের কারণে ${fmt(tempC - wcC)}°সে বেশি ঠান্ডা অনুভূত হচ্ছে। সূত্র: NWS ২০০১ — 35.74 + 0.6215T − 35.75V^0.16 + 0.4275T·V^0.16 (T ফারেনহাইটে, V মাইল/ঘণ্টায়)। হিসাবটি খোলা ত্বকের অনুভূতির কাছাকাছি; ঢাকা শরীরে প্রভাব কম।`,
+        en: `The wind makes it feel ${fmt(tempC - wcC)} °C colder than the air temperature. Formula: NWS 2001 — 35.74 + 0.6215T − 35.75V^0.16 + 0.4275T·V^0.16 (T in °F, V in mph). This estimates exposed skin; covered skin feels less of it.`,
       },
       copyText: `Wind chill at ${fmt(tempC)}°C and ${fmt(windKmh)} km/h = ${fmt(wcC)}°C (${fmt(wcF)}°F)`,
     };

@@ -4,9 +4,23 @@
 // the review note reminds the learner to revise earlier words too,
 // because new words fade without revision.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth22C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth22C).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
@@ -33,7 +47,8 @@ export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
       key: 'words',
       kind: 'number',
       label: { bn: 'শিখতে চাওয়া শব্দের সংখ্যা', en: 'Words to learn' },
-      min: 0,
+      min: 1,
+      max: 10000000,
       step: 1,
       defaultValue: 300,
     },
@@ -41,15 +56,16 @@ export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
       key: 'days',
       kind: 'number',
       label: { bn: 'বাকি দিন', en: 'Days left' },
-      min: 0,
+      min: 1,
+      max: 36500,
       step: 1,
       defaultValue: 30,
     },
   ],
   example: { inputs: { words: 300, days: 30 }, headline: '10 শব্দ/দিন' },
   compute: (inputs) => {
-    const words = Number(inputs.words);
-    const days = Number(inputs.days);
+    const words = num(inputs.words);
+    const days = num(inputs.days);
     if (!Number.isFinite(words) || !Number.isFinite(days)) {
       return {
         ok: false,
@@ -59,21 +75,23 @@ export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (words <= 0) {
+    // Whole words and whole days only, with sane planning caps so a
+    // huge entry cannot print an unreadable figure (depth22C).
+    if (!Number.isInteger(words) || words <= 0 || words > 10000000) {
       return {
         ok: false,
         error: {
-          bn: 'শব্দের সংখ্যা ০-এর বেশি হতে হবে।',
-          en: 'The number of words must be greater than 0.',
+          bn: 'শব্দের সংখ্যা পুরো সংখ্যায় ১ থেকে ১,০০,০০,০০০-এর মধ্যে বসান।',
+          en: 'Enter the number of words as a whole number from 1 to 10,000,000.',
         },
       };
     }
-    if (days <= 0) {
+    if (!Number.isInteger(days) || days <= 0 || days > 36500) {
       return {
         ok: false,
         error: {
-          bn: 'বাকি দিন ০-এর বেশি হতে হবে — দিন ০ হলে প্রতিদিনের হিসাবের মানে হয় না।',
-          en: 'Days left must be greater than 0 — with 0 days the per-day figure is not defined.',
+          bn: 'বাকি দিন পুরো সংখ্যায় ১ থেকে ৩৬,৫০০-এর মধ্যে বসান — দিন ০ হলে প্রতিদিনের হিসাবের মানে হয় না।',
+          en: 'Enter the days left as a whole number from 1 to 36,500 — with 0 days the per-day figure is not defined.',
         },
       };
     }
@@ -98,8 +116,22 @@ export const vocabularyGoalCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'মোট দিন', en: 'Total days' }, value: fmt(days) },
       ],
       note: {
-        bn: 'নতুন শব্দ মনে রাখতে প্রতিদিন আগের দিনের শব্দগুলোও একবার ঝালিয়ে নিন — শুধু নতুন শব্দ শিখলেই পুরোনোগুলো ভুলে যাওয়ার ঝুঁকি থাকে।',
-        en: 'To remember new words, revise the previous day’s words each day too — learning only new words risks forgetting the older ones.',
+        // Below one word a day, say it the usable way round; a
+        // fractional daily figure rounds UP to finish on time.
+        bn: `${
+          perDay < 1
+            ? `অর্থাৎ প্রায় প্রতি ${fmt(days / words)} দিনে ১টি শব্দ। `
+            : Number.isInteger(perDay)
+              ? ''
+              : `পূর্ণ সংখ্যায় ধরলে প্রতিদিন ${fmt(Math.ceil(perDay))}টি করে শিখলে সময়মতো শেষ হবে। `
+        }নতুন শব্দ মনে রাখতে প্রতিদিন আগের দিনের শব্দগুলোও একবার ঝালিয়ে নিন — শুধু নতুন শব্দ শিখলেই পুরোনোগুলো ভুলে যাওয়ার ঝুঁকি থাকে।`,
+        en: `${
+          perDay < 1
+            ? `That is about 1 word every ${fmt(days / words)} days. `
+            : Number.isInteger(perDay)
+              ? ''
+              : `In whole words, learning ${fmt(Math.ceil(perDay))} a day finishes on time. `
+        }To remember new words, revise the previous day’s words each day too — learning only new words risks forgetting the older ones.`,
       },
       copyText: `Learn ${fmt(words)} words in ${fmt(days)} days = ${fmt(perDay)} words/day`,
     };
