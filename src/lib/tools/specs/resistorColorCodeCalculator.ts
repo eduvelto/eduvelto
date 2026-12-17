@@ -7,6 +7,15 @@
 // digit digit digit multiplier tolerance.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1 (depth23B). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 interface ColourInfo {
   key: string;
   bn: string;
@@ -142,7 +151,7 @@ export const resistorColorCodeCalculatorSpec: GeneratedToolSpec = {
     headline: '1 kΩ ±5%',
   },
   compute: (inputs) => {
-    const bands = Number(inputs.bands);
+    const bands = num(inputs.bands);
     const d1 = colour(String(inputs.digit1 ?? ''));
     const d2 = colour(String(inputs.digit2 ?? ''));
     const d3 = colour(String(inputs.digit3 ?? ''));
