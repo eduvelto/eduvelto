@@ -7,8 +7,7 @@
 // but not signable here (point to pdf-signer). A form with no
 // fillable fields (scanned/flat form, or an older XFA-style form)
 // gets a clear message, not a silent empty save.
-// 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
@@ -21,7 +20,10 @@ import {
   type PdfFormFieldInfo,
   type PdfFormInfo,
 } from '../../lib/tools/pdfFormFiller';
-import { downloadBlob, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, pdfOutputName } from '../../lib/tools/pdfSample';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { PdfOutputNameField } from './pdfSingleFileShared';
 import { latinSafeText } from '../../lib/tools/pdfPageOps';
 
 const resultStyle: CSSProperties = {
@@ -92,7 +94,7 @@ const TYPE_LABELS: Record<string, { bn: string; en: string }> = {
   unknown: { bn: 'অন্যান্য', en: 'Other' },
 };
 
-/** Small in-browser sample form: name, city, newsletter, colour. */
+/** Small sample form: name, city, newsletter, colour. */
 async function makeSampleForm(): Promise<File> {
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
   const doc = await PDFDocument.create();
@@ -121,6 +123,7 @@ async function makeSampleForm(): Promise<File> {
 function initialValues(info: PdfFormInfo): Record<string, FillValue> {
   const values: Record<string, FillValue> = {};
   for (const f of info.fields) {
+    if (f.readOnly) continue;
     if (f.type === 'text') values[f.name] = f.value ?? '';
     if (f.type === 'checkbox') values[f.name] = f.checked ?? false;
     if (f.type === 'radio' || f.type === 'dropdown' || f.type === 'optionList') {
@@ -150,6 +153,15 @@ export function PdfFormFillerTool() {
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [resultKind, setResultKind] = useState<'filled' | 'flattened' | null>(null);
   const [resultNotes, setResultNotes] = useState<string[]>([]);
+  const [outputName, setOutputName] = useState('');
+
+  function updateValue(name: string, value: FillValue): void {
+    setValues((v) => ({ ...v, [name]: value }));
+    setDone(null);
+    setResultBlob(null);
+    setResultKind(null);
+    setResultNotes([]);
+  }
 
   function clearResults(): void {
     setError(null);
@@ -186,7 +198,10 @@ export function PdfFormFillerTool() {
     if (!selected) return;
     clearResults();
     setFormInfo(null);
+    setValues({});
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -194,11 +209,28 @@ export function PdfFormFillerTool() {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
+      setOutputName(pdfOutputName(selected.name, 'filled'));
       await loadForm(selected);
     } catch {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
   }
+
+  const handleFilesRef = useRef(handleFiles);
+  handleFilesRef.current = handleFiles;
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (files && files.length > 0) {
+        e.preventDefault();
+        void handleFilesRef.current(files);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -207,6 +239,7 @@ export function PdfFormFillerTool() {
       const sample = await makeSampleForm();
       setFile(sample);
       setPageCount(1);
+      setOutputName(pdfOutputName(sample.name, 'filled'));
       await loadForm(sample);
       setDone(t({ bn: 'নমুনা ফর্ম তৈরি হয়েছে — ঘরগুলো পূরণ করে সংরক্ষণ করে দেখুন।', en: 'Sample form created — fill in the fields and try saving it.' }));
     } catch {
@@ -259,12 +292,12 @@ export function PdfFormFillerTool() {
       setResultNotes(notes);
       setDone(
         t({
-          bn: `${result.filledCount} ঘরে উত্তর লেখা হয়েছে — ${result.fieldCount} ঘরের মধ্যে। নিচে বিনামূল্যে ডাউনলোড করুন।`,
-          en: `${result.filledCount} of ${result.fieldCount} field(s) filled. Download it free below.`,
+          bn: `${result.filledCount} ঘরে উত্তর লেখা হয়েছে। আকার: ${formatFileSize(file.size)} → ${formatFileSize(result.blob.size)}। নিচে বিনামূল্যে ডাউনলোড করুন।`,
+          en: `${result.filledCount} field(s) filled. Size: ${formatFileSize(file.size)} → ${formatFileSize(result.blob.size)}. Download it free below.`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'ফর্মটি সংরক্ষণ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not save the form — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
       setBusyFlatten(false);
@@ -289,7 +322,7 @@ export function PdfFormFillerTool() {
               style={{ ...inputStyle, minHeight: 72, marginTop: 8, resize: 'vertical' }}
               value={(values[field.name] as string) ?? ''}
               disabled={field.readOnly}
-              onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))}
+              onChange={(e) => updateValue(field.name, e.target.value)}
               aria-label={field.name}
             />
           ) : (
@@ -298,7 +331,7 @@ export function PdfFormFillerTool() {
               type="text"
               value={(values[field.name] as string) ?? ''}
               disabled={field.readOnly}
-              onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))}
+              onChange={(e) => updateValue(field.name, e.target.value)}
               aria-label={field.name}
             />
           )
@@ -309,7 +342,7 @@ export function PdfFormFillerTool() {
               type="checkbox"
               checked={(values[field.name] as boolean) ?? false}
               disabled={field.readOnly}
-              onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.checked }))}
+              onChange={(e) => updateValue(field.name, e.target.checked)}
               style={{ accentColor: 'var(--tool-primary, #0a3d2c)', width: 18, height: 18 }}
             />
             {t({ bn: 'টিক দিন', en: 'Tick this box' })}
@@ -325,7 +358,7 @@ export function PdfFormFillerTool() {
                   value={option}
                   checked={(values[field.name] as string) === option}
                   disabled={field.readOnly}
-                  onChange={() => setValues((v) => ({ ...v, [field.name]: option }))}
+                  onChange={() => updateValue(field.name, option)}
                   style={{ accentColor: 'var(--tool-primary, #0a3d2c)' }}
                 />
                 {option}
@@ -335,7 +368,7 @@ export function PdfFormFillerTool() {
               type="button"
               style={{ minHeight: 36, marginTop: 4, padding: '0 12px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }}
               disabled={field.readOnly || (values[field.name] as string) === ''}
-              onClick={() => setValues((v) => ({ ...v, [field.name]: '' }))}
+              onClick={() => updateValue(field.name, '')}
             >
               {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
             </button>
@@ -346,7 +379,7 @@ export function PdfFormFillerTool() {
             style={{ ...inputStyle, marginTop: 8 }}
             value={(values[field.name] as string) ?? ''}
             disabled={field.readOnly}
-            onChange={(e) => setValues((v) => ({ ...v, [field.name]: e.target.value }))}
+            onChange={(e) => updateValue(field.name, e.target.value)}
             aria-label={field.name}
           >
             <option value="">{t({ bn: '— বাছুন —', en: '— Choose —' })}</option>
@@ -431,7 +464,8 @@ export function PdfFormFillerTool() {
         }
         options={
           <>
-            <p style={{ margin: '0 0 10px', fontSize: 15, lineHeight: 1.7 }}>
+            {file ? <PdfOutputNameField id="pdf-form-out" value={outputName} onChange={setOutputName} /> : null}
+            <p style={{ margin: '10px 0', fontSize: 15, lineHeight: 1.7 }}>
               {t({
                 bn: 'বামে ফর্মের প্রতিটি ঘর দেখা যাবে — নাম অনুযায়ী উত্তর লিখুন। দুইভাবে সংরক্ষণ করা যায়:',
                 en: 'Every field of the form appears on the left — write your answers by name. There are two ways to save:',
@@ -472,7 +506,10 @@ export function PdfFormFillerTool() {
               lang={lang}
               onFreeDownload={() =>
                 downloadBlob(
-                  pdfOutputName(file.name, resultKind === 'flattened' ? 'flattened' : 'filled'),
+                  sanitizePdfFileName(
+                    outputName,
+                    pdfOutputName(file.name, resultKind === 'flattened' ? 'flattened' : 'filled'),
+                  ),
                   resultBlob,
                 )
               }

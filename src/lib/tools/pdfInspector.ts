@@ -11,7 +11,7 @@
 // ignoreEncryption so most protected files still report their
 // structure) + pdf.js (image count via per-page operator lists;
 // pdf-lib alone cannot enumerate images reliably). Font names are shown as embedded (subset-prefixed,
-// e.g. ABCDEF+Calibri). 100% in-browser; nothing is uploaded.
+// e.g. ABCDEF+Calibri).
 //
 // Honest limits (surfaced in the UI): no fonts at all almost
 // certainly means a scan; encrypted files report "encrypted" and
@@ -41,6 +41,11 @@ export interface PdfInspectorResult {
   fonts: string[];
   /** Embedded images found across all pages (operator-list count). */
   imageCount: number;
+  /** False when image counting was skipped (encrypted / over the page
+   *  cap / unreadable) — imageCount is then not a real zero. */
+  imagesCounted: boolean;
+  /** False for encrypted files — fonts is then not a real empty list. */
+  fontsCounted: boolean;
   formFieldCount: number;
   encrypted: boolean;
   metadata: PdfMetadata;
@@ -143,7 +148,11 @@ export async function inspectPdf(
   const pageCount = doc.getPageCount();
   const sizeGroups = new Map<string, PdfPageSizeGroup>();
   for (const page of doc.getPages()) {
-    const { width, height } = page.getSize();
+    const size = page.getSize();
+    const rotation = page.getRotation().angle;
+    const swapped = rotation === 90 || rotation === 270;
+    const width = swapped ? size.height : size.width;
+    const height = swapped ? size.width : size.height;
     const wMm = Math.round(ptToMm(width));
     const hMm = Math.round(ptToMm(height));
     const key = `${wMm}x${hMm}`;
@@ -216,6 +225,7 @@ export async function inspectPdf(
   // long documents — the structure above is the core report).
   // Fonts come from the pdf-lib walk above, not from pdf.js.
   let imageCount = 0;
+  let imagesCounted = false;
   if (!encrypted && pageCount <= PDF_INSPECTOR_MAX_PAGES) {
     const pdfjs = await loadPdfJs();
     const standardFontDataUrl = options?.standardFontDataUrl ?? defaultStandardFontDataUrl();
@@ -223,6 +233,7 @@ export async function inspectPdf(
       const pdfDoc: PdfDocumentProxy = await pdfjs
         .getDocument({ data: bytes, standardFontDataUrl })
         .promise;
+      imagesCounted = true;
       const { OPS } = pdfjs;
       const paintImage = OPS.paintImageXObject;
       const paintImageRepeat = OPS.paintImageXObjectRepeat;
@@ -244,6 +255,8 @@ export async function inspectPdf(
     } catch {
       // pdf.js could not read the file (e.g. a damaged stream that
       // pdf-lib tolerated) — the pdf-lib structure above stands.
+      imagesCounted = false;
+      imageCount = 0;
     }
   }
 
@@ -255,6 +268,8 @@ export async function inspectPdf(
     pageSizes: [...sizeGroups.values()],
     fonts: [...fontNames].sort(),
     imageCount,
+    imagesCounted,
+    fontsCounted: !encrypted,
     formFieldCount,
     encrypted,
     metadata,

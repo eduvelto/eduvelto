@@ -3,9 +3,8 @@
 // Engine: extractPdfImages() in src/lib/tools/pdfImageExtractor.ts
 // (pdf-lib XObject walk; JPEG byte-for-byte, JP2 as-is, Flate unpacked
 // to PNG). Fax-style scans, CMYK/indexed images and tiny icons are
-// skipped and counted, never silently dropped. 100% in-browser;
-// nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+// skipped and counted, never silently dropped.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import JSZip from 'jszip';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle, shortInputStyle, labelStyle } from './toolUi';
@@ -17,7 +16,9 @@ import {
   PDF_IMAGE_EXTRACTOR_DEFAULT_MIN_SIZE,
   type ExtractedImage,
 } from '../../lib/tools/pdfImageExtractor';
-import { downloadBlob, pdfStem } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, pdfStem } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -42,7 +43,7 @@ const thumbStyle: CSSProperties = {
   flexWrap: 'wrap',
 };
 
-/** Paint a solid-colour PNG in the browser (for the sample PDF). */
+/** Paint a solid-colour PNG (for the sample PDF). */
 function paintPng(width: number, height: number, colour: string): Promise<Uint8Array> {
   return new Promise<Uint8Array>((resolve, reject) => {
     const canvas = document.createElement('canvas');
@@ -93,7 +94,8 @@ export function PdfImageExtractorTool() {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
-  const [minSize, setMinSize] = useState<number>(PDF_IMAGE_EXTRACTOR_DEFAULT_MIN_SIZE);
+  const [minSizeText, setMinSizeText] = useState(String(PDF_IMAGE_EXTRACTOR_DEFAULT_MIN_SIZE));
+  const minSize = parseLocalizedNumber(minSizeText);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
@@ -122,6 +124,8 @@ export function PdfImageExtractorTool() {
     if (!selected) return;
     clearResults();
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -130,9 +134,25 @@ export function PdfImageExtractorTool() {
       setFile(selected);
       setPageCount(pages);
     } catch {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
   }
+
+  const handleFilesRef = useRef(handleFiles);
+  handleFilesRef.current = handleFiles;
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (files && files.length > 0) {
+        e.preventDefault();
+        void handleFilesRef.current(files);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -155,6 +175,10 @@ export function PdfImageExtractorTool() {
   async function handleExtract(): Promise<void> {
     if (!file) return;
     clearResults();
+    if (minSize === null || !Number.isInteger(minSize) || minSize < 0 || minSize > 10000) {
+      setError(t({ bn: 'ছোট ছবি বাদ দেওয়ার মাপ ০ থেকে ১০০০০-এর মধ্যে পুরো সংখ্যায় লিখুন (বাংলা সংখ্যাও চলবে)।', en: 'Write the minimum size as a whole number between 0 and 10000 (Bangla digits work too).' }));
+      return;
+    }
     setBusy(true);
     try {
       const result = await extractPdfImages(file, { minSize });
@@ -183,7 +207,7 @@ export function PdfImageExtractorTool() {
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'ছবি বের করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not extract images — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -196,7 +220,7 @@ export function PdfImageExtractorTool() {
       const zip = new JSZip();
       images.forEach((img) => zip.file(img.name, img.bytes));
       const blob = await zip.generateAsync({ type: 'blob' });
-      downloadBlob(`${pdfStem(file.name)}-images.zip`, blob);
+      downloadBlob(`${pdfStem(file.name).replace(/[\\/:*?"<>|]/g, '_').slice(0, 80)}-images.zip`, blob);
     } finally {
       setZipping(false);
     }
@@ -247,11 +271,10 @@ export function PdfImageExtractorTool() {
             <input
               id="pdf-img-min"
               style={shortInputStyle}
-              type="number"
-              min={0}
-              max={10000}
-              value={minSize}
-              onChange={(e) => setMinSize(Math.max(0, Math.min(10000, Number(e.target.value) || 0)))}
+              type="text"
+              inputMode="numeric"
+              value={minSizeText}
+              onChange={(e) => { setMinSizeText(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>{t({ bn: 'ডিফল্ট ৩২ — ছোট আইকন, বুলেট ও লাইন বাদ যায়। ০ দিলে সবকিছু থাকবে।', en: 'Default 32 — tiny icons, bullets and lines are dropped. Use 0 to keep everything.' })}</p>
           </div>
@@ -273,13 +296,13 @@ export function PdfImageExtractorTool() {
               <div style={{ marginTop: 8 }}>
                 {images.map((img, i) => (
                   <div key={img.name} style={thumbStyle}>
-                    {previewUrls[i] ? (
+                    {previewUrls[i] && img.format !== 'jp2' ? (
                       <img src={previewUrls[i]} alt={img.name} style={{ maxWidth: 120, maxHeight: 90, borderRadius: 8, border: '1px solid var(--line)' }} />
                     ) : null}
                     <div style={{ flex: 1, minWidth: 160 }}>
                       <div style={{ fontWeight: 700 }}>{img.name}</div>
                       <div style={{ fontSize: 13, color: 'var(--muted)' }}>
-                        {t({ bn: `পাতা ${img.page} — ${img.width} × ${img.height} পিক্সেল`, en: `Page ${img.page} — ${img.width} × ${img.height} px` })}
+                        {t({ bn: `পাতা ${img.page} — ${img.width} × ${img.height} পিক্সেল — ${formatFileSize(img.size)}`, en: `Page ${img.page} — ${img.width} × ${img.height} px — ${formatFileSize(img.size)}` })}
                       </div>
                     </div>
                     <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--tool-primary, #0a3d2c)', cursor: 'pointer', fontWeight: 600 }} onClick={() => downloadBlob(img.name, img.bytes)}>

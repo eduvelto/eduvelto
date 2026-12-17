@@ -18,7 +18,7 @@
 // pdf-redactor, which rasterises the page instead.
 //
 // Pure functions apart from the lazy pdf-lib import in
-// applyEditorItemsToPdf. No network, no storage, no uploads.
+// applyEditorItemsToPdf.
 
 import { latinSafeText } from './pdfPageOps';
 
@@ -348,6 +348,12 @@ export async function applyEditorItemsToPdf(
     throw new Error('Could not read this file as a PDF — it may be corrupt or password-protected');
   }
   const pageCount = doc.getPageCount();
+  for (const key of Object.keys(items)) {
+    const n = Number(key);
+    if ((items[n]?.length ?? 0) > 0 && (!Number.isInteger(n) || n < 1 || n > pageCount)) {
+      throw new Error(`Page ${key} does not exist — this PDF has ${pageCount} page(s)`);
+    }
+  }
   const total = countItems(items);
   if (total === 0) {
     const bytes = await doc.save();
@@ -369,6 +375,12 @@ export async function applyEditorItemsToPdf(
     const page = doc.getPage(pageNumber - 1);
     for (const item of items[pageNumber] ?? []) {
       if (item.kind === 'text') {
+        if (!item.text.trim()) {
+          throw new Error('A text item is empty — write something or remove it');
+        }
+        if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || !Number.isFinite(item.size)) {
+          throw new Error('A text item has an invalid position or size');
+        }
         if (!regularFont) regularFont = await doc.embedFont(StandardFonts.Helvetica);
         if (!boldFont) boldFont = await doc.embedFont(StandardFonts.HelveticaBold);
         const safe = latinSafeText(item.text);
@@ -384,6 +396,26 @@ export async function applyEditorItemsToPdf(
           color: rgb(c.r, c.g, c.b),
         });
       } else if (item.kind === 'rect' || item.kind === 'highlight') {
+        if (
+          !Number.isFinite(item.x) ||
+          !Number.isFinite(item.y) ||
+          !Number.isFinite(item.width) ||
+          !Number.isFinite(item.height) ||
+          item.width <= 0 ||
+          item.height <= 0
+        ) {
+          throw new Error('A box item must have a positive width and height');
+        }
+        if (!Number.isFinite(item.opacity) || item.opacity < 0 || item.opacity > 1) {
+          throw new Error('Box opacity must be between 0 and 1');
+        }
+        if (
+          !Number.isFinite(item.lineWidth) ||
+          item.lineWidth < 0 ||
+          (item.kind === 'rect' && item.lineWidth <= 0)
+        ) {
+          throw new Error('Box line width must be more than 0');
+        }
         const c = hexToRgb(item.color);
         const isHighlight = item.kind === 'highlight';
         page.drawRectangle({
@@ -397,6 +429,15 @@ export async function applyEditorItemsToPdf(
           opacity: item.opacity,
         });
       } else if (item.kind === 'freehand') {
+        if (
+          item.points.length < 2 ||
+          item.points.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y))
+        ) {
+          throw new Error('A freehand line needs at least two points');
+        }
+        if (!Number.isFinite(item.lineWidth) || item.lineWidth <= 0) {
+          throw new Error('Freehand line width must be more than 0');
+        }
         const c = hexToRgb(item.color);
         const pts = item.points;
         for (let i = 1; i < pts.length; i++) {
@@ -409,9 +450,27 @@ export async function applyEditorItemsToPdf(
           });
         }
       } else if (item.kind === 'image') {
+        if (
+          !Number.isFinite(item.x) ||
+          !Number.isFinite(item.y) ||
+          !Number.isFinite(item.width) ||
+          !Number.isFinite(item.height) ||
+          item.width <= 0 ||
+          item.height <= 0
+        ) {
+          throw new Error('A picture item must have a positive width and height');
+        }
+        if (!item.dataUrl.startsWith(`data:${item.mime};`)) {
+          throw new Error('That picture could not be read — choose a PNG or JPG file');
+        }
         const bytes = dataUrlToBytes(item.dataUrl);
-        const embedded =
-          item.mime === 'image/png' ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+        let embedded: Awaited<ReturnType<typeof doc.embedPng>>;
+        try {
+          embedded =
+            item.mime === 'image/png' ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
+        } catch {
+          throw new Error('That picture could not be read — choose a PNG or JPG file');
+        }
         page.drawImage(embedded, {
           x: item.x,
           y: item.y,

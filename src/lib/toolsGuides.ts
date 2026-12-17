@@ -13484,7 +13484,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `সংস্করণ, পাতার আকার, ফন্ট ও ছবির তথ্য দেখুন।`,
         `সুরক্ষা ও লুকানো তথ্যের অংশটিও মিলিয়ে নিন।`,
       ],
-      formula: `নিয়ম: পাতার আকার পয়েন্ট থেকে মিলিমিটারে বদলানো হয়, মিমি = পয়েন্ট × 25.4 ÷ 72। আকার A4 বা Letter-এর মতো পরিচিত মাপের ১ মিমির মধ্যে হলে সেই নাম দেখায়। একই আকারের পাতা একসঙ্গে গোনা হয়।`,
+      formula: `নিয়ম: পাতার আকার পয়েন্ট থেকে মিলিমিটারে বদলানো হয়, মিমি = পয়েন্ট × 25.4 ÷ 72। আকার A4 বা Letter-এর মতো পরিচিত মাপের ১ মিমির মধ্যে হলে সেই নাম দেখায়। একই আকারের পাতা একসঙ্গে গোনা হয়; ঘোরানো পাতা যেমন দেখা যায় সেই মাপে আসে। ১০০ পাতার বেশি হলে ছবি গোনা হয় না — ফলাফলে তা জানানো হয়।`,
       example: `উদাহরণ: একটি পাতা 595.28 × 841.89 পয়েন্ট হলে মিলিমিটারে 595.28 × 25.4 ÷ 72 = 210 এবং 841.89 × 25.4 ÷ 72 = 297। তাই টুলটি আকার দেখায় 210 × 297 মিমি, নাম A4।`,
       faq: [
         { q: `ফন্টের তালিকা খালি কেন?`, a: `কোনো ফন্ট না থাকলে ফাইলটি প্রায় নিশ্চিতভাবেই স্ক্যান করা। স্ক্যানে লেখা ছবি হিসেবে থাকে।` },
@@ -13502,7 +13502,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the version, page sizes, fonts and images.`,
         `Check the encryption and hidden-details part too.`,
       ],
-      formula: `Rule: page sizes are converted from points to millimetres, mm = points × 25.4 ÷ 72. A size within 1 mm of a known size such as A4 or Letter is shown with that name. Pages of the same size are grouped.`,
+      formula: `Rule: page sizes are converted from points to millimetres, mm = points × 25.4 ÷ 72. A size within 1 mm of a known size such as A4 or Letter is shown with that name. Pages of the same size are grouped, and a rotated page is shown at its displayed size. Past 100 pages images are not counted, and the result says so.`,
       example: `Example: a page of 595.28 × 841.89 points is 595.28 × 25.4 ÷ 72 = 210 mm by 841.89 × 25.4 ÷ 72 = 297 mm. So the tool shows the size as 210 × 297 mm and names it A4.`,
       faq: [
         { q: `Why is the font list empty?`, a: `No fonts at all almost certainly means a scanned file, where the text is stored as a picture.` },
@@ -16597,7 +16597,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ঘর পরে আবার বদলাতে চাইলে পূরণ করা অবস্থায় সংরক্ষণ করুন।`,
         `উত্তর স্থায়ী করতে ফ্ল্যাটেন করে সংরক্ষণ করুন — এটি একমুখী, মূল ফর্মটি রেখে দিন।`,
       ],
-      formula: `নিয়ম: ফ্ল্যাটেন করলে উত্তর পাতার ভেতরে বসে যায় এবং ঘরগুলো মুছে যায় — পরে আর বদলানো যায় না। লেখা সাধারণ ফন্টে বসে বলে শুধু ইংরেজি অক্ষর চলে; বাংলা অক্ষর ? হয়ে যাবে।`,
+      formula: `নিয়ম: ফ্ল্যাটেন করলে উত্তর পাতার ভেতরে বসে যায় এবং ঘরগুলো মুছে যায় — পরে আর বদলানো যায় না। লেখা সাধারণ ফন্টে বসে বলে শুধু ইংরেজি অক্ষর চলে; বাংলা অক্ষর ? হয়ে যাবে। শুধু-পড়ার ঘর বদলানো যায় না, আর কোনো ঘরে সর্বোচ্চ অক্ষর বাঁধা থাকলে তার বেশি লেখা যাবে না।`,
       example: `উদাহরণ: একটি ভর্তি ফর্মে নাম ও জেলার ঘর পূরণ করে একটি টিক দিয়ে ফ্ল্যাটেন করলে ডাউনলোড হবে admission-flattened.pdf, যেখানে উত্তরগুলো ছাপানো লেখার মতো দেখাবে এবং কেউ ঘর বদলাতে পারবে না।`,
       faq: [
         { q: `কোনো ঘর না পেলে কী হবে?`, a: `স্ক্যান করা বা পুরনো ধরনের ফর্মে পূরণযোগ্য ঘর থাকে না — টুলটি স্পষ্টভাবে জানিয়ে দেবে।` },
@@ -16615,7 +16615,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Save filled if the fields may need changing again later.`,
         `Save flattened to make answers permanent — this is one-way, so keep the original form.`,
       ],
-      formula: `Rule: flattening bakes the answers into the page and removes the fields — they cannot be changed afterwards. Filled text uses a plain standard font, so only English letters work; Bangla characters become ?.`,
+      formula: `Rule: flattening bakes the answers into the page and removes the fields — they cannot be changed afterwards. Filled text uses a plain standard font, so only English letters work; Bangla characters become ?. Read-only fields cannot be changed, and a field with a character limit refuses longer answers.`,
       example: `Example: fill the name and district fields on an admission form, tick one box, and save flattened — the download is admission-flattened.pdf, where the answers look like printed text and nobody can change the fields.`,
       faq: [
         { q: `What if no fields are found?`, a: `Scanned or older-style forms have no fillable fields — the tool tells you plainly.` },
@@ -16673,7 +16673,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `নম্বরের অবস্থান ও লেখার আকার (৬–২৪ পয়েন্ট) বাছুন।`,
         `নম্বর বসান — প্রতিটি ফাইল -bates নামে ডাউনলোড হবে, সঙ্গে কোন ফাইলে কোন নম্বর গেল তার হিসাব পাবেন।`,
       ],
-      formula: `নিয়ম: নম্বর = উপসর্গ + শূন্য দিয়ে ভরা সংখ্যা + প্রত্যয়। অঙ্কের সংখ্যা ১ থেকে ১২ পর্যন্ত হতে পারে; শুরুতে ৬ থাকে। উপসর্গ বা প্রত্যয় শুধু ইংরেজি অক্ষরে বসে — বাংলা অক্ষর ? হয়ে যাবে।`,
+      formula: `নিয়ম: নম্বর = উপসর্গ + শূন্য দিয়ে ভরা সংখ্যা + প্রত্যয়। অঙ্কের সংখ্যা ১ থেকে ১২ পর্যন্ত হতে পারে; শুরুতে ৬ থাকে। উপসর্গ বা প্রত্যয় শুধু ইংরেজি অক্ষরে বসে — বাংলা অক্ষর ? হয়ে যাবে। নম্বরটি পাতায় না ধরলে টুলটি থামিয়ে জানিয়ে দেয়, অদৃশ্যভাবে ছাপে না।`,
       example: `উদাহরণ: উপসর্গ SMITH, অঙ্ক ৬, শুরুর নম্বর ১ হলে প্রথম ফাইলের ১২০ পাতায় বসবে SMITH000001 থেকে SMITH000120। পরের ফাইল শুরু হবে SMITH000121 থেকে, কোনো নম্বর বাদ বা পুনরাবৃত্তি ছাড়াই।`,
       faq: [
         { q: `একটিমাত্র ফাইলে কি চলবে?`, a: `হ্যাঁ — একটি ফাইলের পাতাগুলোতেও ধারাবাহিক নম্বর বসে।` },
@@ -16691,7 +16691,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose the stamp position and text size (6–24 pt).`,
         `Stamp the numbers — each file downloads with -bates in its name, with a log of which numbers went on which file.`,
       ],
-      formula: `Rule: a number is prefix + zero-padded count + suffix. Digits can be 1 to 12; the default is 6. Prefix and suffix are stamped in English letters only — Bangla characters become ?.`,
+      formula: `Rule: a number is prefix + zero-padded count + suffix. Digits can be 1 to 12; the default is 6. Prefix and suffix are stamped in English letters only — Bangla characters become ?. If a stamp would not fit on the page, the tool stops and says so instead of printing it invisibly.`,
       example: `Example: with prefix SMITH, 6 digits and first number 1, a first file of 120 pages gets SMITH000001 to SMITH000120. The next file starts at SMITH000121, with no number skipped or repeated.`,
       faq: [
         { q: `Does it work on a single file?`, a: `Yes — pages of one file also get sequential numbers.` },

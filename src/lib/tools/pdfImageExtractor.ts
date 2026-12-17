@@ -27,8 +27,7 @@
 //
 // Vector charts/logos are NOT images and are not extracted. An
 // extracted image may show more around the edges than the page did
-// (page crops/masks do not apply). 100% in-browser; nothing is
-// uploaded.
+// (page crops/masks do not apply).
 
 import type { PDFDict as PDFDictType } from 'pdf-lib';
 import { defaultPdfDomDeps, type PdfCanvas, type PdfDomDeps } from './pdfToJpg';
@@ -275,8 +274,8 @@ export async function extractPdfImages(
     throw new Error('extractPdfImages needs a non-empty PDF file');
   }
   const minSize = options.minSize ?? PDF_IMAGE_EXTRACTOR_DEFAULT_MIN_SIZE;
-  if (!Number.isFinite(minSize) || minSize < 0) {
-    throw new Error('Minimum image size must be 0 or more');
+  if (!Number.isInteger(minSize) || minSize < 0 || minSize > 10000) {
+    throw new Error('Minimum image size must be a whole number between 0 and 10000');
   }
   const deps = options.deps ?? defaultPdfDomDeps();
   const pdfLib = await import('pdf-lib');
@@ -353,6 +352,10 @@ export async function extractPdfImages(
         }
         const width = widthObj.asNumber();
         const height = heightObj.asNumber();
+        if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
+          skippedUnsupported += 1;
+          continue;
+        }
         if (width < minSize || height < minSize) {
           skippedSmall += 1;
           continue;
@@ -361,7 +364,7 @@ export async function extractPdfImages(
         const filters = filterNames(pdfLib, dict);
         const raw = obj.getContents();
 
-        if (filters.includes('/DCTDecode')) {
+        if (filters.length === 1 && filters[0] === '/DCTDecode') {
           const bytes = new Blob([raw as BlobPart], { type: 'image/jpeg' });
           images.push({
             index: images.length + 1,
@@ -375,7 +378,7 @@ export async function extractPdfImages(
           });
           continue;
         }
-        if (filters.includes('/JPXDecode')) {
+        if (filters.length === 1 && filters[0] === '/JPXDecode') {
           const bytes = new Blob([raw as BlobPart], { type: 'image/jp2' });
           images.push({
             index: images.length + 1,
@@ -432,6 +435,27 @@ export async function extractPdfImages(
         if (samples.length < expected) {
           skippedUnsupported += 1;
           continue;
+        }
+        // A /Decode array can invert the samples (e.g. [1 0] for grey).
+        // Honour the plain inverted form; anything else is unsupported
+        // rather than silently extracting wrong colours.
+        const decodeObj = dict.lookup(PDFName.of('Decode'));
+        if (decodeObj instanceof pdfLib.PDFArray) {
+          const vals: number[] = [];
+          for (let i = 0; i < decodeObj.size(); i += 1) {
+            const v = decodeObj.lookup(i, PDFNumber);
+            vals.push(v ? v.asNumber() : Number.NaN);
+          }
+          const identity = vals.every((v, i) => v === (i % 2 === 0 ? 0 : 1));
+          const inverted =
+            vals.length === components * 2 &&
+            vals.every((v, i) => v === (i % 2 === 0 ? 1 : 0));
+          if (inverted) {
+            samples = Uint8Array.from(samples, (v) => 255 - v);
+          } else if (!identity) {
+            skippedUnsupported += 1;
+            continue;
+          }
         }
         const png = await samplesToPng(samples, width, height, colorSpace, deps);
         images.push({

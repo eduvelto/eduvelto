@@ -444,6 +444,11 @@ export async function makeBookletPdf(pdf: Blob, options: BookletOptions): Promis
   const margin = mmToPt(marginMm);
   const cellW = sheetW / 2 - margin;
   const cellH = sheetH - margin * 2;
+  if (cellW <= 0 || cellH <= 0) {
+    throw new Error(
+      `Outer margin ${marginMm} mm is too large for this sheet — the booklet pages would have no room`,
+    );
+  }
   for (const [left, right] of sides) {
     const side = output.addPage([sheetW, sheetH]);
     if (options.foldLine) {

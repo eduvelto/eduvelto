@@ -10,8 +10,8 @@
 // The "notes" here are drawn text items, not PDF annotation objects —
 // no sticky notes or comments are created. Items are drawn INTO the
 // page on save, so every reader shows them and they cannot be
-// switched off. 100% in-browser; nothing is uploaded.
-import { useState } from 'react';
+// switched off.
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
@@ -25,7 +25,10 @@ import {
   shiftItemsAfterPageDelete,
   type ItemsByPage,
 } from '../../lib/tools/pdfCanvasEditor';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { PdfOutputNameField } from './pdfSingleFileShared';
 import type { CSSProperties } from 'react';
 
 const resultStyle: CSSProperties = {
@@ -51,6 +54,7 @@ export function PdfAnnotatorTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
 
   const itemCount = countItems(items);
 
@@ -63,16 +67,17 @@ export function PdfAnnotatorTool() {
   async function handleFiles(files: FileList | null): Promise<void> {
     const selected = files?.[0];
     if (!selected) return;
-    clearResults();
-    setItems(emptyItems());
     if (selected.size > 50 * 1024 * 1024) {
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
     try {
       const pages = await getPdfPageCount(selected);
+      clearResults();
+      setItems(emptyItems());
       setFile(selected);
       setPageCount(pages);
+      setOutputName(pdfOutputName(selected.name, 'annotated'));
     } catch {
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
@@ -85,10 +90,33 @@ export function PdfAnnotatorTool() {
       const sample = await makeSamplePdf(3);
       setFile(sample);
       setPageCount(3);
+      setOutputName(pdfOutputName(sample.name, 'annotated'));
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — ৩ পাতা। নোট, হাইলাইট বা দাগ বসিয়ে দেখুন।', en: 'Sample PDF created — 3 pages. Try adding a note, a highlight, or a mark.' }));
     } catch {
       setError(t({ bn: 'নমুনা PDF বানানো যায়নি।', en: 'Could not create the sample PDF.' }));
     }
+  }
+
+  const handleFilesRef = useRef(handleFiles);
+  handleFilesRef.current = handleFiles;
+  const hasFileRef = useRef(false);
+  hasFileRef.current = file !== null;
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (!hasFileRef.current && files && files.length > 0) {
+        e.preventDefault();
+        void handleFilesRef.current(files);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
+
+  function handleItemsChange(next: ItemsByPage): void {
+    setItems(next);
+    setDone(null);
+    setResultBlob(null);
   }
 
   function removeFiles(): void {
@@ -112,7 +140,7 @@ export function PdfAnnotatorTool() {
       setItems(shiftItemsAfterPageDelete(items, pageNumber));
       clearResults();
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'পাতাটি মোছা যায়নি।', en: 'Could not delete that page.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     }
   }
 
@@ -125,12 +153,12 @@ export function PdfAnnotatorTool() {
       setResultBlob(result.blob);
       setDone(
         t({
-          bn: `${result.itemCount}টি নোট ও চিহ্ন পাতায় বসানো হয়েছে — ${result.pageCount} পাতার ফাইলটি নিচে বিনামূল্যে ডাউনলোড করুন।${result.replacedChars > 0 ? ` ${result.replacedChars}টি অক্ষর ? হয়ে গেছে — বাংলা বা অন্য ভাষার অক্ষর এই ফন্টে বসে না।` : ''}`,
-          en: `${result.itemCount} note(s) and mark(s) written into the pages — download the ${result.pageCount}-page file free below.${result.replacedChars > 0 ? ` ${result.replacedChars} character(s) became ? — this font cannot draw Bangla or other scripts.` : ''}`,
+          bn: `আকার: ${formatFileSize(file.size)} → ${formatFileSize(result.blob.size)}। ${result.itemCount}টি নোট ও চিহ্ন পাতায় বসানো হয়েছে — ${result.pageCount} পাতার ফাইলটি নিচে বিনামূল্যে ডাউনলোড করুন।${result.replacedChars > 0 ? ` ${result.replacedChars}টি অক্ষর ? হয়ে গেছে — বাংলা বা অন্য ভাষার অক্ষর এই ফন্টে বসে না।` : ''}`,
+          en: `Size: ${formatFileSize(file.size)} → ${formatFileSize(result.blob.size)}. ${result.itemCount} note(s) and mark(s) written into the pages — download the ${result.pageCount}-page file free below.${result.replacedChars > 0 ? ` ${result.replacedChars} character(s) became ? — this font cannot draw Bangla or other scripts.` : ''}`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'সংরক্ষণ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not save — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -169,10 +197,11 @@ export function PdfAnnotatorTool() {
               pageCount={pageCount}
               mode="annotate"
               items={items}
-              onItemsChange={setItems}
+              onItemsChange={handleItemsChange}
               onDeletePage={(page) => void handleDeletePage(page)}
             />
           </div>
+          <PdfOutputNameField id="pdf-editor-out" value={outputName} onChange={setOutputName} />
           <div style={{ marginTop: 16 }}>
             <button
               type="button"
@@ -196,7 +225,7 @@ export function PdfAnnotatorTool() {
       ) : null}
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'annotated'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'annotated')), resultBlob)} />
         </div>
       ) : null}
       <div style={infoSectionStyle}>

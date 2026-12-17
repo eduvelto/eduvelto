@@ -2,11 +2,12 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Engine: inspectPdf() in src/lib/tools/pdfInspector.ts (pdf-lib
 // structure + pdf.js image count). Read-only: nothing is changed or
-// downloaded except the report itself. 100% in-browser; nothing is
-// uploaded.
+// downloaded except the report itself.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { ToolHero, ButtonRow, cardStyle, noteStyle } from './toolUi';
+import { PdfFilePicker } from './pdfSingleFileShared';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
 import { inspectPdf, type PdfInspectorResult } from '../../lib/tools/pdfInspector';
 import { formatFileSize, makeSamplePdf } from '../../lib/tools/pdfSample';
 
@@ -40,7 +41,7 @@ const cellStyle: CSSProperties = {
 };
 
 function formatDate(d: Date | undefined, lang: string): string {
-  if (!d) return '—';
+  if (!d || Number.isNaN(d.getTime())) return '—';
   try {
     return d.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
       year: 'numeric',
@@ -66,7 +67,7 @@ export function PdfInspectorTool() {
     try {
       setResult(await inspectPdf(selected));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'পরীক্ষা করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not inspect — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -75,11 +76,19 @@ export function PdfInspectorTool() {
   function handleFile(selected: File | null): void {
     if (!selected) return;
     if (selected.size > 20 * 1024 * 1024) {
+      setFile(null);
+      setResult(null);
       setError(t({ bn: 'ফাইলটি ২০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 20 MB — choose a smaller file.' }));
       return;
     }
     setFile(selected);
     void runInspect(selected);
+  }
+
+  function clearFile(): void {
+    setFile(null);
+    setResult(null);
+    setError(null);
   }
 
   async function makeSample(): Promise<void> {
@@ -96,10 +105,16 @@ export function PdfInspectorTool() {
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="PDF পরীক্ষা করুন" titleEn="PDF Inspector" descBn="PDF-এর ভেতরে কী আছে দেখুন: সংস্করণ, পাতার মাপ, ফন্ট, ছবি, ফর্মের ঘর, পাসওয়ার্ড আছে কি না, লুকানো তথ্য।" descEn="See what is inside a PDF: version, page sizes, fonts, images, form fields, encryption, and hidden details." />
-      <div>
-        <label style={labelStyle} htmlFor="pdf-insp-file">{t({ bn: 'PDF ফাইল (সর্বোচ্চ ২০ MB)', en: 'PDF file (at most 20 MB)' })}</label>
-        <input id="pdf-insp-file" style={inputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => handleFile(e.target.files?.[0] ?? null)} />
-      </div>
+      <PdfFilePicker
+        id="pdf-insp-file"
+        labelBn="PDF ফাইল"
+        labelEn="PDF file"
+        file={file}
+        pageCount={result?.pageCount ?? null}
+        maxMb={20}
+        onFile={handleFile}
+        onClear={clearFile}
+      />
       <ButtonRow>
         <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => void makeSample()}>
           {t({ bn: 'নমুনা PDF দিয়ে চেষ্টা করুন', en: 'Try with a sample PDF' })}
@@ -134,14 +149,20 @@ export function PdfInspectorTool() {
                 <tr>
                   <td style={cellStyle}><strong>{t({ bn: 'ফন্ট', en: 'Fonts' })}</strong></td>
                   <td style={cellStyle}>
-                    {result.fonts.length === 0
-                      ? t({ bn: 'কোনো ফন্ট নেই — প্রায় নিশ্চিতভাবেই এটি স্ক্যান করা ফাইল।', en: 'No fonts at all — almost certainly a scanned file.' })
-                      : result.fonts.join(', ')}
+                    {!result.fontsCounted
+                      ? t({ bn: 'পাসওয়ার্ড ছাড়া ফন্টের তালিকা পড়া যায়নি।', en: 'The font list could not be read without the password.' })
+                      : result.fonts.length === 0
+                        ? t({ bn: 'কোনো ফন্ট নেই — প্রায় নিশ্চিতভাবেই এটি স্ক্যান করা ফাইল।', en: 'No fonts at all — almost certainly a scanned file.' })
+                        : result.fonts.join(', ')}
                   </td>
                 </tr>
                 <tr>
                   <td style={cellStyle}><strong>{t({ bn: 'ছবি', en: 'Images' })}</strong></td>
-                  <td style={cellStyle}>{result.imageCount}</td>
+                  <td style={cellStyle}>
+                    {result.imagesCounted
+                      ? result.imageCount
+                      : t({ bn: 'গোনা হয়নি (পাসওয়ার্ড দেওয়া ফাইল, অথবা ১০০ পাতার বেশি)', en: 'Not counted (encrypted file, or more than 100 pages)' })}
+                  </td>
                 </tr>
                 <tr>
                   <td style={cellStyle}><strong>{t({ bn: 'ফর্মের ঘর', en: 'Form fields' })}</strong></td>

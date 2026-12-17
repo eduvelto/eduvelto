@@ -5,12 +5,12 @@
 //
 // Overlay-only editing: new things are put ON TOP of the existing
 // page — the original text is never retyped or moved, and true reflow
-// editing of existing text is not possible in-browser. A filled box
+// editing of existing text is not possible here. A filled box
 // over text hides it on screen/print but the original text stays in
 // the file — for anything sensitive use pdf-redactor. Added text uses
 // one standard typeface (Helvetica, 6–72 pt); Bangla or other scripts
-// become '?'. 100% in-browser; nothing is uploaded.
-import { useState } from 'react';
+// become '?'.
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
@@ -24,7 +24,10 @@ import {
   shiftItemsAfterPageDelete,
   type ItemsByPage,
 } from '../../lib/tools/pdfCanvasEditor';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { PdfOutputNameField } from './pdfSingleFileShared';
 import type { CSSProperties } from 'react';
 
 const resultStyle: CSSProperties = {
@@ -50,6 +53,7 @@ export function PdfEditorTool() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
 
   const itemCount = countItems(items);
 
@@ -62,16 +66,17 @@ export function PdfEditorTool() {
   async function handleFiles(files: FileList | null): Promise<void> {
     const selected = files?.[0];
     if (!selected) return;
-    clearResults();
-    setItems(emptyItems());
     if (selected.size > 50 * 1024 * 1024) {
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
     try {
       const pages = await getPdfPageCount(selected);
+      clearResults();
+      setItems(emptyItems());
       setFile(selected);
       setPageCount(pages);
+      setOutputName(pdfOutputName(selected.name, 'edited'));
     } catch {
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
@@ -84,10 +89,33 @@ export function PdfEditorTool() {
       const sample = await makeSamplePdf(3);
       setFile(sample);
       setPageCount(3);
+      setOutputName(pdfOutputName(sample.name, 'edited'));
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — ৩ পাতা। টুলবার থেকে লেখা বা আয়তক্ষেত্র বেছে পাতায় বসিয়ে দেখুন।', en: 'Sample PDF created — 3 pages. Pick text or a rectangle from the toolbar and place it on a page.' }));
     } catch {
       setError(t({ bn: 'নমুনা PDF বানানো যায়নি।', en: 'Could not create the sample PDF.' }));
     }
+  }
+
+  const handleFilesRef = useRef(handleFiles);
+  handleFilesRef.current = handleFiles;
+  const hasFileRef = useRef(false);
+  hasFileRef.current = file !== null;
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (!hasFileRef.current && files && files.length > 0) {
+        e.preventDefault();
+        void handleFilesRef.current(files);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
+
+  function handleItemsChange(next: ItemsByPage): void {
+    setItems(next);
+    setDone(null);
+    setResultBlob(null);
   }
 
   function removeFiles(): void {
@@ -111,7 +139,7 @@ export function PdfEditorTool() {
       setItems(shiftItemsAfterPageDelete(items, pageNumber));
       clearResults();
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'পাতাটি মোছা যায়নি।', en: 'Could not delete that page.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     }
   }
 
@@ -124,12 +152,12 @@ export function PdfEditorTool() {
       setResultBlob(result.blob);
       setDone(
         t({
-          bn: `${result.itemCount}টি জিনিস পাতায় বসানো হয়েছে — ${result.pageCount} পাতার ফাইলটি নিচে বিনামূল্যে ডাউনলোড করুন।${result.replacedChars > 0 ? ` ${result.replacedChars}টি অক্ষর ? হয়ে গেছে — বাংলা বা অন্য ভাষার অক্ষর এই ফন্টে বসে না।` : ''}`,
-          en: `${result.itemCount} item(s) written into the pages — download the ${result.pageCount}-page file free below.${result.replacedChars > 0 ? ` ${result.replacedChars} character(s) became ? — this font cannot draw Bangla or other scripts.` : ''}`,
+          bn: `আকার: ${formatFileSize(file.size)} → ${formatFileSize(result.blob.size)}। ${result.itemCount}টি জিনিস পাতায় বসানো হয়েছে — ${result.pageCount} পাতার ফাইলটি নিচে বিনামূল্যে ডাউনলোড করুন।${result.replacedChars > 0 ? ` ${result.replacedChars}টি অক্ষর ? হয়ে গেছে — বাংলা বা অন্য ভাষার অক্ষর এই ফন্টে বসে না।` : ''}`,
+          en: `Size: ${formatFileSize(file.size)} → ${formatFileSize(result.blob.size)}. ${result.itemCount} item(s) written into the pages — download the ${result.pageCount}-page file free below.${result.replacedChars > 0 ? ` ${result.replacedChars} character(s) became ? — this font cannot draw Bangla or other scripts.` : ''}`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'সংরক্ষণ করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not save — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -168,10 +196,11 @@ export function PdfEditorTool() {
               pageCount={pageCount}
               mode="edit"
               items={items}
-              onItemsChange={setItems}
+              onItemsChange={handleItemsChange}
               onDeletePage={(page) => void handleDeletePage(page)}
             />
           </div>
+          <PdfOutputNameField id="pdf-editor-out" value={outputName} onChange={setOutputName} />
           <div style={{ marginTop: 16 }}>
             <button
               type="button"
@@ -195,7 +224,7 @@ export function PdfEditorTool() {
       ) : null}
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'edited'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'edited')), resultBlob)} />
         </div>
       ) : null}
       <div style={infoSectionStyle}>
@@ -208,7 +237,7 @@ export function PdfEditorTool() {
           <li>{t({ bn: 'সংরক্ষণ ও ডাউনলোড চাপুন — জিনিসগুলো পাতায় বসে যাবে।', en: 'Press Save & download — the items are drawn into the page.' })}</li>
         </ol>
         <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
-        <p style={infoTextStyle}>{t({ bn: 'এই টুল নতুন জিনিস ওপরে বসায় — আগের লেখা আবার টাইপ করা বা সরানো হয় না। আসল লেখার প্রবাহ বদলানো ব্রাউজারে সম্ভব নয়, তাই তা কখনো দাবি করা হয় না। যোগ করা লেখা একটি সাধারণ ফন্টে (Helvetica, ৬–৭২ পয়েন্ট) বসে — ফাইলের নিজের ফন্টের সঙ্গে মিলবে না। ভরাট বাক্স দিয়ে লেখা ঢাকলে পর্দায় ও ছাপায় তা লুকায়, কিন্তু আসল লেখা ফাইলে থেকেই যায়, সিলেক্টও করা যায় — গোপন কিছু ঢাকতে এই টুল নয়, রিডাক্ট টুল ব্যবহার করুন।', en: 'This tool puts new things on top — the original text is never retyped or moved. Reflowing existing text is not possible in a browser, so it is never promised. Added text uses one standard typeface (Helvetica, 6–72 pt) — it will not match the document’s own fonts. A filled box over text hides it on screen and in print, but the original text stays in the file and remains selectable — for anything sensitive, use the redact tool, not this one.' })}</p>
+        <p style={infoTextStyle}>{t({ bn: 'এই টুল নতুন জিনিস ওপরে বসায় — আগের লেখা আবার টাইপ করা বা সরানো হয় না। আসল লেখার প্রবাহ বদলানো এই টুলে সম্ভব নয়, তাই তা কখনো দাবি করা হয় না। যোগ করা লেখা একটি সাধারণ ফন্টে (Helvetica, ৬–৭২ পয়েন্ট) বসে — ফাইলের নিজের ফন্টের সঙ্গে মিলবে না। ভরাট বাক্স দিয়ে লেখা ঢাকলে পর্দায় ও ছাপায় তা লুকায়, কিন্তু আসল লেখা ফাইলে থেকেই যায়, সিলেক্টও করা যায় — গোপন কিছু ঢাকতে এই টুল নয়, রিডাক্ট টুল ব্যবহার করুন।', en: 'This tool puts new things on top — the original text is never retyped or moved. Reflowing existing text is not possible in this tool, so it is never promised. Added text uses one standard typeface (Helvetica, 6–72 pt) — it will not match the document’s own fonts. A filled box over text hides it on screen and in print, but the original text stays in the file and remains selectable — for anything sensitive, use the redact tool, not this one.' })}</p>
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'আগের লেখা কি বদলানো বা সরানো যাবে?', en: 'Can the existing text be changed or moved?' })}</summary>

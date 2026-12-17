@@ -2,15 +2,16 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Engine: comparePdfs() in src/lib/tools/pdfComparer.ts — both files
 // rendered at the same scale, pixels diffed, changed parts painted
-// red, unchanged parts faded to light grey. 100% in-browser; nothing
-// is uploaded.
-import { useEffect, useState, type CSSProperties } from 'react';
+// red, unchanged parts faded to light grey.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { comparePdfs, type ComparePdfsResult } from '../../lib/tools/pdfComparer';
-import { downloadBlob, makeSamplePdf } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf } from '../../lib/tools/pdfSample';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -107,12 +108,29 @@ export function PdfComparerTool() {
     if (!selected) return;
     clearResults();
     if (selected.size > 50 * 1024 * 1024) {
+      if (slot === 'a') setFileA(null);
+      else setFileB(null);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
     if (slot === 'a') setFileA(selected);
     else setFileB(selected);
   }
+
+  const pasteRef = useRef({ fileA, fileB, acceptFile });
+  pasteRef.current = { fileA, fileB, acceptFile };
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (files && files.length > 0) {
+        e.preventDefault();
+        const { fileA: a, fileB: b, acceptFile: accept } = pasteRef.current;
+        accept(files[0], !a ? 'a' : !b ? 'b' : 'a');
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
 
   async function makeSample(): Promise<void> {
     clearResults();
@@ -160,7 +178,7 @@ export function PdfComparerTool() {
       );
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'তুলনা করা যায়নি — ফাইল দুটি সঠিক PDF কি না দেখুন।', en: 'Could not compare — check both files are valid PDFs.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -192,7 +210,7 @@ export function PdfComparerTool() {
               onFiles={(files) => acceptFile(files?.[0], 'a')}
               below={
                 fileA ? (
-                  <p style={noteStyle}>{t({ bn: `A: ${fileA.name}`, en: `A: ${fileA.name}` })}</p>
+                  <p style={noteStyle}>{t({ bn: `A: ${fileA.name} — ${formatFileSize(fileA.size)}`, en: `A: ${fileA.name} — ${formatFileSize(fileA.size)}` })}</p>
                 ) : null
               }
             />
@@ -206,7 +224,7 @@ export function PdfComparerTool() {
                 onFiles={(files) => acceptFile(files?.[0], 'b')}
                 below={
                   fileB ? (
-                    <p style={noteStyle}>{t({ bn: `B: ${fileB.name}`, en: `B: ${fileB.name}` })}</p>
+                    <p style={noteStyle}>{t({ bn: `B: ${fileB.name} — ${formatFileSize(fileB.size)}`, en: `B: ${fileB.name} — ${formatFileSize(fileB.size)}` })}</p>
                   ) : null
                 }
               />
@@ -230,7 +248,7 @@ export function PdfComparerTool() {
               max={90}
               step={1}
               value={tolerance}
-              onChange={(e) => setTolerance(Number(e.target.value))}
+              onChange={(e) => { setTolerance(Number(e.target.value)); clearResults(); }}
               style={{ width: '100%', accentColor: 'var(--tool-primary, #0a3d2c)' }}
             />
             <p style={noteStyle}>
@@ -287,9 +305,10 @@ export function PdfComparerTool() {
                 lang={lang}
                 onFreeDownload={() => {
                   if (fileA && fileB) {
-                    const stemA = fileA.name.replace(/\.pdf$/i, '');
-                    const stemB = fileB.name.replace(/\.pdf$/i, '');
-                    downloadBlob(`${stemA}-vs-${stemB}-diff.pdf`, result.diffPdf);
+                    downloadBlob(
+                      sanitizePdfFileName(`${fileA.name.replace(/\.pdf$/i, '')}-vs-${fileB.name.replace(/\.pdf$/i, '')}-diff`, 'comparison-diff.pdf'),
+                      result.diffPdf,
+                    );
                   }
                 }}
               />

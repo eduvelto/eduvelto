@@ -14,7 +14,7 @@
 // the caller is told which fields were affected). Signature fields
 // are shown but not signable here (point to pdf-signer). A form with
 // no fillable fields (scanned/flat form, or older XFA-style forms)
-// is reported, not silently saved empty. 100% in-browser.
+// is reported, not silently saved empty.
 
 import { latinSafeText } from './pdfPageOps';
 import type { PDFDict as PDFDictType, PDFField } from 'pdf-lib';
@@ -197,6 +197,9 @@ export async function fillPdfForm(
   values: Record<string, FillValue>,
   options?: { flatten?: boolean },
 ): Promise<FillPdfFormResult> {
+  if (!values || Object.keys(values).length === 0) {
+    throw new Error('Fill at least one field before saving');
+  }
   const { doc, pdfLib } = await loadForm(pdf);
   const form = doc.getForm();
   const fields = form.getFields();
@@ -207,13 +210,27 @@ export async function fillPdfForm(
   for (const [name, value] of Object.entries(values)) {
     const field = byName.get(name);
     if (!field) throw new Error(`No field named "${name}" in this PDF`);
-    if (field.isReadOnly()) throw new Error(`Field "${name}" is read-only`);
+    if (field.isReadOnly()) {
+      // The UI sends every field back, read-only ones included.
+      // Unchanged read-only values are skipped; a changed one is refused.
+      const info = describeField(field, pdfLib);
+      const current =
+        info.type === 'checkbox' ? (info.checked ?? false) : (info.selected ?? info.value ?? '');
+      if (current === value) continue;
+      throw new Error(`Field "${name}" is read-only`);
+    }
     if (field instanceof pdfLib.PDFTextField) {
       if (typeof value !== 'string') {
         throw new Error(`Field "${name}" needs text, got a non-text value`);
       }
       const safe = latinSafeText(value);
       if (safe !== value) sanitizedFields.push(name);
+      const maxLength = field.getMaxLength();
+      if (maxLength !== undefined && maxLength > 0 && safe.length > maxLength) {
+        throw new Error(
+          `Field "${name}" holds at most ${maxLength} characters — shorten the answer`,
+        );
+      }
       field.setText(safe);
       filledCount += 1;
     } else if (field instanceof pdfLib.PDFCheckBox) {
@@ -274,7 +291,13 @@ export async function fillPdfForm(
   }
 
   // Refresh appearances so every viewer shows the new answers.
-  form.updateFieldAppearances();
+  try {
+    form.updateFieldAppearances();
+  } catch {
+    throw new Error(
+      'Could not draw the answers into this form — a field may hold characters the form font cannot write',
+    );
+  }
   const flatten = options?.flatten ?? false;
   const droppedFields: string[] = [];
   if (flatten && fields.length > 0) {
@@ -307,9 +330,18 @@ export async function fillPdfForm(
       }
       form.acroForm.removeField(field.acroField);
     }
-    form.flatten();
+    try {
+      form.flatten();
+    } catch {
+      throw new Error('Could not flatten this form — try saving it filled instead');
+    }
   }
-  const bytes = await doc.save();
+  let bytes: Uint8Array;
+  try {
+    bytes = await doc.save();
+  } catch {
+    throw new Error('Could not save this form — the file may be damaged');
+  }
   return {
     blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }),
     fieldCount: fields.length,

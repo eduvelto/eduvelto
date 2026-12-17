@@ -7,8 +7,8 @@
 // only — gold Run button, no orange).
 // Print instruction (in the UI, unmissable): double-sided, flipping
 // on the SHORT edge — a long-edge flip prints every back side upside
-// down. 100% in-browser; nothing is uploaded.
-import { useState, type CSSProperties } from 'react';
+// down.
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, labelStyle, cardStyle, noteStyle, shortInputStyle, buttonStyle } from './toolUi';
 import {
@@ -36,7 +36,11 @@ import {
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { makeBookletPdf, STANDARD_SIZE_LABELS, type StandardSizeKey } from '../../lib/tools/pdfPrintLayout';
 import { getPdfPageCount } from '../../lib/tools/pdfPageOps';
-import { downloadBlob, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { downloadBlob, formatFileSize, makeSamplePdf, pdfOutputName } from '../../lib/tools/pdfSample';
+import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import { localizePdfError } from '../../lib/tools/pdfErrorText';
+import { PdfOutputNameField } from './pdfSingleFileShared';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -61,12 +65,19 @@ export function PdfBookletMakerTool() {
   const [fileKey, setFileKey] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const [sheet, setSheet] = useState<StandardSizeKey>('a4');
-  const [marginMm, setMarginMm] = useState(10);
+  const [marginText, setMarginText] = useState('10');
   const [foldLine, setFoldLine] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
+  const [outputName, setOutputName] = useState('');
+  const marginMm = parseLocalizedNumber(marginText);
+
+  function clearResult(): void {
+    setDone(null);
+    setResultBlob(null);
+  }
 
   async function handleFile(selected: File | null): Promise<void> {
     if (!selected) return;
@@ -74,6 +85,8 @@ export function PdfBookletMakerTool() {
     setDone(null);
     setResultBlob(null);
     if (selected.size > 50 * 1024 * 1024) {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
@@ -81,17 +94,36 @@ export function PdfBookletMakerTool() {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
+      setOutputName(pdfOutputName(selected.name, 'booklet'));
     } catch {
+      setFile(null);
+      setPageCount(0);
       setError(t({ bn: 'ফাইলটি পড়া যায়নি — এটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not read the file — check it is a valid PDF. If it is password-protected, unlock it first.' }));
     }
   }
 
+  const handleFileRef = useRef(handleFile);
+  handleFileRef.current = handleFile;
+  useEffect(() => {
+    function onPaste(e: ClipboardEvent): void {
+      const files = e.clipboardData?.files;
+      if (files && files.length > 0) {
+        e.preventDefault();
+        void handleFileRef.current(files[0]);
+      }
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, []);
+
   async function makeSample(): Promise<void> {
     setError(null);
+    clearResult();
     try {
       const sample = await makeSamplePdf(8);
       setFile(sample);
       setPageCount(8);
+      setOutputName(pdfOutputName(sample.name, 'booklet'));
       setDone(t({ bn: 'নমুনা PDF তৈরি হয়েছে — এবার বুকলেট বানান।', en: 'Sample PDF created — now make the booklet.' }));
     } catch {
       setError(t({ bn: 'নমুনা PDF বানানো যায়নি।', en: 'Could not create the sample PDF.' }));
@@ -112,18 +144,22 @@ export function PdfBookletMakerTool() {
     setError(null);
     setDone(null);
     setResultBlob(null);
+    if (marginMm === null || marginMm < 0 || marginMm > 50) {
+      setError(t({ bn: 'বাইরের ফাঁকা জায়গা ০ থেকে ৫০ মিমি-এর মধ্যে লিখুন (বাংলা সংখ্যাও চলবে)।', en: 'Write the outer margin between 0 and 50 mm (Bangla digits work too).' }));
+      return;
+    }
     setBusy(true);
     try {
       const r = await makeBookletPdf(file, { sheet, marginMm, foldLine });
       setResultBlob(r.blob);
       setDone(
         t({
-          bn: `${r.sheets}টি শিট (${r.sides}টি পাশ) তৈরি হয়েছে।${r.blanksAdded > 0 ? ` শেষে ${r.blanksAdded}টি খালি পাতা যোগ হয়েছে।` : ''} নিচে বিনামূল্যে ডাউনলোড করুন — তারপর দুই পাশে ছেপে ভাঁজ করুন।`,
-          en: `${r.sheets} sheet(s) (${r.sides} printed side(s)) made.${r.blanksAdded > 0 ? ` ${r.blanksAdded} blank page(s) added at the end.` : ''} Download it free below — then print double-sided and fold.`,
+          bn: `${r.sheets}টি শিট (${r.sides}টি পাশ) তৈরি হয়েছে।${r.blanksAdded > 0 ? ` শেষে ${r.blanksAdded}টি খালি পাতা যোগ হয়েছে।` : ''} আকার: ${formatFileSize(file.size)} → ${formatFileSize(r.blob.size)}। নিচে বিনামূল্যে ডাউনলোড করুন — তারপর দুই পাশে ছেপে ভাঁজ করুন।`,
+          en: `${r.sheets} sheet(s) (${r.sides} printed side(s)) made.${r.blanksAdded > 0 ? ` ${r.blanksAdded} blank page(s) added at the end.` : ''} Size: ${formatFileSize(file.size)} → ${formatFileSize(r.blob.size)}. Download it free below — then print double-sided and fold.`,
         }),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t({ bn: 'বুকলেট বানানো যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not make the booklet — check the file is a valid PDF.' }));
+      setError(localizePdfError(e, lang === 'bn' ? 'bn' : 'en'));
     } finally {
       setBusy(false);
     }
@@ -156,7 +192,7 @@ export function PdfBookletMakerTool() {
           <h3 style={printOptionsTitleStyle}>{t({ bn: 'আপনার অপশন ঠিক করুন', en: 'Set your options' })}</h3>
           <div style={printOptionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-booklet-sheet">{t({ bn: 'শিটের আকার', en: 'Sheet size' })}</label>
-            <select id="pdf-booklet-sheet" style={shortInputStyle} value={sheet} onChange={(e) => setSheet(e.target.value as StandardSizeKey)}>
+            <select id="pdf-booklet-sheet" style={shortInputStyle} value={sheet} onChange={(e) => { setSheet(e.target.value as StandardSizeKey); clearResult(); }}>
               {SHEET_KEYS.map((k) => (
                 <option key={k} value={k}>{STANDARD_SIZE_LABELS[k]}</option>
               ))}
@@ -165,12 +201,13 @@ export function PdfBookletMakerTool() {
           </div>
           <div style={printOptionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-booklet-margin">{t({ bn: 'বাইরের ফাঁকা জায়গা (মিমি)', en: 'Outer margin (mm)' })}</label>
-            <input id="pdf-booklet-margin" style={shortInputStyle} type="number" min={0} max={50} step={1} value={marginMm} onChange={(e) => setMarginMm(Number(e.target.value))} />
+            <input id="pdf-booklet-margin" style={shortInputStyle} type="text" inputMode="decimal" value={marginText} onChange={(e) => { setMarginText(e.target.value); clearResult(); }} />
           </div>
           <label style={printCheckRowStyle}>
-            <input type="checkbox" checked={foldLine} onChange={(e) => setFoldLine(e.target.checked)} />
+            <input type="checkbox" checked={foldLine} onChange={(e) => { setFoldLine(e.target.checked); clearResult(); }} />
             {t({ bn: 'মাঝখানে ভাঁজের দাগ দিন (হালকা ড্যাশ লাইন)', en: 'Draw a fold line down the middle (faint dashed guide)' })}
           </label>
+          {file ? <PdfOutputNameField id="pdf-booklet-out" value={outputName} onChange={setOutputName} /> : null}
           <div>
             <button type="button" style={buttonStyle} onClick={removeFile} disabled={!file}>
               {t({ bn: 'ফাইল সরান', en: 'Remove files' })}
@@ -190,7 +227,7 @@ export function PdfBookletMakerTool() {
       ) : null}
       {done && resultBlob && file ? (
         <div style={{ marginTop: 12 }}>
-          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(pdfOutputName(file.name, 'booklet'), resultBlob)} />
+          <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob(sanitizePdfFileName(outputName, pdfOutputName(file.name, 'booklet')), resultBlob)} />
         </div>
       ) : null}
       <div style={printInfoSectionStyle}>

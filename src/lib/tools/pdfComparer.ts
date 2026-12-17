@@ -1,7 +1,7 @@
 // Eduvelto — Compare PDFs logic (6 Dec 2026, PDF batch step 5).
 //
 // Visual (pixel) comparison of two versions of a document (spec
-// §2.25), 100% in the browser. Each page of both files is rendered
+// §2.25). Each page of both files is rendered
 // at the same fixed scale and checked dot by dot:
 // - changed pixels are painted red in the diff picture;
 // - unchanged pixels fade to light grey, keeping the page shape;
@@ -147,6 +147,17 @@ export function diffPixels(
   if (a.width !== b.width || a.height !== b.height) {
     throw new Error('diffPixels needs two images of the same size — pad them first');
   }
+  const expectedBytes = a.width * a.height * 4;
+  if (
+    !Number.isInteger(a.width) ||
+    !Number.isInteger(a.height) ||
+    a.width < 0 ||
+    a.height < 0 ||
+    a.data.length !== expectedBytes ||
+    b.data.length !== expectedBytes
+  ) {
+    throw new Error('diffPixels pixel buffers do not match the image size');
+  }
   validateTolerance(tolerance);
   const totalPixels = a.width * a.height;
   const diffData = new Uint8ClampedArray(a.data.length);
@@ -156,6 +167,7 @@ export function diffPixels(
       Math.abs(a.data[i] - b.data[i]),
       Math.abs(a.data[i + 1] - b.data[i + 1]),
       Math.abs(a.data[i + 2] - b.data[i + 2]),
+      Math.abs(a.data[i + 3] - b.data[i + 3]),
     );
     if (d > tolerance) {
       changed += 1;
@@ -248,6 +260,9 @@ export async function comparePdfs(
   const tolerance = options.tolerance ?? 10;
   validateTolerance(tolerance);
   const maxPages = options.maxPages ?? PDF_COMPARE_MAX_PAGES;
+  if (!Number.isInteger(maxPages) || maxPages < 1) {
+    throw new Error(`Compare page limit must be a whole number of 1 or more, got ${maxPages}`);
+  }
   const deps = options.deps ?? defaultPdfDomDeps();
   const scale = PDF_COMPARE_RENDER_SCALE;
 

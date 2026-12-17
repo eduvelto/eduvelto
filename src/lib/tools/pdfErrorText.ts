@@ -277,6 +277,102 @@ export function localizePdfError(error: unknown, lang: PdfErrorLang): string {
       'This form could not be flattened — the answers may use characters that cannot be baked into the page. Keep the fillable original.',
     );
   }
+  const pageMissing = message.match(/Page (.+?) does not exist — this PDF has (\d+) page/);
+  if (pageMissing) {
+    return pick(
+      lang,
+      `${pageMissing[1]} নম্বর পাতা নেই — এই PDF-এ মোট ${pageMissing[2]}টি পাতা আছে।`,
+      `Page ${pageMissing[1]} does not exist — this PDF has ${pageMissing[2]} page(s).`,
+    );
+  }
+  if (/Stamp position must be/.test(message)) {
+    return pick(lang, 'নম্বরের অবস্থান ঠিকমতো বাছুন।', 'Choose a valid stamp position.');
+  }
+  if (/Bates (number|prefix|digits)|First Bates/.test(message)) {
+    return pick(
+      lang,
+      'বেটস নম্বরের সেটিংস ঠিক করুন — প্রথম নম্বর পুরো সংখ্যা, অঙ্ক ১–১২, উপসর্গ/প্রত্যয় সর্বোচ্চ ৬০ অক্ষর (বাংলা সংখ্যাও চলবে)।',
+      'Check the Bates settings — whole first number, 1–12 digits, prefix/suffix at most 60 characters (Bangla digits work too).',
+    );
+  }
+  if (/does not fit on the page/.test(message)) {
+    return pick(
+      lang,
+      'নম্বরটি পাতায় ধরছে না — উপসর্গ/প্রত্যয় ছোট করুন, অক্ষরের আকার বা কিনারা থেকে দূরত্ব কমান।',
+      'The stamp does not fit on the page — shorten the prefix/suffix, or reduce the text size or edge distance.',
+    );
+  }
+  const comparePages = message.match(/longer PDF has (\d+) pages — this tool compares up to (\d+)/);
+  if (comparePages) {
+    return pick(
+      lang,
+      `বড় ফাইলটিতে ${comparePages[1]}টি পাতা আছে — এই টুল একবারে সর্বোচ্চ ${comparePages[2]}টি পাতা তুলনা করে। ফাইলটি ভাগ করে আবার চেষ্টা করুন।`,
+      `The longer PDF has ${comparePages[1]} pages — this tool compares up to ${comparePages[2]} pages at a time. Split the file and try again.`,
+    );
+  }
+  if (/Tolerance must be/.test(message)) {
+    return pick(lang, 'সহনশীলতা ০ থেকে ৯০-এর মধ্যে রাখুন।', 'Keep the tolerance between 0 and 90.');
+  }
+  const readOnlyField = message.match(/Field "([^"]*)" is read-only/);
+  if (readOnlyField) {
+    return pick(
+      lang,
+      `"${readOnlyField[1]}" ঘরটি শুধু পড়ার জন্য — এটি বদলানো যায় না।`,
+      `Field "${readOnlyField[1]}" is read-only — it cannot be changed.`,
+    );
+  }
+  const fieldMax = message.match(/Field "([^"]*)" holds at most (\d+) characters/);
+  if (fieldMax) {
+    return pick(
+      lang,
+      `"${fieldMax[1]}" ঘরে সর্বোচ্চ ${fieldMax[2]}টি অক্ষর ধরে — উত্তরটি ছোট করুন।`,
+      `Field "${fieldMax[1]}" holds at most ${fieldMax[2]} characters — shorten the answer.`,
+    );
+  }
+  if (/Fill at least one field/.test(message)) {
+    return pick(lang, 'অন্তত একটি ঘরে উত্তর লিখুন।', 'Fill at least one field before saving.');
+  }
+  if (/No field named|is not a choice of field|cannot be filled here|signature field/.test(message)) {
+    return pick(
+      lang,
+      'ফর্মের কোনো ঘরে এই উত্তর বসানো যায়নি — ঘরগুলো আবার দেখে চেষ্টা করুন।',
+      'That answer could not be written into the form — check the fields and try again.',
+    );
+  }
+  if (/Could not draw the answers|Could not save this form/.test(message)) {
+    return pick(
+      lang,
+      'ফর্মটি সংরক্ষণ করা যায়নি — কোনো ঘরে এমন অক্ষর থাকতে পারে যা ফর্মের অক্ষরে বসে না।',
+      'Could not save this form — a field may hold characters the form font cannot write.',
+    );
+  }
+  if (/Minimum image size must be/.test(message)) {
+    return pick(
+      lang,
+      'ছোট ছবি বাদ দেওয়ার মাপ ০ থেকে ১০০০০-এর মধ্যে পুরো সংখ্যায় লিখুন (বাংলা সংখ্যাও চলবে)।',
+      'Write the minimum image size as a whole number between 0 and 10000 (Bangla digits work too).',
+    );
+  }
+  if (/text item is empty|freehand line needs|box item must|picture item must|opacity must|line width must|invalid position or size/.test(message)) {
+    return pick(
+      lang,
+      'পাতায় বসানো কোনো জিনিস ঠিকমতো তৈরি হয়নি — খালি লেখা বা খুব ছোট আকৃতি সরিয়ে আবার চেষ্টা করুন।',
+      'One of the items on the page is not valid — remove empty text or tiny shapes and try again.',
+    );
+  }
+  if (/picture could not be read/.test(message)) {
+    return pick(lang, 'ছবিটি পড়া যায়নি — PNG বা JPG ফাইল বাছুন।', 'That picture could not be read — choose a PNG or JPG file.');
+  }
+  if (/Outer margin .* too large for this sheet/.test(message)) {
+    return pick(
+      lang,
+      'বাইরের ফাঁকা জায়গা এই শিটের জন্য বেশি বড় — ফাঁক কমান বা বড় শিট বাছুন।',
+      'The outer margin is too large for this sheet — reduce it or pick a bigger sheet.',
+    );
+  }
+  if (/larger than \d+ MB|is empty or not a file/.test(message)) {
+    return pick(lang, 'একটি ফাইল খালি বা অনেক বড় — ছোট সঠিক PDF বাছুন।', 'One file is empty or too large — choose a smaller valid PDF.');
+  }
   if (/Pages per sheet must be/.test(message)) {
     return pick(lang, 'প্রতি শিটে ২, ৪, ৬, ৮, ৯ বা ১৬ পাতা বাছুন।', 'Choose 2, 4, 6, 8, 9 or 16 pages per sheet.');
   }

@@ -11,7 +11,7 @@
 // corner/edge positions; bottom-right usual) even on pages stored
 // rotated 90°/270°, via pdfVisualCoords.ts. Prefix/suffix are
 // Latin-only (built-in Helvetica) — non-Latin becomes '?' and the
-// caller is told. 100% in-browser; nothing is uploaded.
+// caller is told.
 
 import { latinSafeText } from './pdfPageOps';
 import { displayedSize } from './pdfPrintLayout';
@@ -70,8 +70,10 @@ export function formatBatesNumber(
   digits: number,
   suffix: string,
 ): string {
-  if (!Number.isInteger(number) || number < 0) {
-    throw new Error(`Bates number must be a whole number of 0 or more, got ${number}`);
+  if (!Number.isInteger(number) || number < 0 || number > 999_999_999_999) {
+    throw new Error(
+      `Bates number must be a whole number of 0 or more and not too large, got ${number}`,
+    );
   }
   if (!Number.isInteger(digits) || digits < 1 || digits > 12) {
     throw new Error(`Bates digits must be between 1 and 12, got ${digits}`);
@@ -94,8 +96,13 @@ export async function stampBatesNumbers(
   const prefix = options.prefix ?? '';
   const suffix = options.suffix ?? '';
   const firstNumber = options.firstNumber ?? 1;
-  if (!Number.isInteger(firstNumber) || firstNumber < 0) {
-    throw new Error(`First Bates number must be a whole number of 0 or more, got ${firstNumber}`);
+  if (!Number.isInteger(firstNumber) || firstNumber < 0 || firstNumber > 999_999_999_999) {
+    throw new Error(
+      `First Bates number must be a whole number of 0 or more and not too large, got ${firstNumber}`,
+    );
+  }
+  if (prefix.length > 60 || suffix.length > 60) {
+    throw new Error('Bates prefix and suffix must each be at most 60 characters');
   }
   const digits = options.digits ?? 6;
   if (!Number.isInteger(digits) || digits < 1 || digits > 12) {
@@ -110,6 +117,19 @@ export async function stampBatesNumbers(
     throw new Error(`Edge distance must be between 0 and 144 pt, got ${margin}`);
   }
   const position = options.position ?? 'bottom-right';
+  const POSITIONS: StampPosition[] = [
+    'top-left',
+    'top-center',
+    'top-right',
+    'bottom-left',
+    'bottom-center',
+    'bottom-right',
+  ];
+  if (!POSITIONS.includes(position)) {
+    throw new Error(
+      `Stamp position must be one of ${POSITIONS.join(', ')}, got "${position}"`,
+    );
+  }
 
   const { PDFDocument, StandardFonts, rgb, degrees } = await import('pdf-lib');
   let nextNumber = firstNumber;
@@ -161,6 +181,16 @@ export async function stampBatesNumbers(
         displayWidth,
         displayHeight,
       );
+      if (
+        anchor.xd < 0 ||
+        anchor.yd < 0 ||
+        anchor.xd + textWidth > displayWidth ||
+        anchor.yd + fontSize > displayHeight
+      ) {
+        throw new Error(
+          `"${file.name}" page ${output.getPageCount() + 1}: the Bates stamp "${label}" does not fit on the page — shorten the prefix/suffix, reduce the text size or edge distance`,
+        );
+      }
       const p = displayedPointToPdfPoint(anchor.xd, anchor.yd, box, rotation);
       page.drawText(label, {
         x: p.x,
