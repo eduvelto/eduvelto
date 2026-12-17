@@ -6,6 +6,7 @@
 // are the TAC (Type Allocation Code), the next 6 the serial number and
 // the last digit the Luhn check digit.
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits } from '../banglaDigits';
 
 export const imeiCheckerSpec: GeneratedToolSpec = {
   slug: 'imei-checker',
@@ -37,7 +38,7 @@ export const imeiCheckerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { imei: '490154203237518' }, headline: 'Valid IMEI' },
   compute: (inputs) => {
-    const raw = String(inputs.imei ?? '').trim().replace(/[-\s]/g, '');
+    const raw = normalizeBanglaDigits(String(inputs.imei ?? '')).trim().replace(/[-\s]/g, '');
     if (!raw) {
       return {
         ok: false,

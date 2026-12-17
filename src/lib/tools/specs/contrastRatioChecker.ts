@@ -4,13 +4,17 @@
 // (L1 + 0.05) / (L2 + 0.05), with relative luminance from linearised
 // sRGB channels. Ratio runs from 1 (no contrast) to 21 (black on white).
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits } from '../banglaDigits';
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
 function parseHex(raw: string): [number, number, number] | null {
-  const hex = raw.trim().replace(/^#/, '');
+  // Bangla digits (০-৯) typed on a Bangla keyboard count as 0-9, and
+  // the CSS shorthand #RGB expands to #RRGGBB.
+  let hex = normalizeBanglaDigits(raw.trim()).replace(/^#/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(hex)) hex = [...hex].map((c) => c + c).join('');
   if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null;
   return [
     parseInt(hex.slice(0, 2), 16),
@@ -25,6 +29,10 @@ function luminance(rgb: [number, number, number]): number {
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   });
   return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function toHex(rgb: [number, number, number]): string {
+  return `#${rgb.map((c) => c.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
 }
 
 export const contrastRatioCheckerSpec: GeneratedToolSpec = {
@@ -70,8 +78,8 @@ export const contrastRatioCheckerSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'রং #RRGGBB ধাঁচে লিখুন — যেমন #000000।',
-          en: 'Write colours in #RRGGBB format — for example #000000.',
+          bn: 'রং #RRGGBB বা সংক্ষেপে #RGB ধাঁচে লিখুন — যেমন #000000।',
+          en: 'Write colours in #RRGGBB or shorthand #RGB format — for example #000000.',
         },
       };
     }
@@ -92,7 +100,7 @@ export const contrastRatioCheckerSpec: GeneratedToolSpec = {
         bn: 'অনুপাত ১ থেকে ২১-এর মধ্যে হয় — ২১ মানে সর্বোচ্চ কনট্রাস্ট।',
         en: 'The ratio runs from 1 to 21 — 21 is the maximum contrast.',
       },
-      copyText: `Contrast ratio ${String(inputs.foreground)} on ${String(inputs.background)} = ${fmt(ratio)}:1`,
+      copyText: `Contrast ratio ${toHex(fg)} on ${toHex(bg)} = ${fmt(ratio)}:1`,
     };
   },
 };

@@ -73,8 +73,12 @@ export const paperSizeConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { size: 'A4', unit: 'cm' }, headline: '21 × 29.7 cm' },
   compute: (inputs) => {
-    const size = SIZES[String(inputs.size ?? 'A4')];
-    const unit = String(inputs.unit ?? 'cm');
+    const sizeKey = Object.keys(SIZES).find(
+      (k) => k.toLowerCase() === String(inputs.size ?? 'A4').trim().toLowerCase(),
+    );
+    const size = sizeKey ? SIZES[sizeKey] : undefined;
+    const unitRaw = String(inputs.unit ?? 'cm').trim().toLowerCase();
+    const unit = unitRaw === 'in' || unitRaw === 'inches' ? 'inch' : unitRaw;
     const divisor = UNIT_DIVISOR[unit];
     const symbol = UNIT_SYMBOL[unit];
     if (!size || !divisor || !symbol) {

@@ -20753,7 +20753,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `সূত্র: WCAG ২.১ অনুযায়ী অনুপাত = (উজ্জ্বল রঙের আপেক্ষিক উজ্জ্বলতা + ০.০৫) ÷ (অনুজ্জ্বল রঙের আপেক্ষিক উজ্জ্বলতা + ০.০৫)। AA সাধারণ লেখায় কমপক্ষে ৪.৫, AA বড় লেখায় ৩, AAA সাধারণ লেখায় ৭ লাগে।`,
       example: `উদাহরণ: কালো লেখা #000000 সাদা পেছনে #FFFFFF দিলে অনুপাত আসে ২১, যা সর্বোচ্চ মান এবং তিনটি মানদণ্ডেই পাস করে।`,
       faq: [
-        { q: `রঙের নাম লিখলে হবে?`, a: `না, ছয় অঙ্কের হেক্স কোড লাগবে, যেমন #0A3D2C; সংক্ষিপ্ত তিন অঙ্কের কোডও চলবে না।` },
+        { q: `রঙের নাম লিখলে হবে?`, a: `না, হেক্স কোড লাগবে, যেমন #0A3D2C; সংক্ষিপ্ত তিন অঙ্কের কোড (#RGB) ও বাংলা অঙ্কও চলবে।` },
         { q: `সামনে-পেছনে উল্টে দিলে ফল বদলায়?`, a: `না, অনুপাত দুই রঙের উজ্জ্বলতার তুলনা, তাই ক্রম বদলালেও একই ফল আসে।` },
         { q: `গ্রেডিয়েন্ট বা ছবির ওপরের লেখা পরীক্ষা করা যাবে?`, a: `না, এটি শুধু দুটি নির্দিষ্ট রঙের হিসাব; ছবি বা গ্রেডিয়েন্টের প্রতিটি অংশ আলাদা করে দেখতে হয়।` },
         { q: `বড় লেখা বলতে কত বড়?`, a: `WCAG-এ বড় লেখা মানে সাধারণত কমপক্ষে ১৮ পয়েন্ট, বা মোটা হরফে ১৪ পয়েন্ট; ছোট লেখায় ৪.৫ অনুপাতই ধরুন।` },
@@ -20771,7 +20771,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Formula: per WCAG 2.1, ratio = (lighter relative luminance + 0.05) ÷ (darker relative luminance + 0.05). AA normal text needs at least 4.5, AA large text 3, and AAA normal text 7.`,
       example: `Example: black text #000000 on a white background #FFFFFF gives a ratio of 21, the maximum, passing all three levels shown.`,
       faq: [
-        { q: `Can I write a colour name?`, a: `No, a six-digit hex code is required, such as #0A3D2C; three-digit shorthand does not work.` },
+        { q: `Can I write a colour name?`, a: `No, a hex code is required, such as #0A3D2C; three-digit shorthand (#RGB) and Bangla digits also work.` },
         { q: `Does swapping foreground and background matter?`, a: `No, the ratio compares the two luminances, so the order does not change the result.` },
         { q: `Can it check text over a gradient or photo?`, a: `No, it compares two solid colours only; each part of a photo or gradient needs its own check.` },
         { q: `How big is large text?`, a: `In WCAG, large text is generally at least 18 point, or 14 point bold; for smaller text aim for 4.5.` },
@@ -20791,7 +20791,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: টিন্টে মূল রঙের প্রতিটি অংশ সাদার দিকে ওই হারে এগোয়, শেডে কালোর দিকে ওই হারে কমে। বড় করে দেখানো মানটি ৪০% টিন্ট, মূল রং নয়।`,
       example: `উদাহরণ: মূল রং #0A3D2C দিলে ৪০% টিন্ট আসে #6C8B80, আর ২০% শেড আসে #083123।`,
       faq: [
-        { q: `রঙের নাম বা RGB লিখলে হবে?`, a: `না, ছয় অঙ্কের হেক্স কোড লাগবে; সংক্ষিপ্ত তিন অঙ্কের কোড চলবে না।` },
+        { q: `রঙের নাম বা RGB লিখলে হবে?`, a: `না, হেক্স কোড লাগবে; সংক্ষিপ্ত তিন অঙ্কের কোড (#RGB) ও বাংলা অঙ্কও চলবে।` },
         { q: `বিপরীত বা মিলিয়ে রং পাওয়া যাবে?`, a: `না, এখানে শুধু মূল রঙের টিন্ট ও শেড আসে, অন্য রঙের মিল বানানো হয় না।` },
         { q: `বড় মানটি মূল রং নয় কেন?`, a: `বড় করে ৪০% টিন্ট দেখানো হয়; মূল রংটি আপনার বসানো কোডটিই।` },
         { q: `এই রংগুলো লেখার জন্য যথেষ্ট কনট্রাস্ট দেবে?`, a: `তা আলাদা করে কনট্রাস্ট পরীক্ষকে যাচাই করুন; হালকা টিন্টে সাদা লেখা প্রায়ই পড়া যায় না।` },
@@ -20809,7 +20809,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: a tint moves each channel that share of the way toward white; a shade reduces each channel by that share toward black. The headline value is the 40% tint, not the base colour.`,
       example: `Example: base colour #0A3D2C gives a 40% tint of #6C8B80 and a 20% shade of #083123.`,
       faq: [
-        { q: `Can I enter a colour name or RGB?`, a: `No, a six-digit hex code is required; three-digit shorthand does not work.` },
+        { q: `Can I enter a colour name or RGB?`, a: `No, a hex code is required; three-digit shorthand (#RGB) and Bangla digits also work.` },
         { q: `Will it suggest matching colours?`, a: `No, it only produces tints and shades of the base colour, not colour harmonies.` },
         { q: `Why is the headline not my base colour?`, a: `The headline shows the 40% tint; your base colour is the code you entered.` },
         { q: `Will these colours have enough contrast for text?`, a: `Check that separately with a contrast checker; white text on a light tint is often unreadable.` },
@@ -22417,7 +22417,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `আইব্যান চেকার`,
       intro: `ব্যাংক অ্যাকাউন্টের IBAN নম্বর বসালে ISO 13616-এর mod-97 নিয়মে যাচাই করে এই টুল নম্বরটি ঠিকভাবে লেখা হয়েছে কি না। এটি শুধু গাণিতিক যাচাই — নম্বরটি মিললেও অ্যাকাউন্টটি সত্যিই খোলা আছে কি না, বা টাকা ঠিক জায়গায় যাবে কি না, তা এতে বোঝা যায় না।`,
       howTo: [
-        `আইব্যান নম্বরটি বসান; মাঝে ফাঁক থাকলেও চলবে, ছোট হাতের অক্ষরও বড় হাতে বদলে নেওয়া হয়।`,
+        `আইব্যান নম্বরটি বসান; মাঝে ফাঁক বা হাইফেন থাকলেও চলবে, বাংলা অঙ্কও চলবে, ছোট হাতের অক্ষর বড় হাতে বদলে নেওয়া হয়।`,
         `ফল পড়ুন — Valid IBAN বা Invalid IBAN।`,
         `দেশের কোড, চেক সংখ্যা, মোট অক্ষর ও mod-97 ভাগশেষ মিলিয়ে দেখুন।`,
         `ভুল হলে দেশের কোড, চেক সংখ্যা ও অ্যাকাউন্টের অংশ আবার মিলিয়ে নিন।`,
@@ -22435,7 +22435,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `IBAN Validator`,
       intro: `Enter an IBAN and this tool checks it against the ISO 13616 mod-97 rule to see whether the number is written correctly. It is a mathematical check only — a match does not prove the account is open or that money will reach the right place.`,
       howTo: [
-        `Enter the IBAN; spaces are fine, and lowercase letters are converted to uppercase.`,
+        `Enter the IBAN; spaces and hyphens are fine, Bangla digits work too, and lowercase letters are converted to uppercase.`,
         `Read the result: Valid IBAN or Invalid IBAN.`,
         `Check the country code, check digits, length and mod-97 remainder shown.`,
         `If invalid, re-check the country code, check digits and account part.`,
@@ -22455,7 +22455,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `আইএমইআই চেকার`,
       intro: `ফোনের ১৫ অঙ্কের আইএমইআই নম্বর বসালে এই টুল লুন অ্যালগরিদমে দেখে নম্বরটি ঠিকভাবে লেখা হয়েছে কি না, আর TAC, সিরিয়াল ও চেক ডিজিট আলাদা করে দেখায়। এটি শুধু গাণিতিক যাচাই — ফোনটি আসল কি চুরি যাওয়া, তা এতে বোঝা যায় না।`,
       howTo: [
-        `আইএমইআই নম্বরটি লিখুন; মাঝে হাইফেন বা ফাঁক থাকলে তা বাদ যায়।`,
+        `আইএমইআই নম্বরটি লিখুন; মাঝে হাইফেন বা ফাঁক থাকলে তা বাদ যায়, বাংলা অঙ্কেও লেখা যায়।`,
         `ঠিক ১৫টি অঙ্ক আছে কি না দেখুন, কম-বেশি হলে হিসাব হবে না।`,
         `ফলাফলে বৈধ নাকি অবৈধ, সঙ্গে TAC ও সিরিয়াল অংশ পড়ুন।`,
         `অবৈধ এলে ফোনের ডায়ালে *#06# চেপে আসল নম্বরটি মিলিয়ে আবার বসান।`,
@@ -22473,7 +22473,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `IMEI Checker`,
       intro: `Enter a phone's 15-digit IMEI and this tool uses the Luhn algorithm to check whether the number is written correctly, splitting out the TAC, serial and check digit. It is a mathematical check only; it cannot tell whether a phone is genuine or stolen.`,
       howTo: [
-        `Type the IMEI number; hyphens and spaces in it are removed.`,
+        `Type the IMEI number; hyphens and spaces in it are removed, and Bangla digits work too.`,
         `Make sure it has exactly 15 digits, or no check is done.`,
         `Read whether it is valid or invalid, with the TAC and serial parts.`,
         `If it is invalid, dial *#06# on the phone and enter the real number again.`,
@@ -23524,10 +23524,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মোট অক্ষর আর আলাদা অক্ষরের সংখ্যা মিলিয়ে দেখুন।`,
         `লেখা বদলালে ফল সঙ্গে সঙ্গে বদলে যাবে।`,
       ],
-      formula: `নিয়ম: লেখার প্রতিটি অক্ষর ছোট হাতের করে গোনা হয়, তাই H আর h একই অক্ষর ধরা হয়। সবচেয়ে বেশি সংখ্যার অক্ষরটি দেখানো হয়; সমান সংখ্যায় থাকলে বর্ণমালায় আগে আসা অক্ষরটি ধরা হয়।`,
+      formula: `নিয়ম: লেখার প্রতিটি অক্ষর ছোট হাতের করে গোনা হয়, তাই H আর h একই অক্ষর ধরা হয়। কার বা যুক্তাক্ষরসহ অক্ষর একটি অক্ষর হিসেবে গোনা হয়। সবচেয়ে বেশি সংখ্যার অক্ষরটি দেখানো হয়; সমান সংখ্যায় থাকলে বর্ণমালায় আগে আসা অক্ষরটি ধরা হয়।`,
       example: `উদাহরণ: hello world লিখলে মোট অক্ষর ১০টি, আলাদা অক্ষর ৭টি, আর সবচেয়ে বেশি ব্যবহৃত অক্ষর l — মোট ৩ বার। ফাঁকটি গণনায় আসে না।`,
       faq: [
-        { q: `বাংলা লেখা গোনা যায় কি?`, a: `হ্যাঁ, অক্ষর হিসেবে বাংলা অক্ষরও গোনা হয়; ফল মিলিয়ে নিন।` },
+        { q: `বাংলা লেখা গোনা যায় কি?`, a: `হ্যাঁ। কার বা যুক্তাক্ষরসহ অক্ষর (যেমন লা, ক্ত) একটি অক্ষর হিসেবে গোনা হয়, তাই বাংলা শব্দের অক্ষরসংখ্যা ঠিকভাবে আসে।` },
         { q: `সংখ্যা ও যতিচিহ্ন কি গোনা হয়?`, a: `না, শুধু অক্ষর গোনা হয়।` },
         { q: `দুটি অক্ষর সমানবার এলে কোনটি দেখায়?`, a: `বর্ণমালায় আগে আসা অক্ষরটি দেখানো হয়।` },
         { q: `শুধু সংখ্যা বসালে কী হয়?`, a: `অন্তত একটি অক্ষর বসাতে বলা হয়, হিসাব হয় না।` },
@@ -23542,10 +23542,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the total letters and the number of unique letters.`,
         `Change the text and the result updates with it.`,
       ],
-      formula: `Rule: every letter is lowercased before counting, so H and h are the same letter. The letter with the highest count is shown; on a tie, the one earlier in the alphabet wins.`,
+      formula: `Rule: every letter is lowercased before counting, so H and h are the same letter. A letter with its vowel sign or a conjunct counts as one character. The letter with the highest count is shown; on a tie, the one earlier in the alphabet wins.`,
       example: `Example: hello world has 10 letters in total and 7 unique letters, and the most frequent is l, appearing 3 times. The space is not counted.`,
       faq: [
-        { q: `Does Bangla text get counted?`, a: `Yes, Bangla letters count as letters too; check the result yourself.` },
+        { q: `Does Bangla text get counted?`, a: `Yes. A letter with its vowel sign or a conjunct (such as লা or ক্ত) counts as one character, so Bangla words are counted correctly.` },
         { q: `Are digits and punctuation counted?`, a: `No, only letters are counted.` },
         { q: `What if two letters tie?`, a: `The one earlier in the alphabet is shown.` },
         { q: `What if I enter only digits?`, a: `You are asked for at least one letter, and nothing is counted.` },
