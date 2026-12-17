@@ -248,22 +248,47 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+function safeUrl(url: string): boolean {
+  if (/^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|\.\/|\.\.\/)/i.test(url)) return true;
+  // Plain relative path (page.html) yes; any other scheme (javascript:) no.
+  return !/^[a-z][a-z0-9+.-]*:/i.test(url) && !url.startsWith('//');
+}
+
 function inlineMarkdown(s: string): string {
-  // Order matters: code first (protect its contents), then bold/italic/links.
-  const codeSpans: string[] = [];
-  let out = s.replace(/`([^`]+)`/g, (_, c: string) => {
-    codeSpans.push(`<code>${escapeHtml(c)}</code>`);
-    return `\u0000${codeSpans.length - 1}\u0000`;
+  // Order matters: code, escapes and links/images are protected first
+  // (their contents must not be re-read as emphasis), then the rest is
+  // escaped and emphasis applied.
+  const held: string[] = [];
+  const hold = (html: string): string => {
+    held.push(html);
+    return `\u0000${held.length - 1}\u0000`;
+  };
+  let out = s.replace(/`([^`]+)`/g, (_, c: string) => hold(`<code>${escapeHtml(c)}</code>`));
+  out = out.replace(/\\([\\`*_{}[\]()#+\-.!|~>])/g, (_, c: string) => hold(escapeHtml(c)));
+  const urlPart = String.raw`((?:[^()\s]|\([^()]*\))+)(?:\s+"([^"]*)")?`;
+  out = out.replace(new RegExp(String.raw`!\[([^\]]*)\]\(${urlPart}\)`, 'g'), (whole, alt: string, url: string, title?: string) => {
+    if (!safeUrl(url)) return whole;
+    const t = title ? ` title="${escapeHtml(title)}"` : '';
+    return hold(`<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}"${t}>`);
+  });
+  out = out.replace(new RegExp(String.raw`\[([^\]]+)\]\(${urlPart}\)`, 'g'), (whole, text: string, url: string, title?: string) => {
+    if (!safeUrl(url)) return whole;
+    const t = title ? ` title="${escapeHtml(title)}"` : '';
+    const external = /^https?:\/\//i.test(url) ? ' rel="noopener" target="_blank"' : '';
+    return hold(`<a href="${escapeHtml(url)}"${external}${t}>${inlineMarkdown(text)}</a>`);
   });
   out = escapeHtml(out);
-  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
-  out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  // Underscore emphasis does not apply inside a word (snake_case_name).
-  out = out.replace(/(?<![\p{L}\p{N}_])_([^_]+)_(?![\p{L}\p{N}_])/gu, '<em>$1</em>');
-  out = out.replace(/~~([^~]+)~~/g, '<del>$1</del>');
-  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener" target="_blank">$1</a>');
-  out = out.replace(/\u0000(\d+)\u0000/g, (_, i: string) => codeSpans[Number(i)]);
+  const emphasis = (x: string): string =>
+    x
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      // Underscore emphasis does not apply inside a word (snake_case_name).
+      .replace(/(?<![\p{L}\p{N}_])_([^_]+)_(?![\p{L}\p{N}_])/gu, '<em>$1</em>')
+      .replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  out = out.replace(/\*\*\*(.+?)\*\*\*/g, (_, c: string) => `<strong><em>${emphasis(c)}</em></strong>`);
+  out = out.replace(/\*\*(.+?)\*\*/g, (_, c: string) => `<strong>${emphasis(c)}</strong>`);
+  out = out.replace(/__(.+?)__/g, (_, c: string) => `<strong>${emphasis(c)}</strong>`);
+  out = emphasis(out);
+  out = out.replace(/\u0000(\d+)\u0000/g, (_, i: string) => held[Number(i)]);
   return out;
 }
 
@@ -274,7 +299,7 @@ function inlineMarkdown(s: string): string {
  */
 export function markdownToHtml(md: string): { html: string } {
   if (md.trim() === '') throw new Error('Type or paste some Markdown first');
-  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const lines = md.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
   const out: string[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -295,47 +320,57 @@ export function markdownToHtml(md: string): { html: string } {
       out.push(`<pre><code>${escapeHtml(buf.join('\n'))}</code></pre>`);
       continue;
     }
-    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    const heading = line.match(/^(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/);
     if (heading) {
       out.push(`<h${heading[1].length}>${inlineMarkdown(heading[2])}</h${heading[1].length}>`);
       i += 1;
       continue;
     }
-    if (/^---+$/.test(line.trim()) || /^\*\*\*+$/.test(line.trim())) {
+    if (/^---+$/.test(line.trim()) || /^\*\*\*+$/.test(line.trim()) || /^___+$/.test(line.trim())) {
       out.push('<hr>');
       i += 1;
       continue;
     }
-    const quote = line.match(/^>\s?(.*)$/);
-    if (quote) {
-      out.push(`<blockquote>${inlineMarkdown(quote[1])}</blockquote>`);
-      i += 1;
-      continue;
-    }
-    const img = line.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)\s*$/);
-    if (img) {
-      out.push(`<p><img src="${img[2]}" alt="${escapeHtml(img[1])}"></p>`);
-      i += 1;
-      continue;
-    }
-    const ul = line.match(/^[-*]\s+(.*)$/);
-    const ol = line.match(/^\d+\.\s+(.*)$/);
-    if (ul || ol) {
-      const tag = ul ? 'ul' : 'ol';
-      const items: string[] = [];
-      while (i < lines.length) {
-        const m = ul ? lines[i].match(/^[-*]\s+(.*)$/) : lines[i].match(/^\d+\.\s+(.*)$/);
-        if (!m) break;
-        items.push(`<li>${inlineMarkdown(m[1])}</li>`);
+    if (/^>\s?/.test(line)) {
+      const buf: string[] = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) {
+        buf.push(lines[i].replace(/^>\s?/, ''));
         i += 1;
       }
-      out.push(`<${tag}>${items.join('')}</${tag}>`);
+      out.push(`<blockquote>${buf.map(inlineMarkdown).join('<br>')}</blockquote>`);
+      continue;
+    }
+    if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+      interface Item { level: number; ordered: boolean; text: string; children: Item[] }
+      const roots: Item[] = [];
+      const stack: Item[] = [];
+      while (i < lines.length) {
+        const m = lines[i].match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+        if (!m) break;
+        const item: Item = {
+          level: Math.min(Math.floor(m[1].replace(/\t/g, '  ').length / 2), stack.length),
+          ordered: /\d/.test(m[2]),
+          text: m[3],
+          children: [],
+        };
+        while (stack.length > item.level) stack.pop();
+        if (stack.length === 0) roots.push(item);
+        else stack[stack.length - 1].children.push(item);
+        stack.push(item);
+        i += 1;
+      }
+      const render = (items: Item[]): string => {
+        const tag = items[0].ordered ? 'ol' : 'ul';
+        const lis = items.map((it) => `<li>${inlineMarkdown(it.text)}${it.children.length ? render(it.children) : ''}</li>`);
+        return `<${tag}>${lis.join('')}</${tag}>`;
+      };
+      out.push(render(roots));
       continue;
     }
     // Paragraph: gather consecutive plain lines.
     const buf: string[] = [line];
     i += 1;
-    while (i < lines.length && lines[i].trim() !== '' && !lines[i].match(/^(#{1,6}\s|```|[-*]\s|\d+\.\s|>\s?)/)) {
+    while (i < lines.length && lines[i].trim() !== '' && !lines[i].match(/^(#{1,6}\s|```|\s*[-*+]\s|\s*\d+\.\s|>\s?)/)) {
       buf.push(lines[i]);
       i += 1;
     }
@@ -353,49 +388,100 @@ export function htmlToMarkdown(html: string): { markdown: string } {
   if (html.trim() === '') throw new Error('Paste some HTML first');
   if (typeof DOMParser === 'undefined') throw new Error('HTML to Markdown needs a browser');
   const doc = new DOMParser().parseFromString(html, 'text/html');
-  doc.querySelectorAll('script, style').forEach((el) => el.remove());
-  const lines: string[] = [];
+  doc.querySelectorAll('script, style, iframe, object, embed, form, button, input, select, textarea, svg').forEach((el) => el.remove());
   const inline = (el: Element): string => {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'br') return '  \n';
+    if (tag === 'img') {
+      const src = el.getAttribute('src') ?? '';
+      return safeUrl(src) ? `![${el.getAttribute('alt') ?? ''}](${src})` : (el.getAttribute('alt') ?? '');
+    }
     let s = '';
     el.childNodes.forEach((node) => {
-      if (node.nodeType === 3) s += node.textContent ?? '';
-      else if (node.nodeType === 1) s += inline(node as Element);
+      if (node.nodeType === 3) s += (node.textContent ?? '').replace(/\s+/g, ' ');
+      else if (node.nodeType === 1) {
+        const child = node as Element;
+        // Nested lists are rendered by the list walker, not inline.
+        if (child.tagName.toLowerCase() === 'ul' || child.tagName.toLowerCase() === 'ol') return;
+        s += inline(child);
+      }
     });
-    const tag = el.tagName.toLowerCase();
-    if (tag === 'strong' || tag === 'b') return `**${s}**`;
-    if (tag === 'em' || tag === 'i') return `*${s}*`;
-    if (tag === 'code') return `\`${s}\``;
-    if (tag === 'a') return `[${s}](${(el as HTMLAnchorElement).href || ''})`;
+    if (tag === 'strong' || tag === 'b') return s.trim() ? `**${s.trim()}**` : s;
+    if (tag === 'em' || tag === 'i') return s.trim() ? `*${s.trim()}*` : s;
+    if (tag === 'del' || tag === 's') return s.trim() ? `~~${s.trim()}~~` : s;
+    if (tag === 'code') return `\`${s.trim()}\``;
+    if (tag === 'a') {
+      // getAttribute keeps the author's relative link; .href would
+      // resolve it against the page. Unsafe schemes become plain text.
+      const href = el.getAttribute('href') ?? '';
+      return href && safeUrl(href) ? `[${s.trim()}](${href})` : s;
+    }
     return s;
   };
-  doc.body.childNodes.forEach((node) => {
-    if (node.nodeType === 3) {
-      const t = (node.textContent ?? '').trim();
-      if (t) lines.push(t);
-      return;
-    }
-    if (node.nodeType !== 1) return;
-    const el = node as Element;
-    const tag = el.tagName.toLowerCase();
-    if (/^h[1-6]$/.test(tag)) {
-      lines.push(`${'#'.repeat(Number(tag[1]))} ${inline(el)}`);
-    } else if (tag === 'p') {
-      lines.push(inline(el));
-    } else if (tag === 'ul' || tag === 'ol') {
-      el.querySelectorAll('li').forEach((li, idx) => {
-        lines.push(tag === 'ul' ? `- ${inline(li)}` : `${idx + 1}. ${inline(li)}`);
+  const listLines = (el: Element, depth: number): string[] => {
+    const ordered = el.tagName.toLowerCase() === 'ol';
+    const out: string[] = [];
+    let idx = 0;
+    el.childNodes.forEach((node) => {
+      if (node.nodeType !== 1 || (node as Element).tagName.toLowerCase() !== 'li') return;
+      const li = node as Element;
+      idx += 1;
+      out.push(`${'  '.repeat(depth)}${ordered ? `${idx}.` : '-'} ${inline(li).trim()}`);
+      li.childNodes.forEach((child) => {
+        if (child.nodeType === 1 && ['ul', 'ol'].includes((child as Element).tagName.toLowerCase())) {
+          out.push(...listLines(child as Element, depth + 1));
+        }
       });
-    } else if (tag === 'blockquote') {
-      lines.push(`> ${inline(el)}`);
-    } else if (tag === 'pre') {
-      lines.push('```\n' + (el.textContent ?? '') + '\n```');
-    } else if (tag === 'hr') {
-      lines.push('---');
-    } else if (tag === 'img') {
-      lines.push(`![${el.getAttribute('alt') ?? ''}](${el.getAttribute('src') ?? ''})`);
-    }
-  });
-  return { markdown: lines.join('\n\n') };
+    });
+    return out;
+  };
+  const tableMd = (el: Element): string => {
+    const rows: string[][] = [];
+    el.querySelectorAll('tr').forEach((tr) => {
+      const cells: string[] = [];
+      tr.querySelectorAll('th, td').forEach((cell) => cells.push(inline(cell).trim().replace(/\|/g, '\\|')));
+      if (cells.length) rows.push(cells);
+    });
+    if (rows.length === 0) return '';
+    const width = Math.max(...rows.map((r) => r.length));
+    const pad = (r: string[]) => [...r, ...Array(width - r.length).fill('')];
+    const [head, ...body] = rows;
+    return [
+      `| ${pad(head).join(' | ')} |`,
+      `| ${Array(width).fill('---').join(' | ')} |`,
+      ...body.map((r) => `| ${pad(r).join(' | ')} |`),
+    ].join('\n');
+  };
+  const blocks: string[] = [];
+  const walk = (parent: Element): void => {
+    parent.childNodes.forEach((node) => {
+      if (node.nodeType === 3) {
+        const t = (node.textContent ?? '').replace(/\s+/g, ' ').trim();
+        if (t) blocks.push(t);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const el = node as Element;
+      const tag = el.tagName.toLowerCase();
+      if (/^h[1-6]$/.test(tag)) blocks.push(`${'#'.repeat(Number(tag[1]))} ${inline(el).trim()}`);
+      else if (tag === 'p') { const t = inline(el).trim(); if (t) blocks.push(t); }
+      else if (tag === 'ul' || tag === 'ol') blocks.push(listLines(el, 0).join('\n'));
+      else if (tag === 'blockquote') {
+        const inner: string[] = [];
+        const saved = blocks.length;
+        walk(el);
+        inner.push(...blocks.splice(saved));
+        const text = inner.length ? inner.join('\n\n') : inline(el).trim();
+        if (text) blocks.push(text.split('\n').map((l) => `> ${l}`).join('\n'));
+      } else if (tag === 'pre') blocks.push('```\n' + (el.textContent ?? '').replace(/\n$/, '') + '\n```');
+      else if (tag === 'hr') blocks.push('---');
+      else if (tag === 'table') { const t = tableMd(el); if (t) blocks.push(t); }
+      else if (tag === 'img') { const t = inline(el).trim(); if (t) blocks.push(t); }
+      else walk(el); // div/section/article/main/li and other containers
+    });
+  };
+  walk(doc.body);
+  return { markdown: blocks.filter((b) => b.trim() !== '').join('\n\n') };
 }
 
 /* Text sorting lives in textUtils.ts (shared with Duplicate Line Remover); re-exported here. */

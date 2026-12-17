@@ -2,11 +2,12 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, CopyButton, Tiles, ButtonRow, ClearButton, ExampleButton, inputStyle, shortInputStyle, labelStyle, cardStyle } from './toolUi';
+import { ToolHero, CopyButton, Tiles, ButtonRow, ClearButton, ExampleButton, inputStyle, shortInputStyle, labelStyle, cardStyle, buttonStyle, noteStyle } from './toolUi';
+import { downloadBlob } from '../../lib/tools/pdfSample';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 import { findReplace } from '../../lib/tools/findReplace';
 
 
@@ -33,8 +34,11 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+const download = (name: string, text: string) => downloadBlob(name, new Blob([text], { type: 'text/plain;charset=utf-8' }));
+
 export function FindAndReplaceTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
   const [input, setInput] = useState('');
   const [find, setFind] = useState('');
   const [replace, setReplace] = useState('');
@@ -70,17 +74,19 @@ export function FindAndReplaceTool() {
         <label style={{ fontSize: 15 }}><input type="checkbox" checked={wholeWord} onChange={(e) => setWholeWord(e.target.checked)} /> {t({ bn: 'শুধু পুরো শব্দ', en: 'Whole word only' })}</label>
         <label style={{ fontSize: 15 }}><input type="checkbox" checked={useRegex} onChange={(e) => setUseRegex(e.target.checked)} /> {t({ bn: 'রেগেক্স ব্যবহার করুন', en: 'Use regex' })}</label>
       </div>
-      {result.error ? <div style={errorStyle} role="alert">{result.error}</div> : null}
-      <Tiles items={[{ labelBn: 'বদলানো হয়েছে', labelEn: 'Replacements', value: String(result.count) }]} />
+      {result.error ? <div style={errorStyle} role="alert">{t({ bn: 'রেগেক্সটি ঠিক নয় — বন্ধনী বা চিহ্ন মিলিয়ে আবার লিখুন।', en: 'That regex is not valid — check its brackets and symbols, then try again.' })} ({result.error})</div> : null}
+      <Tiles items={[{ labelBn: 'বদলানো হয়েছে', labelEn: 'Replacements', value: num(result.count) }]} />
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="fr-output">{t({ bn: 'ফলাফল', en: 'Result' })}</label>
         <textarea id="fr-output" style={outputStyle} value={result.result} readOnly aria-readonly="true" />
       </div>
       <ButtonRow>
-        <CopyButton text={result.result} />
+        <CopyButton text={result.result} disabled={result.result === '' || result.error !== ''} />
+        <button type="button" style={buttonStyle} disabled={result.result === '' || result.error !== ''} onClick={() => download('eduvelto-replaced.txt', result.result)}>{t({ bn: 'ডাউনলোড (.txt)', en: 'Download (.txt)' })}</button>
         <ExampleButton onLoad={() => { setInput('The cat sat on the mat. The cat is happy.'); setFind('cat'); setReplace('dog'); }} />
-        <ClearButton onClear={() => { setInput(''); setFind(''); setReplace(''); }} disabled={input === ''} />
+        <ClearButton onClear={() => { setInput(''); setFind(''); setReplace(''); }} disabled={input === '' && find === '' && replace === ''} />
       </ButtonRow>
+      <p style={noteStyle}>{t({ bn: '“শুধু পুরো শব্দ” রেগেক্সের সঙ্গেও কাজ করে। সাধারণ মোডে বদলি লেখা হুবহু বসে; রেগেক্স মোডে $1 দিয়ে ধরা অংশ ব্যবহার করা যায়।', en: '“Whole word only” works together with regex too. In plain mode the replacement is inserted exactly as typed; in regex mode $1 inserts a captured group.' })}</p>
     </section>
   );
 }

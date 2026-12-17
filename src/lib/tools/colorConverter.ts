@@ -6,7 +6,7 @@
 export interface Rgb { r: number; g: number; b: number; }
 export interface Hsl { h: number; s: number; l: number; }
 export interface Cmyk { c: number; m: number; y: number; k: number; }
-export interface ColorAll { hex: string; rgb: Rgb; hsl: Hsl; cmyk: Cmyk; }
+export interface ColorAll { hex: string; rgb: Rgb; hsl: Hsl; cmyk: Cmyk; /** 0–1, present only when the input carried transparency. */ alpha?: number; }
 
 export function parseHex(input: string): Rgb | null {
   const hex = input.trim().replace(/^#/, '');
@@ -85,28 +85,73 @@ export function cmykToRgb({ c, m, y, k }: Cmyk): Rgb {
   };
 }
 
-export function parseColorInput(input: string): Rgb | null {
-  const trimmed = input.trim();
-  const hex = parseHex(trimmed);
-  if (hex) return hex;
-  const rgbMatch = /^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i.exec(trimmed);
-  if (rgbMatch) {
-    const [r, g, b] = [Number(rgbMatch[1]), Number(rgbMatch[2]), Number(rgbMatch[3])];
-    if ([r, g, b].every((v) => v >= 0 && v <= 255)) return { r, g, b };
-    return null;
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+function latinDigits(s: string): string {
+  return s.replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
+}
+
+/** Alpha from "0.5" or "50%"; null when absent, NaN when out of range. */
+function parseAlpha(raw: string | undefined): number | null {
+  if (raw === undefined) return null;
+  const v = raw.endsWith('%') ? Number(raw.slice(0, -1)) / 100 : Number(raw);
+  return v >= 0 && v <= 1 ? Math.round(v * 100) / 100 : NaN;
+}
+
+export interface ParsedColor { rgb: Rgb; alpha?: number; }
+
+/**
+ * Accepts HEX (3/4/6/8 digits), rgb()/rgba() and hsl()/hsla() in both
+ * comma and modern space/slash syntax, percentage RGB channels,
+ * cmyk(), and Bangla digits in the numeric forms.
+ */
+export function parseColorFull(input: string): ParsedColor | null {
+  const trimmed = latinDigits(input.trim());
+  const hexDigits = trimmed.replace(/^#/, '');
+  if (/^[0-9a-fA-F]{4}$|^[0-9a-fA-F]{8}$/.test(hexDigits)) {
+    const rgb = parseHex(hexDigits.slice(0, hexDigits.length === 4 ? 3 : 6));
+    if (!rgb) return null;
+    const aHex = hexDigits.length === 4 ? hexDigits[3] + hexDigits[3] : hexDigits.slice(6, 8);
+    return { rgb, alpha: Math.round((parseInt(aHex, 16) / 255) * 100) / 100 };
   }
-  const hslMatch = /^hsl\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)%\s*,\s*(\d+(?:\.\d+)?)%\s*\)$/i.exec(trimmed);
+  const hex = parseHex(trimmed);
+  if (hex) return { rgb: hex };
+  const rgbMatch = /^rgba?\(\s*(\d+(?:\.\d+)?%?)[\s,]+(\d+(?:\.\d+)?%?)[\s,]+(\d+(?:\.\d+)?%?)(?:\s*(?:,|\/)\s*(\d+(?:\.\d+)?%?))?\s*\)$/i.exec(trimmed);
+  if (rgbMatch) {
+    const channel = (raw: string) => (raw.endsWith('%') ? (Number(raw.slice(0, -1)) / 100) * 255 : Number(raw));
+    const [r, g, b] = [channel(rgbMatch[1]), channel(rgbMatch[2]), channel(rgbMatch[3])];
+    const alpha = parseAlpha(rgbMatch[4]);
+    if (![r, g, b].every((v) => v >= 0 && v <= 255) || Number.isNaN(alpha)) return null;
+    const rgb = { r: Math.round(r), g: Math.round(g), b: Math.round(b) };
+    return alpha === null ? { rgb } : { rgb, alpha };
+  }
+  const hslMatch = /^hsla?\(\s*(-?\d+(?:\.\d+)?)(?:deg)?[\s,]+(\d+(?:\.\d+)?)%[\s,]+(\d+(?:\.\d+)?)%(?:\s*(?:,|\/)\s*(\d+(?:\.\d+)?%?))?\s*\)$/i.exec(trimmed);
   if (hslMatch) {
     const [h, s, l] = [Number(hslMatch[1]), Number(hslMatch[2]), Number(hslMatch[3])];
-    if (s <= 100 && l <= 100) return hslToRgb({ h, s, l });
+    const alpha = parseAlpha(hslMatch[4]);
+    if (s > 100 || l > 100 || Number.isNaN(alpha)) return null;
+    const rgb = hslToRgb({ h, s, l });
+    return alpha === null ? { rgb } : { rgb, alpha };
+  }
+  const cmykMatch = /^cmyk\(\s*(\d+(?:\.\d+)?)%?[\s,]+(\d+(?:\.\d+)?)%?[\s,]+(\d+(?:\.\d+)?)%?[\s,]+(\d+(?:\.\d+)?)%?\s*\)$/i.exec(trimmed);
+  if (cmykMatch) {
+    const [c, m, y, k] = [Number(cmykMatch[1]), Number(cmykMatch[2]), Number(cmykMatch[3]), Number(cmykMatch[4])];
+    if (![c, m, y, k].every((v) => v >= 0 && v <= 100)) return null;
+    return { rgb: cmykToRgb({ c, m, y, k }) };
   }
   return null;
 }
 
+export function parseColorInput(input: string): Rgb | null {
+  return parseColorFull(input)?.rgb ?? null;
+}
+
 export function convertColor(input: string): ColorAll | null {
-  const rgb = parseColorInput(input);
-  if (!rgb) return null;
-  return { hex: rgbToHex(rgb), rgb, hsl: rgbToHsl(rgb), cmyk: rgbToCmyk(rgb) };
+  const parsed = parseColorFull(input);
+  if (!parsed) return null;
+  const { rgb, alpha } = parsed;
+  const all: ColorAll = { hex: rgbToHex(rgb), rgb, hsl: rgbToHsl(rgb), cmyk: rgbToCmyk(rgb) };
+  if (alpha !== undefined) all.alpha = alpha;
+  return all;
 }
 
 export function rgbString(rgb: Rgb): string {

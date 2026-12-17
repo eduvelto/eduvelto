@@ -2,11 +2,10 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, CopyButton, ButtonRow, ExampleButton, shortInputStyle, labelStyle, cardStyle } from './toolUi';
+import { ToolHero, CopyButton, ButtonRow, ExampleButton, ClearButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { convertColor, rgbString, hslString, cmykString } from '../../lib/tools/colorConverter';
 
 
@@ -47,7 +46,7 @@ export function ColorConverterTool() {
       <ToolHero titleBn="রং কনভার্টার" titleEn="Color Converter" descBn="HEX, RGB, HSL ও CMYK রংয়ের মধ্যে রূপান্তর করুন।" descEn="Convert colours between HEX, RGB, HSL and CMYK." />
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 220px' }}>
-          <label style={labelStyle} htmlFor="cc-input">{t({ bn: 'রং লিখুন (HEX / rgb() / hsl())', en: 'Enter a colour (HEX / rgb() / hsl())' })}</label>
+          <label style={labelStyle} htmlFor="cc-input">{t({ bn: 'রং লিখুন (HEX / rgb() / hsl() / cmyk())', en: 'Enter a colour (HEX / rgb() / hsl() / cmyk())' })}</label>
           <input id="cc-input" style={shortInputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="#12766e" />
         </div>
         <div>
@@ -66,6 +65,9 @@ export function ColorConverterTool() {
               { label: 'RGB', value: rgbString(color.rgb) },
               { label: 'HSL', value: hslString(color.hsl) },
               { label: 'CMYK', value: cmykString(color.cmyk) },
+              ...(color.alpha !== undefined
+                ? [{ label: 'RGBA', value: `rgba(${color.rgb.r}, ${color.rgb.g}, ${color.rgb.b}, ${color.alpha})` }]
+                : []),
             ].map((row) => (
               <div key={row.label} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 10, padding: '12px' }}>
                 <div style={{ fontSize: 12, color: 'var(--muted)' }}>{row.label}</div>
@@ -76,11 +78,13 @@ export function ColorConverterTool() {
           </div>
         </>
       ) : (
-        <div style={errorStyle} role="alert">{t({ bn: 'রংটি চেনা যায়নি। উদাহরণ: #12766e, rgb(18, 118, 110) বা hsl(175, 74%, 27%)।', en: 'Could not read that colour. Examples: #12766e, rgb(18, 118, 110) or hsl(175, 74%, 27%).' })}</div>
+        <div style={errorStyle} role="alert">{t({ bn: 'রংটি চেনা যায়নি। উদাহরণ: #12766e, rgb(18, 118, 110), hsl(175, 74%, 27%) বা cmyk(85%, 0%, 7%, 54%)। RGB-র মান ০–২৫৫ ও শতকরা মান ০–১০০ হতে হবে।', en: 'Could not read that colour. Examples: #12766e, rgb(18, 118, 110), hsl(175, 74%, 27%) or cmyk(85%, 0%, 7%, 54%). RGB values must be 0–255 and percentages 0–100.' })}</div>
       )}
       <ButtonRow>
         <ExampleButton onLoad={() => setInput('#f59e0b')} />
+        <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
+      <p style={noteStyle}>{t({ bn: 'rgb(255 0 0), rgba(255, 0, 0, 0.5), #ff000080-এর মতো স্বচ্ছতাসহ রং এবং বাংলা সংখ্যাও চলবে। স্বচ্ছতা থাকলে RGBA মান আলাদা করে দেখানো হয়।', en: 'Modern forms like rgb(255 0 0), rgba(255, 0, 0, 0.5) and #ff000080 work too, as do Bangla digits. When transparency is present, the RGBA value is shown separately.' })}</p>
     </section>
   );
 }

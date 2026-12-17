@@ -1,10 +1,11 @@
 // Eduvelto — Text Sorter tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: sortTextLines() in src/lib/tools/textUtils.ts (Bangla-aware collation via Intl.Collator bn). 100% in-browser; nothing is uploaded.
+// Engine: sortTextLines() in src/lib/tools/textUtils.ts (Bangla-aware collation via Intl.Collator bn).
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { ToolHero, Tiles, CopyButton, ButtonRow, ExampleButton, ClearButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { ToolHero, Tiles, CopyButton, ButtonRow, ExampleButton, ClearButton, inputStyle, labelStyle, cardStyle, noteStyle, buttonStyle } from './toolUi';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 import { sortTextLines, type SortMode } from '../../lib/tools/textUtils';
 
 
@@ -43,10 +44,13 @@ export function TextSorterTool() {
   const [trim, setTrim] = useState(true);
   const [blanks, setBlanks] = useState<'keep' | 'remove' | 'one'>('remove');
   const [lineNumbers, setLineNumbers] = useState(false);
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
 
   const result = useMemo(
     () => sortTextLines(input, { mode, dedupe, ignoreCase, trim, blanks }),
-    [input, mode, dedupe, ignoreCase, trim, blanks],
+    // shuffleSeed: pressing “Shuffle again” re-rolls without editing the text.
+    [input, mode, dedupe, ignoreCase, trim, blanks, shuffleSeed],
   );
   const output = lineNumbers ? result.lines.map((l, i) => `${i + 1}. ${l}`).join('\n') : result.lines.join('\n');
   const reduction = result.totalLines > 0 ? Math.round(((result.totalLines - result.lines.length) / result.totalLines) * 100) : 0;
@@ -101,23 +105,26 @@ export function TextSorterTool() {
         </label>
       </div>
       <Tiles items={[
-        { labelBn: 'মোট লাইন', labelEn: 'Total lines', value: String(result.totalLines) },
-        { labelBn: 'ফাঁকা ছাড়া', labelEn: 'Non-blank', value: String(result.nonBlank) },
-        { labelBn: 'আলাদা লাইন', labelEn: 'Distinct', value: String(result.distinct) },
-        { labelBn: 'ডুপ্লিকেট ঘটনা', labelEn: 'Duplicate occurrences', value: String(result.duplicateOccurrences) },
-        { labelBn: 'ডুপ্লিকেট দল', labelEn: 'Duplicate groups', value: String(result.duplicateGroups) },
-        { labelBn: 'কমেছে', labelEn: 'Reduction', value: `${reduction}%` },
+        { labelBn: 'মোট লাইন', labelEn: 'Total lines', value: num(result.totalLines) },
+        { labelBn: 'ফাঁকা ছাড়া', labelEn: 'Non-blank', value: num(result.nonBlank) },
+        { labelBn: 'আলাদা লাইন', labelEn: 'Distinct', value: num(result.distinct) },
+        { labelBn: 'ডুপ্লিকেট ঘটনা', labelEn: 'Duplicate occurrences', value: num(result.duplicateOccurrences) },
+        { labelBn: 'ডুপ্লিকেট দল', labelEn: 'Duplicate groups', value: num(result.duplicateGroups) },
+        { labelBn: 'কমেছে', labelEn: 'Reduction', value: lang === 'bn' ? `${toBanglaDigits(reduction)}%` : `${reduction}%` },
       ]} />
       <div style={{ marginTop: 14 }}>
         <label style={labelStyle} htmlFor="ts-output">{t({ bn: 'ফলাফল', en: 'Result' })}</label>
         <textarea id="ts-output" style={{ ...inputStyle, minHeight: 140 }} value={output} readOnly />
       </div>
       <ButtonRow>
-        <CopyButton text={output} labelBn="ফলাফল কপি করুন" labelEn="Copy result" />
+        <CopyButton text={output} disabled={output === ''} labelBn="ফলাফল কপি করুন" labelEn="Copy result" />
+        {mode === 'shuffle' ? (
+          <button type="button" style={buttonStyle} onClick={() => setShuffleSeed((v) => v + 1)}>{t({ bn: 'আবার এলোমেলো করুন', en: 'Shuffle again' })}</button>
+        ) : null}
         {/* Ads rollout B3 (27 Nov 2026): this download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}
         <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadText('eduvelto-sorted.txt', output)} />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'বাংলা লাইন বাংলার বর্ণক্রমে সাজানো হয় (অ-এর আগে আ নয়) — ইংরেজি ক্রমে সাজালে বাংলা ভুলভাবে সাজে। সংখ্যা মোডে ২-এর আগে ১০ আসে না; ১, ২, ১০ এই ক্রমে আসে।', en: 'Bangla lines sort in Bangla alphabetical order — English collation would order them wrongly. In numeric mode 2 comes before 10, as 1, 2, 10.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'বাংলা লাইন বাংলার বর্ণক্রমে সাজানো হয় (অ-এর আগে আ নয়) — ইংরেজি ক্রমে সাজালে বাংলা ভুলভাবে সাজে। সংখ্যা মোডে লাইনের শুরুর সংখ্যা ধরা হয় — বাংলা সংখ্যাও চলে, তাই ১, ২, ১০ এই ক্রমে আসে। দৈর্ঘ্য ধরা হয় দৃশ্যমান অক্ষরে (ক্ষ একটি অক্ষর)।', en: 'Bangla lines sort in Bangla alphabetical order — English collation would order them wrongly. Numeric mode reads the number at the start of each line — Bangla digits included — so 1, 2, 10 stay in that order. Length counts visible letters (ক্ষ is one letter).' })}</p>
     </section>
   );
 }

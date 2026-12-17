@@ -179,10 +179,24 @@ export function convertCase(text: string, mode: CaseMode): string {
   }
 }
 
+/**
+ * Split text into lines: CRLF and lone CR both break lines, and one
+ * trailing line terminator does not create a phantom blank line
+ * ("a\nb\n" is 2 lines; "a\n\n" is "a" plus one real blank line).
+ * Empty text is zero lines.
+ */
+export function splitLines(text: string): string[] {
+  if (text === '') return [];
+  const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+  if (lines[lines.length - 1] === '') lines.pop();
+  return lines;
+}
+
 export interface DedupeOptions {
   ignoreCase?: boolean;
   trimLines?: boolean;
   sort?: boolean;
+  removeBlankLines?: boolean;
 }
 
 export interface DedupeResult {
@@ -195,29 +209,34 @@ export interface DedupeResult {
 export function dedupeLines(text: string, options?: DedupeOptions): DedupeResult {
   const ignoreCase = options?.ignoreCase ?? false;
   const trimLines = options?.trimLines ?? true;
-  const lines = text === '' ? [] : text.split('\n').map((line) => (trimLines ? line.trim() : line));
+  let lines = splitLines(text).map((line) => (trimLines ? line.trim() : line));
+  const originalCount = lines.length;
+  if (options?.removeBlankLines) lines = lines.filter((line) => line.trim() !== '');
   const seen = new Set<string>();
   const unique: string[] = [];
   for (const line of lines) {
-    const key = ignoreCase ? line.toLowerCase() : line;
+    // NFC so the same visible line typed two ways (é vs e + combining
+    // accent, common from different keyboards) counts as one line.
+    const key = (ignoreCase ? line.toLowerCase() : line).normalize('NFC');
     if (!seen.has(key)) {
       seen.add(key);
       unique.push(line);
     }
   }
-  if (options?.sort) unique.sort((a, b) => a.localeCompare(b));
+  if (options?.sort) unique.sort((a, b) => new Intl.Collator('bn').compare(a, b));
   return {
     result: unique.join('\n'),
-    originalCount: lines.length,
+    originalCount,
     uniqueCount: unique.length,
-    removed: lines.length - unique.length,
+    removed: originalCount - unique.length,
   };
 }
 
 export function removeExtraSpaces(text: string, removeBlankLines = false): string {
-  let out = text
-    .split('\n')
-    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+  // Copied text often carries non-breaking / em spaces between words;
+  // they are extra spaces too. Zero-width space is not a space and stays.
+  let out = splitLines(text)
+    .map((line) => line.replace(/[ \t\u00A0\u2000-\u200A\u202F\u205F\u3000]+/g, ' ').trim())
     .join('\n');
   if (removeBlankLines) out = out.split('\n').filter((line) => line !== '').join('\n');
   return out;
@@ -244,7 +263,13 @@ export function findAndReplace(
   let pattern: RegExp;
   if (options?.useRegex) {
     try {
-      pattern = new RegExp(find, options?.caseSensitive ? 'g' : 'gi');
+      // Whole-word applies in regex mode too (it was silently ignored):
+      // wrap the pattern in Unicode word boundaries.
+      const body = options?.wholeWord
+        ? `(?<![\\p{L}\\p{M}\\p{N}_])(?:${find})(?![\\p{L}\\p{M}\\p{N}_])`
+        : find;
+      const flags = `${options?.caseSensitive ? 'g' : 'gi'}${options?.wholeWord ? 'u' : ''}`;
+      pattern = new RegExp(body, flags);
     } catch (err) {
       throw new Error(`Invalid regular expression: ${err instanceof Error ? err.message : String(err)}`);
     }
@@ -295,10 +320,11 @@ export interface SortedLines {
   duplicateGroups: number;
 }
 
+const bnCollator = new Intl.Collator('bn');
 function banglaAwareCompare(a: string, b: string): number {
   // Bangla-aware collation: Intl.Collator('bn') orders Bangla correctly;
   // falls back gracefully for mixed text. Never sort Bangla with English collation.
-  return new Intl.Collator('bn').compare(a, b);
+  return bnCollator.compare(a, b);
 }
 
 /**
@@ -306,14 +332,30 @@ function banglaAwareCompare(a: string, b: string): number {
  * (falls back to Math.random only for ordering, never for secrets).
  * Hand-check: ["10","2","1"] numeric -> ["1","2","10"].
  */
+const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+
+/** Number at the start of a line, Bangla digits and commas included. */
+function leadingNumber(line: string): number | null {
+  const latin = line.trim().replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));
+  const m = /^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|^[+-]?\.\d+/.exec(latin);
+  if (!m) return null;
+  const n = Number(m[0].replace(/,/g, ''));
+  return Number.isFinite(n) ? n : null;
+}
+
 export function sortTextLines(text: string, options: SortLinesOptions): SortedLines {
   const { mode, dedupe = 'none', ignoreCase = false, trim = false, blanks = 'keep' } = options;
-  let lines = text.split('\n');
+  let lines = splitLines(text);
   const totalLines = lines.length;
   if (trim) lines = lines.map((l) => l.trim());
-  const key = (l: string) => (ignoreCase ? l.toLowerCase() : l);
+  const key = (l: string) => (ignoreCase ? l.toLowerCase() : l).normalize('NFC');
   const counts = new Map<string, number>();
-  for (const l of lines) counts.set(key(l), (counts.get(key(l)) ?? 0) + 1);
+  // Blank lines are not duplicates of each other (distinct excludes
+  // them too, and dedupe keeps them) — counting them inflated the tiles.
+  for (const l of lines) {
+    if (l.trim() === '') continue;
+    counts.set(key(l), (counts.get(key(l)) ?? 0) + 1);
+  }
   const nonBlank = lines.filter((l) => l.trim() !== '').length;
   const distinct = new Set(lines.filter((l) => l.trim() !== '').map(key)).size;
   let duplicateOccurrences = 0;
@@ -349,28 +391,38 @@ export function sortTextLines(text: string, options: SortLinesOptions): SortedLi
     }
     lines = out;
   }
+  const compare = (a: string, b: string): number =>
+    banglaAwareCompare(ignoreCase ? a.toLowerCase() : a, ignoreCase ? b.toLowerCase() : b);
   const numericAware = (a: string, b: string): number => {
-    const na = Number(a);
-    const nb = Number(b);
-    if (Number.isFinite(na) && Number.isFinite(nb)) return na - nb;
-    return banglaAwareCompare(a, b);
+    const na = leadingNumber(a);
+    const nb = leadingNumber(b);
+    // Numbered lines first in numeric order; a blank line is not zero,
+    // and unnumbered lines follow in alphabetical order.
+    if (na !== null && nb !== null) return na - nb || compare(a, b);
+    if (na !== null) return -1;
+    if (nb !== null) return 1;
+    if (a.trim() === '' && b.trim() !== '') return 1;
+    if (b.trim() === '' && a.trim() !== '') return -1;
+    return compare(a, b);
   };
   switch (mode) {
     case 'az':
-      lines = [...lines].sort(banglaAwareCompare);
+      lines = [...lines].sort(compare);
       break;
     case 'za':
-      lines = [...lines].sort((a, b) => banglaAwareCompare(b, a));
+      lines = [...lines].sort((a, b) => compare(b, a));
       break;
     case 'numeric':
       lines = [...lines].sort(numericAware);
       break;
     case 'length':
-      lines = [...lines].sort((a, b) => a.length - b.length || banglaAwareCompare(a, b));
+    case 'length-desc': {
+      // Graphemes (visible letters), not UTF-16 units: ক্ষ is one letter.
+      const dir = mode === 'length' ? 1 : -1;
+      const lengths = new Map(lines.map((l) => [l, countGraphemes(l)]));
+      lines = [...lines].sort((a, b) => dir * ((lengths.get(a) ?? 0) - (lengths.get(b) ?? 0)) || compare(a, b));
       break;
-    case 'length-desc':
-      lines = [...lines].sort((a, b) => b.length - a.length || banglaAwareCompare(a, b));
-      break;
+    }
     case 'reverse':
       lines = [...lines].reverse();
       break;
