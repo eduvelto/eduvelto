@@ -73,7 +73,7 @@ export function buildClamp(opts: ClampOptions): ClampResult {
   const midWidthPx = (opts.minVw + opts.maxVw) / 2;
   const midSizePx = opts.minPx + ((opts.maxPx - opts.minPx) * (midWidthPx - opts.minVw)) / (opts.maxVw - opts.minVw);
   const property = (opts.property ?? 'font-size').trim() || 'font-size';
-  if (!/^(--)?[a-zA-Z][a-zA-Z0-9-]*$/.test(property)) {
+  if (!/^(--|-)?[a-zA-Z][a-zA-Z0-9-]*$/.test(property)) {
     throw new Error('সঠিক CSS প্রপার্টির নাম দিন, যেমন font-size।');
   }
   return {

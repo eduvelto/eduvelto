@@ -35,3 +35,14 @@ describe('buildClamp', () => {
     expect(() => buildClamp({ minPx: 16, maxPx: 32, minVw: 320, maxVw: 320 })).toThrow();
   });
 });
+
+describe('depth13 css clamp property names', () => {
+  it('accepts vendor-prefixed and custom properties', () => {
+    expect(
+      buildClamp({ minPx: 16, maxPx: 24, minVw: 320, maxVw: 1200, property: '-webkit-thing' }).css,
+    ).toContain('-webkit-thing: clamp(');
+    expect(
+      buildClamp({ minPx: 16, maxPx: 24, minVw: 320, maxVw: 1200, property: '--my-size' }).css,
+    ).toContain('--my-size: clamp(');
+  });
+});

@@ -7938,7 +7938,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `তালিকাটি দেখে নিন।`,
         `সবগুলো কপি করে পোস্টে ব্যবহার করুন।`,
       ],
-      formula: `নিয়ম: প্রতি শব্দগুচ্ছের অক্ষর ছাড়া বাকি চিহ্ন বাদ যায়; প্রথম শব্দ ছোট হাতের হয়, পরের শব্দগুলোর প্রথম অক্ষর বড় হয়; সামনে # বসে। একই হ্যাশট্যাগ দুবার আসে না; সর্বোচ্চ ৩০টি।`,
+      formula: `নিয়ম: প্রতি শব্দগুচ্ছে অক্ষর, সংখ্যা ও আন্ডারস্কোর থাকে, বাকি চিহ্ন বাদ যায়; প্রথম শব্দ ছোট হাতের হয়, পরের শব্দগুলোর প্রথম অক্ষর বড় হয়; সামনে # বসে। একই হ্যাশট্যাগ দুবার আসে না; সর্বোচ্চ ৩০টি।`,
       example: `উদাহরণ: "bangla food, dhaka" লিখলে পাবেন #banglaFood ও #dhaka। আর "cricket" লিখলে পাবেন #cricket।`,
       faq: [
         { q: `এটি কি ভিডিও থেকে ট্যাগ বের করে?`, a: `না, এটি শুধু আপনার দেওয়া শব্দ থেকে হ্যাশট্যাগ বানায়।` },
@@ -7956,7 +7956,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the list.`,
         `Copy them all and use them in your post.`,
       ],
-      formula: `Rule: in each phrase, only letters and digits stay; the first word is lower case, later words start with a capital letter; a # goes in front. The same hashtag never repeats; at most 30 are made.`,
+      formula: `Rule: in each phrase, only letters, digits and underscores stay; the first word is lower case, later words start with a capital letter; a # goes in front. The same hashtag never repeats; at most 30 are made.`,
       example: `Example: typing "bangla food, dhaka" gives #banglaFood and #dhaka. And "cricket" gives #cricket.`,
       faq: [
         { q: `Does it take tags out of a video?`, a: `No, it only makes hashtags from the words you type.` },
@@ -13038,7 +13038,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `উল্টানো লেখা নিচে সঙ্গে সঙ্গে দেখা যায় — লিখলেই বা মোড বদলালেই ফল বদলায়।`,
         `ফলাফল কপি করুন অথবা .txt ফাইল হিসেবে ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: অক্ষর মোডে পুরো লেখার অক্ষরের ক্রম উল্টে যায়। শব্দ মোডে শব্দগুলোর ক্রম বদলায়, প্রতিটি শব্দ আস্ত থাকে। প্রতিটি শব্দ মোডে শব্দের ক্রম একই থাকে, ভেতরের অক্ষর উল্টে যায়। লাইন মোডে শেষ লাইন প্রথমে আসে। ফাঁকা জায়গা ও যতিচিহ্ন লেখার সঙ্গেই সরে, মোছা হয় না।`,
+      formula: `নিয়ম: অক্ষর মোডে পুরো লেখার অক্ষরের ক্রম উল্টে যায়। শব্দ মোডে শব্দগুলোর ক্রম বদলায়, প্রতিটি শব্দ আস্ত থাকে। প্রতিটি শব্দ মোডে শব্দের ক্রম একই থাকে, ভেতরের অক্ষর উল্টে যায়। লাইন মোডে শেষ লাইন প্রথমে আসে; Windows-এর CRLF লাইন ভাঙাও ঠিকমতো চেনা হয়। ফাঁকা জায়গা ও যতিচিহ্ন লেখার সঙ্গেই সরে, মোছা হয় না।`,
       example: `উদাহরণ: “abc def” লেখাটি অক্ষর মোডে হয় “fed cba”। শব্দ মোডে হয় “def abc” — শব্দ আস্ত, ক্রম উল্টো। প্রতিটি শব্দ মোডে হয় “cba fed” — ক্রম একই, প্রতিটি শব্দের অক্ষর উল্টো।`,
       faq: [
         { q: `উল্টো লেখা আর আয়নার লেখা কি এক?`, a: `ঠিক এক নয় — অক্ষরগুলোর ক্রম বদলায়, কিন্তু প্রতিটি অক্ষর আগের মতোই সোজা থাকে, আয়নার মতো উল্টো মুখ হয় না।` },
@@ -13056,7 +13056,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `The reversed text appears below and updates as you type or change mode.`,
         `Copy the result, or download it as a .txt file.`,
       ],
-      formula: `Rule: characters mode reverses the order of every character in the whole text. Words mode reverses the order of the words, each word kept whole. Each-word mode keeps the word order and reverses the letters inside each word. Lines mode puts the last line first. Spaces and punctuation move along with the text; they are never removed.`,
+      formula: `Rule: characters mode reverses the order of every character in the whole text. Words mode reverses the order of the words, each word kept whole. Each-word mode keeps the word order and reverses the letters inside each word. Lines mode puts the last line first, and Windows CRLF line endings are recognised too. Spaces and punctuation move along with the text; they are never removed.`,
       example: `Example: the text “abc def” becomes “fed cba” in characters mode. In words mode it becomes “def abc” — words whole, order reversed. In each-word mode it becomes “cba fed” — order kept, letters inside each word reversed.`,
       faq: [
         { q: `Is reversed text the same as mirror writing?`, a: `Not quite. The order of the characters changes, but each letter still faces the normal way, not mirrored.` },
@@ -16908,7 +16908,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ট্যাগ সরানোর বোতাম চাপুন।`,
         `সাধারণ লেখাটি কপি করুন, বা plain-text.txt ফাইল ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: শুধু ট্যাগের আকারের জিনিস সরানো হয়, অর্থাৎ < চিহ্নের পরে অক্ষর বা স্ল্যাশ থাকলে। সাধারণ লেখার "3 < 4" আগের মতোই থাকে।`,
+      formula: `নিয়ম: শুধু ট্যাগের আকারের জিনিস সরানো হয়, অর্থাৎ < চিহ্নের পরে অক্ষর বা স্ল্যাশ থাকলে। সাধারণ লেখার "3 < 4" আগের মতোই থাকে। টেবিলের ঘরগুলো ট্যাব দিয়ে ও সারিগুলো আলাদা লাইনে থাকে।`,
       example: `উদাহরণ: শিরোনাম, একটি অনুচ্ছেদ আর দুটি তালিকার আইটেমসহ HTML দিলে ফলাফলে আসবে চারটি আলাদা লাইন — শিরোনাম, অনুচ্ছেদের লেখা, তারপর "এক" ও "দুই"। অনুচ্ছেদের ভেতরের &amp; হয়ে যাবে & চিহ্ন।`,
       faq: [
         { q: `লিংকের কী হয়?`, a: `লিংকের লেখাটুকু থাকে, ঠিকানাটি বাদ যায়। ঠিকানা রাখতে চাইলে HTML to Markdown ব্যবহার করুন।` },
@@ -16926,7 +16926,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press the strip tags button.`,
         `Copy the plain text, or download it as a plain-text.txt file.`,
       ],
-      formula: `Rule: only something shaped like a tag is removed, meaning a < followed by a letter or a slash. A less-than sign in normal text, as in "3 < 4", stays as it is.`,
+      formula: `Rule: only something shaped like a tag is removed, meaning a < followed by a letter or a slash. A less-than sign in normal text, as in "3 < 4", stays as it is. Table cells stay side by side separated by tabs, with each row on its own line.`,
       example: `Example: HTML with a heading, one paragraph and two list items gives four separate lines — the heading, the paragraph text, then the two items. An &amp; inside the paragraph becomes a plain & character.`,
       faq: [
         { q: `What happens to links?`, a: `The link text is kept and the address is dropped. To keep addresses, use HTML to Markdown.` },
@@ -17104,7 +17104,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `--insecure বা -k দিলে কী হয়?`, a: `fetch-এ এর কোনো সমতুল্য নেই; নোটে জানানো হয়, ব্রাউজার সবসময় সার্টিফিকেট যাচাই করে।` },
         { q: `কুকি আর User-Agent হেডারের কী হয়?`, a: `ওয়েব পাতা থেকে এগুলো দেওয়া যায় না বলে নোট আসে; Node.js-এ কোডটি এভাবেই চলে।` },
         { q: `ফাইল আপলোডের ফর্ম চলবে কি?`, a: `FormData কোড তৈরি হয়, তবে আসল File অবজেক্টটি ফাইল ইনপুট থেকে নিজে যুক্ত করতে হয়।` },
-        { q: `অচেনা অপশন দিলে?`, a: `চুপচাপ বাদ না দিয়ে নোটে জানানো হয় যে fetch-এ এর সমতুল্য নেই।` },
+        { q: `অচেনা অপশন দিলে?`, a: `চুপচাপ বাদ না দিয়ে নোটে জানানো হয় যে fetch-এ এর সমতুল্য নেই। --upload-file বা -d @file-এর মতো ফাইল পড়া অপশনেও নোট আসে, কারণ fetch ডিস্ক থেকে ফাইল পড়তে পারে না।` },
       ],
     },
     en: {
@@ -17122,7 +17122,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What happens to --insecure or -k?`, a: `Fetch has no equivalent; a note says so, because the browser always checks certificates.` },
         { q: `What about Cookie and User-Agent headers?`, a: `A note warns they cannot be set from a web page; the code works as-is in Node.js.` },
         { q: `Does a file-upload form work?`, a: `FormData code is generated, but you attach the real File object from a file input yourself.` },
-        { q: `What about an unknown option?`, a: `It is reported in the notes instead of being silently dropped.` },
+        { q: `What about an unknown option?`, a: `It is reported in the notes instead of being silently dropped. File-reading options such as --upload-file or -d @file also get a note, because fetch cannot read a file from disk.` },
       ],
     },
   },
@@ -17177,7 +17177,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: প্রতি কোড পয়েন্টে এক সারি। টেবিলে প্রথম ২,০০০টি অক্ষর দেখানো হয়; লেখা তার চেয়ে লম্বা হলে তা জানিয়ে দেওয়া হয়।`,
       example: `উদাহরণ: "অ" অক্ষরটির কোড পয়েন্ট U+0985, ধরন Lo, UTF-8 বাইট E0 A6 85 (তিন বাইট), আর HTML কোড &#2437;। 👍 ইমোজির কোড পয়েন্ট U+1F44D — একটি অক্ষর হলেও JavaScript-এ এর দৈর্ঘ্য ২, কারণ UTF-16-এ দুটি একক লাগে।`,
       faq: [
-        { q: `অদৃশ্য অক্ষর কীভাবে চিনব?`, a: `নামসহ দেখানো হয় — যেমন Zero Width Space (U+200B) বা No-Break Space (U+00A0)।` },
+        { q: `অদৃশ্য অক্ষর কীভাবে চিনব?`, a: `নামসহ দেখানো হয় — যেমন Zero Width Space (U+200B), No-Break Space (U+00A0) বা Em Space (U+2003)।` },
         { q: `যুক্তাক্ষর কেন কয়েক সারিতে আসে?`, a: `প্রতি কোড পয়েন্টে এক সারি, তাই কারচিহ্ন ও যুক্তাক্ষরের প্রতিটি অংশ আলাদা সারিতে আসে।` },
         { q: `অক্ষরের অফিসিয়াল নাম কি পাওয়া যায়?`, a: `সাধারণ অক্ষরের নাম দেওয়া হয় না, শুধু ধরন (যেমন Lo, Nd) আর অদৃশ্য অক্ষরের নাম থাকে।` },
         { q: `লম্বা লেখা দিলে কী হয়?`, a: `টেবিলে প্রথম ২,০০০টি অক্ষর দেখায়, আর মোট কতটি ছিল তা জানিয়ে দেয়।` },
@@ -17195,7 +17195,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: one row per code point. The table shows the first 2,000 characters; if the text is longer, that is stated.`,
       example: `Example: the Bangla letter অ has code point U+0985, kind Lo, UTF-8 bytes E0 A6 85 (three bytes) and HTML code &#2437;. The 👍 emoji is U+1F44D — one character, but its JavaScript length is 2 because UTF-16 needs two units.`,
       faq: [
-        { q: `How do I spot invisible characters?`, a: `They are shown with names — such as Zero Width Space (U+200B) or No-Break Space (U+00A0).` },
+        { q: `How do I spot invisible characters?`, a: `They are shown with names — such as Zero Width Space (U+200B), No-Break Space (U+00A0) or Em Space (U+2003).` },
         { q: `Why does a joined letter take several rows?`, a: `There is one row per code point, so vowel signs and each part of a conjunct get their own row.` },
         { q: `Do I get official character names?`, a: `Ordinary characters show only their kind (such as Lo or Nd); names are given for invisible characters.` },
         { q: `What happens with long text?`, a: `The table shows the first 2,000 characters and states how many there were in total.` },
@@ -17862,7 +17862,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ৩ সারি, কলাম id, name ও email, সিড ৪২ এবং পুনরাবৃত্তি চালু রাখলে প্রতিবার একই ৩টি সারি আসে, id হয় ১, ২, ৩। কলাম বদলালে বা সারির সংখ্যা বদলালে ধারাটি বদলে যায়, তাই ফলও বদলাতে পারে।`,
       faq: [
         { q: `এই ডেটা কি আসল মানুষের?`, a: `না। নাম ছোট একটি ভেতরের তালিকা থেকে জোড়া লাগানো হয় এবং ইমেইল সংরক্ষিত উদাহরণ ডোমেইনে থাকে।` },
-        { q: `সিড দিলে কী লাভ?`, a: `পরীক্ষা আবার চালালে একই ডেটা পাওয়া যায়, তাই ফলাফলের তুলনা করা সহজ হয়।` },
+        { q: `সিড দিলে কী লাভ?`, a: `পরীক্ষা আবার চালালে একই ডেটা পাওয়া যায়, তাই ফলাফলের তুলনা করা সহজ হয়। সিড ০-ও চলবে।` },
         { q: `সর্বোচ্চ কত সারি বানানো যায়?`, a: `একবারে সর্বোচ্চ ১০,০০০ সারি বানানো যায়।` },
         { q: `তারিখ ও দাম কোন সীমায় থাকে?`, a: `তারিখ ২০২০ থেকে ২০২৫ সালের মধ্যে এবং দাম প্রায় ১ থেকে ১০০০-এর মধ্যে থাকে।` },
       ],
@@ -17880,7 +17880,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: with 3 rows, columns id, name and email, seed 42 and repeatable on, the same 3 rows come back every time, with ids 1, 2 and 3. Changing the columns or row count changes the sequence, so the result can change too.`,
       faq: [
         { q: `Is this data about real people?`, a: `No. Names are combined from a small built-in list and emails stay on domains reserved for examples.` },
-        { q: `What is the seed for?`, a: `Running a test again gives the same data, so results are easy to compare.` },
+        { q: `What is the seed for?`, a: `Running a test again gives the same data, so results are easy to compare. A seed of 0 works too.` },
         { q: `How many rows can I make at once?`, a: `Up to 10,000 rows in one run.` },
         { q: `What ranges do dates and prices fall in?`, a: `Dates fall between 2020 and 2025, and prices roughly between 1 and 1000.` },
       ],
@@ -18124,7 +18124,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `রুট ফন্ট সাইজ (সাধারণত ১৬px) ও CSS প্রপার্টি বাছুন, যেমন font-size বা padding।`,
         `প্রিভিউ প্রস্থের স্লাইডার নাড়িয়ে মাঝের প্রস্থে সাইজ দেখুন, তারপর CSS কপি করুন।`,
       ],
-      formula: `সূত্র: ঢাল (vw) = (বড় সাইজ − ছোট সাইজ) ÷ (বড় প্রস্থ − ছোট প্রস্থ) × ১০০। মাঝের মান = ছেদ (rem) + ঢাল (vw), আর clamp() সেটিকে ছোট ও বড় সাইজের মধ্যে আটকে রাখে।`,
+      formula: `সূত্র: ঢাল (vw) = (বড় সাইজ − ছোট সাইজ) ÷ (বড় প্রস্থ − ছোট প্রস্থ) × ১০০। মাঝের মান = ছেদ (rem) + ঢাল (vw), আর clamp() সেটিকে ছোট ও বড় সাইজের মধ্যে আটকে রাখে। প্রপার্টির নামে -webkit-এর মতো উপসর্গ বা --নিজের-নাম ধরনের কাস্টম প্রপার্টিও চলবে।`,
       example: `উদাহরণ: ছোট সাইজ ১৬px, বড় ৩২px, প্রস্থ ৩২০ থেকে ১২৮০px, রুট ১৬px হলে CSS হয় font-size: clamp(1rem, 0.6667rem + 1.6667vw, 2rem); ৮০০px প্রস্থে সাইজ হয় ঠিক মাঝামাঝি ২৪px।`,
       faq: [
         { q: `clamp() কি সব আধুনিক ব্রাউজারে চলে?`, a: `হ্যাঁ, বর্তমান সব প্রধান ব্রাউজার clamp() সমর্থন করে। খুব পুরোনো ব্রাউজারের জন্য আগে একটি সাধারণ মান দিয়ে রাখা যায়।` },
@@ -18142,7 +18142,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Set the root font size (usually 16px) and pick the CSS property, such as font-size or padding.`,
         `Move the preview width slider to check the size in between, then copy the CSS.`,
       ],
-      formula: `Formula: slope (vw) = (largest size − smallest size) ÷ (large width − small width) × 100. The middle value is intercept (rem) + slope (vw), and clamp() holds it between the smallest and largest sizes.`,
+      formula: `Formula: slope (vw) = (largest size − smallest size) ÷ (large width − small width) × 100. The middle value is intercept (rem) + slope (vw), and clamp() holds it between the smallest and largest sizes. A prefixed property such as -webkit-… or a custom property such as --my-size also works.`,
       example: `Example: smallest 16px, largest 32px, widths 320 to 1280px, root 16px gives font-size: clamp(1rem, 0.6667rem + 1.6667vw, 2rem); at 800px wide the size is exactly midway, 24px.`,
       faq: [
         { q: `Does clamp() work in all modern browsers?`, a: `Yes, all current major browsers support it. Put a plain value first as fallback for very old ones.` },
@@ -18162,7 +18162,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `রুট ফন্ট সাইজ ঠিক করুন, যাতে rem মান ঠিকমতো হিসাব হয়।`,
         `আউটপুট টেবিল বা CSS বেছে নিয়ে কপি করুন; টেবিল নিলে CSV কপি হয়।`,
       ],
-      formula: `সূত্র: ধাপের সাইজ = বেজ সাইজ × অনুপাত^ধাপ। ধাপ চলে −২ থেকে ৬ পর্যন্ত; ধাপ ০ হলো বেজ নিজেই, ঋণাত্মক ধাপ বেজের চেয়ে ছোট। rem মান = px ÷ রুট ফন্ট সাইজ।`,
+      formula: `সূত্র: ধাপের সাইজ = বেজ সাইজ × অনুপাত^ধাপ। ধাপ চলে −২ থেকে ৬ পর্যন্ত; ধাপ ০ হলো বেজ নিজেই, ঋণাত্মক ধাপ বেজের চেয়ে ছোট। rem মান = আসল (গোল না করা) px ÷ রুট ফন্ট সাইজ।`,
       example: `উদাহরণ: বেজ ১৬px ও অনুপাত ১.২৫ হলে ধাপ ১ হয় ১৬ × ১.২৫ = ২০px, ধাপ ২ হয় ২৫px (১.৫৬২৫rem), ধাপ ৩ হয় ৩১.২৫px। নিচের দিকে ধাপ −১ হয় ১২.৮px, যা ক্যাপশনের জন্য মানানসই।`,
       faq: [
         { q: `কোন অনুপাত বাছব?`, a: `ছোট অনুপাত (১.১২৫ বা ১.২) ঘন ও শান্ত স্কেল দেয়; বড় অনুপাত (১.৫ বা ১.৬১৮) হেডিংকে অনেক বড় করে তোলে।` },
@@ -18180,7 +18180,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Set the root font size so the rem values are worked out correctly.`,
         `Choose table or CSS output and copy it; the table copies as CSV.`,
       ],
-      formula: `Formula: step size = base size × ratio^step. Steps run from −2 to 6; step 0 is the base itself and negative steps are smaller than the base. The rem value is px ÷ root font size.`,
+      formula: `Formula: step size = base size × ratio^step. Steps run from −2 to 6; step 0 is the base itself and negative steps are smaller than the base. The rem value is the exact (unrounded) px ÷ root font size.`,
       example: `Example: base 16px with ratio 1.25 gives step 1 = 16 × 1.25 = 20px, step 2 = 25px (1.5625rem) and step 3 = 31.25px. Downward, step −1 is 12.8px, a good caption size.`,
       faq: [
         { q: `Which ratio should I pick?`, a: `Small ratios (1.125, 1.2) give a tight scale; large ones (1.5, 1.618) make headings much bigger.` },

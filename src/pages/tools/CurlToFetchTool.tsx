@@ -75,6 +75,7 @@ const NOTE_BN: Record<CurlNoteCode, string> = {
   'compressed-auto': 'কমপ্রেশন fetch নিজেই সামলায়।',
   'file-upload-formdata': 'ফাইল ফিল্ডে আসল File অবজেক্ট লাগে; ফাইল ইনপুট থেকে যুক্ত করুন।',
   'upload-file': '--upload-file-এর জন্য ফাইলটি পড়ে body হিসেবে পাঠাতে হয়।',
+  'data-file': 'curl এই @file ডিস্ক থেকে পড়ে; fetch তা পারে না, তাই body-তে ফাইলের ভেতরের লেখা বসাতে হয়।',
   'unknown-option': 'এই curl অপশনের fetch-এ কোনো সমতুল্য নেই।',
   'output-ignored': 'আউটপুট ফাইলের বদলে response মানেই যায়।',
   'verbose-ignored': 'silent/verbose শুধু curl-এর নিজের আউটপুট বদলায়।',

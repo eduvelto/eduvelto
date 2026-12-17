@@ -95,3 +95,20 @@ describe('unicodeInspector', () => {
     expect(r.truncated).toBe(false);
   });
 });
+
+describe('depth13 unicode invisible names', () => {
+  it('names typographic spaces and marks them invisible', () => {
+    const chars = inspectUnicode('\u2002\u2003\u2009\u2800\u3164').chars;
+    expect(chars.map((c) => c.name)).toEqual([
+      'En Space',
+      'Em Space',
+      'Thin Space',
+      'Braille Pattern Blank',
+      'Hangul Filler',
+    ]);
+    expect(chars.every((c) => c.isInvisible)).toBe(true);
+  });
+  it('marks variation selectors invisible', () => {
+    expect(inspectUnicode('\ufe0f').chars[0].isInvisible).toBe(true);
+  });
+});

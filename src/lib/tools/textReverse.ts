@@ -71,6 +71,6 @@ export function reverseTextFull(text: string, mode: TextReverseMode): string {
       .map((part) => (/^\s+$/.test(part) || part === '' ? part : reverseGraphemes(part)))
       .join('');
   }
-  if (mode === 'lines') return text.split('\n').reverse().join('\n');
+  if (mode === 'lines') return text.split(/\r\n|\r|\n/).reverse().join('\n');
   return reverseGraphemes(text);
 }

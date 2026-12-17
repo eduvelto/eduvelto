@@ -48,3 +48,23 @@ describe('generateMockData', () => {
     expect(JSON.parse(r.json)).toHaveLength(2);
   });
 });
+
+describe('depth13 mock data fixes', () => {
+  it('falls back to default columns when every requested column is invalid', () => {
+    const r = generateMockData({
+      rows: 2,
+      columns: ['nope'] as never,
+      seed: 42,
+      repeatable: true,
+    });
+    expect(Object.keys(r.rows[0])).toContain('name');
+    expect(r.csv.split('\r\n')[0]).toContain('name');
+  });
+  it('seed 0 is repeatable and differs from seed 42', () => {
+    const a = generateMockData({ rows: 3, seed: 0, repeatable: true });
+    const b = generateMockData({ rows: 3, seed: 0, repeatable: true });
+    const c = generateMockData({ rows: 3, seed: 42, repeatable: true });
+    expect(a.rows).toEqual(b.rows);
+    expect(a.rows).not.toEqual(c.rows);
+  });
+});

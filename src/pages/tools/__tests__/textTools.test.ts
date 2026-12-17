@@ -327,6 +327,10 @@ describe('generateHashtags', () => {
   it('turns keywords into hashtags', () => {
     expect(generateHashtags('bangladesh, cricket, world cup')).toEqual(['#bangladesh', '#cricket', '#worldCup']);
   });
+  it('keeps underscores and joiner characters inside words', () => {
+    expect(generateHashtags('hello_world, web dev')).toEqual(['#hello_world', '#webDev']);
+    expect(generateHashtags('র\u200c্যাব')).toEqual(['#র\u200c্যাব']);
+  });
   it('dedupes and caps at 30', () => {
     expect(generateHashtags('cat, Cat, CAT')).toEqual(['#cat']);
     expect(generateHashtags('')).toEqual([]);

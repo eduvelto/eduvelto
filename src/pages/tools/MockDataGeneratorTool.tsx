@@ -4,7 +4,7 @@
 // src/lib/tools/mockDataGenerator.ts. Realistic fake rows for
 // testing: names, emails, phones, cities, companies, dates, prices
 // and UUIDs, as CSV or JSON. Up to 10,000 rows, repeatable from a
-// seed. 100% in-browser; no sign-up, no server.
+// seed.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -67,7 +67,8 @@ export function MockDataGeneratorTool() {
       setError(t({ bn: 'অন্তত একটি কলাম বেছে নিন।', en: 'Tick at least one column.' }));
       return;
     }
-    const out = generateMockData({ rows, columns, seed: Number(seed) || 42, repeatable });
+    const seedNumber = seed.trim() === '' ? 42 : Number(seed);
+    const out = generateMockData({ rows, columns, seed: Number.isFinite(seedNumber) ? seedNumber : 42, repeatable });
     setResult(out);
     setDone(t({ bn: `${rows}টি ভুয়া সারি তৈরি হয়েছে — নিচে দেখুন।`, en: `${rows} fake rows generated — see below.` }));
   }

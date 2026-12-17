@@ -66,3 +66,20 @@ describe('stripHtmlTags', () => {
     expect(stripHtmlTags('')).toBe('');
   });
 });
+
+describe('depth13 strip html fixes', () => {
+  it('decodes ensp as U+2002, not the em space', () => {
+    expect(decodeHtmlEntity('ensp').codePointAt(0)).toBe(0x2002);
+    expect(decodeHtmlEntity('emsp').codePointAt(0)).toBe(0x2003);
+    expect(decodeHtmlEntity('Tab')).toBe('\t');
+  });
+  it('keeps table cells tab-separated, one row per line', () => {
+    expect(
+      stripHtmlTags('<table><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table>'),
+    ).toBe('a\tb\nc\td');
+  });
+  it('does not mistake literal NUL-digit-NUL text for a CDATA placeholder', () => {
+    expect(stripHtmlTags('<p>\u00000\u0000</p><![CDATA[secret]]>')).toContain('secret');
+    expect(stripHtmlTags('<p>\u00000\u0000</p><![CDATA[secret]]>')).toContain('\u00000\u0000');
+  });
+});
