@@ -55,7 +55,7 @@ export const ORGANIZATION_JSON_LD = {
   alternateName: 'এডুভেল্টো',
   url: 'https://eduvelto.com',
   logo: 'https://eduvelto.com/logo.png',
-  slogan: 'Learn • Grow • Achieve',
+  slogan: 'Smart Tools & Learning Hub for Everyone',
   description:
     'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
@@ -169,7 +169,7 @@ export default function FounderPage() {
               Founder &amp; CEO, Eduvelto
             </p>
             <p style={{ margin: '0 0 4px', fontSize: 16, lineHeight: 1.6 }}>
-              {t({ bn: 'শেখো, এগিয়ে যাও, স্বপ্ন গড়ো', en: 'Learn, Grow, Achieve' })}.
+              {t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}.
             </p>
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#dbe4f5' }}>
               {t({
@@ -338,8 +338,8 @@ export default function FounderPage() {
         <p style={bodyP}>
           <strong>{t({ bn: 'ভিশন:', en: 'Vision:' })}</strong>{' '}
           {t({
-            bn: 'বাংলাদেশের প্রত্যেক শিক্ষার্থীর জন্য বিনামূল্যে, সহজলভ্য, মানসম্মত শিক্ষা — শেখো, এগিয়ে যাও, স্বপ্ন গড়ো।',
-            en: 'free, accessible, quality education for every student in Bangladesh — Learn, Grow, Achieve.',
+            bn: 'বাংলাদেশের প্রত্যেক শিক্ষার্থীর জন্য বিনামূল্যে, সহজলভ্য, মানসম্মত শিক্ষা — সবার জন্য স্মার্ট টুলস ও শেখার হাব।',
+            en: 'free, accessible, quality education for every student in Bangladesh — Smart Tools & Learning Hub for Everyone.',
           })}
         </p>
         <p style={bodyP}>
