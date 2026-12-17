@@ -1,14 +1,15 @@
 // Eduvelto — PDF to Text Converter tool UI (2 Dec 2026).
 //
-// Extracts all text from a PDF in the browser with pdf.js — the file
-// never leaves the device and is never uploaded. Honest limits: a
+// Extracts text from a PDF with pdf.js, keeping line breaks; an
+// optional page range extracts only the chosen pages. Honest limits: a
 // scanned / image PDF has no text layer to extract, so the tool says
 // so instead of delivering empty text; complex layouts extract as
 // plain text and layout is not preserved. Max file size 20 MB.
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, ToolSection, errorStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
-import { PDF_TO_TEXT_MAX_MB, PDF_TO_TEXT_MIN_TEXT_CHARS, extractPdfText, textFileName, validatePdfTextFile, type PdfTextResult } from '../../lib/tools/pdfToText';
+import { PDF_TO_TEXT_MAX_MB, PDF_TO_TEXT_MAX_PAGES, PDF_TO_TEXT_MIN_TEXT_CHARS, extractPdfText, textFileName, validatePdfTextFile, type PdfTextResult } from '../../lib/tools/pdfToText';
+import { normalizeBanglaDigits, parsePageSelection } from '../../lib/tools/pdfSplitter';
 import { baseNameOf } from '../../lib/tools/pdfToJpg';
 
 export function PdfToTextConverterTool() {
@@ -18,6 +19,8 @@ export function PdfToTextConverterTool() {
   const [extracting, setExtracting] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<PdfTextResult | null>(null);
+  const [pageRange, setPageRange] = useState('');
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   function pickFile(next: File | null) {
@@ -45,13 +48,41 @@ export function PdfToTextConverterTool() {
     setExtracting(true);
     setError('');
     setResult(null);
+    setProgress(null);
     try {
-      const extracted = await extractPdfText(file);
+      let pages: number[] | undefined;
+      if (pageRange.trim() !== '') {
+        // A single range wider than the page cap can never extract;
+        // reject it before parsing expands it page by page.
+        const tooWide = normalizeBanglaDigits(pageRange)
+          .split(',')
+          .some((token) => {
+            const m = /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(token);
+            return m !== null && Number(m[2]) - Number(m[1]) + 1 > PDF_TO_TEXT_MAX_PAGES;
+          });
+        if (tooWide) {
+          setError(`extracts up to ${PDF_TO_TEXT_MAX_PAGES} pages at a time`);
+          return;
+        }
+        try {
+          // Syntax + Bangla digits here; the real page-count bound is
+          // checked inside extractPdfText once the PDF is open.
+          pages = parsePageSelection(pageRange, Number.MAX_SAFE_INTEGER);
+        } catch {
+          setError('bad-range');
+          return;
+        }
+      }
+      const extracted = await extractPdfText(file, {
+        pages,
+        onProgress: (done, total) => setProgress({ done, total }),
+      });
       setResult(extracted);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'error');
     } finally {
       setExtracting(false);
+      setProgress(null);
     }
   }
 
@@ -72,12 +103,12 @@ export function PdfToTextConverterTool() {
 
   return (
     <ToolSection id="pdf-to-text-converter-title" titleBn="পিডিএফ থেকে টেক্সট" titleEn="PDF to Text Converter"
-      descBn="পিডিএফ ফাইলের সব লেখা বের করে টেক্সট হিসেবে কপি করুন"
-      descEn="Extract all text from a PDF and copy it as plain text.">
+      descBn="পিডিএফ ফাইলের লেখা লাইন ঠিক রেখে বের করে টেক্সট হিসেবে কপি করুন"
+      descEn="Extract text from a PDF, keeping line breaks, and copy it as plain text.">
       <p style={noteStyle}>
         {t({
-          bn: `সর্বোচ্চ ফাইল সাইজ ${PDF_TO_TEXT_MAX_MB} MB।`,
-          en: `Maximum file size ${PDF_TO_TEXT_MAX_MB} MB.`,
+          bn: `সর্বোচ্চ ফাইল সাইজ ${PDF_TO_TEXT_MAX_MB} MB। একবারে সর্বোচ্চ ${PDF_TO_TEXT_MAX_PAGES} পাতা — বড় পিডিএফের জন্য নিচে পাতার পরিসর বেছে নিন।`,
+          en: `Maximum file size ${PDF_TO_TEXT_MAX_MB} MB. At most ${PDF_TO_TEXT_MAX_PAGES} pages at a time — for a longer PDF, choose a page range below.`,
         })}
       </p>
 
@@ -96,6 +127,27 @@ export function PdfToTextConverterTool() {
         {fileName !== '' && (
           <p style={noteStyle}>{fileName}</p>
         )}
+      </div>
+
+      <div style={{ marginTop: 12 }}>
+        <label style={labelStyle} htmlFor="pdf-to-text-range">
+          {t({ bn: 'পাতার পরিসর (ঐচ্ছিক, যেমন 1,3-5 বা ১,৩-৫)', en: 'Page range (optional, e.g. 1,3-5)' })}
+        </label>
+        <input
+          id="pdf-to-text-range"
+          style={inputStyle}
+          type="text"
+          inputMode="numeric"
+          value={pageRange}
+          placeholder="1,3-5"
+          onChange={(e) => { setPageRange(e.target.value); setResult(null); setError(''); }}
+        />
+        <p style={noteStyle}>
+          {t({
+            bn: 'খালি রাখলে সব পাতার লেখা বের হবে।',
+            en: 'Leave it empty to extract every page.',
+          })}
+        </p>
       </div>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
@@ -117,9 +169,22 @@ export function PdfToTextConverterTool() {
         )}
       </div>
 
+      {extracting && progress ? (
+        <p style={noteStyle} role="status">
+          {t({ bn: 'লেখা বের করা হচ্ছে… পাতা ', en: 'Extracting… page ' })}
+          {progress.done}/{progress.total}
+        </p>
+      ) : null}
+
       {error !== '' && (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'ফাইলটি পড়া যায়নি — ফাইলটি সত্যিই পিডিএফ কি না, পাসওয়ার্ড দেওয়া কি না, আর সাইজ সীমার মধ্যে আছে কি না দেখুন।', en: 'Could not read this file — check that it is really a PDF, is not password-protected, and is within the size limit.' })}
+          {error === 'bad-range'
+            ? t({ bn: 'পাতার পরিসর ঠিক নেই — যেমন "1,3-5" বা "১,৩-৫" লিখুন, অথবা খালি রাখুন।', en: 'The page range is not valid — write e.g. "1,3-5", or leave it empty.' })
+            : error.includes('out of range')
+              ? t({ bn: 'পরিসরের কোনো পাতা এই পিডিএফে নেই — মোট পাতা অনুযায়ী পরিসর ঠিক করুন।', en: error })
+              : error.includes('at a time')
+                ? t({ bn: `একবারে সর্বোচ্চ ${PDF_TO_TEXT_MAX_PAGES} পাতা বের করা যায় — ওপরে পাতার পরিসর বেছে আবার চেষ্টা করুন।`, en: error })
+                : t({ bn: 'ফাইলটি পড়া যায়নি — ফাইলটি সত্যিই পিডিএফ কি না, পাসওয়ার্ড দেওয়া কি না, আর সাইজ সীমার মধ্যে আছে কি না দেখুন।', en: 'Could not read this file — check that it is really a PDF, is not password-protected, and is within the size limit.' })}
         </p>
       )}
 
@@ -137,6 +202,25 @@ export function PdfToTextConverterTool() {
               <p style={{ margin: '0 0 6px', fontSize: 16 }}>
                 {t({ bn: 'বের করা লেখা', en: 'Extracted text' })}
               </p>
+              <p style={{ ...noteStyle, margin: '0 0 8px' }}>
+                {t({ bn: 'পাতা ', en: 'Pages ' })}
+                {result.selectedPages.join(', ')}
+                {t({ bn: ` (মোট ${result.pageCount} পাতার মধ্যে)`, en: ` (of ${result.pageCount} in the PDF)` })}
+                {' · '}
+                {result.wordCount}
+                {t({ bn: 'টি শব্দ', en: ' words' })}
+                {' · '}
+                {result.charCount}
+                {t({ bn: 'টি অক্ষর', en: ' characters' })}
+              </p>
+              {result.pagesWithText < result.selectedPages.length ? (
+                <p style={{ ...noteStyle, margin: '0 0 8px' }}>
+                  {t({
+                    bn: 'কিছু বাছাই করা পাতায় লেখা পাওয়া যায়নি — সেগুলো সম্ভবত স্ক্যান করা বা ছবির পাতা। নিচে পাতা অনুযায়ী দেখুন।',
+                    en: 'Some chosen pages had no readable text — they are probably scanned or image pages. See the per-page text below.',
+                  })}
+                </p>
+              ) : null}
               <textarea
                 style={{ ...inputStyle, minHeight: 220, resize: 'vertical', fontFamily: 'inherit' }}
                 readOnly

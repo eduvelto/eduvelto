@@ -3,8 +3,7 @@
  *
  * Resizes an image to target width/height, optionally locking the aspect
  * ratio (fit inside the target box), plus presets for Bangladeshi job
- * applications. No new library: only the Canvas API. All processing is
- * 100% in the browser: the file never leaves the device.
+ * applications. No new library: only the Canvas API.
  *
  * NOTE (follow-up, not built here): HEIC input is NOT supported — no
  * heic2any dependency was added per the Phase-2 brief. A HEIC file will
@@ -69,6 +68,9 @@ export interface ResizeResult {
   /** Delivered pixel dimensions (source dims when the original was delivered). */
   width: number;
   height: number;
+  /** Source pixel dimensions, for before/after display. */
+  sourceWidth: number;
+  sourceHeight: number;
   /** JPEG/WebP quality the delivered encode used (1 for a delivered original). */
   quality: number;
   /** How many canvas encodes ran (1 when no target is set). */
@@ -158,6 +160,55 @@ export function computeResizeDimensions(
     height: Math.max(1, Math.min(MAX_RESIZE_PX, result.height)),
   };
   return result;
+}
+
+/**
+ * Dimensions after scaling by a percentage (50 = half size, 150 =
+ * one-and-a-half times). Pure. Hand-checks: 800x600 at 50% =
+ * 400x300; at 33% = 264x198; 3000x2000 at 25% = 750x500.
+ *
+ * @throws when the percentage is not a positive finite number, or
+ *   the result would exceed the MAX_RESIZE_PX output cap.
+ */
+export function computePercentDimensions(
+  sourceWidth: number,
+  sourceHeight: number,
+  percent: number,
+): { width: number; height: number } {
+  if (!Number.isFinite(sourceWidth) || sourceWidth <= 0 || !Number.isFinite(sourceHeight) || sourceHeight <= 0) {
+    throw new Error(`Image dimensions must be positive numbers, got ${sourceWidth}x${sourceHeight}`);
+  }
+  if (!Number.isFinite(percent) || percent <= 0) {
+    throw new Error(`percentage must be a positive number (e.g. 50 for half size), got ${percent}`);
+  }
+  const width = Math.max(1, Math.round((sourceWidth * percent) / 100));
+  const height = Math.max(1, Math.round((sourceHeight * percent) / 100));
+  if (width > MAX_RESIZE_PX || height > MAX_RESIZE_PX) {
+    throw new Error(
+      `That percentage makes ${width}x${height} px — output sides may be at most ${MAX_RESIZE_PX} pixels; use a smaller percentage`,
+    );
+  }
+  return { width, height };
+}
+
+/**
+ * Download name for a resized image: the source base name plus
+ * "-resized" and the chosen format's extension, e.g.
+ * ("photo.png", image/jpeg) -> "photo-resized.jpg".
+ */
+export function resizedFileName(
+  originalName: string,
+  outputType: 'image/jpeg' | 'image/webp' | 'image/png',
+): string {
+  const extension =
+    outputType === 'image/png' ? 'png' : outputType === 'image/webp' ? 'webp' : 'jpg';
+  const base = (originalName || '')
+    .split(/[\\/]/)
+    .pop()!
+    .replace(/\.[^.]+$/, '')
+    .replace(/[\\/:*?"<>|]/g, '_')
+    .trim();
+  return `${base || 'image'}-resized.${extension}`;
 }
 
 /**
@@ -325,6 +376,8 @@ export async function resizeImageDetailed(
       blob: file,
       width: sourceWidth,
       height: sourceHeight,
+      sourceWidth,
+      sourceHeight,
       quality: 1,
       attempts,
       targetMet,
@@ -335,6 +388,8 @@ export async function resizeImageDetailed(
     blob: best.blob,
     width: best.width,
     height: best.height,
+    sourceWidth,
+    sourceHeight,
     quality: best.quality,
     attempts,
     targetMet,

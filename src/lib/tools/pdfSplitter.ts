@@ -4,7 +4,6 @@
  * Extracts selected pages from a PDF into a new PDF. `pdf-lib` is loaded
  * with a dynamic `import()` INSIDE the function only (never a static
  * import), so the library is lazy-loaded when the user picks a file.
- * All processing is 100% in the browser: the file never leaves the device.
  *
  * Pure functions (apart from the lazy library load): no network, no
  * storage, no DOM.
@@ -224,7 +223,11 @@ export function uniqueSplitFileNames(baseName: string, groups: number[][]): stri
  * @throws when the input is empty/not a PDF, or a group is empty or
  *   out of range.
  */
-export async function splitPdfIntoFiles(pdf: Blob, groups: number[][]): Promise<Blob[]> {
+export async function splitPdfIntoFiles(
+  pdf: Blob,
+  groups: number[][],
+  onProgress?: (done: number, total: number) => void,
+): Promise<Blob[]> {
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('splitPdfIntoFiles needs a non-empty PDF file');
   }
@@ -240,7 +243,7 @@ export async function splitPdfIntoFiles(pdf: Blob, groups: number[][]): Promise<
   }
   const pageCount = source.getPageCount();
   const out: Blob[] = [];
-  for (const pages of groups) {
+  for (const [groupIndex, pages] of groups.entries()) {
     if (!Array.isArray(pages) || pages.length === 0) {
       throw new Error('Each split group needs at least one page number');
     }
@@ -256,6 +259,7 @@ export async function splitPdfIntoFiles(pdf: Blob, groups: number[][]): Promise<
     copied.forEach((page) => output.addPage(page));
     const bytes = await output.save();
     out.push(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
+    onProgress?.(groupIndex + 1, groups.length);
   }
   return out;
 }
