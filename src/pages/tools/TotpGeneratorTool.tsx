@@ -3,8 +3,7 @@
 // Engine: totpCode() in src/lib/tools/totpGenerator.ts (RFC 6238).
 // Works out the current two-factor code from a Base32 secret key or
 // an otpauth:// link, exactly as an authenticator app does. The code
-// ticks live every second. The secret is used in this tab only and
-// is never stored or sent. 100% in-browser.
+// ticks live every second.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero } from './toolUi';
@@ -35,7 +34,7 @@ function spacedCode(code: string): string {
 }
 
 export function TotpGeneratorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [secret, setSecret] = useState('');
   const [showSecret, setShowSecret] = useState(false);
   const [uriInput, setUriInput] = useState('');
@@ -48,7 +47,25 @@ export function TotpGeneratorTool() {
   const [result, setResult] = useState<TotpResult | null>(null);
   const [active, setActive] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [showProvisioning, setShowProvisioning] = useState(false);
   const requestId = useRef(0);
+
+  function localizeError(err: unknown): string {
+    const msg = err instanceof Error ? err.message : '';
+    if (lang !== 'bn') return msg || 'Could not make the code.';
+    if (/too short/.test(msg)) return 'সিক্রেটটি খুব ছোট — আসল TOTP সিক্রেট কমপক্ষে ১৬ অক্ষরের হয়। কোনো অক্ষর বাদ গেছে কি না দেখুন।';
+    if (/not Base32|not valid Base32|impossible Base32/.test(msg)) return 'সিক্রেটটি সঠিক Base32 নয় — অক্ষরগুলো দেখে নিন।';
+    if (/no secret/.test(msg)) return 'লিংকটিতে কোনো সিক্রেট নেই।';
+    if (/hotp|Only otpauth/.test(msg)) return 'শুধু otpauth://totp/ লিংক চলে — কাউন্টারভিত্তিক (hotp) লিংক চলে না।';
+    if (/not an otpauth|could not be read|broken %/.test(msg)) return 'লিংকটি পড়া যায়নি — পুরো otpauth:// লিংকটি বসান।';
+    if (/Digits/.test(msg)) return 'কোডের অঙ্ক ৬ বা ৮ হতে হবে।';
+    if (/Period/.test(msg)) return 'মেয়াদ ১–৩০০ সেকেন্ডের মধ্যে হতে হবে।';
+    if (/algorithm/i.test(msg)) return 'অ্যালগরিদম SHA1, SHA256 বা SHA512 হতে হবে।';
+    if (/secure random/.test(msg)) return 'এই ব্রাউজারে নিরাপদ এলোমেলো সংখ্যা পাওয়া যাচ্ছে না।';
+    if (/Web Crypto/.test(msg)) return 'এই ব্রাউজারে Web Crypto নেই — কোড বানানো যাবে না।';
+    if (/Type the secret/.test(msg)) return 'আগে সিক্রেট কি-টি বসান।';
+    return 'কোড বানানো যায়নি।';
+  }
 
   /** The provisioning URI for the current secret (null when the secret is not valid Base32 yet). */
   let provisioningUri: string | null = null;
@@ -73,7 +90,7 @@ export function TotpGeneratorTool() {
     } catch (err) {
       if (requestId.current !== id) return;
       setResult(null);
-      setError(err instanceof Error ? err.message : t({ bn: 'কোড বানানো যায়নি।', en: 'Could not make the code.' }));
+      setError(localizeError(err));
     }
   }
 
@@ -128,6 +145,7 @@ export function TotpGeneratorTool() {
     setError(null);
     setResult(null);
     setActive(false);
+    setShowProvisioning(false);
   }
 
   function handleUseUri(): void {
@@ -143,7 +161,7 @@ export function TotpGeneratorTool() {
       setResult(null);
       setActive(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'লিংকটি পড়া যায়নি।', en: 'The link could not be read.' }));
+      setError(localizeError(err));
     }
   }
 
@@ -154,7 +172,7 @@ export function TotpGeneratorTool() {
       <ToolHero titleBn="TOTP কোড জেনারেটর" titleEn="TOTP Code Generator" descBn="Base32 সিক্রেট কি বা otpauth:// লিংক থেকে বর্তমান টু-ফ্যাক্টর কোড বের করুন — ঠিক অথেনটিকেটর অ্যাপের মতো।" descEn="Work out the current two-factor code (TOTP) from a secret key or otpauth link, as an authenticator app would." />
       <PdfBatchLayout
         hasFile={secret.trim().length > 0}
-        onRemoveFiles={() => { setSecret(''); setUriInput(''); setLabel(''); setIssuer(''); setResult(null); setActive(false); setError(null); }}
+        onRemoveFiles={() => { setSecret(''); setUriInput(''); setLabel(''); setIssuer(''); setResult(null); setActive(false); setError(null); setShowSecret(false); setShowProvisioning(false); }}
         onRun={handleRun}
         runDisabled={secret.trim().length === 0}
         runLabelBn="কোড দেখুন"
@@ -175,7 +193,7 @@ export function TotpGeneratorTool() {
               value={secret}
               autoComplete="off"
               placeholder={t({ bn: 'যেমন: JBSWY3DPEHPK3PXP', en: 'e.g. JBSWY3DPEHPK3PXP' })}
-              onChange={(e) => { setSecret(e.target.value); setResult(null); setActive(false); setError(null); }}
+              onChange={(e) => { setSecret(e.target.value); setResult(null); setActive(false); setError(null); setShowProvisioning(false); }}
             />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               <button type="button" style={buttonStyle} onClick={() => setShowSecret((v) => !v)}>
@@ -233,21 +251,24 @@ export function TotpGeneratorTool() {
             <label style={optionLabelStyle} htmlFor="totp-digits">
               {t({ bn: 'কোডের অঙ্ক', en: 'Code digits' })}
             </label>
-            <select id="totp-digits" style={selectStyle} value={digits} onChange={(e) => setDigits(Number(e.target.value) as 6 | 8)}>
+            <select id="totp-digits" style={selectStyle} value={digits} onChange={(e) => { setDigits(Number(e.target.value) as 6 | 8); setResult(null); setActive(false); }}>
               <option value={6}>6 {t({ bn: 'অঙ্ক (সাধারণ)', en: 'digits (usual)' })}</option>
               <option value={8}>8 {t({ bn: 'অঙ্ক', en: 'digits' })}</option>
             </select>
             <label style={optionLabelStyle} htmlFor="totp-period">
               {t({ bn: 'মেয়াদ (সেকেন্ড)', en: 'Period (seconds)' })}
             </label>
-            <select id="totp-period" style={selectStyle} value={period} onChange={(e) => setPeriod(Number(e.target.value))}>
+            <select id="totp-period" style={selectStyle} value={period} onChange={(e) => { setPeriod(Number(e.target.value)); setResult(null); setActive(false); }}>
               <option value={30}>30 {t({ bn: 'সেকেন্ড (সাধারণ)', en: 'seconds (usual)' })}</option>
               <option value={60}>60 {t({ bn: 'সেকেন্ড', en: 'seconds' })}</option>
+              {period !== 30 && period !== 60 ? (
+                <option value={period}>{period} {t({ bn: 'সেকেন্ড (লিংক থেকে)', en: 'seconds (from link)' })}</option>
+              ) : null}
             </select>
             <label style={optionLabelStyle} htmlFor="totp-algorithm">
               {t({ bn: 'অ্যালগরিদম', en: 'Algorithm' })}
             </label>
-            <select id="totp-algorithm" style={selectStyle} value={algorithm} onChange={(e) => setAlgorithm(e.target.value as TotpAlgorithm)}>
+            <select id="totp-algorithm" style={selectStyle} value={algorithm} onChange={(e) => { setAlgorithm(e.target.value as TotpAlgorithm); setResult(null); setActive(false); }}>
               <option value="SHA-1">SHA-1 {t({ bn: '(সাধারণ)', en: '(usual)' })}</option>
               <option value="SHA-256">SHA-256</option>
               <option value="SHA-512">SHA-512</option>
@@ -277,7 +298,14 @@ export function TotpGeneratorTool() {
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               <CopyButton text={result.code} labelBn="কোড কপি করুন" labelEn="Copy code" />
             </div>
-            {provisioningUri ? (
+            {provisioningUri && !showProvisioning ? (
+              <div style={{ marginTop: 16 }}>
+                <button type="button" style={buttonStyle} onClick={() => setShowProvisioning(true)}>
+                  {t({ bn: 'QR লিংক দেখুন (এতে সিক্রেটটি খোলা লেখা থাকে)', en: 'Show provisioning link (it contains the secret in plain text)' })}
+                </button>
+              </div>
+            ) : null}
+            {provisioningUri && showProvisioning ? (
               <div style={{ marginTop: 16 }}>
                 <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
                   {t({ bn: 'QR লিংক — অথেনটিকেটর অ্যাপে স্ক্যান করুন', en: 'Provisioning link — scan it in an authenticator app' })}
@@ -307,7 +335,7 @@ export function TotpGeneratorTool() {
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'আসল 2FA সিক্রেট বসানো কি নিরাপদ?', en: 'Is it safe to paste a real 2FA secret?' })}</summary>
-          <p style={faqAnswerStyle}>{t({ bn: 'কিন্তু 2FA সিক্রেট পাসওয়ার্ডের মতোই সংবেদনশীল। যে এটি দেখে, সে আপনার কোড বানাতে পারবে। আসল অ্যাকাউন্টে ভালো অথেনটিকেটর অ্যাপ ব্যবহার করাই ভালো।', en: 'but a 2FA secret is as sensitive as a password. Anyone who sees it can make your codes. Prefer a proper authenticator app for real accounts.' })}</p>
+          <p style={faqAnswerStyle}>{t({ bn: '2FA সিক্রেট পাসওয়ার্ডের মতোই সংবেদনশীল। যে এটি দেখে, সে আপনার কোড বানাতে পারবে। আসল অ্যাকাউন্টে ভালো অথেনটিকেটর অ্যাপ ব্যবহার করাই ভালো।', en: 'A 2FA secret is as sensitive as a password. Anyone who sees it can make your codes. Prefer a proper authenticator app for real accounts.' })}</p>
         </details>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'আমার কোড মিলছে না কেন?', en: 'Why does my code not match?' })}</summary>

@@ -3,12 +3,14 @@
 // Engine: decryptText() in src/lib/tools/textDecrypt.ts — opens a
 // block made by Encrypt Text (AES-256-GCM, PBKDF2-SHA256). A wrong
 // password or a damaged block is reported clearly, never as
-// scrambled text. 100% in-browser.
-import { useState, type CSSProperties } from 'react';
+// scrambled text.
+import { useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero } from './toolUi';
 import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle } from './PdfBatchLayout';
 import { decryptText } from '../../lib/tools/textDecrypt';
+import RewardedAdButton from '../../components/RewardedAdButton';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -19,17 +21,30 @@ const buttonStyle: CSSProperties = { minHeight: 40, padding: '0 14px', borderRad
 const noteTextStyle: CSSProperties = { margin: '8px 0', fontSize: 15, lineHeight: 1.7, color: 'var(--heading)' };
 
 export function DecryptTextTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [block, setBlock] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [plain, setPlain] = useState<string | null>(null);
+  const requestId = useRef(0);
 
   function clearResults(): void {
+    requestId.current += 1; // invalidate any in-flight decryption
     setError(null);
     setPlain(null);
+  }
+
+  function localizeError(err: unknown): string {
+    const msg = err instanceof Error ? err.message : '';
+    if (lang !== 'bn') return msg || 'Could not decrypt.';
+    if (/Wrong password/.test(msg)) return 'পাসওয়ার্ড ভুল, অথবা ব্লকটি নষ্ট। ব্লক আর পাসওয়ার্ড দেখে আবার চেষ্টা করুন।';
+    if (/not valid Base64/.test(msg)) return 'ব্লকটি সঠিক Base64 নয় — পুরো ব্লকটি বসিয়েছেন কি না দেখুন।';
+    if (/too short/.test(msg)) return 'ব্লকটি খুব ছোট — এটি Encrypt Text-এর বার্তা হতে পারে না।';
+    if (/version/.test(msg)) return 'এই ব্লকের সংস্করণ এই টুল খুলতে পারে না।';
+    if (/Web Crypto/.test(msg)) return 'এই ব্রাউজারে Web Crypto নেই — ডিক্রিপশন করা যাবে না।';
+    return 'ডিক্রিপ্ট করা যায়নি।';
   }
 
   async function handleRun(): Promise<void> {
@@ -38,11 +53,15 @@ export function DecryptTextTool() {
       setError(t({ bn: 'আগে এনক্রিপ্ট করা ব্লকটি বসান।', en: 'Paste the encrypted block first.' }));
       return;
     }
+    const id = requestId.current;
     setBusy(true);
     try {
-      setPlain(await decryptText(block, password));
+      const out = await decryptText(block, password);
+      if (requestId.current !== id) return; // inputs changed or cleared meanwhile
+      setPlain(out);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'ডিক্রিপ্ট করা যায়নি।', en: 'Could not decrypt.' }));
+      if (requestId.current !== id) return;
+      setError(localizeError(err));
     } finally {
       setBusy(false);
     }
@@ -53,7 +72,7 @@ export function DecryptTextTool() {
       <ToolHero titleBn="টেক্সট ডিক্রিপ্ট" titleEn="Decrypt Text" descBn="Encrypt Text দিয়ে আটকানো বার্তা খুলুন — ব্লক আর পাসওয়ার্ড দিন, মূল লেখাটি ফিরে পান।" descEn="Decrypt a message made with Encrypt Text by entering its password. A wrong password is reported clearly, never as garbled text." />
       <PdfBatchLayout
         hasFile={block.trim().length > 0 || password.length > 0}
-        onRemoveFiles={() => { setBlock(''); setPassword(''); clearResults(); }}
+        onRemoveFiles={() => { setBlock(''); setPassword(''); setShowPassword(false); clearResults(); }}
         onRun={() => void handleRun()}
         runDisabled={block.trim().length === 0 || password.length === 0 || busy}
         busy={busy}
@@ -61,8 +80,8 @@ export function DecryptTextTool() {
         runLabelEn="Decrypt"
         busyLabelBn="ডিক্রিপ্ট হচ্ছে…"
         busyLabelEn="Decrypting…"
-        noteBn=""
-        noteEn="neither the text nor the password is sent."
+        noteBn="পাসওয়ার্ড ঠিক যেমন সেট করা হয়েছিল তেমনই লিখুন।"
+        noteEn="Type the password exactly as it was set."
         dropZone={
           <div>
             <label style={optionLabelStyle} htmlFor="decrypt-block">
@@ -112,6 +131,7 @@ export function DecryptTextTool() {
             <textarea id="decrypt-result" style={textareaStyle} value={plain} readOnly />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               <CopyButton text={plain} labelBn="বার্তা কপি করুন" labelEn="Copy message" />
+              <RewardedAdButton lang={lang} onFreeDownload={() => downloadBlob('decrypted-message.txt', new Blob([plain], { type: 'text/plain;charset=utf-8' }))} />
             </div>
           </div>
         ) : null}

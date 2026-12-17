@@ -1,11 +1,11 @@
 // Eduvelto — Barcode Generator tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: validateBarcodeValue() + ean13CheckDigit() + renderBarcode() in src/lib/tools/qrBarcode.ts; JsBarcode loads via dynamic import() only. 100% in-browser; nothing is uploaded.
+// Engine: validateBarcodeValue() + ean13CheckDigit() + renderBarcode() in src/lib/tools/qrBarcode.ts; JsBarcode loads via dynamic import() only.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { ToolHero, CopyButton, ButtonRow, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
-import { validateBarcodeValue, ean13CheckDigit, renderBarcode, type BarcodeFormat } from '../../lib/tools/qrBarcode';
+import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import { validateBarcodeValue, ean13CheckDigit, upcCheckDigit, normalizeBarcodeValue, renderBarcode, type BarcodeFormat } from '../../lib/tools/qrBarcode';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 
@@ -45,29 +45,58 @@ export function BarcodeGeneratorTool() {
   const [error, setError] = useState<string | null>(null);
   const [checkHint, setCheckHint] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const renderSeq = useRef(0);
+
+  // The value actually encoded: Bangla digits normalised, CODE39
+  // upper-cased, and the computed check digit appended for 12-digit
+  // EAN-13 / 11-digit UPC-A — so copy and download match the bars.
+  const normalized = normalizeBarcodeValue(format, value);
+  let effectiveValue = normalized;
+  try {
+    if (format === 'EAN13' && /^\d{12}$/.test(normalized)) effectiveValue = normalized + ean13CheckDigit(normalized);
+    if (format === 'UPC' && /^\d{11}$/.test(normalized)) effectiveValue = normalized + upcCheckDigit(normalized);
+  } catch { /* validation below reports it */ }
+
+  function localizeError(e: unknown): string {
+    const msg = e instanceof Error ? e.message : '';
+    if (lang !== 'bn') return msg || 'Invalid barcode value';
+    if (/check digit is wrong/.test(msg)) return `চেক ডিজিট ভুল — শেষের অঙ্কটি হওয়া উচিত ${msg.slice(-1)}।`;
+    if (/EAN-13 needs/.test(msg)) return 'EAN-13-এর জন্য ১২ অঙ্ক (চেক ডিজিট হিসাব করা হবে) বা ১৩ অঙ্ক দিন।';
+    if (/UPC-A needs/.test(msg)) return 'UPC-A-এর জন্য ১১ অঙ্ক (চেক ডিজিট হিসাব করা হবে) বা ১২ অঙ্ক দিন।';
+    if (/CODE39 only/.test(msg)) return 'CODE39-এ শুধু A-Z, 0-9 আর - . স্পেস $ / + % চলে।';
+    if (/CODE128 only/.test(msg)) return 'CODE128-এ শুধু সাধারণ ASCII অক্ষর, সংখ্যা ও চিহ্ন চলে — বাংলা বা ইমোজি চলবে না।';
+    if (/too long/.test(msg)) return 'মানটি খুব লম্বা — ৮০ অক্ষরের মধ্যে রাখুন।';
+    if (/Type the barcode/.test(msg)) return 'আগে বারকোডের মান লিখুন।';
+    return 'বারকোডের মানটি ঠিক নয়।';
+  }
 
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
+    const seq = renderSeq.current + 1;
+    renderSeq.current = seq;
     try {
       validateBarcodeValue(format, value);
       setError(null);
-      void renderBarcode(svg, value, format, { height, displayValue: showValue }).catch((e: unknown) => {
-        setError(e instanceof Error ? e.message : 'Could not draw the barcode');
+      const clampedHeight = Math.min(200, Math.max(40, height || 100));
+      void renderBarcode(svg, value, format, { height: clampedHeight, displayValue: showValue }).catch((e: unknown) => {
+        if (renderSeq.current === seq) setError(localizeError(e));
       });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Invalid barcode value');
+      setError(localizeError(e));
     }
-  }, [format, value, height, showValue]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [format, value, height, showValue, lang]);
 
   function computeCheckDigit(): void {
-    if (format !== 'EAN13') return;
+    if (format !== 'EAN13' && format !== 'UPC') return;
     try {
-      const d = ean13CheckDigit(value);
-      setValue(`${value}${d}`);
+      const base = normalizeBarcodeValue(format, value);
+      const d = format === 'EAN13' ? ean13CheckDigit(base) : upcCheckDigit(base);
+      setValue(`${base}${d}`);
       setCheckHint(t({ bn: `চেক ডিজিট ${d} যোগ করা হয়েছে।`, en: `Check digit ${d} added.` }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Need 12 digits first');
+      setError(localizeError(e));
     }
   }
 
@@ -114,11 +143,11 @@ export function BarcodeGeneratorTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="bc-value">{t({ bn: 'বারকোডের মান', en: 'Barcode value' })}</label>
-          <input id="bc-value" style={inputStyle} type="text" value={value} onChange={(e) => setValue(e.target.value)} placeholder={format === 'EAN13' ? '890103089523' : 'HELLO123'} />
+          <input id="bc-value" style={inputStyle} type="text" value={value} onChange={(e) => { setValue(e.target.value); setCheckHint(null); }} placeholder={format === 'EAN13' ? '890103089523' : 'HELLO123'} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="bc-height">{t({ bn: 'উচ্চতা (পিক্সেল)', en: 'Height (pixels)' })}</label>
-          <input id="bc-height" style={inputStyle} type="number" min={40} max={200} value={height} onChange={(e) => setHeight(Number(e.target.value) || 100)} />
+          <input id="bc-height" style={inputStyle} type="number" min={40} max={200} value={height} onChange={(e) => setHeight(Math.min(200, Math.max(40, Number(e.target.value) || 100)))} />
         </div>
       </div>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
@@ -126,12 +155,13 @@ export function BarcodeGeneratorTool() {
           <input type="checkbox" checked={showValue} onChange={(e) => setShowValue(e.target.checked)} />
           {t({ bn: 'নিচে মানটি দেখান', en: 'Show the value below' })}
         </label>
-        {format === 'EAN13' ? (
+        {format === 'EAN13' || format === 'UPC' ? (
           <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={computeCheckDigit}>
             {t({ bn: 'চেক ডিজিট হিসাব করুন', en: 'Compute check digit' })}
           </button>
         ) : null}
-        <ExampleButton onLoad={() => { setFormat('CODE128'); setValue('HELLO123'); }} />
+        <ExampleButton onLoad={() => { setFormat('CODE128'); setValue('HELLO123'); setCheckHint(null); }} />
+        <ClearButton onClear={() => { setValue(''); setCheckHint(null); }} disabled={value === ''} />
       </div>
       {checkHint ? <p style={noteStyle} role="status">{checkHint}</p> : null}
       {error ? <p style={errorStyle} role="alert">{error}</p> : (
@@ -144,11 +174,11 @@ export function BarcodeGeneratorTool() {
             <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={downloadPng} />
             {/* Ads rollout B3 (27 Nov 2026): this download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). */}
             <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={downloadSvg} />
-            <CopyButton text={value} labelBn="মানটি কপি করুন" labelEn="Copy the value" />
+            <CopyButton text={effectiveValue} labelBn="মানটি কপি করুন" labelEn="Copy the value" />
           </ButtonRow>
         </>
       )}
-      <p style={noteStyle}>{t({ bn: 'EAN-13-এ ১২ অঙ্ক দিলে ১৩তম চেক ডিজিট হিসাব করে দেওয়া হয়; ভুল চেক ডিজিট থাকলে কোন অঙ্কটি হওয়া উচিত তা জানানো হয়। বইয়ের ISBN-13 আসলে ৯৭৮/৯৭৯ দিয়ে শুরু হওয়া EAN-13। CODE39-এ ছোট হাতের অক্ষর আপনা থেকে বড় হাতে বদলে যায়।', en: 'For EAN-13, enter 12 digits and the 13th check digit is computed; a wrong check digit tells you which digit it should be. A book ISBN-13 is EAN-13 starting with 978/979. CODE39 upper-cases lowercase letters automatically.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'EAN-13-এ ১২ অঙ্ক বা UPC-A-তে ১১ অঙ্ক দিলে চেক ডিজিট হিসাব করে দেওয়া হয়; ভুল চেক ডিজিট থাকলে কোন অঙ্কটি হওয়া উচিত তা জানানো হয়। CODE128-এ শুধু ASCII অক্ষর চলে, বাংলা নয়। বইয়ের ISBN-13 আসলে ৯৭৮/৯৭৯ দিয়ে শুরু হওয়া EAN-13। CODE39-এ ছোট হাতের অক্ষর আপনা থেকে বড় হাতে বদলে যায়।', en: 'For EAN-13 enter 12 digits, or 11 for UPC-A, and the check digit is computed; a wrong check digit tells you which digit it should be. CODE128 encodes ASCII only, not Bangla. A book ISBN-13 is EAN-13 starting with 978/979. CODE39 upper-cases lowercase letters automatically.' })}</p>
     </section>
   );
 }

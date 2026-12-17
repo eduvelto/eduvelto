@@ -2,7 +2,6 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -28,17 +27,17 @@ const errorStyle: CSSProperties = {
 };
 
 export function WhatsappLinkGeneratorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const link = useMemo(() => {
     if (phone.trim() === '') return { text: '', error: '' };
     try {
-      return { text: buildWhatsAppLink(phone, message), error: '' };
+      return { text: buildWhatsAppLink(phone, message, lang === 'bn' ? 'bn' : 'en'), error: '' };
     } catch (err) {
       return { text: '', error: err instanceof Error ? err.message : '' };
     }
-  }, [phone, message]);
+  }, [phone, message, lang]);
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="হোয়াটসঅ্যাপ লিংক জেনারেটর" titleEn="WhatsApp Link Generator" descBn="ফোন নম্বর ও বার্তা দিয়ে হোয়াটসঅ্যাপে সরাসরি চ্যাটের লিংক বানান।" descEn="Create a direct WhatsApp chat link from a phone number and a message." />
