@@ -73,8 +73,11 @@ function validateOptions(options: PassphraseOptions): Required<PassphraseOptions
 }
 
 /** Strength in bits for a passphrase of `wordCount` words. */
-export function passphraseEntropyBits(wordCount: number): number {
-  return Math.round(wordCount * BITS_PER_WORD * 10) / 10;
+export function passphraseEntropyBits(wordCount: number, addNumber = false): number {
+  // The optional number is uniform over 10-99 (90 values), so it adds
+  // log2(90) ≈ 6.5 bits. Predictable capitals add nothing and are not counted.
+  const bits = wordCount * BITS_PER_WORD + (addNumber ? Math.log2(90) : 0);
+  return Math.round(bits * 10) / 10;
 }
 
 function applyCapitalize(word: string, mode: CapitalizeMode, index: number): string {
@@ -103,7 +106,7 @@ export function generatePassphrase(
     const num = 10 + cryptoInt(90, randomValues);
     text += `${opts.separator}${num}`;
   }
-  return { text, words: opts.words, entropyBits: passphraseEntropyBits(opts.words) };
+  return { text, words: opts.words, entropyBits: passphraseEntropyBits(opts.words, opts.addNumber) };
 }
 
 /** Generate `count` passphrases (default 5, range 1–10). */

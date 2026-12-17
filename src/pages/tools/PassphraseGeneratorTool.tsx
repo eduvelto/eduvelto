@@ -2,7 +2,7 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Engine: generatePassphrases() in src/lib/tools/passphraseGenerator.ts.
 // Random common English words, easy to remember and type but hard to
-// guess, with the strength shown in bits. 100% in-browser.
+// guess, with the strength shown in bits.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero } from './toolUi';
@@ -35,8 +35,8 @@ export function PassphraseGeneratorTool() {
     try {
       const options: PassphraseOptions = { words, separator, capitalize, addNumber };
       setGenerated(generatePassphrases(options, count));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'পাসফ্রেজ বানানো যায়নি।', en: 'Could not generate passphrases.' }));
+    } catch {
+      setError(t({ bn: 'পাসফ্রেজ বানানো যায়নি — এই ব্রাউজারে নিরাপদ এলোমেলো সংখ্যা পাওয়া যাচ্ছে না।', en: 'Could not generate passphrases — this browser does not provide secure random numbers.' }));
     }
   }
 
@@ -64,7 +64,7 @@ export function PassphraseGeneratorTool() {
         dropZone={
           <div>
             {generated.length === 0 ? (
-              <p style={hintStyle}>{t({ bn: 'শব্দের সংখ্যা আর ধরন ঠিক করে “পাসফ্রেজ বানান” চাপুন — পাঁচটি পাসফ্রেজ আসবে, পছন্দেরটি কপি করুন।', en: 'Choose the number of words and the style, then press “Generate passphrases” — five passphrases appear, copy the one you like.' })}</p>
+              <p style={hintStyle}>{t({ bn: `শব্দের সংখ্যা আর ধরন ঠিক করে “পাসফ্রেজ বানান” চাপুন — ${count}টি পাসফ্রেজ আসবে, পছন্দেরটি কপি করুন। বিকল্প বদলালে আগের ফলাফল মুছে যায়।`, en: `Choose the number of words and the style, then press “Generate passphrases” — ${count} passphrase${count === 1 ? '' : 's'} will appear; copy the one you like. Changing an option clears the previous results.` })}</p>
             ) : (
               <div>
                 {generated.map((g, i) => (
@@ -88,7 +88,7 @@ export function PassphraseGeneratorTool() {
             <label style={optionLabelStyle} htmlFor="passphrase-words">
               {t({ bn: 'শব্দের সংখ্যা', en: 'Number of words' })}
             </label>
-            <select id="passphrase-words" style={selectStyle} value={words} onChange={(e) => setWords(Number(e.target.value))}>
+            <select id="passphrase-words" style={selectStyle} value={words} onChange={(e) => { setWords(Number(e.target.value)); clearResults(); }}>
               {[3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                 <option key={n} value={n}>
                   {n} {t({ bn: 'শব্দ', en: n === 1 ? 'word' : 'words' })}
@@ -98,7 +98,7 @@ export function PassphraseGeneratorTool() {
             <label style={optionLabelStyle} htmlFor="passphrase-separator">
               {t({ bn: 'শব্দের মাঝে চিহ্ন', en: 'Separator between words' })}
             </label>
-            <select id="passphrase-separator" style={selectStyle} value={separator} onChange={(e) => setSeparator(e.target.value)}>
+            <select id="passphrase-separator" style={selectStyle} value={separator} onChange={(e) => { setSeparator(e.target.value); clearResults(); }}>
               <option value="-">- {t({ bn: 'হাইফেন', en: 'hyphen' })}</option>
               <option value=" "> {t({ bn: 'স্পেস', en: 'space' })}</option>
               <option value="_">_ {t({ bn: 'আন্ডারস্কোর', en: 'underscore' })}</option>
@@ -108,19 +108,19 @@ export function PassphraseGeneratorTool() {
             <label style={optionLabelStyle} htmlFor="passphrase-capitalize">
               {t({ bn: 'বড় হাতের অক্ষর', en: 'Capitals' })}
             </label>
-            <select id="passphrase-capitalize" style={selectStyle} value={capitalize} onChange={(e) => setCapitalize(e.target.value as CapitalizeMode)}>
+            <select id="passphrase-capitalize" style={selectStyle} value={capitalize} onChange={(e) => { setCapitalize(e.target.value as CapitalizeMode); clearResults(); }}>
               <option value="none">{t({ bn: 'কোনোটিই নয়', en: 'None' })}</option>
               <option value="first">{t({ bn: 'শুধু প্রথম শব্দ', en: 'First word only' })}</option>
               <option value="all">{t({ bn: 'প্রতিটি শব্দ', en: 'Every word' })}</option>
             </select>
             <label style={checkRowStyle}>
-              <input type="checkbox" checked={addNumber} onChange={(e) => setAddNumber(e.target.checked)} />
+              <input type="checkbox" checked={addNumber} onChange={(e) => { setAddNumber(e.target.checked); clearResults(); }} />
               {t({ bn: 'শেষে একটি সংখ্যা যোগ করুন', en: 'Add a number at the end' })}
             </label>
             <label style={optionLabelStyle} htmlFor="passphrase-count">
               {t({ bn: 'কয়টি বানাবেন', en: 'How many to generate' })}
             </label>
-            <select id="passphrase-count" style={selectStyle} value={count} onChange={(e) => setCount(Number(e.target.value))}>
+            <select id="passphrase-count" style={selectStyle} value={count} onChange={(e) => { setCount(Number(e.target.value)); clearResults(); }}>
               {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                 <option key={n} value={n}>
                   {n}

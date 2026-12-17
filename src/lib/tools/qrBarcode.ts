@@ -185,22 +185,66 @@ export function ean13CheckDigit(first12: string): string {
   return String((10 - (sum % 10)) % 10);
 }
 
+/** Compute the UPC-A check digit for 11 digits. Throws on non-digits. */
+export function upcCheckDigit(first11: string): string {
+  if (!/^\d{11}$/.test(first11)) {
+    throw new Error(`UPC-A needs exactly 11 digits first, got "${first11}"`);
+  }
+  let sum = 0;
+  for (let i = 0; i < 11; i += 1) {
+    const d = Number(first11[i]);
+    sum += i % 2 === 0 ? d * 3 : d;
+  }
+  return String((10 - (sum % 10)) % 10);
+}
+
+/**
+ * Normalise a barcode value for its format: Bangla digits become ASCII
+ * for EAN-13/UPC-A, CODE39 is upper-cased (the symbology has no
+ * lowercase). Other formats pass through unchanged.
+ */
+export function normalizeBarcodeValue(format: BarcodeFormat, value: string): string {
+  if (format === 'EAN13' || format === 'UPC') {
+    return value.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+  }
+  if (format === 'CODE39') return value.toUpperCase();
+  return value;
+}
+
 export function validateBarcodeValue(format: BarcodeFormat, value: string): void {
-  if (value === '') throw new Error('Type the barcode value first');
-  if (format === 'EAN13' && !/^\d{12,13}$/.test(value)) {
+  const v = normalizeBarcodeValue(format, value);
+  if (v === '') throw new Error('Type the barcode value first');
+  if (format === 'EAN13' && !/^\d{12,13}$/.test(v)) {
     throw new Error('EAN-13 needs 12 digits (check digit is computed) or 13 digits');
   }
-  if (format === 'EAN13' && value.length === 13) {
-    const expected = ean13CheckDigit(value.slice(0, 12));
-    if (value[12] !== expected) {
+  if (format === 'EAN13' && v.length === 13) {
+    const expected = ean13CheckDigit(v.slice(0, 12));
+    if (v[12] !== expected) {
       throw new Error(`EAN-13 check digit is wrong — the last digit should be ${expected}`);
     }
   }
-  if (format === 'UPC' && !/^\d{11,12}$/.test(value)) {
+  if (format === 'UPC' && !/^\d{11,12}$/.test(v)) {
     throw new Error('UPC-A needs 11 digits (check digit is computed) or 12 digits');
   }
-  if (format === 'CODE39' && /[^A-Z0-9 \-. $/+%]/.test(value.toUpperCase())) {
-    throw new Error('CODE39 only supports A-Z, 0-9 and - . space $ / + %');
+  if (format === 'UPC' && v.length === 12) {
+    const expected = upcCheckDigit(v.slice(0, 11));
+    if (v[11] !== expected) {
+      throw new Error(`UPC-A check digit is wrong — the last digit should be ${expected}`);
+    }
+  }
+  if (format === 'CODE39') {
+    // Check the ORIGINAL characters: upper-casing first would silently
+    // turn ß into SS and change the encoded value.
+    if (/[^A-Za-z0-9 \-. $/+%]/.test(value)) {
+      throw new Error('CODE39 only supports A-Z, 0-9 and - . space $ / + %');
+    }
+    if (v.length > 80) throw new Error('CODE39 value is too long — keep it to 80 characters or fewer');
+  }
+  if (format === 'CODE128') {
+    if (/[^\x20-\x7E]/.test(v)) {
+      throw new Error('CODE128 only supports plain ASCII letters, digits and symbols — Bangla or emoji cannot be encoded');
+    }
+    if (v.length > 80) throw new Error('CODE128 value is too long — keep it to 80 characters or fewer');
   }
 }
 
@@ -281,7 +325,7 @@ export async function renderBarcode(
 ): Promise<void> {
   validateBarcodeValue(format, value);
   const JsBarcode = (await import('jsbarcode')).default;
-  const finalValue = format === 'CODE39' ? value.toUpperCase() : value;
+  const finalValue = normalizeBarcodeValue(format, value);
   JsBarcode(element, finalValue, {
     format: format === 'EAN13' ? 'EAN13' : format === 'UPC' ? 'UPC' : format,
     width: opts.width ?? 2,

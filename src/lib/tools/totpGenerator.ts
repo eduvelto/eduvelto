@@ -5,8 +5,7 @@
 // exactly as an authenticator app does (RFC 6238). Defaults: 6
 // digits, 30-second period, SHA-1 — the combination most services
 // use. Digits 6/8, other periods and SHA-256/SHA-512 are supported
-// too. HMAC runs through Web Crypto; secrets are used in this tab
-// only and are never stored or sent.
+// too. HMAC runs through Web Crypto.
 //
 // WARNING (shown in the UI): a 2FA secret is as sensitive as a
 // password — anyone who sees it can make your codes. Prefer a
@@ -70,6 +69,16 @@ export function decodeBase32(input: string): Uint8Array {
   if (clean.length === 0) throw new Error('Type the secret key first.');
   if ([1, 3, 6].includes(clean.length % 8)) {
     throw new Error('The secret key has an impossible Base32 length — check for a missing or extra character.');
+  }
+  // Trailing "=" padding is tolerated in any amount (providers vary).
+  // The final character's unused low bits must be zero, otherwise two
+  // different-looking secrets silently decode to the same bytes.
+  const leftoverBits = (clean.length * 5) % 8;
+  if (leftoverBits > 0) {
+    const lastValue = BASE32_ALPHABET.indexOf(clean[clean.length - 1]);
+    if (lastValue >= 0 && (lastValue & ((1 << leftoverBits) - 1)) !== 0) {
+      throw new Error('The secret key is not valid Base32 — its last character is impossible.');
+    }
   }
   const values: number[] = [];
   for (const ch of clean) {
@@ -168,8 +177,11 @@ export async function totpCode(secret: string, options: TotpOptions = {}): Promi
     throw new Error('Period must be 1-300 seconds.');
   }
   const secretBytes = decodeBase32(secretText);
-  if (secretBytes.length === 0) throw new Error('The secret key is empty.');
+  if (secretBytes.length < 10) {
+    throw new Error('The secret key is too short — a real TOTP secret is at least 10 bytes (16 Base32 characters). Check for missing characters.');
+  }
   const timeMs = options.timeMs ?? Date.now();
+  if (!Number.isFinite(timeMs) || timeMs < 0) throw new Error('The time for the code is not valid.');
   const counter = counterForTime(timeMs, period);
   const code = await hotp(secretBytes, counter, digits, algorithm);
   const nextCode = await hotp(secretBytes, counter + 1, digits, algorithm);
@@ -235,6 +247,9 @@ export function parseOtpauthUri(uri: string): ParsedOtpauth {
   const digitsRaw = params.get('digits');
   const digits: 6 | 8 = digitsRaw === '8' ? 8 : digitsRaw === '6' || digitsRaw === null ? 6 : (() => { throw new Error('Digits in the link must be 6 or 8.'); })();
   const periodRaw = params.get('period');
+  if (periodRaw !== null && !/^\d+$/.test(periodRaw)) {
+    throw new Error('Period in the link must be 1-300 seconds.');
+  }
   const period = periodRaw === null ? 30 : Number(periodRaw);
   if (!Number.isInteger(period) || period < 1 || period > 300) {
     throw new Error('Period in the link must be 1-300 seconds.');
@@ -254,7 +269,7 @@ export interface OtpauthParams {
 /**
  * Build the otpauth://totp/ provisioning URI for a secret, so it
  * can be scanned as a QR code by an authenticator app. The URI is
- * shown as text and as a QR code; the secret itself is never stored.
+ * shown as text and as a QR code.
  */
 export function buildOtpauthUri(params: OtpauthParams): string {
   const digits = params.digits ?? 6;

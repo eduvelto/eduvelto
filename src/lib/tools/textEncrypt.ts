@@ -4,11 +4,11 @@
 // password using AES-256-GCM, the key derived by PBKDF2-SHA256 over
 // 250,000 rounds with a fresh random salt and IV. The output is one
 // Base64 block holding version + salt + IV + ciphertext, which
-// Decrypt Text opens again. Everything runs in the browser via Web
-// Crypto — no custom cipher code, nothing uploaded, no key stored.
+// Decrypt Text opens again. Web Crypto does the cipher work — no
+// custom cipher code.
 //
-// HONEST LIMIT (shown in the UI): browser-side encryption is an
-// educational tool, not a substitute for proper key management. If
+// HONEST LIMIT (shown in the UI): this is an educational tool, not a
+// substitute for proper key management. If
 // the password is forgotten the text cannot be recovered — there is
 // no back door and no reset.
 
@@ -46,6 +46,15 @@ export function base64Decode(input: string): Uint8Array {
   if (clean.length === 0) throw new Error('The encrypted block is empty.');
   if (clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) {
     throw new Error('The encrypted block is not valid Base64.');
+  }
+  // Canonical Base64: unused low bits in the last character must be zero,
+  // otherwise two different-looking blocks decode to the same bytes.
+  if (clean.endsWith('==')) {
+    const v = B64_ALPHABET.indexOf(clean[clean.length - 3]);
+    if (v < 0 || (v & 0x0f) !== 0) throw new Error('The encrypted block is not valid Base64.');
+  } else if (clean.endsWith('=')) {
+    const v = B64_ALPHABET.indexOf(clean[clean.length - 2]);
+    if (v < 0 || (v & 0x03) !== 0) throw new Error('The encrypted block is not valid Base64.');
   }
   const rev = new Map<string, number>();
   for (let i = 0; i < B64_ALPHABET.length; i += 1) rev.set(B64_ALPHABET[i], i);
@@ -156,7 +165,8 @@ export function unpackEncryptedBlock(block: Uint8Array): UnpackedBlock {
 export async function encryptText(plaintext: string, password: string): Promise<string> {
   if (plaintext.length === 0) throw new Error('Type the message to encrypt first.');
   if (password.length === 0) throw new Error('Choose a password first.');
-  if (password.length < 8) {
+  if (password.trim().length === 0) throw new Error('A password of only spaces is not a password — choose a real one.');
+  if ([...password].length < 8) {
     throw new Error('Use a password of at least 8 characters — a passphrase of five or more random words is ideal.');
   }
   const subtle = subtleCrypto();

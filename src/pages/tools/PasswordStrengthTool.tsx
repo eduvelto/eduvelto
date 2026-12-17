@@ -1,9 +1,9 @@
 // Eduvelto — Password Strength Checker tool UI (landed 27 Nov 2026, A-tools).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Engine: passwordStrength() in src/lib/tools/passwordRandom.ts (zxcvbn-style estimate WITHOUT the zxcvbn dependency). 100% in-browser; nothing is uploaded.
+// Engine: passwordStrength() in src/lib/tools/passwordRandom.ts (zxcvbn-style estimate WITHOUT the zxcvbn dependency).
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import {ToolHero, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
+import {ToolHero, ButtonRow, ClearButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { passwordStrength } from '../../lib/tools/passwordRandom';
 
 const resultStyle: CSSProperties = {
@@ -27,11 +27,11 @@ export function PasswordStrengthTool() {
   const { t, lang } = useLanguage();
   const [pw, setPw] = useState('');
   const [show, setShow] = useState(false);
-  const result = useMemo(() => passwordStrength(pw), [pw]);
+  const result = useMemo(() => passwordStrength(pw, lang === 'bn' ? 'bn' : 'en'), [pw, lang]);
 
   return (
     <section className="ev-card" style={cardStyle}>
-      <ToolHero titleBn="পাসওয়ার্ড শক্তি পরীক্ষক" titleEn="Password Strength Checker" descBn="পাসওয়ার্ড কতটা শক্তিশালী তা যাচাই করুন" descEn="Check how strong a password is" chipBn="পাসওয়ার্ড সংরক্ষণ করা হয় না, লগ করা হয় না" chipEn="The password is never stored or logged" />
+      <ToolHero titleBn="পাসওয়ার্ড শক্তি পরীক্ষক" titleEn="Password Strength Checker" descBn="পাসওয়ার্ড কতটা শক্তিশালী তা যাচাই করুন" descEn="Check how strong a password is" />
       <div>
         <label style={labelStyle} htmlFor="ps-input">{t({ bn: 'পাসওয়ার্ড', en: 'Password' })}</label>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -67,6 +67,9 @@ export function PasswordStrengthTool() {
           </div>
         </>
       )}
+      <ButtonRow>
+        <ClearButton onClear={() => { setPw(''); setShow(false); }} disabled={pw === ''} />
+      </ButtonRow>
       <p style={noteStyle}>{t({ bn: 'এটি একটি অনুমান, নিশ্চয়তা নয় — “নিরাপদ” বলে কোনো পাসওয়ার্ডের গ্যারান্টি দেওয়া হয় না। শক্তিশালী হলেও প্রতিটি সাইটে আলাদা পাসওয়ার্ড ব্যবহার করুন, আর পাসওয়ার্ড ম্যানেজার ব্যবহার করাই ভালো।', en: 'This is an estimate, not a guarantee — no password is promised “safe”. Even a strong password should be different on every site; a password manager is the better habit.' })}</p>
     </section>
   );
