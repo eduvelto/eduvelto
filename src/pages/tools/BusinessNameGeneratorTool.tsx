@@ -50,7 +50,7 @@ export function BusinessNameGeneratorTool() {
   }, [keyword, type, style, lang, seed]);
 
   function loadExample() {
-    setKeyword(lang === 'bn' ? 'আলো' : 'Alu');
+    setKeyword(lang === 'bn' ? 'আলো' : 'Alo');
     setType('shop');
     setStyle('modern');
     setSeed(0);
@@ -58,7 +58,7 @@ export function BusinessNameGeneratorTool() {
 
   return (
     <ToolSection id="business-name-generator-title" titleBn="ব্যবসার নাম জেনারেটর" titleEn="Business Name Generator"
-      descBn="আপনার ব্যবসার ধরন ও ধরন অনুযায়ী নামের ধারণা বানান।"
+      descBn="আপনার ব্যবসার ধরন ও নামের স্টাইল অনুযায়ী নামের ধারণা বানান।"
       descEn="Generate business name ideas from your business type and style.">
       <p style={noteStyle}>
         {t({
@@ -73,7 +73,7 @@ export function BusinessNameGeneratorTool() {
             {t({ bn: 'মূল শব্দ (যেমন আপনার নাম বা পণ্যের নাম)', en: 'Keyword (e.g. your name or product)' })}
           </label>
           <input id="bn-keyword" style={inputStyle} type="text" value={keyword}
-            placeholder={t({ bn: 'যেমন আলো', en: 'e.g. Alu' })}
+            placeholder={t({ bn: 'যেমন আলো', en: 'e.g. Alo' })}
             onChange={(e) => setKeyword(e.target.value)} />
         </div>
       </div>
@@ -109,7 +109,7 @@ export function BusinessNameGeneratorTool() {
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
           disabled={keyword.trim() === ''}
           onClick={() => setSeed((s) => s + 1)}>
-          {t({ bn: 'আবার বানান', en: 'Generate again' })}
+          {t({ bn: 'ক্রম বদলান', en: 'Rotate order' })}
         </button>
       </div>
 
@@ -120,6 +120,10 @@ export function BusinessNameGeneratorTool() {
               bn: 'নামের ধারণা পেতে উপরে মূল শব্দটি লিখুন — তারপর ব্যবসার ধরন ও ধরন বেছে নিন।',
               en: 'Type a keyword above to get name ideas — then pick the business type and style.',
             })}
+          </p>
+        ) : names.length === 0 ? (
+          <p style={{ ...errorStyle, margin: 0 }}>
+            {t({ bn: 'নাম বানানো যায়নি — মূল শব্দটি ছোট করে আবার চেষ্টা করুন।', en: 'Could not make names — try a shorter keyword.' })}
           </p>
         ) : (
           <>

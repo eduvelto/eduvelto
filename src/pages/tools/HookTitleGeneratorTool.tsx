@@ -48,11 +48,23 @@ export function HookTitleGeneratorTool() {
   const [tone, setTone] = useState<HookTone>('friendly');
   const [platform, setPlatform] = useState<HookPlatform>('youtube');
   const [style, setStyle] = useState<HookStyle | 'all'>('all');
-  const [results, setResults] = useState<HookVariant[]>(() =>
-    generateHooks({ topic: 'spoken English', tone: 'friendly', platform: 'youtube' }),
-  );
-  const [error, setError] = useState(false);
   const [copiedAll, setCopiedAll] = useState(false);
+  // Derived from the current inputs, so results can never go stale
+  // against the topic / tone / platform shown on screen.
+  const { results, error } = useMemo(() => {
+    if (topic.trim() === '') return { results: [] as HookVariant[], error: false };
+    try {
+      return {
+        results: generateHooks({
+          topic, niche: niche.trim() === '' ? undefined : niche, tone, platform,
+          style: style === 'all' ? undefined : style,
+        }),
+        error: false,
+      };
+    } catch {
+      return { results: [] as HookVariant[], error: true };
+    }
+  }, [topic, niche, tone, platform, style]);
 
   // Show results in the UI language, best score first (at most 24).
   const shown = useMemo(
@@ -64,36 +76,10 @@ export function HookTitleGeneratorTool() {
     [results, resultLang],
   );
 
-  function handleGenerate() {
-    setCopiedAll(false);
-    try {
-      const variants = generateHooks({
-        topic,
-        niche: niche.trim() === '' ? undefined : niche,
-        tone,
-        platform,
-        style: style === 'all' ? undefined : style,
-      });
-      setResults(variants);
-      setError(false);
-    } catch {
-      setResults([]);
-      setError(true);
-    }
-  }
-
   function loadExample() {
     setTopic('spoken English');
     setNiche('students');
-    setError(false);
     setCopiedAll(false);
-    try {
-      setResults(
-        generateHooks({ topic: 'spoken English', niche: 'students', tone, platform, style: style === 'all' ? undefined : style }),
-      );
-    } catch {
-      setResults([]);
-    }
   }
 
   function copyAll() {
@@ -112,8 +98,8 @@ export function HookTitleGeneratorTool() {
       descEn="Make catchy titles and first-3-seconds hook lines for YouTube, Shorts, TikTok and Reels — from templates, free.">
       <p style={noteStyle}>
         {t({
-          bn: 'এই টুল কোনো AI বা ইন্টারনেট ব্যবহার করে না — তৈরি করা টেমপ্লেট থেকে টাইটেল বানায়। স্কোর শুধু একটি আনুমানিক ধারণা (দৈর্ঘ্য ও কৌতূহলের সংকেত থেকে হিসাব করা) — কোনো টাইটেলই ভিউ বা ভাইরাল হওয়ার নিশ্চয়তা দিতে পারে না।',
-          en: 'This tool uses no AI and no internet — it builds titles from ready-made templates. Each score is only a rough estimate (computed from length and curiosity signals) — no title can guarantee views or going viral.',
+          bn: 'এগুলো তৈরি টেমপ্লেট থেকে বানানো, AI দিয়ে লেখা নয়। টোন শুধু স্কোরের ক্রমে প্রভাব ফেলে — লেখা আসে স্টাইলের টেমপ্লেট থেকে। স্কোর শুধু একটি আনুমানিক ধারণা (দৈর্ঘ্য ও কৌতূহলের সংকেত থেকে হিসাব করা) — কোনো টাইটেলই ভিউ বা ভাইরাল হওয়ার নিশ্চয়তা দিতে পারে না।',
+          en: 'These come from ready-made templates, not AI writing. Tone only nudges the score ordering — the wording comes from the style templates. Each score is only a rough estimate (computed from length and curiosity signals) — no title can guarantee views or going viral.',
         })}
       </p>
 
@@ -167,15 +153,12 @@ export function HookTitleGeneratorTool() {
       </div>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-        <button type="button" className="ev-btn ev-btn-primary" style={{ minHeight: 44 }} onClick={handleGenerate}>
-          {t({ bn: 'টাইটেল বানান', en: 'Generate titles' })}
-        </button>
         <LoadExampleBtn onLoad={loadExample} />
         <button
           type="button"
           className="ev-btn ev-btn-outline"
           style={{ minHeight: 44 }}
-          onClick={() => { setTopic(''); setNiche(''); setResults([]); setError(false); setCopiedAll(false); }}
+          onClick={() => { setTopic(''); setNiche(''); setCopiedAll(false); }}
           disabled={topic === '' && niche === '' && results.length === 0}
         >
           {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
@@ -185,8 +168,8 @@ export function HookTitleGeneratorTool() {
       {error ? (
         <p style={errorStyle} role="alert">
           {t({
-            bn: 'টাইটেল বানানো যায়নি — বিষয়টি লিখুন (সর্বোচ্চ ৮০ অক্ষর)।',
-            en: 'Could not generate titles — please write a topic (80 characters at most).',
+            bn: 'টাইটেল বানানো যায়নি — বিষয় ও দর্শক প্রতিটি সর্বোচ্চ ৮০ অক্ষরে লিখুন।',
+            en: 'Could not generate titles — keep the topic and audience to 80 characters each.',
           })}
         </p>
       ) : null}
@@ -205,8 +188,8 @@ export function HookTitleGeneratorTool() {
           </div>
           <p style={noteStyle}>
             {t({
-              bn: `টাইটেল ${PLATFORM_TITLE_MAX_CHARS[platform]} অক্ষরের মধ্যে রাখা হয়েছে, যাতে মোবাইলে পুরোটা দেখা যায়। স্কোর একটি আনুমানিক ধারণা মাত্র — ভালো টাইটেলের পাশাপাশি ভিডিওর মানই আসল।`,
-              en: `Titles are kept within ${PLATFORM_TITLE_MAX_CHARS[platform]} characters so they show fully on mobile. Each score is only a rough estimate — a good title helps, but the video itself matters most.`,
+              bn: `টাইটেল প্রায় ${PLATFORM_TITLE_MAX_CHARS[platform]} অক্ষরের মধ্যে রাখা হয়েছে, যাতে মোবাইলে পুরোটা দেখা যায় — এটি প্ল্যাটফর্মের সর্বোচ্চ সীমা নয়। স্কোর একটি আনুমানিক ধারণা মাত্র — ভালো টাইটেলের পাশাপাশি ভিডিওর মানই আসল।`,
+              en: `Titles are kept to about ${PLATFORM_TITLE_MAX_CHARS[platform]} characters so they show fully on mobile — that is a display guideline, not the platform maximum. Each score is only a rough estimate — a good title helps, but the video itself matters most.`,
             })}
           </p>
           <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
@@ -231,7 +214,7 @@ export function HookTitleGeneratorTool() {
                   </span>
                   {v.truncated ? (
                     <span style={{ fontSize: 13, color: 'var(--muted)' }}>
-                      {t({ bn: 'প্ল্যাটফর্মের সীমার জন্য ছোট করা হয়েছে', en: 'Shortened to fit the platform limit' })}
+                      {t({ bn: 'মোবাইলে দেখানোর জন্য ছোট করা হয়েছে', en: 'Shortened for mobile display' })}
                     </span>
                   ) : null}
                   <CopyBtn text={`${v.title}\n${v.hook}`} labelBn="কপি করুন" labelEn="Copy" />

@@ -40,7 +40,9 @@ export const HOOK_PLATFORMS: HookPlatform[] = ['youtube', 'shorts', 'tiktok', 'r
 
 export const HOOK_TONES: HookTone[] = ['friendly', 'bold', 'urgent', 'curious'];
 
-/** Maximum title length in characters per platform (mobile-first). */
+/** Recommended title length per platform so it shows fully on mobile.
+ *  This is a display guideline, NOT the platform's hard limit
+ *  (YouTube allows longer titles; captions allow far more). */
 export const PLATFORM_TITLE_MAX_CHARS: Record<HookPlatform, number> = {
   youtube: 60,
   shorts: 45,
@@ -222,7 +224,7 @@ const TEMPLATES: Record<HookStyle, StyleTemplates> = {
         '{topic} নিয়ে সবাই কেন কথা বলছে?',
         '{topic} যদি ভাবার চেয়ে সহজ হয়?',
         'আপনি কি ভুলভাবে {topic} শিখছেন?',
-        '{topic} শেখার সেরা উপায় কোনটি{forNiche}',
+        '{topic} শেখার সেরা উপায় কোনটি{forNiche}?',
       ],
     },
     hooks: {
@@ -240,7 +242,7 @@ const TEMPLATES: Record<HookStyle, StyleTemplates> = {
     titles: {
       en: [
         'Stop making this {topic} mistake',
-        'The {topic} mistake 9 out of 10 people make',
+        'The {topic} mistake most people make',
         'You have been doing {topic} wrong all along',
         '5 {topic} mistakes that slow you down',
         'Do not learn {topic} before watching this',
@@ -248,7 +250,7 @@ const TEMPLATES: Record<HookStyle, StyleTemplates> = {
       ],
       bn: [
         'এই {topic} ভুলটি আর করবেন না',
-        '১০ জনের মধ্যে ৯ জন যে {topic} ভুলটি করে',
+        'বেশিরভাগ মানুষ যে {topic} ভুলটি করে',
         'আপনি এতদিন ভুলভাবে {topic} করছিলেন',
         '৫টি {topic} ভুল যা আপনাকে পিছিয়ে দিচ্ছে',
         '{topic} শেখার আগে এটা দেখে নিন',
@@ -301,10 +303,16 @@ function containsWord(text: string, word: string): boolean {
 
 /** Cut a title to `max` chars at a word boundary, ending with an ellipsis. */
 export function truncateTitle(title: string, max: number): string {
+  if (typeof title !== 'string') throw new Error('title must be text');
+  if (!Number.isInteger(max) || max < 2) {
+    throw new Error('max must be a whole number of 2 or more');
+  }
   if (title.length <= max) return title;
-  const cut = title.slice(0, max - 1);
+  // Cut on code points so an emoji / surrogate pair is never split
+  // into a broken half-character.
+  const cut = [...title].slice(0, max - 1).join('');
   const lastSpace = cut.lastIndexOf(' ');
-  const kept = lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
+  const kept = (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trimEnd();
   return `${kept}…`;
 }
 
@@ -330,6 +338,18 @@ export function estimateTitleScore(
   platform: HookPlatform,
   truncated: boolean,
 ): number {
+  if (!HOOK_PLATFORMS.includes(platform)) {
+    throw new Error('platform must be youtube, shorts, tiktok or reels');
+  }
+  if (language !== 'bn' && language !== 'en') {
+    throw new Error('language must be bn or en');
+  }
+  if (!HOOK_STYLES.includes(style)) {
+    throw new Error('style must be curiosity, transformation, how-to, list, question or mistake');
+  }
+  if (!HOOK_TONES.includes(tone)) {
+    throw new Error('tone must be friendly, bold, urgent or curious');
+  }
   const max = PLATFORM_TITLE_MAX_CHARS[platform];
   let score = 55;
   if (title.length >= 30 && title.length <= max) score += 15;
@@ -345,18 +365,19 @@ export function estimateTitleScore(
 }
 
 function fillTemplate(template: string, topic: string, forNiche: string): string {
-  // split/join instead of replaceAll (project targets ES2020).
+  // Single pass: a topic that literally contains "{forNiche}" (or a
+  // niche containing "{topic}") must stay literal, not be re-filled.
   return template
-    .split('{topic}')
-    .join(topic)
-    .split('{forNiche}')
-    .join(forNiche)
+    .replace(/\{topic\}|\{forNiche\}/g, (m) => (m === '{topic}' ? topic : forNiche))
     .replace(/\s+/g, ' ')
     .trim();
 }
 
 export function generateHooks(input: GenerateHooksInput): HookVariant[] {
-  const topic = input.topic.trim();
+  if (!input || typeof input.topic !== 'string') {
+    throw new Error('topic must not be empty');
+  }
+  const topic = input.topic.trim().replace(/\s+/g, ' ');
   if (topic === '') {
     throw new Error('topic must not be empty');
   }
@@ -373,7 +394,13 @@ export function generateHooks(input: GenerateHooksInput): HookVariant[] {
     throw new Error('style must be curiosity, transformation, how-to, list, question or mistake');
   }
 
-  const niche = (input.niche ?? '').trim();
+  if (input.niche !== undefined && typeof input.niche !== 'string') {
+    throw new Error('niche must be text');
+  }
+  const niche = (input.niche ?? '').trim().replace(/\s+/g, ' ');
+  if (niche.length > MAX_TOPIC_LENGTH) {
+    throw new Error(`niche must be ${MAX_TOPIC_LENGTH} characters or fewer`);
+  }
   const max = PLATFORM_TITLE_MAX_CHARS[input.platform];
   const styles = input.style !== undefined ? [input.style] : HOOK_STYLES;
   const languages: HookLanguage[] = ['en', 'bn'];

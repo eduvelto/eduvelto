@@ -19,6 +19,7 @@ import {
   type FreelancerCurrency,
   type PlatformId,
 } from '../../lib/tools/freelancerRate';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const sliderStyle: CSSProperties = { width: '100%', minHeight: 44, accentColor: 'var(--teal-deep)' };
 
@@ -44,6 +45,8 @@ const tdStyle: CSSProperties = {
 };
 
 function fmtMoney(value: number, currency: FreelancerCurrency): string {
+  // A tiny positive rate must not headline as a fake 0.00.
+  if (value > 0 && value < 0.01) return currency === 'BDT' ? '<৳0.01' : '<$0.01';
   if (currency === 'BDT') {
     return `৳${value.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
   }
@@ -64,29 +67,37 @@ export function FreelancerHourlyRateTool() {
   const [platformFee, setPlatformFee] = useState('10');
   const [billableHours, setBillableHours] = useState('1150');
   const [withdrawalFee, setWithdrawalFee] = useState('0');
-  const [exchangeRate, setExchangeRate] = useState('121.50');
+  // No prefilled rate: a stale default would look like a current
+  // rate. The example button loads a sample rate, labelled as such.
+  const [exchangeRate, setExchangeRate] = useState('');
 
   const outcome = useMemo(() => {
+    // Blank is not 0 (except the optional withdrawal charges) and
+    // Bangla digits are accepted in every numeric field.
+    const goal = parseLocalizedNumber(annualGoal);
+    const tax = parseLocalizedNumber(taxRate);
+    const costs = parseLocalizedNumber(annualCosts);
+    const fee = parseLocalizedNumber(platformFee);
+    const hours = parseLocalizedNumber(billableHours);
+    const withdrawal = withdrawalFee.trim() === '' ? 0 : parseLocalizedNumber(withdrawalFee);
+    if (goal === null || tax === null || costs === null || fee === null || hours === null || withdrawal === null) {
+      return { kind: 'error' as const, code: 'blank' as const };
+    }
     try {
       const result = calculateRate({
-        annualGoal: Number(annualGoal),
-        taxRate: Number(taxRate),
-        annualCosts: Number(annualCosts),
-        platformFee: Number(platformFee),
-        billableHoursPerYear: Number(billableHours),
-        currency,
-        withdrawalFee: withdrawalFee.trim() === '' ? 0 : Number(withdrawalFee),
+        annualGoal: goal, taxRate: tax, annualCosts: costs, platformFee: fee,
+        billableHoursPerYear: hours, currency, withdrawalFee: withdrawal,
       });
-      return { kind: 'ok' as const, result };
-    } catch (err) {
-      return { kind: 'error' as const, message: err instanceof Error ? err.message : 'error' };
+      return { kind: 'ok' as const, result, withdrawal };
+    } catch {
+      return { kind: 'error' as const, code: 'range' as const };
     }
   }, [annualGoal, taxRate, annualCosts, platformFee, billableHours, currency, withdrawalFee]);
 
   const converted = useMemo(() => {
     if (outcome.kind !== 'ok') return null;
-    const rateNum = Number(exchangeRate);
-    if (!Number.isFinite(rateNum) || rateNum <= 0) return null;
+    const rateNum = parseLocalizedNumber(exchangeRate);
+    if (rateNum === null || rateNum <= 0) return null;
     try {
       const other: FreelancerCurrency = currency === 'USD' ? 'BDT' : 'USD';
       const value = convertCurrency(
@@ -123,6 +134,23 @@ export function FreelancerHourlyRateTool() {
     return t({ bn: 'Fiverr', en: 'Fiverr' });
   }
 
+  function switchCurrency(next: FreelancerCurrency) {
+    if (next === currency) return;
+    const rate = parseLocalizedNumber(exchangeRate);
+    if (rate !== null && rate > 0) {
+      const conv = (raw: string): string => {
+        const n = parseLocalizedNumber(raw);
+        if (n === null) return raw;
+        const v = next === 'BDT' ? n * rate : n / rate;
+        return String(Math.round(v * 100) / 100);
+      };
+      setAnnualGoal(conv(annualGoal));
+      setAnnualCosts(conv(annualCosts));
+      if (withdrawalFee.trim() !== '') setWithdrawalFee(conv(withdrawalFee));
+    }
+    setCurrency(next);
+  }
+
   const symbol = currency === 'BDT' ? '৳' : '$';
 
   return (
@@ -139,12 +167,12 @@ export function FreelancerHourlyRateTool() {
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
           aria-pressed={currency === 'USD'}
-          onClick={() => { setCurrency('USD'); setAnnualGoal('50000'); setAnnualCosts('3000'); }}>
+          onClick={() => switchCurrency('USD')}>
           {t({ bn: 'USD ($)', en: 'USD ($)' })}
         </button>
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
           aria-pressed={currency === 'BDT'}
-          onClick={() => { setCurrency('BDT'); setAnnualGoal('1200000'); setAnnualCosts('60000'); }}>
+          onClick={() => switchCurrency('BDT')}>
           {t({ bn: 'BDT (৳)', en: 'BDT (৳)' })}
         </button>
       </div>
@@ -154,28 +182,28 @@ export function FreelancerHourlyRateTool() {
           <label style={labelStyle} htmlFor="fr-goal">
             {t({ bn: `বছরে হাতে পেতে চান (ট্যাক্সের পরে, ${symbol})`, en: `Yearly take-home you want (after tax, ${symbol})` })}
           </label>
-          <input id="fr-goal" style={inputStyle} type="number" min="0" step="any" value={annualGoal}
+          <input id="fr-goal" style={inputStyle} type="text" inputMode="decimal" value={annualGoal}
             onChange={(e) => setAnnualGoal(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="fr-costs">
             {t({ bn: `বছরের ব্যবসায়িক খরচ (${symbol})`, en: `Yearly business costs (${symbol})` })}
           </label>
-          <input id="fr-costs" style={inputStyle} type="number" min="0" step="any" value={annualCosts}
+          <input id="fr-costs" style={inputStyle} type="text" inputMode="decimal" value={annualCosts}
             onChange={(e) => setAnnualCosts(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="fr-withdrawal">
             {t({ bn: `বছরের উত্তোলন/ব্যাংক চার্জ (ঐচ্ছিক, ${symbol})`, en: `Yearly withdrawal / bank charges (optional, ${symbol})` })}
           </label>
-          <input id="fr-withdrawal" style={inputStyle} type="number" min="0" step="any" value={withdrawalFee}
+          <input id="fr-withdrawal" style={inputStyle} type="text" inputMode="decimal" value={withdrawalFee}
             placeholder="0" onChange={(e) => setWithdrawalFee(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="fr-exchange">
             {t({ bn: 'বিনিময় হার — ১ USD = কত BDT? (আপনি বসান)', en: 'Exchange rate — 1 USD = how many BDT? (you enter it)' })}
           </label>
-          <input id="fr-exchange" style={inputStyle} type="number" min="0" step="any" value={exchangeRate}
+          <input id="fr-exchange" style={inputStyle} type="text" inputMode="decimal" value={exchangeRate}
             placeholder={t({ bn: 'যেমন ১২১.৫০', en: 'e.g. 121.50' })}
             onChange={(e) => setExchangeRate(e.target.value)} />
         </div>
@@ -196,9 +224,9 @@ export function FreelancerHourlyRateTool() {
           <label style={labelStyle} htmlFor="fr-tax">
             {t({ bn: `ট্যাক্সের হার: ${taxRate}% (আপনার নিজের হার)`, en: `Tax rate: ${taxRate}% (your own rate)` })}
           </label>
-          <input id="fr-tax" style={sliderStyle} type="range" min="0" max="50" step="1" value={taxRate}
+          <input id="fr-tax" style={sliderStyle} type="range" min="0" max="50" step="1" value={parseLocalizedNumber(taxRate) ?? 0}
             onChange={(e) => setTaxRate(e.target.value)} />
-          <input style={{ ...inputStyle, marginTop: 4 }} type="number" min="0" max="99" step="any"
+          <input style={{ ...inputStyle, marginTop: 4 }} type="text" inputMode="decimal"
             aria-label={t({ bn: 'ট্যাক্সের হার (%)', en: 'Tax rate (%)' })}
             value={taxRate} onChange={(e) => setTaxRate(e.target.value)} />
         </div>
@@ -206,9 +234,9 @@ export function FreelancerHourlyRateTool() {
           <label style={labelStyle} htmlFor="fr-fee">
             {t({ bn: `প্ল্যাটফর্ম ফি: ${platformFee}%`, en: `Platform fee: ${platformFee}%` })}
           </label>
-          <input id="fr-fee" style={sliderStyle} type="range" min="0" max="30" step="1" value={platformFee}
+          <input id="fr-fee" style={sliderStyle} type="range" min="0" max="30" step="1" value={parseLocalizedNumber(platformFee) ?? 0}
             onChange={(e) => { setPlatformFee(e.target.value); setPlatformId('custom'); }} />
-          <input style={{ ...inputStyle, marginTop: 4 }} type="number" min="0" max="99" step="any"
+          <input style={{ ...inputStyle, marginTop: 4 }} type="text" inputMode="decimal"
             aria-label={t({ bn: 'প্ল্যাটফর্ম ফি (%)', en: 'Platform fee (%)' })}
             value={platformFee} onChange={(e) => { setPlatformFee(e.target.value); setPlatformId('custom'); }} />
           <p style={noteStyle}>
@@ -222,9 +250,9 @@ export function FreelancerHourlyRateTool() {
           <label style={labelStyle} htmlFor="fr-hours">
             {t({ bn: `বছরে বিলযোগ্য ঘণ্টা: ${billableHours}`, en: `Billable hours per year: ${billableHours}` })}
           </label>
-          <input id="fr-hours" style={sliderStyle} type="range" min="100" max="3000" step="10" value={billableHours}
+          <input id="fr-hours" style={sliderStyle} type="range" min="100" max="3000" step="10" value={parseLocalizedNumber(billableHours) ?? 100}
             onChange={(e) => setBillableHours(e.target.value)} />
-          <input style={{ ...inputStyle, marginTop: 4 }} type="number" min="1" step="any"
+          <input style={{ ...inputStyle, marginTop: 4 }} type="text" inputMode="decimal"
             aria-label={t({ bn: 'বছরে বিলযোগ্য ঘণ্টা', en: 'Billable hours per year' })}
             value={billableHours} onChange={(e) => setBillableHours(e.target.value)} />
         </div>
@@ -237,10 +265,9 @@ export function FreelancerHourlyRateTool() {
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
-            {t({
-              bn: 'হিসাব করা যায়নি — লক্ষ্য, ট্যাক্স, খরচ, ফি আর ঘণ্টা ঠিক আছে কি না দেখুন। ট্যাক্স বা ফি ১০০% হতে পারে না, আর বিলযোগ্য ঘণ্টা ০-এর বেশি হতে হবে।',
-              en: 'Could not calculate — check that the goal, tax, costs, fee and hours are correct. Tax or fee cannot be 100%, and billable hours must be above 0.',
-            })}
+            {outcome.code === 'blank'
+              ? t({ bn: 'সব ঘর পূরণ করুন — লক্ষ্য, খরচ, ট্যাক্স, ফি আর বিলযোগ্য ঘণ্টা। শুধু উত্তোলন চার্জের ঘরটি খালি রাখা যায়।', en: 'Fill in every field — goal, costs, tax, fee and billable hours. Only the withdrawal-charges field may stay blank.' })
+              : t({ bn: 'হিসাব করা যায়নি — অঙ্কগুলো ঠিক আছে কি না দেখুন। ট্যাক্স বা ফি ১০০% হতে পারে না, আর বিলযোগ্য ঘণ্টা ০-এর বেশি হতে হবে।', en: 'Could not calculate — check the amounts. Tax or fee cannot be 100%, and billable hours must be above 0.' })}
           </p>
         ) : (
           <>
@@ -258,10 +285,15 @@ export function FreelancerHourlyRateTool() {
                 ? [{ label: t({ bn: `ঘণ্টাপ্রতি রেট (${converted.currency === 'BDT' ? '৳' : '$'}) — আপনার রেটে`, en: `Hourly rate (${converted.currency === 'BDT' ? '৳' : '$'}) — at your rate` }), value: fmtMoney(converted.value, converted.currency) }]
                 : []),
             ]} />
+            {!converted ? (
+              <p style={noteStyle}>
+                {t({ bn: 'অন্য মুদ্রায় রেট দেখতে উপরে বিনিময় হার বসান (১ USD = কত BDT)।', en: 'Enter an exchange rate above (1 USD = how many BDT) to see the rate in the other currency.' })}
+              </p>
+            ) : null}
             <p style={noteStyle}>
               {t({
-                bn: `হিসাব: (${annualGoal} ÷ (১ − ${taxRate}%) + ${annualCosts}) ÷ (১ − ${platformFee}%) ÷ ${billableHours} ঘণ্টা। বিনিময় হার আপনি বসিয়েছেন — কোনো হার "লাইভ" নয়, টুল ইন্টারনেট থেকে রেট আনে না।`,
-                en: `Maths: (${annualGoal} ÷ (1 − ${taxRate}%) + ${annualCosts}) ÷ (1 − ${platformFee}%) ÷ ${billableHours} hours. You entered the exchange rate yourself — no rate here is "live", and the tool fetches no rates from the internet.`,
+                bn: `হিসাব: (${annualGoal} ÷ (১ − ${taxRate}%) + ${annualCosts} + উত্তোলন চার্জ ${outcome.withdrawal}) ÷ (১ − ${platformFee}%) ÷ ${billableHours} ঘণ্টা। বিনিময় হার আপনি বসিয়েছেন — কোনো হার "লাইভ" নয়, টুল ইন্টারনেট থেকে রেট আনে না।`,
+                en: `Maths: (${annualGoal} ÷ (1 − ${taxRate}%) + ${annualCosts} + withdrawal charges ${outcome.withdrawal}) ÷ (1 − ${platformFee}%) ÷ ${billableHours} hours. You entered the exchange rate yourself — no rate here is "live", and the tool fetches no rates from the internet.`,
               })}
             </p>
             <div style={tableWrapStyle}>
