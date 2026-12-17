@@ -62,7 +62,11 @@ export function modeToOctal(mode: ChmodMode): string {
  * anything else (letters, 8/9, wrong length, empty).
  */
 export function parseOctal(input: string): ChmodMode | null {
-  const text = input.trim().replace(/^0+(?=\d{3}$)/, '');
+  const text = input
+    .trim()
+    .replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)))
+    .replace(/^0[oO]/, '')
+    .replace(/^0+(?=\d{3}$)/, '');
   if (!/^[0-7]{3}$/.test(text) && !/^[0-7]{4}$/.test(text)) return null;
   const digits = text.split('').map((d) => Number(d));
   const special = digits.length === 4 ? digits[0] : 0;
@@ -103,7 +107,10 @@ export function chmodCommand(mode: ChmodMode, filename = 'filename'): string {
   const safe = /^[A-Za-z0-9_@%+=:,./-]+$/.test(name)
     ? name
     : `'${name.replace(/'/g, `'\\''`)}'`;
-  return `chmod ${modeToOctal(mode)} ${safe}`;
+  // Quoting does not stop option parsing: a name like -rf would still
+  // be read as flags, so dash-leading names need the -- separator.
+  const separator = name.startsWith('-') ? '-- ' : '';
+  return `chmod ${modeToOctal(mode)} ${separator}${safe}`;
 }
 
 export type PermAction = 'read' | 'write' | 'execute';

@@ -17,7 +17,14 @@ export interface CsvToMarkdownOptions {
 }
 
 function escapeCell(value: string): string {
-  return value.replace(/\|/g, '\\|').replace(/\r\n|\n|\r/g, '<br>');
+  // Escape HTML first so a cell cannot inject markup into the rendered
+  // table; the <br> for real line breaks is added afterwards.
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\|/g, '\\|')
+    .replace(/\r\n|\n|\r/g, '<br>');
 }
 
 export function csvToMarkdownTable(text: string, opts: CsvToMarkdownOptions = {}): string {
@@ -26,14 +33,17 @@ export function csvToMarkdownTable(text: string, opts: CsvToMarkdownOptions = {}
   const table = parseCsv(text, { hasHeader });
   const width = Math.max(table.headers.length, ...table.rows.map((r) => r.length), 0);
   if (width === 0) throw new Error('No data found.');
-  const headers = hasHeader
-    ? table.headers.map((h, i) => (h === '' ? `Column ${i + 1}` : h))
-    : Array.from({ length: width }, (_, i) => `Column ${i + 1}`);
+  // Rows wider than the header row still need a full-width header,
+  // otherwise the table renders with mismatched column counts.
+  const headers = Array.from({ length: width }, (_, i) => {
+    const h = hasHeader ? (table.headers[i] ?? '') : '';
+    return h === '' ? `Column ${i + 1}` : h;
+  });
   const body = table.rows.map((row) => Array.from({ length: width }, (_, i) => row[i] ?? ''));
   const alignment = opts.alignment ?? 'auto';
   const aligns: Array<'left' | 'center' | 'right'> = headers.map((_, i) => {
     if (alignment === 'auto') {
-      const kind = inferColumnType(body.map((r) => r[i]));
+      const kind = inferColumnType(body.map((r) => r[i].replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)))));
       return kind === 'integer' || kind === 'number' ? 'right' : 'left';
     }
     return alignment;

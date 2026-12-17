@@ -3,7 +3,7 @@
 // (no own h1 / Breadcrumb). Engine: csvToMarkdownTable() in
 // src/lib/tools/csvToMarkdownTable.ts. CSV or spreadsheet rows become
 // a neat Markdown table for GitHub, docs and notes, with column
-// alignment. 100% in-browser.
+// alignment.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -49,7 +49,14 @@ export function CsvToMarkdownTableTool() {
       setResult(md);
       setDone(t({ bn: 'Markdown টেবিল তৈরি হয়েছে — নিচে দেখুন।', en: 'The Markdown table is ready — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'ডেটা পড়া যায়নি।', en: 'The data could not be read.' }));
+      const msg = err instanceof Error ? err.message : '';
+      setError(
+        msg.startsWith('Empty input')
+          ? t({ bn: 'আগে কিছু ডেটা বসান।', en: msg })
+          : msg.startsWith('No data')
+            ? t({ bn: 'কোনো ডেটা পাওয়া যায়নি।', en: msg })
+            : t({ bn: 'ডেটা পড়া যায়নি।', en: msg || 'The data could not be read.' }),
+      );
     }
   }
 
