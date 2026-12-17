@@ -81,9 +81,30 @@ function parseXmlDocument(text: string): XmlNode {
         continue;
       }
       if (text.startsWith('<!DOCTYPE', pos) || text.startsWith('<!doctype', pos)) {
-        const end = text.indexOf('>', pos);
-        if (end < 0) throw new XmlParseError(`Unclosed DOCTYPE (line ${lineOf(pos)}).`);
-        pos = end + 1;
+        // Scan to the closing >, respecting an internal subset [ ... ]
+        // and quoted strings inside it.
+        let i = pos;
+        let subsetDepth = 0;
+        let quote = '';
+        for (; i < len; i += 1) {
+          const c = text[i];
+          if (quote !== '') {
+            if (c === quote) quote = '';
+          } else if (c === '"' || c === "'") quote = c;
+          else if (c === '[') subsetDepth += 1;
+          else if (c === ']') subsetDepth -= 1;
+          else if (c === '>' && subsetDepth === 0) break;
+        }
+        if (i >= len) throw new XmlParseError(`Unclosed DOCTYPE (line ${lineOf(pos)}).`);
+        const decl = text.slice(pos, i + 1);
+        // Custom entities are never expanded (entity-expansion attacks
+        // start there) — say so instead of failing later as "unknown".
+        if (/<!ENTITY/i.test(decl)) {
+          throw new XmlParseError(
+            `DOCTYPE entity declarations are not supported (line ${lineOf(pos)}). Replace each custom entity with its text first.`,
+          );
+        }
+        pos = i + 1;
         continue;
       }
       break;
@@ -175,6 +196,12 @@ function parseXmlDocument(text: string): XmlNode {
       }
       const nextTag = text.indexOf('<', pos);
       const chunk = nextTag < 0 ? text.slice(pos) : text.slice(pos, nextTag);
+      if (chunk.includes(']]>')) {
+        throw new XmlParseError(`The sequence ]]> cannot appear in element text (line ${lineOf(pos)}).`);
+      }
+      if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/.test(chunk)) {
+        throw new XmlParseError(`Control characters are not allowed in XML text (line ${lineOf(pos)}).`);
+      }
       textContent += decodeEntities(chunk, lineOf(pos));
       pos = nextTag < 0 ? len : nextTag;
     }

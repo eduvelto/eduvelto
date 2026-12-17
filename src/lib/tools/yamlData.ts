@@ -163,6 +163,8 @@ interface YamlLine {
   indent: number;
   content: string;
   lineNo: number;
+  /** Raw block-scalar content: blank/comment lines are data, not syntax. */
+  literal?: boolean;
 }
 
 function stripComment(line: string): string {
@@ -189,9 +191,23 @@ function stripComment(line: string): string {
 function splitLines(text: string): YamlLine[] {
   const raw = text.split(/\r\n|\n|\r/);
   const out: YamlLine[] = [];
+  // Inside a block scalar (| or >), blank lines and #-lines are content.
+  // Track the header's indent; deeper (or blank) lines stay raw.
+  let blockParentIndent = -1;
   for (let i = 0; i < raw.length; i += 1) {
     const lineNo = i + 1;
     const rawLine = raw[i];
+    const rawIndent = rawLine.length - rawLine.trimStart().length;
+    if (blockParentIndent >= 0 && (rawLine.trim() === '' || rawIndent > blockParentIndent)) {
+      out.push({
+        indent: rawLine.trim() === '' ? blockParentIndent + 1 : rawIndent,
+        content: rawLine.trim() === '' ? '' : rawLine.slice(rawIndent),
+        lineNo,
+        literal: true,
+      });
+      continue;
+    }
+    blockParentIndent = -1;
     if (rawLine.includes('\t')) {
       const before = rawLine.slice(0, rawLine.indexOf('\t'));
       if (before.trim() === '') {
@@ -204,7 +220,9 @@ function splitLines(text: string): YamlLine[] {
     if (stripped.includes('\t') && stripped.slice(0, indent).includes('\t')) {
       throw new YamlParseError('Tabs are not allowed for indentation — use spaces.', lineNo);
     }
-    out.push({ indent, content: stripped.trimStart(), lineNo });
+    const content = stripped.trimStart();
+    out.push({ indent, content, lineNo });
+    if (/(^|[:\-]\s)[|>][+-]?$/.test(content)) blockParentIndent = indent;
   }
   return out;
 }
@@ -361,6 +379,10 @@ function parseBlock(lines: YamlLine[], start: number, indent: number): { value: 
         const nested = parseBlock(lines, i + 1, indent + 2);
         arr.push(nested.value);
         i = nested.next;
+      } else if (rest === '|' || rest === '|-' || rest === '|+' || rest === '>' || rest === '>-' || rest === '>+') {
+        const parsed = parseBlockScalar(lines, i + 1, indent, rest, line.lineNo);
+        arr.push(parsed.value);
+        i = parsed.next;
       } else if (findKeyColon(rest) >= 0 && !rest.startsWith('[') && !rest.startsWith('{')) {
         // Inline mapping start: "- key: value" — re-parse as a mapping
         // whose first line is the rest, at a virtual deeper indent.
@@ -462,20 +484,45 @@ function parseBlockScalar(
   let blockIndent = -1;
   while (i < lines.length) {
     const line = lines[i];
-    if (line.indent <= parentIndent) break;
+    if (!line.literal && line.indent <= parentIndent) break;
+    if (line.content === '') {
+      // Blank line inside the block: content, kept for chomping below.
+      collected.push('');
+      i += 1;
+      continue;
+    }
     if (blockIndent < 0) blockIndent = line.indent;
     if (line.indent < blockIndent) break;
     collected.push(' '.repeat(line.indent - blockIndent) + line.content);
     i += 1;
   }
-  if (collected.length === 0) return { value: '', next: i };
-  let text = literal ? collected.join('\n') : collected.join(' ');
-  if (chomp === 'clip') text += '\n';
-  else if (chomp === 'keep') text += '\n';
-  if (chomp === 'strip') {
-    // no trailing newline
-  }
   void headerLineNo;
+  if (collected.length === 0) return { value: '', next: i };
+  // Trailing blank lines belong to chomping, not the text itself.
+  let trailingBlanks = 0;
+  while (collected.length > 0 && collected[collected.length - 1] === '') {
+    collected.pop();
+    trailingBlanks += 1;
+  }
+  let text: string;
+  if (literal) {
+    text = collected.join('\n');
+  } else {
+    // Folded: single line breaks become spaces, blank lines stay breaks.
+    text = '';
+    for (let k = 0; k < collected.length; k += 1) {
+      if (collected[k] === '') {
+        text += '\n';
+      } else {
+        if (k > 0 && collected[k - 1] !== '') text += ' ';
+        text += collected[k];
+      }
+    }
+  }
+  if (collected.length > 0) {
+    if (chomp === 'clip') text += '\n';
+    else if (chomp === 'keep') text += `\n${'\n'.repeat(trailingBlanks)}`;
+  }
   return { value: text, next: i };
 }
 
@@ -490,15 +537,19 @@ export function parseYaml(text: string): unknown {
   if (lines.length === 0) throw new YamlParseError('Empty input — paste some YAML first.', 0);
   let start = 0;
   if (lines[0].content === '---') start = 1;
-  for (let i = start; i < lines.length; i += 1) {
-    if (lines[i].content === '---' || lines[i].content === '...') {
+  // A trailing "..." is the valid end marker of this one document.
+  let end = lines.length;
+  if (end > start && lines[end - 1].content === '...' && !lines[end - 1].literal) end -= 1;
+  for (let i = start; i < end; i += 1) {
+    if (!lines[i].literal && (lines[i].content === '---' || lines[i].content === '...')) {
       throw new YamlParseError('Only one document per conversion — convert each part separately.', lines[i].lineNo);
     }
   }
-  if (start >= lines.length) throw new YamlParseError('Empty input — paste some YAML first.', 0);
-  const parsed = parseBlock(lines, start, lines[start].indent);
-  if (parsed.next < lines.length) {
-    throw new YamlParseError('Unexpected content — check the indentation.', lines[parsed.next].lineNo);
+  const docLines = lines.slice(0, end);
+  if (start >= docLines.length) throw new YamlParseError('Empty input — paste some YAML first.', 0);
+  const parsed = parseBlock(docLines, start, docLines[start].indent);
+  if (parsed.next < docLines.length) {
+    throw new YamlParseError('Unexpected content — check the indentation.', docLines[parsed.next].lineNo);
   }
   return parsed.value;
 }

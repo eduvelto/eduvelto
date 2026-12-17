@@ -4,7 +4,7 @@
 // src/lib/tools/yamlToJson.ts. YAML config files become JSON: maps,
 // lists, nesting, comments, quoted strings, block text and inline
 // [lists] and {maps}. Problems are reported by line. The JSON updates
-// as you type. 100% in-browser.
+// as you type.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -12,6 +12,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertYamlToJson, type YamlToJsonIndent } from '../../lib/tools/yamlToJson';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { TextFileButton, localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -36,18 +37,18 @@ export function YamlToJsonTool() {
     setResult(null);
   }
 
-  function convert(text: string): void {
+  function convert(text: string, useIndent: YamlToJsonIndent = indent): void {
     clearResults();
     if (text.trim().length === 0) {
       setError(t({ bn: 'আগে কিছু YAML বসান।', en: 'Paste some YAML first.' }));
       return;
     }
     try {
-      const json = convertYamlToJson(text, indent);
+      const json = convertYamlToJson(text, useIndent);
       setResult(json);
       setDone(t({ bn: 'JSON তৈরি হয়েছে — নিচে দেখুন।', en: 'The JSON is ready — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'YAML ঠিক নয়।', en: 'The YAML is invalid.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'YAML ঠিক নয়।', en: 'The YAML is invalid.' }));
     }
   }
 
@@ -90,6 +91,7 @@ export function YamlToJsonTool() {
               <button type="button" style={buttonStyle} onClick={loadExample}>
                 {t({ bn: 'উদাহরণ দিয়ে চেষ্টা করুন', en: 'Try an example' })}
               </button>
+              <TextFileButton id="yaml-json-file" accept=".yaml,.yml,.txt" onText={(text) => { setInput(text); convert(text); }} onError={setError} />
             </div>
           </div>
         }
@@ -97,7 +99,7 @@ export function YamlToJsonTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'বদলানোর নিয়ম', en: 'Conversion options' })}</legend>
             <label style={optionLabelStyle} htmlFor="yaml-indent">{t({ bn: 'JSON সাজানো', en: 'JSON indent' })}</label>
-            <select id="yaml-indent" value={String(indent)} onChange={(e) => setIndent(Number(e.target.value) as YamlToJsonIndent)} style={{ width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 }}>
+            <select id="yaml-indent" value={String(indent)} onChange={(e) => { const next = Number(e.target.value) as YamlToJsonIndent; setIndent(next); if (input.trim() !== '') convert(input, next); }} style={{ width: '100%', minHeight: 40, padding: '0 10px', borderRadius: 8, border: '1px solid var(--line)', background: '#ffffff', color: 'var(--heading)', fontSize: 15 }}>
               <option value="2">{t({ bn: '২ স্পেস', en: '2 spaces' })}</option>
               <option value="4">{t({ bn: '৪ স্পেস', en: '4 spaces' })}</option>
               <option value="0">{t({ bn: 'এক লাইনে (মিনিফাই)', en: 'Minified' })}</option>

@@ -4,7 +4,7 @@
 // src/lib/tools/xmlToJson.ts. XML becomes JSON: attributes go under
 // "@attr", text under "#text", repeated elements become arrays.
 // Badly formed XML is rejected with the parser's message. The JSON
-// updates as you type. 100% in-browser.
+// updates as you type.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -12,6 +12,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertXmlToJson } from '../../lib/tools/xmlToJson';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { TextFileButton, localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -36,18 +37,18 @@ export function XmlToJsonTool() {
     setResult(null);
   }
 
-  function convert(text: string): void {
+  function convert(text: string, collapse: boolean = collapseWhitespace): void {
     clearResults();
     if (text.trim().length === 0) {
       setError(t({ bn: 'আগে কিছু XML বসান।', en: 'Paste some XML first.' }));
       return;
     }
     try {
-      const json = convertXmlToJson(text, { collapseWhitespace });
+      const json = convertXmlToJson(text, { collapseWhitespace: collapse });
       setResult(json);
       setDone(t({ bn: 'JSON তৈরি হয়েছে — নিচে দেখুন।', en: 'The JSON is ready — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'XML ঠিক নয়।', en: 'The XML is invalid.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'XML ঠিক নয়।', en: 'The XML is invalid.' }));
     }
   }
 
@@ -90,6 +91,7 @@ export function XmlToJsonTool() {
               <button type="button" style={buttonStyle} onClick={loadExample}>
                 {t({ bn: 'উদাহরণ দিয়ে চেষ্টা করুন', en: 'Try an example' })}
               </button>
+              <TextFileButton id="xml-json-file" accept=".xml,.txt,text/xml" onText={(text) => { setInput(text); convert(text); }} onError={setError} />
             </div>
           </div>
         }
@@ -97,7 +99,7 @@ export function XmlToJsonTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'বদলানোর নিয়ম', en: 'Conversion options' })}</legend>
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '8px 0', cursor: 'pointer' }}>
-              <input type="checkbox" checked={collapseWhitespace} onChange={() => setCollapseWhitespace(!collapseWhitespace)} style={{ marginTop: 4 }} />
+              <input type="checkbox" checked={collapseWhitespace} onChange={() => { const next = !collapseWhitespace; setCollapseWhitespace(next); if (input.trim() !== '') convert(input, next); }} style={{ marginTop: 4 }} />
               <span>{t({ bn: 'লেখার ভেতরের বাড়তি ফাঁকা জায়গা গুটিয়ে নিন (ডিফল্ট)', en: 'Collapse runs of spaces and line breaks in text (default)' })}</span>
             </label>
             <p style={noteStyle}>{t({ bn: 'শুধু লেখা থাকা এলিমেন্ট সাধারণ স্ট্রিং হয়; কয়েকবার আসা এলিমেন্ট মানের অ্যারে হয়। অ্যাট্রিবিউট বা চাইল্ডের পাশাপাশি লেখা থাকলে তা #text-এ যায়।', en: 'Each child element becomes a key. An element with only text becomes a plain string, and one that appears several times becomes an array of values. When an element has attributes or children as well as text, the text goes under "#text".' })}</p>

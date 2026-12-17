@@ -3,7 +3,7 @@
 // (no own h1 / Breadcrumb). Engine: convertJsonToTypescript() in
 // src/lib/tools/jsonToTypescript.ts. Generate TypeScript interfaces
 // from a JSON example: array items are merged, and fields missing
-// from some items are marked optional. 100% in-browser.
+// from some items are marked optional.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -11,6 +11,7 @@ import { PdfBatchLayout, infoSectionStyle, infoTitleStyle, infoTextStyle, infoLi
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertJsonToTypescript } from '../../lib/tools/jsonToTypescript';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { TextFileButton, localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -48,7 +49,7 @@ export function JsonToTypescriptTool() {
       setResult(ts);
       setDone(t({ bn: 'TypeScript ইন্টারফেস তৈরি হয়েছে — নিচে দেখুন।', en: 'The TypeScript interfaces are ready — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'JSON ঠিক নয়।', en: 'The JSON is invalid.' }));
     }
   }
 
@@ -91,6 +92,7 @@ export function JsonToTypescriptTool() {
               <button type="button" style={buttonStyle} onClick={loadExample}>
                 {t({ bn: 'উদাহরণ দিয়ে চেষ্টা করুন', en: 'Try an example' })}
               </button>
+              <TextFileButton id="json-ts-file" accept=".json,.txt,application/json" onText={(text) => { setInput(text); clearResults(); }} onError={setError} />
             </div>
           </div>
         }
@@ -98,9 +100,9 @@ export function JsonToTypescriptTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'টাইপের নিয়ম', en: 'Type options' })}</legend>
             <label style={optionLabelStyle} htmlFor="ts-root">{t({ bn: 'রুট টাইপের নাম', en: 'Root type name' })}</label>
-            <input id="ts-root" style={inputStyle} value={rootName} placeholder="Root" onChange={(e) => setRootName(e.target.value)} />
+            <input id="ts-root" style={inputStyle} value={rootName} placeholder="Root" onChange={(e) => { setRootName(e.target.value); clearResults(); }} />
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '8px 0', cursor: 'pointer' }}>
-              <input type="checkbox" checked={addExport} onChange={() => setAddExport(!addExport)} style={{ marginTop: 4 }} />
+              <input type="checkbox" checked={addExport} onChange={() => { setAddExport(!addExport); clearResults(); }} style={{ marginTop: 4 }} />
               <span>{t({ bn: 'export যোগ করুন', en: 'Add export' })}</span>
             </label>
             <p style={noteStyle}>{t({ bn: 'ইন্টারফেসগুলোর নাম তাদের কি থেকে নেওয়া হয় — PascalCase-এ, আর অ্যারের ক্ষেত্রে একবচন করে, তাই "users": [...] থেকে interface User হয়। নাম মিলে গেলে নম্বর যোগ হয়।', en: 'Interfaces are named after their key, in PascalCase and made singular for arrays, so "users": [...] gives interface User. Clashing names get a number.' })}</p>

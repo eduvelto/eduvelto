@@ -5,6 +5,8 @@
 // missing from some items is marked optional. Date strings stay
 // string — JSON has no date type.
 
+import { parseJsonStrict } from './jsonStrict';
+
 export interface JsonToTypescriptOptions {
   rootName?: string;
   addExport?: boolean;
@@ -13,6 +15,16 @@ export interface JsonToTypescriptOptions {
 interface FieldInfo {
   types: Set<string>;
   present: number;
+  /** Interface merged across occurrences of this field, if object-typed. */
+  objectName?: string;
+  /** Interface merged across occurrences when the field is an object array. */
+  arrayObjectName?: string;
+}
+
+interface InterfaceInfo {
+  name: string;
+  fields: Map<string, FieldInfo>;
+  /** How many object occurrences were merged into this interface. */
   total: number;
 }
 
@@ -35,15 +47,11 @@ function singular(name: string): string {
 
 export function convertJsonToTypescript(text: string, opts: JsonToTypescriptOptions = {}): string {
   if (text.trim() === '') throw new Error('Empty input — paste some JSON first.');
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
-  } catch (err) {
-    throw new Error(err instanceof Error ? err.message : 'Invalid JSON.');
-  }
+  const parsed = parseJsonStrict(text);
   const rootName = toPascalCase(opts.rootName ?? 'Root');
   const addExport = opts.addExport ?? true;
-  const interfaces: Array<{ name: string; fields: Map<string, FieldInfo> }> = [];
+  const interfaces: InterfaceInfo[] = [];
+  const byName = new Map<string, InterfaceInfo>();
   const usedNames = new Set<string>();
 
   const uniqueName = (base: string): string => {
@@ -57,78 +65,94 @@ export function convertJsonToTypescript(text: string, opts: JsonToTypescriptOpti
     return name;
   };
 
-  const infer = (value: unknown, suggestedName: string): string => {
-    if (value === null) return 'null';
-    if (Array.isArray(value)) {
-      if (value.length === 0) return 'unknown[]';
-      // Every object in the array is looked at, not just the first, so
-      // fields missing from some items become optional.
-      const objects = value.filter((item) => item !== null && typeof item === 'object' && !Array.isArray(item));
-      if (objects.length > 0 && objects.length === value.length) {
-        const name = uniqueName(toPascalCase(singular(suggestedName)));
-        const fields = new Map<string, FieldInfo>();
-        interfaces.push({ name, fields });
-        for (const obj of objects) mergeInto(fields, obj as Record<string, unknown>, value.length);
-        return `${name}[]`;
-      }
-      const itemTypes = new Set(value.map((item) => infer(item, singular(suggestedName))));
-      if (itemTypes.size === 1) {
-        const only = [...itemTypes][0];
-        return only.includes(' | ') ? `(${only})[]` : `${only}[]`;
-      }
-      return `(${[...itemTypes].sort().join(' | ')})[]`;
-    }
-    if (typeof value === 'object') {
-      const name = uniqueName(toPascalCase(suggestedName));
-      const fields = new Map<string, FieldInfo>();
-      interfaces.push({ name, fields });
-      const entries = Object.entries(value as Record<string, unknown>);
-      for (const [key, val] of entries) {
-        const info = fields.get(key) ?? { types: new Set<string>(), present: 0, total: 0 };
-        info.types.add(infer(val, key));
-        info.present += 1;
-        info.total += 1;
-        fields.set(key, info);
-      }
-      return name;
-    }
-    if (typeof value === 'string') return 'string';
-    if (typeof value === 'number') return 'number';
-    if (typeof value === 'boolean') return 'boolean';
-    return 'unknown';
+  const newInterface = (suggestedName: string): InterfaceInfo => {
+    const iface: InterfaceInfo = { name: uniqueName(toPascalCase(suggestedName)), fields: new Map(), total: 0 };
+    interfaces.push(iface);
+    byName.set(iface.name, iface);
+    return iface;
   };
 
-  // Merge array items: every object in an array is looked at, not just
-  // the first, so fields missing from some items become optional.
-  const mergeInto = (fields: Map<string, FieldInfo>, value: Record<string, unknown>, total: number): void => {
+  interface Inferred {
+    type: string;
+    objectName?: string;
+    arrayObjectName?: string;
+  }
+
+  // Merge one object occurrence into an interface. A nested object (or
+  // object array) under the same field merges into the SAME interface
+  // across array items, so addr:{city} + addr:{zip} becomes one Addr
+  // with both fields optional — not Addr | Addr2.
+  const mergeInto = (iface: InterfaceInfo, value: Record<string, unknown>): void => {
+    iface.total += 1;
     for (const [key, val] of Object.entries(value)) {
-      const info = fields.get(key) ?? { types: new Set<string>(), present: 0, total };
-      info.types.add(infer(val, key));
+      const info = iface.fields.get(key) ?? { types: new Set<string>(), present: 0 };
+      const inferred = infer(val, key, info.objectName, info.arrayObjectName);
+      info.types.add(inferred.type);
+      if (inferred.objectName) info.objectName = inferred.objectName;
+      if (inferred.arrayObjectName) info.arrayObjectName = inferred.arrayObjectName;
       info.present += 1;
-      info.total = total;
-      fields.set(key, info);
+      iface.fields.set(key, info);
     }
+  };
+
+  const infer = (
+    value: unknown,
+    suggestedName: string,
+    existingObjectName?: string,
+    existingArrayObjectName?: string,
+  ): Inferred => {
+    if (value === null) return { type: 'null' };
+    if (Array.isArray(value)) {
+      if (value.length === 0) return { type: 'unknown[]' };
+      const objects = value.filter((item) => item !== null && typeof item === 'object' && !Array.isArray(item));
+      if (objects.length > 0 && objects.length === value.length) {
+        const iface = existingArrayObjectName
+          ? (byName.get(existingArrayObjectName) as InterfaceInfo)
+          : newInterface(singular(suggestedName));
+        for (const obj of objects) mergeInto(iface, obj as Record<string, unknown>);
+        return { type: `${iface.name}[]`, arrayObjectName: iface.name };
+      }
+      const itemTypes = new Set<string>();
+      let mixedObjectName = existingArrayObjectName;
+      for (const item of value) {
+        const inferred = infer(item, singular(suggestedName), mixedObjectName);
+        itemTypes.add(inferred.type);
+        if (inferred.objectName) mixedObjectName = inferred.objectName;
+      }
+      if (itemTypes.size === 1) {
+        const only = [...itemTypes][0];
+        return { type: only.includes(' | ') ? `(${only})[]` : `${only}[]`, arrayObjectName: mixedObjectName };
+      }
+      return { type: `(${[...itemTypes].sort().join(' | ')})[]`, arrayObjectName: mixedObjectName };
+    }
+    if (typeof value === 'object') {
+      const iface = existingObjectName
+        ? (byName.get(existingObjectName) as InterfaceInfo)
+        : newInterface(suggestedName);
+      mergeInto(iface, value as Record<string, unknown>);
+      return { type: iface.name, objectName: iface.name };
+    }
+    if (typeof value === 'string') return { type: 'string' };
+    if (typeof value === 'number') return { type: 'number' };
+    if (typeof value === 'boolean') return { type: 'boolean' };
+    return { type: 'unknown' };
   };
 
   const rootType = (() => {
-    if (Array.isArray(parsed)) {
-      return infer(parsed, rootName);
-    }
+    if (Array.isArray(parsed)) return infer(parsed, rootName).type;
     if (parsed !== null && typeof parsed === 'object') {
-      const name = uniqueName(rootName);
-      const fields = new Map<string, FieldInfo>();
-      interfaces.push({ name, fields });
-      mergeInto(fields, parsed as Record<string, unknown>, 1);
-      return name;
+      const iface = newInterface(rootName);
+      mergeInto(iface, parsed as Record<string, unknown>);
+      return iface.name;
     }
-    return infer(parsed, rootName);
+    return infer(parsed, rootName).type;
   })();
 
   const lines: string[] = [];
   for (const iface of interfaces) {
     lines.push(`${addExport ? 'export ' : ''}interface ${iface.name} {`);
     for (const [key, info] of iface.fields) {
-      const optional = info.present < info.total ? '?' : '';
+      const optional = info.present < iface.total ? '?' : '';
       const types = [...info.types].sort();
       const typeText = types.length === 1 ? types[0] : types.join(' | ');
       const safeKey = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? key : JSON.stringify(key);

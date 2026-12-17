@@ -5,14 +5,10 @@
 // back to the same JSON.
 
 import { jsonToYaml as emitYaml } from './yamlData';
+import { parseJsonStrict } from './jsonStrict';
 
 export function convertJsonToYaml(text: string): string {
   if (text.trim() === '') throw new Error('Empty input — paste some JSON first.');
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
-  } catch (err) {
-    throw new Error(err instanceof Error ? err.message : 'Invalid JSON.');
-  }
+  const parsed = parseJsonStrict(text);
   return emitYaml(parsed);
 }

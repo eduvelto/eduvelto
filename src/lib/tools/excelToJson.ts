@@ -22,7 +22,13 @@ export interface ExcelToJsonOptions {
 
 function cellValue(value: unknown): unknown {
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.toISOString();
+  // JSON.stringify throws on BigInt; keep exact digits as text.
+  if (typeof value === 'bigint') return value.toString();
   return value;
+}
+
+function isEmptyCell(value: unknown): boolean {
+  return value === undefined || value === null || value === '';
 }
 
 function sheetToJson(sheet: ExcelSheetInput, opts: { hasHeader: boolean; emptyAsNull: boolean }): unknown {
@@ -31,7 +37,7 @@ function sheetToJson(sheet: ExcelSheetInput, opts: { hasHeader: boolean; emptyAs
   if (!opts.hasHeader) {
     return rows.map((row) =>
       row.map((cell) => {
-        if (cell === undefined || cell === '') return opts.emptyAsNull ? null : '';
+        if (isEmptyCell(cell)) return opts.emptyAsNull ? null : '';
         return cellValue(cell);
       }),
     );
@@ -39,21 +45,31 @@ function sheetToJson(sheet: ExcelSheetInput, opts: { hasHeader: boolean; emptyAs
   // Duplicate headers get a suffix so no column silently overwrites
   // another; rows wider than the header extend it with Column N.
   const width = rows.reduce((max, row) => Math.max(max, row.length), 0);
-  const seenHeaders = new Map<string, number>();
+  const usedHeaders = new Set<string>();
   const headers = Array.from({ length: width }, (_, i) => {
     const cell = rows[0][i];
-    const text = cell === undefined || cell === null ? '' : String(cell);
+    const text = isEmptyCell(cell)
+      ? ''
+      : cell instanceof Date
+        ? (Number.isNaN(cell.getTime()) ? '' : cell.toISOString())
+        : String(cellValue(cell));
     const base = text === '' ? `Column ${i + 1}` : text;
-    const count = seenHeaders.get(base) ?? 0;
-    seenHeaders.set(base, count + 1);
-    return count === 0 ? base : `${base} (${count + 1})`;
+    // Suffix until unused: "a", "a", "a (2)" must not collide and lose a column.
+    let name = base;
+    let n = 2;
+    while (usedHeaders.has(name)) {
+      name = `${base} (${n})`;
+      n += 1;
+    }
+    usedHeaders.add(name);
+    return name;
   });
   const out: Array<Record<string, unknown>> = [];
   for (const row of rows.slice(1)) {
     const obj: Record<string, unknown> = Object.create(null);
     for (let i = 0; i < headers.length; i += 1) {
       const cell = row[i];
-      if (cell === undefined || cell === '') {
+      if (isEmptyCell(cell)) {
         obj[headers[i]] = opts.emptyAsNull ? null : '';
       } else {
         obj[headers[i]] = cellValue(cell);
@@ -71,7 +87,16 @@ export function excelSheetsToJson(sheets: ExcelSheetInput[], opts: ExcelToJsonOp
   const emptyAsNull = opts.emptyAsNull ?? true;
   if (opts.sheet === 'all') {
     const out: Record<string, unknown> = Object.create(null);
-    for (const sheet of sheets) out[sheet.name] = sheetToJson(sheet, { hasHeader, emptyAsNull });
+    for (const sheet of sheets) {
+      // Duplicate sheet names must not overwrite an earlier sheet.
+      let name = sheet.name;
+      let n = 2;
+      while (Object.prototype.hasOwnProperty.call(out, name)) {
+        name = `${sheet.name} (${n})`;
+        n += 1;
+      }
+      out[name] = sheetToJson(sheet, { hasHeader, emptyAsNull });
+    }
     return out;
   }
   return sheetToJson(sheets[0], { hasHeader, emptyAsNull });

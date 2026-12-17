@@ -3,7 +3,7 @@
 // h1 / Breadcrumb). Engine: viewCsv() in src/lib/tools/csvViewer.ts.
 // Paste CSV and see it as a clean table, with counts of rows,
 // columns, empty cells and duplicates, and a summary of every column.
-// 100% in-browser; nothing is uploaded. The first 500 rows are shown
+// The first 500 rows are shown
 // on screen; the download keeps them all.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -12,6 +12,7 @@ import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { viewCsv, viewerTableToCsv, type CsvViewerResult } from '../../lib/tools/csvViewer';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { localizeDataError } from './dataToolHelpers';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const optionLabelStyle: CSSProperties = { display: 'block', margin: '12px 0 4px', fontSize: 14, fontWeight: 600, color: 'var(--tool-primary, #0a3d2c)' };
@@ -52,7 +53,7 @@ export function CsvViewerTool() {
       setResult(viewed);
       setDone(t({ bn: 'CSV টেবিলে দেখানো হয়েছে — নিচে দেখুন।', en: 'The CSV is shown as a table — see below.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t({ bn: 'CSV পড়া যায়নি।', en: 'The CSV could not be read.' }));
+      setError(err instanceof Error ? localizeDataError(err.message, lang) : t({ bn: 'CSV পড়া যায়নি।', en: 'The CSV could not be read.' }));
     }
   }
 
@@ -62,6 +63,10 @@ export function CsvViewerTool() {
   }
 
   function loadFile(file: File): void {
+    if (file.size > 10 * 1024 * 1024) {
+      setError(t({ bn: 'ফাইলটি খুব বড় — সর্বোচ্চ ১০ MB।', en: 'The file is too large — 10 MB maximum.' }));
+      return;
+    }
     file.text().then((text) => {
       setInput(text);
       run(text);
@@ -102,7 +107,7 @@ export function CsvViewerTool() {
               </button>
               <label style={{ ...buttonStyle, display: 'inline-flex', alignItems: 'center' }}>
                 {t({ bn: '.csv ফাইল থেকে নিন', en: 'Load a .csv file' })}
-                <input type="file" accept=".csv,text/csv" style={{ display: 'none' }} onChange={(e) => { if (e.target.files?.[0]) loadFile(e.target.files[0]); }} />
+                <input type="file" accept=".csv,.tsv,.txt,text/csv" style={{ display: 'none' }} onChange={(e) => { if (e.target.files?.[0]) loadFile(e.target.files[0]); }} />
               </label>
             </div>
           </div>
@@ -111,7 +116,7 @@ export function CsvViewerTool() {
           <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
             <legend style={optionLabelStyle}>{t({ bn: 'দেখানোর নিয়ম', en: 'View options' })}</legend>
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '8px 0', cursor: 'pointer' }}>
-              <input type="checkbox" checked={hasHeader} onChange={() => setHasHeader(!hasHeader)} style={{ marginTop: 4 }} />
+              <input type="checkbox" checked={hasHeader} onChange={() => { setHasHeader(!hasHeader); clearResults(); }} style={{ marginTop: 4 }} />
               <span>{t({ bn: 'প্রথম সারি হেডার (কলামের নাম)', en: 'First row is the header (column names)' })}</span>
             </label>
             <label style={optionLabelStyle} htmlFor="csv-view">{t({ bn: 'কী দেখবেন', en: 'View' })}</label>

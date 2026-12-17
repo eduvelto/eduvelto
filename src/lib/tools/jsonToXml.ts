@@ -6,6 +6,8 @@
 // and invalid names are made safe, so the output is always
 // well-formed.
 
+import { parseJsonStrict } from './jsonStrict';
+
 export interface JsonToXmlOptions {
   rootName?: string;
   indent?: number;
@@ -67,6 +69,9 @@ function writeValue(name: string, value: unknown, depth: number, indent: number,
     lines.push(`${pad}<${safeName}>${escapeXmlText(String(value))}</${safeName}>`);
     return;
   }
+  if ('@attr' in value && !isPlainObject(value['@attr'])) {
+    throw new Error('"@attr" must be an object of attribute names and values.');
+  }
   const attrs = isPlainObject(value['@attr']) ? (value['@attr'] as Record<string, unknown>) : {};
   // Two keys can sanitise to the same attribute name ("a b" / "a_b");
   // duplicate attributes are not well-formed XML, so suffix repeats.
@@ -80,10 +85,16 @@ function writeValue(name: string, value: unknown, depth: number, indent: number,
         attrName = `${attrName}_${n}`;
       }
       usedAttrNames.add(attrName);
+      if (v !== null && v !== undefined && typeof v === 'object') {
+        throw new Error(`Attribute "${k}" must be a single value, not an object or array.`);
+      }
       return ` ${attrName}="${escapeXmlAttr(v === null || v === undefined ? '' : String(v))}"`;
     })
     .join('');
   const text = value['#text'];
+  if (text !== null && text !== undefined && typeof text === 'object') {
+    throw new Error('"#text" must be a single value, not an object or array.');
+  }
   const children = Object.entries(value).filter(([k]) => k !== '@attr' && k !== '#text');
   if (children.length === 0) {
     if (text === undefined || text === null || text === '') {
@@ -104,12 +115,7 @@ function writeValue(name: string, value: unknown, depth: number, indent: number,
 /** Convert a JSON value to indented, well-formed XML. */
 export function convertJsonToXml(text: string, opts: JsonToXmlOptions = {}): string {
   if (text.trim() === '') throw new Error('Empty input — paste some JSON first.');
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
-  } catch (err) {
-    throw new Error(err instanceof Error ? err.message : 'Invalid JSON.');
-  }
+  const parsed = parseJsonStrict(text);
   const indent = opts.indent ?? 2;
   const rootName = opts.rootName ?? 'root';
   const lines: string[] = [];
