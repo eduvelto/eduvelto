@@ -67,7 +67,19 @@ export interface OutwardRemittanceResult {
 
 /** Round money to two decimals (half away from zero via Math.round). */
 export function roundMoney(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
+  const rounded = Math.round((value + Number.EPSILON) * 100) / 100;
+  if (!Number.isFinite(rounded)) {
+    throw new Error('amount too large to calculate');
+  }
+  return rounded;
+}
+
+function reverseRate(rate: number): number {
+  const reverse = 1 / rate;
+  if (!Number.isFinite(reverse)) {
+    throw new Error('rate too small to calculate');
+  }
+  return reverse;
 }
 
 function validateCommon(amount: number, rate: number, fee: number): void {
@@ -94,8 +106,9 @@ export function calculateRemittance(input: RemittanceInput): RemittanceResult {
   if (fee > 0 && fee >= converted) {
     throw new Error('fee must be less than the converted amount');
   }
-  const received = roundMoney(converted - fee + incentive);
-  return { converted, incentive, fee: roundMoney(fee), received, reverseRate: 1 / input.rate };
+  const roundedFee = roundMoney(fee);
+  const received = roundMoney(converted - roundedFee + incentive);
+  return { converted, incentive, fee: roundedFee, received, reverseRate: reverseRate(input.rate) };
 }
 
 export function calculateOutwardRemittance(input: OutwardRemittanceInput): OutwardRemittanceResult {
@@ -106,6 +119,7 @@ export function calculateOutwardRemittance(input: OutwardRemittanceInput): Outwa
   if (fee > 0 && fee >= converted) {
     throw new Error('fee must be less than the converted amount');
   }
-  const received = roundMoney(converted - fee);
-  return { converted, fee: roundMoney(fee), received, reverseRate: 1 / input.rate };
+  const roundedFee = roundMoney(fee);
+  const received = roundMoney(converted - roundedFee);
+  return { converted, fee: roundedFee, received, reverseRate: reverseRate(input.rate) };
 }

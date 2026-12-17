@@ -125,15 +125,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'grade-analyzer': {
     bn:     {
       title: `গ্রেড বিশ্লেষক`,
-      intro: `গ্রেড বিশ্লেষক আপনার পরীক্ষার নম্বর থেকে গ্রেড ও জিপিএ বের করে। এটি বাংলাদেশের SSC ও HSC নম্বর-গ্রেড স্কেল ব্যবহার করে। প্রতিটি বিষয়ের গ্রেড, মোট নম্বর, গড় ও পাস-ফেল একসঙ্গে দেখায়। ছাত্র, শিক্ষক ও অভিভাবকদের জন্য এটি সহজ একটি টুল।`,
+      intro: `গ্রেড বিশ্লেষক পরীক্ষার নম্বর থেকে গ্রেড ও জিপিএ বের করে। এটি বাংলাদেশের SSC ও HSC স্কেল ব্যবহার করে। প্রতিটি বিষয়ের গ্রেড, মোট, গড় ও পাস-ফেল একসঙ্গে দেখায়।`,
       howTo: [
         `নম্বরের ঘরে সব বিষয়ের নম্বর লিখুন, কমা বা নতুন লাইন দিয়ে আলাদা করুন।`,
         `প্রতিটি নম্বর ০ থেকে ১০০-এর মধ্যে হতে হবে।`,
         `ফলাফল নিজে থেকেই দেখাবে, কোনো বোতাম চাপতে হবে না।`,
         `জিপিএ, মোট, গড় ও প্রতিটি বিষয়ের গ্রেডের তালিকা দেখুন।`,
       ],
-      formula: `নিয়ম (বাংলাদেশের SSC/HSC স্কেল): ৮০+ = A+ (৫.০), ৭০+ = A (৪.০), ৬০+ = A− (৩.৫), ৫০+ = B (৩.০), ৪০+ = C (২.০), ৩৩+ = D (১.০), ৩৩-এর নিচে F (০)। জিপিএ = গ্রেড পয়েন্টের গড়, দুই দশমিক পর্যন্ত।`,
-      example: `উদাহরণ: নম্বর 85, 72, 65। গ্রেড: 85 = A+ (৫.০), 72 = A (৪.০), 65 = A− (৩.৫)। মোট ২২২, গড় ৭৪.০০। জিপিএ = (5.0 + 4.0 + 3.5) ÷ 3 = 4.17। কোনো বিষয়ে F নেই, তাই ফল পাস।`,
+      formula: `নিয়ম (বাংলাদেশের SSC/HSC স্কেল): ৮০+ = A+ (৫.০), ৭০+ = A (৪.০), ৬০+ = A− (৩.৫), ৫০+ = B (৩.০), ৪০+ = C (২.০), ৩৩+ = D (১.০), ৩৩-এর নিচে F (০)। জিপিএ = গ্রেড পয়েন্টের গড়, দুই দশমিক পর্যন্ত। নম্বর কমা, লাইন বা দাঁড়ি (।) দিয়ে আলাদা করা যায়, বাংলা সংখ্যাও চলে।`,
+      example: `উদাহরণ: নম্বর ৮৫, ৭২, ৬৫। গ্রেড: ৮৫ = A+ (৫.০), ৭২ = A (৪.০), ৬৫ = A− (৩.৫)। মোট ২২২, গড় ৭৪.০০। জিপিএ = (৫.০ + ৪.০ + ৩.৫) ÷ ৩ = ৪.১৭। কোনো বিষয়ে F নেই, তাই ফল পাস।`,
       faq: [
         { q: `পাস নম্বর কত?`, a: `এই টুলে পাস নম্বর ৩৩। ৩৩-এর নিচে পেলে বিষয়টিতে F হয়।` },
         { q: `এক বিষয়ে ফেল করলে কি পুরো ফল ফেল হয়?`, a: `হ্যাঁ, কোনো একটি বিষয়ে F থাকলে পুরো ফল ফেল হয়, জিপিএ যতই ভালো হোক।` },
@@ -143,14 +143,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en:     {
       title: `Grade Analyzer`,
-      intro: `The Grade Analyzer turns your exam marks into grades and a GPA, using the Bangladesh SSC and HSC marks-to-grade scale. It shows each subject's grade, the total, the average and pass or fail together.`,
+      intro: `The Grade Analyzer turns exam marks into grades and a GPA, using the Bangladesh SSC and HSC scale. It shows each subject's grade, total, average and pass or fail.`,
       howTo: [
         `Type all subject marks in the box, separated by commas or new lines.`,
         `Every mark must be between 0 and 100.`,
-        `The result appears on its own; no button to press.`,
+        `The result appears automatically.`,
         `Read the GPA, total, average and each subject's grade.`,
       ],
-      formula: `Rule (Bangladesh SSC/HSC scale): 80+ = A+ (5.0), 70+ = A (4.0), 60+ = A− (3.5), 50+ = B (3.0), 40+ = C (2.0), 33+ = D (1.0), below 33 = F (0). GPA = mean grade point, to two decimals.`,
+      formula: `Rule (Bangladesh SSC/HSC scale): 80+ = A+ (5.0), 70+ = A (4.0), 60+ = A− (3.5), 50+ = B (3.0), 40+ = C (2.0), 33+ = D (1.0), below 33 = F (0). GPA = mean grade point, to two decimals. Marks can be separated by commas, lines or danda (।), and Bangla digits work.`,
       example: `Example: marks 85, 72, 65. Grades: 85 = A+ (5.0), 72 = A (4.0), 65 = A− (3.5). Total 222, average 74.00. GPA = (5.0 + 4.0 + 3.5) ÷ 3 = 4.17. No F, so it is a pass.`,
       faq: [
         { q: `What is the pass mark?`, a: `The pass mark is 33. Below 33 in a subject gives an F.` },
@@ -2205,14 +2205,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ছাত্রদের নাম ও নম্বর লিখুন — প্রতি লাইনে একজন, যেমন "রহিম, ৮৫, ৭২, ৬৫"।`,
         `পাস নম্বর দেখে নিন (ডিফল্ট ৩৩)।`,
         `মেধা তালিকা দেখুন — মোট নম্বরের ক্রমে সাজানো।`,
-        `ফলাফল শিট কপি করুন বা ডাউনলোড করুন।`,
+        `ফলাফল শিট কপি করুন।`,
       ],
-      formula: `নিয়ম: গ্রেড SSC/HSC স্কেল অনুযায়ী (৮০+ = A+, ৭০+ = A, ৬০+ = A−, ৫০+ = B, ৪০+ = C, ৩৩+ = D, ৩৩-এর নিচে F)। জিপিএ = গ্রেড পয়েন্টের গড়। মেধা ক্রম মোট নম্বরের ওপর ভিত্তি করে; এক বিষয়ে F থাকলে পুরো ফল ফেল।`,
+      formula: `নিয়ম: গ্রেড SSC/HSC স্কেল অনুযায়ী (৮০+ = A+, ৭০+ = A, ৬০+ = A−, ৫০+ = B, ৪০+ = C, পাস নম্বর বা তার বেশি হলে D, তার নিচে F)। জিপিএ = গ্রেড পয়েন্টের গড়। মেধা ক্রম মোট নম্বরের ওপর ভিত্তি করে; সমান মোটে একই ক্রম হয় ও পরের ক্রম লাফ দেয়; এক বিষয়ে F থাকলে পুরো ফল ফেল। সবার বিষয়ের সংখ্যা সমান না হলে টুল সতর্ক করে, কারণ তখন মোটের তুলনা সমান-সমান নয়। ভুল লাইন থাকলে হিসাব থামে — কোনো শিক্ষার্থী চুপচাপ বাদ যায় না।`,
       example: `উদাহরণ: তিনজন ছাত্র — রহিম মোট ২২২ (জিপিএ ৪.১৭), করিম মোট ২০০, সাকিব মোট ১৮০। মেধা ক্রম: ১ম রহিম, ২য় করিম, ৩য় সাকিব। পাসের হার ৩/৩ = ১০০%।`,
       faq: [
-        { q: `সমান মোট নম্বর হলে ক্রম কী হবে?`, a: `সমান মোট নম্বর হলে দুজন একই অবস্থানে থাকতে পারে। টুলটি মোট নম্বরের ক্রমেই সাজায়।` },
+        { q: `সমান মোট নম্বর হলে ক্রম কী হবে?`, a: `সমান মোট নম্বর হলে দুজন একই ক্রম পায়, আর পরের ক্রমটি লাফ দেয় — যেমন ১, ২, ২, ৪।` },
         { q: `পাস নম্বর কি বদলানো যাবে?`, a: `হ্যাঁ, পাস নম্বর নিজের মতো বদলে নেওয়া যায়। ডিফল্ট ৩৩।` },
-        { q: `এক বিষয়ে ফেল করলে কি মেধা তালিকায় থাকবে?`, a: `ফেল করা ছাত্র আলাদা তালিকায় দেখানো হয়। মেধা ক্রম শুধু পাস করা ছাত্রদের মধ্যে হয়।` },
+        { q: `এক বিষয়ে ফেল করলে কি মেধা তালিকায় থাকবে?`, a: `হ্যাঁ, ফেল করা ছাত্র একই তালিকায় ফেল চিহ্নসহ থাকে। তবে প্রথম স্থান ধরা হয় পাস করা ছাত্রদের মধ্যে সর্বোচ্চ মোট যার; কেউ পাস না করলে প্রথম স্থান থাকে না।` },
         ],
     },
     en: {
@@ -2222,14 +2222,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Type each student's name and marks — one per line, like "Rahim, 85, 72, 65".`,
         `Check the pass mark (default 33).`,
         `Read the merit list, ordered by total marks.`,
-        `Copy or download the result sheet.`,
+        `Copy the result sheet.`,
       ],
-      formula: `Rule: grades follow the SSC/HSC scale (80+ = A+, 70+ = A, 60+ = A−, 50+ = B, 40+ = C, 33+ = D, below 33 = F). GPA = mean grade point. Merit rank is by total marks; one F fails the whole result.`,
+      formula: `Rule: grades follow the SSC/HSC scale (80+ = A+, 70+ = A, 60+ = A−, 50+ = B, 40+ = C, D at the pass mark or above, F below it). GPA = mean grade point. Merit rank is by total marks; equal totals share a rank and the next rank skips; one F fails the whole result. If students have different numbers of subjects the tool warns, because totals are then not like-for-like. A bad line stops the calculation — no student is silently dropped.`,
       example: `Example: three students — Rahim total 222 (GPA 4.17), Karim total 200, Sakib total 180. Merit order: 1st Rahim, 2nd Karim, 3rd Sakib. Pass rate 3/3 = 100%.`,
       faq: [
-        { q: `What if two students have the same total?`, a: `They can share a position. The tool orders by total marks.` },
+        { q: `What if two students have the same total?`, a: `They share the same rank, and the next rank skips — for example 1, 2, 2, 4.` },
         { q: `Can I change the pass mark?`, a: `Yes, the pass mark can be changed. The default is 33.` },
-        { q: `Does a failed student appear in the merit list?`, a: `Failed students are shown in a separate list. The merit order covers only students who passed.` },
+        { q: `Does a failed student appear in the merit list?`, a: `Yes — failed students stay in the same list, marked Fail. The topper, though, is the highest total among students who passed; if nobody passed there is no topper.` },
         ],
     },
   },
@@ -2243,7 +2243,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `পাস ও ফেলের তালিকা দেখুন।`,
         `পাসের হার ও সারাংশ দেখুন।`,
       ],
-      formula: `নিয়ম: পাস নম্বর ডিফল্ট ৩৩। কোনো একটি বিষয়ে ৩৩-এর নিচে পেলে সেই ছাত্র ফেল। পাসের হার = পাস করা ছাত্র ÷ মোট ছাত্র × ১০০। দুটি তালিকাই মোট নম্বরের ক্রমে সাজানো হয়।`,
+      formula: `নিয়ম: পাস নম্বর ডিফল্ট ৩৩, ১–১০০-এর মধ্যে বদলানো যায়; খালি পাস-নম্বর শূন্য ধরা হয় না, বাংলা সংখ্যা চলে। কোনো একটি বিষয়ে পাস নম্বরের নিচে পেলে সেই ছাত্র ফেল। পাসের হার = পাস করা ছাত্র ÷ মোট ছাত্র × ১০০। দুটি তালিকাই মোট নম্বরের ক্রমে সাজানো হয়।`,
       example: `উদাহরণ: ৪০ জন ছাত্রের মধ্যে ৩২ জন পাস করলে পাসের হার ৩২ ÷ ৪০ × ১০০ = ৮০%। ফেল করা ৮ জন আলাদা তালিকায় দেখানো হয়।`,
       faq: [
         { q: `পাস নম্বর কি বদলানো যাবে?`, a: `হ্যাঁ, পাস নম্বর নিজের মতো বদলে নেওয়া যায়। ডিফল্ট ৩৩।` },
@@ -2260,7 +2260,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the pass and fail lists.`,
         `Read the pass rate and summary.`,
       ],
-      formula: `Rule: the default pass mark is 33. Below 33 in any subject fails the student. Pass rate = passed students ÷ total students × 100. Both lists are ordered by total marks.`,
+      formula: `Rule: the default pass mark is 33 and can be changed from 1 to 100; a blank pass mark does not count as zero, and Bangla digits work. Below the pass mark in any subject fails the student. Pass rate = passed students ÷ total students × 100. Both lists are ordered by total marks.`,
       example: `Example: if 32 of 40 students pass, the pass rate is 32 ÷ 40 × 100 = 80%. The 8 who failed appear in a separate list.`,
       faq: [
         { q: `Can I change the pass mark?`, a: `Yes, the pass mark can be changed. The default is 33.` },
@@ -6792,8 +6792,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `প্রতি মাসে নির্দিষ্ট কত টাকা দেবেন তা লিখুন।`,
         `কত মাসে শোধ হবে এবং মোট সুদ কত তা দেখুন।`,
       ],
-      formula: `প্রতি মাসে সুদ = বকেয়া × বার্ষিক হার ÷ 100 ÷ 12 যোগ হয়, তারপর আপনার দেওয়া টাকা বাদ যায়। দেওয়া টাকা সেই মাসের সুদের চেয়ে বেশি হলেই বকেয়া কমে।`,
-      example: `উদাহরণ: বকেয়া 100,000 টাকা, বার্ষিক হার 24% হলে প্রথম মাসের সুদ 2,000 টাকা। মাসে 5,000 টাকা দিলে 26 মাসে শোধ হয়, সুদ 28,987 টাকা। মাসে 2,500 টাকা দিলে লাগে 82 মাস, সুদ 103,190 টাকা।`,
+      formula: `প্রতি মাসে সুদ = বকেয়া × বার্ষিক হার ÷ ১০০ ÷ ১২ যোগ হয়, তারপর আপনার দেওয়া টাকা বাদ যায়। দেওয়া টাকা সেই মাসের সুদের চেয়ে বেশি হলেই বকেয়া কমে; বেশি হলেও খুব সামান্য বেশি হলে শোধ হতে ১,২০০ মাসের বেশি লাগতে পারে — টুল দুটি কারণ আলাদা করে বলে। বাংলা সংখ্যাও চলে।`,
+      example: `উদাহরণ: বকেয়া ১,০০,০০০ টাকা, বার্ষিক হার ২৪% হলে প্রথম মাসের সুদ ২,০০০ টাকা। মাসে ৫,০০০ টাকা দিলে ২৬ মাসে শোধ হয়, সুদ ২৮,৯৮৭.২৮ টাকা। মাসে ২,৫০০ টাকা দিলে লাগে ৮২ মাস, সুদ ১,০৩,১৮৯.৮৩ টাকা।`,
       faq: [
         { q: `দেওয়া টাকা মাসিক সুদের চেয়ে কম হলে কী হয়?`, a: `বকেয়া কখনো কমে না, আর টুলটি জানায় শোধ সম্ভব নয়।` },
         { q: `টুলটি কি সর্বনিম্ন কিস্তির নিয়ম ব্যবহার করে?`, a: `না, এটি একটি নির্দিষ্ট মাসিক দেওয়ার ভিত্তিতে হিসাব করে।` },
@@ -6810,8 +6810,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the fixed amount you will pay each month.`,
         `Read how many months it takes and the total interest.`,
       ],
-      formula: `Each month, interest = balance × annual rate ÷ 100 ÷ 12 is added, then your payment is taken off. The balance falls only when the payment is larger than that month's interest.`,
-      example: `Example: a balance of 100,000 at 24% a year means first-month interest of 2,000. Paying 5,000 a month clears it in 26 months, with interest of 28,987. Paying 2,500 a month takes 82 months and costs 103,190 in interest.`,
+      formula: `Each month, interest = balance × annual rate ÷ 100 ÷ 12 is added, then your payment is taken off. The balance falls only when the payment is larger than that month's interest; if it is larger by only a little, payoff can still take over 1,200 months — the tool says which reason applies. Bangla digits work too.`,
+      example: `Example: a balance of 100,000 at 24% a year means first-month interest of 2,000. Paying 5,000 a month clears it in 26 months, with interest of 28,987.28. Paying 2,500 a month takes 82 months and costs 103,189.83 in interest.`,
       faq: [
         { q: `What if my payment is smaller than the monthly interest?`, a: `The balance never falls, and the tool says payoff is impossible.` },
         { q: `Does the tool use the minimum-payment rule?`, a: `No, it assumes one fixed monthly payment, not changing minimum-payment rules.` },
@@ -10096,8 +10096,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `রাইটিং ও স্পিকিং ব্যান্ড বেছে নিন, ০ থেকে ৯ পর্যন্ত ০.৫ ধাপে।`,
         `প্রতিটি বিভাগের ব্যান্ড ও ওভারঅল ব্যান্ড দেখুন, চাইলে ফল কপি করুন।`,
       ],
-      formula: `নিয়ম: লিসনিং ও রিডিংয়ের কাঁচা নম্বর রূপান্তর টেবিল দিয়ে ব্যান্ডে বদলানো হয়। ওভারঅল ব্যান্ড = চারটি বিভাগের গড়, নিকটতম ০.৫-এ গোল করা; গড়ের ভগ্নাংশ .২৫ হলে .৫-এ এবং .৭৫ হলে পরের পূর্ণ ব্যান্ডে ওঠে।`,
-      example: `উদাহরণ: লিসনিং ৩৫টি সঠিক = ব্যান্ড ৮.০, অ্যাকাডেমিক রিডিং ৩০টি সঠিক = ব্যান্ড ৭.০, রাইটিং ৬.৫ ও স্পিকিং ৭.০। গড় = (8.0 + 7.0 + 6.5 + 7.0) ÷ 4 = 7.125, তাই ওভারঅল ব্যান্ড ৭.০।`,
+      formula: `নিয়ম: লিসনিং ও রিডিংয়ের কাঁচা নম্বর রূপান্তর টেবিল দিয়ে ব্যান্ডে বদলানো হয়। ওভারঅল ব্যান্ড = চারটি বিভাগের গড়, নিকটতম ০.৫-এ গোল করা; গড়ের ভগ্নাংশ .২৫ হলে .৫-এ এবং .৭৫ হলে পরের পূর্ণ ব্যান্ডে ওঠে। খালি ঘর শূন্য ধরা হয় না, বাংলা সংখ্যা চলে; টুল গড়টাও দেখায়।`,
+      example: `উদাহরণ: লিসনিং ৩৫টি সঠিক = ব্যান্ড ৮.০, অ্যাকাডেমিক রিডিং ৩০টি সঠিক = ব্যান্ড ৭.০, রাইটিং ৬.৫ ও স্পিকিং ৭.০। গড় = (৮.০ + ৭.০ + ৬.৫ + ৭.০) ÷ ৪ = ৭.১২৫, তাই ওভারঅল ব্যান্ড ৭.০।`,
       faq: [
         { q: `অ্যাকাডেমিক ও জেনারেল রিডিংয়ে পার্থক্য কেন?`, a: `দুটি মডিউলের রূপান্তর টেবিল আলাদা, তাই একই সঠিক উত্তরের সংখ্যায় ব্যান্ড আলাদা হতে পারে।` },
         { q: `রাইটিং ও স্পিকিংয়ে কাঁচা নম্বর বসানো যায় না কেন?`, a: `এই দুটি বিভাগ ব্যান্ড বর্ণনা অনুযায়ী মূল্যায়ন করা হয়, কাঁচা নম্বর দিয়ে নয়। তাই সরাসরি ব্যান্ড বসাতে হয়।` },
@@ -10114,7 +10114,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose your Writing and Speaking bands, from 0 to 9 in 0.5 steps.`,
         `Read each section band and the overall band, and copy the result if you need it.`,
       ],
-      formula: `Rule: Listening and Reading raw scores convert to bands through the conversion tables. Overall band = the mean of the four sections, rounded to the nearest 0.5; a mean fraction of .25 rounds up to .5 and .75 rounds up to the next whole band.`,
+      formula: `Rule: Listening and Reading raw scores convert to bands through the conversion tables. Overall band = the mean of the four sections, rounded to the nearest 0.5; a mean fraction of .25 rounds up to .5 and .75 rounds up to the next whole band. Blank fields do not count as zero, Bangla digits work, and the tool shows the mean.`,
       example: `Example: Listening 35 correct = band 8.0, Academic Reading 30 correct = band 7.0, Writing 6.5 and Speaking 7.0. Mean = (8.0 + 7.0 + 6.5 + 7.0) ÷ 4 = 7.125, so the overall band is 7.0.`,
       faq: [
         { q: `Why do Academic and General Reading differ?`, a: `The two modules use different conversion tables, so the same number of correct answers can give a different band.` },
@@ -11538,7 +11538,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফি থাকলে টাকায় ফির পরিমাণ লিখুন।`,
         `ব্যাংকিং চ্যানেলে প্রণোদনা প্রযোজ্য হলে সেই ঘরটি চালু করে মোট প্রাপ্য দেখুন।`,
       ],
-      formula: `নিয়ম: রূপান্তরিত টাকা = পরিমাণ × রেট। প্রণোদনা চালু থাকলে প্রণোদনা = রূপান্তরিত টাকার ২.৫%। প্রাপ্য = রূপান্তরিত টাকা − ফি + প্রণোদনা। উল্টো দিকে (টাকা থেকে বিদেশি মুদ্রা) পরিমাণকে রেট দিয়ে ভাগ করা হয় এবং প্রণোদনা থাকে না।`,
+      formula: `নিয়ম: রূপান্তরিত টাকা = পরিমাণ × রেট। প্রণোদনা চালু থাকলে প্রণোদনা = রূপান্তরিত টাকার ২.৫%। প্রাপ্য = রূপান্তরিত টাকা − ফি + প্রণোদনা। উল্টো দিকে (টাকা থেকে বিদেশি মুদ্রা) রেট মানে তখনও ১ বিদেশি মুদ্রা = কত টাকা, তাই পরিমাণকে রেট দিয়ে ভাগ করা হয় এবং প্রণোদনা থাকে না। খালি ঘর শূন্য ধরা হয় না, বাংলা সংখ্যা চলে।`,
       example: `উদাহরণ: ৫০০ ডলার, রেট ১২০ টাকা হলে রূপান্তরিত টাকা ৬০,০০০ টাকা। প্রণোদনা ২.৫% = ১,৫০০ টাকা। ফি ২০০ টাকা হলে প্রাপ্য ৬০,০০০ − ২০০ + ১,৫০০ = ৬১,৩০০ টাকা।`,
       faq: [
         { q: `রেট কি টুল নিজে থেকে আনে?`, a: `না, রেট সবসময় আপনি বসান। ব্যাংক বা সেবাদাতার দেওয়া রেটটি ব্যবহার করুন।` },
@@ -11556,7 +11556,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the fee in taka, if there is one.`,
         `Turn on the incentive if it applies through banking channels, then read the amount received.`,
       ],
-      formula: `Rule: converted amount = amount × rate. With the incentive on, incentive = 2.5% of the converted amount. Received = converted − fee + incentive. In the outward direction (taka to foreign currency) the amount is divided by the rate and there is no incentive.`,
+      formula: `Rule: converted amount = amount × rate. With the incentive on, incentive = 2.5% of the converted amount. Received = converted − fee + incentive. In the outward direction (taka to foreign currency) the rate still means 1 unit of foreign currency = how many taka, so the amount is divided by the rate and there is no incentive. Blank fields do not count as zero, and Bangla digits work.`,
       example: `Example: 500 dollars at a rate of 120 taka converts to ৳60,000. The 2.5% incentive is ৳1,500. With a ৳200 fee, the amount received is 60,000 − 200 + 1,500 = ৳61,300.`,
       faq: [
         { q: `Does the tool fetch the rate itself?`, a: `No, you always enter the rate. Use the rate your bank or provider offered.` },
@@ -12296,7 +12296,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `উইথড্র ফি আর আজকের ডলারের রেট বসান।`,
         `হাতে থাকা ডলার ও টাকা দেখুন; নির্দিষ্ট টাকা পেতে চাইলে সেই লক্ষ্য বসিয়ে প্রয়োজনীয় দাম জানুন।`,
       ],
-      formula: `নিয়ম: হাতে থাকে = অর্ডার − (অর্ডার × ফি ÷ ১০০) − উইথড্র ফি। টাকার হিসাব = হাতে থাকা ডলার × আপনার বসানো রেট। লক্ষ্যের টাকা পেতে দাম = (লক্ষ্য + উইথড্র ফি) ÷ (১ − ফি ÷ ১০০)।`,
+      formula: `নিয়ম: হাতে থাকে = অর্ডার − (অর্ডার × ফি ÷ ১০০) − উইথড্র ফি। টাকার হিসাব = হাতে থাকা ডলার × আপনার বসানো রেট। লক্ষ্যের টাকা পেতে দাম = (লক্ষ্য + উইথড্র ফি) ÷ (১ − ফি ÷ ১০০), সেন্ট পর্যন্ত ওপরে গোল করা যাতে লক্ষ্যের কম না হয়। উইথড্র ফি ফি-কাটার পরের টাকার চেয়ে বেশি হলে হাতে কিছু থাকে না বলে হিসাব দেখানো হয় না। বাংলা সংখ্যাও চলে।`,
       example: `উদাহরণ: Fiverr-এ ১০০ ডলারের অর্ডারে ফি ২০ ডলার, হাতে থাকে ৮০ ডলার। রেট ১২০ টাকা হলে তা প্রায় ৯,৬০০ টাকা। হাতে পুরো ১০০ ডলার পেতে চাইলে দাম ধরতে হবে ১২৫ ডলার, কারণ ১২৫-এর ৮০ শতাংশই ১০০।`,
       faq: [
         { q: `Upwork-এর ফি কত বসাব?`, a: `আপনার কন্ট্রাক্টের অফারে যে হার দেখায়, সেটাই বসান। নতুন কন্ট্রাক্টে হার ০–১৫ শতাংশের মধ্যে থাকে এবং কন্ট্রাক্ট শুরুর সময় ঠিক হয়ে যায়।` },
@@ -12313,7 +12313,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the withdrawal fee and today's dollar rate.`,
         `Read what you keep; add a take-home target to see the price you need to charge.`,
       ],
-      formula: `Rule: you keep = order − (order × fee ÷ 100) − withdrawal fee. Taka = dollars kept × the rate you entered. Price for a target = (target + withdrawal fee) ÷ (1 − fee ÷ 100).`,
+      formula: `Rule: you keep = order − (order × fee ÷ 100) − withdrawal fee. Taka = dollars kept × the rate you entered. Price for a target = (target + withdrawal fee) ÷ (1 − fee ÷ 100), rounded up to the cent so the take-home is not a cent under the target. If the withdrawal fee is more than what is left after the platform fee, nothing would remain, so no result is shown. Bangla digits work too.`,
       example: `Example: on a 100-dollar Fiverr order the fee is 20 dollars and you keep 80 dollars — about 9,600 taka at a rate of 120. To take home a full 100 dollars you must charge 125 dollars, because 80 percent of 125 is 100.`,
       faq: [
         { q: `What fee should I enter for Upwork?`, a: `The rate shown on your own contract offer. For new contracts it falls between 0 and 15 percent and is fixed when the contract starts.` },
@@ -18546,7 +18546,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ওজন কেজিতে ও হাঁটার গতি কিলোমিটার প্রতি ঘণ্টায় লিখুন; দুটোই শূন্যের বেশি হতে হবে।`,
         `আনুমানিক দূরত্ব, সময় ও ক্যালরি দেখুন, তারপর লক্ষ্য তালিকার সঙ্গে মিলিয়ে নিন।`,
       ],
-      formula: `সূত্র: দূরত্ব (কিমি) = পদক্ষেপ × পদক্ষেপের দৈর্ঘ্য (মিটার) ÷ ১০০০। সময় = দূরত্ব ÷ গতি। ক্যালরি ≈ দূরত্ব × ওজন × ০.৫৩। উচ্চতা থেকে পদক্ষেপের দৈর্ঘ্য ≈ উচ্চতা × ০.৪১৪।`,
+      formula: `সূত্র: দূরত্ব (কিমি) = পদক্ষেপ × পদক্ষেপের দৈর্ঘ্য (মিটার) ÷ ১০০০। সময় = দূরত্ব ÷ গতি। ক্যালরি ≈ দূরত্ব × ওজন × ০.৫৩। উচ্চতা থেকে পদক্ষেপের দৈর্ঘ্য ≈ উচ্চতা × ০.৪১৪। পদক্ষেপ পূর্ণসংখ্যা হতে হবে; বাংলা সংখ্যা ও হাজারের কমা চলবে।`,
       example: `উদাহরণ: ১০,০০০ পদক্ষেপ, পদক্ষেপের দৈর্ঘ্য ৭৬ সেমি, ওজন ৬০ কেজি ও গতি ঘণ্টায় ৫ কিমি হলে দূরত্ব ৭.৬ কিমি। ক্যালরি ≈ ৭.৬ × ৬০ × ০.৫৩ = ২৪১.৬৮ কিলোক্যালরি, আর সময় প্রায় ১ ঘণ্টা ৩১ মিনিট।`,
       faq: [
         { q: `ফলাফল কি একদম সঠিক?`, a: `না, সব ফল আনুমানিক। শরীর, ভূমি, গতি ও ফিটনেস অনুযায়ী আসল দূরত্ব ও ক্যালরি কম-বেশি হতে পারে।` },
@@ -18564,7 +18564,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter weight in kilograms and speed in kilometres per hour; both must exceed zero.`,
         `Read the estimated distance, time and calories, then compare with the goal table.`,
       ],
-      formula: `Formulas: distance (km) = steps × stride (m) ÷ 1000. Time = distance ÷ speed. Calories ≈ distance × weight × 0.53. Stride from height ≈ height × 0.414.`,
+      formula: `Formulas: distance (km) = steps × stride (m) ÷ 1000. Time = distance ÷ speed. Calories ≈ distance × weight × 0.53. Stride from height ≈ height × 0.414. Steps must be a whole number; Bangla digits and thousand separators work.`,
       example: `Example: 10,000 steps with a 76 cm stride, 60 kg weight and 5 km/h speed gives 7.6 km. Calories ≈ 7.6 × 60 × 0.53 = 241.68 kcal, and the time is about 1 hour 31 minutes.`,
       faq: [
         { q: `Are the results exact?`, a: `No, results are estimates. Real figures vary with body, terrain, pace and fitness.` },
@@ -24244,8 +24244,8 @@ export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undef
 
 export const TOOLS_GUIDES: Record<string, { guideBn: string; guideEn: string }> = {
   'credit-card-payoff-calculator': {
-    guideEn: `A credit card payoff calculator shows how long it will take to clear a card balance, and how much interest you will pay along the way. Credit card interest is charged monthly on the unpaid balance, so paying only the minimum each month keeps the debt alive for a long time. You enter the current balance, the annual interest rate, and the fixed amount you plan to pay each month, and the tool works out the number of months until the card is clear and the total interest paid. The maths behind it is the same amortisation idea used for loans: each month interest is added on the balance at the monthly rate, which is the annual rate divided by 12, and then your payment reduces the balance. The balance only falls when the payment is larger than that month's interest, so a payment barely above the interest charge makes almost no progress. For a worked example, take a balance of 100,000 at a 24 percent annual rate, which is a monthly rate of 0.02. Paying 5,000 a month clears the card in about 26 months and costs about 29,000 in interest. Paying only 2,500 a month stretches the payoff to about 81 months and costs about 103,000 in interest, more than the original balance. The same debt costs more than three times as much interest simply because the monthly payment was halved. That comparison is the point of the tool. It also shows why a small increase in the monthly payment helps so much: raising the payment from 5,000 to 6,000 in the example above cuts several months off the payoff and saves thousands in interest, because more of every payment reaches the principal. A practical tip is to pay the highest-rate card first while making at least the minimum payment on every other card, and to stop adding new spending to a card you are trying to clear, since new purchases restart the interest clock on fresh amounts. If the balance feels unmanageable, contact the card issuer to ask about a lower rate or a structured repayment plan before missing payments, because missed payments add fees and damage your credit record. Remember that the rate you enter should match the rate on your statement, and that this tool estimates payoff time from a fixed monthly payment, not from changing minimum-payment rules.`,
-    guideBn: `ক্রেডিট কার্ড পে-অফ ক্যালকুলেটর দেখায় কার্ডের বকেয়া শোধ করতে কত সময় লাগবে এবং পথে কত সুদ দিতে হবে। ক্রেডিট কার্ডের সুদ প্রতি মাসে অপরিশোধিত বকেয়ার ওপর ধরা হয়, তাই শুধু সর্বনিম্ন টাকা দিতে থাকলে ঋণ অনেক বছর ধরে টিকে থাকে, আর আপনার দেওয়া টাকার বেশিরভাগই সুদে চলে যায়, আসল কমে খুব কম। আপনি বর্তমান বকেয়া, বার্ষিক সুদের হার এবং প্রতি মাসে কত টাকা দেবেন তা লিখলে টুলটি হিসাব করে কত মাসে কার্ড শোধ হবে এবং মোট কত সুদ দিতে হবে। এর পেছনের হিসাব ঋণের অ্যামর্টাইজেশনের মতোই: প্রতি মাসে মাসিক হারে বকেয়ার ওপর সুদ যোগ হয়, মাসিক হার হলো বার্ষিক হারকে 12 দিয়ে ভাগ করলে যা হয়, তারপর আপনার দেওয়া টাকা বকেয়া কমায়। বকেয়া তখনই কমে যখন দেওয়া টাকা সেই মাসের সুদের চেয়ে বেশি হয়, তাই সুদের সামান্য ওপরে টাকা দিলে প্রায় কোনো অগ্রগতি হয় না। একটি উদাহরণ দেখা যাক: বকেয়া 100,000 টাকা, বার্ষিক হার 24 শতাংশ, অর্থাৎ মাসিক হার 0.02। মাসে 5,000 টাকা করে দিলে কার্ড শোধ হয় প্রায় 26 মাসে, আর সুদ দিতে হয় প্রায় 29,000 টাকা। মাসে মাত্র 2,500 টাকা দিলে শোধ হতে লাগে প্রায় 81 মাস, আর সুদ দিতে হয় প্রায় 103,000 টাকা — মূল বকেয়ার চেয়েও বেশি। একই ঋণে মাসিক দেওয়া অর্ধেক করায় সুদের খরচ বেড়ে যায় তিন গুণের বেশি। এই তুলনাটাই এই টুলের আসল উদ্দেশ্য। এটা আরও দেখায় মাসিক দেওয়া সামান্য বাড়ালে কতটা উপকার হয়: ওপরের উদাহরণে 5,000 টাকার বদলে 6,000 টাকা দিলে শোধের সময় কয়েক মাস কমে যায় এবং হাজার হাজার টাকা সুদ বাঁচে, কারণ প্রতিটি দেওয়ার বেশি অংশ আসলে পৌঁছায়। ব্যবহারিক পরামর্শ হলো সবচেয়ে বেশি হারের কার্ডটি আগে শোধ করুন, আর অন্য সব কার্ডে অন্তত সর্বনিম্ন টাকাটা দিতে থাকুন। আর যে কার্ডটি শোধ করার চেষ্টা করছেন, তাতে নতুন খরচ যোগ করা বন্ধ করুন, কারণ নতুন কেনাকাটায় নতুন টাকার ওপর আবার সুদ ধরা শুরু হয়। বকেয়া সামলানো কঠিন মনে হলে কিস্তি মিস করার আগে কার্ডের প্রতিষ্ঠানের সঙ্গে যোগাযোগ করে কম হার বা কাঠামোবদ্ধ পরিশোধ পরিকল্পনার কথা জিজ্ঞাসা করুন, কারণ মিস করা কিস্তিতে ফি যোগ হয় এবং আপনার ক্রেডিট রেকর্ড ক্ষতিগ্রস্ত হয়। মনে রাখবেন, আপনি যে হার লিখবেন তা আপনার স্টেটমেন্টের হারের সঙ্গে মিলতে হবে, আর এই টুলটি নির্দিষ্ট মাসিক দেওয়ার ভিত্তিতে শোধের সময়ের অনুমান দেয়, পরিবর্তনশীল সর্বনিম্ন কিস্তির নিয়মের ভিত্তিতে নয়।`,
+    guideEn: `A credit card payoff calculator shows how long it will take to clear a card balance, and how much interest you will pay along the way. Credit card interest is charged monthly on the unpaid balance, so paying only the minimum each month keeps the debt alive for a long time. You enter the current balance, the annual interest rate, and the fixed amount you plan to pay each month, and the tool works out the number of months until the card is clear and the total interest paid. The maths behind it is the same amortisation idea used for loans: each month interest is added on the balance at the monthly rate, which is the annual rate divided by 12, and then your payment reduces the balance. The balance only falls when the payment is larger than that month's interest, so a payment barely above the interest charge makes almost no progress. For a worked example, take a balance of 100,000 at a 24 percent annual rate, which is a monthly rate of 0.02. Paying 5,000 a month clears the card in about 26 months and costs about 29,000 in interest. Paying only 2,500 a month stretches the payoff to about 82 months and costs about 103,000 in interest, more than the original balance. The same debt costs more than three times as much interest simply because the monthly payment was halved. That comparison is the point of the tool. It also shows why a small increase in the monthly payment helps so much: raising the payment from 5,000 to 6,000 in the example above cuts several months off the payoff and saves thousands in interest, because more of every payment reaches the principal. A practical tip is to pay the highest-rate card first while making at least the minimum payment on every other card, and to stop adding new spending to a card you are trying to clear, since new purchases restart the interest clock on fresh amounts. If the balance feels unmanageable, contact the card issuer to ask about a lower rate or a structured repayment plan before missing payments, because missed payments add fees and damage your credit record. Remember that the rate you enter should match the rate on your statement, and that this tool estimates payoff time from a fixed monthly payment, not from changing minimum-payment rules.`,
+    guideBn: `ক্রেডিট কার্ড পে-অফ ক্যালকুলেটর দেখায় কার্ডের বকেয়া শোধ করতে কত সময় লাগবে এবং পথে কত সুদ দিতে হবে। ক্রেডিট কার্ডের সুদ প্রতি মাসে অপরিশোধিত বকেয়ার ওপর ধরা হয়, তাই শুধু সর্বনিম্ন টাকা দিতে থাকলে ঋণ অনেক বছর ধরে টিকে থাকে, আর আপনার দেওয়া টাকার বেশিরভাগই সুদে চলে যায়, আসল কমে খুব কম। আপনি বর্তমান বকেয়া, বার্ষিক সুদের হার এবং প্রতি মাসে কত টাকা দেবেন তা লিখলে টুলটি হিসাব করে কত মাসে কার্ড শোধ হবে এবং মোট কত সুদ দিতে হবে। এর পেছনের হিসাব ঋণের অ্যামর্টাইজেশনের মতোই: প্রতি মাসে মাসিক হারে বকেয়ার ওপর সুদ যোগ হয়, মাসিক হার হলো বার্ষিক হারকে 12 দিয়ে ভাগ করলে যা হয়, তারপর আপনার দেওয়া টাকা বকেয়া কমায়। বকেয়া তখনই কমে যখন দেওয়া টাকা সেই মাসের সুদের চেয়ে বেশি হয়, তাই সুদের সামান্য ওপরে টাকা দিলে প্রায় কোনো অগ্রগতি হয় না। একটি উদাহরণ দেখা যাক: বকেয়া 100,000 টাকা, বার্ষিক হার 24 শতাংশ, অর্থাৎ মাসিক হার 0.02। মাসে 5,000 টাকা করে দিলে কার্ড শোধ হয় প্রায় 26 মাসে, আর সুদ দিতে হয় প্রায় 29,000 টাকা। মাসে মাত্র 2,500 টাকা দিলে শোধ হতে লাগে প্রায় 82 মাস, আর সুদ দিতে হয় প্রায় 103,000 টাকা — মূল বকেয়ার চেয়েও বেশি। একই ঋণে মাসিক দেওয়া অর্ধেক করায় সুদের খরচ বেড়ে যায় তিন গুণের বেশি। এই তুলনাটাই এই টুলের আসল উদ্দেশ্য। এটা আরও দেখায় মাসিক দেওয়া সামান্য বাড়ালে কতটা উপকার হয়: ওপরের উদাহরণে 5,000 টাকার বদলে 6,000 টাকা দিলে শোধের সময় কয়েক মাস কমে যায় এবং হাজার হাজার টাকা সুদ বাঁচে, কারণ প্রতিটি দেওয়ার বেশি অংশ আসলে পৌঁছায়। ব্যবহারিক পরামর্শ হলো সবচেয়ে বেশি হারের কার্ডটি আগে শোধ করুন, আর অন্য সব কার্ডে অন্তত সর্বনিম্ন টাকাটা দিতে থাকুন। আর যে কার্ডটি শোধ করার চেষ্টা করছেন, তাতে নতুন খরচ যোগ করা বন্ধ করুন, কারণ নতুন কেনাকাটায় নতুন টাকার ওপর আবার সুদ ধরা শুরু হয়। বকেয়া সামলানো কঠিন মনে হলে কিস্তি মিস করার আগে কার্ডের প্রতিষ্ঠানের সঙ্গে যোগাযোগ করে কম হার বা কাঠামোবদ্ধ পরিশোধ পরিকল্পনার কথা জিজ্ঞাসা করুন, কারণ মিস করা কিস্তিতে ফি যোগ হয় এবং আপনার ক্রেডিট রেকর্ড ক্ষতিগ্রস্ত হয়। মনে রাখবেন, আপনি যে হার লিখবেন তা আপনার স্টেটমেন্টের হারের সঙ্গে মিলতে হবে, আর এই টুলটি নির্দিষ্ট মাসিক দেওয়ার ভিত্তিতে শোধের সময়ের অনুমান দেয়, পরিবর্তনশীল সর্বনিম্ন কিস্তির নিয়মের ভিত্তিতে নয়।`,
   },
   'retirement-savings-planner': {
     guideEn: `A retirement savings planner helps you work out how much to save each month so you can stop working with enough money to live on. Small regular deposits, left to grow for decades, can become a large sum because each deposit earns returns for years. The tool takes your current age, the age you plan to retire, how much you have saved already, how much you can add each month, and an assumed annual return, and it projects the final amount. The maths uses the future value of a series of monthly deposits. If you deposit the same amount every month at a monthly rate r for n months, the deposits grow to PMT times ((1 + r) to the power n minus 1) divided by r, where PMT is the monthly deposit. Your existing savings grow separately by compound interest. For a worked example, suppose you save 10,000 a month at an assumed 8 percent annual return, which is a monthly rate of about 0.00667, for 20 years, or 240 months. The deposits grow to about 5,893,000, while you only paid in 2,400,000, so about 3,493,000 comes from growth alone. Starting ten years earlier, at 30 years, the same monthly deposit would grow to about 14,916,000, which shows why time matters more than the deposit size. The planner also works backwards: enter the amount you want at retirement and it shows the monthly deposit needed to reach it. Inflation is the part people forget. Prices rise over time, so 5,890,000 in twenty years will buy less than the same amount buys today. To allow for this, some planners let you enter a lower real return, which is the investment return minus inflation, and that gives a figure in today's buying power. A commonly cited rule of thumb is that you can withdraw about 4 percent of your savings each year in retirement without running out quickly, so 5,893,000 would support about 235,700 a year, or about 19,600 a month, before tax. A practical tip is to increase your monthly deposit a little each year, for example when your pay rises, because even a small annual increase compounds into a large difference over twenty years. The return you enter is an assumption, not a guarantee: real returns vary, and this tool does not account for taxes, fees, or pension rules.`,

@@ -116,7 +116,9 @@ export function generalReadingBand(raw: number): number | null {
 
 /** Reading raw score → band for the chosen module. */
 export function readingBand(raw: number, module: ReadingModule): number | null {
-  return module === 'academic' ? academicReadingBand(raw) : generalReadingBand(raw);
+  if (module === 'academic') return academicReadingBand(raw);
+  if (module === 'general') return generalReadingBand(raw);
+  throw new Error(`readingModule must be 'academic' or 'general', got ${String(module)}`);
 }
 
 /** A directly entered Writing / Speaking band must be 0–9 in 0.5 steps. */
@@ -167,6 +169,8 @@ export interface IeltsBandResult {
   speaking: number;
   /** Overall band, or null when a section has no published band. */
   overall: number | null;
+  /** Mean of the four section bands before rounding, or null with overall. */
+  mean: number | null;
 }
 
 /** Full calculation: section bands from raw scores plus the overall band. */
@@ -175,9 +179,13 @@ export function calculateIeltsBand(input: IeltsBandInput): IeltsBandResult {
   validateDirectBand(input.speakingBand, 'speakingBand');
   const listening = listeningBand(input.listeningRaw);
   const reading = readingBand(input.readingRaw, input.readingModule);
+  const mean =
+    listening === null || reading === null
+      ? null
+      : (listening + reading + input.writingBand + input.speakingBand) / 4;
   const overall =
     listening === null || reading === null
       ? null
       : overallBand(listening, reading, input.writingBand, input.speakingBand);
-  return { listening, reading, writing: input.writingBand, speaking: input.speakingBand, overall };
+  return { listening, reading, writing: input.writingBand, speaking: input.speakingBand, overall, mean };
 }

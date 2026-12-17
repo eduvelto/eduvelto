@@ -27,6 +27,7 @@ describe('calculateCreditCardPayoff', () => {
       totalPaid: 60000,
       totalInterest: 0,
       firstMonthInterest: 0,
+      impossibleReason: null,
     });
   });
 

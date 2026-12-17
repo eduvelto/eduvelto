@@ -8,14 +8,17 @@
 // BDT -> foreign currency (how much foreign currency X BDT buys).
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { ClearBtn, CopyBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
+import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
 import { CURRENCIES, currencyByCode } from '../../lib/tools/currencies';
 import { GOVERNMENT_INCENTIVE_RATE_PERCENT, calculateOutwardRemittance, calculateRemittance } from '../../lib/tools/remittance';
 
 type Direction = 'inward' | 'outward';
 
 export function CurrencyRemittanceTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
   const [direction, setDirection] = useState<Direction>('inward');
   const [amount, setAmount] = useState('100');
   const [from, setFrom] = useState('USD');
@@ -28,10 +31,13 @@ export function CurrencyRemittanceTool() {
   const toInfo = currencyByCode(to);
 
   const outcome = useMemo(() => {
-    const amountNum = Number(amount);
-    const rateNum = Number(rate);
-    const feeNum = fee.trim() === '' ? 0 : Number(fee);
+    const amountNum = parseLocalizedNumber(amount);
+    const rateNum = parseLocalizedNumber(rate);
+    const feeNum = fee.trim() === '' ? 0 : parseLocalizedNumber(fee);
     try {
+      if (amountNum === null || rateNum === null || feeNum === null) {
+        throw new Error('blank or invalid number');
+      }
       if (direction === 'inward') {
         const r = calculateRemittance({ amount: amountNum, rate: rateNum, fee: feeNum, includeIncentive });
         return { kind: 'ok' as const, converted: r.converted, incentive: r.incentive, fee: r.fee, received: r.received, reverseRate: r.reverseRate };
@@ -46,15 +52,15 @@ export function CurrencyRemittanceTool() {
   const formattedReceived = useMemo(() => {
     if (outcome.kind !== 'ok' || !toInfo) return '';
     try {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: toInfo.code }).format(outcome.received);
+      return new Intl.NumberFormat(bn ? 'bn-BD' : 'en-US', { style: 'currency', currency: toInfo.code }).format(outcome.received);
     } catch {
       return `${toInfo.symbol} ${outcome.received.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
     }
-  }, [outcome, toInfo]);
+  }, [outcome, toInfo, bn]);
 
   function formatMoney(value: number, code: string): string {
     try {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: code }).format(value);
+      return new Intl.NumberFormat(bn ? 'bn-BD' : 'en-US', { style: 'currency', currency: code }).format(value);
     } catch {
       return `${value.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${code}`;
     }
@@ -104,7 +110,7 @@ export function CurrencyRemittanceTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="cr-amount">{t({ bn: 'পরিমাণ', en: 'Amount' })}</label>
-          <input id="cr-amount" style={inputStyle} type="number" min="0" step="any" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          <input id="cr-amount" style={inputStyle} type="text" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cr-from">{t({ bn: 'থেকে (মুদ্রা)', en: 'From (currency)' })}</label>
@@ -124,9 +130,11 @@ export function CurrencyRemittanceTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="cr-rate">
-            {t({ bn: `রেট — ১ ${from} = কত ${to}? (আপনি বসান)`, en: `Rate — 1 ${from} = how many ${to}? (you enter it)` })}
+            {direction === 'inward'
+              ? t({ bn: `রেট — ১ ${from} = কত ${to}? (আপনি বসান)`, en: `Rate — 1 ${from} = how many ${to}? (you enter it)` })
+              : t({ bn: `রেট — ১ ${to} = কত ${from}? (আপনি বসান)`, en: `Rate — 1 ${to} = how many ${from}? (you enter it)` })}
           </label>
-          <input id="cr-rate" style={inputStyle} type="number" min="0" step="any" value={rate}
+          <input id="cr-rate" style={inputStyle} type="text" inputMode="decimal" value={rate}
             placeholder={t({ bn: 'যেমন ১২১.৫০', en: 'e.g. 121.50' })}
             onChange={(e) => setRate(e.target.value)} />
         </div>
@@ -134,7 +142,7 @@ export function CurrencyRemittanceTool() {
           <label style={labelStyle} htmlFor="cr-fee">
             {t({ bn: `ট্রান্সফার ফি (ঐচ্ছিক, ${to}-তে)`, en: `Transfer fee (optional, in ${to})` })}
           </label>
-          <input id="cr-fee" style={inputStyle} type="number" min="0" step="any" value={fee}
+          <input id="cr-fee" style={inputStyle} type="text" inputMode="decimal" value={fee}
             placeholder="0"
             onChange={(e) => setFee(e.target.value)} />
         </div>
@@ -146,7 +154,7 @@ export function CurrencyRemittanceTool() {
             <input type="checkbox" checked={includeIncentive} onChange={(e) => setIncludeIncentive(e.target.checked)} style={{ marginTop: 3 }} />
             <span>
               {t({
-                bn: `সরকারি প্রণোদনা ${GOVERNMENT_INCENTIVE_RATE_PERCENT}% যোগ করুন (ব্যাংকিং চ্যানেলে রেমিট্যান্সের উপর বাংলাদেশ ব্যাংকের নগদ প্রণোদনা)`,
+                bn: `সরকারি প্রণোদনা ${num(GOVERNMENT_INCENTIVE_RATE_PERCENT)}% যোগ করুন (ব্যাংকিং চ্যানেলে রেমিট্যান্সের উপর বাংলাদেশ ব্যাংকের নগদ প্রণোদনা)`,
                 en: `Add the ${GOVERNMENT_INCENTIVE_RATE_PERCENT}% government incentive (Bangladesh Bank's cash incentive on inward remittance through banking channels)`,
               })}
             </span>
@@ -164,14 +172,15 @@ export function CurrencyRemittanceTool() {
         <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }} onClick={swap}>
           {t({ bn: '⇄ উল্টান', en: '⇄ Swap' })}
         </button>
+        <ClearBtn onClear={() => { setAmount(''); setRate(''); setFee('0'); }} />
       </div>
 
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
             {t({
-              bn: 'হিসাব করা যায়নি — পরিমাণ, রেট আর ফি ঠিক আছে কি না দেখুন। ফি রূপান্তরিত পরিমাণের সমান বা বেশি হলে ফলাফল শূন্যের নিচে যেত, তাই হিসাব বন্ধ করা হয়েছে।',
-              en: 'Could not calculate — check that the amount, rate and fee are correct. If the fee is equal to or more than the converted amount the result would go below zero, so the calculation was stopped.',
+              bn: 'হিসাব করা যায়নি — পরিমাণ, রেট আর ফি ঠিক আছে কি না দেখুন (খালি ঘর শূন্য ধরা হয় না, বাংলা সংখ্যা চলবে)। ফি রূপান্তরিত পরিমাণের সমান বা বেশি হলে ফলাফল শূন্যের নিচে যেত, তাই হিসাব বন্ধ করা হয়েছে।',
+              en: 'Could not calculate — check that the amount, rate and fee are correct (blank fields do not count as zero; Bangla digits work). If the fee is equal to or more than the converted amount the result would go below zero, so the calculation was stopped.',
             })}
           </p>
         ) : (
@@ -184,23 +193,33 @@ export function CurrencyRemittanceTool() {
               { label: t({ bn: 'রূপান্তরিত পরিমাণ', en: 'Converted amount' }), value: formatMoney(outcome.converted, to) },
               { label: t({ bn: 'ট্রান্সফার ফি', en: 'Transfer fee' }), value: formatMoney(outcome.fee, to) },
               ...(direction === 'inward'
-                ? [{ label: t({ bn: `সরকারি প্রণোদনা (${GOVERNMENT_INCENTIVE_RATE_PERCENT}%)`, en: `Government incentive (${GOVERNMENT_INCENTIVE_RATE_PERCENT}%)` }), value: formatMoney(outcome.incentive, to) }]
+                ? [{ label: t({ bn: `সরকারি প্রণোদনা (${num(GOVERNMENT_INCENTIVE_RATE_PERCENT)}%)`, en: `Government incentive (${GOVERNMENT_INCENTIVE_RATE_PERCENT}%)` }), value: formatMoney(outcome.incentive, to) }]
                 : []),
               { label: t({ bn: 'চূড়ান্ত প্রাপ্য', en: 'Final amount received' }), value: formatMoney(outcome.received, to) },
-              { label: t({ bn: 'উল্টো রেট', en: 'Reverse rate' }), value: `1 ${to} = ${outcome.reverseRate.toFixed(6)} ${from}` },
+              { label: t({ bn: 'উল্টো রেট', en: 'Reverse rate' }), value: direction === 'inward' ? `${num(1)} ${to} = ${num(outcome.reverseRate.toFixed(6))} ${from}` : `${num(1)} ${from} = ${num(outcome.reverseRate.toFixed(6))} ${to}` },
             ]} />
             <p style={noteStyle}>
               {direction === 'inward'
                 ? t({
-                  bn: `হিসাব: ${amount} ${fromInfo?.code ?? from} × ${rate} = ${formatMoney(outcome.converted, to)}; ফি ${formatMoney(outcome.fee, to)} বাদ; প্রণোদনা ${formatMoney(outcome.incentive, to)} যোগ।`,
+                  bn: `হিসাব: ${num(parseLocalizedNumber(amount) ?? 0)} ${fromInfo?.code ?? from} × ${num(parseLocalizedNumber(rate) ?? 0)} = ${formatMoney(outcome.converted, to)}; ফি ${formatMoney(outcome.fee, to)} বাদ; প্রণোদনা ${formatMoney(outcome.incentive, to)} যোগ।`,
                   en: `Maths: ${amount} ${fromInfo?.code ?? from} × ${rate} = ${formatMoney(outcome.converted, to)}; minus fee ${formatMoney(outcome.fee, to)}; plus incentive ${formatMoney(outcome.incentive, to)}.`,
                 })
                 : t({
-                  bn: `হিসাব: ${amount} ${fromInfo?.code ?? from} ÷ ${rate} = ${formatMoney(outcome.converted, to)}; ফি ${formatMoney(outcome.fee, to)} বাদ।`,
-                  en: `Maths: ${amount} ${fromInfo?.code ?? from} ÷ ${rate} = ${formatMoney(outcome.converted, to)}; minus fee ${formatMoney(outcome.fee, to)}.`,
+                  bn: `হিসাব: ${num(parseLocalizedNumber(amount) ?? 0)} ${fromInfo?.code ?? from} ÷ ${num(parseLocalizedNumber(rate) ?? 0)} = ${formatMoney(outcome.converted, to)}; ফি ${formatMoney(outcome.fee, to)} বাদ। রেট মানে ১ ${to} = ${num(parseLocalizedNumber(rate) ?? 0)} ${from}।`,
+                  en: `Maths: ${amount} ${fromInfo?.code ?? from} ÷ ${rate} = ${formatMoney(outcome.converted, to)}; minus fee ${formatMoney(outcome.fee, to)}. The rate means 1 ${to} = ${rate} ${from}.`,
                 })}
             </p>
           </>
+        )}
+        {outcome.kind === 'ok' && (
+          <div style={{ marginTop: 12 }}>
+            <CopyBtn
+              text={t({
+                bn: `আপনি পাবেন ${formattedReceived} (রূপান্তরিত ${formatMoney(outcome.converted, to)}, ফি ${formatMoney(outcome.fee, to)}${direction === 'inward' ? `, প্রণোদনা ${formatMoney(outcome.incentive, to)}` : ''})।`,
+                en: `You will receive ${formattedReceived} (converted ${formatMoney(outcome.converted, to)}, fee ${formatMoney(outcome.fee, to)}${direction === 'inward' ? `, incentive ${formatMoney(outcome.incentive, to)}` : ''}).`,
+              })}
+              labelBn="ফল কপি করুন" labelEn="Copy result" />
+          </div>
         )}
         <p style={noteStyle}>{t({ bn: 'ফলাফল শুধু আপনার দেওয়া রেটের উপর নির্ভর করে — রেট ভুল হলে ফলাফলও ভুল হবে। প্রকৃত প্রাপ্য ব্যাংক/মানি এক্সচেঞ্জের চার্জের উপর নির্ভর করে ভিন্ন হতে পারে।', en: 'The result depends only on the rate you entered — if the rate is wrong, the result will be wrong too. The actual amount received can differ depending on your bank or money changer charges.' })}</p>
       </div>

@@ -42,10 +42,17 @@ export function gradePointForLetter(letter: string): number {
   }
 }
 
+export function validatePassMark(passMark: number): void {
+  if (!Number.isFinite(passMark) || passMark < 1 || passMark > 100) {
+    throw new Error(`Pass mark must be between 1 and 100, got ${passMark}`);
+  }
+}
+
 export function gradeForMarks(marks: number, passMark: number = BD_PASS_MARK): SubjectGrade {
   if (!Number.isFinite(marks) || marks < 0 || marks > 100) {
     throw new Error(`Marks must be between 0 and 100, got ${marks}`);
   }
+  validatePassMark(passMark);
   const gradeLetter = gradeLetterForMarks(marks, passMark);
   return { marks, gradeLetter, gradePoint: gradePointForLetter(gradeLetter), passed: gradeLetter !== 'F' };
 }
@@ -68,7 +75,7 @@ export function analyzeMarks(marksList: number[], passMark: number = BD_PASS_MAR
     throw new Error('At least one subject mark is required');
   }
   const subjects = marksList.map((m) => gradeForMarks(m, passMark));
-  const total = subjects.reduce((s, g) => s + g.marks, 0);
+  const total = Math.round(subjects.reduce((s, g) => s + g.marks, 0) * 100) / 100;
   const average = Math.round((total / subjects.length) * 100) / 100;
   const gpa = Math.round((subjects.reduce((s, g) => s + g.gradePoint, 0) / subjects.length) * 100) / 100;
   return { subjects, total, average, gpa, passed: subjects.every((g) => g.passed) };
@@ -111,7 +118,15 @@ export function parseStudentRows(text: string): StudentRow[] {
     while (split > 0 && isMark(parts[split - 1])) split -= 1;
     const name = parts.slice(0, split).join(' ').replace(/:$/, '').trim();
     const marks = parts.slice(split).map((t) => Number(normalizeBanglaDigits(t)));
-    if (name !== '' && marks.length > 0) rows.push({ name, marks });
+    if (name !== '' && marks.length > 0) {
+      rows.push({ name, marks });
+    } else if (parts.some((p) => /^-?\d+(\.\d+)?$/.test(normalizeBanglaDigits(p)))) {
+      // The line carries numbers but does not parse as "name, marks…" —
+      // a mark above 100, junk after the marks, or marks with no name.
+      // Throw instead of silently dropping that student. A header line
+      // with no numbers at all is still skipped.
+      throw new Error(`Could not read this line: "${line}" — use "name, marks, marks…" with each mark 0-100`);
+    }
   }
   if (rows.length === 0) throw new Error('No valid student rows found — use one line per student, e.g. "Rahim, 85, 72, 65"');
   return rows;

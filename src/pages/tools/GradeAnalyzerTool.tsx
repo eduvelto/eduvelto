@@ -5,12 +5,15 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { analyzeMarks, parseMarksList } from '../../lib/tools/gradeAnalyzer';
 import {
-  CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, formulaStyle,
+  ClearBtn, CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, formulaStyle,
   gridStyle, inputStyle, labelStyle, noteStyle, resultStyle,
 } from './eduToolUi';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 export function GradeAnalyzerTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
   const [text, setText] = useState('');
 
   const result = useMemo(() => {
@@ -19,8 +22,12 @@ export function GradeAnalyzerTool() {
   }, [text]);
 
   const copyText = result
-    ? result.subjects.map((s, i) => `Subject ${i + 1}: ${s.marks} — ${s.gradeLetter} (${s.gradePoint})`).join('\n')
-      + `\nTotal: ${result.total}, Average: ${result.average}, GPA: ${result.gpa}, ${result.passed ? 'Pass' : 'Fail'}`
+    ? t({
+        bn: result.subjects.map((s, i) => `বিষয় ${num(i + 1)}: ${num(s.marks)} — ${s.gradeLetter} (${num(s.gradePoint.toFixed(1))})`).join('\n')
+          + `\nমোট: ${num(result.total)}, গড়: ${num(result.average.toFixed(2))}, জিপিএ: ${num(result.gpa.toFixed(2))}, ${result.passed ? 'পাস' : 'ফেল'}`,
+        en: result.subjects.map((s, i) => `Subject ${i + 1}: ${s.marks} — ${s.gradeLetter} (${s.gradePoint})`).join('\n')
+          + `\nTotal: ${result.total}, Average: ${result.average}, GPA: ${result.gpa}, ${result.passed ? 'Pass' : 'Fail'}`,
+      })
     : '';
 
   return (
@@ -34,17 +41,20 @@ export function GradeAnalyzerTool() {
             onChange={(e) => setText(e.target.value)} placeholder="85, 72, 65, 90, 78" />
         </div>
       </div>
-      <div style={{ marginTop: 12 }}><LoadExampleBtn onLoad={() => setText('85, 72, 65, 90, 78, 88')} /></div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+        <LoadExampleBtn onLoad={() => setText('85, 72, 65, 90, 78, 88')} />
+        <ClearBtn onClear={() => setText('')} />
+      </div>
       {result ? (
         <div style={resultStyle} role="status">
           <p style={{ margin: '0 0 6px', fontSize: 16 }}>
-            <strong>{t({ bn: 'জিপিএ: ', en: 'GPA: ' })}{result.gpa.toFixed(2)}</strong> — {result.passed ? t({ bn: 'পাস', en: 'Pass' }) : t({ bn: 'ফেল', en: 'Fail' })}
+            <strong>{t({ bn: 'জিপিএ: ', en: 'GPA: ' })}{num(result.gpa.toFixed(2))}</strong> — {result.passed ? t({ bn: 'পাস', en: 'Pass' }) : t({ bn: 'ফেল', en: 'Fail' })}
           </p>
           <Tiles items={[
-            { label: t({ bn: 'জিপিএ', en: 'GPA' }), value: result.gpa.toFixed(2) },
-            { label: t({ bn: 'মোট নম্বর', en: 'Total' }), value: String(result.total) },
-            { label: t({ bn: 'গড়', en: 'Average' }), value: result.average.toFixed(2) },
-            { label: t({ bn: 'বিষয়', en: 'Subjects' }), value: String(result.subjects.length) },
+            { label: t({ bn: 'জিপিএ', en: 'GPA' }), value: num(result.gpa.toFixed(2)) },
+            { label: t({ bn: 'মোট নম্বর', en: 'Total' }), value: num(result.total) },
+            { label: t({ bn: 'গড়', en: 'Average' }), value: num(result.average.toFixed(2)) },
+            { label: t({ bn: 'বিষয়', en: 'Subjects' }), value: num(result.subjects.length) },
           ]} />
           <div style={{ marginTop: 12, overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
@@ -57,21 +67,24 @@ export function GradeAnalyzerTool() {
               <tbody>
                 {result.subjects.map((s, i) => (
                   <tr key={i}>
-                    <td style={{ padding: '6px 8px' }}>{i + 1}</td>
-                    <td style={{ padding: '6px 8px' }}>{s.marks}</td>
+                    <td style={{ padding: '6px 8px' }}>{num(i + 1)}</td>
+                    <td style={{ padding: '6px 8px' }}>{num(s.marks)}</td>
                     <td style={{ padding: '6px 8px' }}>{s.gradeLetter}</td>
-                    <td style={{ padding: '6px 8px' }}>{s.gradePoint.toFixed(1)}</td>
+                    <td style={{ padding: '6px 8px' }}>{num(s.gradePoint.toFixed(1))}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p style={formulaStyle}>{t({ bn: `সূত্র: জিপিএ = গ্রেড পয়েন্টের গড়; ৮০+ = A+ (৫.০), ৭০+ = A (৪.০), ৬০+ = A− (৩.৫), ৫০+ = B (৩.০), ৪০+ = C (২.০), ৩৩+ = D (১.০), ৩৩-এর নিচে F`, en: 'Formula: GPA = average of grade points; 80+ = A+ (5.0), 70+ = A (4.0), 60+ = A− (3.5), 50+ = B (3.0), 40+ = C (2.0), 33+ = D (1.0), below 33 = F' })}</p>
+          <p style={formulaStyle}>{t({
+            bn: `হিসাব: জিপিএ = (${result.subjects.map((s) => num(s.gradePoint.toFixed(1))).join(' + ')}) ÷ ${num(result.subjects.length)} = ${num(result.gpa.toFixed(2))}; মোট ${num(result.total)} ÷ ${num(result.subjects.length)} = গড় ${num(result.average.toFixed(2))}। স্কেল: ৮০+ = A+ (৫.০), ৭০+ = A (৪.০), ৬০+ = A− (৩.৫), ৫০+ = B (৩.০), ৪০+ = C (২.০), ৩৩+ = D (১.০), ৩৩-এর নিচে F।`,
+            en: `Worked steps: GPA = (${result.subjects.map((s) => s.gradePoint.toFixed(1)).join(' + ')}) ÷ ${result.subjects.length} = ${result.gpa.toFixed(2)}; total ${result.total} ÷ ${result.subjects.length} = average ${result.average.toFixed(2)}. Scale: 80+ = A+ (5.0), 70+ = A (4.0), 60+ = A− (3.5), 50+ = B (3.0), 40+ = C (2.0), 33+ = D (1.0), below 33 = F.`,
+          })}</p>
           <p style={noteStyle}>{t({ bn: 'কোনো বিষয়ে F থাকলে ফল ফেল।', en: 'Any F in a subject means an overall fail.' })}</p>
           <div style={{ marginTop: 12 }}><CopyBtn text={copyText} labelBn="ফল কপি করুন" labelEn="Copy result" /></div>
         </div>
       ) : text.trim() !== '' ? (
-        <p style={errorStyle} role="alert">{t({ bn: '০–১০০ এর মধ্যে নম্বর দিন।', en: 'Enter marks between 0 and 100.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: '০–১০০ এর মধ্যে নম্বর দিন — কমা, লাইন বা দাঁড়ি (।) দিয়ে আলাদা করুন, বাংলা সংখ্যাও চলবে।', en: 'Enter marks between 0 and 100 — separate with commas, lines or danda (।); Bangla digits work too.' })}</p>
       ) : null}
     </ToolSection>
   );

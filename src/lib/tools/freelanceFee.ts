@@ -51,14 +51,20 @@ export function calculateFreelanceFee(input: FreelanceFeeInput): FreelanceFeeRes
   }
   if (input.grossUsd <= 0) throw new Error('grossUsd must be above zero');
 
-  const platformFeeUsd = (input.grossUsd * input.feePercent) / 100;
-  const netAfterFeeUsd = input.grossUsd - platformFeeUsd;
-  const netUsd = netAfterFeeUsd - input.withdrawalFeeUsd;
-  const netBdt = netUsd * input.usdToBdt;
-  const keepPercent = (netUsd / input.grossUsd) * 100;
+  const round2 = (v: number): number => Math.round(v * 100) / 100;
+  const platformFeeUsd = round2((input.grossUsd * input.feePercent) / 100);
+  const netAfterFeeUsd = round2(input.grossUsd - platformFeeUsd);
+  if (input.withdrawalFeeUsd > netAfterFeeUsd) {
+    throw new Error('withdrawalFeeUsd exceeds the amount left after the platform fee');
+  }
+  const netUsd = round2(netAfterFeeUsd - input.withdrawalFeeUsd);
+  const netBdt = round2(netUsd * input.usdToBdt);
+  const keepPercent = round2((netUsd / input.grossUsd) * 100);
+  // Round the charge UP to the cent: rounding to nearest can price it
+  // a cent low, so the take-home would land just under the target.
   const chargeForTargetUsd =
     input.targetNetUsd > 0
-      ? (input.targetNetUsd + input.withdrawalFeeUsd) / (1 - input.feePercent / 100)
+      ? Math.ceil(((input.targetNetUsd + input.withdrawalFeeUsd) / (1 - input.feePercent / 100)) * 100) / 100
       : null;
 
   return {
