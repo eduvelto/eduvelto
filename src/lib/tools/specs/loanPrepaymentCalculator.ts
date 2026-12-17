@@ -1,14 +1,30 @@
 // Eduvelto — Loan Prepayment Calculator (generated tool, tools-generator batch 03, 3 Dec 2026).
 //
 // Extra monthly payments shorten a loan: the standard EMI formula
-// EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1) gives the base instalment,
-// then a month-by-month amortisation simulation runs twice — once
-// with the EMI alone, once with EMI + extra — and the difference in
-// months and total interest is the saving. Deterministic and pure.
+// gives the base instalment, then the exact payoff time for a fixed
+// monthly payment is solved twice — once with the EMI alone, once
+// with EMI + extra — and the difference in months and total
+// interest is the saving. Deterministic and pure.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth20A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const TOO_LARGE = {
@@ -19,23 +35,50 @@ const TOO_LARGE = {
 
 function emiFor(principal: number, monthlyRate: number, months: number): number {
   if (monthlyRate === 0) return principal / months;
-  const f = Math.pow(1 + monthlyRate, months);
-  return (principal * monthlyRate * f) / (f - 1);
+  // Stable form P·r / (1 − (1+r)^−n): the textbook (1+r)^n form
+  // overflowed to Infinity for a huge principal (depth20A).
+  return (principal * monthlyRate) / -Math.expm1(-months * Math.log1p(monthlyRate));
 }
 
-/** Simulate a loan: returns [months to repay, total interest paid]. */
-function simulate(principal: number, monthlyRate: number, monthlyPay: number): [number, number] {
-  let balance = principal;
-  let totalInterest = 0;
-  let months = 0;
-  while (balance > 0 && months < 1200) {
-    const interest = balance * monthlyRate;
-    totalInterest += interest;
-    const pay = Math.min(monthlyPay, balance + interest);
-    balance = balance + interest - pay;
-    if (balance < 0.01) balance = 0;
-    months += 1;
+/**
+ * Exact payoff for a fixed monthly payment: returns
+ * [months to repay, total interest paid].
+ *
+ * Depth20A: this replaces a month-by-month simulation whose
+ * "balance < 0.01 ⇒ done" snap ended tiny loans after 1 month, and
+ * which never finished a high-rate/long-tenure loan (EMI ≈ interest
+ * in floating point, so it hit the 1200-month cap and reported a
+ * 100-year base tenure). Solving
+ *   x = −ln(1 − P·r/pay) / ln(1+r)
+ * gives the exact payoff time; the final (smaller) payment comes
+ * from the balance one month before the end.
+ */
+function payoff(
+  principal: number,
+  monthlyRate: number,
+  monthlyPay: number,
+  fallbackMonths: number,
+): [number, number] {
+  if (monthlyRate === 0) {
+    return [Math.max(1, Math.ceil(principal / monthlyPay - 1e-9)), 0];
   }
+  const ratio = (principal * monthlyRate) / monthlyPay;
+  if (!(ratio < 1)) {
+    // The payment is the EMI (or a negligible extra on top) at a
+    // rate/tenure where EMI and the first month's interest are the
+    // same double — the loan still ends at its tenure by
+    // construction, so use that instead of "never pays off".
+    return [fallbackMonths, fallbackMonths * monthlyPay - principal];
+  }
+  const exactMonths = -Math.log1p(-ratio) / Math.log1p(monthlyRate);
+  const months = Math.max(1, Math.ceil(exactMonths - 1e-9));
+  // Balance after months−1 payments = present value of the remaining
+  // fractional term (exactMonths − (months−1), in (0, 1]).
+  const remaining = exactMonths - (months - 1);
+  const balanceBeforeLast =
+    (monthlyPay * -Math.expm1(-remaining * Math.log1p(monthlyRate))) / monthlyRate;
+  const finalPayment = balanceBeforeLast * (1 + monthlyRate);
+  const totalInterest = (months - 1) * monthlyPay + finalPayment - principal;
   return [months, totalInterest];
 }
 
@@ -55,8 +98,8 @@ export const loanPrepaymentCalculatorSpec: GeneratedToolSpec = {
     'ঋণ আগাম পরিশোধ ক্যালকুলেটর', 'অতিরিক্ত কিস্তি', 'ঋণ তাড়াতাড়ি শোধ',
   ],
   sourceNote: {
-    bn: 'সূত্র: মানক EMI সূত্র ও মাসিক কিস্তির ধারাবাহিক হিসাব (amortisation) (ডিসেম্বর ২০২৬)।',
-    en: 'Formula: the standard EMI formula with a month-by-month amortisation simulation (December 2026).',
+    bn: 'সূত্র: মানক EMI সূত্র ও নির্দিষ্ট মাসিক কিস্তিতে ঋণ শোধের সময়ের হিসাব (amortisation) (ডিসেম্বর ২০২৬)।',
+    en: 'Formula: the standard EMI formula with the exact payoff time for a fixed monthly payment (amortisation) (December 2026).',
   },
   fields: [
     {
@@ -96,10 +139,10 @@ export const loanPrepaymentCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { amount: 1000000, rate: 12, tenure: 60, extra: 5000 }, headline: '14 মাস' },
   compute: (inputs) => {
-    const amount = Number(inputs.amount);
-    const rate = Number(inputs.rate);
-    const tenure = Number(inputs.tenure);
-    const extra = Number(inputs.extra);
+    const amount = num(inputs.amount);
+    const rate = num(inputs.rate);
+    const tenure = num(inputs.tenure);
+    const extra = num(inputs.extra);
     if (!Number.isFinite(amount) || !Number.isFinite(rate) || !Number.isFinite(tenure) || !Number.isFinite(extra)) {
       return {
         ok: false,
@@ -147,11 +190,14 @@ export const loanPrepaymentCalculatorSpec: GeneratedToolSpec = {
     }
     const r = rate / 12 / 100;
     const emi = emiFor(amount, r, tenure);
-    if (!Number.isFinite(emi)) return { ok: false, error: TOO_LARGE };
-    const [baseMonths, baseInterest] = simulate(amount, r, emi);
-    const [newMonths, newInterest] = simulate(amount, r, emi + extra);
+    if (!Number.isFinite(emi) || !Number.isFinite(emi + extra)) return { ok: false, error: TOO_LARGE };
+    const [baseMonths, baseInterest] = payoff(amount, r, emi, tenure);
+    const [newMonths, newInterest] = payoff(amount, r, emi + extra, tenure);
     const monthsSaved = baseMonths - newMonths;
     const interestSaved = baseInterest - newInterest;
+    if (![baseMonths, newMonths, monthsSaved, interestSaved].every(Number.isFinite)) {
+      return { ok: false, error: TOO_LARGE };
+    }
     return {
       ok: true,
       headline: `${fmt(monthsSaved)} মাস`,

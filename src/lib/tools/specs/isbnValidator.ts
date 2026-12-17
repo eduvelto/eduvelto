@@ -6,6 +6,8 @@
 // check digit = (10 − (sum mod 10)) mod 10.
 import type { GeneratedToolSpec } from './types';
 
+import { normalizeBanglaDigits } from '../banglaDigits';
+
 export const isbnValidatorSpec: GeneratedToolSpec = {
   slug: 'isbn-validator',
   category: 'developer',
@@ -36,7 +38,16 @@ export const isbnValidatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { isbn: '978-3-16-148410-0' }, headline: 'Valid ISBN-13' },
   compute: (inputs) => {
-    const raw = String(inputs.isbn ?? '').trim().toUpperCase().replace(/[-\s]/g, '');
+    // Text only (a plain integer number is also accepted): boolean /
+    // array / object inputs must not stringify into a fake ISBN.
+    // Bangla digits are normalised so ৯৭৮-… checks like 978-… (depth20A).
+    const rawInput = inputs.isbn;
+    const raw = (typeof rawInput === 'string'
+      ? normalizeBanglaDigits(rawInput)
+      : typeof rawInput === 'number' && Number.isSafeInteger(rawInput)
+        ? String(rawInput)
+        : ''
+    ).trim().toUpperCase().replace(/[-\s]/g, '');
     if (!raw) {
       return {
         ok: false,

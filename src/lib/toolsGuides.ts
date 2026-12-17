@@ -10967,8 +10967,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `মাসিক আয় লিখুন।`,
         `চলমান মাসিক কিস্তির মোট পরিমাণ লিখুন।`,
-        `আয়ের কত শতাংশ পর্যন্ত কিস্তি দিতে চান তা লিখুন।`,
-        `সুদের হার ও মেয়াদ দিয়ে সর্বোচ্চ ঋণের পরিমাণ দেখুন।`,
+        `আয়ের কত শতাংশ পর্যন্ত কিস্তি দিতে চান তা লিখুন (১–১০০%); বাংলা সংখ্যাও চলবে।`,
+        `সুদের হার ও মেয়াদ পুরো বছর হিসেবে (১–৩০) দিয়ে সর্বোচ্চ ঋণের পরিমাণ দেখুন।`,
       ],
       formula: `নিয়ম: কিস্তির সীমা = মাসিক আয় × সর্বোচ্চ অংশ ÷ ১০০ − চলমান কিস্তি। তারপর কিস্তির সূত্র উল্টে মূল ঋণ বের করা হয়: ঋণ = কিস্তি × ((১+মাসিক হার)^মাস − ১) ÷ (মাসিক হার × (১+মাসিক হার)^মাস)।`,
       example: `উদাহরণ: আয় ৬০,০০০ টাকা, চলমান কিস্তি ৫,০০০ টাকা ও সর্বোচ্চ অংশ ৫০% হলে কিস্তির সীমা ২৫,০০০ টাকা। ১২% বার্ষিক সুদে ৫ বছরের মেয়াদে সর্বোচ্চ ঋণ প্রায় ১১,২৩,৮৭৫.৯৬ টাকা।`,
@@ -10985,8 +10985,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter your monthly income.`,
         `Enter the total of your existing monthly EMIs.`,
-        `Enter the maximum share of income you can put toward EMIs.`,
-        `Add the interest rate and tenure to see the maximum eligible loan.`,
+        `Enter the maximum share of income you can put toward EMIs (1–100%); Bangla digits work too.`,
+        `Add the interest rate and the tenure in whole years (1–30) to see the maximum eligible loan.`,
       ],
       formula: `Rule: EMI limit = monthly income × maximum share ÷ 100 − existing EMIs. The EMI formula is then reversed to find the principal: loan = EMI × ((1+monthly rate)^months − 1) ÷ (monthly rate × (1+monthly rate)^months).`,
       example: `Example: with income of ৳60,000, existing EMIs of ৳5,000 and a 50% maximum share, the EMI limit is ৳25,000. At 12% a year over 5 years, the maximum loan is about ৳1,123,875.96.`,
@@ -11381,14 +11381,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'loan-prepayment-calculator': {
     bn: {
       title: `ঋণ আগে শোধের ক্যালকুলেটর`,
-      intro: `ঋণ আগে শোধের ক্যালকুলেটর দেখায় প্রতি মাসে কিস্তির সঙ্গে অতিরিক্ত টাকা দিলে ঋণ কত মাস আগে শেষ হবে এবং কত সুদ বাঁচবে। হাতে বাড়তি টাকা এলে ঋণে দেওয়া লাভজনক কিনা বুঝতে এটি কাজে লাগে। হিসাবটি মাস ধরে ধরে জের কমিয়ে করা হয়।`,
+      intro: `ঋণ আগে শোধের ক্যালকুলেটর দেখায় প্রতি মাসে কিস্তির সঙ্গে অতিরিক্ত টাকা দিলে ঋণ কত মাস আগে শেষ হবে এবং কত সুদ বাঁচবে। হাতে বাড়তি টাকা এলে ঋণে দেওয়া লাভজনক কিনা বুঝতে এটি কাজে লাগে। হিসাবটি নির্দিষ্ট মাসিক কিস্তিতে শোধের সঠিক সময় বের করে করা হয়।`,
       howTo: [
         `ঋণের পরিমাণের ঘরে বর্তমান ঋণের অঙ্ক লিখুন।`,
         `বার্ষিক সুদের হারের ঘরে ব্যাংকের হার শতাংশে লিখুন।`,
         `মেয়াদের ঘরে বাকি কিস্তির মাস সংখ্যা লিখুন।`,
         `অতিরিক্ত মাসিক কিস্তির ঘরে প্রতি মাসে বাড়তি কত দেবেন তা লিখে বাঁচানো সময় ও সুদ দেখুন।`,
       ],
-      formula: `নিয়ম: প্রথমে সাধারণ সূত্রে মাসিক EMI বের হয় — EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1)। তারপর দুইবার মাস ধরে হিসাব চলে: একবার শুধু EMI দিয়ে, আরেকবার EMI ও অতিরিক্ত টাকা মিলিয়ে। দুই হিসাবের মাস ও মোট সুদের পার্থক্যই আপনার সাশ্রয়।`,
+      formula: `নিয়ম: প্রথমে সাধারণ সূত্রে মাসিক EMI বের হয় — EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1)। তারপর নির্দিষ্ট মাসিক কিস্তিতে শোধের সময় দুইবার বের করা হয়: একবার শুধু EMI দিয়ে, আরেকবার EMI ও অতিরিক্ত টাকা মিলিয়ে। দুই হিসাবের মাস ও মোট সুদের পার্থক্যই আপনার সাশ্রয়।`,
       example: `উদাহরণ: ঋণ ১০,০০,০০০ টাকা, হার ১২%, মেয়াদ ৬০ মাস হলে EMI ২২,২৪৪.৪৫ টাকা। প্রতি মাসে অতিরিক্ত ৫,০০০ টাকা দিলে ঋণ শেষ হয় ৪৬ মাসে, অর্থাৎ ১৪ মাস আগে, আর সুদ বাঁচে প্রায় ৮২,৩৯১.৫০ টাকা।`,
       faq: [
         { q: `অতিরিক্ত টাকা দিলে সুদ কেন বাঁচে?`, a: `অতিরিক্ত টাকা সরাসরি আসল কমায়। আসল কমলে পরের মাসগুলোতে সুদও কম ধরে, তাই মোট সুদ কমে যায়।` },
@@ -11399,14 +11399,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Loan Prepayment Calculator`,
-      intro: `The Loan Prepayment Calculator shows how many months sooner your loan ends, and how much interest you save, if you pay extra every month on top of the EMI. It helps you judge whether spare cash is better used against the loan. The calculation runs month by month as the balance falls.`,
+      intro: `The Loan Prepayment Calculator shows how many months sooner your loan ends, and how much interest you save, if you pay extra every month on top of the EMI. It helps you judge whether spare cash is better used against the loan. The calculation solves the exact payoff time for a fixed monthly payment.`,
       howTo: [
         `Enter the current loan amount.`,
         `Enter the bank's annual interest rate as a percentage.`,
         `Enter the remaining tenure in months.`,
         `Enter the extra amount you would pay each month, then read the time and interest saved.`,
       ],
-      formula: `Rule: first the monthly EMI comes from the standard formula — EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1). Then the loan is simulated month by month twice: once with the EMI alone, and once with EMI plus the extra payment. The difference in months and total interest is your saving.`,
+      formula: `Rule: first the monthly EMI comes from the standard formula — EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1). Then the payoff time for a fixed monthly payment is solved twice: once with the EMI alone, and once with EMI plus the extra payment. The difference in months and total interest is your saving.`,
       example: `Example: a loan of ৳1,000,000 at 12% over 60 months has an EMI of ৳22,244.45. Paying an extra ৳5,000 every month clears it in 46 months — 14 months sooner — and saves about ৳82,391.50 in interest.`,
       faq: [
         { q: `Why does paying extra save interest?`, a: `The extra payment cuts the principal directly. A smaller principal means less interest in every later month, so total interest falls.` },
@@ -14015,7 +14015,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `লাইব্রেরি জরিমানা ক্যালকুলেটর`,
       intro: `লাইব্রেরি জরিমানা ক্যালকুলেটর দেরি হওয়া দিনের সংখ্যাকে আপনার লাইব্রেরির দৈনিক জরিমানার হার দিয়ে গুণ করে মোট জরিমানা বের করে। কোনো লাইব্রেরিতে জরিমানার সর্বোচ্চ সীমা থাকলে সেটিও বসানো যায়। প্রতিটি লাইব্রেরির হার আলাদা হতে পারে, তাই হারটি আপনার লাইব্রেরির নিয়ম অনুযায়ী নিজে বসাতে হয়।`,
       howTo: [
-        `দেরি হওয়া দিনের ঘরে বইটি কত দিন দেরিতে ফেরত দিচ্ছেন তা লিখুন।`,
+        `দেরি হওয়া দিনের ঘরে বইটি কত পুরো দিন দেরিতে ফেরত দিচ্ছেন তা লিখুন; বাংলা সংখ্যাও চলবে।`,
         `দৈনিক জরিমানার ঘরে আপনার লাইব্রেরির প্রতিদিনের হার টাকায় লিখুন।`,
         `লাইব্রেরিতে সর্বোচ্চ সীমা থাকলে তা লিখুন; সীমা না থাকলে ০ রাখুন।`,
         `ফলাফলে মোট জরিমানা দেখুন।`,
@@ -14033,7 +14033,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Library Fine Calculator`,
       intro: `The Library Fine Calculator multiplies the number of overdue days by your library's daily fine rate to find the total fine. If your library sets a maximum cap on fines, you can enter that too. Rates differ from library to library, so you enter your own library's rate yourself.`,
       howTo: [
-        `Enter how many days late the book is in the overdue days box.`,
+        `Enter how many whole days late the book is in the overdue days box; Bangla digits work too.`,
         `Enter your library's fine per day in taka.`,
         `Enter the maximum cap if your library has one; leave it at 0 if there is no cap.`,
         `Read the total fine in the result.`,
@@ -14779,7 +14779,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `মাসিক আয় টাকায় বসান।`,
         `ঋণ-আয় অনুপাত বসান — আয়ের কত শতাংশ কিস্তিতে দিতে পারবেন।`,
-        `বার্ষিক সুদের হার ও মেয়াদ বছর হিসেবে বসান।`,
+        `বার্ষিক সুদের হার ও মেয়াদ পুরো বছর হিসেবে (১–৩০) বসান; বাংলা সংখ্যাও চলবে।`,
         `ফলাফলে সামর্থ্য অনুযায়ী কিস্তি ও সর্বোচ্চ ঋণ দেখুন।`,
       ],
       formula: `প্রথমে সামর্থ্য অনুযায়ী কিস্তি = মাসিক আয় × অনুপাত ÷ ১০০। তারপর সর্বোচ্চ ঋণ হলো সেই কিস্তির বর্তমান মূল্য: কিস্তি × ((১+r)^n − ১) ÷ (r(১+r)^n), যেখানে r = বার্ষিক হার ÷ ১২০০ এবং n = বছর × ১২।`,
@@ -14797,7 +14797,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter your monthly income in taka.`,
         `Enter the debt-to-income ratio — the share of income you can put towards the EMI.`,
-        `Enter the annual interest rate and the tenure in years.`,
+        `Enter the annual interest rate and the tenure in whole years (1–30); Bangla digits work too.`,
         `Read the affordable EMI and the maximum loan in the result.`,
       ],
       formula: `First, affordable EMI = monthly income × ratio ÷ 100. The maximum loan is the present value of that EMI: EMI × ((1+r)^n − 1) ÷ (r(1+r)^n), where r = annual rate ÷ 1200 and n = years × 12.`,
@@ -22381,7 +22381,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `আইএসবিএন চেকার`,
       intro: `বইয়ের ISBN-10 বা ISBN-13 নম্বর বসালে শেষের চেক ডিজিট মিলিয়ে দেখে এই টুল নম্বরটি ঠিকভাবে লেখা হয়েছে কি না, আর ভুল হলে সঠিক চেক ডিজিটটি জানিয়ে দেয়। এটি শুধু গাণিতিক যাচাই — নম্বরটি মিললেও বইটি সত্যিই আছে কি না, বা কোন বইয়ের নম্বর, তা এতে বোঝা যায় না।`,
       howTo: [
-        `আইএসবিএন নম্বরটি বসান; হাইফেন ও ফাঁক থাকলেও চলবে, সেগুলো বাদ দিয়ে গোনা হয়।`,
+        `আইএসবিএন নম্বরটি বসান; হাইফেন, ফাঁক ও বাংলা সংখ্যা থাকলেও চলবে — হাইফেন ও ফাঁক বাদ দিয়ে গোনা হয়।`,
         `ফল পড়ুন — Valid বা Invalid, সঙ্গে নম্বরটি ISBN-10 নাকি ISBN-13 তাও থাকে।`,
         `ভুল হলে সঠিক চেক ডিজিটটি দেখে নম্বরটি আবার মিলিয়ে নিন।`,
         `দরকার হলে ফলাফল কপি করে রাখুন।`,
@@ -22399,7 +22399,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ISBN Validator`,
       intro: `Enter a book's ISBN-10 or ISBN-13 and this tool checks the final check digit to see whether the number is written correctly, showing the correct check digit if not. It is a mathematical check only — a match does not prove the book exists or say which book it is.`,
       howTo: [
-        `Enter the ISBN; hyphens and spaces are fine, as they are stripped before counting.`,
+        `Enter the ISBN; hyphens, spaces and Bangla digits are fine — hyphens and spaces are stripped before counting.`,
         `Read the result, Valid or Invalid, with whether it is an ISBN-10 or ISBN-13.`,
         `If invalid, compare against the correct check digit shown and re-check the number.`,
         `Copy the result if you need to keep it.`,

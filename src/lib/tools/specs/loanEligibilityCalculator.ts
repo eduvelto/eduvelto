@@ -6,9 +6,30 @@
 // own debt-to-income caps and credit checks.
 import type { GeneratedToolSpec } from './types';
 
-function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth20A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
 }
+
+function fmt(n: number): string {
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
+}
+
+const TOO_LARGE = {
+  bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+  en: 'The result is too large to show exactly — try smaller numbers.',
+};
 
 export const loanEligibilityCalculatorSpec: GeneratedToolSpec = {
   slug: 'loan-eligibility-calculator',
@@ -76,25 +97,26 @@ export const loanEligibilityCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyIncome: 60000, existingEmi: 5000, maxEmiPct: 50, annualRate: 12, tenureYears: 5 }, headline: '৳1,123,875.96' },
   compute: (inputs) => {
-    const income = Number(inputs.monthlyIncome);
-    const existing = Number(inputs.existingEmi);
-    const share = Number(inputs.maxEmiPct);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.tenureYears);
+    const income = num(inputs.monthlyIncome);
+    const existing = num(inputs.existingEmi);
+    const share = num(inputs.maxEmiPct);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.tenureYears);
     if (
       !Number.isFinite(income) || !Number.isFinite(existing) || !Number.isFinite(share)
       || !Number.isFinite(rate) || !Number.isFinite(years)
-      || income < 0 || existing < 0 || share <= 0 || share > 100 || rate < 0 || rate > 40 || years <= 0 || years > 30
+      || income < 0 || existing < 0 || share < 1 || share > 100 || rate < 0 || rate > 40
+      || years < 1 || years > 30 || !Number.isInteger(years)
     ) {
       return {
         ok: false,
         error: {
-          bn: 'সবগুলো মান ঠিকভাবে বসান — কিস্তির অংশ ১–১০০% এর মধ্যে হতে হবে।',
-          en: 'Enter all values correctly — the EMI share must be between 1% and 100%.',
+          bn: 'সবগুলো মান ঠিকভাবে বসান — কিস্তির অংশ ১–১০০%, হার ০–৪০% ও মেয়াদ ১–৩০ পুরো বছর হতে হবে।',
+          en: 'Enter all values correctly — the EMI share must be 1–100%, the rate 0–40% and the tenure a whole number of years from 1 to 30.',
         },
       };
     }
-    const capacity = (income * share) / 100 - existing;
+    const capacity = income * (share / 100) - existing;
     if (capacity <= 0) {
       return {
         ok: false,
@@ -104,11 +126,15 @@ export const loanEligibilityCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const months = Math.round(years * 12);
+    const months = years * 12;
     const r = rate / 100 / 12;
+    // Stable present-value factor (1 − (1+r)^−n) / r (depth20A).
     const principal = r === 0
       ? capacity * months
-      : capacity * ((Math.pow(1 + r, months) - 1) / (r * Math.pow(1 + r, months)));
+      : capacity * (-Math.expm1(-months * Math.log1p(r)) / r);
+    if (!Number.isFinite(capacity) || !Number.isFinite(principal)) {
+      return { ok: false, error: TOO_LARGE };
+    }
     return {
       ok: true,
       headline: `৳${fmt(principal)}`,

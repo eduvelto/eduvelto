@@ -5,8 +5,24 @@
 // library rate — there is no standard rate — so it is user-entered.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth20A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero fines keep enough decimals so they never display
+  // as a fake ৳0 (depth20A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 const TOO_LARGE = {
@@ -63,15 +79,24 @@ export const libraryFineCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { days: 10, rate: 5, cap: 0 }, headline: '৳50' },
   compute: (inputs) => {
-    const days = Number(inputs.days);
-    const rate = Number(inputs.rate);
-    const cap = Number(inputs.cap);
+    const days = num(inputs.days);
+    const rate = num(inputs.rate);
+    const cap = num(inputs.cap);
     if (![days, rate, cap].every((v) => Number.isFinite(v) && v >= 0)) {
       return {
         ok: false,
         error: {
           bn: 'সব মান ঠিকভাবে বসান।',
           en: 'Enter all values correctly.',
+        },
+      };
+    }
+    if (!Number.isInteger(days)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'দেরি হওয়া দিন পুরো সংখ্যায় বসান।',
+          en: 'Enter the overdue days as a whole number.',
         },
       };
     }
@@ -96,7 +121,9 @@ export const libraryFineCalculatorSpec: GeneratedToolSpec = {
           ? `The raw fine was ৳${fmt(raw)}, but the cap of ৳${fmt(cap)} applies.`
           : 'Fine = overdue days × daily rate. If your library’s rules differ, enter its rate.',
       },
-      copyText: `Library fine: ${fmt(days)} days × ৳${fmt(rate)} = ৳${fmt(total)}`,
+      copyText: capped
+        ? `Library fine: ${fmt(days)} days × ৳${fmt(rate)} = ৳${fmt(raw)}, capped at ৳${fmt(cap)}`
+        : `Library fine: ${fmt(days)} days × ৳${fmt(rate)} = ৳${fmt(total)}`,
     };
   },
 };

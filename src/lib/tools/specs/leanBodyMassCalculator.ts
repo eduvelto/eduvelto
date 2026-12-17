@@ -7,6 +7,15 @@
 // = 54.68 kg (implied fat 15.32 kg, 21.89%).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth20A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -62,8 +71,8 @@ export const leanBodyMassCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { sex: 'male', weight: 70, height: 170 }, headline: '54.68 kg' },
   compute: (inputs) => {
     const sex = String(inputs.sex ?? '');
-    const weight = Number(inputs.weight);
-    const height = Number(inputs.height);
+    const weight = num(inputs.weight);
+    const height = num(inputs.height);
     if (sex !== 'male' && sex !== 'female') {
       return {
         ok: false,

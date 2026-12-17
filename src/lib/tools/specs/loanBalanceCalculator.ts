@@ -6,8 +6,25 @@
 // B = P·(1 − k/n). Assumes on-time payments and no prepayment.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth20A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0' for a fully paid loan
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const loanBalanceCalculatorSpec: GeneratedToolSpec = {
@@ -68,10 +85,10 @@ export const loanBalanceCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { principal: 1000000, annualRate: 12, totalMonths: 60, paidMonths: 24 }, headline: '৳669,724.82' },
   compute: (inputs) => {
-    const principal = Number(inputs.principal);
-    const annualRate = Number(inputs.annualRate);
-    const n = Number(inputs.totalMonths);
-    const k = Number(inputs.paidMonths);
+    const principal = num(inputs.principal);
+    const annualRate = num(inputs.annualRate);
+    const n = num(inputs.totalMonths);
+    const k = num(inputs.paidMonths);
     if (!Number.isFinite(principal) || !Number.isFinite(annualRate) || !Number.isFinite(n) || !Number.isFinite(k)) {
       return {
         ok: false,
@@ -103,8 +120,8 @@ export const loanBalanceCalculatorSpec: GeneratedToolSpec = {
       return {
         ok: false,
         error: {
-          bn: 'সুদের হার ঋণাত্মক হতে পারবে না।',
-          en: 'The interest rate cannot be negative.',
+          bn: 'সুদের হার ০% থেকে ১০০%-এর মধ্যে হতে হবে।',
+          en: 'The interest rate must be between 0% and 100%.',
         },
       };
     }
@@ -115,8 +132,24 @@ export const loanBalanceCalculatorSpec: GeneratedToolSpec = {
       emi = principal / n;
       balance = principal * (1 - k / n);
     } else {
-      emi = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-      balance = (principal * (Math.pow(1 + r, n) - Math.pow(1 + r, k))) / (Math.pow(1 + r, n) - 1);
+      // Stable algebra (depth20A): dividing the textbook formula by
+      // (1+r)^n gives B = P·[1−(1+r)^(k−n)] / [1−(1+r)^−n] and
+      // EMI = P·r / [1−(1+r)^−n]. The old form overflowed to
+      // ৳Infinity for a huge principal at a high rate/long tenure
+      // even though the true balance never exceeds the principal.
+      const logTerm = Math.log1p(r);
+      const denom = -Math.expm1(-n * logTerm);
+      emi = (principal * r) / denom;
+      balance = (principal * -Math.expm1((k - n) * logTerm)) / denom;
+    }
+    if (!Number.isFinite(emi) || !Number.isFinite(balance)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'The result is too large to show exactly — try smaller numbers.',
+        },
+      };
     }
     return {
       ok: true,

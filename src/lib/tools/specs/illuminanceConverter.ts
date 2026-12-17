@@ -4,10 +4,22 @@
 // 1 foot-candle = 10.7639 lux and 1 phot = 10,000 lux (NIST SP 811).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth20A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   if (n === 0) return '0';
   // Tiny results must not display as 0: switch to significant digits.
+  // Values under 1 keep extra decimals so e.g. the 1 lx = 0.0929 fc
+  // factor does not round to a misleading 0.09 (depth20A).
   if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
+  if (Math.abs(n) < 1) return n.toLocaleString('en-US', { maximumFractionDigits: 6 });
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -67,9 +79,13 @@ export const illuminanceConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { value: 100, from: 'fc', to: 'lux' }, headline: '1,076.39 lx' },
   compute: (inputs) => {
-    const value = Number(inputs.value);
-    const from = UNITS[String(inputs.from ?? 'fc')];
-    const to = UNITS[String(inputs.to ?? 'lux')];
+    const value = num(inputs.value);
+    // Own-property lookup only: 'constructor'/'__proto__' must not
+    // resolve through the prototype chain to a truthy non-unit.
+    const fromKey = String(inputs.from ?? 'fc');
+    const toKey = String(inputs.to ?? 'lux');
+    const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
+    const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {
       return {
         ok: false,

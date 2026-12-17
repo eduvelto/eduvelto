@@ -5,8 +5,24 @@
 // with r = annual rate / 12 / 100 and n = years × 12.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth20A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth20A).
+  const a = Math.abs(n);
+  const digits =
+    n !== 0 && a < 0.01
+      ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2))
+      : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const loanAffordabilityCalculatorSpec: GeneratedToolSpec = {
@@ -69,10 +85,10 @@ export const loanAffordabilityCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyIncome: 60000, dtiPercent: 40, annualRate: 10, tenureYears: 20 }, headline: '৳2,486,990.85' },
   compute: (inputs) => {
-    const income = Number(inputs.monthlyIncome);
-    const dti = Number(inputs.dtiPercent);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.tenureYears);
+    const income = num(inputs.monthlyIncome);
+    const dti = num(inputs.dtiPercent);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.tenureYears);
     if (!Number.isFinite(income) || !Number.isFinite(dti) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -109,19 +125,20 @@ export const loanAffordabilityCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (years < 1 || years > 30) {
+    if (years < 1 || years > 30 || !Number.isInteger(years)) {
       return {
         ok: false,
         error: {
-          bn: 'মেয়াদ ১ থেকে ৩০ বছরের মধ্যে হতে হবে।',
-          en: 'The tenure must be between 1 and 30 years.',
+          bn: 'মেয়াদ ১ থেকে ৩০ পুরো বছরের মধ্যে হতে হবে।',
+          en: 'The tenure must be a whole number of years between 1 and 30.',
         },
       };
     }
-    const emi = (income * dti) / 100;
+    const emi = income * (dti / 100);
     const r = rate / 1200;
     const n = years * 12;
-    const factor = (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
+    // Present-value factor in the stable form (1 − (1+r)^−n) / r.
+    const factor = -Math.expm1(-n * Math.log1p(r)) / r;
     const maxLoan = emi * factor;
     return {
       ok: true,
