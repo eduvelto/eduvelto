@@ -100,6 +100,9 @@ export function meritBandForPercent(meritPercent: number): MeritBand {
  *   second-timer -3 -> 167/200.
  */
 export function calculateAdmissionScore(input: AdmissionScoreInput): AdmissionScoreResult {
+  if (input.system !== 'du' && input.system !== 'medical') {
+    throw new Error(`unknown admission system: ${String(input.system)}`);
+  }
   checkGpa(input.sscGpa, 'sscGpa');
   checkGpa(input.hscGpa, 'hscGpa');
   if (input.testScore !== null) {
@@ -117,7 +120,9 @@ export function calculateAdmissionScore(input: AdmissionScoreInput): AdmissionSc
       ? (input.secondTimer ? MEDICAL_SECOND_TIMER_PENALTY : 0) +
         (input.admittedLastSession ? MEDICAL_ADMITTED_LAST_SESSION_PENALTY : 0)
       : 0;
-  const meritScore = input.testScore === null ? null : round2(gpaScore + input.testScore - penalty);
+  // Penalties cannot push a merit score below zero.
+  const meritScore =
+    input.testScore === null ? null : Math.max(0, round2(gpaScore + input.testScore - penalty));
   const meritPercent = meritScore === null ? null : round2((meritScore / maxMerit) * 100);
   return {
     sscPart,
@@ -146,7 +151,9 @@ export interface ParsedNumber {
 export function parseGpaInput(raw: string): ParsedNumber {
   if (raw.trim() === '') return { value: null, invalid: false };
   const text = normalizeBanglaDigits(raw.trim());
-  const value = /^\d+(\.\d+)?$/.test(text) ? Number(text) : Number.NaN;
+  // GPAs are written to two decimals; ".5" is usable, "4.999" is not
+  // a GPA anyone was awarded.
+  const value = /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(text) ? Number(text) : Number.NaN;
   if (!Number.isFinite(value) || value < 0 || value > MAX_GPA) {
     return { value: null, invalid: true };
   }
@@ -161,7 +168,7 @@ export function parseGpaInput(raw: string): ParsedNumber {
 export function parseTestScoreInput(raw: string): ParsedNumber {
   if (raw.trim() === '') return { value: null, invalid: false };
   const text = normalizeBanglaDigits(raw.trim());
-  const value = /^\d+(\.\d+)?$/.test(text) ? Number(text) : Number.NaN;
+  const value = /^(\d+(\.\d+)?|\.\d+)$/.test(text) ? Number(text) : Number.NaN;
   if (!Number.isFinite(value) || value < 0 || value > MAX_TEST_SCORE) {
     return { value: null, invalid: true };
   }

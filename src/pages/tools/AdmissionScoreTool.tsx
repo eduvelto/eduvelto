@@ -2,10 +2,12 @@
 //
 // Dhaka University 2026-27 and Medical MBBS/BDS 2026-27 (DGME circular
 // 25 Nov 2026) GPA + merit formulas, verified from the official
-// circulars. Pure client-side calculation — no network, no storage.
+// circulars.
 import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
+  ClearBtn,
+  CopyBtn,
   LoadExampleBtn,
   Tiles,
   ToolSection,
@@ -25,9 +27,12 @@ import {
   parseTestScoreInput,
   type AdmissionSystem,
 } from '../../lib/tools/admissionScore';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 
 export function AdmissionScoreTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const bn = lang === 'bn';
+  const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
   const [system, setSystem] = useState<AdmissionSystem>('du');
   const [ssc, setSsc] = useState('5.00');
   const [hsc, setHsc] = useState('5.00');
@@ -117,17 +122,15 @@ export function AdmissionScoreTool() {
           <input
             id="as-ssc"
             style={inputStyle}
-            type="number"
-            min="0"
-            max="5"
-            step="0.01"
+            type="text"
+            inputMode="decimal"
             value={ssc}
             placeholder={t({ bn: 'যেমন ৫.০০', en: 'e.g. 5.00' })}
             onChange={(e) => setSsc(e.target.value)}
           />
           {sscParsed.invalid && (
             <p style={{ ...errorStyle, marginTop: 6 }}>
-              {t({ bn: `জিপিএ ০ থেকে ${MAX_GPA}-এর মধ্যে হতে হবে।`, en: `GPA must be between 0 and ${MAX_GPA}.` })}
+              {t({ bn: `জিপিএ ০ থেকে ${num(MAX_GPA)}-এর মধ্যে হতে হবে (দুই দশমিক পর্যন্ত)।`, en: `GPA must be between 0 and ${MAX_GPA} (up to two decimals).` })}
             </p>
           )}
         </div>
@@ -136,17 +139,15 @@ export function AdmissionScoreTool() {
           <input
             id="as-hsc"
             style={inputStyle}
-            type="number"
-            min="0"
-            max="5"
-            step="0.01"
+            type="text"
+            inputMode="decimal"
             value={hsc}
             placeholder={t({ bn: 'যেমন ৫.০০', en: 'e.g. 5.00' })}
             onChange={(e) => setHsc(e.target.value)}
           />
           {hscParsed.invalid && (
             <p style={{ ...errorStyle, marginTop: 6 }}>
-              {t({ bn: `জিপিএ ০ থেকে ${MAX_GPA}-এর মধ্যে হতে হবে।`, en: `GPA must be between 0 and ${MAX_GPA}.` })}
+              {t({ bn: `জিপিএ ০ থেকে ${num(MAX_GPA)}-এর মধ্যে হতে হবে (দুই দশমিক পর্যন্ত)।`, en: `GPA must be between 0 and ${MAX_GPA} (up to two decimals).` })}
             </p>
           )}
         </div>
@@ -157,17 +158,15 @@ export function AdmissionScoreTool() {
           <input
             id="as-test"
             style={inputStyle}
-            type="number"
-            min="0"
-            max="100"
-            step="0.01"
+            type="text"
+            inputMode="decimal"
             value={testScore}
             placeholder={t({ bn: 'যেমন ৭৫', en: 'e.g. 75' })}
             onChange={(e) => setTestScore(e.target.value)}
           />
           {testParsed.invalid && (
             <p style={{ ...errorStyle, marginTop: 6 }}>
-              {t({ bn: `পরীক্ষার নম্বর ০ থেকে ${MAX_TEST_SCORE}-এর মধ্যে হতে হবে।`, en: `Test score must be between 0 and ${MAX_TEST_SCORE}.` })}
+              {t({ bn: `পরীক্ষার নম্বর ০ থেকে ${num(MAX_TEST_SCORE)}-এর মধ্যে হতে হবে।`, en: `Test score must be between 0 and ${MAX_TEST_SCORE}.` })}
             </p>
           )}
         </div>
@@ -198,8 +197,14 @@ export function AdmissionScoreTool() {
             })}
       </p>
 
-      <div style={{ marginTop: 12 }}>
+      <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <LoadExampleBtn onLoad={loadExample} />
+        <ClearBtn onClear={() => { setSsc(''); setHsc(''); setTestScore(''); setSecondTimer(false); setAdmittedLastSession(false); }} />
+        {result && (
+          <CopyBtn
+            text={`Admission score (${system === 'du' ? 'Dhaka University' : 'Medical'}): GPA score ${result.gpaScore}/${result.maxGpaScore}${result.meritScore === null ? '' : `, merit ${result.meritScore}/${result.maxMerit} (${result.meritPercent}%)`}. Guide only — check the current circular.`}
+            labelBn="ফল কপি করুন" labelEn="Copy result" />
+        )}
       </div>
 
       <div style={resultStyle} role="status">
@@ -216,25 +221,31 @@ export function AdmissionScoreTool() {
               {t({ bn: 'জিপিএ স্কোর', en: 'GPA score' })}
             </p>
             <p style={{ margin: '0 0 6px', fontSize: 30, fontWeight: 700, color: 'var(--heading)', fontFamily: 'var(--font-head)' }}>
-              {result.gpaScore} / {result.maxGpaScore}
+              {num(result.gpaScore)} / {num(result.maxGpaScore)}
             </p>
             <Tiles
               items={[
-                { label: t({ bn: 'এসএসসি অংশ', en: 'SSC part' }), value: String(result.sscPart) },
-                { label: t({ bn: 'এইচএসসি অংশ', en: 'HSC part' }), value: String(result.hscPart) },
+                { label: t({ bn: 'এসএসসি অংশ', en: 'SSC part' }), value: num(result.sscPart) },
+                { label: t({ bn: 'এইচএসসি অংশ', en: 'HSC part' }), value: num(result.hscPart) },
                 ...(result.penalty > 0
-                  ? [{ label: t({ bn: 'কাটা নম্বর', en: 'Penalty' }), value: `−${result.penalty}` }]
+                  ? [{ label: t({ bn: 'কাটা নম্বর', en: 'Penalty' }), value: `−${num(result.penalty)}` }]
                   : []),
                 {
                   label: t({ bn: 'মেধা স্কোর', en: 'Merit score' }),
-                  value: result.meritScore === null ? '—' : `${result.meritScore} / ${result.maxMerit}`,
+                  value: result.meritScore === null ? '—' : `${num(result.meritScore)} / ${num(result.maxMerit)}`,
                 },
               ]}
             />
+            <p style={formulaStyle}>
+              {t({
+                bn: `হিসাব: এসএসসি অংশ ${num(result.sscPart)} + এইচএসসি অংশ ${num(result.hscPart)} = জিপিএ স্কোর ${num(result.gpaScore)}${result.meritScore === null ? '' : `; মেধা = জিপিএ স্কোর + পরীক্ষার নম্বর${result.penalty > 0 ? ` − কাটা ${num(result.penalty)}` : ''} = ${num(result.meritScore)}`}।`,
+                en: `Working: SSC part ${result.sscPart} + HSC part ${result.hscPart} = GPA score ${result.gpaScore}${result.meritScore === null ? '' : `; merit = GPA score + test score${result.penalty > 0 ? ` − penalty ${result.penalty}` : ''} = ${result.meritScore}`}.`,
+              })}
+            </p>
             {result.meritScore !== null && (
               <p style={noteStyle}>
                 {t({
-                  bn: `আপনার মেধা স্কোর ${result.meritScore} / ${result.maxMerit} (${result.meritPercent}%)। ${bandNote}`,
+                  bn: `আপনার মেধা স্কোর ${num(result.meritScore)} / ${num(result.maxMerit)} (${num(result.meritPercent ?? '')}%)। ${bandNote}`,
                   en: `Your merit score is ${result.meritScore} / ${result.maxMerit} (${result.meritPercent}%). ${bandNote}`,
                 })}
               </p>
@@ -251,8 +262,8 @@ export function AdmissionScoreTool() {
         )}
         <p style={noteStyle}>
           {t({
-            bn: 'এই হিসাব শুধু ধারণার জন্য — আসল মেধা তালিকা নির্ভর করে চলতি বছরের সার্কুলার, পরীক্ষার নম্বর ও অন্যান্য প্রার্থীদের ফলাফলের উপর।',
-            en: 'This is only a guide — the real merit list depends on the current circular, the test score, and other candidates’ results.',
+            bn: 'এই হিসাব শুধু ধারণার জন্য — উপরের মন্তব্য কোনো অফিসিয়াল কাট-অফ নয়। আসল মেধা তালিকা নির্ভর করে চলতি বছরের সার্কুলার, পরীক্ষার নম্বর ও অন্যান্য প্রার্থীদের ফলাফলের উপর।',
+            en: 'This is only a guide — the comment above is not an official cutoff. The real merit list depends on the current circular, the test score, and other candidates’ results.',
           })}
         </p>
       </div>

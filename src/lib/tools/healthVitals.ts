@@ -175,20 +175,30 @@ export function classifyBloodSugar(
   value: number,
   unit: 'mgDl' | 'mmolL' = 'mgDl',
 ): BloodSugarResult {
-  if (!Number.isFinite(value) || value < 0) {
-    throw new Error('value must be a number of 0 or more');
+  if (testType !== 'fasting' && testType !== 'ogtt' && testType !== 'hba1c') {
+    throw new Error('unknown blood-sugar test type');
+  }
+  // Zero is not a reading — a blank field used to become 0 and was
+  // reported as "low sugar".
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error('value must be a number above 0');
   }
   if (testType === 'hba1c') {
-    if (unit !== 'mgDl' && value > 20) {
+    if (unit !== 'mgDl') {
       throw new Error('HbA1c is entered as a percentage');
     }
-    if (value <= 0 || value > 20) {
+    if (value > 20) {
       throw new Error('HbA1c must be a percentage above 0 and below 20');
     }
     const category: SugarCategory = value >= 6.5 ? 'diabetes' : value >= 5.7 ? 'prediabetes' : 'normal';
     return { testType, valueMgDl: value, valueMmolL: null, category };
   }
   const valueMgDl = unit === 'mmolL' ? mmolLToMgDl(value) : value;
+  // Meters top out far below this; a bigger figure is a typo (or a
+  // unit mix-up), not a reading to classify.
+  if (!Number.isFinite(valueMgDl) || valueMgDl > 2000) {
+    throw new Error('value looks too high — check the number and the unit');
+  }
   let category: SugarCategory;
   // Below 70 mg/dL is the standard low-sugar alert level — it must
   // never be reported as "normal".

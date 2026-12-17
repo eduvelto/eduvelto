@@ -1720,10 +1720,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `স্কেল বেছে নিন — ৪.০ বা ৫.০।`,
         `প্রতিটি কোর্সের গ্রেড বেছে নিন।`,
-        `প্রতিটি কোর্সের ক্রেডিট লিখুন।`,
+        `প্রতিটি কোর্সের ক্রেডিট লিখুন (০-এর বেশি, সর্বোচ্চ ১০০)। অর্ধেক ভরা সারি হিসাবে ধরা হয় না।`,
         `জিপিএ দেখুন; চাইলে অন্য স্কেলে রূপান্তর করুন।`,
       ],
-      formula: `সূত্র: ৪.০ স্কেল — A ৪.০, A− ৩.৭, B+ ৩.৩, B ৩.০, B− ২.৭, C+ ২.৩, C ২.০, C− ১.৭, D+ ১.৩, D ১.০, F ০। ৫.০ স্কেল — A ৫.০, B ৪.০, C ৩.০, D ২.০, F ০। GPA = (পয়েন্ট × ক্রেডিট)-এর যোগফল ÷ মোট ক্রেডিট। স্কেল রূপান্তর অনুপাতে হয়।`,
+      formula: `সূত্র: ৪.০ স্কেল — A ৪.০, A− ৩.৭, B+ ৩.৩, B ৩.০, B− ২.৭, C+ ২.৩, C ২.০, C− ১.৭, D+ ১.৩, D ১.০, F ০। ৫.০ স্কেল — A ৫.০, B ৪.০, C ৩.০, D ২.০, F ০। GPA = (পয়েন্ট × ক্রেডিট)-এর যোগফল ÷ মোট ক্রেডিট। স্কেল রূপান্তর অনুপাতে হয়। স্কেল বদলালে ক্রেডিট থেকে যায়; শুধু নতুন স্কেলে নেই এমন গ্রেড মুছে যায়।`,
       example: `উদাহরণ: ৪.০ স্কেলে কোর্স তিনটি — (৪.০, ৩ ক্রেডিট), (৩.০, ৩ ক্রেডিট), (৩.৭, ২ ক্রেডিট)। হিসাব: (১২ + ৯ + ৭.৪) ÷ ৮ = ২৮.৪ ÷ ৮ = ৩.৫৫।`,
       faq: [
         { q: `৪.০ আর ৫.০ স্কেলের পার্থক্য কী?`, a: `৪.০ স্কেল যুক্তরাষ্ট্রে বেশি ব্যবহৃত হয়, আর ৫.০ স্কেল কিছু দেশে ওয়েটেড (ভারযুক্ত) গ্রেডে ব্যবহৃত হয়। আবেদনের নিয়মে যে স্কেল চাওয়া হয়েছে সেটি ব্যবহার করুন।` },
@@ -1738,10 +1738,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Choose a scale — 4.0 or 5.0.`,
         `Choose each course's grade.`,
-        `Enter each course's credit.`,
+        `Enter each course's credit (above 0, at most 100). A half-filled row is not counted.`,
         `Read the GPA, or convert it to the other scale.`,
       ],
-      formula: `Formula: 4.0 scale — A 4.0, A− 3.7, B+ 3.3, B 3.0, B− 2.7, C+ 2.3, C 2.0, C− 1.7, D+ 1.3, D 1.0, F 0. 5.0 scale — A 5.0, B 4.0, C 3.0, D 2.0, F 0. GPA = sum(point × credit) ÷ total credits. Scale conversion is by proportion.`,
+      formula: `Formula: 4.0 scale — A 4.0, A− 3.7, B+ 3.3, B 3.0, B− 2.7, C+ 2.3, C 2.0, C− 1.7, D+ 1.3, D 1.0, F 0. 5.0 scale — A 5.0, B 4.0, C 3.0, D 2.0, F 0. GPA = sum(point × credit) ÷ total credits. Scale conversion is by proportion. Switching scale keeps your credits; only grades missing from the new scale are cleared.`,
       example: `Example: on the 4.0 scale, three courses — (4.0, 3 credits), (3.0, 3 credits), (3.7, 2 credits). Calculation: (12 + 9 + 7.4) ÷ 8 = 28.4 ÷ 8 = 3.55.`,
       faq: [
         { q: `What is the difference between the 4.0 and 5.0 scales?`, a: `The 4.0 scale is most used in the USA, and the 5.0 scale is used for weighted grades in some countries. Use the scale your application asks for.` },
@@ -2093,7 +2093,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ভ্যাটের হার দেখে নিন (ডিফল্ট ১৫%)।`,
         `সার্ভিস চার্জ থাকলে তা লিখুন, তারপর মোট দেখুন।`,
       ],
-      formula: `সূত্র: মোট = ফি × কপি + ভ্যাট + সার্ভিস চার্জ; ভ্যাট = ফি × কপি × ভ্যাটের হার। ডিফল্ট ভ্যাট ১৫% — বাংলাদেশের প্রচলিত হার। আসল হার আবেদনের নির্দেশনায় দেখে নিন।`,
+      formula: `সূত্র: মোট = ফি × কপি + ভ্যাট + সার্ভিস চার্জ; ভ্যাট = ফি × কপি × ভ্যাটের হার। ডিফল্ট ভ্যাট ১৫% — বাংলাদেশের প্রচলিত হার। আসল হার আবেদনের নির্দেশনায় দেখে নিন। খালি ঘর ০ ধরা হয় না; ফি বা চার্জের একটি ০-এর বেশি হতে হবে।`,
       example: `উদাহরণ: ফি ৫০০ টাকা, ২টি আবেদন, ভ্যাট ১৫%, সার্ভিস চার্জ ৫০ টাকা। মূল ১০০০ টাকা, ভ্যাট ১৫০ টাকা, মোট ১০০০ + ১৫০ + ৫০ = ১২০০ টাকা।`,
       faq: [
         { q: `ভ্যাট কি সব আবেদনে লাগে?`, a: `না, কিছু আবেদনে ভ্যাট থাকে না। আবেদনের নির্দেশনায় ভ্যাটের কথা লেখা থাকলে তবেই ধরুন।` },
@@ -2111,7 +2111,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the VAT rate (default 15%).`,
         `Add a service charge if there is one, then read the total.`,
       ],
-      formula: `Formula: total = fee × copies + VAT + service charge, where VAT = fee × copies × VAT rate. The default VAT is 15%, the usual Bangladesh rate. Check the real rate in the application notice.`,
+      formula: `Formula: total = fee × copies + VAT + service charge, where VAT = fee × copies × VAT rate. The default VAT is 15%, the usual Bangladesh rate. Check the real rate in the application notice. A blank field is not read as 0, and the fee or the charge must be above 0.`,
       example: `Example: a fee of 500, 2 applications, 15% VAT, and a 50 service charge. Base 1000, VAT 150, total 1000 + 150 + 50 = 1200.`,
       faq: [
         { q: `Does VAT apply to every application?`, a: `No, some applications have no VAT. Count it only when the application notice mentions VAT.` },
@@ -8959,10 +8959,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `ধাপের ঘরে সারা দিনের মোট ধাপ লিখুন।`,
         `ওজনের ঘরে আপনার ওজন কেজিতে লিখুন।`,
-        `চাইলে এক ধাপের দৈর্ঘ্য বদলে নিন; গড় ধরা আছে ০.৭৬২ মিটার।`,
+        `চাইলে এক ধাপের দৈর্ঘ্য বদলে নিন; শুরুতে গড় ০.৭৬২ মিটার বসানো থাকে।`,
         `ফলাফলে দূরত্ব (কিমি ও মিটার) ও খরচ হওয়া ক্যালোরি দেখুন।`,
       ],
-      formula: `সূত্র: দূরত্ব (মিটার) = ধাপ × এক ধাপের দৈর্ঘ্য। দূরত্ব (কিমি) = দূরত্ব (মিটার) ÷ ১০০০। ক্যালোরি = দূরত্ব (কিমি) × ওজন (কেজি) × ০.৫৩। ওজন ০-এর বেশি ও ৫০০ কেজির মধ্যে, ধাপের দৈর্ঘ্য ০ থেকে ২ মিটারের মধ্যে হতে হবে।`,
+      formula: `সূত্র: দূরত্ব (মিটার) = ধাপ × এক ধাপের দৈর্ঘ্য। দূরত্ব (কিমি) = দূরত্ব (মিটার) ÷ ১০০০। ক্যালোরি = দূরত্ব (কিমি) × ওজন (কেজি) × ০.৫৩। ধাপ পূর্ণ সংখ্যা, ওজন ০-এর বেশি ও ৫০০ কেজির মধ্যে, ধাপের দৈর্ঘ্য ০-এর বেশি ও সর্বোচ্চ ২ মিটার হতে হবে। খালি ঘর ০ বা গড় মান ধরা হয় না।`,
       example: `উদাহরণ: ১০,০০০ ধাপ, ওজন ৭০ কেজি, ধাপের দৈর্ঘ্য ০.৭৬২ মিটার। দূরত্ব = ১০,০০০ × ০.৭৬২ = ৭,৬২০ মিটার = ৭.৬২ কিমি। ক্যালোরি = ৭.৬২ × ৭০ × ০.৫৩ = ২৮২.৭০ কিলোক্যালোরি।`,
       faq: [
         { q: `এই ক্যালোরি কি একদম সঠিক?`, a: `না, এটি অনুমান। গতি, ঢালু পথ ও শরীরের গঠন অনুযায়ী আসল খরচ কিছুটা কম-বেশি হতে পারে।` },
@@ -8977,10 +8977,10 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter your total steps for the day.`,
         `Enter your weight in kilograms.`,
-        `Optionally change the stride length; the average used is 0.762 metres.`,
+        `Optionally change the stride length; the average 0.762 metres is prefilled.`,
         `Read the distance (in km and metres) and the calories burned.`,
       ],
-      formula: `Formula: distance (m) = steps × stride length. Distance (km) = distance (m) ÷ 1000. Calories = distance (km) × weight (kg) × 0.53. Weight must be above 0 and up to 500 kg, and stride length between 0 and 2 metres.`,
+      formula: `Formula: distance (m) = steps × stride length. Distance (km) = distance (m) ÷ 1000. Calories = distance (km) × weight (kg) × 0.53. Steps must be a whole number, weight above 0 and up to 500 kg, and stride length above 0 and at most 2 metres. A blank field is not read as 0 or as the average stride.`,
       example: `Example: 10,000 steps, weight 70 kg, stride 0.762 m. Distance = 10,000 × 0.762 = 7,620 m = 7.62 km. Calories = 7.62 × 70 × 0.53 = 282.70 kcal.`,
       faq: [
         { q: `Is this calorie figure exact?`, a: `No, it is an estimate. Speed, slopes and body build can make the real burn a little higher or lower.` },
@@ -9190,7 +9190,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `বার্ষিক সুদের হার ও মেয়াদ (বছর) লিখুন।`,
         `ফলাফলে ঋণের টাকা, মাসিক কিস্তি, মোট পরিশোধ ও মোট সুদ দেখুন।`,
       ],
-      formula: `সূত্র: ঋণের টাকা = দাম − ডাউন পেমেন্ট। মাসিক হার = বার্ষিক হার ÷ ১০০ ÷ ১২; মেয়াদ মাসে = বছর × ১২। মাসিক কিস্তি = ঋণ × মাসিক হার × (১ + মাসিক হার)^মেয়াদ ÷ ((১ + মাসিক হার)^মেয়াদ − ১)। সুদের হার শূন্য হলে কিস্তি = ঋণ ÷ মেয়াদ। মোট সুদ = মোট পরিশোধ − ঋণ।`,
+      formula: `সূত্র: ঋণের টাকা = দাম − ডাউন পেমেন্ট। মাসিক হার = বার্ষিক হার ÷ ১০০ ÷ ১২; মেয়াদ মাসে = বছর × ১২। মাসিক কিস্তি = ঋণ × মাসিক হার × (১ + মাসিক হার)^মেয়াদ ÷ ((১ + মাসিক হার)^মেয়াদ − ১)। সুদের হার শূন্য হলে কিস্তি = ঋণ ÷ মেয়াদ। মোট সুদ = মোট পরিশোধ − ঋণ। হার সর্বোচ্চ ১০০% ও মেয়াদ সর্বোচ্চ ৫০ বছর; খালি ঘর ০ ধরা হয় না।`,
       example: `উদাহরণ: দাম ৮,০০,০০০ টাকা, ডাউন পেমেন্ট ১,০০,০০০ টাকা, হার ৯%, মেয়াদ ৫ বছর। ঋণ = ৭,০০,০০০ টাকা। মাসিক কিস্তি ১৪,৫৩০.৮৫ টাকা, মোট পরিশোধ ৮,৭১,৮৫১ টাকা, মোট সুদ ১,৭১,৮৫১ টাকা।`,
       faq: [
         { q: `ডাউন পেমেন্ট দামের সমান হলে কী হবে?`, a: `হিসাব হবে না। ডাউন পেমেন্ট দামের চেয়ে কম হতে হবে, কারণ ঋণ নেওয়ার মতো টাকা থাকতে হবে।` },
@@ -9208,7 +9208,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the annual rate and the term in years.`,
         `Read the loan, monthly payment, total and interest.`,
       ],
-      formula: `Formula: loan amount = price − down payment. Monthly rate = annual rate ÷ 100 ÷ 12; months = years × 12. Monthly payment = loan × monthly rate × (1 + monthly rate)^term ÷ ((1 + monthly rate)^term − 1). If the rate is zero, payment = loan ÷ term. Total interest = total payment − loan.`,
+      formula: `Formula: loan amount = price − down payment. Monthly rate = annual rate ÷ 100 ÷ 12; months = years × 12. Monthly payment = loan × monthly rate × (1 + monthly rate)^term ÷ ((1 + monthly rate)^term − 1). If the rate is zero, payment = loan ÷ term. Total interest = total payment − loan. The rate is at most 100% and the term at most 50 years; a blank field is not read as 0.`,
       example: `Example: price 800,000 taka, down payment 100,000 taka, rate 9%, term 5 years. Loan = 700,000 taka; monthly payment 14,530.85 taka, total 871,851 taka, interest 171,851 taka.`,
       faq: [
         { q: `What if the down payment equals the price?`, a: `No result is shown. The down payment must be less than the price, so there is a loan to pay.` },
@@ -9420,7 +9420,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ফলাফলে আনুমানিক আয় দেখুন।`,
         `আরপিএম বদলে দেখুন আয়ের অনুমান কীভাবে পাল্টায়।`,
       ],
-      formula: `সূত্র: আনুমানিক আয় = (পেজভিউ ÷ ১০০০) × আরপিএম। পেজভিউ ও আরপিএম দুটোই ০ বা তার বেশি হতে হবে। ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়। আরপিএম বেশি হলে একই পেজভিউতে আয়ের অনুমান বেশি হয়।`,
+      formula: `সূত্র: আনুমানিক আয় = (পেজভিউ ÷ ১০০০) × আরপিএম। পেজভিউ পূর্ণ সংখ্যা এবং আরপিএম ০ বা তার বেশি হতে হবে; খালি ঘর ০ ধরা হয় না। ফলাফল দুই দশমিক পর্যন্ত দেখানো হয়। আরপিএম বেশি হলে একই পেজভিউতে আয়ের অনুমান বেশি হয়।`,
       example: `উদাহরণ: পেজভিউ ৫০,০০০টি, আরপিএম ১.৫০ ডলার। আনুমানিক আয় = (৫০,০০০ ÷ ১০০০) × ১.৫০ = ৭৫ ডলার। এটি শুধু অনুমান; আসল আয় এর চেয়ে কম বা বেশি হতে পারে।`,
       faq: [
         { q: `এই আয় কি নিশ্চিত?`, a: `না, এটি শুধু অনুমান। আসল আয় ট্রাফিক, বিষয়, মৌসুম ও বিজ্ঞাপনের ওপর নির্ভর করে বদলায়।` },
@@ -9438,7 +9438,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the estimated earnings.`,
         `Change the RPM to see how the estimate changes.`,
       ],
-      formula: `Formula: estimated earnings = (pageviews ÷ 1000) × RPM. Pageviews and RPM must both be 0 or above. The result is shown to two decimal places. A higher RPM gives a higher estimate for the same pageviews.`,
+      formula: `Formula: estimated earnings = (pageviews ÷ 1000) × RPM. Pageviews must be a whole number and RPM 0 or above; a blank field is not read as 0. The result is shown to two decimal places. A higher RPM gives a higher estimate for the same pageviews.`,
       example: `Example: 50,000 pageviews, RPM $1.50. Estimated earnings = (50,000 ÷ 1000) × 1.50 = $75. This is only an estimate; real earnings can be lower or higher.`,
       faq: [
         { q: `Is this income guaranteed?`, a: `No, it is only an estimate. Real earnings vary with traffic, topic, season and ads shown.` },
@@ -11500,13 +11500,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `চাইলে ভর্তি পরীক্ষার নম্বর লিখুন (সর্বোচ্চ ১০০)।`,
         `মেডিকেলের ক্ষেত্রে প্রযোজ্য হলে দ্বিতীয়বার পরীক্ষা বা আগের সেশনে ভর্তির ঘরটি চিহ্নিত করুন, তারপর মেধা স্কোর দেখুন।`,
       ],
-      formula: `নিয়ম: ঢাকা বিশ্ববিদ্যালয়ে GPA স্কোর = SSC GPA × ২ + HSC GPA × ২ (সর্বোচ্চ ২০), মেধা স্কোর সর্বোচ্চ ১২০। মেডিকেলে GPA স্কোর = SSC GPA × ৮ + HSC GPA × ১২ (সর্বোচ্চ ১০০), মেধা স্কোর সর্বোচ্চ ২০০; দ্বিতীয়বার পরীক্ষায় ৩ নম্বর ও আগের সেশনে ভর্তি থাকলে ৫ নম্বর কাটা যায়।`,
+      formula: `নিয়ম: ঢাকা বিশ্ববিদ্যালয়ে GPA স্কোর = SSC GPA × ২ + HSC GPA × ২ (সর্বোচ্চ ২০), মেধা স্কোর সর্বোচ্চ ১২০। মেডিকেলে GPA স্কোর = SSC GPA × ৮ + HSC GPA × ১২ (সর্বোচ্চ ১০০), মেধা স্কোর সর্বোচ্চ ২০০; দ্বিতীয়বার পরীক্ষায় ৩ নম্বর ও আগের সেশনে ভর্তি থাকলে ৫ নম্বর কাটা যায়; কাটার পর মেধা স্কোর ০-এর নিচে নামে না।`,
       example: `উদাহরণ: মেডিকেলে SSC ও HSC দুটোতেই GPA ৫.০০ হলে GPA স্কোর ৫ × ৮ + ৫ × ১২ = ১০০। পরীক্ষায় ৭০ পেলে মেধা স্কোর ১৭০; দ্বিতীয়বার পরীক্ষার্থী হলে ৩ কেটে ১৬৭/২০০।`,
       faq: [
         { q: `পরীক্ষার নম্বর না বসালে কী দেখাবে?`, a: `শুধু GPA স্কোর দেখাবে। পরীক্ষার নম্বর বসালেই মোট মেধা স্কোর পাওয়া যাবে।` },
         { q: `সব বিশ্ববিদ্যালয়ের সূত্র কি একই?`, a: `না, প্রতিটি বিশ্ববিদ্যালয়ের নিজস্ব সূত্র থাকে। এই টুলে ঢাকা বিশ্ববিদ্যালয় ও মেডিকেলের সূত্র আছে।` },
         { q: `দুটি কাটছাঁট কি একসঙ্গে প্রযোজ্য হতে পারে?`, a: `মেডিকেলে দুটি শর্তই সত্য হলে ৩ ও ৫ — দুটোই কাটা যায়।` },
-        { q: `এই স্কোরে ভর্তি নিশ্চিত কি?`, a: `না, মেধা তালিকা প্রতি বছর বদলায়। এটি শুধু নিজের অবস্থান বোঝার হিসাব।` },
+        { q: `এই স্কোরে ভর্তি নিশ্চিত কি?`, a: `না, মেধা তালিকা প্রতি বছর বদলায় এবং ফলাফলের মন্তব্য কোনো অফিসিয়াল কাট-অফ নয়। এটি শুধু নিজের অবস্থান বোঝার হিসাব।` },
       ],
     },
     en: {
@@ -11518,13 +11518,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Optionally enter your admission test score (maximum 100).`,
         `For medical, tick second-time or admitted last session if they apply, then read your merit score.`,
       ],
-      formula: `Rule: at Dhaka University, GPA score = SSC GPA × 2 + HSC GPA × 2 (maximum 20), merit out of 120. For medical, GPA score = SSC GPA × 8 + HSC GPA × 12 (maximum 100), merit out of 200; second-time candidates lose 3 marks and those admitted last session lose 5.`,
+      formula: `Rule: at Dhaka University, GPA score = SSC GPA × 2 + HSC GPA × 2 (maximum 20), merit out of 120. For medical, GPA score = SSC GPA × 8 + HSC GPA × 12 (maximum 100), merit out of 200; second-time candidates lose 3 marks and those admitted last session lose 5; the merit score never drops below 0 after penalties.`,
       example: `Example: for medical with GPA 5.00 in both SSC and HSC, the GPA score is 5 × 8 + 5 × 12 = 100. A test score of 70 gives a merit score of 170; a second-time candidate loses 3, giving 167/200.`,
       faq: [
         { q: `What shows if I skip the test score?`, a: `Only the GPA score. Enter the test score to get the total merit score.` },
         { q: `Do all universities use the same formula?`, a: `No, each university has its own. This tool covers Dhaka University and medical.` },
         { q: `Can both medical penalties apply together?`, a: `Yes. If both conditions are true, 3 and 5 marks are both deducted.` },
-        { q: `Does this score guarantee admission?`, a: `No, merit lists change every year. This only helps you judge where you stand.` },
+        { q: `Does this score guarantee admission?`, a: `No, merit lists change every year and the comment on the result is not an official cutoff. This only helps you judge where you stand.` },
       ],
     },
   },
@@ -18888,13 +18888,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `শ্রেণি, স্বাভাবিক সীমা এবং অন্য এককে মানটি পড়ুন।`,
         `ডায়াবেটিস সীমায় এলে ল্যাব টেস্ট দিয়ে নিশ্চিত হয়ে ডাক্তারের পরামর্শ নিন।`,
       ],
-      formula: `নিয়ম: খালি পেটে ১০০-এর নিচে স্বাভাবিক, ১০০–১২৫ প্রি-ডায়াবেটিস, ১২৬ থেকে ডায়াবেটিস সীমা। খাওয়ার পরের পরীক্ষায় সীমা ১৪০ ও ২০০; HbA1c-তে ৫.৭% ও ৬.৫%। mg/dL থেকে mmol/L পেতে ১৮ দিয়ে ভাগ করুন।`,
+      formula: `নিয়ম: ৭০ mg/dL-এর নিচে কম সুগার। খালি পেটে ৭০–৯৯ স্বাভাবিক, ১০০–১২৫ প্রি-ডায়াবেটিস, ১২৬ থেকে ডায়াবেটিস সীমা। খাওয়ার পরের পরীক্ষায় সীমা ১৪০ ও ২০০; HbA1c-তে ৫.৭% ও ৬.৫%। mg/dL থেকে mmol/L পেতে ১৮ দিয়ে ভাগ করুন। মান ০-এর বেশি হতে হবে; খালি ঘর ০ ধরা হয় না।`,
       example: `উদাহরণ: খালি পেটে ১১০ mg/dL দিলে ফল আসবে প্রি-ডায়াবেটিস সীমা, কারণ ১১০ পড়ে ১০০–১২৫-এর মধ্যে। mmol/L-এ মানটি প্রায় ৬.১১, কারণ ১১০ ÷ ১৮ ≈ ৬.১১।`,
       faq: [
         { q: `এটি কি ডায়াবেটিস নির্ণয় করে?`, a: `না, এটি শুধু স্ক্রিনিং সীমা দেখায়; নির্ণয় ল্যাব টেস্ট ও ডাক্তারের কাজ।` },
         { q: `কোন পরীক্ষা বাছব?`, a: `রিপোর্টে যেভাবে পরীক্ষা হয়েছে সেভাবেই বাছুন, নাহলে সীমা মিলবে না।` },
         { q: `HbA1c-তে একক বাছতে হয় না কেন?`, a: `HbA1c সবসময় শতাংশে লেখা হয়, তাই এককের ঘর থাকে না।` },
-        { q: `মান শূন্যের নিচে দিলে কী হয়?`, a: `হিসাব করা যায় না বলে জানায়; মান শূন্য বা তার বেশি হতে হবে।` },
+        { q: `মান শূন্য বা তার নিচে দিলে কী হয়?`, a: `হিসাব করা যায় না বলে জানায়; মান শূন্যের বেশি হতে হবে। খালি ঘরও ০ ধরা হয় না। একক বদলালে মানটি নতুন এককে রূপান্তর হয়ে যায়।` },
       ],
     },
     en: {
@@ -18906,13 +18906,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the category, the normal range and the value in the other unit.`,
         `If it lands in the diabetes range, confirm with a lab test and see a doctor.`,
       ],
-      formula: `Rule: fasting below 100 is normal, 100–125 prediabetes, from 126 diabetes range, in mg/dL. After-meal limits are 140 and 200; HbA1c, 5.7% and 6.5%. Divide mg/dL by 18 for mmol/L.`,
+      formula: `Rule: below 70 mg/dL is low sugar. Fasting 70–99 is normal, 100–125 prediabetes, from 126 diabetes range, in mg/dL. After-meal limits are 140 and 200; HbA1c, 5.7% and 6.5%. Divide mg/dL by 18 for mmol/L. The value must be above 0; a blank field is not read as 0.`,
       example: `Example: fasting 110 mg/dL gives the prediabetes range, because 110 lies between 100 and 125. In mmol/L it is about 6.11, since 110 ÷ 18 ≈ 6.11.`,
       faq: [
         { q: `Does this diagnose diabetes?`, a: `No, it shows screening ranges only; diagnosis needs a lab test and a doctor.` },
         { q: `Which test type should I pick?`, a: `The one your report used, or the limits will not match.` },
         { q: `Why is there no unit choice for HbA1c?`, a: `HbA1c is always written as a percentage.` },
-        { q: `What if the value is below zero?`, a: `The tool cannot check it; the value must be zero or more.` },
+        { q: `What if the value is zero or below?`, a: `The tool cannot check it; the value must be above zero, and a blank field is not read as 0. Switching the unit converts the value into the new unit.` },
       ],
     },
   },
@@ -19078,7 +19078,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `বিনিময় হার মিলিয়ে নিন; ভিসা, বিমান টিকিট ও বিমার এককালীন খরচ টাকায় যোগ করুন।`,
         `বছরের মোট ও চার বছরের মোট খরচ পড়ুন।`,
       ],
-      formula: `নিয়ম: বছরের মোট = টিউশন ফি + সেমিস্টার ফি + মাসের খরচ × ১২, তারপর বিনিময় হার দিয়ে গুণ করে টাকায় রূপান্তর। চার বছরের মোট = এককালীন খরচ + বছরের মোট × ৪।`,
+      formula: `নিয়ম: বছরের মোট = টিউশন ফি + সেমিস্টার ফি + মাসের খরচ × ১২, তারপর বিনিময় হার দিয়ে গুণ করে টাকায় রূপান্তর। চার বছরের মোট = এককালীন খরচ + বছরের মোট × ৪। খালি ঘর ০ ধরা হয় না, আর সব খরচ ০ হলে হিসাব হয় না।`,
       example: `উদাহরণ: যুক্তরাজ্যে টিউশন ২৬,৫০০ পাউন্ড ও মাসে ১,৩৫০ পাউন্ড খরচ হলে বছরে হয় ২৬,৫০০ + ১৬,২০০ = ৪২,৭০০ পাউন্ড। পাউন্ডপ্রতি ১৬৩ টাকা ধরলে তা ৬৯,৬০,১০০ টাকা।`,
       faq: [
         { q: `দেওয়া খরচের পরিসর কি নির্দিষ্ট?`, a: `না, এগুলো সাধারণ ধারণা মাত্র; নিজের বিশ্ববিদ্যালয়ের ফি দিয়ে হিসাব করুন।` },
@@ -19096,7 +19096,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the exchange rate, and add one-off visa, ticket and insurance costs in taka.`,
         `Read the yearly total and the four-year total.`,
       ],
-      formula: `Rule: yearly total = tuition + semester fee + monthly living × 12, converted at the exchange rate. Four-year total = one-off costs + yearly total × 4.`,
+      formula: `Rule: yearly total = tuition + semester fee + monthly living × 12, converted at the exchange rate. Four-year total = one-off costs + yearly total × 4. A blank field is not read as 0, and all-zero costs cannot be estimated.`,
       example: `Example: UK tuition of £26,500 with £1,350 a month living gives 26,500 + 16,200 = £42,700 a year. At 163 taka per pound that is 6,960,100 taka.`,
       faq: [
         { q: `Are the prefilled ranges exact?`, a: `No, they are typical guides; use your own university's fees.` },
