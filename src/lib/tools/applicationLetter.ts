@@ -28,7 +28,7 @@ export interface ApplicationLetterInput {
   closing: ClosingChoice;
 }
 
-export type MissingField = 'name' | 'organization' | 'post';
+export type MissingField = 'name' | 'organization' | 'post' | 'date' | 'email';
 
 export type BuildResult =
   | { ok: true; letter: string }
@@ -73,7 +73,25 @@ export function formatLetterDate(dateIso: string, lang: LetterLanguage): string 
 }
 
 function clean(value: string): string {
-  return value.trim();
+  // Single-line fields: collapse pasted line breaks / double spaces —
+  // a newline inside the name or post broke the letter layout.
+  return value.replace(/\s+/g, ' ').trim();
+}
+
+/** True when the date is a real calendar day (2026-02-30 is not). */
+export function isValidLetterDate(dateIso: string): boolean {
+  const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIso.trim());
+  if (!parts) return false;
+  const parsed = new Date(`${dateIso.trim()}T00:00:00`);
+  return !Number.isNaN(parsed.getTime()) &&
+    parsed.getFullYear() === Number(parts[1]) &&
+    parsed.getMonth() === Number(parts[2]) - 1 &&
+    parsed.getDate() === Number(parts[3]);
+}
+
+/** Light shape check only — the address itself is the user's. */
+export function isValidLetterEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
 function buildEnglish(input: ApplicationLetterInput): string {
@@ -87,7 +105,7 @@ function buildEnglish(input: ApplicationLetterInput): string {
   const recipient = [clean(input.recipientTitle), clean(input.recipientName)]
     .filter(Boolean)
     .join(' ');
-  const points = input.points.map(clean).filter(Boolean);
+  const points = [...new Set(input.points.map(clean).filter(Boolean))];
   const date = formatLetterDate(clean(input.date) || todayIso(), 'en');
 
   const lines: string[] = [];
@@ -143,7 +161,7 @@ function buildBangla(input: ApplicationLetterInput): string {
   const recipient = [clean(input.recipientTitle), clean(input.recipientName)]
     .filter(Boolean)
     .join(' ');
-  const points = input.points.map(clean).filter(Boolean);
+  const points = [...new Set(input.points.map(clean).filter(Boolean))];
   const date = formatLetterDate(clean(input.date) || todayIso(), 'bn');
 
   const lines: string[] = [];
@@ -200,6 +218,11 @@ export function buildApplicationLetter(
   if (!clean(input.applicantName)) missing.push('name');
   if (!clean(input.organization)) missing.push('organization');
   if (!clean(input.post)) missing.push('post');
+  // Depth-5: an impossible date (2026-02-30) used to be printed raw
+  // into the letter, and a mistyped email went out unchecked. Empty
+  // date still means today; empty email is simply omitted.
+  if (clean(input.date) && !isValidLetterDate(input.date)) missing.push('date');
+  if (clean(input.email) && !isValidLetterEmail(input.email)) missing.push('email');
   if (missing.length > 0) return { ok: false, missing };
   return {
     ok: true,

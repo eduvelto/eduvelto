@@ -66,8 +66,10 @@ export function convertSalary(input: SalaryInput): SalaryConversion {
   if (!Number.isFinite(input.amount) || input.amount < 0) {
     throw new Error(`amount must be a finite number >= 0, got ${input.amount}`);
   }
-  if (!Number.isFinite(input.hoursPerWeek) || input.hoursPerWeek <= 0) {
-    throw new Error(`hoursPerWeek must be a positive number, got ${input.hoursPerWeek}`);
+  // A week has 168 hours — more than that is a typing mistake, and
+  // it silently produced a near-zero hourly rate (depth-5).
+  if (!Number.isFinite(input.hoursPerWeek) || input.hoursPerWeek <= 0 || input.hoursPerWeek > 168) {
+    throw new Error(`hoursPerWeek must be above 0 and at most 168, got ${input.hoursPerWeek}`);
   }
   const weeksPerYear = input.weeksPerYear ?? 52;
   if (!Number.isFinite(weeksPerYear) || weeksPerYear <= 0 || weeksPerYear > 52) {
@@ -90,6 +92,7 @@ export function convertSalary(input: SalaryInput): SalaryConversion {
     default:
       throw new Error(`period must be monthly, yearly, weekly or daily, got ${input.period}`);
   }
+  if (!Number.isFinite(yearly)) throw new Error('amount is too large');
   const hoursPerYear = input.hoursPerWeek * weeksPerYear;
   return {
     hourly: roundMoney(yearly / hoursPerYear),
@@ -111,13 +114,16 @@ export function hourlyToSalary(input: HourlyToSalaryInput): { monthly: number; y
   if (!Number.isFinite(input.hourlyRate) || input.hourlyRate < 0) {
     throw new Error(`hourlyRate must be a finite number >= 0, got ${input.hourlyRate}`);
   }
-  if (!Number.isFinite(input.hoursPerWeek) || input.hoursPerWeek <= 0) {
-    throw new Error(`hoursPerWeek must be a positive number, got ${input.hoursPerWeek}`);
+  // A week has 168 hours — more than that is a typing mistake, and
+  // it silently produced a near-zero hourly rate (depth-5).
+  if (!Number.isFinite(input.hoursPerWeek) || input.hoursPerWeek <= 0 || input.hoursPerWeek > 168) {
+    throw new Error(`hoursPerWeek must be above 0 and at most 168, got ${input.hoursPerWeek}`);
   }
   const weeksPerYear = input.weeksPerYear ?? 52;
   if (!Number.isFinite(weeksPerYear) || weeksPerYear <= 0 || weeksPerYear > 52) {
     throw new Error(`weeksPerYear must be > 0 and <= 52, got ${weeksPerYear}`);
   }
   const yearly = input.hourlyRate * input.hoursPerWeek * weeksPerYear;
+  if (!Number.isFinite(yearly)) throw new Error('hourlyRate is too large');
   return { monthly: roundMoney(yearly / 12), yearly: roundMoney(yearly) };
 }

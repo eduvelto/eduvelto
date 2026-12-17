@@ -80,12 +80,16 @@ export const POMODORO_DEFAULTS: PomodoroSettings = {
 };
 
 /** Duration in seconds of a pomodoro phase. */
+/** A phase length must be a whole 1–180 minutes (depth-5: 0, -5,
+ *  NaN or 99999 minutes produced a negative/absurd countdown). */
+export function validPomodoroMinutes(min: number): boolean {
+  return Number.isInteger(min) && min >= 1 && min <= 180;
+}
+
 export function pomodoroPhaseSeconds(phase: PomodoroPhase, settings: PomodoroSettings = POMODORO_DEFAULTS): number {
-  switch (phase) {
-    case 'focus': return settings.focusMin * 60;
-    case 'shortBreak': return settings.shortBreakMin * 60;
-    case 'longBreak': return settings.longBreakMin * 60;
-  }
+  const mins = phase === 'focus' ? settings.focusMin : phase === 'shortBreak' ? settings.shortBreakMin : settings.longBreakMin;
+  if (!validPomodoroMinutes(mins)) throw new Error('Phase minutes must be a whole number from 1 to 180');
+  return mins * 60;
 }
 
 /**
@@ -94,7 +98,11 @@ export function pomodoroPhaseSeconds(phase: PomodoroPhase, settings: PomodoroSet
  */
 export function nextPomodoroPhase(phase: PomodoroPhase, completedFocus: number, settings: PomodoroSettings = POMODORO_DEFAULTS): PomodoroPhase {
   if (phase === 'focus') {
-    return completedFocus % settings.sessionsBeforeLong === 0 ? 'longBreak' : 'shortBreak';
+    // completedFocus 0 (skipping before finishing any session) hit
+    // 0 % 4 === 0 and wrongly gave the long break (depth-5).
+    const every = Number.isInteger(settings.sessionsBeforeLong) && settings.sessionsBeforeLong >= 1
+      ? settings.sessionsBeforeLong : 4;
+    return completedFocus > 0 && completedFocus % every === 0 ? 'longBreak' : 'shortBreak';
   }
   return 'focus';
 }
