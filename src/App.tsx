@@ -1521,6 +1521,17 @@ export default function App() {
         <Route path="news/sadharan-bima-recruitment-199-posts-2026" element={<NewsArticlePage slug="sadharan-bima-recruitment-199-posts-2026" />} />
         <Route path="news/50th-bcs-final-result-2026" element={<NewsArticlePage slug="50th-bcs-final-result-2026" />} />
         <Route path="news/medical-du-admission-tests-17-19-december-2026" element={<NewsArticlePage slug="medical-du-admission-tests-17-19-december-2026" />} />
+        <Route path="news/tampere-university-masters-applications-2027" element={<NewsArticlePage slug="tampere-university-masters-applications-2027" />} />
+        <Route path="news/finland-joint-application-january-2027" element={<NewsArticlePage slug="finland-joint-application-january-2027" />} />
+        <Route path="news/ucas-equal-consideration-deadline-13-january-2027" element={<NewsArticlePage slug="ucas-equal-consideration-deadline-13-january-2027" />} />
+        <Route path="news/turkiye-scholarships-2027-window" element={<NewsArticlePage slug="turkiye-scholarships-2027-window" />} />
+        <Route path="news/joint-japan-world-bank-scholarship-2027" element={<NewsArticlePage slug="joint-japan-world-bank-scholarship-2027" />} />
+        <Route path="news/manchester-presidents-doctoral-scholar-deadline-18-december-2026" element={<NewsArticlePage slug="manchester-presidents-doctoral-scholar-deadline-18-december-2026" />} />
+        <Route path="news/sfu-entrance-scholarships-deadline-20-december-2026" element={<NewsArticlePage slug="sfu-entrance-scholarships-deadline-20-december-2026" />} />
+        <Route path="news/jahangirnagar-admission-deadline-extended-18-december-2026" element={<NewsArticlePage slug="jahangirnagar-admission-deadline-extended-18-december-2026" />} />
+        <Route path="news/comilla-university-admission-2026-27" element={<NewsArticlePage slug="comilla-university-admission-2026-27" />} />
+        <Route path="news/civil-surgeon-jashore-recruitment-199-posts-2026" element={<NewsArticlePage slug="civil-surgeon-jashore-recruitment-199-posts-2026" />} />
+        <Route path="news/government-circulars-mid-december-2026-roundup" element={<NewsArticlePage slug="government-circulars-mid-december-2026-roundup" />} />
         {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
             one explicit route per guide (see src/lib/services.ts). */}
         <Route path="services" element={<ServicesHubPage />} />

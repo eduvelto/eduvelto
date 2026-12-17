@@ -363,6 +363,17 @@ const NEWS_SLUGS = new Set([
   'sadharan-bima-recruitment-199-posts-2026',
   '50th-bcs-final-result-2026',
   'medical-du-admission-tests-17-19-december-2026',
+  'tampere-university-masters-applications-2027',
+  'finland-joint-application-january-2027',
+  'ucas-equal-consideration-deadline-13-january-2027',
+  'turkiye-scholarships-2027-window',
+  'joint-japan-world-bank-scholarship-2027',
+  'manchester-presidents-doctoral-scholar-deadline-18-december-2026',
+  'sfu-entrance-scholarships-deadline-20-december-2026',
+  'jahangirnagar-admission-deadline-extended-18-december-2026',
+  'comilla-university-admission-2026-27',
+  'civil-surgeon-jashore-recruitment-199-posts-2026',
+  'government-circulars-mid-december-2026-roundup',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity

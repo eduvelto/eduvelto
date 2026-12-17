@@ -307,10 +307,11 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(28);
+    expect(OPPORTUNITY_SEED).toHaveLength(33);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(28);
+    expect(rendered).toHaveLength(33);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
+      'adb-japan-scholarship',
       'au-emerging-global-leader-2027',
       'bpsc-non-cadre-2026',
       'cern-openlab-summer-2027',
@@ -323,18 +324,22 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'gates-cambridge-2027',
       'global-ugrad-2027',
       'google-skillshop',
+      'jj-wbgsp-2027',
       'kaggle-learn',
       'kaist-fall-2027',
       'kth-scholarship-2027',
       'ku-leuven-inspiring-outstanding-2027',
+      'manchester-presidents-doctoral-2027',
       'mopga-fellowship-2027',
       'ntu-taiwan-admissions-september-2027',
       'oxford-clarendon-2027',
       'queen-elizabeth-commonwealth-2027',
+      'sfu-uses-2027',
       'si-global-professionals-2027',
       'si-pioneering-women-stem-2027',
       'stipendium-hungaricum-2027',
       'sydney-rtp-international-2027',
+      'turkiye-scholarships-2027',
       'undrr-intern-pm-2026',
       'unicef-writer-editor-2026',
       'unsw-international-term2-2027',
