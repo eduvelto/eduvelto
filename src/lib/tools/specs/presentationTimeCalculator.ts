@@ -6,8 +6,23 @@
 // words ÷ 130, or slides × minutes per slide.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (n === 0) return '0'; // never '-0'
+  // Tiny non-zero values keep enough decimals so they never display
+  // as a fake 0 (depth21A).
+  const a = Math.abs(n);
+  const digits =
+    a < 0.01 ? Math.min(15, Math.max(6, Math.ceil(-Math.log10(a)) + 2)) : 2;
+  return n.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
@@ -68,7 +83,9 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { mode: 'words', words: 650, slides: 10, minutesPerSlide: 2 }, headline: '5 মিনিট' },
   compute: (inputs) => {
-    const mode = String(inputs.mode ?? 'words');
+    // Select value must be an exact string; an array/object coercing
+    // to 'words' (or a prototype name) is rejected (depth21A).
+    const mode = inputs.mode === undefined ? 'words' : inputs.mode;
     if (mode !== 'words' && mode !== 'slides') {
       return {
         ok: false,
@@ -79,7 +96,7 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
       };
     }
     if (mode === 'words') {
-      const words = Number(inputs.words);
+      const words = num(inputs.words);
       if (!Number.isFinite(words) || words <= 0 || !Number.isInteger(words)) {
         return {
           ok: false,
@@ -115,8 +132,8 @@ export const presentationTimeCalculatorSpec: GeneratedToolSpec = {
         copyText: `${fmt(words)} words at 130 wpm = ${fmt(minutes)} minutes`,
       };
     }
-    const slides = Number(inputs.slides);
-    const perSlide = Number(inputs.minutesPerSlide);
+    const slides = num(inputs.slides);
+    const perSlide = num(inputs.minutesPerSlide);
     if (!Number.isFinite(slides) || slides <= 0 || !Number.isInteger(slides) || !Number.isFinite(perSlide) || perSlide <= 0) {
       return {
         ok: false,
