@@ -4,6 +4,15 @@
 // ceil(litres / 40), for standard 40-litre bags. User-entered dimensions.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   if (n === 0) return '0';
   // Tiny results must not display as 0: switch to significant digits.
@@ -61,9 +70,9 @@ export const gardenSoilCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { length: 2, width: 1, depth: 30 }, headline: '0.6 m³' },
   compute: (inputs) => {
-    const length = Number(inputs.length);
-    const width = Number(inputs.width);
-    const depth = Number(inputs.depth);
+    const length = num(inputs.length);
+    const width = num(inputs.width);
+    const depth = num(inputs.depth);
     if (!Number.isFinite(length) || !Number.isFinite(width) || !Number.isFinite(depth)) {
       return {
         ok: false,
@@ -93,7 +102,8 @@ export const gardenSoilCalculatorSpec: GeneratedToolSpec = {
     }
     const volumeM3 = length * width * (depth / 100);
     const litres = volumeM3 * 1000;
-    const bags = Math.ceil(litres / 40);
+    // Epsilon: an exact bag count (0.1×0.2 m, 200 cm = 40 L) must not ceil up on float dust (depth19C).
+    const bags = Math.ceil(litres / 40 - 1e-9);
     return {
       ok: true,
       headline: `${fmt(volumeM3)} m³`,

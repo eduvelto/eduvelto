@@ -5,6 +5,15 @@
 // 1 kgf = 9.80665 N, 1 dyn = 10⁻⁵ N, 1 ozf = 1/16 lbf (NIST SP 811).
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
   if (n === 0) return '0';
   // Tiny results must not display as 0: switch to significant digits.
@@ -14,6 +23,8 @@ function fmt(n: number): string {
 
 /** Factors can be tiny (0.001) — show up to 6 decimals so they never round to 0. */
 function fmtFactor(n: number): string {
+  // Tiny factors (1 dyn = 0.00000001 kN) must not round to 0 (depth19C).
+  if (n !== 0 && Math.abs(n) < 0.000001) return String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 6 });
 }
 
@@ -87,9 +98,12 @@ export const forceConverterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { value: 100, from: 'N', to: 'lbf' }, headline: '22.48' },
   compute: (inputs) => {
-    const value = Number(inputs.value);
-    const from = UNITS[String(inputs.from ?? 'N')];
-    const to = UNITS[String(inputs.to ?? 'lbf')];
+    const value = num(inputs.value);
+    // Own keys only: 'toString'/'constructor' must not resolve via the prototype chain.
+    const fromKey = String(inputs.from ?? 'N');
+    const toKey = String(inputs.to ?? 'lbf');
+    const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
+    const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {
       return {
         ok: false,

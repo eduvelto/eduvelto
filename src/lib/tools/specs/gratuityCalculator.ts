@@ -6,7 +6,19 @@
 // End-of-service payment needs at least one year of continuous service.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth19C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -47,7 +59,7 @@ export const gratuityCalculatorSpec: GeneratedToolSpec = {
     {
       key: 'years',
       kind: 'number',
-      label: { bn: 'পূর্ণ চাকরির বছর', en: 'Completed years of service' },
+      label: { bn: 'চাকরির বছর (ভগ্নাংশসহ)', en: 'Years of service (fractions allowed)' },
       min: 0,
       max: 60,
       step: 1,
@@ -56,9 +68,9 @@ export const gratuityCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { monthlyBasic: 30000, years: 12 }, headline: '৳540,000' },
   compute: (inputs) => {
-    const basic = Number(inputs.monthlyBasic);
+    const basic = num(inputs.monthlyBasic);
     // Labour Act: a part of a year over six months counts as a full year.
-    const rawYears = Number(inputs.years);
+    const rawYears = num(inputs.years);
     const years = Math.floor(rawYears) + (rawYears - Math.floor(rawYears) > 0.5 ? 1 : 0);
     if (!Number.isFinite(basic) || !Number.isFinite(rawYears) || basic < 0 || rawYears < 0 || rawYears > 60) {
       return {
@@ -81,7 +93,7 @@ export const gratuityCalculatorSpec: GeneratedToolSpec = {
     const daysPerYear = years > 10 ? 45 : 30;
     const perYear = (basic * daysPerYear) / 30;
     const total = perYear * years;
-    if (!Number.isFinite(total)) return { ok: false, error: TOO_LARGE };
+    if (!Number.isFinite(total) || !Number.isFinite(perYear)) return { ok: false, error: TOO_LARGE };
     return {
       ok: true,
       headline: `৳${fmt(total)}`,

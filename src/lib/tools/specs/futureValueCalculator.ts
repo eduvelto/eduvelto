@@ -4,7 +4,19 @@
 // with r = annual rate / 100 and n = years.
 import type { GeneratedToolSpec } from './types';
 
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth19C). */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
+
 function fmt(n: number): string {
+  if (n === 0) return '0';
+  // Tiny non-zero results must not display as 0 (depth19C).
+  if (Math.abs(n) < 0.01) return Math.abs(n) >= 1e-10 ? n.toLocaleString('en-US', { maximumFractionDigits: 10 }) : String(Number(n.toPrecision(4)));
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
@@ -58,9 +70,9 @@ export const futureValueCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { presentValue: 100000, annualRate: 8, years: 5 }, headline: '৳146,932.81' },
   compute: (inputs) => {
-    const present = Number(inputs.presentValue);
-    const rate = Number(inputs.annualRate);
-    const years = Number(inputs.years);
+    const present = num(inputs.presentValue);
+    const rate = num(inputs.annualRate);
+    const years = num(inputs.years);
     if (!Number.isFinite(present) || !Number.isFinite(rate) || !Number.isFinite(years)) {
       return {
         ok: false,
@@ -99,6 +111,15 @@ export const futureValueCalculatorSpec: GeneratedToolSpec = {
     }
     const fv = present * Math.pow(1 + rate / 100, years);
     const interest = fv - present;
+    if (!Number.isFinite(fv) || !Number.isFinite(interest)) {
+      return {
+        ok: false,
+        error: {
+          bn: 'ফলাফলটি এত বড় যে ঠিকভাবে দেখানো যাচ্ছে না — ছোট সংখ্যা দিয়ে চেষ্টা করুন।',
+          en: 'The result is too large to show exactly — try smaller numbers.',
+        },
+      };
+    }
     return {
       ok: true,
       headline: `৳${fmt(fv)}`,

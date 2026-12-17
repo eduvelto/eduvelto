@@ -10888,11 +10888,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `গ্র্যাচুইটি ক্যালকুলেটর শেষ মাসের মূল বেতন ও পূর্ণ চাকরির বছর থেকে চাকরি শেষে প্রাপ্য গ্র্যাচুইটির পরিমাণ হিসাব করে। অবসর বা চাকরি ছাড়ার আগে আনুমানিক পাওনা জানতে এটি কাজে লাগে। হিসাবটি বাংলাদেশ শ্রম আইন ২০০৬-এর নিয়ম অনুযায়ী করা হয়।`,
       howTo: [
         `মাসিক মূল বেতন বা মজুরির ঘরে শেষ মাসের মূল বেতন লিখুন।`,
-        `পূর্ণ চাকরির বছরের ঘরে সম্পূর্ণ বছর সংখ্যা লিখুন।`,
+        `চাকরির বছরের ঘরে বছর সংখ্যা লিখুন; ছয় মাসের বেশি ভগ্নাংশ থাকলে তা পূর্ণ বছর ধরা হয়, যেমন ১০.৬ মানে ১১ বছর।`,
         `ফলাফলে প্রতি বছরের পরিমাণ ও মোট গ্র্যাচুইটি দেখুন।`,
         `কোন হারে হিসাব হয়েছে, দিন প্রতি বছর তাও মিলিয়ে নিন।`,
       ],
-      formula: `নিয়ম: শ্রম আইন ২০০৬, ধারা ২(১০) অনুযায়ী প্রতি পূর্ণ বছরে অন্তত ৩০ দিনের মজুরি, আর চাকরি ১০ বছরের বেশি হলে প্রতি বছরে ৪৫ দিনের মজুরি। প্রতি বছরের পরিমাণ = মূল বেতন × দিন ÷ ৩০। মোট = প্রতি বছরের পরিমাণ × বছর।`,
+      formula: `নিয়ম: শ্রম আইন ২০০৬, ধারা ২(১০) অনুযায়ী প্রতি পূর্ণ বছরে অন্তত ৩০ দিনের মজুরি, আর চাকরি ১০ বছরের বেশি হলে প্রতি বছরে ৪৫ দিনের মজুরি। প্রতি বছরের পরিমাণ = মূল বেতন × দিন ÷ ৩০। মোট = প্রতি বছরের পরিমাণ × বছর। ছয় মাসের বেশি ভগ্নাংশ বছর পূর্ণ বছর হিসেবে গোনা হয়; ঠিক ছয় মাস হলে গোনা হয় না।`,
       example: `উদাহরণ: মূল বেতন ৩০,০০০ টাকা ও চাকরি ১২ বছর হলে হার ৪৫ দিন। প্রতি বছর = ৩০,০০০ × ৪৫ ÷ ৩০ = ৪৫,০০০ টাকা। মোট গ্র্যাচুইটি = ৪৫,০০০ × ১২ = ৫,৪০,০০০ টাকা।`,
       faq: [
         { q: `এক বছরের কম চাকরি হলে কি গ্র্যাচুইটি পাওয়া যায়?`, a: `চাকরি শেষের অর্থ পেতে অন্তত এক বছর একটানা চাকরি থাকতে হয়, তাই এক বছরের কম হলে টুলটি হিসাব দেখায় না।` },
@@ -10906,11 +10906,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `The Gratuity Calculator works out the gratuity due at the end of service from your last monthly basic pay and completed years of service. It helps you estimate the amount before retiring or leaving a job. The calculation follows the Bangladesh Labour Act 2006.`,
       howTo: [
         `Enter your last drawn monthly basic pay or wages.`,
-        `Enter the number of completed years of service.`,
+        `Enter the years of service; a part over six months counts as a full year, so 10.6 counts as 11 years.`,
         `Read the amount per year and the total gratuity.`,
         `Check the rate used, shown as days per year.`,
       ],
-      formula: `Rule: under Labour Act 2006, section 2(10), gratuity is at least 30 days' wages for each completed year, and 45 days' wages per year where service exceeds ten years. Amount per year = basic pay × days ÷ 30. Total = amount per year × years.`,
+      formula: `Rule: under Labour Act 2006, section 2(10), gratuity is at least 30 days' wages for each completed year, and 45 days' wages per year where service exceeds ten years. Amount per year = basic pay × days ÷ 30. Total = amount per year × years. A part of a year over six months counts as a full year; exactly six months does not.`,
       example: `Example: with basic pay of ৳30,000 and 12 years of service, the rate is 45 days. Per year = 30,000 × 45 ÷ 30 = ৳45,000. Total gratuity = 45,000 × 12 = ৳540,000.`,
       faq: [
         { q: `Is gratuity payable for under one year of service?`, a: `At least one year of continuous service is needed for the end-of-service payment, so the tool shows no amount below one year.` },
@@ -11307,7 +11307,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `ঋণের পরিমাণের ঘরে কত টাকা ঋণ নেবেন তা লিখুন।`,
         `বার্ষিক সুদের হারের ঘরে ব্যাংকের হার শতাংশে লিখুন।`,
-        `মেয়াদের ঘরে বছর সংখ্যা লিখুন।`,
+        `মেয়াদের ঘরে পূর্ণ বছর সংখ্যা লিখুন, ১ থেকে ২৫-এর মধ্যে।`,
         `ফলাফলে মাসিক ইএমআই, মোট পরিশোধ ও মোট সুদ দেখুন।`,
       ],
       formula: `সূত্র: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), যেখানে P ঋণের পরিমাণ, r মাসিক হার (বার্ষিক হার ÷ ১২ ÷ ১০০) ও n মোট কিস্তির সংখ্যা। এটি হ্রাসমান জের পদ্ধতি — প্রতি কিস্তিতে বাকি টাকার ওপর সুদ ধরে।`,
@@ -11325,7 +11325,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Enter the amount you plan to borrow.`,
         `Enter the bank's annual interest rate as a percentage.`,
-        `Enter the tenure in years.`,
+        `Enter the tenure as a whole number of years, between 1 and 25.`,
         `Read the monthly EMI, total paid and total interest.`,
       ],
       formula: `Formula: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r the monthly rate (annual rate ÷ 12 ÷ 100) and n the number of instalments. This is the reducing-balance method — interest is charged on the amount still owed.`,
@@ -20603,7 +20603,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `কিলোগ্রাম-ফোর্স আর কেজি কি এক?`, a: `না, কেজি ভরের একক আর কিলোগ্রাম-ফোর্স বলের; ১ কিলোগ্রাম-ফোর্স মানে ৯.৮০৬৬৫ নিউটন বল।` },
         { q: `ডাইনের মান এত বড় আসে কেন?`, a: `ডাইন খুব ছোট একক — ১ নিউটন সমান ১,০০,০০০ ডাইন, তাই সংখ্যাটি বড় দেখায়।` },
-        { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `মূল ফল দুই দশমিক পর্যন্ত, রূপান্তর গুণক সর্বোচ্চ ছয় দশমিক পর্যন্ত।` },
+        { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `মূল ফল সাধারণত দুই দশমিক পর্যন্ত, রূপান্তর গুণক সর্বোচ্চ ছয় দশমিক পর্যন্ত; খুব ছোট মান শূন্য না দেখাতে আরও দশমিক দেখানো হয়।` },
         { q: `ওজন থেকে বল বের করা যাবে?`, a: `এই টুল শুধু বলের একক বদলায়; ভর থেকে বল পেতে অভিকর্ষজ ত্বরণ দিয়ে গুণ করতে হয়, যা এখানে করা হয় না।` },
       ],
     },
@@ -20621,7 +20621,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Is kilogram-force the same as kilograms?`, a: `No, kilograms measure mass and kilogram-force measures force; 1 kgf is 9.80665 newtons.` },
         { q: `Why is the dyne value so large?`, a: `The dyne is a tiny unit — 1 newton equals 100,000 dynes, so the number looks big.` },
-        { q: `How many decimals are shown?`, a: `The main result shows up to two decimals, and the conversion factor up to six.` },
+        { q: `How many decimals are shown?`, a: `The main result usually shows up to two decimals, and the conversion factor up to six; very small values show more decimals so they never appear as zero.` },
         { q: `Can it turn a weight into a force?`, a: `It only changes force units; turning mass into force needs multiplying by gravity, which is not done here.` },
       ],
     },
