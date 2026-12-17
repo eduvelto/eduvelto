@@ -19,6 +19,8 @@ export interface LoremOptions {
   paragraphs?: number;
   sentencesPerParagraph?: number;
   startWithLorem?: boolean;
+  /** Rotate the sentence cycle by this many sentences (regenerate). */
+  offset?: number;
 }
 
 export function generateLorem(options?: LoremOptions): string {
@@ -29,7 +31,8 @@ export function generateLorem(options?: LoremOptions): string {
   const out: string[] = [];
   // A non-standard start skips the opening sentence entirely, so a
   // one-sentence paragraph is the second sentence, not empty.
-  let idx = options?.startWithLorem === false ? 1 : 0;
+  const offset = Number.isFinite(options?.offset) ? Math.abs(Math.floor(options?.offset as number)) : 0;
+  let idx = (options?.startWithLorem === false ? 1 : 0) + offset;
   for (let p = 0; p < paragraphs; p++) {
     const sentences: string[] = [];
     for (let s = 0; s < perPara; s++) {

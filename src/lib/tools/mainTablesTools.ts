@@ -112,7 +112,7 @@ export function encodeHtmlEntitiesNumeric(text: string): string {
 }
 
 export function decodeHtmlEntities(text: string): string {
-  return text.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]+);/g, (match, body: string) => {
+  return text.replace(/&(#[xX][0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]+);/g, (match, body: string) => {
     if (body.startsWith('#')) {
       const hex = body[1] === 'x' || body[1] === 'X';
       const code = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);

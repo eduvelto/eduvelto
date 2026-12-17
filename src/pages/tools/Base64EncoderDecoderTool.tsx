@@ -2,11 +2,12 @@
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools — this file is presentation only.
-// All processing is 100% in-browser; nothing is uploaded.
 
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, buttonStyle, activeButtonStyle, noteStyle } from './toolUi';
+import { ToolHero, CopyButton, Tiles, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, buttonStyle, activeButtonStyle, noteStyle } from './toolUi';
+import { toBanglaDigits } from '../../lib/tools/banglaDigits';
+import { downloadBlob } from '../../lib/tools/pdfSample';
 import { encodeBase64, decodeBase64, encodeBase64Url, decodeBase64Url } from '../../lib/tools/base64';
 
 
@@ -34,7 +35,8 @@ const errorStyle: CSSProperties = {
 };
 
 export function Base64EncoderDecoderTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
   const [input, setInput] = useState('');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [variant, setVariant] = useState<'standard' | 'url'>('standard');
@@ -60,17 +62,20 @@ export function Base64EncoderDecoderTool() {
         <label style={labelStyle} htmlFor="b64-input">{mode === 'encode' ? t({ bn: 'লেখা', en: 'Text' }) : t({ bn: 'Base64 লেখা', en: 'Base64 text' })}</label>
         <textarea id="b64-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={mode === 'encode' ? 'hello world' : 'aGVsbG8gd29ybGQ='} />
       </div>
-      {output.error ? <div style={errorStyle} role="alert">{output.error}</div> : null}
+      {output.error ? <div style={errorStyle} role="alert">{t({ bn: 'এটি ঠিক Base64 নয় — শুধু A–Z, a–z, 0–9, + ও / (URL-নিরাপদ ধরনে − ও _) ব্যবহার করুন, শেষে সর্বোচ্চ দুটি = থাকতে পারে।', en: output.error })}</div> : null}
+      {input !== '' ? <Tiles items={[{ labelBn: 'ইনপুট অক্ষর', labelEn: 'Input characters', value: num([...input].length) }, { labelBn: 'ফলাফলের অক্ষর', labelEn: 'Result characters', value: num(output.text.length) }]} /> : null}
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="b64-output">{t({ bn: 'ফলাফল', en: 'Result' })}</label>
         <textarea id="b64-output" style={{ ...outputStyle, fontFamily: 'monospace' }} value={output.text} readOnly aria-readonly="true" />
       </div>
       <ButtonRow>
         <CopyButton text={output.text} />
+        <button type="button" style={buttonStyle} disabled={output.text === ''} onClick={() => { setInput(output.text); setMode(mode === 'encode' ? 'decode' : 'encode'); }}>{t({ bn: 'ফলাফল ইনপুটে নিন', en: 'Use result as input' })}</button>
+        <button type="button" style={buttonStyle} disabled={output.text === ''} onClick={() => downloadBlob('base64-result.txt', new Blob([output.text], { type: 'text/plain;charset=utf-8' }))}>{t({ bn: 'টেক্সট ফাইল নামান', en: 'Download .txt' })}</button>
         <ExampleButton onLoad={() => { setMode('encode'); setVariant('standard'); setInput('আমি বাংলা ভালোবাসি'); }} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'Base64 এনকোড করা এনক্রিপশন নয় — যে কেউ ডিকোড করতে পারে। গোপন তথ্য এভাবে লুকাবেন না।', en: 'Base64 is not encryption — anyone can decode it. Do not use it to hide secrets.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'Base64 এনকোড করা এনক্রিপশন নয় — যে কেউ ডিকোড করতে পারে। গোপন তথ্য এভাবে লুকাবেন না। শেষের = চিহ্ন ছাড়া কপি করা Base64-ও ডিকোড করা যায়।', en: 'Base64 is not encryption — anyone can decode it. Do not use it to hide secrets. Base64 copied without its trailing = padding still decodes.' })}</p>
     </section>
   );
 }

@@ -2,13 +2,28 @@
  * URL Encoder & Decoder + UTM builder — pure functions.
  * encodeURIComponent / decodeURIComponent, with a clear error on bad input.
  */
-export function encodeUrl(text: string): string {
-  return encodeURIComponent(text);
+/**
+ * scope 'component' (default) encodes every special character, for a
+ * single query value. scope 'full' keeps the URL structure (: / ? & =)
+ * intact and encodes only spaces, Bangla and other unsafe characters,
+ * for a whole link.
+ */
+export function encodeUrl(text: string, scope: 'component' | 'full' = 'component'): string {
+  try {
+    return scope === 'full' ? encodeURI(text) : encodeURIComponent(text);
+  } catch {
+    // A lone surrogate (broken half of an emoji) makes the platform
+    // encoder throw a raw URIError — surface a readable message.
+    throw new Error('This text cannot be URL-encoded — it contains a broken character. Remove it and try again.');
+  }
 }
 
-export function decodeUrl(text: string): string {
+export function decodeUrl(text: string, plusAsSpace = false): string {
   try {
-    return decodeURIComponent(text);
+    // In form data (application/x-www-form-urlencoded) "+" means a
+    // space; in a plain URL it is a literal plus. Opt-in only, and
+    // %2B still decodes to a real "+" either way.
+    return decodeURIComponent(plusAsSpace ? text.replace(/\+/g, ' ') : text);
   } catch {
     throw new Error('Not a valid percent-encoded URL — check for a lone % sign.');
   }
