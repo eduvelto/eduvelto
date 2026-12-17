@@ -12,7 +12,7 @@ function fmt(n: number, digits = 2): string {
 
 export const qurbaniShareMeatCalculatorSpec: GeneratedToolSpec = {
   slug: 'qurbani-share-meat-calculator',
-  category: 'calc',
+  category: 'utility',
   titleBn: 'কোরবানির ভাগের মাংস ক্যালকুলেটর',
   titleEn: 'Qurbani Share Meat Calculator',
   descriptionBn: 'মোট মাংস ও ভাগের সংখ্যা বসিয়ে প্রতি ভাগে কত কেজি মাংস পড়বে তা হিসাব করুন।',

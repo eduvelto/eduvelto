@@ -1456,6 +1456,8 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'child-height-predictor': 'growth',
   'ph-calculator': 'flask',
   'qurbani-share-meat-calculator': 'scale',
+  'fertilizer-dose-calculator': 'field',
+  'wedding-guest-food-calculator': 'cake',
   // GENERATED TOOLS — END
   // Handwritten tools (16 Dec 2026) — MUST stay outside the
   // GENERATED TOOLS block above; the generator rewrites that block

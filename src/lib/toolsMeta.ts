@@ -7581,7 +7581,7 @@ export const TOOLS_META: ToolMeta[] = [
   },
   {
     slug: 'qurbani-share-meat-calculator',
-    category: 'calc',
+    category: 'utility',
     titleBn: 'কোরবানির ভাগের মাংস ক্যালকুলেটর',
     titleEn: 'Qurbani Share Meat Calculator',
     descriptionBn: 'মোট মাংস ও ভাগের সংখ্যা বসিয়ে প্রতি ভাগে কত কেজি মাংস পড়বে তা হিসাব করুন।',
@@ -7589,6 +7589,28 @@ export const TOOLS_META: ToolMeta[] = [
     crumbBn: 'কোরবানির ভাগের মাংস',
     crumbEn: 'Qurbani Share Meat',
     relatedSlugs: ['zakat-calculator', 'fitra-calculator', 'bazar-budget-calculator'],
+  },
+  {
+    slug: 'fertilizer-dose-calculator',
+    category: 'utility',
+    titleBn: 'সারের মাত্রা হিসাব ক্যালকুলেটর',
+    titleEn: 'Fertilizer Dose Calculator',
+    descriptionBn: 'প্যাকেট বা কৃষি কর্মকর্তার দেওয়া সারের মাত্রা ও জমির পরিমাণ বসিয়ে মোট সার, প্রতি কিস্তি ও বস্তার হিসাব করুন।',
+    descriptionEn: 'Scale a recommended fertilizer dose to your land area: total kg, kg per split application and 50 kg bags needed.',
+    crumbBn: 'সারের মাত্রা হিসাব',
+    crumbEn: 'Fertilizer Dose',
+    relatedSlugs: ['land-measurement', 'irregular-plot-area', 'land-tax-calculator'],
+  },
+  {
+    slug: 'wedding-guest-food-calculator',
+    category: 'utility',
+    titleBn: 'বিয়ের অতিথির খাবারের হিসাব',
+    titleEn: 'Wedding Guest Food Calculator',
+    descriptionBn: 'অতিথির সংখ্যা ও জনপ্রতি খাবারের আনুমানিক পরিমাণ বসিয়ে চাল, মাংস, আলু, পেঁয়াজ ও তেলের মোট হিসাব করুন।',
+    descriptionEn: 'Enter guest count and editable per-guest estimates to get total rice, meat, potato, onion and oil for a wedding feast.',
+    crumbBn: 'বিয়ের খাবারের হিসাব',
+    crumbEn: 'Wedding Guest Food',
+    relatedSlugs: ['wedding-budget-planner', 'mess-meal-rate-calculator', 'bazar-budget-calculator'],
   },
   // GENERATED TOOLS — END
 ];

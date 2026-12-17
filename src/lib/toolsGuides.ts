@@ -24099,6 +24099,82 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       ],
     },
   },
+  'fertilizer-dose-calculator': {
+    bn: {
+      title: `সারের মাত্রা হিসাব ক্যালকুলেটর`,
+      intro: `সারের মাত্রা হিসাব ক্যালকুলেটর সুপারিশ করা সারের মাত্রাকে আপনার জমির পরিমাণ অনুযায়ী হিসাব করে মোট কত কেজি সার লাগবে তা বের করে। মাত্রাটি আপনাকে সারের প্যাকেট, কৃষি কর্মকর্তা বা মাটি পরীক্ষার পরামর্শ থেকে নিতে হবে — এই টুল কোনো ফসলের জন্য নিজে মাত্রা ঠিক করে না, শুধু আপনার দেওয়া মাত্রাকে জমি অনুযায়ী বাড়িয়ে-কমিয়ে দেয়। কিস্তিতে দিলে প্রতি কিস্তিতে কত কেজি পড়বে এবং ৫০ কেজির কয় বস্তা লাগবে তাও দেখা যায়।`,
+      howTo: [
+        `সারের প্যাকেট, কৃষি কর্মকর্তা বা মাটি পরীক্ষা থেকে পাওয়া মাত্রা কেজিতে বসান।`,
+        `মাত্রাটি প্রতি শতক নাকি প্রতি হেক্টরে দেওয়া তা বেছে নিন।`,
+        `জমির পরিমাণ বসিয়ে একক বেছে নিন — শতক, বিঘা বা হেক্টর।`,
+        `কয় কিস্তিতে দেবেন তা বসিয়ে মোট সার, প্রতি কিস্তি ও বস্তার হিসাব দেখুন।`,
+      ],
+      formula: `নিয়ম: মোট সার = মাত্রা × জমি (মাত্রার এককে)। জমি অন্য এককে থাকলে আগে রূপান্তর করা হয় — ১ বিঘা = ৩৩ শতক, ১ হেক্টর = ১,০৭,৬৩৬.৭৬ বর্গফুট, ১ শতক = ৪৩৫.৬ বর্গফুট। প্রতি কিস্তি = মোট সার ÷ কিস্তির সংখ্যা। বস্তার হিসাব ৫০ কেজির বস্তা ধরে উপরের দিকে গোল করা হয়।`,
+      example: `উদাহরণ: মাত্রা প্রতি শতকে ১.২ কেজি আর জমি ৩৩ শতক (১ বিঘা) হলে মোট সার = ১.২ × ৩৩ = ৩৯.৬ কেজি। দুই কিস্তিতে দিলে প্রতি কিস্তিতে পড়বে ১৯.৮ কেজি করে, আর ৫০ কেজির বস্তা লাগবে কমপক্ষে ১টি। মাত্রা হেক্টরে দেওয়া থাকলেও জমি বিঘা বা শতকে বসানো যায়, রূপান্তর টুলই করে নেয়।`,
+      faq: [
+        { q: `কোন ফসলে কত মাত্রা দেব?`, a: `সেটি এই টুল বলে না। ফসল, মাটি ও মৌসুম অনুযায়ী মাত্রা বদলায় — সারের প্যাকেটের নির্দেশনা, উপজেলা কৃষি অফিসের পরামর্শ বা মাটি পরীক্ষার রিপোর্ট থেকে মাত্রা নিন, তারপর এখানে বসিয়ে জমি অনুযায়ী হিসাব করুন।` },
+        { q: `মাত্রা বেশি দিলে কী হয়?`, a: `অতিরিক্ত সারে ফসল পুড়ে যেতে পারে, মাটি ও পানির ক্ষতি হয় এবং খরচও বাড়ে। সুপারিশ করা মাত্রার বেশি না দেওয়াই ভালো।` },
+        { q: `কিস্তিতে কেন দেওয়া হয়?`, a: `অনেক সার একবারে না দিয়ে ফসলের বয়স অনুযায়ী ভাগ করে দিলে গাছ ভালোভাবে নিতে পারে এবং ধুয়ে যাওয়ার ক্ষতি কমে। কিস্তির সংখ্যা ও সময় পরামর্শ অনুযায়ী ঠিক করুন; টুল শুধু প্রতি কিস্তির পরিমাণ ভাগ করে দেয়।` },
+        { q: `বস্তার হিসাব কীভাবে করা?`, a: `মোট কেজিকে ৫০ দিয়ে ভাগ করে উপরের দিকে গোল করা হয়, কারণ বস্তা ভেঙে কেনা যায় না সব জায়গায়। আপনার এলাকায় বস্তা অন্য ওজনের হলে মোট কেজি থেকে নিজে ভাগ করে নিন।` },
+      ],
+    },
+    en: {
+      title: `Fertilizer Dose Calculator`,
+      intro: `The Fertilizer Dose Calculator scales a recommended fertilizer dose to your land area and works out how many kilograms you need in total. You take the dose from the fertilizer packet, an agriculture officer or a soil test — this tool does not decide a dose for any crop, it only scales the dose you enter to your land. It also shows the amount per split application and how many 50 kg bags to buy.`,
+      howTo: [
+        `Enter the dose in kg from the fertilizer packet, an agriculture officer or a soil test.`,
+        `Choose whether the dose is given per decimal or per hectare.`,
+        `Enter your land area and pick its unit — decimal, bigha or hectare.`,
+        `Enter the number of split applications, then read the total, per-split amount and bag count.`,
+      ],
+      formula: `Rule: total fertilizer = dose × land area (in the dose unit). Land in another unit is converted first — 1 bigha = 33 decimal, 1 hectare = 107,636.76 sq ft, 1 decimal = 435.6 sq ft. Per split = total ÷ number of splits. Bags assume 50 kg bags, rounded up.`,
+      example: `Example: a dose of 1.2 kg per decimal on 33 decimal of land (1 bigha) needs 1.2 × 33 = 39.6 kg in total. In two split applications that is 19.8 kg each time, and at least one 50 kg bag. If your dose is given per hectare you can still enter the land in bigha or decimal; the tool converts it.`,
+      faq: [
+        { q: `How much should I apply for my crop?`, a: `This tool does not decide that. The right dose depends on the crop, soil and season — take it from the packet instructions, your local agriculture office or a soil-test report, then scale it to your land here.` },
+        { q: `What happens if I apply too much?`, a: `Excess fertilizer can scorch the crop, harm soil and water, and waste money. Staying at the recommended dose is safer.` },
+        { q: `Why apply in splits?`, a: `Many fertilizers work better divided across the crop's growth stages: plants take them up more fully and less is washed away. Follow your advice for the number and timing of splits; the tool only divides the amount.` },
+        { q: `How is the bag count worked out?`, a: `Total kilograms divided by 50, rounded up, since bags cannot always be bought split. If bags near you are a different weight, divide the total kg by that weight yourself.` },
+      ],
+    },
+  },
+  'wedding-guest-food-calculator': {
+    bn: {
+      title: `বিয়ের অতিথির খাবারের হিসাব`,
+      intro: `বিয়ের অতিথির খাবারের হিসাব অতিথির সংখ্যা থেকে অনুষ্ঠানের রান্নার জন্য চাল, মাংস, আলু, পেঁয়াজ ও তেলের মোট পরিমাণ অনুমান করে। জনপ্রতি পরিমাণগুলো শুধু সম্পাদনযোগ্য অনুমান — মেনু, বাবুর্চি বা ক্যাটারারের পরামর্শ এবং পরিবারের অভ্যাস অনুযায়ী প্রতিটি বদলে নেওয়া যায়, কোনো আইটেম না লাগলে শূন্য বসালেই বাদ যাবে। অতিথি বেড়ে যাওয়া বা অপচয়ের জন্য বাড়তি বাফার শতাংশও যোগ করা যায়।`,
+      howTo: [
+        `মোট অতিথির সংখ্যা বসান।`,
+        `জনপ্রতি চাল, মাংস, আলু, পেঁয়াজ ও তেলের আনুমানিক পরিমাণ দেখে মেনু অনুযায়ী বদলে নিন।`,
+        `অতিরিক্ত বাফার কত শতাংশ ধরবেন তা বসান, না চাইলে ০।`,
+        `প্রতিটি আইটেমের মোট কেজি বা লিটার দেখে বাজারের তালিকা করুন।`,
+      ],
+      formula: `নিয়ম: প্রতিটি আইটেমের মোট = অতিথি × জনপ্রতি পরিমাণ × (১ + বাফার ÷ ১০০) ÷ ১০০০। গ্রামে বসানো পরিমাণ কেজিতে আর তেল মিলিলিটার থেকে লিটারে আসে। জনপ্রতি পরিমাণগুলো অনুমান মাত্র, কোনো নির্দিষ্ট মান নয়।`,
+      example: `উদাহরণ: ২০০ অতিথি, জনপ্রতি কাঁচা চাল ১২০ গ্রাম ও ১০% বাফার ধরলে মোট চাল = ২০০ × ১২০ × ১.১ ÷ ১০০০ = ২৬.৪ কেজি। একই হিসাবে জনপ্রতি মাংস ১৫০ গ্রাম হলে মোট মাংস ৩৩ কেজি, আলু ৮০ গ্রাম করে ১৭.৬ কেজি, পেঁয়াজ ৪০ গ্রাম করে ৮.৮ কেজি আর তেল ৩০ মিলিলিটার করে ৬.৬ লিটার।`,
+      faq: [
+        { q: `জনপ্রতি পরিমাণগুলো কি নির্দিষ্ট মান?`, a: `না, এগুলো শুধু শুরু করার মতো অনুমান। পোলাও-বিরিয়ানি নাকি সাদা ভাত, মাংস হাড়সহ নাকি হাড় ছাড়া, সঙ্গে আর কী কী পদ আছে — এসব অনুযায়ী বাবুর্চি বা ক্যাটারারের সঙ্গে মিলিয়ে বদলে নিন।` },
+        { q: `বাফার কত শতাংশ ধরব?`, a: `অতিথির সংখ্যা নিশ্চিত হলে কম, অনিশ্চিত হলে বেশি ধরুন। বাফার বাড়ালে প্রতিটি আইটেম একই অনুপাতে বাড়ে; অতিরিক্ত খাবার নষ্ট হওয়ার কথাও ভাবুন।` },
+        { q: `শিশু অতিথি বেশি হলে কী করব?`, a: `শিশুরা সাধারণত কম খায়, তাই জনপ্রতি পরিমাণ কিছুটা কমিয়ে ধরতে পারেন, অথবা শিশুদের অর্ধেক অতিথি ধরে মোট সংখ্যা বসাতে পারেন।` },
+        { q: `মসলা ও অন্যান্য উপকরণের হিসাব কোথায়?`, a: `এই টুলে শুধু চাল, মাংস, আলু, পেঁয়াজ ও তেল আছে। মসলা, লবণ, আদা-রসুনসহ বাকি উপকরণের পরিমাণ বাবুর্চির কাছ থেকে জেনে নিন।` },
+      ],
+    },
+    en: {
+      title: `Wedding Guest Food Calculator`,
+      intro: `The Wedding Guest Food Calculator estimates the total rice, meat, potato, onion and cooking oil for a wedding feast from the number of guests. The per-guest amounts are editable estimates only — change each one to match your menu, your cook or caterer's advice and family practice, or set an item to zero to leave it out. An extra buffer percentage covers extra guests or wastage.`,
+      howTo: [
+        `Enter the total number of guests.`,
+        `Check the estimated per-guest rice, meat, potato, onion and oil, and adjust them to your menu.`,
+        `Enter the extra buffer percentage, or 0 for none.`,
+        `Read each item's total in kg or litres and make your shopping list.`,
+      ],
+      formula: `Rule: each item's total = guests × per-guest amount × (1 + buffer ÷ 100) ÷ 1000. Amounts entered in grams come out in kilograms; oil entered in millilitres comes out in litres. The per-guest amounts are estimates, not fixed standards.`,
+      example: `Example: for 200 guests with 120 grams of raw rice per guest and a 10% buffer, total rice = 200 × 120 × 1.1 ÷ 1000 = 26.4 kg. On the same basis, meat at 150 grams per guest totals 33 kg, potato at 80 grams totals 17.6 kg, onion at 40 grams totals 8.8 kg, and oil at 30 ml per guest totals 6.6 litres.`,
+      faq: [
+        { q: `Are the per-guest amounts fixed standards?`, a: `No, they are starting estimates only. Polao or biriyani versus plain rice, bone-in versus boneless meat, and what other dishes are served all change the amounts — adjust them with your cook or caterer.` },
+        { q: `How much buffer should I add?`, a: `Less when the guest count is firm, more when it is uncertain. Raising the buffer scales every item up together; weigh that against food going to waste.` },
+        { q: `What if many guests are children?`, a: `Children usually eat less, so you can lower the per-guest amounts a little, or count children as half guests in the total.` },
+        { q: `Where are spices and other ingredients?`, a: `This tool covers rice, meat, potato, onion and oil only. Ask your cook for the amounts of spices, salt, ginger, garlic and anything else on the menu.` },
+      ],
+    },
+  },
 };
 
 export function toolGuideSectionsBySlug(slug: string): ToolGuideSections | undefined {

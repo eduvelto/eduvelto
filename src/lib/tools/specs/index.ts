@@ -214,6 +214,9 @@ import { childHeightPredictorSpec } from './childHeightPredictor';
 // New tools slice D (17 Dec 2026): chemistry / qurbani share specs.
 import { phCalculatorSpec } from './phCalculator';
 import { qurbaniShareMeatCalculatorSpec } from './qurbaniShareMeatCalculator';
+// New tools slice E (17 Dec 2026): agriculture / wedding-food specs.
+import { fertilizerDoseCalculatorSpec } from './fertilizerDoseCalculator';
+import { weddingGuestFoodCalculatorSpec } from './weddingGuestFoodCalculator';
 
 export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   percentageCalculatorSpec,
@@ -411,6 +414,9 @@ export const GENERATED_TOOL_SPECS: GeneratedToolSpec[] = [
   // New tools slice D (17 Dec 2026).
   phCalculatorSpec,
   qurbaniShareMeatCalculatorSpec,
+  // New tools slice E (17 Dec 2026).
+  fertilizerDoseCalculatorSpec,
+  weddingGuestFoodCalculatorSpec,
 ];
 
 export function generatedToolBySlug(slug: string): GeneratedToolSpec | undefined {

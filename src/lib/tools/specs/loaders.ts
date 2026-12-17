@@ -203,6 +203,9 @@ const LOADERS: Record<string, () => Promise<GeneratedToolSpec>> = {
   // New tools slice D (17 Dec 2026).
   'ph-calculator': () => import('./phCalculator').then((m) => m.phCalculatorSpec),
   'qurbani-share-meat-calculator': () => import('./qurbaniShareMeatCalculator').then((m) => m.qurbaniShareMeatCalculatorSpec),
+  // New tools slice E (17 Dec 2026).
+  'fertilizer-dose-calculator': () => import('./fertilizerDoseCalculator').then((m) => m.fertilizerDoseCalculatorSpec),
+  'wedding-guest-food-calculator': () => import('./weddingGuestFoodCalculator').then((m) => m.weddingGuestFoodCalculatorSpec),
 };
 
 export function hasGeneratedTool(slug: string): boolean {
