@@ -10,7 +10,8 @@
 // group of digits in a phone number is found as a separate number.
 // Options: remove duplicates, sort by value (not alphabetically),
 // drop thousands separators so the list pastes cleanly into a
-// spreadsheet.
+// spreadsheet. A version (1.2.3), IP address or dotted date is not
+// split into fragment numbers.
 
 export interface ExtractNumbersOptions {
   /** Drop repeats (compared after separators are stripped, if set). Default false. */
@@ -39,7 +40,7 @@ export interface ExtractNumbersResult {
 const NUMBER_RE =
   // Western grouping (1,250,000) and lakh grouping (12,50,000) both
   // stay whole — Bangladesh writes large amounts the second way.
-  /(?<![\p{L}\p{N}])[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/gu;
+  /(?<![\p{L}\p{N}])(?<!\d\.)[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?(?!\d)(?!\.\d)/gu;
 
 export function extractNumbers(text: string, options?: ExtractNumbersOptions): ExtractNumbersResult {
   const dedupe = options?.dedupe ?? false;
@@ -56,19 +57,38 @@ export function extractNumbers(text: string, options?: ExtractNumbersOptions): E
     const seen = new Set<string>();
     const unique: string[] = [];
     for (const item of items) {
-      if (seen.has(item)) {
+      // 1, 1.0, 01, +1 and 1e0 are the same number written five ways.
+      // Non-finite spellings (1e999) keep their raw form as the key so
+      // distinct huge exponents are not collapsed into one Infinity.
+      const value = Number(item.replace(/,/g, ''));
+      const key = Number.isFinite(value) ? `n:${value}` : `raw:${item.replace(/,/g, '').toLowerCase()}`;
+      if (seen.has(key)) {
         duplicatesRemoved += 1;
         continue;
       }
-      seen.add(item);
+      seen.add(key);
       unique.push(item);
     }
     items = unique;
   }
   if (sortByValue) {
     items = [...items].sort((a, b) => {
-      const diff = Number(a.replace(/,/g, '')) - Number(b.replace(/,/g, ''));
-      if (diff !== 0) return diff;
+      const va = Number(a.replace(/,/g, ''));
+      const vb = Number(b.replace(/,/g, ''));
+      if (va !== vb) return va < vb ? -1 : 1;
+      // Both overflow to the same Infinity (1e999 vs 2e999): order by
+      // decimal magnitude (exponent + log10 of the mantissa) instead
+      // of a NaN comparator result.
+      if (!Number.isFinite(va)) {
+        const mag = (s: string): number => {
+          const m = /^[+-]?([\d.]+)(?:[eE]([+-]?\d+))?$/.exec(s.replace(/,/g, ''));
+          if (!m) return 0;
+          const mantissa = Number(m[1]);
+          return (m[2] ? Number(m[2]) : 0) + (mantissa > 0 ? Math.log10(mantissa) : 0);
+        };
+        const d = mag(a) - mag(b);
+        if (d !== 0) return va > 0 ? d : -d;
+      }
       return a.localeCompare(b);
     });
   }

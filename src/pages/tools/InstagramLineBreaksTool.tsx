@@ -5,8 +5,7 @@
 // (Braille blank U+2800 on every blank line by default, dot or full stop
 // as a visible alternative; trailing spaces trimmed). Instagram's
 // 2,200-character caption limit is shown as a live count — the filler
-// counts one character per blank line. 100% in-browser; the typed text
-// is never sent anywhere.
+// counts one character per blank line.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, noteStyle } from './toolUi';
@@ -89,8 +88,8 @@ export function InstagramLineBreaksTool() {
     setResult(out.output);
     setDone(
       t({
-        bn: `${out.blankLines}টি ফাঁকা লাইনে অদৃশ্য অক্ষর বসানো হয়েছে — মোট ${out.charCount.toLocaleString('en-US')} অক্ষর।`,
-        en: `${out.blankLines} blank line(s) filled — ${out.charCount.toLocaleString('en-US')} characters in total.`,
+        bn: `${out.blankLines}টি ফাঁকা লাইনে অক্ষর বসানো হয়েছে — মোট ${out.charCount.toLocaleString('en-US')} অক্ষর।${out.overLimit ? ' সতর্কতা: এটি ইনস্টাগ্রামের ২,২০০ অক্ষরের ক্যাপশন সীমার বেশি — কিছু লেখা কমাতে হবে।' : ''}`,
+        en: `${out.blankLines} blank line(s) filled — ${out.charCount.toLocaleString('en-US')} characters in total.${out.overLimit ? " Warning: this passes Instagram's 2,200-character caption limit — some text needs to be cut." : ''}`,
       }),
     );
   }

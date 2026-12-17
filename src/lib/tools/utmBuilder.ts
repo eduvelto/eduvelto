@@ -87,8 +87,16 @@ export function buildUtmUrl(fields: UtmFields, normalize = true): BuildUtmResult
   const term = value(fields.term ?? '');
   const content = value(fields.content ?? '');
 
+  // A tagged link is pasted into posts and messages: never carry
+  // embedded credentials (https://user:secret@host) into it.
+  parsed.username = '';
+  parsed.password = '';
   const params = parsed.searchParams;
-  for (const key of UTM_KEYS) params.delete(key);
+  // Replace existing utm tags in any letter case (UTM_SOURCE=old must
+  // not survive beside the new utm_source — analytics may read either).
+  for (const name of [...params.keys()]) {
+    if ((UTM_KEYS as readonly string[]).includes(name.toLowerCase())) params.delete(name);
+  }
   const set = (key: (typeof UTM_KEYS)[number], v: string) => {
     if (v.length > 0) params.set(key, v);
   };

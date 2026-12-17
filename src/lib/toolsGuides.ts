@@ -13076,7 +13076,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `সাজানোর ধরন বাছুন — সাজাবেন না (যেভাবে পাওয়া গেছে), A থেকে Z, অথবা Z থেকে A।`,
         `চালান বোতাম চাপুন, তারপর তালিকাটি কপি করুন বা .txt ফাইল হিসেবে ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ঠিকানা মানে নাম, @ চিহ্ন আর বিন্দুসহ ডোমেইন — যেমন ana.lopez@example.com। নামে প্লাস চিহ্ন, বিন্দু ও অ্যাকসেন্টযুক্ত অক্ষর চেনা হয়। বাক্যের শেষের দাঁড়ি ঠিকানার অংশ ধরা হয় না। এটি শুধু ঠিকানার আকারের লেখা খোঁজে — মেইলবক্স আসলেই আছে কি না তা বোঝা যায় না।`,
+      formula: `নিয়ম: ঠিকানা মানে নাম, @ চিহ্ন আর বিন্দুসহ ডোমেইন — যেমন ana.lopez@example.com। নামে প্লাস চিহ্ন, বিন্দু ও অ্যাকসেন্টযুক্ত অক্ষর চেনা হয়। বাক্যের শেষের দাঁড়ি ঠিকানার অংশ ধরা হয় না। এটি শুধু ঠিকানার আকারের লেখা খোঁজে — মেইলবক্স আসলেই আছে কি না তা বোঝা যায় না। নামের ভেতরের অ্যাপোস্ট্রফি (o'brien@example.com) ঠিকানার অংশ হিসেবেই থাকে, আর ঠিকানার আগে লেগে থাকা উদ্ধৃতি চিহ্ন বাদ যায়।`,
       example: `উদাহরণ: “Mail ana@example.com. Again ANA@example.com and rahim+school@test.org” লেখাটিতে ৩টি ঠিকানা পাওয়া যায়। ডুপ্লিকেট সরানো চালু থাকলে ANA@example.com একই ঠিকানা ধরে সরিয়ে দেওয়া হয়, তাই তালিকায় থাকে ২টি — ana@example.com ও rahim+school@test.org। প্রথম ঠিকানার পরের দাঁড়িটি তালিকায় আসে না।`,
       faq: [
         { q: `ঠিকানাগুলো আসলেই কাজ করে কি না যাচাই হয়?`, a: `না — এটি শুধু ইমেইল ঠিকানার আকারের লেখা খুঁজে পায়। মেইলবক্স আসলেই আছে কি না তা এই টুল বুঝতে পারে না।` },
@@ -13094,7 +13094,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose the sort order — no sorting (order found), A to Z, or Z to A.`,
         `Press the run button, then copy the list or download it as a .txt file.`,
       ],
-      formula: `Rule: an address is a name, an @ sign and a domain with a dot — such as ana.lopez@example.com. Plus signs, dots and accented letters in the name are recognised. A full stop that ends a sentence is not taken as part of the address. This only finds text shaped like an address — it cannot tell whether a mailbox exists.`,
+      formula: `Rule: an address is a name, an @ sign and a domain with a dot — such as ana.lopez@example.com. Plus signs, dots and accented letters in the name are recognised. A full stop that ends a sentence is not taken as part of the address. This only finds text shaped like an address — it cannot tell whether a mailbox exists. An apostrophe inside the name (o'brien@example.com) stays part of the address, and a quotation mark stuck to the front is dropped.`,
       example: `Example: the text “Mail ana@example.com. Again ANA@example.com and rahim+school@test.org” contains 3 addresses. With duplicate removal on, ANA@example.com counts as the same address and is dropped, so the list holds 2 — ana@example.com and rahim+school@test.org. The full stop after the first address is not included.`,
       faq: [
         { q: `Does it check that the addresses work?`, a: `No. It finds text shaped like an email address; it cannot tell whether a mailbox exists.` },
@@ -13114,7 +13114,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `সাজানোর ধরন বাছুন — সাজাবেন না (যেভাবে পাওয়া গেছে), A থেকে Z, অথবা Z থেকে A।`,
         `চালান বোতাম চাপুন, তারপর তালিকাটি কপি করুন বা .txt ফাইল হিসেবে ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: http://, https://, ftp:// বা www. দিয়ে শুরু হওয়া লেখা লিংক ধরা হয় এবং পরের ফাঁকা জায়গা পর্যন্ত পড়া হয়। বাক্যের শেষের দাঁড়ি বা কমা বাদ দেওয়া হয়; বন্ধনী শুধু তখনই থাকে যখন লিংকটি নিজেই সেটি খুলেছে। example.com-এর মতো খালি ডোমেইন পাওয়া যায় না।`,
+      formula: `নিয়ম: http://, https://, ftp:// বা www. দিয়ে শুরু হওয়া লেখা লিংক ধরা হয় এবং পরের ফাঁকা জায়গা পর্যন্ত পড়া হয়। বাক্যের শেষের দাঁড়ি বা কমা বাদ দেওয়া হয়; বন্ধনী শুধু তখনই থাকে যখন লিংকটি নিজেই সেটি খুলেছে। example.com-এর মতো খালি ডোমেইন পাওয়া যায় না। বাংলা দাঁড়ি (।) ও বাঁকা উদ্ধৃতি চিহ্নও লিংকের শেষ থেকে বাদ যায়, আর ডুপ্লিকেট সরানোর সময় স্কিম ও হোস্টের বড়-ছোট হাতের অক্ষর একই ধরা হয় (পাথের ক্ষেত্রে নয়)।`,
       example: `উদাহরণ: “See https://eduvelto.com/bn/tools, www.example.com and example.com. Again https://eduvelto.com/bn/tools” লেখাটিতে ৩টি লিংক পাওয়া যায় — খালি ডোমেইন example.com ধরা হয় না, আর প্রথম লিংকের পরের কমাটি বাদ যায়। ডুপ্লিকেট সরানো চালু থাকলে পুনরাবৃত্ত লিংকটি সরিয়ে তালিকায় থাকে ২টি — https://eduvelto.com/bn/tools ও www.example.com।`,
       faq: [
         { q: `example.com-এর মতো খালি ডোমেইন কি পাওয়া যায়?`, a: `না — লিংকটি http, https, ftp বা www. দিয়ে শুরু হতে হয়, যাতে ফাইলের নাম বা সংক্ষিপ্ত রূপকে লিংক ভাবা না হয়।` },
@@ -13132,7 +13132,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose the sort order — no sorting (order found), A to Z, or Z to A.`,
         `Press the run button, then copy the list or download it as a .txt file.`,
       ],
-      formula: `Rule: text starting with http://, https://, ftp:// or www. counts as a link and is read up to the next space. A full stop or comma that ends the sentence is left out; a closing bracket is kept only when the link itself opened one. Bare domains such as example.com are not found.`,
+      formula: `Rule: text starting with http://, https://, ftp:// or www. counts as a link and is read up to the next space. A full stop or comma that ends the sentence is left out; a closing bracket is kept only when the link itself opened one. Bare domains such as example.com are not found. A Bangla danda (।) or curly closing quote is also trimmed from the end, and when duplicates are removed the scheme and host letter case is ignored (the path case is not).`,
       example: `Example: the text “See https://eduvelto.com/bn/tools, www.example.com and example.com. Again https://eduvelto.com/bn/tools” contains 3 links — the bare domain example.com is not counted, and the comma after the first link is trimmed. With duplicate removal on, the repeated link is dropped, leaving 2 in the list — https://eduvelto.com/bn/tools and www.example.com.`,
       faq: [
         { q: `Does it find bare domains such as example.com?`, a: `No. A link needs to start with http, https, ftp or www, which avoids mistaking file names and abbreviations for links.` },
@@ -16870,7 +16870,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `সংখ্যা বের করার বোতাম চাপুন।`,
         `তালিকাটি কপি করুন, বা numbers.txt ফাইল হিসেবে ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: কমা হাজার বিভাজক ধরা হয়, তাই 1,250.50 একটি সংখ্যা, কিন্তু 3,5 দুটি আলাদা সংখ্যা। শব্দের ভেতরের হাইফেন মাইনাস নয় — COVID-19 থেকে আসে 19।`,
+      formula: `নিয়ম: কমা হাজার বিভাজক ধরা হয়, তাই 1,250.50 একটি সংখ্যা, কিন্তু 3,5 দুটি আলাদা সংখ্যা। শব্দের ভেতরের হাইফেন মাইনাস নয় — COVID-19 থেকে আসে 19। 1.2.3-এর মতো সংস্করণ, IP ঠিকানা বা 17.12.2026-এর মতো তারিখ টুকরো টুকরো সংখ্যা হিসেবে আসে না। ডুপ্লিকেট সরালে 1, 1.0, 01 ও +1 একই সংখ্যা ধরা হয়।`,
       example: `উদাহরণ: "সাল ২০২৬, দাম ১,২৫০ টাকা, ছাড় -৩০০" লিখলে পাওয়া যাবে 2026, 1,250 ও -300 — এই ক্রমেই, এক লাইনে একটি করে। হাজার বিভাজক ফেলার অপশন চালু করলে 1,250 হয়ে যাবে 1250, যা স্প্রেডশিটে সরাসরি সংখ্যা হিসেবে বসে।`,
       faq: [
         { q: `ফোন নম্বর কি একসঙ্গে পাওয়া যায়?`, a: `না — ফাঁকা জায়গায় ভাগ করা প্রতিটি অঙ্কের দল আলাদা সংখ্যা হিসেবে আসে।` },
@@ -16888,7 +16888,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press the extract button.`,
         `Copy the list, or download it as a numbers.txt file.`,
       ],
-      formula: `Rule: a comma is a thousands separator, so 1,250.50 is one number but 3,5 is two separate numbers. A hyphen inside a word is not a minus sign — COVID-19 gives 19.`,
+      formula: `Rule: a comma is a thousands separator, so 1,250.50 is one number but 3,5 is two separate numbers. A hyphen inside a word is not a minus sign — COVID-19 gives 19. A version like 1.2.3, an IP address or a date like 17.12.2026 is not split into fragment numbers. When duplicates are removed, 1, 1.0, 01 and +1 count as the same number.`,
       example: `Example: from "year ২০২৬, price ১,২৫০ taka, discount -৩০০" you get 2026, 1,250 and -300, in that order, one per line. With thousands separators dropped, 1,250 becomes 1250, which pastes into a spreadsheet as a number.`,
       faq: [
         { q: `Are phone numbers found whole?`, a: `No — each group of digits separated by spaces comes out as its own number.` },
@@ -17060,7 +17060,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `অংশের টেবিল আর প্যারামিটারের টেবিল পড়ুন।`,
         `দরকার হলে পুরো টেবিলটি CSV হিসেবে কপি বা ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ব্রাউজারের নিজের URL নিয়মেই ভাগ করা হয়, তাই ফলটাই ব্রাউজার আসলে যা চাইবে। পোর্ট না থাকলে প্রোটোকলের ডিফল্ট দেখায় — https-এ 443, http-এ 80।`,
+      formula: `নিয়ম: ব্রাউজারের নিজের URL নিয়মেই ভাগ করা হয়, তাই ফলটাই ব্রাউজার আসলে যা চাইবে। পোর্ট না থাকলে প্রোটোকলের ডিফল্ট দেখায় — https-এ 443, http-এ 80। ঠিকানার ভেতরে ফাঁকা জায়গা, ট্যাব বা নতুন লাইন থাকলে তা গ্রহণ করা হয় না, যাতে বসানো ঠিকানার বদলে অন্য হোস্ট না দেখায়।`,
       example: `উদাহরণ: https://user@shop.example.com:8443/shoes?size=42&color=%C3%A9#reviews দিলে প্রোটোকল https, ব্যবহারকারী user, হোস্ট shop.example.com:8443, পাথ /shoes, প্যারামিটার size=42 ও color=é, আর ফ্র্যাগমেন্ট reviews পাওয়া যাবে।`,
       faq: [
         { q: `ভুল লিংক দিলে কী হয়?`, a: `https:// যোগ করেও লিংক না হলে টুলটি জানিয়ে দেয়, ভুয়া ফল বানায় না।` },
@@ -17078,7 +17078,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the parts table and the parameters table.`,
         `Copy or download the whole table as CSV if you need it.`,
       ],
-      formula: `Rule: the link is split by the browser's own URL rules, so the result is what a browser would actually request. With no port, the protocol default shows — 443 for https, 80 for http.`,
+      formula: `Rule: the link is split by the browser's own URL rules, so the result is what a browser would actually request. With no port, the protocol default shows — 443 for https, 80 for http. An address containing a space, tab or newline inside it is rejected rather than silently rewritten to a different host.`,
       example: `Example: https://user@shop.example.com:8443/shoes?size=42&color=%C3%A9#reviews gives protocol https, username user, host shop.example.com:8443, path /shoes, parameters size=42 and color=é, and fragment reviews.`,
       faq: [
         { q: `What if the link is not valid?`, a: `If it is still not a link even with https:// added, the tool says so instead of inventing a result.` },
@@ -17440,7 +17440,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `কলাম মেলালে কলামের নাম বা নম্বর লিখুন; বড়-ছোট হাতের অক্ষর ও বাড়তি ফাঁকা জায়গা উপেক্ষা করা যায়।`,
         `ডুপ্লিকেট সরানোর বোতাম চাপুন, তারপর পরিষ্কার CSV কপি বা ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: উপেক্ষা করার অপশন শুধু মেলানোর সময় কাজ করে — রাখা সারিগুলো হুবহু আগের মতোই লেখা হয়, বদলে দেওয়া হয় না।`,
+      formula: `নিয়ম: উপেক্ষা করার অপশন শুধু মেলানোর সময় কাজ করে — রাখা সারিগুলো হুবহু আগের মতোই লেখা হয়, বদলে দেওয়া হয় না। একটি কলাম মেলালে যেসব সারিতে ওই কলাম ফাঁকা, সেগুলো কখনোই একে অপরের ডুপ্লিকেট ধরা হয় না। কলামের নম্বর বাংলা অঙ্কেও লেখা যায়।`,
       example: `উদাহরণ: Ana, ana@example.com, 31 সারির পরে Ben-এর সারি, তারপর Ana, ANA@example.com , 31 সারি থাকলে — email কলাম মিলিয়ে, বড়-ছোট হাতের অক্ষর ও ফাঁকা জায়গা উপেক্ষা করলে তৃতীয় সারিটি ডুপ্লিকেট ধরা পড়বে। ফলাফলে থাকবে ২টি সারি, সরবে ১টি।`,
       faq: [
         { q: `কোন কপিটি থাকে?`, a: `প্রথমবার পাওয়া সারিটি থাকে, পরের ডুপ্লিকেটগুলো বাদ যায়।` },
@@ -17458,7 +17458,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `For column matching, type the column name or number; letter case and stray spaces can be ignored.`,
         `Press the remove duplicates button, then copy or download the clean CSV.`,
       ],
-      formula: `Rule: the ignore options affect only the comparison — kept rows are written exactly as they were, never changed.`,
+      formula: `Rule: the ignore options affect only the comparison — kept rows are written exactly as they were, never changed. When comparing by one column, rows where that column is blank are never treated as duplicates of each other. The column number may be typed in Bangla digits.`,
       example: `Example: rows Ana, ana@example.com, 31, then Ben's row, then Ana, ANA@example.com , 31 — matching by the email column while ignoring case and spaces makes the third row a duplicate. The result keeps 2 rows and removes 1.`,
       faq: [
         { q: `Which copy is kept?`, a: `The first row found is kept; later duplicates are dropped.` },
@@ -17706,7 +17706,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `কলাম বের করার বোতাম চাপুন; ভুল নাম দিলে কোন কলাম পাওয়া যায়নি তা জানানো হয়।`,
         `ফলাফল কপি করুন বা columns.csv ফাইলটি ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: নাম আগে মেলানো হয়, তাই 2024 নামের কলাম থাকলে সেটি নাম হিসেবেই পাওয়া যায়, অবস্থান হিসেবে নয়। বড়-ছোট হাতের অক্ষরের পার্থক্য ধরা হয় না। একই কলাম দুবার লিখলে আউটপুটেও দুবার আসে, আর বিভাজক আগের মতোই থাকে।`,
+      formula: `নিয়ম: নাম আগে মেলানো হয়, তাই 2024 নামের কলাম থাকলে সেটি নাম হিসেবেই পাওয়া যায়, অবস্থান হিসেবে নয়। বড়-ছোট হাতের অক্ষরের পার্থক্য ধরা হয় না। একই কলাম দুবার লিখলে আউটপুটেও দুবার আসে, আর বিভাজক আগের মতোই থাকে। কলামের নম্বর বাংলা অঙ্কেও লেখা যায় (২ মানে দ্বিতীয় কলাম), আর হেডারের নামে কমা থাকলে নামটি উদ্ধৃতি চিহ্নে লিখুন — যেমন "Last, First"।`,
       example: `উদাহরণ: হেডার name,email,phone,age থাকলে কলামের তালিকায় age, name লিখলে আউটপুটের হেডার হয় age,name। Ana,ana@example.com,555-0101,31 সারিটি হয়ে যায় 31,Ana। email ও phone কলাম বাদ পড়ে।`,
       faq: [
         { q: `হেডার না থাকলে কী করব?`, a: `হেডারের অপশন বন্ধ করে কলামের নম্বর লিখুন; ১ মানে প্রথম কলাম।` },
@@ -17724,7 +17724,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press the extract button; a wrong name is reported with the columns that exist.`,
         `Copy the result or download the columns.csv file.`,
       ],
-      formula: `Rule: names are matched first, so a column headed 2024 is found by its name before the number is read as a position. Letter case does not matter. A column listed twice appears twice, and the separator stays the same as the input.`,
+      formula: `Rule: names are matched first, so a column headed 2024 is found by its name before the number is read as a position. Letter case does not matter. A column listed twice appears twice, and the separator stays the same as the input. Column numbers may be typed in Bangla digits (২ means the second column), and a header name containing a comma can be written in quotes, like "Last, First".`,
       example: `Example: with headers name,email,phone,age, listing age, name makes the output header age,name. The row Ana,ana@example.com,555-0101,31 becomes 31,Ana. The email and phone columns are dropped.`,
       faq: [
         { q: `What if there is no header row?`, a: `Turn the header option off and list column numbers; 1 is the first column.` },
@@ -20142,7 +20142,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `লাইন ব্রেক বসান চাপুন।`,
         `ফলাফল কপি করে ইনস্টাগ্রামে বসান।`,
       ],
-      formula: `নিয়ম: শুধু স্পেস থাকা লাইনও খালি ধরা হয় এবং প্রতিটি লাইনের শেষের বাড়তি স্পেস মুছে যায়। প্রতিটি ফাঁকা লাইনে একটি করে অক্ষর যোগ হয়, আর তা ইনস্টাগ্রামের ২,২০০ অক্ষরের ক্যাপশন সীমায় গোনা হয়।`,
+      formula: `নিয়ম: শুধু স্পেস থাকা লাইনও খালি ধরা হয় এবং প্রতিটি লাইনের শেষের বাড়তি স্পেস মুছে যায়। প্রতিটি ফাঁকা লাইনে একটি করে অক্ষর যোগ হয়, আর তা ইনস্টাগ্রামের ২,২০০ অক্ষরের ক্যাপশন সীমায় গোনা হয়। ক্যাপশনের একদম শুরু ও শেষের ফাঁকা লাইন ছেঁটে ফেলা হয়, আর সীমা পেরিয়ে গেলে সতর্ক করা হয়।`,
       example: `উদাহরণ: তিনটি অনুচ্ছেদের মাঝে দুটি খালি লাইন থাকলে দুটি অদৃশ্য অক্ষর বসে। ফলে মোট অক্ষরসংখ্যা আগের লেখার চেয়ে ২ বেড়ে যায়, আর ফলাফলে কয়টি ফাঁকা লাইন ভরা হলো তা জানানো হয়।`,
       faq: [
         { q: `অদৃশ্য অক্ষরটি দেখা যাবে?`, a: `না, Braille blank দেখতে ফাঁকা জায়গার মতোই লাগে। চাইলে বিন্দু বেছে নিতে পারেন।` },
@@ -20160,7 +20160,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Press Add line breaks.`,
         `Copy the result and paste it into Instagram.`,
       ],
-      formula: `Rule: a line holding only spaces also counts as blank, and trailing spaces are trimmed from every line. One character is added per blank line, and it counts towards Instagram's 2,200-character caption limit.`,
+      formula: `Rule: a line holding only spaces also counts as blank, and trailing spaces are trimmed from every line. One character is added per blank line, and it counts towards Instagram's 2,200-character caption limit. Blank lines at the very start and end of the caption are trimmed away, and you are warned if the result passes the limit.`,
       example: `Example: three paragraphs separated by two empty lines get two invisible characters. The count rises by 2, and the result reports the filled lines.`,
       faq: [
         { q: `Will the invisible character show?`, a: `No, the Braille blank looks like empty space. Choose the dot if you prefer a visible mark.` },
@@ -20256,7 +20256,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `দরকার হলে term ও content যোগ করুন।`,
         `ট্যাগ করা লিংক বানান চাপুন এবং লিংকটি কপি করুন।`,
       ],
-      formula: `নিয়ম: আগের utm ট্যাগ থাকলে তা বদলে যায়, কিন্তু পাতার নিজের প্যারামিটার ও #অংশ থেকে যায়। শুরুতে মানগুলো ছোট হাতের অক্ষরে বদলে স্পেস ও হাইফেনের জায়গায় আন্ডারস্কোর বসে, যাতে রিপোর্টে একই নাম দুইভাবে না আসে।`,
+      formula: `নিয়ম: আগের utm ট্যাগ থাকলে তা বদলে যায়, কিন্তু পাতার নিজের প্যারামিটার ও #অংশ থেকে যায়। শুরুতে মানগুলো ছোট হাতের অক্ষরে বদলে স্পেস ও হাইফেনের জায়গায় আন্ডারস্কোর বসে, যাতে রিপোর্টে একই নাম দুইভাবে না আসে। আগের utm ট্যাগ বড় হাতের অক্ষরে লেখা থাকলেও (UTM_SOURCE) তা বদলে যায়, আর ঠিকানায় ব্যবহারকারীর নাম-পাসওয়ার্ড থাকলে ট্যাগ করা লিংকে তা রাখা হয় না।`,
       example: `উদাহরণ: example.com/offer?id=42 ঠিকানায় source Newsletter, medium Email ও campaign Summer Sale দিলে লিংক হয় https://example.com/offer?id=42&utm_source=newsletter&utm_medium=email&utm_campaign=summer_sale। id=42 আগের মতোই থাকে।`,
       faq: [
         { q: `কোন ঘরগুলো অবশ্যই লাগবে?`, a: `ঠিকানা ও source লাগবেই। বাকি ঘর খালি রাখলে সেই ট্যাগ যোগ হয় না।` },
@@ -20274,7 +20274,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Add term and content if you need them.`,
         `Press Build tagged link and copy the link.`,
       ],
-      formula: `Rule: existing utm tags are replaced, while the page's own parameters and #section stay in place. By default values are lowercased and spaces or hyphens become underscores, so one name does not appear two ways in reports.`,
+      formula: `Rule: existing utm tags are replaced, while the page's own parameters and #section stay in place. By default values are lowercased and spaces or hyphens become underscores, so one name does not appear two ways in reports. An existing utm tag written in capitals (UTM_SOURCE) is replaced too, and any username or password embedded in the address is removed from the tagged link.`,
       example: `Example: for example.com/offer?id=42 with source Newsletter, medium Email and campaign Summer Sale, the link becomes https://example.com/offer?id=42&utm_source=newsletter&utm_medium=email&utm_campaign=summer_sale. The id=42 stays as it was.`,
       faq: [
         { q: `Which fields are required?`, a: `The address and source are required. Leave other fields empty and that tag is not added.` },

@@ -7,7 +7,9 @@
 // link opened one, as in many Wikipedia addresses. Bare domains such
 // as example.com are NOT found — a link needs its scheme or www.,
 // which avoids mistaking file names and abbreviations for links.
-// Nothing is visited or opened; the text is only read.
+// Nothing is visited or opened; the text is only read. A Bangla
+// danda or curly closing quote after a link is trimmed like a
+// full stop, and deduping ignores scheme/host letter case.
 
 export type ExtractSort = 'none' | 'az' | 'za';
 
@@ -39,7 +41,7 @@ export function trimUrlTail(url: string): string {
   for (;;) {
     const last = out[out.length - 1];
     if (last === undefined) return out;
-    if ('.,;:!?*'.includes(last)) {
+    if ('.,;:!?*|\u0964\u0965\u2026\u00bb\u201d\u2019\u203a'.includes(last)) {
       out = out.slice(0, -1);
       continue;
     }
@@ -85,11 +87,23 @@ export function extractUrls(text: string, options?: ExtractUrlsOptions): Extract
     const seen = new Set<string>();
     const unique: string[] = [];
     for (const item of items) {
-      if (seen.has(item)) {
+      // Scheme and host are case-insensitive, the path is not:
+      // HTTPS://Example.COM/Path duplicates https://example.com/Path
+      // but not https://example.com/path.
+      const key = item.replace(
+        /^((?:https?|ftp):\/\/|www\.)([^/?#]*)/i,
+        (_m, scheme: string, host: string) => {
+          const at = host.lastIndexOf('@');
+          const user = at >= 0 ? host.slice(0, at + 1) : '';
+          const rest = at >= 0 ? host.slice(at + 1) : host;
+          return scheme.toLowerCase() + user + rest.toLowerCase();
+        },
+      );
+      if (seen.has(key)) {
         duplicatesRemoved += 1;
         continue;
       }
-      seen.add(item);
+      seen.add(key);
       unique.push(item);
     }
     items = unique;
