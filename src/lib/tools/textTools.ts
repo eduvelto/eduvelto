@@ -32,6 +32,20 @@ const ZALGO_DOWN = ['\u0316', '\u0317', '\u0318', '\u0319', '\u031c', '\u031d', 
 
 export type ZalgoIntensity = 'light' | 'medium' | 'heavy';
 
+function graphemeClusters(text: string): string[] {
+  try {
+    const Segmenter = (Intl as unknown as {
+      Segmenter?: new (locale: string, opts: { granularity: string }) => {
+        segment(s: string): Iterable<{ segment: string }>;
+      };
+    }).Segmenter;
+    if (!Segmenter) return [...text];
+    return [...new Segmenter('bn', { granularity: 'grapheme' }).segment(text)].map((s) => s.segment);
+  } catch {
+    return [...text];
+  }
+}
+
 const ZALGO_COUNTS: Record<ZalgoIntensity, { up: number; mid: number; down: number }> = {
   light: { up: 1, mid: 0, down: 1 },
   medium: { up: 2, mid: 1, down: 2 },
@@ -44,9 +58,11 @@ export function zalgoText(text: string, intensity: ZalgoIntensity = 'medium'): s
   const counts = ZALGO_COUNTS[intensity] ?? ZALGO_COUNTS.medium;
   let out = '';
   let idx = 0;
-  for (const ch of text) {
+  // Grapheme clusters: marks must not split a base letter from its
+  // vowel sign / combining marks (e.g. Bangla কি, é as e + accent).
+  for (const ch of graphemeClusters(text)) {
     out += ch;
-    if (ch === ' ') continue;
+    if (/^\s+$/.test(ch)) continue;
     for (let k = 0; k < counts.up; k++) out += ZALGO_UP[(idx * 7 + k * 3) % ZALGO_UP.length];
     for (let k = 0; k < counts.mid; k++) out += ZALGO_MID[(idx * 5 + k * 2) % ZALGO_MID.length];
     for (let k = 0; k < counts.down; k++) out += ZALGO_DOWN[(idx * 11 + k * 5) % ZALGO_DOWN.length];
@@ -61,10 +77,11 @@ export function zalgoText(text: string, intensity: ZalgoIntensity = 'medium'): s
 
 const SMALL_MAP: Record<string, string> = {
   a: 'ᵃ', b: 'ᵇ', c: 'ᶜ', d: 'ᵈ', e: 'ᵉ', f: 'ᶠ', g: 'ᵍ', h: 'ʰ', i: 'ⁱ', j: 'ʲ', k: 'ᵏ', l: 'ˡ', m: 'ᵐ',
-  n: 'ⁿ', o: 'ᵒ', p: 'ᵖ', q: 'ᑫ', r: 'ʳ', s: 'ˢ', t: 'ᵗ', u: 'ᵘ', v: 'ᵛ', w: 'ʷ', x: 'ˣ', y: 'ʸ', z: 'ᶻ',
+  n: 'ⁿ', o: 'ᵒ', p: 'ᵖ', r: 'ʳ', s: 'ˢ', t: 'ᵗ', u: 'ᵘ', v: 'ᵛ', w: 'ʷ', x: 'ˣ', y: 'ʸ', z: 'ᶻ',
   A: 'ᴬ', B: 'ᴮ', C: 'ᶜ', D: 'ᴰ', E: 'ᴱ', F: 'ᶠ', G: 'ᴳ', H: 'ᴴ', I: 'ᴵ', J: 'ᴶ', K: 'ᴷ', L: 'ᴸ', M: 'ᴹ',
-  N: 'ᴺ', O: 'ᴼ', P: 'ᴾ', Q: 'ᵠ', R: 'ᴿ', S: 'ˢ', T: 'ᵀ', U: 'ᵁ', V: 'ⱽ', W: 'ᵂ', X: 'ˣ', Y: 'ʸ', Z: 'ᶻ',
+  N: 'ᴺ', O: 'ᴼ', P: 'ᴾ', R: 'ᴿ', S: 'ˢ', T: 'ᵀ', U: 'ᵁ', V: 'ⱽ', W: 'ᵂ', X: 'ˣ', Y: 'ʸ', Z: 'ᶻ',
   '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+  '০': '⁰', '১': '¹', '২': '²', '৩': '³', '৪': '⁴', '৫': '⁵', '৬': '⁶', '৭': '⁷', '৮': '⁸', '৯': '⁹',
   '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾',
 };
 
@@ -301,7 +318,7 @@ export const ASCII_ART_COVERED = 'A–Z, 0–9, space and . , ! ? : ; \' - + = /
 
 export function asciiArt(text: string): string {
   if (text === '') return '';
-  const upper = text.toUpperCase();
+  const upper = text.toUpperCase().replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
   const glyphs = [...upper].map((ch) => ASCII_FONT[ch] ?? ASCII_FONT[' ']);
   const rows: string[] = [];
   for (let r = 0; r < 5; r++) {
@@ -334,7 +351,7 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = [
 
 export function searchEmojis(query: string): string[] {
   const q = query.trim().toLowerCase();
-  const all = EMOJI_CATEGORIES.flatMap((c) => c.emojis);
+  const all = [...new Set(EMOJI_CATEGORIES.flatMap((c) => c.emojis))];
   if (q === '') return all;
   const byName: Record<string, string[]> = {
     love: ['❤️', '😍', '😘', '🥰', '💕', '💖', '💗', '💓', '💞', '😻'],
@@ -347,8 +364,31 @@ export function searchEmojis(query: string): string[] {
     star: ['⭐', '🌟', '✨', '💫'],
     bangladesh: ['🇧🇩'],
     flag: ['🇧🇩', '🇮🇳', '🇵🇰', '🇬🇧', '🇺🇸', '🇸🇦', '🇦🇪', '🇲🇾'],
+    heart: ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '💔', '💕'],
+    smile: ['😀', '😃', '😄', '😁', '😊', '🙂', '😉'],
+    angry: ['😡', '😤', '🤯'],
+    party: ['🥳', '🎉', '🎊', '🎈', '🎂'],
+    money: ['💰', '💎', '👑'],
+    music: ['🎵', '🎸', '🎤', '🎧'],
+    book: ['📚', '📖', '🎓', '✏️'],
+    sun: ['🌞', '☀️', '🌻'],
+    moon: ['🌙', '⭐', '🌟', '🌌'],
+    rain: ['🌧️', '☁️', '🌈', '💧'],
+    flower: ['🌹', '🌻', '🌸', '🍀', '🌴'],
+    car: ['🚗', '🚲', '✈️', '🚀'],
+    sport: ['⚽', '🏏', '🏸', '🎾', '🏀'],
+    hand: ['👋', '👍', '👏', '🙏', '💪', '🙌'],
+    pray: ['🙏', '🤲', '☪️'],
+    eid: ['🌙', '☪️', '🕌', '🎉'],
+    thanks: ['🙏', '❤️', '😊'],
+    ok: ['👍', '✅', '👌'],
+    check: ['✅', '✔️'],
+    cross: ['❌', '🚫'],
   };
-  const hits = byName[q] ?? [];
+  // Exact keyword first; otherwise partial keyword match (lov -> love).
+  const hits = byName[q] ?? Object.entries(byName)
+    .filter(([k]) => k.startsWith(q) || q.startsWith(k))
+    .flatMap(([, v]) => v);
   const named = hits.length > 0 ? hits : all.filter((e) => e === q);
   return [...new Set([...named, ...all.filter((e) => e.includes(q))])];
 }

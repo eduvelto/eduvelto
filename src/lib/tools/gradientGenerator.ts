@@ -20,13 +20,15 @@ export const GRADIENT_PRESETS: GradientPreset[] = [
 ];
 
 /** Only plain CSS colours may be interpolated into generated CSS. */
+const NAMED_COLORS = new Set(('black silver gray grey white maroon red purple fuchsia green lime olive yellow navy blue teal aqua orange pink brown gold coral crimson indigo ivory khaki lavender magenta salmon skyblue slategray tomato turquoise violet transparent currentcolor rebeccapurple darkgreen darkblue darkred lightblue lightgreen lightgray lightgrey hotpink deeppink royalblue seagreen forestgreen steelblue chocolate firebrick goldenrod mediumblue midnightblue orchid peru plum sienna tan thistle wheat').split(' '));
+
 function safeColor(color: string): string {
   const c = color.trim();
   if (
-    /^#[0-9a-fA-F]{3,8}$/.test(c) ||
-    /^[a-zA-Z]+$/.test(c) ||
+    /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c) ||
+    NAMED_COLORS.has(c.toLowerCase()) ||
     /^(rgb|rgba|hsl|hsla)\([0-9.,%\s/]+\)$/.test(c) ||
-    /^var\(--[a-zA-Z0-9-]+(,\s*#[0-9a-fA-F]{3,8})?\)$/.test(c)
+    /^var\(--[a-zA-Z0-9-]+(,\s*#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8}))?\)$/.test(c)
   ) {
     return c;
   }

@@ -10,6 +10,11 @@ describe('gradientGenerator', () => {
     expect(buildGradientCss({ type: 'radial', stops: [{ color: '#fff', position: 0 }] })).toContain('radial-gradient');
     expect(buildBoxShadowCss({ x: 0, y: 4, blur: 12, spread: 0, color: '#00000033' })).toBe('box-shadow: 0px 4px 12px 0px #00000033;');
   });
+  it('rejects invalid hex lengths and unknown colour names', () => {
+    expect(() => buildGradientCss({ stops: [{ color: '#12345', position: 0 }, { color: '#000', position: 100 }] })).toThrow();
+    expect(() => buildGradientCss({ stops: [{ color: 'banana', position: 0 }, { color: '#000', position: 100 }] })).toThrow();
+    expect(buildGradientCss({ stops: [{ color: 'teal', position: 0 }, { color: '#0d9488', position: 100 }] })).toContain('teal 0%');
+  });
   it('ships presets', () => {
     expect(GRADIENT_PRESETS.length).toBeGreaterThan(3);
   });

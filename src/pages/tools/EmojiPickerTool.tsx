@@ -1,7 +1,6 @@
 // Eduvelto — Emoji Picker tool UI (Text batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure data lives in src/lib/tools/textTools.ts (real Unicode emoji).
-// All processing is 100% in-browser; nothing is uploaded.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, shortInputStyle, labelStyle, cardStyle, noteStyle, activeButtonStyle, buttonStyle } from './toolUi';
@@ -15,7 +14,7 @@ export function EmojiPickerTool() {
   const [copied, setCopied] = useState('');
   const shown = useMemo(() => {
     if (query.trim() !== '') return searchEmojis(query);
-    if (category === 'all') return EMOJI_CATEGORIES.flatMap((c) => c.emojis);
+    if (category === 'all') return [...new Set(EMOJI_CATEGORIES.flatMap((c) => c.emojis))];
     return EMOJI_CATEGORIES.find((c) => c.id === category)?.emojis ?? [];
   }, [query, category]);
   const copy = async (text: string) => {
@@ -30,13 +29,13 @@ export function EmojiPickerTool() {
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="ইমোজি পিকার" titleEn="Emoji Picker" descBn="ক্যাটাগরি বা খোঁজ দিয়ে ইমোজি বেছে কপি করুন — আসল ইউনিকোড ইমোজি।" descEn="Browse emojis by category or search and copy them — real Unicode emoji." />
       <div>
-        <label style={labelStyle} htmlFor="emoji-search">{t({ bn: 'খুঁজুন (যেমন: love, cat, food)', en: 'Search (e.g. love, cat, food)' })}</label>
+        <label style={labelStyle} htmlFor="emoji-search">{t({ bn: 'খুঁজুন (যেমন: love, cat, heart, eid)', en: 'Search (e.g. love, cat, heart, eid)' })}</label>
         <input id="emoji-search" style={shortInputStyle} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="love" />
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-        <button type="button" style={category === 'all' && query === '' ? activeButtonStyle : buttonStyle} onClick={() => { setCategory('all'); setQuery(''); }}>{t({ bn: 'সব', en: 'All' })}</button>
+        <button type="button" aria-pressed={category === 'all' && query === ''} style={category === 'all' && query === '' ? activeButtonStyle : buttonStyle} onClick={() => { setCategory('all'); setQuery(''); }}>{t({ bn: 'সব', en: 'All' })}</button>
         {EMOJI_CATEGORIES.map((c) => (
-          <button key={c.id} type="button" style={category === c.id && query === '' ? activeButtonStyle : buttonStyle} onClick={() => { setCategory(c.id); setQuery(''); }}>
+          <button key={c.id} type="button" aria-pressed={category === c.id && query === ''} style={category === c.id && query === '' ? activeButtonStyle : buttonStyle} onClick={() => { setCategory(c.id); setQuery(''); }}>
             {t({ bn: c.nameBn, en: c.nameEn })}
           </button>
         ))}

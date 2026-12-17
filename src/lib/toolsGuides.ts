@@ -1359,7 +1359,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: আকাশের নীল অংশে চাপ দিলে HEX #3B82F6, RGB (59, 130, 246) ও HSL (217, 91%, 60%) দেখাতে পারে। একই কোড ডিজাইনে ব্যবহার করলে একই রং পাওয়া যায়।`,
       faq: [
         { q: `HEX আর RGB-এর পার্থক্য কী?`, a: `দুটি একই রঙের দুই লেখা। HEX সংক্ষিপ্ত (যেমন #3B82F6), RGB তিনটি সংখ্যায় লেখা (যেমন 59, 130, 246)।` },
-        { q: `চাপ দেওয়া জায়গা ভুল হলে কী হবে?`, a: `পাশের পিক্সেলের রং দেখাবে। জুম করে ঠিক জায়গায় চাপ দিন।` },
+        { q: `চাপ দেওয়া জায়গা ভুল হলে কী হবে?`, a: `পাশের পিক্সেলের রং দেখাবে। ঠিক জায়গায় আবার চাপ দিন; আগের বাছা রংগুলো নিচে থেকে যায়।` },
         { q: `ছবির গড় রং কি জানা যাবে?`, a: `না, এই টুল একটি পিক্সেলের রং দেখায়। গড় রং জানতে ছবি সম্পাদনার অ্যাপ ব্যবহার করুন।` },
         ],
     },
@@ -1376,7 +1376,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: tapping a blue sky may show HEX #3B82F6, RGB (59, 130, 246) and HSL (217, 91%, 60%). Using the same code in a design gives the same colour.`,
       faq: [
         { q: `What is the difference between HEX and RGB?`, a: `They are two writings of the same colour. HEX is short (like #3B82F6); RGB is three numbers (like 59, 130, 246).` },
-        { q: `What if I tap the wrong spot?`, a: `It shows the colour of the neighbouring pixel. Zoom in and tap the exact spot.` },
+        { q: `What if I tap the wrong spot?`, a: `It shows the colour of the neighbouring pixel. Tap the exact spot again; your earlier picks stay listed below.` },
         { q: `Can I get the image's average colour?`, a: `No, this tool shows one pixel's colour. Use a photo editor for an average colour.` },
         ],
     },
@@ -3204,7 +3204,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `প্রিভিউতে গ্রেডিয়েন্ট দেখুন।`,
         `CSS কোড কপি করুন।`,
       ],
-      formula: `নিয়ম: সরলরেখা গ্রেডিয়েন্টে কোণ ডিগ্রিতে মাপা হয় (যেমন ১৩৫°)। প্রিসেট — বন সবুজ, সূর্যাস্ত, সমুদ্র, গোলাপি, সোনালি। প্রতিটি রং একটি অবস্থানে (০–১০০%) বসে।`,
+      formula: `নিয়ম: সরলরেখা গ্রেডিয়েন্টে কোণ ডিগ্রিতে মাপা হয় (যেমন ১৩৫°)। প্রিসেট — বন সবুজ, সূর্যাস্ত, সমুদ্র, গোলাপি, সোনালি, মেঘ। প্রতিটি রং একটি অবস্থানে (০–১০০%) বসে।`,
       example: `উদাহরণ: সূর্যাস্ত প্রিসেট — linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)। এই কোড ওয়েবসাইটের CSS-এ বসালে একই গ্রেডিয়েন্ট দেখায়।`,
       faq: [
         { q: `গ্রেডিয়েন্ট কোথায় ব্যবহার করব?`, a: `ওয়েবসাইটের CSS-এ background হিসেবে বসান। বোতাম, শিরোনাম বা পটভূমিতে চলে।` },
@@ -3221,7 +3221,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the gradient in the preview.`,
         `Copy the CSS code.`,
       ],
-      formula: `Rule: a linear gradient's angle is measured in degrees (for example 135°). Presets — Forest, Sunset, Ocean, Rose, Amber. Each colour sits at a position (0–100%).`,
+      formula: `Rule: a linear gradient's angle is measured in degrees (for example 135°). Presets — Forest, Sunset, Ocean, Rose, Amber, Cloud. Each colour sits at a position (0–100%).`,
       example: `Example: the Sunset preset — linear-gradient(135deg, #f59e0b 0%, #ef4444 100%). Putting this code in a website's CSS shows the same gradient.`,
       faq: [
         { q: `Where do I use the gradient?`, a: `Put it in a website's CSS as a background. It works on buttons, headings or backgrounds.` },
@@ -3417,36 +3417,36 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'html-table-generator': {
     bn: {
       title: `এইচটিএমএল টেবিল জেনারেটর`,
-      intro: `এই টুল দিয়ে টেবিলের তথ্য লিখে HTML টেবিলের কোড বানানো যায়। সারি ও কলাম যোগ করে, শিরোনাম লিখে — তৈরি কোড ওয়েবসাইটে বসানো যায়।`,
+      intro: `এই টুল দিয়ে সারি ও কলামের সংখ্যা আর কলামের নাম দিয়ে HTML টেবিলের কোড বানানো যায়। ঘরগুলোতে নমুনা লেখা থাকে — কোডটি ওয়েবসাইটে বসিয়ে নমুনা লেখার জায়গায় নিজের তথ্য লিখতে হয়।`,
       howTo: [
         `সারি ও কলামের সংখ্যা লিখুন।`,
-        `প্রতিটি ঘরে তথ্য লিখুন।`,
-        `প্রথম সারিকে শিরোনাম করতে চাইলে সেই অপশন চালু করুন।`,
+        `কলামের নাম কমা দিয়ে লিখুন, চাইলে টেবিলের শিরোনামও দিন।`,
+        `বর্ডার ও এক লাইন পর পর রং চাইলে সেই অপশন চালু করুন।`,
         `HTML কোড কপি করে ওয়েবসাইটে বসান।`,
       ],
-      formula: `নিয়ম: টেবিল <table> দিয়ে শুরু, <tr> প্রতিটি সারি, <th> শিরোনামের ঘর, <td> সাধারণ ঘর। খালি ঘর থাকলে সেই ঘর ফাঁকা থাকে।`,
-      example: `উদাহরণ: ২ সারি × ২ কলামের টেবিল — <table><tr><th>নাম</th><th>নম্বর</th></tr><tr><td>রহিম</td><td>৮৫</td></tr></table>।`,
+      formula: `নিয়ম: টেবিল <table> দিয়ে শুরু, <tr> প্রতিটি সারি, <th> শিরোনামের ঘর, <td> সাধারণ ঘর। প্রথম সারি সবসময় শিরোনাম (thead) হয়; সারির সংখ্যা হলো তথ্যের সারি। কলামের নাম কমা দিয়ে দিলে সেগুলো শিরোনামে বসে, না দিলে Column 1, Column 2 এভাবে বসে।`,
+      example: `উদাহরণ: তথ্যের ২ সারি × ২ কলাম, কলামের নাম Name, Age দিলে শিরোনামে Name ও Age বসবে আর ঘরগুলোতে Row 1, Col 1-এর মতো নমুনা লেখা থাকবে — সেখানে নিজের তথ্য বসান।`,
       faq: [
         { q: `টেবিলে কি ছবি বসানো যাবে?`, a: `না, এই টুল শুধু লেখার টেবিল বানায়। ছবি বসাতে HTML কোডে নিজে <img> যোগ করুন।` },
-        { q: `শিরোনাম সারি কী?`, a: `প্রথম সারি মোটা অক্ষরে দেখায় — যেমন "নাম" ও "নম্বর"।` },
+        { q: `শিরোনাম সারি কী?`, a: `প্রথম সারি মোটা অক্ষরে দেখায় — যেমন "Name" ও "Age"। এটি সবসময় থাকে; কলামের নামের ঘরে কমা দিয়ে নামগুলো লিখুন।` },
         { q: `কোড কোথায় বসাব?`, a: `ওয়েবসাইটের HTML ফাইলে যেখানে টেবিল দেখাতে চান সেখানে বসান।` },
         { q: `টেবিলের ঘরে লম্বা লেখা লিখলে কী হবে?`, a: `লম্বা লেখা ঘরের ভেতরেই ভেঙে পরের লাইনে যাবে, টেবিলের গঠন ভাঙবে না। তবে কলাম খুব সরু হলে লেখা অনেক লাইনে ছড়িয়ে পড়তে পারে, তাই আগে দেখে নিন।` },
         ],
     },
     en: {
       title: `HTML Table Generator`,
-      intro: `This tool turns table data into HTML table code. Add rows and columns, type the headings, and paste the finished code into a website.`,
+      intro: `This tool builds HTML table code from a row and column count plus column names. The cells hold sample text — paste the code into a website and replace the sample text with your own data.`,
       howTo: [
         `Enter the number of rows and columns.`,
-        `Type the data in each cell.`,
-        `Turn on the header option if the first row is a heading.`,
+        `Type the column names separated by commas, and a caption if you want one.`,
+        `Turn on borders or striped rows if you want them.`,
         `Copy the HTML code and paste it into your website.`,
       ],
-      formula: `Rule: a table starts with <table>; <tr> is each row, <th> is a heading cell, <td> is an ordinary cell. An empty cell stays empty.`,
-      example: `Example: a 2-row × 2-column table — <table><tr><th>Name</th><th>Marks</th></tr><tr><td>Rahim</td><td>85</td></tr></table>.`,
+      formula: `Rule: a table starts with <table>; <tr> is each row, <th> is a heading cell, <td> is an ordinary cell. The first row is always the header (thead); the row count is the number of data rows. Column names given comma-separated become the headings, otherwise Column 1, Column 2 and so on are used.`,
+      example: `Example: 2 data rows × 2 columns with column names Name, Age puts Name and Age in the header and sample text like Row 1, Col 1 in the cells — replace that with your own data.`,
       faq: [
         { q: `Can I put a picture in the table?`, a: `No, this tool makes text-only tables. Add an <img> tag to the code yourself for a picture.` },
-        { q: `What is a header row?`, a: `The first row shown in bold — like "Name" and "Marks".` },
+        { q: `What is a header row?`, a: `The first row shown in bold — like "Name" and "Age". It is always there; type the names comma-separated in the column-names box.` },
         { q: `Where do I put the code?`, a: `In the website's HTML file, where you want the table to appear.` },
         { q: `What happens with long text in a table cell?`, a: `Long text wraps onto the next line inside its cell without breaking the table structure. A very narrow column can spread the text over many lines, so check it first.` },
         ],
@@ -7290,7 +7290,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `তৈরি হওয়া জালগো লেখাটি দেখুন।`,
         `কপি বোতাম চেপে লেখাটি নিয়ে যান।`,
       ],
-      formula: `নিয়ম: প্রতিটি অক্ষরে চিহ্ন যোগ হয় — হালকায় উপরে ১টি ও নিচে ১টি, মাঝারিতে উপরে ২টি, মাঝে ১টি ও নিচে ২টি, ভারীতে উপরে ৪টি, মাঝে ২টি ও নিচে ৪টি। ফাঁকা জায়গায় চিহ্ন বসে না।`,
+      formula: `নিয়ম: প্রতিটি অক্ষরে চিহ্ন যোগ হয় — হালকায় উপরে ১টি ও নিচে ১টি, মাঝারিতে উপরে ২টি, মাঝে ১টি ও নিচে ২টি, ভারীতে উপরে ৪টি, মাঝে ২টি ও নিচে ৪টি। ফাঁকা জায়গা ও নতুন লাইনে চিহ্ন বসে না।`,
       example: `উদাহরণ: হালকা মাত্রায় "Hi" লিখলে H ও i অক্ষরের উপরে একটি ও নিচে একটি করে চিহ্ন বসবে। ভারী মাত্রায় একই লেখায় অনেক বেশি চিহ্ন বসে, তাই দেখতে আরও এলোমেলো লাগবে।`,
       faq: [
         { q: `জালগো লেখা কি সব জায়গায় দেখা যায়?`, a: `বেশিরভাগ জায়গায় দেখা যায়, তবে কিছু অ্যাপে উপরের চিহ্ন কেটে যেতে পারে।` },
@@ -7308,7 +7308,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Look at the Zalgo text that appears.`,
         `Press copy and take the text with you.`,
       ],
-      formula: `Rule: marks are added to every letter — light adds 1 above and 1 below, medium adds 2 above, 1 in the middle and 2 below, heavy adds 4 above, 2 in the middle and 4 below. Spaces get no marks.`,
+      formula: `Rule: marks are added to every letter — light adds 1 above and 1 below, medium adds 2 above, 1 in the middle and 2 below, heavy adds 4 above, 2 in the middle and 4 below. Spaces and line breaks get no marks.`,
       example: `Example: at the light level, "Hi" gets one mark above and one below each of H and i. At the heavy level the same text gets far more marks, so it looks much more scrambled.`,
       faq: [
         { q: `Does Zalgo text show everywhere?`, a: `It shows in most places, though some apps may trim the marks above letters.` },
@@ -7321,7 +7321,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
 'small-text-generator': {
     bn: {
       title: `ছোট লেখা জেনারেটর`,
-      intro: `এই টুলটি সাধারণ লেখাকে ছোট সুপারস্ক্রিপ্ট অক্ষরে বদলে দেয়, যেমন Hi লিখলে ᴴⁱ হয়। ইংরেজি ছোট ও বড় হাতের অক্ষর, সংখ্যা এবং +, -, =, ( ও ) চিহ্ন বদলে যায়। বাংলা অক্ষর বা অন্য চিহ্ন যেমন আছে তেমনই থাকে।`,
+      intro: `এই টুলটি সাধারণ লেখাকে ছোট সুপারস্ক্রিপ্ট অক্ষরে বদলে দেয়, যেমন Hi লিখলে ᴴⁱ হয়। q/Q ছাড়া ইংরেজি ছোট ও বড় হাতের অক্ষর, সংখ্যা (বাংলা সংখ্যাও) এবং +, -, =, ( ও ) চিহ্ন বদলে যায়; q/Q-এর ছোট রূপ নেই বলে সেগুলো যেমন আছে তেমনই থাকে। বাংলা অক্ষর বা অন্য চিহ্ন যেমন আছে তেমনই থাকে।`,
       howTo: [
         `উপরের ঘরে আপনার লেখাটি লিখুন।`,
         `সঙ্গে সঙ্গে নিচে ছোট লেখাটি তৈরি হবে।`,
@@ -7339,7 +7339,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Small Text Generator`,
-      intro: `This tool turns normal text into small superscript letters, so Hi becomes ᴴⁱ. English upper- and lower-case letters, digits, and the +, -, =, ( and ) signs all change. Bangla letters and other signs stay as they are.`,
+      intro: `This tool turns normal text into small superscript letters, so Hi becomes ᴴⁱ. English upper- and lower-case letters except q/Q, digits (Bangla digits too), and the +, -, =, ( and ) signs all change; q/Q have no small form, so they stay as they are. Bangla letters and other signs stay as they are.`,
       howTo: [
         `Type your text in the box.`,
         `The small text appears below at once.`,
@@ -7572,7 +7572,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Look at the whole picture.`,
         `Press copy and take the art with you.`,
       ],
-      formula: `Rule: pictures exist for A–Z, 0–9, space and . , ! ? : ; ' - + = / ( ) & %; any other character gives a blank 5-wide block. Every letter is 5 rows high.`,
+      formula: `Rule: pictures exist for A–Z, 0–9 (Bangla digits ০–৯ too), space and . , ! ? : ; ' - + = / ( ) & %; any other character gives a blank 5-wide block. Every letter is 5 rows high.`,
       example: `Example: typing "HI" shows the letters H and I drawn large in # side by side across 5 rows. Short words look best.`,
       faq: [
         { q: `Does Bangla text become art?`, a: `No, there are no pictures for Bangla letters, so a blank block appears there.` },
@@ -7585,17 +7585,17 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
 'emoji-picker': {
     bn: {
       title: `ইমোজি পিকার`,
-      intro: `এই পিকারে ৮টি বিভাগে মোট ২৪০টি ইমোজি আছে — মুখের ভাব, মানুষ, প্রাণী, খাবার, খেলা, প্রকৃতি, জিনিসপত্র ও চিহ্ন। বিভাগ বেছে বা নাম লিখে খুঁজে পছন্দের ইমোজি এক চাপে কপি করা যায়।`,
+      intro: `এই পিকারে বিভাগ অনুযায়ী ইমোজি সাজানো আছে — মুখের ভাব, মানুষ, প্রাণী, খাবার, খেলা, প্রকৃতি, জিনিসপত্র ও চিহ্ন। বিভাগ বেছে বা নাম লিখে খুঁজে পছন্দের ইমোজি এক চাপে কপি করা যায়।`,
       howTo: [
         `একটি বিভাগ বেছে নিন, যেমন প্রাণী বা খাবার।`,
         `অথবা খোঁজার ঘরে শব্দ লিখুন, যেমন love বা cat।`,
         `পছন্দের ইমোজিতে চাপ দিন।`,
         `কপি করা ইমোজি মেসেজ বা লেখায় পেস্ট করুন।`,
       ],
-      formula: `নিয়ম: ৮টি বিভাগে প্রতিটিতে ৩০টি করে মোট ২৪০টি ইমোজি আছে। খোঁজার ঘরে love, happy, sad, cat, dog, food, fire, star, bangladesh বা flag লিখলে মিলে যাওয়া ইমোজি দেখায়।`,
+      formula: `নিয়ম: খোঁজার ঘরে love, happy, sad, cat, dog, food, fire, star, heart, eid, bangladesh বা flag-এর মতো ইংরেজি শব্দ লিখলে মিলে যাওয়া ইমোজি দেখায়; শব্দের শুরুটা লিখলেও (যেমন lov) মিল খুঁজে পাওয়া যায়।`,
       example: `উদাহরণ: খোঁজার ঘরে cat লিখলে বিড়ালের ইমোজিগুলো দেখাবে, আর love লিখলে হৃদয় ও ভালোবাসার ইমোজিগুলো আসবে। bangladesh লিখলে বাংলাদেশের পতাকা পাবেন।`,
       faq: [
-        { q: `মোট কতগুলো ইমোজি আছে?`, a: `৮টি বিভাগে ৩০টি করে মোট ২৪০টি ইমোজি আছে।` },
+        { q: `কোন কোন বিভাগ আছে?`, a: `মুখের ভাব, মানুষ, প্রাণী, খাবার, খেলা, প্রকৃতি, জিনিসপত্র ও চিহ্ন — বিভাগের বোতাম চেপে দেখুন।` },
         { q: `খোঁজার ঘরে কী লিখব?`, a: `ইংরেজিতে love, happy, cat বা food-এর মতো শব্দ লিখুন।` },
         { q: `বাংলাদেশের পতাকা কি আছে?`, a: `হ্যাঁ, bangladesh বা flag লিখে খুঁজলে পতাকাটি পাবেন।` },
         { q: `ইমোজি চাপ দিলে কী হয়?`, a: `ইমোজিটি কপি হয়, তারপর যেকোনো লেখায় পেস্ট করা যায়।` },
@@ -7603,17 +7603,17 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Emoji Picker`,
-      intro: `This picker holds 240 emojis in 8 groups — smileys, people, animals, food, activities, nature, objects and symbols. Pick a group or search by name, then tap an emoji to copy it in one tap.`,
+      intro: `This picker arranges emojis by group — smileys, people, animals, food, activities, nature, objects and symbols. Pick a group or search by name, then tap an emoji to copy it in one tap.`,
       howTo: [
         `Pick a group, such as animals or food.`,
         `Or type a word in the search box, such as love or cat.`,
         `Tap the emoji you like.`,
         `Paste the copied emoji into a message or text.`,
       ],
-      formula: `Rule: there are 8 groups of 30 emojis, 240 in all. Searching for love, happy, sad, cat, dog, food, fire, star, bangladesh or flag shows the matching emojis.`,
+      formula: `Rule: searching for an English word such as love, happy, sad, cat, dog, food, fire, star, heart, eid, bangladesh or flag shows the matching emojis; typing just the start of a word (such as lov) also finds matches.`,
       example: `Example: searching for cat shows cat emojis, and love shows hearts and love emojis. Searching bangladesh gives the flag of Bangladesh.`,
       faq: [
-        { q: `How many emojis are there?`, a: `There are 240 emojis in 8 groups, 30 in each group.` },
+        { q: `What groups are there?`, a: `Smileys, people, animals, food, activities, nature, objects and symbols — tap a group button to browse.` },
         { q: `What should I type to search?`, a: `Type an English word such as love, happy, cat or food.` },
         { q: `Is the Bangladesh flag there?`, a: `Yes, search for bangladesh or flag to find it.` },
         { q: `What happens when I tap an emoji?`, a: `The emoji is copied, and you can paste it into any text.` },

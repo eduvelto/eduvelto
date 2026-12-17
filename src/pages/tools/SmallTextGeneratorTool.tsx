@@ -1,7 +1,6 @@
 // Eduvelto — Small Text & Superscript Generator tool UI (Text batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools/textTools.ts.
-// All processing is 100% in-browser; nothing is uploaded.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
@@ -29,7 +28,7 @@ export function SmallTextGeneratorTool() {
       <ButtonRow>
         <CopyButton text={output} disabled={output === ''} labelBn="ফলাফল কপি করুন" labelEn="Copy result" />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'ছোট অক্ষরগুলো ইউনিকোড সুপারস্ক্রিপ্ট/স্মল-ক্যাপ অক্ষর — A–Z, a–z ও ০–৯ বদলায়; বাংলা অক্ষর ও অন্য চিহ্ন যেমন আছে তেমনই থাকে।', en: 'The small letters are Unicode superscript / small-cap characters — A–Z, a–z and 0–9 are converted; Bangla letters and other symbols stay unchanged.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'ছোট অক্ষরগুলো ইউনিকোড সুপারস্ক্রিপ্ট/স্মল-ক্যাপ অক্ষর — q/Q ছাড়া A–Z, a–z ও ০–৯ বদলায় (q/Q-এর ছোট রূপ নেই); বাংলা অক্ষর ও অন্য চিহ্ন যেমন আছে তেমনই থাকে।', en: 'The small letters are Unicode superscript / small-cap characters — A–Z, a–z and 0–9 are converted except q/Q (they have no small form); Bangla letters and other symbols stay unchanged.' })}</p>
     </section>
   );
 }

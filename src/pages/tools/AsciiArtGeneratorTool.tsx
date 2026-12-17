@@ -1,7 +1,6 @@
 // Eduvelto — ASCII Art Generator tool UI (Text batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Pure logic lives in src/lib/tools/textTools.ts.
-// All processing is 100% in-browser; nothing is uploaded.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
@@ -26,7 +25,7 @@ export function AsciiArtGeneratorTool() {
       <ButtonRow>
         <CopyButton text={output} disabled={output === ''} labelBn="আর্ট কপি করুন" labelEn="Copy art" />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: `এই ফন্টে আছে: ${ASCII_ART_COVERED}। এর বাইরের অক্ষর ফাঁকা ব্লক হিসেবে দেখায়।`, en: `This font covers: ${ASCII_ART_COVERED}. Characters outside that show as a blank block.` })}</p>
+      <p style={noteStyle}>{t({ bn: `এই ফন্টে আছে: ${ASCII_ART_COVERED} (বাংলা সংখ্যা ০–৯-ও চলে)। এর বাইরের অক্ষর ফাঁকা ব্লক হিসেবে দেখায়।`, en: `This font covers: ${ASCII_ART_COVERED} (Bangla digits ০–৯ work too). Characters outside that show as a blank block.` })}</p>
     </section>
   );
 }

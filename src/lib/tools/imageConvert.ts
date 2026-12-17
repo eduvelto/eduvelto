@@ -421,6 +421,31 @@ export function hexToRgb(hex: string): { r: number; g: number; b: number } {
   };
 }
 
+/**
+ * Map a click inside a `background-size: contain` box to natural image
+ * pixel coordinates. The drawn image is letterboxed, so clicks in the
+ * empty bands return null instead of a wrong edge pixel. Pure.
+ */
+export function containPickPoint(
+  clickX: number, clickY: number,
+  boxW: number, boxH: number,
+  naturalW: number, naturalH: number,
+): { x: number; y: number } | null {
+  if (!(boxW > 0 && boxH > 0 && naturalW > 0 && naturalH > 0)) return null;
+  const scale = Math.min(boxW / naturalW, boxH / naturalH);
+  const drawnW = naturalW * scale;
+  const drawnH = naturalH * scale;
+  const offX = (boxW - drawnW) / 2;
+  const offY = (boxH - drawnH) / 2;
+  const px = clickX - offX;
+  const py = clickY - offY;
+  if (px < 0 || py < 0 || px >= drawnW || py >= drawnH) return null;
+  return {
+    x: Math.min(naturalW - 1, Math.floor(px / scale)),
+    y: Math.min(naturalH - 1, Math.floor(py / scale)),
+  };
+}
+
 /** [r,g,b] -> {h 0–360, s 0–100, l 0–100}. Pure. */
 export function rgbToHsl(r: number, g: number, b: number): { h: number; s: number; l: number } {
   const rn = r / 255;

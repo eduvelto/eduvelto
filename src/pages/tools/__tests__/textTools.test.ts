@@ -78,6 +78,13 @@ describe('zalgoText', () => {
   it('empty stays empty', () => {
     expect(zalgoText('')).toBe('');
   });
+  it('does not split Bangla graphemes or mark whitespace', () => {
+    const out = zalgoText('কি', 'light');
+    // Base + vowel sign stay together; marks come after the cluster.
+    expect(out.startsWith('কি')).toBe(true);
+    expect(zalgoText('a\nb', 'light')).toContain('\n');
+    expect(zalgoText('a b', 'light').split(' ')[0].replace(/[\u0300-\u036f]/g, '')).toBe('a');
+  });
 });
 
 describe('smallText', () => {
@@ -89,6 +96,10 @@ describe('smallText', () => {
   it('leaves unknown characters alone', () => {
     expect(smallText('a b!')).toBe('ᵃ ᵇ!');
     expect(smallText('')).toBe('');
+  });
+  it('q/Q have no small form and stay unchanged; Bangla digits convert', () => {
+    expect(smallText('qQ')).toBe('qQ');
+    expect(smallText('১২৩')).toBe('¹²³');
   });
 });
 
@@ -164,6 +175,7 @@ describe('asciiArt', () => {
   });
   it('renders digits', () => {
     expect(asciiArt('8').split('\n')).toHaveLength(5);
+    expect(asciiArt('৮')).toBe(asciiArt('8'));
   });
   it('empty stays empty', () => {
     expect(asciiArt('')).toBe('');
@@ -181,7 +193,12 @@ describe('emoji picker data', () => {
   it('search finds love and cat emojis', () => {
     expect(searchEmojis('love')).toContain('❤️');
     expect(searchEmojis('cat')).toContain('🐱');
-    expect(searchEmojis('')).toHaveLength(EMOJI_CATEGORIES.flatMap((c) => c.emojis).length);
+    const all = searchEmojis('');
+    expect(all).toHaveLength(new Set(EMOJI_CATEGORIES.flatMap((c) => c.emojis)).size);
+    expect(new Set(all).size).toBe(all.length);
+    expect(searchEmojis('heart')).toContain('❤️');
+    expect(searchEmojis('lov')).toContain('❤️');
+    expect(searchEmojis('eid')).toContain('🌙');
   });
 });
 

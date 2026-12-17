@@ -1,22 +1,22 @@
 // Eduvelto — Image Color Picker tool UI (Batch 3, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // Colour math in src/lib/tools/imageConvert.ts; pixel reading via
-// canvas getImageData in this file. File stays on device. Click (or
-// tap) anywhere on the image to pick that pixel's colour.
+// canvas getImageData in this file. Click (or tap) anywhere on the
+// image to pick that pixel's colour.
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { hexToRgb, rgbToHex, rgbToHsl } from '../../lib/tools/imageConvert';
+import { containPickPoint, hexToRgb, rgbToHex, rgbToHsl } from '../../lib/tools/imageConvert';
 import {
   cardStyle, CopyButton, errorStyle, gridStyle, headlineLabelStyle, headlineStyle,
   heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
   noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
-interface Picked { r: number; g: number; b: number; x: number; y: number; }
+interface Picked { r: number; g: number; b: number; x: number; y: number; a?: number; }
 
-const PRESET_HEX = ['#0b7285', 'var(--tool-primary-strong, #14532d)', 'var(--tool-accent, #d9a441)', '#dc2626', '#2563eb', '#7c3aed', '#db2777', '#111827', '#ffffff', '#f8fafc'];
+const PRESET_HEX = ['#0b7285', '#14532d', '#d9a441', '#dc2626', '#2563eb', '#7c3aed', '#db2777', '#111827', '#ffffff', '#f8fafc'];
 
 export function ImageColorPickerTool() {
   const { t, lang } = useLanguage();
@@ -28,15 +28,24 @@ export function ImageColorPickerTool() {
   const [hexError, setHexError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const imgUrlRef = useRef<string | null>(null);
+  useEffect(() => () => { if (imgUrlRef.current) URL.revokeObjectURL(imgUrlRef.current); }, []);
 
   function handleFile(next: File | null): void {
-    setError(null); setImgEl(null); setImgUrl(null); setPicked(null);
+    setError(null); setImgEl(null); setPicked(null);
+    if (imgUrlRef.current) { URL.revokeObjectURL(imgUrlRef.current); imgUrlRef.current = null; }
+    setImgUrl(null);
     if (!next) return;
     if (!next.type.startsWith('image/')) { setError('not-image'); return; }
     if (isOverLimit(next)) { setError('too-big'); return; }
     const url = URL.createObjectURL(next);
     const img = new Image();
-    img.onload = () => { URL.revokeObjectURL(url); setImgEl(img); setImgUrl(URL.createObjectURL(next)); };
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const displayUrl = URL.createObjectURL(next);
+      imgUrlRef.current = displayUrl;
+      setImgEl(img); setImgUrl(displayUrl);
+    };
     img.onerror = () => { URL.revokeObjectURL(url); setError('unreadable'); };
     img.src = url;
   }
@@ -45,10 +54,11 @@ export function ImageColorPickerTool() {
     const canvas = canvasRef.current;
     if (!canvas || !imgEl) return;
     const rect = canvas.getBoundingClientRect();
-    const scaleX = imgEl.naturalWidth / rect.width;
-    const scaleY = imgEl.naturalHeight / rect.height;
-    const x = Math.floor((e.clientX - rect.left) * scaleX);
-    const y = Math.floor((e.clientY - rect.top) * scaleY);
+    // The preview is background-size: contain (letterboxed): map the
+    // click through the drawn rectangle, ignore clicks in empty bands.
+    const point = containPickPoint(e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height, imgEl.naturalWidth, imgEl.naturalHeight);
+    if (!point) return;
+    const { x, y } = point;
     // Draw the image at natural size on an offscreen canvas to read the pixel.
     const off = document.createElement('canvas');
     off.width = imgEl.naturalWidth;
@@ -56,8 +66,12 @@ export function ImageColorPickerTool() {
     const ctx = off.getContext('2d');
     if (!ctx) return;
     ctx.drawImage(imgEl, 0, 0);
-    const data = ctx.getImageData(Math.max(0, Math.min(x, imgEl.naturalWidth - 1)), Math.max(0, Math.min(y, imgEl.naturalHeight - 1)), 1, 1).data;
-    const p: Picked = { r: data[0], g: data[1], b: data[2], x, y };
+    const data = ctx.getImageData(x, y, 1, 1).data;
+    // Composite semi-transparent pixels over white (what they look like
+    // on a white page) instead of reporting raw/black values.
+    const a = data[3];
+    const over = (v: number) => Math.round((v * a + 255 * (255 - a)) / 255);
+    const p: Picked = { r: over(data[0]), g: over(data[1]), b: over(data[2]), x, y, a };
     setPicked(p);
     setHistory((prev) => [p, ...prev].slice(0, 8));
   }
@@ -126,7 +140,7 @@ export function ImageColorPickerTool() {
       <div style={{ ...gridStyle, marginTop: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="color-hex-input">{t({ bn: 'HEX লিখে দেখুন (যেমন #0b7285)', en: 'Type a HEX value (e.g. #0b7285)' })}</label>
-          <input id="color-hex-input" style={inputStyle} type="text" value={hexInput} onChange={(e) => setHexInput(e.target.value)} placeholder="#0b7285" />
+          <input id="color-hex-input" style={inputStyle} type="text" value={hexInput} onChange={(e) => setHexInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') applyHex(); }} placeholder="#0b7285" />
         </div>
         <div style={{ display: 'flex', alignItems: 'flex-end' }}>
           <button type="button" onClick={applyHex} style={{ minHeight: 44, padding: '0 18px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontWeight: 600, cursor: 'pointer' }}>{t({ bn: 'রং দেখুন', en: 'Show colour' })}</button>
@@ -164,6 +178,9 @@ export function ImageColorPickerTool() {
           </div>
           {picked.x >= 0 ? (
             <p style={noteStyle}>{t({ bn: 'অবস্থান: ', en: 'Position: ' })}x={picked.x}, y={picked.y}</p>
+          ) : null}
+          {picked.a !== undefined && picked.a < 255 ? (
+            <p style={noteStyle}>{t({ bn: `এই পিক্সেল আংশিক স্বচ্ছ (${Math.round((picked.a / 255) * 100)}% অস্বচ্ছ) — রংটি সাদা পটভূমির ওপরের রূপে দেখানো হয়েছে।`, en: `This pixel is partly transparent (${Math.round((picked.a / 255) * 100)}% opaque) — the colour is shown as it looks on a white background.` })}</p>
           ) : null}
           {history.length > 1 ? (
             <div style={{ marginTop: 12 }}>

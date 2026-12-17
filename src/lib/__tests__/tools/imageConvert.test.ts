@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   computeCropRect,
+  containPickPoint,
   cropForAspectRatio,
   assertImageFile,
   computeRotatedDimensions,
@@ -197,5 +198,18 @@ describe('cropForAspectRatio + empty-MIME acceptance (depth-4, 17 Dec 2026)', ()
     expect(() => assertImageFile(noName)).toThrow(/Expected an image/);
     const doc = new File([new Uint8Array([1])], 'notes.txt', { type: '' });
     expect(() => assertImageFile(doc)).toThrow(/Expected an image/);
+  });
+});
+
+describe('containPickPoint', () => {
+  it('maps clicks through the letterboxed drawn rectangle', () => {
+    // 100x100 image in a 200x100 box: drawn 100x100 centred, bands at sides.
+    expect(containPickPoint(100, 50, 200, 100, 100, 100)).toEqual({ x: 50, y: 50 });
+    expect(containPickPoint(10, 50, 200, 100, 100, 100)).toBeNull();
+    expect(containPickPoint(190, 50, 200, 100, 100, 100)).toBeNull();
+    // Wide image in a square box: bands top/bottom.
+    expect(containPickPoint(50, 50, 100, 100, 200, 100)).toEqual({ x: 100, y: 50 });
+    expect(containPickPoint(50, 10, 100, 100, 200, 100)).toBeNull();
+    expect(containPickPoint(0, 0, 0, 100, 100, 100)).toBeNull();
   });
 });
