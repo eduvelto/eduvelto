@@ -39,8 +39,7 @@
 //   as platforms, never with earnings claims; scholarships state
 //   what they cover, never what a reader "will get".
 
-import { dhakaDayKey } from './jobDashboard';
-import { endOfDhakaDayMillis, formatDhakaDate, toBanglaDigits } from './jobCirculars';
+import { dhakaDayKey, endOfDhakaDayMillis, formatDhakaDate, toBanglaDigits } from './dhakaDate';
 
 export type OpportunityType =
   | 'job'

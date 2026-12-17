@@ -105,7 +105,14 @@ export default defineConfig(({ isSsrBuild }) => ({
   ssr: {
     noExternal: ['react-helmet-async'],
   },
+  // PageSpeed batch 3 (17 Dec 2026): strip license/legal comments
+  // from the minified output — vendor-firebase alone carried
+  // ~38.7 KiB of Apache license blocks that PSI flagged as
+  // unminified JS. (Licenses remain in node_modules / source.)
+  esbuild: { legalComments: 'none' },
   build: {
+    minify: 'esbuild',
+    cssMinify: 'esbuild',
     // SCALE (10k users): split the vendor code out of the app bundle so
     // repeat visits reuse the cached vendor chunk (React + Firebase change
     // far less often than app code). Measured before/after in the

@@ -31,7 +31,8 @@
 // - Closed circulars stay listed and searchable (archived for
 //   exam prep / history) — they are never deleted or hidden.
 
-import { dhakaDayKey } from './jobDashboard';
+import { dhakaDayKey, endOfDhakaDayMillis, toBanglaDigits } from './dhakaDate';
+export { endOfDhakaDayMillis, formatDhakaDate, toBanglaDigits } from './dhakaDate';
 
 export type CircularReviewStatus = 'draft' | 'in-review' | 'verified' | 'published' | 'rejected';
 export type CircularCopyStatus = 'stored' | 'link-only';
@@ -422,16 +423,6 @@ export function circularFromStored(docId: string, data: Record<string, unknown>)
   };
 }
 
-/** End of a Dhaka calendar day, as millis (23:59:59.999
- * Asia/Dhaka). A date-only deadline closes at the END of its
- * day — the notice gave a date, not a time, so the whole day
- * counts as open. */
-export function endOfDhakaDayMillis(millis: number): number {
-  const key = dhakaDayKey(millis);
-  // 23:59:59.999 Dhaka = 17:59:59.999 UTC (UTC+6, no DST).
-  return Date.parse(`${key}T23:59:59.999+06:00`);
-}
-
 /** The effective closing instant: the stored timestamp for
  * 'datetime' deadlines; end of the deadline day (Dhaka) for
  * 'date_only' ones. Null when no deadline is stored. */
@@ -491,12 +482,6 @@ export const CIRCULAR_STATUS_EN: Record<CircularApplicationStatus, string> = {
   closed: 'Applications closed',
   unknown: 'Unknown',
 };
-
-/** Latin digits → Bangla digits (Bangla UI always uses Bangla
- * numerals — the language rule). */
-export function toBanglaDigits(n: number): string {
-  return String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-}
 
 /** Deadline line for a card: countdown only for a confirmed
  * deadline (ChatGPT non-negotiable #2: no confirmed deadline,
@@ -611,23 +596,3 @@ export function filterCirculars(
   });
 }
 
-/** Format a millis timestamp as a Bangla/English date in
- * Asia/Dhaka, always WITH the year (ChatGPT mistake #2: never
- * show only the date without the year). Time is included only
- * for 'datetime' deadlines. */
-export function formatDhakaDate(millis: number, lang: string, includeTime: boolean): string {
-  const locale = lang === 'bn' ? 'bn-BD' : 'en-GB';
-  const date = new Intl.DateTimeFormat(locale, {
-    timeZone: 'Asia/Dhaka',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date(millis));
-  if (!includeTime) return date;
-  const time = new Intl.DateTimeFormat(locale, {
-    timeZone: 'Asia/Dhaka',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(new Date(millis));
-  return `${date}, ${time}`;
-}

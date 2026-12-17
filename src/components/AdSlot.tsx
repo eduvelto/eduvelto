@@ -286,13 +286,40 @@ export default function AdSlot(props: {
         // AdSense not ready yet; the unit stays empty rather than faking content.
       }
     };
-    push();
-    if (pushedRef.current) return undefined;
-    // Hidden right now (zero width) — push the moment it gains width
-    // (e.g. the viewport crosses the 768px / 1280px breakpoint).
-    const ro = new ResizeObserver(() => push());
+    // PageSpeed batch 3 (17 Dec 2026, owner order): the AdSense
+    // library + push wait for first scroll/interaction or 8 s —
+    // never during initial load, where show_ads long tasks drove
+    // mobile TBT and ~296 KiB of unused JS in the trace. The slot
+    // itself stays mounted (zero footprint until filled), so a
+    // fill after the gate opens renders exactly as before.
+    let gateOpen = false;
+    const gatedPush = () => {
+      if (gateOpen) push();
+    };
+    const ro = new ResizeObserver(gatedPush);
     ro.observe(ins);
-    return () => ro.disconnect();
+    const openGate = () => {
+      if (gateOpen) return;
+      gateOpen = true;
+      cleanupGate();
+      push();
+    };
+    const gateTimer = window.setTimeout(openGate, 8000);
+    const cleanupGate = () => {
+      window.clearTimeout(gateTimer);
+      window.removeEventListener('scroll', openGate);
+      window.removeEventListener('pointerdown', openGate);
+      window.removeEventListener('keydown', openGate);
+      window.removeEventListener('touchstart', openGate);
+    };
+    window.addEventListener('scroll', openGate, { passive: true });
+    window.addEventListener('pointerdown', openGate, { passive: true });
+    window.addEventListener('keydown', openGate);
+    window.addEventListener('touchstart', openGate, { passive: true });
+    return () => {
+      cleanupGate();
+      ro.disconnect();
+    };
   }, [state]);
 
   useEffect(() => {
@@ -336,17 +363,31 @@ export default function AdSlot(props: {
     check();
     const obs = new MutationObserver(check);
     obs.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
-    const timer = window.setTimeout(() => {
-      // A slot that is still zero-width is HIDDEN (responsive rule),
-      // not unfilled — leave it mounted so the push effect above can
-      // fire when it gains width; collapsing it would unmount the
-      // <ins> and the ResizeObserver with it (23:00 check, 25 Nov
-      // 2026 — the hidden mobile/sidebar slot must survive).
-      if (!ins.getAttribute('data-ad-status') && adSlotHasWidth(ins)) {
-        setUnfilled(true);
-        props.onUnfilled?.(true);
-      }
-    }, 5000);
+    // PageSpeed batch 3: the push is deferred (scroll/interaction/
+    // 8 s), so the 5 s no-answer clock must start at the PUSH, not
+    // at mount — otherwise the slot collapses before the gate
+    // opens and no ad can ever fill. Poll until pushed, then give
+    // AdSense its 5 s.
+    let timer = 0;
+    const armCollapse = () => {
+      timer = window.setTimeout(() => {
+        if (!pushedRef.current) {
+          armCollapse();
+          return;
+        }
+        // A slot that is still zero-width is HIDDEN (responsive
+        // rule), not unfilled — leave it mounted so the push effect
+        // above can fire when it gains width; collapsing it would
+        // unmount the <ins> and the ResizeObserver with it (23:00
+        // check, 25 Nov 2026 — the hidden mobile/sidebar slot must
+        // survive).
+        if (!ins.getAttribute('data-ad-status') && adSlotHasWidth(ins)) {
+          setUnfilled(true);
+          props.onUnfilled?.(true);
+        }
+      }, 5000);
+    };
+    armCollapse();
     return () => {
       obs.disconnect();
       window.clearTimeout(timer);

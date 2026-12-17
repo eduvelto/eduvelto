@@ -153,18 +153,30 @@ function injectDeferredAdsense(): void {
 
 if (typeof window !== 'undefined') {
   const scheduleDeferredAdsense = (): void => {
-    // 12 Dec 2026 perf: measured on the live homepage, the deferred
-    // library + show_ads pulled ~265 KB and produced 240–420ms long
-    // tasks seconds after load, competing with scrolling/taps. Wait
-    // for a genuinely idle moment well after load; the gated AdSlot
-    // loader still loads it immediately when a real slot mounts.
-    const idle = (
-      window as unknown as {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void;
-      }
-    ).requestIdleCallback;
-    if (idle) idle(injectDeferredAdsense, { timeout: 6000 });
-    else setTimeout(injectDeferredAdsense, 5000);
+    // PageSpeed batch 3 (17 Dec 2026, owner order): load only on
+    // first scroll/interaction or 10 s after load — idle-with-6 s
+    // still landed in the mobile trace (TBT + unused JS). AdSlot's
+    // own push is gated the same way (8 s), so whichever path
+    // fires first loads the library exactly once.
+    let done = false;
+    const run = (): void => {
+      if (done) return;
+      done = true;
+      cleanup();
+      injectDeferredAdsense();
+    };
+    const timer = window.setTimeout(run, 10000);
+    const cleanup = (): void => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', run);
+      window.removeEventListener('pointerdown', run);
+      window.removeEventListener('keydown', run);
+      window.removeEventListener('touchstart', run);
+    };
+    window.addEventListener('scroll', run, { passive: true });
+    window.addEventListener('pointerdown', run, { passive: true });
+    window.addEventListener('keydown', run);
+    window.addEventListener('touchstart', run, { passive: true });
   };
   if (document.readyState === 'complete') {
     scheduleDeferredAdsense();

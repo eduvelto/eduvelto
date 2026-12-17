@@ -54,24 +54,14 @@ import { jobExamPattern, jobTopicLabelBn, type JobAttemptAnswer } from './jobEng
 import { canonicalSubjectFor, jobSubjectsForExam } from './jobContent';
 import type { RevisionItem } from './jobPlanner';
 import type { NotebookEntry } from './jobWrongAnswers';
+import { dhakaDayKey } from './dhakaDate';
+export { dhakaDayKey } from './dhakaDate';
 
 /** Accuracy as a percentage (1 decimal), or null when nothing
  * was answered — null is not 0%. */
 export function accuracyOrNull(correct: number, answered: number): number | null {
   if (answered <= 0) return null;
   return Math.round((correct / answered) * 1000) / 10;
-}
-
-/** A calendar day in Asia/Dhaka as YYYY-MM-DD. */
-export function dhakaDayKey(millis: number): string {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Dhaka',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date(millis));
-  const get = (type: string): string => parts.find((p) => p.type === type)?.value ?? '';
-  return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
 /** Short Bangla label for a day key: "আজ", "গতকাল", or the date

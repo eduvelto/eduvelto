@@ -105,11 +105,20 @@ export async function recordDailyVisit(
   }
   if (!shouldCountVisit(stored, today)) return { counted: false, reason: 'already-counted' };
   try {
-    await setDoc(
-      doc(firestoreDb, DAILY_STATS_COLLECTION, today),
-      { uniqueVisitors: increment(1), updatedAt: serverTimestamp() },
-      { merge: true },
-    );
+    // Bounded wait (PageSpeed batch 3): a Write channel that
+    // times out must not hang the caller or invite app-level
+    // retries — one attempt, then 'unavailable' and the guard
+    // stays unset so the NEXT page load retries once.
+    await Promise.race([
+      setDoc(
+        doc(firestoreDb, DAILY_STATS_COLLECTION, today),
+        { uniqueVisitors: increment(1), updatedAt: serverTimestamp() },
+        { merge: true },
+      ),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('firestore-timeout')), 4000),
+      ),
+    ]);
     recordWrites(1); // this browser's known-minimum counter (usage.ts)
   } catch {
     return { counted: false, reason: 'unavailable' };

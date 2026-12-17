@@ -83,7 +83,8 @@ import {
 } from 'firebase/firestore';
 import { db } from '../firebase';
 import { QUOTAS, getTodayUsage, type DailyUsage } from './usage';
-import { dhakaDateKey, getTodayUniqueVisitors } from './visitCounter';
+import { getTodayUniqueVisitors } from './visitCounter';
+import { dhakaDayKey } from './dhakaDate';
 
 // ---------------------------------------------------------------------------
 // Thresholds (§8.2) — EDIT HERE. Percentages of each free-tier quota.
@@ -491,7 +492,7 @@ export async function flushTrafficStats(
   store: StringStorage | null = browserStorage(),
   now: Date = new Date(),
 ): Promise<FlushTrafficStatsResult> {
-  const today = dhakaDateKey(now);
+  const today = dhakaDayKey(now.getTime());
   if (!firestoreDb || !store) return { flushed: false, reason: 'unavailable' };
   let stored: string | null = null;
   try {
@@ -546,7 +547,7 @@ export async function getTrafficSnapshot(
 ): Promise<TrafficDailySnapshot | null> {
   if (!firestoreDb) return null;
   try {
-    const snap = await getDoc(doc(firestoreDb, TRAFFIC_STATS_COLLECTION, dateKey));
+    const snap = await withFirestoreTimeout(getDoc(doc(firestoreDb, TRAFFIC_STATS_COLLECTION, dateKey)));
     if (!snap.exists()) return null;
     return snap.data() as TrafficDailySnapshot;
   } catch {
@@ -558,7 +559,7 @@ export async function getTodayTrafficSnapshot(
   firestoreDb: Firestore | null = db,
   now: Date = new Date(),
 ): Promise<TrafficDailySnapshot | null> {
-  return getTrafficSnapshot(dhakaDateKey(now), firestoreDb);
+  return getTrafficSnapshot(dhakaDayKey(now.getTime()), firestoreDb);
 }
 
 // ---------------------------------------------------------------------------
@@ -573,9 +574,26 @@ export async function getTodayTrafficSnapshot(
 
 const FLAG_CACHE_TTL_MS = 10 * 60 * 1000;
 let cachedFlag: { level: ThresholdLevel | 'unknown'; at: number } | null = null;
+let flagInFlight: Promise<ThresholdLevel | 'unknown' | null> | null = null;
+
+/** Race a Firestore read against a deadline (PageSpeed batch 3,
+ * 17 Dec 2026). A Listen channel that times out makes the SDK
+ * retry in the background and logs net::ERR_TIMED_OUT; the app
+ * must never hang on it or stack up repeat reads. The race does
+ * not cancel the SDK's own retry — it bounds how long THIS app
+ * waits and, with the failure cache below, how often it asks. */
+export function withFirestoreTimeout<T>(promise: Promise<T>, ms = 4000): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error('firestore-timeout')), ms),
+    ),
+  ]);
+}
 
 export function clearDegradationFlagCache(): void {
   cachedFlag = null;
+  flagInFlight = null;
 }
 
 /** Single getDoc for today's flag. Null when the doc/field is missing. */
@@ -583,7 +601,7 @@ export async function readDegradationFlag(
   firestoreDb: Firestore | null = db,
   now: Date = new Date(),
 ): Promise<ThresholdLevel | 'unknown' | null> {
-  const snap = await getTrafficSnapshot(dhakaDateKey(now), firestoreDb);
+  const snap = await getTrafficSnapshot(dhakaDayKey(now.getTime()), firestoreDb);
   if (!snap) return null;
   const level = snap.degradationLevel;
   if (level === 'ok' || level === 'warn' || level === 'watch' || level === 'critical' || level === 'emergency' || level === 'unknown') {
@@ -608,12 +626,19 @@ export async function getCurrentDegradation(
   let level: ThresholdLevel | 'unknown' = 'unknown';
   if (firestoreDb) {
     try {
-      const flag = await readDegradationFlag(firestoreDb, now);
-      if (flag !== null) {
-        level = flag;
-        cachedFlag = { level, at: Date.now() };
-      }
+      // Single-flight: concurrent callers share ONE flag read
+      // instead of each opening its own Listen channel.
+      flagInFlight ??= readDegradationFlag(firestoreDb, now).finally(() => {
+        flagInFlight = null;
+      });
+      const flag = await flagInFlight;
+      // Cache even a null/failed read for the TTL: before this,
+      // a missing flag doc or a timed-out channel was re-read on
+      // EVERY call — the retry flood in the PageSpeed trace.
+      level = flag ?? 'unknown';
+      cachedFlag = { level, at: Date.now() };
     } catch {
+      cachedFlag = { level: 'unknown', at: Date.now() };
       // Fall through to the local evaluation.
     }
   }

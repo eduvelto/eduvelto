@@ -844,18 +844,31 @@ export default function HomePage() {
           if (live) setOpportunitiesError(true);
         });
     };
-    let idleId: number | undefined;
-    let oppTimer: ReturnType<typeof setTimeout> | undefined;
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(loadOpportunities, { timeout: 3500 });
-    } else {
-      oppTimer = setTimeout(loadOpportunities, 2000);
-    }
+    // PageSpeed batch 3 (17 Dec 2026): idle-with-3.5 s still landed
+    // inside the mobile trace, dragging Firestore + the seed into
+    // initial load. Load on first scroll/interaction (the section
+    // is below the fold) or after 12 s for a reader who stays.
+    let oppDone = false;
+    const runOpportunities = () => {
+      if (oppDone) return;
+      oppDone = true;
+      cleanupOpportunities();
+      loadOpportunities();
+    };
+    const oppTimer = setTimeout(runOpportunities, 12000);
+    const cleanupOpportunities = () => {
+      clearTimeout(oppTimer);
+      window.removeEventListener('scroll', runOpportunities);
+      window.removeEventListener('pointerdown', runOpportunities);
+      window.removeEventListener('keydown', runOpportunities);
+    };
+    window.addEventListener('scroll', runOpportunities, { passive: true });
+    window.addEventListener('pointerdown', runOpportunities, { passive: true });
+    window.addEventListener('keydown', runOpportunities);
     return () => {
       live = false;
       if (retryTimer) clearTimeout(retryTimer);
-      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-      if (oppTimer !== undefined) clearTimeout(oppTimer);
+      cleanupOpportunities();
     };
     // homeStats is read once at state init and never changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1215,7 +1228,7 @@ export default function HomePage() {
         <picture>
           <source
             type="image/webp"
-            srcSet="/hero-campus-640.webp 640w, /hero-campus-800.webp 800w, /hero-campus-960.webp 960w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w"
+            srcSet="/hero-campus-480.webp 480w, /hero-campus-640.webp 640w, /hero-campus-800.webp 800w, /hero-campus-960.webp 960w, /hero-campus-1200.webp 1200w, /hero-campus.webp 1600w"
             sizes="100vw"
           />
           <img
@@ -1471,8 +1484,8 @@ export default function HomePage() {
             <picture style={{ display: 'contents' }}>
               <source
                 type="image/webp"
-                srcSet="/hero-graduation-640.webp 640w, /hero-graduation-960.webp 960w"
-                sizes="(max-width: 768px) 100vw, 420px"
+                srcSet="/hero-graduation-480.webp 480w, /hero-graduation-640.webp 640w, /hero-graduation-960.webp 960w"
+                sizes="(max-width: 768px) 40vw, 200px"
               />
               <img
                 className="ev-home-trio-promo-img"

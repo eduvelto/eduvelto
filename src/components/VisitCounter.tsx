@@ -15,10 +15,15 @@
 // silence, so the call itself must not happen during initial
 // load). Now: (1) if today's guard is already set, return without
 // importing Firebase at all; (2) otherwise count on first
-// interaction (pointer/keyboard/scroll) or after 30 s, whichever
+// interaction (pointer/keyboard) or after 45 s, whichever
 // comes first — a real reader who stays or touches the page is
-// still counted, a bounce under 30 s with zero interaction is
-// not (acceptable for a unique-visitor estimate).
+// still counted, a bounce under 45 s with zero interaction is
+// not (acceptable for a unique-visitor estimate). Scroll is NOT
+// a trigger (PageSpeed batch 3, 17 Dec 2026): the mobile trace
+// scrolls, and a scroll-triggered count dragged the Firestore
+// Listen (degradation flag) + Write channels into the trace,
+// where a timed-out channel logs net::ERR_TIMED_OUT and the SDK
+// retries it — the reported channel flood.
 import { useEffect } from 'react';
 
 const VISIT_DAY_KEY = 'eduvelto-visit-day';
@@ -59,16 +64,14 @@ export function VisitCounter() {
         }
       })();
     };
-    const timer = window.setTimeout(run, 30000);
+    const timer = window.setTimeout(run, 45000);
     const cleanup = () => {
       window.clearTimeout(timer);
       window.removeEventListener('pointerdown', run);
       window.removeEventListener('keydown', run);
-      window.removeEventListener('scroll', run);
     };
     window.addEventListener('pointerdown', run, { passive: true });
     window.addEventListener('keydown', run);
-    window.addEventListener('scroll', run, { passive: true });
     return cleanup;
   }, []);
   return null;
