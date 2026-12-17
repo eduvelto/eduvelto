@@ -1,10 +1,11 @@
 // Eduvelto — Pressure Converter (Converters batch, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// 100% in-browser; nothing is uploaded.
+// Engine: convertPressure() in src/lib/tools/converterTools.ts.
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle } from './toolUi';
 import { convertPressure, PRESSURE_UNITS, formatConverted } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,11 +21,7 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+const parseNum = parseLocalizedNumber;
 
 export function PressureConverterTool() {
   const { t } = useLanguage();
@@ -52,7 +49,7 @@ export function PressureConverterTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="pressure-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>
-          <input id="pressure-converter-value" style={shortInputStyle} type="number" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
+          <input id="pressure-converter-value" style={shortInputStyle} type="text" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pressure-converter-from">{t({ bn: 'থেকে', en: 'From' })}</label>
@@ -83,7 +80,7 @@ export function PressureConverterTool() {
           <ButtonRow><CopyButton text={`${formatConverted(v)} ${fromLabel ? fromLabel.en : ''} = ${formatConverted(result)} ${toLabel ? toLabel.en : ''}`} labelBn="ফলাফল কপি করুন" labelEn="Copy result" /></ButtonRow>
         </>
       ) : (
-        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — সংখ্যা লিখুন এবং একক বেছে নিন।', en: 'Enter a valid number and pick both units.' })}</p>
+        <p style={errorStyle} role="alert">{t({ bn: 'সঠিক মান দিন — চাপ ঋণাত্মক হতে পারে না; সংখ্যা লিখুন এবং একক বেছে নিন।', en: 'Enter a valid value — pressure cannot be negative; pick both units.' })}</p>
       )}
       <p style={noteStyle}>{t({ bn: '১ atm = ১০১৩২৫ Pa = ১৪.৭ psi; টায়ারের চাপ সাধারণত psi-তে মাপা হয়।', en: '1 atm = 101325 Pa = 14.7 psi; tyre pressure is usually measured in psi.' })}</p>
     </section>

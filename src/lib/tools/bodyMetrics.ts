@@ -71,6 +71,9 @@ export const BMI_CATEGORY_LABELS: Record<BmiCategory, { bn: string; en: string }
 };
 
 export function bmiCategory(bmi: number): BmiCategory {
+  // NaN comparisons are all false, so without this guard NaN fell
+  // through to 'obese' — a confident label for a non-result.
+  if (!Number.isFinite(bmi) || bmi <= 0) throw new Error(`bmi must be a finite number > 0, got ${bmi}`);
   if (bmi < 18.5) return 'underweight';
   if (bmi < 25) return 'normal';
   if (bmi < 30) return 'overweight';
@@ -142,6 +145,10 @@ export function calculateBmr(input: BmrInput): number {
   requirePositive(input.weightKg, 'weightKg');
   requirePositive(input.heightCm, 'heightCm');
   requirePositive(input.ageYears, 'ageYears');
+  // Same plausibility caps as BMI: without them 1e308 kg returned
+  // Infinity kcal and a mm-for-cm typo (1750 cm) a confident result.
+  if (input.weightKg > 500) throw new Error(`weightKg must be at most 500, got ${input.weightKg}`);
+  if (input.heightCm > 250) throw new Error(`heightCm must be at most 250, got ${input.heightCm}`);
   if (input.ageYears > 120) {
     throw new Error(`ageYears must be at most 120, got ${input.ageYears}`);
   }
@@ -152,7 +159,7 @@ export function calculateBmr(input: BmrInput): number {
   const bmr = Math.round(base + (input.sex === 'male' ? 5 : -161));
   // Extreme combinations (e.g. age 120 at 30 kg / 100 cm) drive the
   // formula negative — a negative calorie need is never a real result.
-  if (bmr <= 0) throw new Error('weight, height and age combination is outside the formula range');
+  if (!Number.isFinite(bmr) || bmr <= 0) throw new Error('weight, height and age combination is outside the formula range');
   return bmr;
 }
 
@@ -216,6 +223,7 @@ export interface MacroResult {
  */
 export function calculateMacros(tdeeKcal: number, goal: MacroGoal): MacroResult {
   requirePositive(tdeeKcal, 'tdeeKcal');
+  if (tdeeKcal > 20000) throw new Error(`tdeeKcal must be at most 20000, got ${tdeeKcal}`);
   const split = MACRO_SPLITS[goal];
   if (split === undefined) {
     throw new Error(`goal must be 'maintain', 'lose' or 'gain', got ${goal}`);
@@ -254,6 +262,14 @@ export const BODY_FAT_LABELS: Record<BodyFatCategory, { bn: string; en: string }
 };
 
 export function bodyFatCategory(sex: Sex, percent: number): BodyFatCategory {
+  if (sex !== 'male' && sex !== 'female') {
+    throw new Error(`sex must be 'male' or 'female', got ${sex}`);
+  }
+  // NaN / out-of-range percents must never be labelled (NaN used to
+  // fall through every comparison into 'obese').
+  if (!Number.isFinite(percent) || percent <= 0 || percent >= 100) {
+    throw new Error(`percent must be between 0 and 100, got ${percent}`);
+  }
   if (sex === 'male') {
     if (percent < 6) return 'essential';
     if (percent < 14) return 'athlete';
@@ -296,6 +312,9 @@ export function calculateBodyFat(input: BodyFatInput): BodyFatResult {
   requirePositive(input.heightCm, 'heightCm');
   requirePositive(input.neckCm, 'neckCm');
   requirePositive(input.waistCm, 'waistCm');
+  if (input.heightCm > 250) throw new Error(`heightCm must be at most 250, got ${input.heightCm}`);
+  if (input.neckCm > 300) throw new Error(`neckCm must be at most 300, got ${input.neckCm}`);
+  if (input.waistCm > 300) throw new Error(`waistCm must be at most 300, got ${input.waistCm}`);
   if (input.sex !== 'male' && input.sex !== 'female') {
     throw new Error(`sex must be 'male' or 'female', got ${input.sex}`);
   }
@@ -313,6 +332,7 @@ export function calculateBodyFat(input: BodyFatInput): BodyFatResult {
     if (input.hipCm === undefined || !Number.isFinite(input.hipCm) || input.hipCm <= 0) {
       throw new Error('hipCm is required for women');
     }
+    if (input.hipCm > 300) throw new Error(`hipCm must be at most 300, got ${input.hipCm}`);
     const hip = input.hipCm;
     if (waist + hip <= neck) {
       throw new Error('waistCm + hipCm must be greater than neckCm for women');
@@ -335,6 +355,7 @@ export function calculateBodyFatWithWeight(
   input: BodyFatInput & { weightKg: number },
 ): BodyFatResult {
   requirePositive(input.weightKg, 'weightKg');
+  if (input.weightKg > 500) throw new Error(`weightKg must be at most 500, got ${input.weightKg}`);
   const base = calculateBodyFat(input);
   const fatMassKg = round1((input.weightKg * base.bodyFatPercent) / 100);
   return { ...base, fatMassKg, leanMassKg: round1(input.weightKg - fatMassKg) };
@@ -376,7 +397,15 @@ const ZONE_DEFS: { zone: string; bn: string; en: string; low: number; high: numb
 export function calculateHeartRateZones(ageYears: number, restingBpm: number): HeartRateResult {
   requirePositive(ageYears, 'ageYears');
   requirePositive(restingBpm, 'restingBpm');
-  if (ageYears >= 220) throw new Error('ageYears must be below 220');
+  // 220-age is an adult population estimate; beyond these bounds the
+  // zones are arithmetic noise (age 200 / resting 190 gave zones
+  // hugging a 20 bpm "maximum"), not training guidance.
+  if (!Number.isInteger(ageYears) || ageYears > 120) {
+    throw new Error(`ageYears must be a whole number of at most 120, got ${ageYears}`);
+  }
+  if (restingBpm < 25 || restingBpm > 120) {
+    throw new Error(`restingBpm must be between 25 and 120, got ${restingBpm}`);
+  }
   const maxHr = 220 - ageYears;
   const reserve = maxHr - restingBpm;
   if (reserve <= 0) throw new Error('restingBpm must be below maximum heart rate');
@@ -481,13 +510,20 @@ export interface WaterResult {
  */
 export function calculateWaterIntake(input: WaterInput): WaterResult {
   requirePositive(input.weightKg, 'weightKg');
+  if (input.weightKg > 500) throw new Error(`weightKg must be at most 500, got ${input.weightKg}`);
   const exerciseMinutes = input.exerciseMinutes ?? 0;
   requireNonNegative(exerciseMinutes, 'exerciseMinutes');
+  if (exerciseMinutes > 1440) {
+    throw new Error(`exerciseMinutes must be at most 1440 (one day), got ${exerciseMinutes}`);
+  }
   const lowMl = Math.round(30 * input.weightKg);
   const highMl = Math.round(40 * input.weightKg);
   const recommendedMl = Math.round(
     35 * input.weightKg + exerciseMinutes * 12 + (input.hotClimate ? 500 : 0),
   );
+  if (!Number.isFinite(recommendedMl) || !Number.isFinite(lowMl) || !Number.isFinite(highMl)) {
+    throw new Error('result is too large to show exactly');
+  }
   return {
     recommendedMl,
     recommendedLitres: round1(recommendedMl / 1000),

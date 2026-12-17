@@ -80,8 +80,7 @@ export function HeartRateZoneTool() {
           <input
             id="hr-age"
             style={inputStyle}
-            type="number"
-            min="0"
+            type="text"
             inputMode="numeric"
             value={age}
             onChange={(e) => setAge(e.target.value)}
@@ -95,8 +94,7 @@ export function HeartRateZoneTool() {
           <input
             id="hr-resting"
             style={inputStyle}
-            type="number"
-            min="0"
+            type="text"
             inputMode="numeric"
             value={resting}
             onChange={(e) => setResting(e.target.value)}
@@ -107,6 +105,9 @@ export function HeartRateZoneTool() {
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (৩০ বছর, বিশ্রামে ৬০)', en: 'Load example (30 years, resting 60)' })}
+        </button>
+        <button type="button" className="ev-btn-outline" onClick={() => { setAge(''); setResting(''); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
         </button>
       </div>
       {result ? (
@@ -145,9 +146,9 @@ export function HeartRateZoneTool() {
             })}
           </p>
         </div>
-      ) : invalid ? (
+      ) : invalid || (ready && result === null) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — বয়স ও বিশ্রামের হৃদস্পন্দন শূন্যের বেশি হতে হবে, আর বিশ্রামের মান সর্বোচ্চের চেয়ে কম হতে হবে।', en: 'Enter valid values — age and resting heart rate must be greater than zero, and resting must be below the maximum.' })}
+          {t({ bn: 'সঠিক মান দিন — বয়স পূর্ণসংখ্যায় সর্বোচ্চ ১২০ বছর, বিশ্রামের হৃদস্পন্দন ২৫–১২০ বিপিএম ও সর্বোচ্চের চেয়ে কম হতে হবে।', en: 'Enter valid values — age a whole number up to 120, resting heart rate 25–120 bpm and below the maximum.' })}
         </p>
       ) : null}
     </section>

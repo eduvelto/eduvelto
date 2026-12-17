@@ -6,7 +6,7 @@
 // bn+en throughout. No tool logic lives here — only styles and
 // small shared helpers.
 
-import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 
@@ -146,9 +146,8 @@ export const buttonRowStyle: CSSProperties = {
 
 /** Empty means "not entered yet"; a non-empty value must parse to a number. */
 export function parseAmount(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(normalizeBanglaDigits(raw));
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits + thousand separators; rejects hex/Infinity text.
+  return parseLocalizedNumber(raw);
 }
 
 export function fmtNum(n: number, maxDigits = 2): string {

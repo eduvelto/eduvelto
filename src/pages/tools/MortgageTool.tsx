@@ -65,7 +65,9 @@ export function MortgageTool() {
         [homePriceV, downPaymentV, rateV, yearsV, budgetV][i] === null,
     ) ||
     (downPaymentV !== null && homePriceV !== null && downPaymentV > homePriceV) ||
-    (yearsV !== null && (!Number.isInteger(yearsV) || yearsV <= 0));
+    (homePriceV !== null && homePriceV <= 0) ||
+    (rateV !== null && rateV > 100) ||
+    (yearsV !== null && (!Number.isInteger(yearsV) || yearsV <= 0 || yearsV > 50));
   const ready =
     !invalid &&
     homePriceV !== null &&
@@ -138,9 +140,7 @@ export function MortgageTool() {
           <input
             id="mortgage-home-price"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={homePrice}
             onChange={(e) => setHomePrice(e.target.value)}
@@ -154,9 +154,7 @@ export function MortgageTool() {
           <input
             id="mortgage-down-payment"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={downPayment}
             onChange={(e) => setDownPayment(e.target.value)}
@@ -170,9 +168,7 @@ export function MortgageTool() {
           <input
             id="mortgage-rate"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={rate}
             onChange={(e) => setRate(e.target.value)}
@@ -185,9 +181,7 @@ export function MortgageTool() {
           <input
             id="mortgage-years"
             style={inputStyle}
-            type="number"
-            min="1"
-            step="1"
+            type="text"
             inputMode="numeric"
             value={years}
             onChange={(e) => setYears(e.target.value)}
@@ -220,9 +214,7 @@ export function MortgageTool() {
           <input
             id="mortgage-budget"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
             inputMode="decimal"
             value={monthlyBudget}
             onChange={(e) => setMonthlyBudget(e.target.value)}
@@ -233,6 +225,9 @@ export function MortgageTool() {
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (দাম ৳৫০ লাখ, ডাউন ৳১০ লাখ, ৯%, ২০ বছর)', en: 'Load example (price ৳5,000,000, down ৳1,000,000, 9%, 20 years)' })}
+        </button>
+        <button type="button" className="ev-btn-outline" onClick={() => { setHomePrice(''); setDownPayment(''); setRate('9'); setYears('20'); setMonthlyBudget(''); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
         </button>
       </div>
       {reverse ? (
@@ -302,9 +297,9 @@ export function MortgageTool() {
           </p>
           <SummaryDownload filename="mortgage-summary.txt" text={summary} durationSeconds={15} />
         </div>
-      ) : invalid ? (
+      ) : invalid || (ready && result === null) || (budgetV !== null && budgetV > 0 && reverse === null && !invalid) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — ডাউন পেমেন্ট বাড়ির দামের বেশি হতে পারবে না, মেয়াদ পূর্ণসংখ্যা বছর হতে হবে।', en: 'Enter valid values — the down payment cannot exceed the home price, and the term must be a whole number of years.' })}
+          {t({ bn: 'সঠিক মান দিন — বাড়ির দাম শূন্যের বেশি, ডাউন পেমেন্ট দামের বেশি নয়, হার সর্বোচ্চ ১০০% ও মেয়াদ পূর্ণসংখ্যায় সর্বোচ্চ ৫০ বছর হতে হবে।', en: 'Enter valid values — home price above zero, down payment not above the price, rate at most 100% and term a whole number of years up to 50.' })}
         </p>
       ) : null}
     </section>

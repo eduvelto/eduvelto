@@ -3,12 +3,12 @@
 // Converts temperature between Celsius, Fahrenheit and Kelvin with
 // the correct offset formulas: 0 °C = 32 °F = 273.15 K; 100 °C =
 // 212 °F. Absolute zero (-273.15 °C) is the coldest possible value
-// and is refused. Pure conversion in the browser — no network,
-// no upload.
+// and is refused.
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { ABSOLUTE_ZERO_CELSIUS, TEMPERATURE_UNITS, convertAll, convertTemperature, type UnitDefinition } from '../../lib/tools/unitConverter';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 function fmt(value: number): string {
   if (value === 0) return '0';
@@ -26,8 +26,8 @@ export function TemperatureConverterTool() {
   const [toUnit, setToUnit] = useState('fahrenheit');
 
   const outcome = useMemo(() => {
-    const value = Number(amount);
-    if (amount.trim() === '' || !Number.isFinite(value)) {
+    const value = parseLocalizedNumber(amount);
+    if (value === null) {
       return { kind: 'error' as const, belowZero: false };
     }
     try {
@@ -35,8 +35,9 @@ export function TemperatureConverterTool() {
       const all = convertAll(value, fromUnit, 'temperature');
       return { kind: 'ok' as const, value, converted, all, belowZero: false };
     } catch {
-      // The only conversion error here is a value below absolute zero.
-      return { kind: 'error' as const, belowZero: true };
+      // Below absolute zero, or a result too large to show exactly.
+      const minForUnit = fromUnit === 'fahrenheit' ? -459.67 : fromUnit === 'kelvin' ? 0 : ABSOLUTE_ZERO_CELSIUS;
+      return { kind: 'error' as const, belowZero: value < minForUnit - 1e-9 };
     }
   }, [amount, fromUnit, toUnit]);
 
@@ -68,7 +69,7 @@ export function TemperatureConverterTool() {
           <label style={labelStyle} htmlFor="temperature-amount">
             {t({ bn: 'তাপমাত্রা', en: 'Temperature' })}
           </label>
-          <input id="temperature-amount" style={inputStyle} type="number" step="any" value={amount}
+          <input id="temperature-amount" style={inputStyle} type="text" inputMode="decimal" value={amount}
             onChange={(e) => setAmount(e.target.value)} />
         </div>
         <div>
@@ -105,6 +106,10 @@ export function TemperatureConverterTool() {
           {t({ bn: 'অদলবদল করুন', en: 'Swap units' })}
         </button>
         <LoadExampleBtn onLoad={loadExample} />
+        <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
+          onClick={() => setAmount('')}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
+        </button>
       </div>
 
       <div style={resultStyle} role="status">

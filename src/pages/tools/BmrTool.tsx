@@ -106,9 +106,7 @@ export function BmrTool() {
           <input
             id="bmr-weight"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
@@ -122,9 +120,7 @@ export function BmrTool() {
           <input
             id="bmr-height"
             style={inputStyle}
-            type="number"
-            min="0"
-            step="0.1"
+            type="text"
             inputMode="decimal"
             value={height}
             onChange={(e) => setHeight(e.target.value)}
@@ -138,8 +134,7 @@ export function BmrTool() {
           <input
             id="bmr-age"
             style={inputStyle}
-            type="number"
-            min="0"
+            type="text"
             inputMode="numeric"
             value={age}
             onChange={(e) => setAge(e.target.value)}
@@ -150,6 +145,9 @@ export function BmrTool() {
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
           {t({ bn: 'উদাহরণ বসান (পুরুষ, ৭০ কেজি, ১৭৫ সেমি, ৩০ বছর)', en: 'Load example (male, 70 kg, 175 cm, 30 years)' })}
+        </button>
+        <button type="button" className="ev-btn-outline" onClick={() => { setWeight(''); setHeight(''); setAge(''); }}>
+          {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
         </button>
       </div>
       {result !== null ? (
@@ -181,9 +179,9 @@ export function BmrTool() {
             })}
           </p>
         </div>
-      ) : invalid ? (
+      ) : invalid || (ready && result === null) ? (
         <p style={errorStyle} role="alert">
-          {t({ bn: 'সঠিক মান দিন — ওজন, উচ্চতা ও বয়স শূন্যের বেশি হতে হবে।', en: 'Enter valid values — weight, height and age must be greater than zero.' })}
+          {t({ bn: 'সঠিক মান দিন — ওজন ৫০০ কেজি, উচ্চতা ২৫০ সেমি ও বয়স ১২০ বছরের মধ্যে হতে হবে; এই সীমার বাইরে সূত্রটি নির্ভরযোগ্য নয়।', en: 'Enter valid values — weight up to 500 kg, height up to 250 cm and age up to 120 years; outside that range the formula is not reliable.' })}
         </p>
       ) : null}
     </section>
