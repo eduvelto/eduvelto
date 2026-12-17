@@ -1,8 +1,8 @@
 // Eduvelto — Name + DOB on photo tool UI (pi7 image-tools build, 5 Dec 2026).
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Writes the name and date of birth onto a photo via canvas — 100% in
-// the browser, the photo never leaves the device. No AI involved.
+// Writes the name and date of birth onto a photo via canvas.
+// No AI involved.
 
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -10,6 +10,7 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { renderNameDobPhoto, type NameDobPosition, type NameDobTextColour } from '../../lib/tools/nameDobPhoto';
 import { formatBytes } from '../../lib/tools/imageCanvas';
+import { todayIsoDate } from '../../lib/tools/certificateMaker';
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, noteStyle, errorStyle, resultStyle,
@@ -50,6 +51,13 @@ export function NameDobPhotoTool() {
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
+  // Any input change invalidates the previous result, so the preview
+  // and download never show stale text/settings.
+  function invalidate(): void {
+    setResultUrl(null);
+    setDims(null);
+  }
+
   function handleFile(next: File | null): void {
     setResultUrl(null);
     setDims(null);
@@ -73,7 +81,7 @@ export function NameDobPhotoTool() {
 
   async function handleApply(): Promise<void> {
     if (!file) return;
-    if (!name.trim()) {
+    if (!name.trim() && !dob) {
       setError('no-name');
       return;
     }
@@ -99,8 +107,9 @@ export function NameDobPhotoTool() {
       setResultBytes(result.blob.size);
       setDims({ width: result.width, height: result.height });
       setResultUrl(URL.createObjectURL(result.blob));
-    } catch {
-      setError('failed');
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : '';
+      setError(msg.includes('future') ? 'future-dob' : msg.includes('too large') ? 'too-large-text' : 'failed');
     } finally {
       setBusy(false);
     }
@@ -124,15 +133,15 @@ export function NameDobPhotoTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-name">{t({ bn: 'নাম', en: 'Name' })}</label>
-          <input id="name-dob-name" style={inputStyle} type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t({ bn: 'যেমন: আলী হাসান', en: 'e.g. Ali Hasan' })} />
+          <input id="name-dob-name" style={inputStyle} type="text" value={name} onChange={(e) => { setName(e.target.value); invalidate(); }} placeholder={t({ bn: 'যেমন: আলী হাসান', en: 'e.g. Ali Hasan' })} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-dob">{t({ bn: 'জন্মতারিখ', en: 'Date of birth' })}</label>
-          <input id="name-dob-dob" style={inputStyle} type="date" value={dob} onChange={(e) => setDob(e.target.value)} />
+          <input id="name-dob-dob" style={inputStyle} type="date" value={dob} max={todayIsoDate()} onChange={(e) => { setDob(e.target.value); invalidate(); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-position">{t({ bn: 'লেখার জায়গা', en: 'Text position' })}</label>
-          <select id="name-dob-position" style={inputStyle} value={position} onChange={(e) => setPosition(e.target.value as NameDobPosition)}>
+          <select id="name-dob-position" style={inputStyle} value={position} onChange={(e) => { setPosition(e.target.value as NameDobPosition); invalidate(); }}>
             {POSITIONS.map((p) => (
               <option key={p.value} value={p.value}>{t({ bn: p.bn, en: p.en })}</option>
             ))}
@@ -140,11 +149,11 @@ export function NameDobPhotoTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-size">{t({ bn: 'অক্ষরের আকার (পিক্সেল)', en: 'Font size (pixels)' })}</label>
-          <input id="name-dob-size" style={inputStyle} type="number" min="12" max="200" step="1" inputMode="numeric" value={fontSize} onChange={(e) => setFontSize(e.target.value)} />
+          <input id="name-dob-size" style={inputStyle} type="number" min="12" max="200" step="1" inputMode="numeric" value={fontSize} onChange={(e) => { setFontSize(e.target.value); invalidate(); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-colour">{t({ bn: 'লেখার রং', en: 'Text colour' })}</label>
-          <select id="name-dob-colour" style={inputStyle} value={colour} onChange={(e) => setColour(e.target.value as NameDobTextColour)}>
+          <select id="name-dob-colour" style={inputStyle} value={colour} onChange={(e) => { setColour(e.target.value as NameDobTextColour); invalidate(); }}>
             {COLOURS.map((c) => (
               <option key={c.value} value={c.value}>{t({ bn: c.bn, en: c.en })}</option>
             ))}
@@ -152,14 +161,14 @@ export function NameDobPhotoTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-output">{t({ bn: 'ডাউনলোডের ধরন', en: 'Download format' })}</label>
-          <select id="name-dob-output" style={inputStyle} value={outputType} onChange={(e) => setOutputType(e.target.value as 'image/jpeg' | 'image/png')}>
+          <select id="name-dob-output" style={inputStyle} value={outputType} onChange={(e) => { setOutputType(e.target.value as 'image/jpeg' | 'image/png'); invalidate(); }}>
             <option value="image/jpeg">JPG</option>
             <option value="image/png">PNG</option>
           </select>
         </div>
         <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: 4 }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
-            <input type="checkbox" checked={darkStrip} onChange={(e) => setDarkStrip(e.target.checked)} />
+            <input type="checkbox" checked={darkStrip} onChange={(e) => { setDarkStrip(e.target.checked); invalidate(); }} />
             {t({ bn: 'লেখার পেছনে গাঢ় পট্টি দিন', en: 'Dark strip behind the text' })}
           </label>
         </div>
@@ -170,7 +179,7 @@ export function NameDobPhotoTool() {
         </Button>
       </div>
       <PrivacyNote />
-      <p style={noteStyle}>{t({ bn: 'জন্মতারিখ না দিলে শুধু নাম বসবে।', en: 'If you skip the date of birth, only the name is added.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'নাম বা জন্মতারিখ — যেকোনো একটি দিলেই চলবে; অন্যটি খালি রাখুন। লম্বা নাম ছবির ভেতরে মানিয়ে ছোট হয়ে বসবে।', en: 'Name or date of birth — either one alone works; leave the other empty. A long name is condensed to fit inside the photo.' })}</p>
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image'
@@ -178,10 +187,14 @@ export function NameDobPhotoTool() {
             : error === 'too-big'
               ? t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' })
               : error === 'no-name'
-                ? t({ bn: 'নাম লিখুন — নাম ছাড়া ছবিতে কিছু বসানো যাবে না।', en: 'Enter a name — nothing can be added without one.' })
+                ? t({ bn: 'নাম, জন্মতারিখ, অথবা দুটোই দিন — একটি ছাড়া ছবিতে কিছু বসানো যাবে না।', en: 'Enter a name, a date of birth, or both — nothing can be added without one.' })
                 : error === 'bad-size'
                   ? t({ bn: 'অক্ষরের আকার ১২ থেকে ২০০ পিক্সেলের মধ্যে দিন।', en: 'Font size must be between 12 and 200 pixels.' })
-                  : t({ bn: 'ছবিতে লেখা বসানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not add the text — the file may be corrupt or in an unsupported format.' })}
+                  : error === 'future-dob'
+                    ? t({ bn: 'জন্মতারিখ ভবিষ্যতের হতে পারে না — সঠিক তারিখ বাছুন।', en: 'A date of birth cannot be in the future — pick the correct date.' })
+                    : error === 'too-large-text'
+                      ? t({ bn: 'এই ছবির জন্য অক্ষরের আকার খুব বড় — ছোট আকার দিন।', en: 'The font size is too large for this photo — choose a smaller size.' })
+                      : t({ bn: 'ছবিতে লেখা বসানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not add the text — the file may be corrupt or in an unsupported format.' })}
         </p>
       ) : null}
       {resultUrl && dims ? (

@@ -57,6 +57,12 @@ export function ResultsHubTool() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t({ bn: 'যেমন: এসএসসি, জাতীয় বিশ্ববিদ্যালয়, বিসিএস', en: 'e.g. SSC, National University, BCS' })}
         />
+        {query !== '' ? (
+          <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 36, padding: '6px 12px', fontSize: 14, marginTop: 8 }}
+            onClick={() => setQuery('')}>
+            {t({ bn: 'খোঁজ মুছুন', en: 'Clear search' })}
+          </button>
+        ) : null}
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }} role="group" aria-label={t({ bn: 'বিভাগ', en: 'Category' })}>
         {(['all', ...RESULT_CATEGORIES] as const).map((c) => (
@@ -87,14 +93,14 @@ export function ResultsHubTool() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontSize: 16, fontWeight: 700, color: 'var(--teal-text)' }}
+              style={{ fontSize: 16, fontWeight: 700, color: 'var(--teal-text)', overflowWrap: 'anywhere' }}
             >
               {lang === 'bn' ? link.nameBn : link.nameEn}
             </a>
             <p style={{ margin: '4px 0 2px', fontSize: 14, color: 'var(--heading)' }}>
               {lang === 'bn' ? link.noteBn : link.noteEn}
             </p>
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{link.url}</p>
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)', overflowWrap: 'anywhere' }}>{link.url}</p>
           </li>
         ))}
       </ul>

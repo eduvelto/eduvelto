@@ -2,8 +2,7 @@
 //
 // Writes a name and a date of birth onto a photo (e.g. for admit-card /
 // application photos), with an optional dark strip behind the text so it
-// stays readable. All processing is 100% in the browser via canvas; the
-// photo never leaves the device. No AI involved.
+// stays readable. Drawn with canvas. No AI involved.
 
 import { realImageDeps } from './imageConvert';
 import type { ImageDomDeps } from './imageCompressor';
@@ -49,12 +48,27 @@ export function formatDobDdMmYyyy(iso: string): string {
   return `${d}-${m}-${y}`;
 }
 
-/** The text lines drawn on the photo: name first, then the DOB. Pure. */
-export function buildNameDobLines(name: string, dobIso?: string): string[] {
+function todayIsoLocal(now: Date = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+}
+
+/**
+ * The text lines drawn on the photo: name first, then the DOB.
+ * Either one alone is fine. A future DOB is rejected — it cannot be
+ * a birth date. `todayIso` is injectable for tests. Pure.
+ */
+export function buildNameDobLines(name: string, dobIso?: string, todayIso: string = todayIsoLocal()): string[] {
   const lines: string[] = [];
   const cleanName = name.trim();
   if (cleanName) lines.push(cleanName);
-  if (dobIso && dobIso.trim()) lines.push(formatDobDdMmYyyy(dobIso));
+  if (dobIso && dobIso.trim()) {
+    const formatted = formatDobDdMmYyyy(dobIso);
+    if (dobIso.trim() > todayIso) {
+      throw new Error('Date of birth cannot be in the future');
+    }
+    lines.push(formatted);
+  }
   return lines;
 }
 
@@ -86,10 +100,13 @@ export function computeNameDobLayout(
   if (!Number.isFinite(fontSize) || fontSize < 12 || fontSize > 200) {
     throw new Error(`Font size must be between 12 and 200 px, got ${fontSize}`);
   }
-  if (lineCount < 1) throw new Error('At least one text line is required');
+  if (!Number.isInteger(lineCount) || lineCount < 1) throw new Error('At least one text line is required');
   const padding = 16;
   const lineHeight = fontSize * 1.35;
   const stripHeight = Math.round(lineCount * lineHeight + padding * 2);
+  if (stripHeight > imageHeight) {
+    throw new Error('Font size is too large for this photo — choose a smaller font size');
+  }
   const centred = position !== 'bottom-left';
   const x = centred ? Math.round(imageWidth / 2) : padding;
   const stripTop = position === 'top-centre' ? 0 : imageHeight - stripHeight;
@@ -108,7 +125,7 @@ export function computeNameDobLayout(
 interface NameDobCtx {
   drawImage: (img: unknown, x: number, y: number, w: number, h: number) => void;
   fillRect: (x: number, y: number, w: number, h: number) => void;
-  fillText: (text: string, x: number, y: number) => void;
+  fillText: (text: string, x: number, y: number, maxWidth?: number) => void;
   font?: string;
   fillStyle?: string;
   textAlign?: string;
@@ -138,7 +155,7 @@ export async function renderNameDobPhoto(
   deps: NameDobDeps = {},
 ): Promise<NameDobResult> {
   const lines = buildNameDobLines(options.name, options.dobIso);
-  if (lines.length === 0) throw new Error('Enter a name (and optionally a date of birth) to write on the photo');
+  if (lines.length === 0) throw new Error('Enter a name, a date of birth, or both to write on the photo');
   const fontSize = options.fontSize ?? 36;
   const position = options.position ?? 'bottom-left';
   const colour = NAME_DOB_TEXT_COLOURS[options.colour ?? 'white'];
@@ -171,7 +188,9 @@ export async function renderNameDobPhoto(
   ctx.fillStyle = colour;
   ctx.textAlign = layout.centred ? 'center' : 'left';
   ctx.textBaseline = 'alphabetic';
-  lines.forEach((line, i) => ctx.fillText(line, layout.lines[i].x, layout.lines[i].y));
+  // maxWidth condenses an over-long name to fit inside the photo
+  // instead of clipping it at the edges.
+  lines.forEach((line, i) => ctx.fillText(line, layout.lines[i].x, layout.lines[i].y, Math.max(1, width - 32)));
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (result) => (result ? resolve(result) : reject(new Error('Canvas export failed for this image'))),

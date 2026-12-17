@@ -99,11 +99,11 @@ export function buildLessonPlan(input: LessonPlanInput): LessonPlan {
   if (className === '') throw new Error('className must not be empty');
   if (subject === '') throw new Error('subject must not be empty');
   if (topic === '') throw new Error('topic must not be empty');
-  const duration = Math.floor(input.durationMinutes);
-  if (!Number.isFinite(input.durationMinutes) || duration < 10 || duration > 240) {
+  const duration = input.durationMinutes;
+  if (!Number.isInteger(duration) || duration < 10 || duration > 240) {
     throw new Error('durationMinutes must be a whole number from 10 to 240');
   }
-  const objectives = (input.objectives ?? []).map((o) => o.trim()).filter((o) => o !== '');
+  const objectives = [...new Set((input.objectives ?? []).map((o) => o.trim()).filter((o) => o !== ''))];
   const defs = duration < 30 ? SHORT_STEPS : duration > 60 ? LONG_STEPS : STANDARD_STEPS;
   const minutes = allocateMinutes(defs, duration);
   const steps: LessonStep[] = defs.map((def, i) => ({

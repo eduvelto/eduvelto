@@ -31,6 +31,9 @@ export function parseStudentNames(text: string): string[] {
  * capacity 6, 1 empty seat.
  */
 export function generateSeatPlan(students: string[], rows: number, cols: number): SeatPlanResult {
+  if (students.length === 0 || students.some((s) => s.trim() === '')) {
+    throw new Error('Enter at least one student name');
+  }
   if (!Number.isInteger(rows) || rows < 1 || rows > 30) throw new Error('Rows must be 1–30');
   if (!Number.isInteger(cols) || cols < 1 || cols > 20) throw new Error('Columns must be 1–20');
   const capacity = rows * cols;
@@ -44,4 +47,22 @@ export function generateSeatPlan(students: string[], rows: number, cols: number)
     student,
   }));
   return { seats, rows, cols, capacity, emptySeats: capacity - students.length };
+}
+
+/**
+ * Names that appear more than once (case/space-insensitive), in the
+ * form first typed. Two students can share a name, so this is a
+ * warning for the teacher, never a block.
+ */
+export function findDuplicateNames(students: readonly string[]): string[] {
+  const seen = new Map<string, string>();
+  const dupes: string[] = [];
+  for (const name of students) {
+    const key = name.trim().replace(/\s+/g, ' ').toLowerCase();
+    if (key === '') continue;
+    const first = seen.get(key);
+    if (first === undefined) seen.set(key, name.trim());
+    else if (!dupes.includes(first)) dupes.push(first);
+  }
+  return dupes;
 }
