@@ -189,7 +189,6 @@ export default function AppHomePage() {
   const [query, setQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
-  const [voiceNote, setVoiceNote] = useState(false);
   const [activity, setActivity] = useState<ActivityRow[]>([]);
   const [wotdSaved, setWotdSaved] = useState(false);
 
@@ -368,17 +367,6 @@ export default function AppHomePage() {
           aria-label="Search words, design templates, or tools"
           style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: 15, padding: '10px 0', background: 'transparent', color: APP_COLORS.ink }}
         />
-        <button
-          type="button"
-          aria-label="Voice search"
-          onClick={() => setVoiceNote((v) => !v)}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 8, minHeight: 44, minWidth: 40 }}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={APP_COLORS.muted} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="9" y="2" width="6" height="12" rx="3" />
-            <path d="M5 10a7 7 0 0 0 14 0M12 19v3" />
-          </svg>
-        </button>
         <Link to="/app/scanner" aria-label="Scan to search" style={{ display: 'flex', alignItems: 'center', padding: 8, minHeight: 44, minWidth: 40 }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={APP_COLORS.muted} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 7V5a2 2 0 0 1 2-2h2" />
@@ -389,9 +377,6 @@ export default function AppHomePage() {
           </svg>
         </Link>
       </form>
-      {voiceNote ? (
-        <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>Voice search is coming soon.</div>
-      ) : null}
 
       {/* Word of the Day — real data from the verified pool. Mockup:
           blue->purple gradient with concentric circles, book icon +

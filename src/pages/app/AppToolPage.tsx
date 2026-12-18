@@ -77,7 +77,7 @@ export default function AppToolPage() {
       <div style={{ padding: '16px' }}>
         <h1 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>{meta.titleEn}</h1>
         <div style={{ marginTop: 12, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16 }}>
-          <div style={{ fontSize: 14, lineHeight: 1.5 }}>This tool is coming soon in the app.</div>
+          <div style={{ fontSize: 14, lineHeight: 1.5 }}>This tool is not available in the app yet.</div>
           <div style={{ marginTop: 12 }}>
             <Link to="/app/tools" style={{ fontSize: 14, fontWeight: 700, color: APP_COLORS.blue, textDecoration: 'none' }}>
               ← Edu Tools

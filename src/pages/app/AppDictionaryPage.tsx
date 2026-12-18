@@ -5,7 +5,7 @@
 // synonyms & antonyms chips) + tip footer. All data is REAL: the
 // 6,795-word dictionary, verified synonym records, verified Bangla
 // examples — nothing is invented. Only EN→BN lookup is live in the
-// app today; the other tabs are visibly marked coming soon. The tip
+// app today; unbuilt directions stay hidden (no coming-soon tabs). The tip
 // links to the Edu Scanner; it makes NO OCR claim (OCR is Phase 3).
 // Pronunciation is the browser's own text-to-speech — free, on-device.
 
@@ -23,7 +23,9 @@ import { loadWordHistory } from '../../lib/dictionaryHistory';
 import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS } from './appStyles';
 
-const TABS = ['EN→BN', 'BN→EN', 'EN→EN', 'Grammar'] as const;
+// Only the live direction is shown — unbuilt directions stay hidden
+// (Phase 3.6 batch D–G: no coming-soon tabs in the app).
+const TABS = ['EN→BN'] as const;
 
 function speak(word: string, lang: string, slow: boolean): void {
   try {
@@ -48,7 +50,6 @@ export default function AppDictionaryPage() {
   const [notFound, setNotFound] = useState('');
   const [showHistory, setShowHistory] = useState(false);
   const [showBookmarks, setShowBookmarks] = useState(false);
-  const [voiceNote, setVoiceNote] = useState(false);
   const [savedWords, setSavedWords] = useState<string[]>([]);
   const [historyWords, setHistoryWords] = useState<string[]>([]);
 
@@ -253,12 +254,6 @@ export default function AppDictionaryPage() {
           aria-label="Search for a word"
           style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', fontSize: 15, padding: '10px 0', background: 'transparent', color: APP_COLORS.ink }}
         />
-        <button type="button" aria-label="Voice search" onClick={() => setVoiceNote((v) => !v)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 8, minHeight: 44, minWidth: 40 }}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={APP_COLORS.muted} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="9" y="2" width="6" height="12" rx="3" />
-            <path d="M5 10a7 7 0 0 0 14 0M12 19v3" />
-          </svg>
-        </button>
         <Link to="/app/scanner" aria-label="Scan a page" style={{ display: 'flex', alignItems: 'center', padding: 8, minHeight: 44, minWidth: 40 }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={APP_COLORS.muted} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 7V5a2 2 0 0 1 2-2h2" />
@@ -294,12 +289,10 @@ export default function AppDictionaryPage() {
           ))}
         </ul>
       ) : null}
-      {voiceNote ? <div style={{ marginTop: 8, fontSize: 13, color: APP_COLORS.muted }}>Voice search is coming soon.</div> : null}
 
-      {/* Tabs — only EN→BN is live; the rest are coming soon */}
+      {/* Tabs — only the live EN→BN direction is shown */}
       <div role="tablist" aria-label="Dictionary directions" style={{ display: 'flex', gap: 8, marginTop: 12, overflowX: 'auto', paddingBottom: 4 }}>
         {TABS.map((t) => {
-          const live = t === 'EN→BN';
           return (
             <button
               key={t}
@@ -321,17 +314,12 @@ export default function AppDictionaryPage() {
               }}
             >
               {t}
-              {live ? '' : ' • Coming soon'}
             </button>
           );
         })}
       </div>
 
-      {tab !== 'EN→BN' ? (
-        <div style={{ marginTop: 14, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16, fontSize: 14, color: APP_COLORS.muted }}>
-          {tab} is coming soon — search words in EN→BN for now.
-        </div>
-      ) : notFound ? (
+      {notFound ? (
         <div style={{ marginTop: 14, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 16 }}>
           <div style={{ fontSize: 16, fontWeight: 800 }}>“{notFound}” not found</div>
           <div style={{ fontSize: 14, color: APP_COLORS.muted, marginTop: 4 }}>Check the spelling and try again.</div>

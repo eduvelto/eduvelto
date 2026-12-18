@@ -149,7 +149,7 @@ describe('AppStudioPage editor (v0.2.8)', () => {
     expect(text).toContain('Coaching Banner');
     expect(text).not.toContain('Coming soon');
     const aiArt = container.querySelector('a[href="/app/ai-art"]');
-    expect(aiArt).not.toBeNull();
+    expect(aiArt).toBeNull(); // AI Art shell hidden until it is real (batch D–G)
     // Undo/redo start disabled — nothing to undo yet.
     expect((container.querySelector('button[aria-label="Undo"]') as HTMLButtonElement).disabled).toBe(true);
     expect((container.querySelector('button[aria-label="Redo"]') as HTMLButtonElement).disabled).toBe(true);
@@ -298,7 +298,7 @@ describe('AppStudioPage editor (v0.2.8)', () => {
   it('shows the honest Pro note and the BG Remove note (no AI claim)', async () => {
     const { container } = await renderStudio();
     click(container.querySelector('button[aria-label="Eduvelto Pro"]'));
-    await waitFor(() => (container.textContent ?? '').includes('Eduvelto Pro is coming soon'));
+    await waitFor(() => (container.textContent ?? '').includes('Everything in Studio is free'));
     click(findButton(container, 'BG Remove'));
     await waitFor(() => (container.textContent ?? '').includes('simple colour remover, not AI'));
   });
