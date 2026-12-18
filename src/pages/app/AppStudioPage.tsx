@@ -25,7 +25,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../../components/LangLink';
 import './appStudioFonts.css';
-import { APP_COLORS, APP_GRADIENT_MAIN } from './appStyles';
+import { APP_COLORS } from './appStyles';
 import { downloadBlobInApp } from '../../lib/nativeFileDownload';
 import { clearBrandLogo, loadBrandLogo, saveBrandLogo, saveLibraryFile } from '../../lib/appDocumentLibrary';
 import { downloadBlob } from '../../lib/tools/pdfSample';
