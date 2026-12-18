@@ -12,9 +12,10 @@
 // QUESTION SOURCE — ONLY VERIFIED QUESTIONS. A bundle counts
 // as verified when status === 'published' AND reviewStatus ===
 // 'Published' (deriveVerificationStatus in jobCentralBank.ts).
-// The verified pool today is the 35 owner-verified BCS English
-// questions (bcs-english-batch1) plus any other published
-// bundle. The 6,349 Job + 977 Admission DRAFTS are NEEDS-REVIEW
+// The published public bundle is 208 questions (35 owner-verified
+// BCS English Batch-1 + 173 verified 46th BCS PYQs). The Job +
+// Admission DRAFT banks (recount 18 Dec 2026: 17,929 Job + 11,963
+// Admission draft questions in banks/) are NEEDS-REVIEW
 // — they are never listed, never loaded, never presented as
 // verified. A category with no verified bundle shows the honest
 // empty state ("এই বিভাগে এখনো যাচাইকৃত প্রশ্ন নেই") and the
@@ -177,7 +178,7 @@ export interface VerifiedMockBundle {
  * True only for a VERIFIED runnable bundle: published +
  * reviewStatus Published, kind topic/previous (mock-kind
  * bundles are receipt-gated to the Job engine), at least one
- * usable question. DRAFTS (incl. the 6,349 Job + 977 Admission
+ * usable question. DRAFTS (incl. the Job + Admission draft banks
  * NEEDS-REVIEW questions) fail here and are never listed.
  */
 export function isVerifiedBundle(doc: Record<string, unknown>): boolean {

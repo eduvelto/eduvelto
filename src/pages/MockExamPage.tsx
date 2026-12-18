@@ -19,8 +19,10 @@
 // (loadMockKeyAfterSubmit) and is never cached — the bundle
 // cache (mockExamCache.ts) holds questions + options only.
 // Scores are CLIENT-CALCULATED (JOB_PRACTICE_RESULT_LABEL on
-// every result view) and the attempt is NOT saved to Firestore
-// — the result lives on this page only.
+// every result view) and the attempt is NOT saved to Firestore.
+// A device-local summary (score fields only, no key/selections)
+// persists in localStorage via mockAttemptStore.ts so the hub can
+// show recent attempts on this device after a reload.
 //
 // LOGIN: exam-taking requires login (standing rule). Signed-out
 // visitors see the login wall; the hub list itself is only
@@ -57,6 +59,7 @@ import { TOPIC_ACTION_BADGE_BN, TOPIC_ACTION_BADGE_EN } from '../lib/jobAnalysis
 import { computeRemainingMillis, resolveExamClockOffsetMillis } from '../lib/mockTimer';
 import { JOB_PRACTICE_RESULT_LABEL_EN } from '../lib/jobEngine';
 import type { JobAttemptResult } from '../lib/jobEngine';
+import { loadMockAttempts, saveMockAttempt, type StoredMockAttempt } from '../lib/mockAttemptStore';
 import type { PracticeBundleWithId } from '../lib/jobPractice';
 
 type Phase = 'loading' | 'hub' | 'intro' | 'running' | 'result' | 'error';
@@ -104,6 +107,7 @@ export default function MockExamPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [result, setResult] = useState<JobAttemptResult | null>(null);
+  const [recentAttempts, setRecentAttempts] = useState<StoredMockAttempt[]>(() => loadMockAttempts());
 
   const questionStartRef = useRef<number>(0);
   const timeMapRef = useRef<Record<number, number>>({});
@@ -265,6 +269,22 @@ export default function MockExamPage() {
         submittedAtMillis: submitMillis,
       });
       setResult(scored);
+      // Device-local persistence only (no Firestore, no key stored).
+      if (meta) {
+        setRecentAttempts(saveMockAttempt({
+          bundleId: bundle.docId,
+          titleBn: meta.titleBn,
+          titleEn: meta.titleEn,
+          submittedAtMillis: submitMillis,
+          score: scored.score,
+          totalMarks: scored.totalMarks,
+          correctCount: scored.correctCount,
+          wrongCount: scored.wrongCount,
+          unansweredCount: scored.unansweredCount,
+          percentage: scored.percentage,
+          timeSpentSeconds: scored.timeSpentSeconds,
+        }));
+      }
       setPhase('result');
     } catch (err: unknown) {
       setSubmitError(err instanceof Error ? err.message : 'ফলাফল হিসাব করা যায়নি — আবার চেষ্টা করুন।');
@@ -272,7 +292,7 @@ export default function MockExamPage() {
     } finally {
       setSubmitting(false);
     }
-  }, [bundle, selected, negativeMarking, startedAtMillis, flushQuestionTime]);
+  }, [bundle, meta, selected, negativeMarking, startedAtMillis, flushQuestionTime]);
 
   // Auto-submit at the deadline (once).
   useEffect(() => {
@@ -331,6 +351,32 @@ export default function MockExamPage() {
       {/* ------------------------- HUB ------------------------- */}
       {user && phase === 'hub' ? (
         <div style={{ display: 'grid', gap: 16 }}>
+          {recentAttempts.length > 0 ? (
+            <Card>
+              <h2 style={{ margin: '0 0 6px', fontSize: 20 }}>
+                {t({ bn: 'এই ডিভাইসে সাম্প্রতিক মক', en: 'Recent mocks on this device' })}
+              </h2>
+              <p style={{ margin: '0 0 12px', color: 'var(--muted)' }}>
+                {t({
+                  bn: 'এগুলো শুধু এই ডিভাইসে সংরক্ষিত অনুশীলন ফলাফল — অ্যাকাউন্টে সিঙ্ক হয় না।',
+                  en: 'Practice results saved on this device only — not synced to your account.',
+                })}
+              </p>
+              <div style={{ display: 'grid', gap: 8 }}>
+                {recentAttempts.slice(0, 5).map((a) => (
+                  <div key={`${a.bundleId}-${a.submittedAtMillis}`} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', borderTop: '1px solid var(--line)', paddingTop: 8 }}>
+                    <span style={{ fontWeight: 700 }}>{lang === 'bn' ? a.titleBn : a.titleEn}</span>
+                    <span style={{ color: 'var(--muted)' }}>
+                      {t({
+                        bn: `স্কোর ${a.score}/${a.totalMarks} · সঠিক ${a.correctCount} · ভুল ${a.wrongCount}`,
+                        en: `Score ${a.score}/${a.totalMarks} · correct ${a.correctCount} · wrong ${a.wrongCount}`,
+                      })}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ) : null}
           {/* Job — deep-link to the Job mock engine. */}
           <Card>
             <h2 style={{ margin: '0 0 6px', fontSize: 20 }}>
@@ -375,10 +421,10 @@ export default function MockExamPage() {
                     <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
                       {t({
                         bn: cat.category === 'admission'
-                          ? '৯৭৭টি ভর্তির খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।'
+                          ? 'ভর্তির খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।'
                           : 'খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।',
                         en: cat.category === 'admission'
-                          ? '977 admission draft questions exist — only published questions are shown here.'
+                          ? 'Admission draft questions exist — only published questions are shown here.'
                           : 'Draft questions exist — only published questions are shown here.',
                       })}
                     </p>

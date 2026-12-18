@@ -1,5 +1,16 @@
 # Eduvelto question banks — landed copies (27 Nov 2026, landing/content)
 
+> **Recount 18 Dec 2026 (Phase 3.6 batch D–G)** — the landed-copy
+> figures below are the 27–29 Nov 2026 snapshot and are STALE as
+> totals. Counting every JSON file recursively today:
+> `job-questions-drafts/` 275 files / 17,929 questions,
+> `admission-questions-drafts/` 173 files / 11,963 questions
+> (all NEEDS-REVIEW), `academic-questions-drafts/` 2 files / 45
+> questions, `pyq-46th-bcs-verified.json` 173 verified PYQs.
+> Verdict breakdowns below describe only the Nov landing subset —
+> do not quote them as current bank totals. The published public
+> bundle remains 208 (35 owner-verified Batch-1 + 173 PYQs).
+
 How the app actually consumes this data (mechanics — read first):
 
 - The Job / Admission / Academic banks do NOT live in the app repo as

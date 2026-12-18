@@ -65,7 +65,11 @@
 //     Primary and NTRCA have 0 verified questions in every subject,
 //     so they get none. Every mock is labelled practice only.
 //
-// BANK STATE (recounted 29 Nov 2026 from the cleaned bank
+// BANK STATE — 29 Nov 2026 SNAPSHOT, not current totals (draft
+// banks recounted 18 Dec 2026: Job 17,929 + Admission 11,963 in
+// banks/; see banks/README.md). BANK_STATE below still describes
+// the Nov verified/serving subset the public bundle is built from.
+// (recounted 29 Nov 2026 from the cleaned bank
 // banks/job-questions-drafts — 7,878 total after the 30-question
 // audit cleanup; supersedes the 28 Nov owner-brief figures, which
 // predate the landing shuffle fixes):

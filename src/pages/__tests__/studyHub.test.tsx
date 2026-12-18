@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { Route, Routes } from 'react-router-dom';
 import StudyHubPage from '../StudyHubPage';
-import AppStudyPage from '../app/AppStudyPage';
+import AppStudyPage, { appStudyLang } from '../app/AppStudyPage';
 import { resolveRouteSeo } from '../../lib/seo';
 import { PRERENDER_STATIC_PATHS } from '../../../scripts/prerender.mjs';
 import { isKnownRoute } from '../../../functions/[[path]].js';
@@ -81,6 +81,13 @@ describe('Education Ecosystem batch 1 (Phase 3.6)', () => {
     expect(en).toContain('/en/learn/practice');
     expect(en).toContain('/en/exam');
     expect(en).toContain('/en/question-maker');
+  });
+
+  it('app study links follow the saved website language', () => {
+    expect(appStudyLang({ getItem: () => 'bn' })).toBe('bn');
+    expect(appStudyLang({ getItem: () => 'en' })).toBe('en');
+    expect(appStudyLang({ getItem: () => null })).toBe('en');
+    expect(appStudyLang(null)).toBe('en');
   });
 
   it('app study links dictionary, practice, exam and question maker', () => {

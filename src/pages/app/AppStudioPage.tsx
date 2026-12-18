@@ -934,8 +934,8 @@ export default function AppStudioPage() {
 
       {proOpen ? (
         <div role="status" style={{ marginTop: 10, background: APP_COLORS.surface, border: `1px solid ${APP_COLORS.border}`, borderRadius: 12, padding: 12, fontSize: 13, color: APP_COLORS.muted, lineHeight: 1.5 }}>
-          <strong style={{ color: APP_COLORS.ink }}>Eduvelto Pro is coming soon.</strong> There are no paid
-          features yet — everything in Studio is free for now.
+          <strong style={{ color: APP_COLORS.ink }}>Everything in Studio is free.</strong> There are no paid
+          features — all tools here are free to use.
           <div style={{ marginTop: 8 }}>
             <button type="button" onClick={() => setProOpen(false)} style={chipBtn}>
               Close
@@ -1529,12 +1529,6 @@ export default function AppStudioPage() {
             {t.label}
           </button>
         ))}
-        <Link
-          to="/app/ai-art"
-          style={{ flexShrink: 0, background: 'transparent', color: APP_COLORS.ink, border: `1px solid ${APP_COLORS.border}`, borderRadius: 20, padding: '8px 14px', fontSize: 13, fontWeight: 700, textDecoration: 'none', minHeight: 40, display: 'flex', alignItems: 'center' }}
-        >
-          AI Art
-        </Link>
       </div>
 
       {/* Active tab panel */}
@@ -1597,11 +1591,8 @@ export default function AppStudioPage() {
               Tables and charts stay editable — tap one on the canvas, then edit its data in the
               Edit Text panel. Draw adds freehand strokes with your finger.
             </p>
-            <Link to="/app/ai-art" style={{ display: 'block', marginTop: 16, background: APP_GRADIENT_MAIN, color: '#ffffff', fontWeight: 800, fontSize: 14, padding: '12px 18px', borderRadius: 12, textDecoration: 'none', textAlign: 'center' }}>
-              ✨ Create with AI… — opens AI Art
-            </Link>
             <p style={{ fontSize: 12, color: APP_COLORS.muted, marginTop: 8, lineHeight: 1.5 }}>
-              AI image generation is not available yet — AI Art explains why.
+              AI image generation is not available in Studio.
             </p>
           </div>
         ) : null}
@@ -1834,12 +1825,6 @@ export default function AppStudioPage() {
             ) : null}
           </div>
         ) : null}
-      </div>
-
-      <div style={{ marginTop: 4, paddingBottom: 24 }}>
-        <Link to="/app/ai-art" style={{ display: 'block', background: APP_GRADIENT_MAIN, color: '#ffffff', fontWeight: 800, fontSize: 14, padding: '12px 18px', borderRadius: 12, textDecoration: 'none', textAlign: 'center' }}>
-          ✨ View AI Art Studio
-        </Link>
       </div>
     </div>
   );
