@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   QPG_PRESETS,
+  buildTeacherCustomQuestion,
   deleteQpgSavedPaper,
+  duplicateQpgSavedPaper,
   loadQpgSavedPapers,
   mergeQpgMistakes,
   parseQpgCustomImport,
@@ -130,6 +132,31 @@ describe('saved papers round-trip (localStorage)', () => {
     expect(papers[0].name).toBe('নতুন নাম');
     expect(renameQpgSavedPaper(papers, 's1', '  ')).toEqual(papers);
     expect(deleteQpgSavedPaper(papers, 's1')).toEqual([]);
+  });
+
+  it('duplicate makes an independent copy, newest first', () => {
+    const entry: QpgSavedPaper = { id: 's1', name: 'আমার পেপার', savedAt: '2026-12-11T00:00:00Z', paper };
+    const papers = duplicateQpgSavedPaper([entry], 's1', 's2', '2026-12-18T00:00:00Z');
+    expect(papers).toHaveLength(2);
+    expect(papers[0].id).toBe('s2');
+    expect(papers[0].name).toBe('আমার পেপার (কপি)');
+    papers[0].paper.questions.pop();
+    expect(papers[1].paper.questions).toHaveLength(paper.questions.length);
+    expect(duplicateQpgSavedPaper(papers, 'nope', 's3', 'x')).toEqual(papers);
+    expect(GEN).toContain('কপি করুন');
+  });
+
+  it('teacher-custom short/written/fill/true-false reuse shapes + explanation', () => {
+    const short = buildTeacherCustomQuestion({ kind: 'short', text: 'সংজ্ঞা দাও', explanation: 'উত্তর নোট', id: 'c1' });
+    expect(short?.type).toBe('short');
+    expect(short?.explanation).toBe('উত্তর নোট');
+    expect(buildTeacherCustomQuestion({ kind: 'written', text: 'রচনা লেখো', id: 'c2' })?.type).toBe('written');
+    expect(buildTeacherCustomQuestion({ kind: 'fill', text: 'ঢাকা ____ রাজধানী', id: 'c3' })?.type).toBe('short');
+    const tf = buildTeacherCustomQuestion({ kind: 'true-false', text: 'পৃথিবী গোল', trueFalseAnswer: 'B', id: 'c4' });
+    expect(tf?.type).toBe('mcq');
+    expect(tf?.options?.map((o) => o.text)).toEqual(['সত্য', 'মিথ্যা']);
+    expect(tf?.correctLetter).toBe('B');
+    expect(buildTeacherCustomQuestion({ kind: 'short', text: '  ', id: 'c5' })).toBeNull();
   });
 
   it('corrupt storage reads as no saved papers', () => {

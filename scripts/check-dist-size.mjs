@@ -18,8 +18,9 @@
 //   dir defaults to 'dist' (relative to the current working directory).
 //   --limit-mib overrides the 25 MiB limit (tests only — never use a
 //   higher limit for a real build; Pages will still reject the file).
-import { readdir, stat } from 'node:fs/promises';
-import { join, relative, resolve } from 'node:path';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /** Cloudflare Pages maximum size for a single site asset, in bytes. */
@@ -83,6 +84,64 @@ export async function checkDistSize(dir, limitBytes = PAGES_MAX_ASSET_BYTES) {
   return { oversized, largest, total };
 }
 
+/**
+ * Scan dist HTML for broken local asset references and leaked
+ * prerender error stacks (Phase 3.5 batch 2). A prerendered page
+ * whose modulepreload/script/css href points at a chunk that is
+ * not in dist renders blank live while the build stays green, and
+ * a surviving `data-stck` attribute leaks build-machine stack
+ * paths into public HTML. Both fail the build here.
+ * Returns [{ path, problem }] — path relative to dir.
+ */
+export async function findBrokenHtmlRefs(dir) {
+  const root = resolve(dir);
+  const problems = [];
+  const htmlFiles = [];
+  const walk = async (current) => {
+    for (const entry of await readdir(current, { withFileTypes: true })) {
+      const full = join(current, entry.name);
+      if (entry.isDirectory()) await walk(full);
+      else if (entry.isFile() && entry.name.endsWith('.html')) htmlFiles.push(full);
+    }
+  };
+  await walk(root);
+  const existsCache = new Map();
+  const targetExists = (target) => {
+    if (!existsCache.has(target)) existsCache.set(target, existsSync(target));
+    return existsCache.get(target);
+  };
+  const checkFile = async (full) => {
+    const html = await readFile(full, 'utf8');
+    const rel = relative(root, full);
+    if (html.includes('data-stck')) {
+      problems.push({ path: rel, problem: 'contains data-stck (leaked prerender error stack)' });
+    }
+    const refs = [];
+    for (const m of html.matchAll(/<script[^>]+src="([^"]+)"/g)) refs.push(m[1]);
+    for (const m of html.matchAll(/<link[^>]+href="([^"]+)"[^>]*>/g)) {
+      if (/rel="(?:modulepreload|stylesheet)"/.test(m[0])) refs.push(m[1]);
+    }
+    for (const ref of refs) {
+      if (/^(?:https?:)?\/\//.test(ref) || ref.startsWith('data:')) continue;
+      const clean = ref.split(/[?#]/)[0];
+      if (!clean) continue;
+      let decoded;
+      try { decoded = decodeURIComponent(clean); } catch { decoded = clean; }
+      const target = decoded.startsWith('/')
+        ? join(root, decoded.slice(1))
+        : join(dirname(full), decoded);
+      if (!targetExists(target)) {
+        problems.push({ path: rel, problem: `missing referenced asset: ${ref}` });
+      }
+    }
+  };
+  for (let i = 0; i < htmlFiles.length; i += 64) {
+    await Promise.all(htmlFiles.slice(i, i + 64).map(checkFile));
+  }
+  problems.sort((a, b) => a.path.localeCompare(b.path));
+  return problems;
+}
+
 function formatMiB(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
 }
@@ -108,8 +167,13 @@ if (isMain) {
       console.error(`check-dist-size: cannot scan ${dir}: ${err.message}`);
       process.exitCode = 2;
     }
+    const htmlProblems = result ? await findBrokenHtmlRefs(dir).catch(() => []) : [];
     if (result) {
-      if (result.oversized.length > 0) {
+      if (htmlProblems.length > 0) {
+        console.error(`check-dist-size: FAILED — ${htmlProblems.length} broken HTML reference(s) in ${dir}:`);
+        for (const p of htmlProblems.slice(0, 50)) console.error(`  ${p.path} — ${p.problem}`);
+        process.exitCode = 1;
+      } else if (result.oversized.length > 0) {
         console.error(
           `check-dist-size: FAILED — ${result.oversized.length} file(s) in ${dir} exceed the Cloudflare Pages 25 MiB single-asset limit:`,
         );

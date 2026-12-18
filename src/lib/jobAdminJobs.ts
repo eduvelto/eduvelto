@@ -101,6 +101,10 @@ export interface AdminListItem {
   status: string;
   reviewStatus: string;
   updatedAtMillis: number | null;
+  /** jobQuestions only (batch 2 review actions): author for the
+   *  no-self-approval guard, unresolved duplicate count. */
+  authorId?: string | null;
+  duplicateCount?: number;
 }
 
 /** One page of jobQuestions for the admin questions list (§5.1 #1).
@@ -128,6 +132,8 @@ export async function listAdminJobQuestions(args?: {
           ? `${String(data.reviewStatus ?? '')} · ${candidates} duplicate candidate(s)`
           : String(data.reviewStatus ?? ''),
       updatedAtMillis: null,
+      authorId: typeof data.authorId === 'string' ? data.authorId : null,
+      duplicateCount: candidates,
     };
   });
 }

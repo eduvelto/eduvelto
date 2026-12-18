@@ -1009,7 +1009,9 @@ export async function renderAnswerKeyCanvases(paper: QpgPaper): Promise<HTMLCanv
     .map((_q, i) => i)
     .filter((i) => {
       const q = paper.questions[i];
-      return (q.parts ?? []).some((part) => part.answerOutline?.trim());
+      // Short/written/fill explanations ride the same hint pages
+      // (batch 2) — teacher answer key only, never the paper.
+      return (q.parts ?? []).some((part) => part.answerOutline?.trim()) || !!q.explanation?.trim();
     });
   if (indices.length === 0 && hintIndices.length === 0) return [];
   const host = document.createElement('div');

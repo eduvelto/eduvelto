@@ -10,14 +10,13 @@
 // belonged to that level.)
 //
 // HONESTY: the level definitions carry the LIVE mapping (educationType +
-// classLevel values) used to filter books/quizzes. Class 6–8 now has 12
-// Class 8 books in the library (imported Dec 2026), so its `educationType`
-// is 'Class 8' and its dashboard shows those books. Classes 6–7 are real
-// classLevel values too (NCTB textbooks, Dec 2026) — the level filter
-// matches 'Class 6', 'Class 7' and 'Class 8'; there are no NCTB books in
-// the database yet, so the level shows the existing honest empty state
-// until the official list arrives. Counts are always computed
-// from the live fetched books, never hard-coded.
+// classLevel values) used to filter books/quizzes. Class 6–8 spans
+// three classLevel values ('Class 6'/'Class 7'/'Class 8', NCTB
+// textbooks + Class 8 question banks, Dec 2026) whose rows do not
+// all share one educationType — so this level matches on classLevel
+// alone (see levelMatchesRow); requiring educationType 'Class 8'
+// hid Class 6/7 NCTB rows. Counts are always computed from the
+// live fetched books, never hard-coded.
 // (Classes 1–5 were removed from the platform 27 Nov 2026, owner order —
 // see git history. The green #15803D accent belonged to that level.)
 // Class accent colours (owner's dream-design reference, 21 Nov 12:21):
@@ -65,10 +64,9 @@ export const CLASS_LEVELS: ClassLevelDef[] = [
     accentDeep: '#1E3A8A',
     educationType: 'Class 8',
     // NCTB textbooks (Dec 2026): Classes 6–7 are real classLevel values
-    // now; Class 8 question banks keep classLevel 'Class 8'. The level
-    // filter maps a multi-value level to educationType only, so all three
-    // classes list together under শ্রেণি ৬–৮; dashboards pick them up via
-    // booksForClass with no other change.
+    // now; Class 8 question banks keep classLevel 'Class 8'. All three
+    // classes list together under শ্রেণি ৬–৮ via classLevel-only
+    // matching (levelMatchesRow) — educationType varies by source.
     classLevels: ['Class 6', 'Class 7', 'Class 8'],
   },
   {
@@ -125,20 +123,30 @@ export function classLevelBySlug(slug: string): ClassLevelDef | undefined {
   return CLASS_LEVELS.find((c) => c.slug === slug);
 }
 
+/** Does a row belong to this level? Class 6–8 matches on classLevel
+ *  alone (its rows carry mixed educationType values by source);
+ *  every other level requires its educationType too, so e.g. an
+ *  SSC-vocational row never leaks into the SSC level. */
+export function levelMatchesRow(
+  def: ClassLevelDef,
+  row: { educationType?: string; type?: string; classLevel: string },
+): boolean {
+  if (!def.classLevels.includes(row.classLevel)) return false;
+  if (def.slug === 'class-6-8') return true;
+  const type = row.educationType ?? row.type ?? '';
+  return type === def.educationType;
+}
+
 /** Live Published books belonging to this level — empty when the level has no books. */
 export function booksForClass(books: Book[], def: ClassLevelDef): Book[] {
   if (!def.educationType) return [];
-  return books.filter(
-    (b) => b.educationType === def.educationType && def.classLevels.includes(b.classLevel),
-  );
+  return books.filter((b) => levelMatchesRow(def, b));
 }
 
 /** Live Published quizzes belonging to this level. */
 export function quizzesForClass(quizzes: Quiz[], def: ClassLevelDef): Quiz[] {
   if (!def.educationType) return [];
-  return quizzes.filter(
-    (q) => q.educationType === def.educationType && def.classLevels.includes(q.classLevel),
-  );
+  return quizzes.filter((q) => levelMatchesRow(def, q));
 }
 
 /** Distinct live departments (subjects) of this level's books, sorted. */
@@ -200,8 +208,7 @@ export function matchesClassFilter(
   if (classFilter.startsWith('level:')) {
     const def = classLevelBySlug(classFilter.slice('level:'.length));
     if (!def || !def.educationType) return false; // level with no books yet
-    const type = row.educationType ?? row.type ?? '';
-    return type === def.educationType && def.classLevels.includes(row.classLevel);
+    return levelMatchesRow(def, row);
   }
   return row.classLevel === classFilter;
 }

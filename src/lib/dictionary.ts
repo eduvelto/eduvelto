@@ -67,8 +67,9 @@ export const DICTIONARY_WORD_COUNT = 6795;
  *  6,795 words = 13,590 files — over the limit alongside the rest of
  *  the site (21,387 files at the cap raise, which failed the Cloudflare
  *  build — coordinator #13, 7 Dec 2026). So only COMPLETE words (not in
- *  THIN_DICTIONARY_WORDS) get prerendered HTML — 609 words, 1,218 files.
- *  ALL 6,795 words still get a sitemap entry, and thin word pages stay
+ *  THIN_DICTIONARY_WORDS) get prerendered HTML; the complete/thin split
+ *  moves as enrichment batches land (guarded by dictionary.test.ts).
+ *  ALL words still get a sitemap entry, and thin word pages stay
  *  live + render client-side with robots noindex (see isThinDictionaryWord
  *  in seo.ts). Keep in sync with the cap in scripts/prerender.mjs main() —
  *  the sitemap-drift test asserts the two agree. */
@@ -143,9 +144,9 @@ export function dictionaryRoutes(): string[] {
  *  prerendered (Cloudflare Pages 20,000-file limit + prerender-slice
  *  heap — coordinator #13, 7 Dec 2026): they stay live, stay out of
  *  the sitemap, render client-side, and carry robots noindex until
- *  enrichment lifts them out of the thin set. 609 routes at the 7 Dec
- *  2026 thin count (6,186 thin of 6,795); the count grows as batches
- *  land — update dictionary.test.ts when it moves. */
+ *  enrichment lifts them out of the thin set. The route count grows
+ *  as batches land — dictionary.test.ts guards the current split;
+ *  no enrichment is ever invented to lift a word out of thin. */
 export function dictionaryPrerenderRoutes(): string[] {
   const thinSlugs = new Set([...THIN_DICTIONARY_WORDS].map((w) => dictionarySlug(w)));
   return dictionaryRoutes()

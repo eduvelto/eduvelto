@@ -21,7 +21,8 @@
     "generate:academic-chapters-slim": "node scripts/generate-academic-chapters-slim.mjs",
     "build:pages": "npm run generate:verified-chunks && npm run generate:practice-chunks && npm run generate:academic-map && npm run build && npm run prerender:slices && node scripts/check-dist-size.mjs",
     "backup": "node scripts/backup-firestore.mjs",
-    "audit": "node scripts/audit-site.mjs"
+    "audit": "node scripts/audit-site.mjs",
+    "test:e2e": "node scripts/e2e-tools.mjs --serve=dist"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

@@ -213,6 +213,84 @@ export function deleteQpgSavedPaper(papers: QpgSavedPaper[], id: string): QpgSav
   return papers.filter((p) => p.id !== id);
 }
 
+/** Duplicate a saved paper (Phase 3.5 batch 2): deep copy under a
+ *  new id, name suffixed " (কপি)", newest first. The copy shares
+ *  nothing with the original, so editing one never touches the
+ *  other. Unknown id returns the list unchanged. Pure. */
+export function duplicateQpgSavedPaper(
+  papers: QpgSavedPaper[],
+  id: string,
+  newId: string,
+  savedAt: string,
+): QpgSavedPaper[] {
+  const source = papers.find((p) => p.id === id);
+  if (!source || papers.some((p) => p.id === newId)) return papers;
+  const copy: QpgSavedPaper = {
+    id: newId,
+    name: `${source.name} (কপি)`,
+    savedAt,
+    paper: JSON.parse(JSON.stringify(source.paper)) as QpgPaper,
+  };
+  return [copy, ...papers];
+}
+
+// ---------------------------------------------------------------------
+// Teacher-custom short / written / fill / true-false (batch 2)
+// ---------------------------------------------------------------------
+
+export type QpgTeacherCustomKind = 'short' | 'written' | 'fill' | 'true-false';
+
+/** Build one teacher-custom question reusing existing shapes:
+ *  short/written/fill are non-MCQ types (fill rides the 'short'
+ *  type, matching QPG_SECTION_TYPES), true-false is an MCQ with
+ *  two options (সত্য/মিথ্যা). `explanation` is the teacher's own
+ *  answer note — it surfaces in the answer key (PDF/DOCX/screen),
+ *  never on the student paper. Returns null on empty text. Pure. */
+export function buildTeacherCustomQuestion(args: {
+  kind: QpgTeacherCustomKind;
+  text: string;
+  explanation?: string;
+  trueFalseAnswer?: 'A' | 'B';
+  chapterId?: string;
+  id: string;
+}): QpgQuestion | null {
+  const text = args.text.trim();
+  if (!text) return null;
+  const base: QpgQuestion = {
+    id: args.id,
+    chapterId: args.chapterId ?? 'teacher-custom',
+    chapterNameBn: 'শিক্ষকের নিজের প্রশ্ন',
+    topicId: 'teacher-custom',
+    topicNameBn: 'নিজের প্রশ্ন',
+    topicNameEn: 'Teacher question',
+    type: 'short',
+    difficulty: 'unspecified',
+    verified: true,
+    source: 'teacher-custom',
+    cognitiveLevel: 'unspecified',
+    nature: 'unspecified',
+    edited: true,
+    questionText: text,
+    explanation: (args.explanation ?? '').trim(),
+    sourceNote: 'Teacher-added question for this paper only.',
+    marks: 2,
+  };
+  if (args.kind === 'written') return { ...base, type: 'written', marks: 10 };
+  if (args.kind === 'true-false') {
+    return {
+      ...base,
+      type: 'mcq',
+      options: [
+        { letter: 'A', text: 'সত্য' },
+        { letter: 'B', text: 'মিথ্যা' },
+      ],
+      correctLetter: args.trueFalseAnswer ?? 'A',
+      marks: 1,
+    };
+  }
+  return base; // short + fill
+}
+
 // Working paper auto-save (survives refresh; cleared on reset).
 export function saveQpgWorkingPaper(
   paper: QpgPaper | null,

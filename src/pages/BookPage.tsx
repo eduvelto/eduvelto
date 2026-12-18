@@ -122,6 +122,7 @@ export default function BookPage() {
               {isNctbBook(book) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
               <Chip>{book.department}</Chip>
               <Chip tone="outline">{book.classLevel}</Chip>
+              {book.editionYear ? <Chip tone="outline">{t({ bn: `সংস্করণ ${book.editionYear}`, en: `Edition ${book.editionYear}` })}</Chip> : null}
               <Chip tone="outline">{t({ bn: `কোড ${book.paperCode}`, en: `Code ${book.paperCode}` })}</Chip>
               {book.credit ? <Chip tone="gold">{t({ bn: `ক্রেডিট ${book.credit}`, en: `Credit ${book.credit}` })}</Chip> : null}
               {book.marks ? <Chip tone="gold">{t({ bn: `নম্বর ${book.marks}`, en: `Marks ${book.marks}` })}</Chip> : null}

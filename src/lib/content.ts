@@ -58,6 +58,9 @@ export interface Book {
   stream?: 'general' | 'madrasa' | 'technical' | 'higher';
   level?: string;
   group?: string;
+  /** Textbook edition year (NCTB listings) — shown only when the
+   *  row actually carries it; never guessed. */
+  editionYear?: number;
 }
 
 export interface Chapter {
@@ -169,6 +172,7 @@ function toBook(id: string, d: Record<string, unknown>): Book {
     stream: typeof d.stream === 'string' ? (d.stream as Book['stream']) : undefined,
     level: typeof d.level === 'string' ? d.level : undefined,
     group: typeof d.group === 'string' ? d.group : undefined,
+    editionYear: typeof d.editionYear === 'number' ? d.editionYear : undefined,
   };
 }
 

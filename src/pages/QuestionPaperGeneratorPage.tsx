@@ -138,7 +138,9 @@ import { commitClearableNumber } from '../lib/clearableNumber';
 import {
   QPG_EMPTY_STRUCTURE,
   QPG_PRESETS,
+  buildTeacherCustomQuestion,
   deleteQpgSavedPaper,
+  duplicateQpgSavedPaper,
   loadQpgMistakes,
   loadQpgSavedPapers,
   loadQpgWorkingPaper,
@@ -155,6 +157,7 @@ import {
   saveQpgWorkingPaper,
   upsertQpgSavedPaper,
   type QpgMistakeEntry,
+  type QpgTeacherCustomKind,
   type QpgSavedPaper,
   type QpgStructure,
 } from '../lib/qpgWorkspace';
@@ -465,7 +468,9 @@ export default function QuestionPaperGeneratorPage() {
   const [importText, setImportText] = useState('');
   const [importMsg, setImportMsg] = useState('');
   const [shareMsg, setShareMsg] = useState('');
-  const [customKind, setCustomKind] = useState<'mcq' | 'cq'>('mcq');
+  const [customKind, setCustomKind] = useState<'mcq' | 'cq' | QpgTeacherCustomKind>('mcq');
+  const [customExplanation, setCustomExplanation] = useState('');
+  const [customTfAnswer, setCustomTfAnswer] = useState<'A' | 'B'>('A');
   const [customStem, setCustomStem] = useState('');
   const [customParts, setCustomParts] = useState(['', '', '', '']);
   const [customPartMarks, setCustomPartMarks] = useState([1, 2, 3, 4]);
@@ -1386,6 +1391,32 @@ export default function QuestionPaperGeneratorPage() {
   };
 
   const addCustomQuestion = () => {
+    if (customKind !== 'mcq' && customKind !== 'cq') {
+      const q = buildTeacherCustomQuestion({
+        kind: customKind,
+        text: customText,
+        explanation: customExplanation,
+        trueFalseAnswer: customTfAnswer,
+        chapterId: chapterIds[0],
+        id: `teacher-custom-${customKind}-${Date.now().toString(36)}`,
+      });
+      if (!q) {
+        setCustomError('প্রশ্নটি লিখুন।');
+        return;
+      }
+      setCustomQuestions((prev) => [...prev, q]);
+      const secId = customSectionId || editorSections[0]?.id;
+      if (paper && secId) {
+        setEditorSections((prev) =>
+          prev.map((sec) => (sec.id === secId ? { ...sec, questionIds: [...sec.questionIds, q.id] } : sec)),
+        );
+      }
+      setCustomText('');
+      setCustomExplanation('');
+      setCustomError('');
+      setStructureMsg('নিজের প্রশ্ন যোগ হয়েছে — পেপার তৈরি/প্রয়োগ করলে আসবে।');
+      return;
+    }
     if (customKind === 'cq') {
       const stem = customStem.trim();
       const parts = customParts.map((x) => x.trim());
@@ -1416,7 +1447,7 @@ export default function QuestionPaperGeneratorPage() {
           question,
           answerOutline: '',
         })),
-        explanation: '',
+        explanation: customExplanation.trim(),
         sourceNote: 'Teacher-added question for this paper only.',
         marks: customPartMarks.reduce((sum, m) => sum + Math.max(1, m || 1), 0),
       };
@@ -1429,6 +1460,7 @@ export default function QuestionPaperGeneratorPage() {
       }
       setCustomStem('');
       setCustomParts(['', '', '', '']);
+      setCustomExplanation('');
       setCustomError('');
       setStructureMsg('নিজের সৃজনশীল প্রশ্ন যোগ হয়েছে — পেপার তৈরি/প্রয়োগ করলে আসবে।');
       return;
@@ -1460,7 +1492,7 @@ export default function QuestionPaperGeneratorPage() {
         text: o,
       })),
       correctLetter: customCorrect,
-      explanation: '',
+      explanation: customExplanation.trim(),
       sourceNote: 'Teacher-added question for this paper only.',
       marks: 1,
     };
@@ -1475,6 +1507,7 @@ export default function QuestionPaperGeneratorPage() {
     setStructureMsg('নিজের প্রশ্ন যোগ হয়েছে — পেপার তৈরি/প্রয়োগ করলে আসবে।');
     setCustomText('');
     setCustomOptions(['', '', '', '']);
+    setCustomExplanation('');
     setCustomError('');
   };
 
@@ -3341,11 +3374,31 @@ export default function QuestionPaperGeneratorPage() {
               যোগ করা প্রশ্ন: {customQuestions.length}টি। সাজাতে চাইলে লিখুন **মোটা**, *বাঁকা*,
               __আন্ডারলাইন__, ==হাইলাইট==।
             </p>
-            <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+            <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
               <Button size="sm" variant={customKind === 'mcq' ? 'primary' : 'outline'} onClick={() => setCustomKind('mcq')}>MCQ</Button>
               <Button size="sm" variant={customKind === 'cq' ? 'primary' : 'outline'} onClick={() => setCustomKind('cq')}>সৃজনশীল (CQ)</Button>
+              <Button size="sm" variant={customKind === 'short' ? 'primary' : 'outline'} onClick={() => setCustomKind('short')}>সংক্ষিপ্ত</Button>
+              <Button size="sm" variant={customKind === 'written' ? 'primary' : 'outline'} onClick={() => setCustomKind('written')}>রচনামূলক</Button>
+              <Button size="sm" variant={customKind === 'fill' ? 'primary' : 'outline'} onClick={() => setCustomKind('fill')}>শূন্যস্থান</Button>
+              <Button size="sm" variant={customKind === 'true-false' ? 'primary' : 'outline'} onClick={() => setCustomKind('true-false')}>সত্য/মিথ্যা</Button>
             </div>
-            {customKind === 'mcq' ? (
+            {customKind !== 'mcq' && customKind !== 'cq' ? (
+              <>
+                <label style={{ fontSize: 13, display: 'block' }}>
+                  {customKind === 'fill' ? 'বাক্য (শূন্যস্থানে ____ দিন)' : 'প্রশ্ন'}
+                  <input type="text" value={customText} onChange={(e) => setCustomText(e.target.value)} style={fieldStyle()} />
+                </label>
+                {customKind === 'true-false' ? (
+                  <label style={{ fontSize: 13, display: 'block', marginTop: 8, maxWidth: 220 }}>
+                    সঠিক উত্তর
+                    <select value={customTfAnswer} onChange={(e) => setCustomTfAnswer(e.target.value as 'A' | 'B')} style={fieldStyle()}>
+                      <option value="A">সত্য</option>
+                      <option value="B">মিথ্যা</option>
+                    </select>
+                  </label>
+                ) : null}
+              </>
+            ) : customKind === 'mcq' ? (
               <>
                 <label style={{ fontSize: 13, display: 'block' }}>
                   প্রশ্ন
@@ -3404,6 +3457,10 @@ export default function QuestionPaperGeneratorPage() {
                 ))}
               </>
             )}
+            <label style={{ fontSize: 13, display: 'block', marginTop: 8 }}>
+              উত্তর / ব্যাখ্যা (ঐচ্ছিক — শুধু উত্তরপত্রে আসবে, প্রশ্নপত্রে নয়)
+              <textarea value={customExplanation} onChange={(e) => setCustomExplanation(e.target.value)} rows={2} style={fieldStyle()} />
+            </label>
             {paper && editorSections.length > 0 ? (
               <label style={{ fontSize: 13, display: 'block', marginTop: 8, maxWidth: 320 }}>
                 বিভাগ
@@ -3426,7 +3483,7 @@ export default function QuestionPaperGeneratorPage() {
                 {customQuestions.map((q) => (
                   <div key={q.id} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}>
                     <span style={{ fontSize: 13, flex: 1 }}>
-                      {q.type === 'cq' ? 'সৃজনশীল: ' : 'MCQ: '}<QpgRichText text={q.questionText} rich={qpgRichEnabled(q)} />
+                      {q.type === 'cq' ? 'সৃজনশীল: ' : q.type === 'short' ? 'সংক্ষিপ্ত: ' : q.type === 'written' ? 'রচনামূলক: ' : 'MCQ: '}<QpgRichText text={q.questionText} rich={qpgRichEnabled(q)} />
                     </span>
                     <Button size="sm" variant="ghost" onClick={() => setCustomQuestions((prev) => prev.filter((x) => x.id !== q.id))}>
                       সরান
@@ -3630,6 +3687,7 @@ export default function QuestionPaperGeneratorPage() {
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                         <Button size="sm" variant="outline" onClick={() => reopenSavedPaper(entry)}>খুলুন</Button>
                         <Button size="sm" variant="ghost" onClick={() => { setRenameId(entry.id); setRenameText(entry.name); }}>নাম বদলান</Button>
+                        <Button size="sm" variant="ghost" onClick={() => persistSavedPapers(duplicateQpgSavedPaper(savedPapers, entry.id, `saved-${Date.now().toString(36)}`, new Date().toISOString()))}>কপি করুন</Button>
                         <Button size="sm" variant="ghost" onClick={() => persistSavedPapers(deleteQpgSavedPaper(savedPapers, entry.id))}>মুছুন</Button>
                       </div>
                     </>
@@ -4201,6 +4259,18 @@ export default function QuestionPaperGeneratorPage() {
                       </span>
                     ) : null,
                   )}
+                  {paper.questions.some((q) => q.explanation?.trim()) ? (
+                    <div style={{ marginTop: 10 }}>
+                      <strong>উত্তর / ব্যাখ্যা</strong>
+                      {paper.questions.map((q, i) =>
+                        q.explanation?.trim() ? (
+                          <div key={q.id} style={{ fontSize: 13, marginTop: 6 }}>
+                            {i + 1}. {q.explanation}
+                          </div>
+                        ) : null,
+                      )}
+                    </div>
+                  ) : null}
                   {paper.questions.some((q) => (q.parts ?? []).some((part) => part.answerOutline?.trim())) ? (
                     <div style={{ marginTop: 10 }}>
                       <strong>সৃজনশীল উত্তরের ইঙ্গিত</strong>

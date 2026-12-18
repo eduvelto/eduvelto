@@ -187,15 +187,22 @@ export async function buildPaperDocxDocument(
       );
     }
   }
-  if (opts.includeAnswerKey && paper.questions.some((q) => q.type === 'mcq' && q.correctLetter)) {
+  if (
+    opts.includeAnswerKey &&
+    paper.questions.some((q) => (q.type === 'mcq' && q.correctLetter) || q.explanation?.trim())
+  ) {
     children.push(
       new Paragraph({ text: 'Answer Key', heading: HeadingLevel.HEADING_2 }),
     );
-    // Answer Key covers the MCQ section only (CQ has no key) — the
-    // numbers stay the paper numbers so the key lines up with the paper.
+    // MCQ letters + short/written/fill explanations (batch 2) —
+    // the numbers stay the paper numbers so the key lines up.
     paper.questions.forEach((q, i) => {
-      if (q.type !== 'mcq' || !q.correctLetter) return;
-      children.push(new Paragraph({ text: `${i + 1}. ${qpgLayoutOf(paper.setup).optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(qpgLayoutOf(paper.setup), q.correctLetter)}` }));
+      if (q.type === 'mcq' && q.correctLetter) {
+        children.push(new Paragraph({ text: `${i + 1}. ${qpgLayoutOf(paper.setup).optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(qpgLayoutOf(paper.setup), q.correctLetter)}` }));
+      }
+      if (q.explanation?.trim()) {
+        children.push(new Paragraph({ text: `${i + 1}. ${q.explanation.trim()}` }));
+      }
     });
   }
   children.push(

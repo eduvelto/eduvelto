@@ -1264,6 +1264,12 @@ describe('NCTB textbook payload + summary (Dec 2026)', () => {
     expect(matchesClassFilter({ educationType: 'Class 8', classLevel: 'Class 6' }, 'level:class-6-8')).toBe(true);
     expect(matchesClassFilter({ educationType: 'Class 8', classLevel: 'Class 7' }, 'level:class-6-8')).toBe(true);
     expect(matchesClassFilter({ educationType: 'SSC', classLevel: 'SSC' }, 'level:class-6-8')).toBe(false);
+    // Batch 2 taxonomy fix: NCTB Class 6/7 rows carry a different
+    // educationType than Class 8 banks — classLevel alone decides.
+    expect(matchesClassFilter({ educationType: 'NCTB', classLevel: 'Class 6' }, 'level:class-6-8')).toBe(true);
+    expect(matchesClassFilter({ educationType: '', classLevel: 'Class 7' }, 'level:class-6-8')).toBe(true);
+    // Other levels still require their educationType.
+    expect(matchesClassFilter({ educationType: 'Technical', classLevel: 'SSC' }, 'level:class-9-10')).toBe(false);
     expect(matchesClassFilter({ educationType: 'Class 8', classLevel: 'Class 6' }, 'Class 6')).toBe(true);
     expect(classFilterFromParam('level:class-6-8')).toBe('level:class-6-8');
     expect(classFilterFromParam('Class 6')).toBe('Class 6');
