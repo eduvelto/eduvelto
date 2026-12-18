@@ -50,8 +50,11 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
   const related = NEWS_ITEMS.filter(
     (n) => n.slug !== data.slug && (viewLang === 'bn' ? n.categoryBn === data.categoryBn : n.categoryEn === data.categoryEn),
   ).slice(0, 3);
+  // hideTitle: the article's own viewLang-aware headline below is the
+  // page's single H1 — PageShell's title H1 duplicated it (Phase 3
+  // SEO, 18 Dec 2026).
   return (
-    <PageShell titleBn={data.headlineBn} titleEn={data.headlineEn}>
+    <PageShell titleBn={data.headlineBn} titleEn={data.headlineEn} hideTitle>
       <Breadcrumb
         items={[
           { label: 'Eduvelto News', to: NEWS_HUB_PATH },

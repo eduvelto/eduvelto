@@ -1462,7 +1462,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'টুলস',
     titleEn: 'Free Tools — PDF, Images, Calculators & Study | Eduvelto',
     descriptionEn:
-      `Free tools — PDF, images, calculators, health, study and job preparation.; Eduvelto.`,
+      `Free tools — PDF, images, calculators, health, study and job preparation. Eduvelto.`,
     crumbEn: 'Tools',
   },
   '/tools/math-calculators': {
@@ -5249,10 +5249,10 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         const short = OPPORTUNITY_SEO_TITLES[seed.docId];
         entry = {
           title: `${short?.bn ?? seed.titleBn} | Eduvelto`,
-          description: `${desc} — অফিসিয়াল উৎসে যাচাইকৃত। Eduvelto।`,
+          description: `${desc.replace(/[.।]+$/, '')} — অফিসিয়াল উৎসে যাচাইকৃত। Eduvelto।`,
           crumb: seed.titleBn,
           titleEn: `${short?.en ?? seed.titleEn} | Eduvelto`,
-          descriptionEn: `${descEn} — verified from an official source. Eduvelto.`,
+          descriptionEn: `${descEn.replace(/[.।]+$/, '')} — verified from an official source. Eduvelto.`,
           crumbEn: seed.titleEn,
         };
         crumbs = lang === 'bn' ? ['সুযোগ হাব', seed.titleBn] : ['Opportunity Hub', seed.titleEn];
@@ -5383,18 +5383,24 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         // Phased 8-language rollout (28 Nov 2026): the top-20 tools
         // resolve their title/description/crumb through the overlay
         // (toolsMetaI18n.ts); other tools fall back to English.
+        // Strip the description's own terminal punctuation before
+        // the dash suffix — most descriptions end in '.'/'।', which
+        // produced "...preparation. — a free Eduvelto tool." (Phase 3
+        // SEO, 18 Dec 2026). Descriptions without terminal
+        // punctuation are unchanged.
+        const stripTerminal = (s: string) => s.replace(/[.।]+$/, '');
         entry = {
           title: `${tool.seoTitleBn ?? tool.titleBn} | Eduvelto`,
-          description: `${tool.descriptionBn} — বিনামূল্যের টুল। Eduvelto।`,
+          description: `${stripTerminal(tool.descriptionBn)} — বিনামূল্যের টুল। Eduvelto।`,
           crumb: tool.crumbBn,
           titleEn: `${tool.seoTitleEn ?? tool.titleEn} | Eduvelto`,
-          descriptionEn: `${tool.descriptionEn} — a free Eduvelto tool.`,
+          descriptionEn: `${stripTerminal(tool.descriptionEn)} — a free Eduvelto tool.`,
           crumbEn: tool.crumbEn,
         };
         if (isPhasedLang(lang)) {
           const tm = toolMetaForLang(tool, lang);
           const displayTitle = `${tm.title} | Eduvelto`;
-          const displayDesc = `${tm.description}${TOOL_DESC_SUFFIX[lang]}`;
+          const displayDesc = `${stripTerminal(tm.description)}${TOOL_DESC_SUFFIX[lang]}`;
           entry = {
             title: displayTitle,
             description: displayDesc,

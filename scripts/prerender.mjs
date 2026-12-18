@@ -2772,7 +2772,9 @@ async function main() {
       // templates (entry-server ssrReady) and only when the first
       // render is shell-only (no H1) — resolved templates render
       // fully first time, so this rarely fires after page one.
-      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary|jobs|admissions)(\/|$)/.test(url)) {
+      // question-maker joined 18 Dec 2026 (Phase 3 SEO): it
+      // prerendered shell-only with no H1 in the static HTML.
+      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary|jobs|admissions|question-maker)(\/|$)/.test(url)) {
         await new Promise((r) => setTimeout(r, 10));
         const retry = render(url, initialData);
         if (retry.html.length > html.length) ({ html, helmet } = retry);

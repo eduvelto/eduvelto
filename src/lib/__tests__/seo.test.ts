@@ -2103,6 +2103,30 @@ describe('resolveRouteSeo — tools hub meta carries no count (Day-2 no-numbers,
     expect(en.description).toContain('Free tools');
     expect(en.description).not.toContain('141 free tools');
     expect(en.description).not.toMatch(/\d+ free tools/);
+    // Phase 3 SEO (18 Dec 2026): no stray ".;" before the brand.
+    expect(en.description).not.toContain('.;');
+    expect(en.description.endsWith('preparation. Eduvelto.')).toBe(true);
+  });
+
+  it('phased-language /tools hub meta has no 141 count and no browser/no-upload claim', () => {
+    for (const lang of ['hi', 'ar', 'es', 'pt', 'fr', 'id']) {
+      const seo = resolveRouteSeo(`/${lang}/tools`)!;
+      expect(seo.description, lang).not.toContain('141');
+      expect(seo.description.toLowerCase(), lang).not.toMatch(
+        /browser|navegador|navigateur|ब्राउज़र|متصفح/,
+      );
+    }
+  });
+
+  it('tool meta description suffix carries no double terminal punctuation', () => {
+    // Phase 3 SEO (18 Dec 2026): "...preparation. — a free Eduvelto
+    // tool." became "...preparation — a free Eduvelto tool.".
+    for (const path of ['/bn/tools/pdf-merger', '/en/tools/pdf-merger', '/es/tools/pdf-merger']) {
+      const seo = resolveRouteSeo(path)!;
+      expect(seo.description, path).not.toMatch(/[.।] —/);
+    }
+    const en = resolveRouteSeo('/en/tools/pdf-merger')!;
+    expect(en.description.endsWith(' — a free Eduvelto tool.')).toBe(true);
   });
 
   it('/learn hub no longer makes a blanket draft claim about its guides', () => {

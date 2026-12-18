@@ -49,12 +49,12 @@ export const TOP_20_TOOL_SLUGS: readonly string[] = [
 
 export const TOOL_META_I18N: Record<string, Partial<Record<PhasedLang, LocalisedMeta>>> = {
   'pdf-merger': {
-    hi: { title: 'PDF मर्जर', description: 'कई PDF फ़ाइलों को मिलाकर एक PDF बनाएँ। फ़ाइलें आपके ब्राउज़र में ही प्रोसेस होती हैं, कभी अपलोड नहीं होतीं।', crumb: 'PDF मर्जर' },
-    ar: { title: 'دمج PDF', description: 'ادمج عدة ملفات PDF في ملف PDF واحد. تتم معالجة الملفات في متصفحك ولا تُرفع أبداً.', crumb: 'دمج PDF' },
-    es: { title: 'Unir PDF', description: 'Combina varios archivos PDF en un solo PDF. Los archivos se procesan en tu navegador y nunca se suben.', crumb: 'Unir PDF' },
-    pt: { title: 'Unir PDF', description: 'Combine vários arquivos PDF em um só PDF. Os arquivos são processados no seu navegador e nunca são enviados.', crumb: 'Unir PDF' },
+    hi: { title: 'PDF मर्जर', description: 'कई PDF फ़ाइलों को मिलाकर एक PDF बनाएँ।', crumb: 'PDF मर्जर' },
+    ar: { title: 'دمج PDF', description: 'ادمج عدة ملفات PDF في ملف PDF واحد.', crumb: 'دمج PDF' },
+    es: { title: 'Unir PDF', description: 'Combina varios archivos PDF en un solo PDF.', crumb: 'Unir PDF' },
+    pt: { title: 'Unir PDF', description: 'Combine vários arquivos PDF em um só PDF.', crumb: 'Unir PDF' },
     fr: { title: 'Fusionner des PDF', description: 'Combinez plusieurs fichiers PDF en un seul PDF.', crumb: 'Fusionner des PDF' },
-    id: { title: 'Gabung PDF', description: 'Gabungkan beberapa file PDF menjadi satu PDF. File diproses di browser Anda dan tidak pernah diunggah.', crumb: 'Gabung PDF' },
+    id: { title: 'Gabung PDF', description: 'Gabungkan beberapa file PDF menjadi satu PDF.', crumb: 'Gabung PDF' },
   },
   'pdf-splitter': {
     hi: { title: 'PDF स्प्लिटर', description: 'किसी PDF से चुने हुए पृष्ठ अलग करके नया PDF बनाएँ।', crumb: 'PDF स्प्लिटर' },
@@ -277,12 +277,12 @@ export const ROUTE_SEO_I18N: Record<string, Partial<Record<PhasedLang, Localised
     id: { title: 'Eduvelto — Platform Pendidikan Gratis Bangladesh', description: 'Eduvelto — platform pendidikan gratis Bangladesh: persiapan BCS, bank, guru SD, NTRCA, dan penerimaan universitas, ujian MCQ, dan perpustakaan digital — sepenuhnya gratis.', crumb: 'Beranda' },
   },
   '/tools': {
-    hi: { title: 'मुफ़्त टूल्स — PDF, छवियाँ, कैलकुलेटर और पढ़ाई | Eduvelto', description: '141 मुफ़्त टूल्स — PDF, छवियाँ, कैलकुलेटर, स्वास्थ्य, पढ़ाई और नौकरी की तैयारी। सब कुछ आपके ब्राउज़र में ही चलता है; फ़ाइलें कभी अपलोड नहीं होतीं। Eduvelto।', crumb: 'टूल्स' },
-    ar: { title: 'أدوات مجانية — PDF والصور والآلات الحاسبة والدراسة | Eduvelto', description: '141 أداة مجانية — PDF والصور والآلات الحاسبة والصحة والدراسة والتحضير للوظائف. كل شيء يعمل في متصفحك؛ ولا تُرفع الملفات أبداً. Eduvelto.', crumb: 'الأدوات' },
-    es: { title: 'Herramientas gratis — PDF, imágenes, calculadoras y estudio | Eduvelto', description: 'Herramientas gratis — PDF, imágenes, calculadoras, salud, estudio y preparación para el empleo. Todo funciona en tu navegador; los archivos nunca se suben. Eduvelto.', crumb: 'Herramientas' },
-    pt: { title: 'Ferramentas grátis — PDF, imagens, calculadoras e estudo | Eduvelto', description: '141 ferramentas grátis — PDF, imagens, calculadoras, saúde, estudo e preparação para emprego. Tudo funciona no seu navegador; os arquivos nunca são enviados. Eduvelto.', crumb: 'Ferramentas' },
-    fr: { title: 'Outils gratuits — PDF, images, calculatrices et études | Eduvelto', description: '141 outils gratuits — PDF, images, calculatrices, santé, études et préparation à l’emploi. Tout fonctionne dans votre navigateur; Eduvelto.', crumb: 'Outils' },
-    id: { title: 'Alat Gratis — PDF, Gambar, Kalkulator & Belajar | Eduvelto', description: '141 alat gratis — PDF, gambar, kalkulator, kesehatan, belajar, dan persiapan kerja. Semuanya berjalan di browser Anda; file tidak pernah diunggah. Eduvelto.', crumb: 'Alat' },
+    hi: { title: 'मुफ़्त टूल्स — PDF, छवियाँ, कैलकुलेटर और पढ़ाई | Eduvelto', description: 'मुफ़्त टूल्स — PDF, छवियाँ, कैलकुलेटर, स्वास्थ्य, पढ़ाई और नौकरी की तैयारी। Eduvelto।', crumb: 'टूल्स' },
+    ar: { title: 'أدوات مجانية — PDF والصور والآلات الحاسبة والدراسة | Eduvelto', description: 'أدوات مجانية — PDF والصور والآلات الحاسبة والصحة والدراسة والتحضير للوظائف. Eduvelto.', crumb: 'الأدوات' },
+    es: { title: 'Herramientas gratis — PDF, imágenes, calculadoras y estudio | Eduvelto', description: 'Herramientas gratis — PDF, imágenes, calculadoras, salud, estudio y preparación para el empleo. Eduvelto.', crumb: 'Herramientas' },
+    pt: { title: 'Ferramentas grátis — PDF, imagens, calculadoras e estudo | Eduvelto', description: 'Ferramentas grátis — PDF, imagens, calculadoras, saúde, estudo e preparação para emprego. Eduvelto.', crumb: 'Ferramentas' },
+    fr: { title: 'Outils gratuits — PDF, images, calculatrices et études | Eduvelto', description: 'Outils gratuits — PDF, images, calculatrices, santé, études et préparation à l’emploi. Eduvelto.', crumb: 'Outils' },
+    id: { title: 'Alat Gratis — PDF, Gambar, Kalkulator & Belajar | Eduvelto', description: 'Alat gratis — PDF, gambar, kalkulator, kesehatan, belajar, dan persiapan kerja. Eduvelto.', crumb: 'Alat' },
   },
   '/free-quiz': {
     hi: { title: 'मुफ़्त क्विज़ — सत्यापित प्रश्नों से 10 प्रश्न | Eduvelto', description: 'Eduvelto का मुफ़्त क्विज़ — 10 प्रश्न, 5 मिनट, सत्यापित प्रश्न बैंक से। पूरी तरह मुफ़्त।', crumb: 'मुफ़्त क्विज़' },

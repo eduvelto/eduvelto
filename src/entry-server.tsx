@@ -74,6 +74,9 @@ export const ssrReady: Promise<unknown> = Promise.all([
   import('./pages/PublicGuidePage'),
   import('./pages/NewsArticlePage'),
   import('./pages/NewsHubPage'),
+  // Phase 3 SEO (18 Dec 2026): /question-maker prerendered shell-only
+  // (no H1/body in static HTML) — preload its landing template too.
+  import('./pages/QuestionMakerLandingPage'),
   import('./pages/OpportunityDetailPage'),
   import('./pages/OpportunityHubPage'),
   import('./pages/StoreProductPage'),

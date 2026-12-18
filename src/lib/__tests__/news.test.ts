@@ -119,4 +119,19 @@ describe('Eduvelto News data', () => {
       );
     }
   });
+
+  // Phase 3 SEO (18 Dec 2026): the article page rendered TWO H1s —
+  // PageShell's title H1 plus the article's own viewLang headline.
+  // PageShell title is hidden; the article H1 is the single H1.
+  // /question-maker prerendered shell-only (no H1): its landing
+  // template must stay in entry-server's ssrReady preload list.
+  it('news article has a single H1 and question-maker is SSR-preloaded', () => {
+    const article = readFileSync(resolve(__dirname, '../../pages/NewsArticlePage.tsx'), 'utf8');
+    expect(article).toContain('hideTitle');
+    expect(article.match(/<h1[\s>]/g)).toHaveLength(1);
+    const entry = readFileSync(resolve(__dirname, '../../entry-server.tsx'), 'utf8');
+    expect(entry).toContain("import('./pages/QuestionMakerLandingPage')");
+    const prerender = readFileSync(resolve(__dirname, '../../../scripts/prerender.mjs'), 'utf8');
+    expect(prerender).toContain('admissions|question-maker');
+  });
 });

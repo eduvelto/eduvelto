@@ -10,6 +10,8 @@ import { TOOLS_META } from '../toolsMeta';
 import { GENERATED_TOOL_SPECS } from '../tools/specs/index';
 import { TOOLS_GUIDES } from '../toolsGuides';
 import { toolIconFor, TOOL_ICON_NAMES, TOOL_ICON_BY_SLUG, CATEGORY_ICON } from '../../components/ToolIcon';
+import { TOOL_CATEGORY_HUBS } from '../toolCategoryHubs';
+import { isKnownRoute } from '../../../functions/[[path]].js';
 
 const ALLOWED_CATEGORIES = new Set([
   'pdf',
@@ -320,5 +322,30 @@ describe('toolsMeta performance split (6 Dec 2026)', () => {
     // A tool with section content keeps it through the merge.
     expect(toolMetaFull('pdf-merger')?.aboutBn).toContain('PDF');
     expect(toolMetaFull('pdf-merger')?.faqs?.length).toBeGreaterThan(0);
+  });
+});
+
+describe('Pages Function tools matcher — closed slug set (Phase 3 SEO, 18 Dec 2026)', () => {
+  it('every tool + category-hub slug is a known route in bn/en and bare', () => {
+    for (const slug of [...TOOLS_META.map((t) => t.slug), ...TOOL_CATEGORY_HUBS.map((h) => h.slug), 'math-calculators']) {
+      expect(isKnownRoute(`/bn/tools/${slug}`), slug).toBe(true);
+      expect(isKnownRoute(`/en/tools/${slug}`), slug).toBe(true);
+      expect(isKnownRoute(`/tools/${slug}`), slug).toBe(true);
+    }
+    expect(isKnownRoute('/bn/tools')).toBe(true);
+    expect(isKnownRoute('/tools')).toBe(true);
+  });
+
+  it('an unknown tool slug is NOT a known route (real 404, no soft 404)', () => {
+    for (const path of [
+      '/bn/tools/not-a-real-tool-xyz',
+      '/en/tools/not-a-real-tool-xyz',
+      '/es/tools/not-a-real-tool-xyz',
+      '/tools/not-a-real-tool-xyz',
+      '/bn/tools/pdf-merger/extra',
+      '/tools/pdf-merger/extra',
+    ]) {
+      expect(isKnownRoute(path), path).toBe(false);
+    }
   });
 });

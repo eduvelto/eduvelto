@@ -46,7 +46,8 @@
 //    jobs/practice-drafts/:group and admissions/practice-drafts/:group
 //    are CLOSED sets (JOB/ADMISSION_PRACTICE_GROUP_SLUGS, Question SEO
 //    Phase B, 4 Dec 2026) — unknown group slugs 404 instead of serving
-//    the shell.
+//    the shell. tools/:slug is likewise CLOSED (TOOL_SLUGS, 18 Dec
+//    2026) — an unknown tool slug 404s instead of soft-404ing.
 //    Params stay OPEN (any slug) — the page itself shows its honest
 //    "not built yet" / "not found" state — EXCEPT class/:slug, whose
 //    slugs are a closed enum (CLASS_LEVELS in src/lib/classLevels.ts):
@@ -477,6 +478,180 @@ const SPEAK_GAME_SLUGS = new Set([
 ]);
 // Static bare (unprefixed) routes — top-level App.tsx routes that are
 // NOT covered by the LegacyRedirect families / app-route rules below.
+// tools/<slug> pages (Phase 3 SEO, 18 Dec 2026): hub (LANG_EXACT) +
+// one page per known tool slug, category-hub slug, and the static
+// math-calculators hub. MUST match src/lib/toolsMeta.ts TOOLS_META
+// slugs + src/lib/toolCategoryHubs.ts hub slugs — the parity test in
+// toolsMeta.test.ts asserts this. Unknown slugs 404 (they used to
+// serve the SPA shell with 200 — a soft 404). Tool aliases
+// (pdf-resizer etc.) are NOT here: TOOL_REDIRECTS 301s them first.
+const TOOL_SLUGS = new Set([
+  'pdf-merger', 'pdf-splitter', 'pdf-compressor', 'pdf-to-jpg',
+  'pdf-to-word', 'pdf-to-excel', 'pdf-to-ppt', 'pdf-page-reorder',
+  'pdf-watermark', 'image-to-pdf', 'text-to-pdf', 'pdf-reverser',
+  'pdf-odd-even-splitter', 'pdf-interleaver', 'pdf-blank-page-inserter', 'pdf-metadata-editor',
+  'pdf-metadata-remover', 'pdf-flattener', 'pdf-word-counter', 'pdf-page-counter',
+  'pdf-inspector', 'pdf-n-up', 'pdf-booklet-maker', 'pdf-page-resizer',
+  'pdf-margin-adder', 'pdf-blank-page-remover', 'pdf-grayscale-converter', 'pdf-image-extractor',
+  'pdf-to-markdown', 'pdf-unlocker', 'pdf-repairer', 'pdf-comparer',
+  'ocr-pdf', 'pdf-reader', 'pdf-editor', 'pdf-annotator',
+  'pdf-signer', 'pdf-redactor', 'html-to-pdf', 'scan-to-pdf',
+  'markdown-to-pdf', 'pdf-cropper', 'pdf-form-filler', 'pdf-header-footer',
+  'pdf-bates-numbering', 'pdf-image-stamper', 'image-compressor', 'image-resizer',
+  'image-cropper', 'jpg-to-png', 'png-to-jpg', 'webp-converter',
+  'heic-to-jpg', 'image-watermark-maker', 'image-color-picker', 'favicon-generator',
+  'remove-ai-metadata', 'round-corners', 'base64-to-image', 'image-to-ascii',
+  'photo-to-sketch', 'heic-to-png', 'heic-to-webp', 'svg-to-jpg',
+  'mortgage-calculator', 'compound-interest-calculator', 'loan-emi-calculator', 'credit-card-payoff-calculator',
+  'salary-to-hourly-converter', 'retirement-savings-planner', 'income-tax-calculator', 'zakat-calculator',
+  'bank-emi-dps-fdr-calculator', 'discount-vat-profit-calculator', 'bmi-calculator', 'calorie-tdee-calculator',
+  'macro-nutrient-calculator', 'pregnancy-due-date-calculator', 'water-intake-calculator', 'sleep-cycle-calculator',
+  'body-fat-calculator', 'heart-rate-zone-calculator', 'bmr-calculator', 'pace-speed-calculator',
+  'lab-test-result-checker', 'ssc-hsc-gpa-calculator', 'nu-cgpa-calculator', 'international-gpa-calculator',
+  'cgpa-to-percentage-converter', 'exam-countdown-timer', 'pomodoro-timer', 'study-routine-maker',
+  'grade-analyzer', 'attendance-calculator', 'scientific-calculator', 'govt-job-age-calculator',
+  'bcs-marks-calculator', 'negative-marking-calculator', 'typing-speed-test', 'gk-flashcard',
+  'vocabulary-trainer', 'cv-builder', 'cover-letter-builder', 'application-fee-calculator',
+  'admit-card-checklist', 'exam-seat-plan-generator', 'merit-rank-result-sheet', 'pass-fail-analyzer',
+  'printable-paper-generator', 'academic-calendar-maker', 'calendar-maker', 'quiz-stopwatch-timer',
+  'random-student-group-maker', 'certificate-maker', 'testimonial-certificate-maker', 'assignment-cover-generator',
+  'percentage-converter', 'bijoy-to-unicode-converter', 'unicode-to-bijoy-converter', 'word-counter',
+  'text-case-converter', 'duplicate-line-remover', 'text-diff-checker', 'find-and-replace',
+  'number-to-words-converter', 'lorem-ipsum-generator', 'citation-generator', 'reverse-text',
+  'extract-emails', 'extract-urls', 'extract-numbers', 'strip-html-tags',
+  'text-repeater', 'json-formatter', 'code-minifier-beautifier', 'base64-encoder-decoder',
+  'url-encoder-decoder', 'regex-tester', 'uuid-hash-generator', 'color-converter',
+  'css-gradient-generator', 'meta-tag-generator', 'robots-sitemap-generator', 'http-status-codes',
+  'chmod-calculator', 'user-agent-parser', 'url-parser', 'curl-to-fetch',
+  'gitignore-generator', 'unicode-inspector', 'csv-viewer', 'excel-to-json',
+  'json-to-yaml', 'yaml-to-json', 'json-to-xml', 'xml-to-json',
+  'csv-remove-duplicates', 'csv-column-extractor', 'csv-to-sql', 'csv-to-markdown-table',
+  'json-to-typescript', 'mock-data-generator', 'json-diff', 'csv-to-pdf',
+  'placeholder-image-generator', 'color-shades-generator', 'box-shadow-generator', 'border-radius-generator',
+  'text-shadow-generator', 'css-clamp-generator', 'type-scale-generator', 'glassmorphism-generator',
+  'color-blindness-simulator', 'prayer-times', 'hijri-date-converter', 'daily-quran-verse',
+  'daily-hadith', 'qibla-direction', 'sehri-iftar-time', 'land-measurement',
+  'electricity-bill-calculator', 'age-calculator', 'unit-converter', 'video-compressor',
+  'video-trimmer', 'video-format-converter', 'video-to-audio-converter', 'music-player',
+  'tip-calculator', 'invoice-generator', 'budget-planner', 'expense-splitter',
+  'break-even-calculator', 'meeting-time-planner', 'world-date-converter', 'meme-generator',
+  'exif-viewer-remover', 'emergency-numbers', 'govt-service-links', 'results-hub',
+  'dictionary', 'text-to-speech', 'notes-todo', 'tasbih-counter',
+  'bkash-nagad-calculator', 'image-rotate-flip', 'image-to-base64', 'image-filter',
+  'text-to-handwriting', 'photo-collage-maker', 'latex-to-image', 'increase-image-size-kb',
+  'resize-signature', 'resize-image-units', 'name-dob-on-photo', 'merge-photo-signature',
+  'join-multiple-images', 'blur-background', 'image-dpi-checker', 'image-format-converter',
+  'image-to-word', 'video-to-jpg', 'photos-to-video', 'image-circle-crop',
+  'image-pad-no-crop', 'censor-photo', 'pdf-password-protector', 'pdf-page-remover',
+  'remove-extra-spaces', 'speech-to-text', 'fancy-text-generator', 'ovulation-calculator',
+  'credit-card-validator', 'roman-numeral-converter', 'jwt-token-decoder', 'html-table-generator',
+  'youtube-thumbnail-downloader', 'whatsapp-link-generator', 'screen-resolution-checker', 'background-remover',
+  'character-counter', 'reading-time-calculator', 'text-sorter', 'stopwatch',
+  'world-clock', 'time-zone-converter', 'date-difference-calculator', 'time-duration-calculator',
+  'unix-timestamp-converter', 'ideal-weight-calculator', 'flashcard-maker', 'random-name-picker',
+  'profit-margin-calculator', 'simple-interest-calculator', 'savings-goal-calculator', 'fuel-cost-calculator',
+  'pdf-rotate', 'pdf-page-number-adder', 'csv-to-excel', 'excel-to-csv',
+  'json-to-csv', 'xml-formatter', 'markdown-to-html', 'html-to-markdown',
+  'qr-code-generator', 'qr-code-reader', 'barcode-generator', 'password-generator',
+  'password-strength-checker', 'random-number-generator', 'fraction-calculator', 'average-calculator',
+  'median-mode-calculator', 'standard-deviation-calculator', 'ratio-calculator', 'proportion-calculator',
+  'percentage-change-calculator', 'square-root-cube-root-calculator', 'exponent-power-calculator', 'logarithm-calculator',
+  'quadratic-equation-solver', 'linear-equation-solver', 'area-calculator', 'volume-calculator',
+  'pythagorean-theorem-calculator', 'triangle-calculator', 'circle-calculator', 'prime-number-checker',
+  'factor-calculator', 'lcm-hcf-calculator', 'factorial-calculator', 'permutation-combination-calculator',
+  'probability-calculator', 'binary-hex-octal-calculator', 'matrix-calculator', 'random-word-generator',
+  'zalgo-text-generator', 'small-text-generator', 'prefix-suffix-adder', 'list-to-csv-converter',
+  'text-to-binary-converter', 'binary-to-text-converter', 'morse-code-converter', 'ascii-art-generator',
+  'emoji-picker', 'invisible-character-generator', 'palindrome-checker', 'anagram-solver',
+  'essay-thesis-generator', 'keyword-density-checker', 'slug-generator', 'readability-score-checker',
+  'bio-username-generator', 'hashtag-generator', 'youtube-title-description-checker', 'line-number-adder',
+  'wheel-spinner', 'coin-flip-dice-roller', 'words-to-number-converter', 'volume-converter',
+  'data-storage-converter', 'data-transfer-speed-converter', 'pressure-converter', 'energy-converter',
+  'power-converter', 'angle-converter', 'time-converter', 'frequency-converter',
+  'fuel-economy-converter', 'cooking-measurement-converter', 'shoe-size-converter', 'clothing-size-converter',
+  'dpi-ppi-calculator', 'aspect-ratio-calculator', 'px-to-rem-converter', 'online-alarm-clock',
+  'week-number-calculator', 'leap-year-checker', 'julian-date-converter', 'bangla-date-converter',
+  'roi-calculator', 'gst-calculator', 'steps-to-calories-calculator', 'working-days-calculator',
+  'dog-age-calculator', 'cat-age-calculator', 'love-compatibility-calculator', 'down-payment-calculator',
+  'auto-loan-calculator', 'inflation-calculator', 'cpm-calculator', 'ctr-calculator',
+  'engagement-rate-calculator', 'youtube-money-calculator', 'adsense-revenue-calculator', 'weather',
+  'translate', 'full-forms-abbreviations', 'math-physics-formulas', 'periodic-table',
+  'country-calling-codes', 'daily-quotes-wishes', 'html-entity-encoder-decoder', 'csv-to-json-converter',
+  'sql-formatter', 'currency-converter', 'screen-recorder', 'internet-speed-test',
+  'signature-maker', 'image-to-text-ocr', 'focus-workspace', 'ai-pdf-summarizer',
+  'ai-grammar-checker', 'ai-math-solver', 'ai-resume-tailor', 'admission-score-calculator',
+  'daily-walking-goal-calculator', 'currency-remittance-calculator', 'job-circular-links', 'interview-questions',
+  'application-letter-writer', 'calendar-3-in-1', 'passport-visa-photo-maker', 'ai-prompt-builder',
+  'hook-title-generator', 'ai-text-humanizer', 'freelancer-hourly-rate-calculator', 'loan-emi-comparison-calculator',
+  'length-converter', 'weight-converter', 'temperature-converter', 'speed-converter',
+  'area-unit-converter', 'pdf-to-text-converter', 'ielts-band-calculator', 'blood-pressure-checker',
+  'blood-sugar-checker', 'gas-bill-calculator', 'e-passport-fee-calculator', 'gold-value-calculator',
+  'text-summarizer', 'spell-checker', 'lesson-plan-maker', 'cron-expression-explainer',
+  'svg-to-png-converter', 'image-grid-splitter', 'overtime-pay-calculator', 'cgpa-target-planner',
+  'study-abroad-cost-estimator', 'wedding-budget-planner', 'slogan-generator', 'business-name-generator',
+  'graphing-calculator', 'crypto-converter', 'ip-checker', 'voice-recorder',
+  'zip-maker', 'extract-zip', 'file-type-detector', 'hex-viewer',
+  'batch-rename', 'file-to-base64', 'base64-to-file', 'duplicate-file-finder',
+  'split-file', 'join-files', 'audio-converter', 'daily-horoscope',
+  'time-use-calculator', 'quote-generator', 'purchase-order-generator', 'packing-slip-generator',
+  'credit-note-generator', 'timesheet-invoice', 'add-days-to-date', 'passphrase-generator',
+  'encrypt-text', 'decrypt-text', 'text-redactor', 'totp-generator',
+  'instagram-line-breaks', 'thread-splitter', 'url-cleaner', 'utm-builder',
+  'og-image-maker', 'audio-trimmer', 'audio-volume-booster', 'audio-speed-changer',
+  'noise-generator', 'video-to-gif', 'mess-meal-rate-calculator', 'freelance-platform-fee-calculator',
+  'ielts-pte-toefl-score-converter', 'application-deadline-tracker', 'percentage-calculator', 'vat-calculator',
+  'salary-net-pay-calculator', 'festival-bonus-calculator', 'gratuity-calculator', 'provident-fund-calculator',
+  'loan-eligibility-calculator', 'calorie-burn-calculator', 'waist-to-hip-ratio-calculator', 'one-rep-max-calculator',
+  'vo2-max-estimator', 'exam-marks-needed-calculator', 'study-hours-planner', 'tuition-fee-calculator',
+  'density-converter', 'force-converter', 'torque-converter', 'apr-calculator',
+  'depreciation-calculator', 'moon-phase-calculator', 'work-hours-calculator', 'contrast-ratio-checker',
+  'color-palette-generator', 'hourly-to-salary-converter', 'wind-chill-calculator', 'heat-index-calculator',
+  'dew-point-calculator', 'decibel-calculator', 'flow-rate-converter', 'cagr-calculator',
+  'rule-of-72-calculator', 'stock-average-calculator', 'dividend-yield-calculator', 'loan-balance-calculator',
+  'salary-increment-calculator', 'waist-to-height-ratio-calculator', 'daily-protein-calculator', 'cholesterol-checker',
+  'blood-donation-eligibility-checker', 'book-reading-goal-calculator', 'presentation-time-calculator', 'library-fine-calculator',
+  'paint-needed-calculator', 'tile-calculator', 'concrete-calculator', 'brick-calculator',
+  'solar-panel-calculator', 'ups-backup-calculator', 'illuminance-converter', 'angular-velocity-converter',
+  'paper-size-converter', 'tyre-size-calculator', 'download-time-calculator', 'ring-size-converter',
+  'battery-life-calculator', 'video-file-size-calculator', 'subnet-calculator', 'online-class-data-calculator',
+  'vocabulary-goal-calculator', 'class-percentile-calculator', 'sip-calculator', 'loan-prepayment-calculator',
+  'rent-vs-buy-calculator', 'emergency-fund-calculator', 'child-education-fund-calculator', 'real-salary-increase-calculator',
+  'sleep-debt-calculator', 'calorie-deficit-calculator', 'steps-to-distance-calculator', 'smoking-cost-calculator',
+  'caffeine-intake-calculator', 'syllabus-completion-calculator', 'viscosity-converter', 'ohms-law-calculator',
+  'bulb-wattage-converter', 'recipe-scaler', 'curtain-size-calculator', 'wallpaper-rolls-calculator',
+  'garden-soil-calculator', 'water-tank-calculator', 'generator-fuel-calculator', 'fence-calculator',
+  'carpet-calculator', 'internet-data-usage-calculator', 'retirement-corpus-calculator', 'education-loan-emi-calculator',
+  'salary-growth-projector', 'net-worth-calculator', 'debt-to-income-ratio-calculator', 'savings-rate-calculator',
+  'body-water-calculator', 'lean-body-mass-calculator', 'medicine-dosage-calculator', 'resting-heart-rate-checker',
+  'revision-scheduler', 'assignment-workload-planner', 'fixed-deposit-calculator', 'recurring-deposit-calculator',
+  'sanchayapatra-calculator', 'home-loan-emi-calculator', 'car-loan-emi-calculator', 'personal-loan-emi-calculator',
+  'bike-loan-emi-calculator', 'receipt-maker', 'rent-receipt-generator', 'isbn-validator',
+  'iban-validator', 'imei-checker', 'period-tracker', 'conception-date-calculator',
+  'baby-age-calculator', 'baby-name-generator', 'final-grade-calculator', 'reading-speed-calculator',
+  'syllable-counter', 'sentence-counter', 'screen-size-calculator', 'zodiac-sign-calculator',
+  'numerology-calculator', 'loan-affordability-calculator', 'credit-card-emi-calculator', 'future-value-calculator',
+  'present-value-calculator', 'effective-annual-rate-calculator', 'vehicle-tax-calculator', 'land-tax-calculator',
+  'driving-licence-fee-calculator', 'electricity-unit-calculator', 'ac-tonnage-calculator', 'steel-weight-calculator',
+  'email-validator', 'pregnancy-week-calculator', 'diabetes-risk-calculator', 'marks-percentage-calculator',
+  'grade-point-calculator', 'percentage-to-gpa-calculator', 'cgpa-calculator', 'chinese-zodiac-calculator',
+  'friendship-calculator', 'fitra-calculator', 'cricket-run-rate-calculator', 'cricket-strike-rate-calculator',
+  'phone-number-validator', 'mobile-budget-picker', 'bazar-budget-calculator', 'rent-increase-calculator',
+  'gold-loan-calculator', 'salary-breakdown-calculator', 'leave-encashment-calculator', 'pension-calculator',
+  'income-tax-rebate-calculator', 'bus-fare-calculator', 'gas-cylinder-cost-calculator', 'mobile-recharge-calculator',
+  'house-rent-allowance-calculator', 'staircase-calculator', 'plaster-calculator', 'body-frame-size-calculator',
+  'pregnancy-weight-gain-calculator', 'blood-alcohol-calculator', 'destiny-number-calculator', 'lucky-number-calculator',
+  'cricket-economy-rate-calculator', 'cricket-required-run-rate-calculator', 'caesar-cipher-encoder', 'character-frequency-counter',
+  'acronym-generator', 'vision-acuity-converter', 'scholarship-eligibility-checker', 'bike-mileage-calculator',
+  'print-cost-calculator', 'unit-price-comparison-calculator', 'exam-time-per-question-calculator', 'cash-note-counter',
+  'shared-electricity-bill-splitter', 'irregular-plot-area', 'corrugated-tin-sheet-calculator', 'rainwater-harvesting-calculator',
+  'septic-tank-size-calculator', 'inventory-eoq-calculator', 'chess-elo-calculator', 'nd-filter-exposure-calculator',
+  'resistor-color-code-calculator', 'leave-accrual-calculator', 'child-height-predictor', 'ph-calculator',
+  'qurbani-share-meat-calculator', 'fertilizer-dose-calculator', 'wedding-guest-food-calculator', 'pdf-tools',
+  'image-tools', 'finance-calculators', 'health-calculators', 'education-tools',
+  'job-tools', 'teacher-tools', 'text-tools', 'developer-tools',
+  'data-conversion-tools', 'design-tools', 'business-tools', 'privacy-security-tools',
+  'social-media-tools', 'daily-life-tools', 'video-audio-tools', 'math-calculators',
+]);
 const BARE_EXACT = new Set([
   'bcs', 'bank', 'primary', 'ntrca', 'admission', 'guides', 'support',
   'suggestions', 'skills', 'search', 'about', 'why-eduvelto', 'founder',
@@ -620,9 +795,13 @@ function isKnownLangPrefixed(rest) {
       // cv-builder retired 16 Dec 2026 — 301s to /tools/cv-builder,
       // must not serve the shell as a known route.
       return rest.length === 2 && b !== 'cv-builder';
+    case 'tools':
+      // Hub is in LANG_EXACT; one page per known tool/category-hub
+      // slug (closed set). Unknown slugs render the not-found card,
+      // so they must 404 instead of soft-404ing with 200.
+      return rest.length === 2 && TOOL_SLUGS.has(b);
     case 'library':
     case 'lessons':
-    case 'tools':
     case 'convert':
     case 'smartboard':
     case 'verify':
@@ -635,7 +814,10 @@ function isKnownLangPrefixed(rest) {
 }
 
 function isKnownBare(segs) {
-  const [a, , c] = segs;
+  const [a, b, c] = segs;
+  // Bare tools family is a CLOSED set like the lang-prefixed one:
+  // hub + known tool/category-hub slugs only, unknown slugs 404.
+  if (a === 'tools') return segs.length === 1 || (segs.length === 2 && TOOL_SLUGS.has(b));
   if (BARE_WILDCARD_FAMILIES.has(a)) return true;
   if (a === 'admin' || a === 'ceo') return true; // /admin, /admin/*, /ceo, /ceo/*
   if (a === 'app') return true; // /app, /app/* — Eduvelto app screens (10 Dec 2026)
@@ -870,6 +1052,43 @@ export async function onRequest(context) {
     '/en/tools/pdf-page-extractor': '/en/tools/pdf-splitter',
     '/bn/tools/jpg-to-pdf': '/bn/tools/image-to-pdf',
     '/en/tools/jpg-to-pdf': '/en/tools/image-to-pdf',
+    // 18 Dec 2026 (Phase 3 SEO): pdf-resizer alias joins the server
+    // 301s (was client-only), and every tool alias/retired slug also
+    // 301s under the phased languages — tools/<slug> is a closed set
+    // now (TOOL_SLUGS), so without these they would 404 there.
+    '/tools/pdf-resizer': '/bn/tools/pdf-page-resizer',
+    '/bn/tools/pdf-resizer': '/bn/tools/pdf-page-resizer',
+    '/en/tools/pdf-resizer': '/en/tools/pdf-page-resizer',
+    '/hi/tools/reverse-text-generator': '/hi/tools/reverse-text',
+    '/ar/tools/reverse-text-generator': '/ar/tools/reverse-text',
+    '/es/tools/reverse-text-generator': '/es/tools/reverse-text',
+    '/pt/tools/reverse-text-generator': '/pt/tools/reverse-text',
+    '/fr/tools/reverse-text-generator': '/fr/tools/reverse-text',
+    '/id/tools/reverse-text-generator': '/id/tools/reverse-text',
+    '/hi/tools/readability-score-calculator': '/hi/tools/readability-score-checker',
+    '/ar/tools/readability-score-calculator': '/ar/tools/readability-score-checker',
+    '/es/tools/readability-score-calculator': '/es/tools/readability-score-checker',
+    '/pt/tools/readability-score-calculator': '/pt/tools/readability-score-checker',
+    '/fr/tools/readability-score-calculator': '/fr/tools/readability-score-checker',
+    '/id/tools/readability-score-calculator': '/id/tools/readability-score-checker',
+    '/hi/tools/pdf-page-extractor': '/hi/tools/pdf-splitter',
+    '/ar/tools/pdf-page-extractor': '/ar/tools/pdf-splitter',
+    '/es/tools/pdf-page-extractor': '/es/tools/pdf-splitter',
+    '/pt/tools/pdf-page-extractor': '/pt/tools/pdf-splitter',
+    '/fr/tools/pdf-page-extractor': '/fr/tools/pdf-splitter',
+    '/id/tools/pdf-page-extractor': '/id/tools/pdf-splitter',
+    '/hi/tools/jpg-to-pdf': '/hi/tools/image-to-pdf',
+    '/ar/tools/jpg-to-pdf': '/ar/tools/image-to-pdf',
+    '/es/tools/jpg-to-pdf': '/es/tools/image-to-pdf',
+    '/pt/tools/jpg-to-pdf': '/pt/tools/image-to-pdf',
+    '/fr/tools/jpg-to-pdf': '/fr/tools/image-to-pdf',
+    '/id/tools/jpg-to-pdf': '/id/tools/image-to-pdf',
+    '/hi/tools/pdf-resizer': '/hi/tools/pdf-page-resizer',
+    '/ar/tools/pdf-resizer': '/ar/tools/pdf-page-resizer',
+    '/es/tools/pdf-resizer': '/es/tools/pdf-page-resizer',
+    '/pt/tools/pdf-resizer': '/pt/tools/pdf-page-resizer',
+    '/fr/tools/pdf-resizer': '/fr/tools/pdf-page-resizer',
+    '/id/tools/pdf-resizer': '/id/tools/pdf-page-resizer',
     // 29 Nov 2026 (Digital Store): /digital-products is replaced by
     // /store — the old URL 301s to the canonical store (bare + both
     // languages). Same map, same 301, query preserved.
@@ -1173,7 +1392,12 @@ export async function onRequest(context) {
       // these families as known, and the client LegacyRedirect maps
       // them to /bn/..., so redirect every bare path under them to
       // /bn/... (query preserved by the shared redirect below).
-      bareTarget = `/${defaultLang}${cleanPath}`;
+      // Exception (18 Dec 2026): bare tools/<slug> redirects only for
+      // known tool/category-hub slugs — an unknown tool 404s here
+      // instead of redirecting to a lang-prefixed 404.
+      if (bareFirst !== 'tools' || bareSegs.length === 1 || (bareSegs.length === 2 && TOOL_SLUGS.has(bareSecond))) {
+        bareTarget = `/${defaultLang}${cleanPath}`;
+      }
     } else if (bareFirst === 'guides' && bareSegs.length === 2 && GUIDE_SLUGS.has(bareSecond)) {
       bareTarget = `/${defaultLang}${cleanPath}`;
     }
