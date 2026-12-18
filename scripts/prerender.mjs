@@ -2347,9 +2347,12 @@ export function buildRobotsTxt() {
     `# Public pages are crawlable under /bn/, /en/ and the six phased\n` +
     `# languages (/hi/, /ar/, /es/, /pt/, /fr/, /id/) on phased pages only. /books/ is deliberately\n` +
     `# NOT disallowed any more — book pages are public prerendered content now.\n` +
-    `# Login-gated, admin and noindex routes stay disallowed.\n` +
+    `# Login-gated, admin and noindex routes stay disallowed — EXCEPT\n` +
+    `# /login and /register (Slice D, 18 Dec 2026): they are crawlable\n` +
+    `# so crawlers can SEE their noindex header/meta (a disallowed URL\n` +
+    `# can still be indexed URL-only; the noindex is never read).\n` +
     `\nUser-agent: *\nAllow: /\n` +
-    `Disallow: /app/\nDisallow: /login\nDisallow: /register\nDisallow: /admin\nDisallow: /ceo\n` +
+    `Disallow: /app/\nDisallow: /admin\nDisallow: /ceo\n` +
     `Disallow: /profile\nDisallow: /dashboard\nDisallow: /student\nDisallow: /teacher\nDisallow: /guardian\n` +
     `Disallow: /jobs/dashboard\nDisallow: /admissions/dashboard\nDisallow: /social\nDisallow: /skills\n` +
     `Disallow: /exam\nDisallow: /routine\nDisallow: /progress\nDisallow: /directory\nDisallow: /quiz/\n` +
@@ -2366,7 +2369,8 @@ export function buildRobotsTxt() {
     `Disallow: /bn/teacher\nDisallow: /en/teacher\nDisallow: /bn/guardian\nDisallow: /en/guardian\n` +
     `Disallow: /bn/social\nDisallow: /en/social\nDisallow: /bn/skills\nDisallow: /en/skills\n` +
     `Disallow: /bn/routine\nDisallow: /en/routine\nDisallow: /bn/directory\nDisallow: /en/directory\n` +
-    `Disallow: /bn/login\nDisallow: /en/login\nDisallow: /bn/register\nDisallow: /en/register\n` +
+    // /{bn,en}/login + /{bn,en}/register intentionally NOT disallowed
+    // (Slice D) — crawlable + noindex, same as the bare forms above.
     `Disallow: /bn/offline\nDisallow: /en/offline\nDisallow: /bn/jobs/dashboard\nDisallow: /en/jobs/dashboard\n` +
     `Disallow: /bn/admissions/dashboard\nDisallow: /en/admissions/dashboard\n` +
     `\nSitemap: https://eduvelto.com/sitemap.xml\n`

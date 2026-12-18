@@ -451,11 +451,15 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/en/jobs/bcs"');
   });
 
-  it('allows / and disallows /app/ + /login, with a Sitemap line, and does not block /books/', () => {
+  it('allows / and disallows /app/, with a Sitemap line, and does not block /books/ or /login', () => {
+    // Slice D (18 Dec 2026): /login + /register are crawlable so
+    // crawlers can see their noindex header/meta — a disallowed URL
+    // can still be indexed URL-only.
     const robots = buildRobotsTxt();
     expect(robots).toContain('Allow: /');
     expect(robots).toContain('Disallow: /app/');
-    expect(robots).toContain('Disallow: /login');
+    expect(robots).not.toContain('Disallow: /login');
+    expect(robots).not.toContain('Disallow: /register');
     expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap.xml');
     expect(robots).not.toContain('Disallow: /books/');
   });

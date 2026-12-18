@@ -1495,17 +1495,16 @@ export function toolIconFor(slug: string, category: ToolCategory): ToolIconName 
 }
 
 // Tile gradients — palette only, cycling teal -> forest -> amber so
-// neighbouring cards do not all look identical.
-const TILE_GRADIENTS = [
-  'linear-gradient(135deg, var(--teal), var(--forest))',
-  'linear-gradient(135deg, var(--forest), var(--teal-deep))',
-  'linear-gradient(135deg, var(--amber), var(--teal))',
-] as const;
+// neighbouring cards do not all look identical. The gradients
+// themselves are the .ev-tool-tile--v0/v1/v2 classes in index.css
+// (Slice D, 18 Dec 2026: per-card inline styles were ~406KB of the
+// /en/tools prerendered HTML).
+const TILE_VARIANTS = 3;
 
 function tileVariant(slug: string): number {
   let hash = 0;
   for (let i = 0; i < slug.length; i += 1) hash = (hash * 31 + slug.charCodeAt(i)) % 997;
-  return hash % TILE_GRADIENTS.length;
+  return hash % TILE_VARIANTS;
 }
 
 export interface ToolIconProps {
@@ -1526,16 +1525,11 @@ export function ToolIcon({ slug, category, size = 44, style }: ToolIconProps) {
   return (
     <span
       aria-hidden="true"
+      className={`ev-tool-tile ev-tool-tile--v${tileVariant(slug)}`}
       style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
         width: size,
         height: size,
-        flexShrink: 0,
         borderRadius: Math.round(size * 0.28),
-        background: TILE_GRADIENTS[tileVariant(slug)],
-        boxShadow: '0 4px 12px rgba(2, 60, 50, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35)',
         ...style,
       }}
     >

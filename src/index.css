@@ -524,6 +524,21 @@ p a {
   background: #0e5f59;
   box-shadow: var(--shadow-sm);
 }
+/* ToolIcon tile (Slice D, 18 Dec 2026): the tile chrome lives in
+   CSS classes instead of a per-card inline style — /en/tools
+   prerendered 646 tiles and inline styles were ~406KB of its
+   ~830KB HTML. Only width/height/border-radius stay inline (they
+   vary by size); the three gradient variants are classes. */
+.ev-tool-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(2, 60, 50, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.ev-tool-tile--v0 { background: linear-gradient(135deg, var(--teal), var(--forest)); }
+.ev-tool-tile--v1 { background: linear-gradient(135deg, var(--forest), var(--teal-deep)); }
+.ev-tool-tile--v2 { background: linear-gradient(135deg, var(--amber), var(--teal)); }
 .ev-btn-gold {
   background: var(--amber);
   color: var(--heading);
@@ -1562,7 +1577,9 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   font-style: italic;
   font-weight: 700;
   font-size: 20px;
-  color: var(--amber);
+  /* Gold text on cream: --amber-deep (4.91:1), not --amber
+     #d9a441 (1.99:1) — Slice D contrast fix, 18 Dec 2026. */
+  color: var(--amber-deep);
   margin: 0 0 16px;
 }
 @media (max-width: 768px) {
@@ -5676,7 +5693,9 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   margin-left: auto;
   font-size: 12px;
   font-weight: 800;
-  color: var(--amber);
+  /* Gold text on --amber-soft: --amber-dark-text (6.27:1), not
+     --amber #d9a441 (2.04:1) — Slice D, 18 Dec 2026. */
+  color: var(--amber-dark-text);
   background: var(--amber-soft);
   border-radius: 999px;
   padding: 3px 8px;

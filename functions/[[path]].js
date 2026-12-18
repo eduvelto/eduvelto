@@ -970,9 +970,15 @@ export function buildDictionaryWordPage(shell, lang, slug, entry) {
     `<meta name="description" content="${escapeHtml(description)}" />`,
     thin ? '<meta name="robots" content="noindex" />' : '',
     `<link rel="canonical" href="${canonical}" />`,
-    `<link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
-    `<link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/${slug}" />`,
-    `<link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/dictionary/${slug}" />`,
+    // Slice D (18 Dec 2026): a noindexed (thin) word page carries no
+    // hreflang — the indexable twin does not list it back.
+    ...(thin
+      ? []
+      : [
+          `<link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
+          `<link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/${slug}" />`,
+          `<link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/dictionary/${slug}" />`,
+        ]),
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="Eduvelto" />',
     `<meta property="og:locale" content="${lang === 'bn' ? 'bn_BD' : 'en_US'}" />`,
@@ -1060,7 +1066,116 @@ export async function notFoundResponse(context, url) {
   });
 }
 
-export async function onRequest(context) {
+// ---------------------------------------------------------------------------
+// Slice D technical batch (18 Dec 2026): HSTS + frame protection on
+// every Function response, and a real noindex signal (header + meta)
+// for auth/app routes and non-indexable phased locales.
+//
+// Why here and not only in public/_headers: _headers applies to
+// static-asset responses, NOT to Function-generated ones — the live
+// 404 and dictionary responses had no HSTS/frame headers, and
+// /login, /en/login, /admin served the bn-home shell (canonical
+// https://eduvelto.com/bn) with no noindex at all. _headers now also
+// carries HSTS + X-Frame-Options for direct asset requests; this
+// wrapper covers everything the Function returns (redirects, 404s,
+// dictionary pages, prerendered pages, SPA shell) and REMOVES frame
+// protection for /embed/:slug, which must stay frameable by other
+// sites (the reason _headers had no frame rule before).
+// CSP is frame-ancestors ONLY — a full CSP needs a report-only pass
+// first (AdSense/Firebase origins break easily).
+// ---------------------------------------------------------------------------
+const PHASED_NOINDEX_LANGS = new Set(['hi', 'ar', 'pt', 'fr', 'id']);
+// es is indexable only where the body is genuinely Spanish — mirror
+// isIndexableLocale (src/lib/seo.ts) / indexableLangsForPath
+// (scripts/prerender.mjs).
+const ES_INDEXABLE_PATHS = new Set(['/tools', '/privacy-policy']);
+// Auth/app/admin first segments (bare path, after stripping any
+// /:lang prefix): private or login-gated, never indexable.
+const NOINDEX_FIRST_SEGMENTS = new Set([
+  'login', 'register', 'admin', 'ceo', 'app', 'profile', 'dashboard',
+  'student', 'teacher', 'guardian', 'directory', 'subjects', 'quiz',
+  'exam', 'routine', 'progress', 'social', 'skills', 'lessons',
+  'search', 'ai-teacher', 'offline', 'my-orders',
+]);
+
+/** True when this pathname must carry noindex: a non-indexable
+ *  phased locale (hi/ar/pt/fr/id everywhere; es except /tools and
+ *  /privacy-policy) or an auth/app/admin route in any language
+ *  form (bare, /bn/…, /en/…, phased). */
+export function isNoindexPath(cleanPath) {
+  const segs = cleanPath.split('/').filter(Boolean);
+  let rest = segs;
+  if (segs.length > 0 && SUPPORTED_LANGS.has(segs[0])) {
+    const lang = segs[0];
+    rest = segs.slice(1);
+    if (PHASED_NOINDEX_LANGS.has(lang)) return true;
+    if (lang === 'es' && !ES_INDEXABLE_PATHS.has(`/${rest.join('/')}`)) return true;
+  }
+  if (rest.length === 0) return false;
+  if (NOINDEX_FIRST_SEGMENTS.has(rest[0])) return true;
+  // Login-gated dashboards inside public sections.
+  if ((rest[0] === 'jobs' || rest[0] === 'admissions') && rest[1] === 'dashboard') return true;
+  return false;
+}
+
+/** Strip crawler identity from a noindex HTML body: hreflang
+ *  alternates always go (non-reciprocal on a noindexed page); when
+ *  the body is the SPA home shell (canonical = /bn home on a route
+ *  that is not the home page — /login, /admin, non-prerendered
+ *  phased routes), its canonical/OG identity and home title go too,
+ *  so the URL cannot be treated as a duplicate home page. A real
+ *  prerendered phased page keeps its self-canonical + real title.
+ *  Either way the robots meta is guaranteed present. */
+export function applyNoindexToHtml(html, cleanPath) {
+  let out = html.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g, '');
+  const isHomeShell =
+    cleanPath !== '/bn' &&
+    /<link rel="canonical" href="https:\/\/eduvelto\.com\/bn"\s*\/?>/.test(out);
+  if (isHomeShell) {
+    out = out
+      .replace(/<link rel="canonical"[^>]*>/, '')
+      .replace(/<meta property="og:[^>]*>/g, '')
+      .replace(/<meta name="twitter:[^>]*>/g, '')
+      .replace(/<title>[\s\S]*?<\/title>/, '<title>Eduvelto</title>');
+  }
+  if (!/<meta name="robots"[^>]*noindex/.test(out)) {
+    out = out.replace(/<\/head>/, '<meta name="robots" content="noindex, nofollow" /></head>');
+  }
+  return out;
+}
+
+/** Add HSTS + frame protection (+ X-Robots-Tag on noindex paths) to
+ *  a Function response. /embed/:slug stays frameable: any frame
+ *  header inherited from the asset response is removed there.
+ *  Access-Control-Allow-Origin is dropped on HTML (it was `*` live;
+ *  public pages need no CORS grant). */
+export async function withSecurityHeaders(response, cleanPath) {
+  const headers = new Headers(response.headers);
+  headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  const isEmbed = cleanPath === '/embed' || cleanPath.startsWith('/embed/');
+  if (isEmbed) {
+    headers.delete('X-Frame-Options');
+    headers.delete('Content-Security-Policy');
+  } else {
+    headers.set('X-Frame-Options', 'SAMEORIGIN');
+    if (!headers.has('Content-Security-Policy')) {
+      headers.set('Content-Security-Policy', "frame-ancestors 'self'");
+    }
+  }
+  const noindex = isNoindexPath(cleanPath);
+  if (noindex) headers.set('X-Robots-Tag', 'noindex, nofollow');
+  const isHtml = (headers.get('Content-Type') ?? '').includes('text/html');
+  if (isHtml) headers.delete('Access-Control-Allow-Origin');
+  if (noindex && isHtml && response.status === 200) {
+    const body = applyNoindexToHtml(await response.text(), cleanPath);
+    headers.delete('Content-Length');
+    headers.delete('ETag');
+    return new Response(body, { status: response.status, headers });
+  }
+  return new Response(response.body, { status: response.status, headers });
+}
+
+async function handleRequest(context) {
   const url = new URL(context.request.url);
   // Host unification FIRST, before any asset/prerender/SPA logic:
   // the duplicate hosts redirect permanently to the apex host, keeping
@@ -1534,6 +1649,9 @@ export async function onRequest(context) {
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=(), serial=()',
           'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+          // Thin word: noindex header too, matching its robots meta
+          // (entry[6] is the thin flag — see buildDictionaryWordPage).
+          ...(entry[6] === 1 ? { 'X-Robots-Tag': 'noindex' } : {}),
         },
       });
     } catch {
@@ -1551,4 +1669,14 @@ export async function onRequest(context) {
   // Known client-side route with no prerendered file (e.g. /profile,
   // /admin/*) — the SPA entry point (200) so the React router takes over.
   return context.env.ASSETS.fetch(new URL('/index.html', url));
+}
+
+export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  const cleanPath =
+    url.pathname.length > 1 && url.pathname.endsWith('/')
+      ? url.pathname.slice(0, -1)
+      : url.pathname;
+  const response = await handleRequest(context);
+  return withSecurityHeaders(response, cleanPath);
 }

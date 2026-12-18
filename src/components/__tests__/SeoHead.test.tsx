@@ -103,6 +103,20 @@ describe('<SeoHead />', () => {
     expect(noindex.meta).toContain('name="robots" content="noindex, nofollow"');
   });
 
+  it('omits hreflang on noindex pages (Slice D: phased locales are non-reciprocal)', () => {
+    const out = renderSeoHead({
+      title: 'Tools | Eduvelto',
+      description: 'Free tools.',
+      canonical: 'https://eduvelto.com/hi/tools',
+      lang: 'hi',
+      robots: 'noindex, nofollow',
+      jsonLd: [],
+    });
+    expect(out.link).toContain('rel="canonical" href="https://eduvelto.com/hi/tools"');
+    expect(out.link).not.toContain('hrefLang=');
+    expect(out.meta).toContain('name="robots" content="noindex, nofollow"');
+  });
+
   it('omits hreflang for a bare canonical (/exam, /progress — app routes outside /:lang)', () => {
     // 23:00 check (25 Nov 2026): /bn/exam + /en/exam redirect to
     // the bare /exam, so hreflang alternates would point Google at

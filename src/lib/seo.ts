@@ -319,7 +319,10 @@ export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {
     // so a route change from a phased page cannot leave hi/ar/…
     // links behind on a bn/en-only page. The canonical itself is
     // already lang-prefixed (see resolveRouteSeo).
-    if (seo.canonical) {
+    // Slice D (18 Dec 2026): noindexed pages (phased locales, thin
+    // pages) carry no hreflang — the indexable twins do not list
+    // them back, so the cluster was non-reciprocal. Mirrors SeoHead.
+    if (seo.canonical && !(seo.robots && seo.robots.includes('noindex'))) {
       const hreflang = hreflangUrlsForPage(seo.canonical, lang);
       for (const [l, href] of Object.entries(hreflang)) {
         if (l === 'xDefault') continue;
