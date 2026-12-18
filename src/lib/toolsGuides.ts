@@ -14098,13 +14098,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `পড়তে কত মিনিট লেগেছে তা সময়ের ঘরে লিখুন — আধা মিনিট হলে ০.৫ লিখুন।`,
         `ফলাফলে শব্দসংখ্যা, পড়ার গতি (WPM) ও গতির মাত্রা দেখুন।`,
       ],
-      formula: `সূত্র: পড়ার গতি (WPM) = শব্দ সংখ্যা ÷ সময় (মিনিট)। গতির মাত্রা: ১০০-এর নিচে ধীর, ১০০ থেকে ২০০-এর নিচে গড়, ২০০ থেকে ৩০০-এর নিচে দ্রুত, ৩০০ বা তার বেশি খুব দ্রুত। শুধু যতিচিহ্ন দিয়ে তৈরি টোকেন শব্দ হিসেবে ধরা হয় না।`,
+      formula: `সূত্র: পড়ার গতি (WPM) = শব্দ সংখ্যা ÷ সময় (মিনিট)। গতির মাত্রা: ১০০-এর নিচে ধীর, ১০০ থেকে ২০০-এর নিচে গড়, ২০০ থেকে ৩০০-এর নিচে দ্রুত, ৩০০ বা তার বেশি খুব দ্রুত। ২,০০০ WPM-এর বেশি গতি এলে সময় ভুল ধরে টুলটি ভুল বার্তা দেখায়। শুধু যতিচিহ্ন দিয়ে তৈরি টোকেন শব্দ হিসেবে ধরা হয় না।`,
       example: `উদাহরণ: ৩৬০ শব্দের একটি অনুচ্ছেদ পড়তে ২ মিনিট লেগেছে। হিসাব: 360 ÷ 2 = 180, অর্থাৎ পড়ার গতি 180 WPM, যা গড় মাত্রায় পড়ে।`,
       faq: [
         { q: `সময় সেকেন্ডে মাপলে কী লিখব?`, a: `সেকেন্ডকে ৬০ দিয়ে ভাগ করে মিনিটে বদলে নিন। যেমন ৯০ সেকেন্ড = ৯০ ÷ ৬০ = ১.৫ মিনিট, তাই সময়ের ঘরে 1.5 লিখুন।` },
         { q: `শব্দসংখ্যা কি নিজে গুনতে হবে?`, a: `না, অনুচ্ছেদের লেখা বসালেই টুলটি শব্দ গুনে নেয় এবং ফলাফলে শব্দসংখ্যা দেখায়।` },
         { q: `কঠিন লেখায় গতি কম দেখায় কেন?`, a: `কঠিন বা অপরিচিত বিষয়ের লেখা পড়তে স্বাভাবিকভাবেই বেশি সময় লাগে, আর সহজ লেখায় গতি বাড়ে। তুলনা করতে চাইলে একই ধরনের লেখা দিয়ে মাপুন।` },
-        { q: `সময় সর্বোচ্চ কত দেওয়া যাবে?`, a: `সময় ০-এর বেশি এবং সর্বোচ্চ ৬০০ মিনিট পর্যন্ত দেওয়া যাবে। অনুচ্ছেদের ঘর খালি থাকলে টুলটি ভুল বার্তা দেখায়।` },
+        { q: `সময় সর্বোচ্চ কত দেওয়া যাবে?`, a: `সময় ০-এর বেশি এবং সর্বোচ্চ ৬০০ মিনিট পর্যন্ত দেওয়া যাবে, আর গতি ২,০০০ WPM-এর বেশি হলে সময়টি আবার দেখতে বলা হয়। অনুচ্ছেদের ঘর খালি থাকলে টুলটি ভুল বার্তা দেখায়।` },
       ],
     },
     en: {
@@ -14116,13 +14116,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter how many minutes the reading took — write 0.5 for half a minute.`,
         `Read the word count, your speed in WPM, and the speed level.`,
       ],
-      formula: `Formula: reading speed (WPM) = number of words ÷ time in minutes. Speed levels: below 100 is slow, 100 to under 200 is average, 200 to under 300 is fast, and 300 or above is very fast. Punctuation-only tokens are not counted as words.`,
+      formula: `Formula: reading speed (WPM) = number of words ÷ time in minutes. Speed levels: below 100 is slow, 100 to under 200 is average, 200 to under 300 is fast, and 300 or above is very fast. A speed above 2,000 WPM is treated as a mistyped time and shows an error. Punctuation-only tokens are not counted as words.`,
       example: `Example: a passage of 360 words took 2 minutes to read. Calculation: 360 ÷ 2 = 180, so the reading speed is 180 WPM, which falls in the average level.`,
       faq: [
         { q: `What if I timed myself in seconds?`, a: `Divide the seconds by 60 to get minutes. For example, 90 seconds = 90 ÷ 60 = 1.5 minutes, so enter 1.5 in the time box.` },
         { q: `Do I have to count the words myself?`, a: `No, the tool counts the words in the passage you paste and shows the count in the result.` },
         { q: `Why is my speed lower on hard text?`, a: `Difficult or unfamiliar material naturally takes longer to read, while easy text reads faster. Use similar texts when comparing readings.` },
-        { q: `What time values are accepted?`, a: `The time must be greater than 0 and up to 600 minutes. An empty passage box shows an error message.` },
+        { q: `What time values are accepted?`, a: `The time must be greater than 0 and up to 600 minutes, and a speed above 2,000 WPM asks you to check the time. An empty passage box shows an error message.` },
       ],
     },
   },
@@ -20949,7 +20949,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `ঋণাত্মক ডেসিবেল মানে কী?`, a: `প্রথম মান দ্বিতীয় মানের চেয়ে ছোট; যেমন অর্ধেক শক্তি মানে প্রায় −৩.০১ ডেসিবেল।` },
         { q: `শক্তি আর প্রশস্ততায় গুণক আলাদা কেন?`, a: `শক্তি প্রশস্ততার বর্গ অনুযায়ী বাড়ে, তাই প্রশস্ততার অনুপাতে ২০ আর শক্তির অনুপাতে ১০ দিয়ে গুণ হয়।` },
-        { q: `মান ০ দেওয়া যাবে?`, a: `না, দুটো মানই ০-এর বেশি হতে হবে; ০ বা ঋণাত্মক মানের লগারিদম হয় না।` },
+        { q: `মান ০ দেওয়া যাবে?`, a: `না, দুটো মানই ০-এর বেশি হতে হবে; ০ বা ঋণাত্মক মানের লগারিদম হয় না। দুটো মানের ব্যবধান এত বেশি হলে যে অনুপাত হিসাবের সীমা ছাড়িয়ে যায়, তাও নেওয়া হয় না।` },
         { q: `এটি দিয়ে ঘরের শব্দের মাত্রা মাপা যাবে?`, a: `না, এটি অনুপাতের হিসাব মাত্র; শব্দের মাত্রা মাপতে মাইক্রোফোন বা সাউন্ড মিটার লাগে।` },
       ],
     },
@@ -20967,7 +20967,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `What does a negative decibel value mean?`, a: `The first value is smaller than the reference; half the power is about −3.01 dB.` },
         { q: `Why different multipliers for power and amplitude?`, a: `Power grows with amplitude squared, so amplitude ratios use 20 and power ratios use 10.` },
-        { q: `Can a value be 0?`, a: `No, both values must be above 0; the logarithm of 0 or a negative number is undefined.` },
+        { q: `Can a value be 0?`, a: `No, both values must be above 0; the logarithm of 0 or a negative number is undefined. A pair so far apart that the ratio overflows is not accepted either.` },
         { q: `Can it measure room noise?`, a: `No, it only calculates ratios; measuring sound level needs a microphone or sound meter.` },
       ],
     },
@@ -21210,7 +21210,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `একটি প্যানেলের ওয়াট লিখুন; শুরুতে ৪০০ ওয়াট থাকে।`,
         `প্যানেলের সংখ্যা পড়ুন; সঙ্গে দরকারি ক্ষমতা ও মোট ক্ষমতাও থাকে।`,
       ],
-      formula: `নিয়ম: দরকারি ক্ষমতা (kW) = দৈনিক চাহিদা ÷ পিক সূর্য-ঘণ্টা। প্যানেল = ক্ষমতা × ১,০০০ ÷ একটি প্যানেলের ওয়াট, উপরের পূর্ণসংখ্যায় নেওয়া হয়; ঠিক মিলে গেলে বাড়তি প্যানেল যোগ হয় না।`,
+      formula: `নিয়ম: দরকারি ক্ষমতা (kW) = দৈনিক চাহিদা ÷ পিক সূর্য-ঘণ্টা। প্যানেল = ক্ষমতা × ১,০০০ ÷ একটি প্যানেলের ওয়াট, উপরের পূর্ণসংখ্যায় নেওয়া হয়; ঠিক মিলে গেলে বাড়তি প্যানেল যোগ হয় না। চাহিদা সর্বোচ্চ ১,০০,০০০ kWh/দিন, সূর্য-ঘণ্টা সর্বোচ্চ ২৪ ও একটি প্যানেল সর্বোচ্চ ২,০০০ ওয়াট পর্যন্ত নেওয়া হয়।`,
       example: `উদাহরণ: দিনে ১০ kWh চাহিদা ও ৪.৫ ঘণ্টা রোদ হলে দরকারি ক্ষমতা ১০ ÷ ৪.৫ ≈ ২.২২ kW। ৪০০ ওয়াটের প্যানেলে ২,২২২ ÷ ৪০০ ≈ ৫.৫৬, অর্থাৎ ৬টি প্যানেল, মোট ক্ষমতা ২.৪ kW।`,
       faq: [
         { q: `পিক সূর্য-ঘণ্টা মানে কী?`, a: `দিনের মোট রোদকে পূর্ণ তীব্রতার ঘণ্টায় বদলে নেওয়া মান; এটি দিনের আলোর মোট সময় নয়।` },
@@ -21228,7 +21228,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the watts of one panel; it starts at 400.`,
         `Read the panel count, with the system size needed and total capacity.`,
       ],
-      formula: `Rule: system size (kW) = daily need ÷ peak sun hours. Panels = size × 1,000 ÷ watts per panel, rounded up; an exact fit does not add an extra panel.`,
+      formula: `Rule: system size (kW) = daily need ÷ peak sun hours. Panels = size × 1,000 ÷ watts per panel, rounded up; an exact fit does not add an extra panel. The need is accepted up to 100,000 kWh a day, sun hours up to 24, and one panel up to 2,000 watts.`,
       example: `Example: 10 kWh a day with 4.5 sun hours needs 10 ÷ 4.5 ≈ 2.22 kW. With 400 W panels that is 2,222 ÷ 400 ≈ 5.56, so 6 panels, 2.4 kW in total.`,
       faq: [
         { q: `What are peak sun hours?`, a: `The day's sunlight expressed as hours at full strength, not the total hours of daylight.` },
@@ -23181,12 +23181,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `মোবাইল বাজেট গাইড`,
       intro: `বাজেট বসালে এই টুল জানায় সেই বাজেটে কেমন র‍্যাম, স্টোরেজ, ক্যামেরা, ব্যাটারি ও ডিসপ্লে খোঁজা উচিত। এখানে কোনো ফোনের মডেল বা দাম দেওয়া হয় না, কারণ দাম প্রতিদিন বদলায় — কেনার আগে অফিসিয়াল ব্র্যান্ড স্টোরে আজকের দাম মিলিয়ে নিন।`,
       howTo: [
-        `বাজেট পূর্ণ টাকায় বসান, ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে।`,
+        `বাজেট বসান, ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে — পয়সাসহ ভগ্নাংশ বাজেটও চলবে।`,
         `কোনটা বেশি জরুরি বাছুন — সবদিক মিলিয়ে, ব্যাটারি, ক্যামেরা বা গেমিং।`,
         `সেই বাজেটের শ্রেণি আর খোঁজার মতো স্পেসিফিকেশনগুলো পড়ুন।`,
         `অগ্রাধিকার অনুযায়ী পরামর্শটি দেখে দোকানে দাম ও ওয়ারেন্টি মিলিয়ে নিন।`,
       ],
-      formula: `নিয়ম: বাজেট অনুযায়ী চারটি শ্রেণি — ১৫,০০০ টাকার নিচে বাজেট ফোন, ১৫,০০০ থেকে ২৯,৯৯৯ মিড-রেঞ্জ, ৩০,০০০ থেকে ৫৯,৯৯৯ আপার মিড-রেঞ্জ, আর ৬০,০০০ বা তার বেশি ফ্ল্যাগশিপ। প্রতিটি শ্রেণির জন্য নির্দিষ্ট স্পেসিফিকেশন সাজানো থাকে।`,
+      formula: `নিয়ম: বাজেট অনুযায়ী চারটি শ্রেণি — ১৫,০০০ টাকার নিচে বাজেট ফোন, ১৫,০০০ থেকে ৩০,০০০-এর নিচে মিড-রেঞ্জ, ৩০,০০০ থেকে ৬০,০০০-এর নিচে আপার মিড-রেঞ্জ, আর ৬০,০০০ বা তার বেশি ফ্ল্যাগশিপ। প্রতিটি শ্রেণির জন্য নির্দিষ্ট স্পেসিফিকেশন সাজানো থাকে।`,
       example: `উদাহরণ: বাজেট ২০,০০০ টাকা দিলে শ্রেণি আসবে মিড-রেঞ্জ — র‍্যাম ৬–৮ জিবি, স্টোরেজ ১২৮ জিবি, ক্যামেরা ৫০ মেগাপিক্সেল, ব্যাটারি ৫,০০০ mAh বা বেশি, ডিসপ্লে ৯০ Hz Full HD+।`,
       faq: [
         { q: `কোন ফোন কিনব তা কি বলে দেয়?`, a: `না, কোনো মডেলের নাম দেওয়া হয় না; শুধু স্পেসিফিকেশন খোঁজার দিকনির্দেশনা দেয়।` },
@@ -23199,12 +23199,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Mobile Budget Guide`,
       intro: `Enter your budget to see what RAM, storage, camera, battery and display to look for at that level. No phone model or price is listed, because prices change daily — check today's price at an official brand store before buying.`,
       howTo: [
-        `Enter your budget in whole taka, between 5,000 and 200,000 taka.`,
+        `Enter your budget, between 5,000 and 200,000 taka — a fractional budget with poisha works too.`,
         `Pick what matters most: balanced overall, battery, camera or gaming.`,
         `Read the tier for that budget and the specifications to look for.`,
         `Follow the priority tip, then confirm price and warranty at the store.`,
       ],
-      formula: `Rule: four budget tiers — under 15,000 taka is budget, 15,000 to 29,999 mid-range, 30,000 to 59,999 upper mid-range, and 60,000 or more flagship. Each tier has a fixed set of suggested specifications.`,
+      formula: `Rule: four budget tiers — under 15,000 taka is budget, 15,000 to under 30,000 mid-range, 30,000 to under 60,000 upper mid-range, and 60,000 or more flagship. Each tier has a fixed set of suggested specifications.`,
       example: `Example: a 20,000 taka budget gives the mid-range tier — 6–8 GB RAM, 128 GB storage, 50 megapixel camera, 5,000 mAh or more battery, and a 90 Hz Full HD+ display.`,
       faq: [
         { q: `Does it tell me which phone to buy?`, a: `No model is named; it only guides the specifications to look for.` },

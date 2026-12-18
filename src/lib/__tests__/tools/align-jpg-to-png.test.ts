@@ -3,6 +3,9 @@
 // render-check-2026-12-05-printxpdf-build/align-jpg-to-png.md
 // (counterpart: printxpdf.com/tools/jpg-to-png). These tests FAIL
 // until the coordinator applies the fragment to toolsMeta.ts.
+// Counts refreshed 18 Dec 2026 (phase2 fix5): the 16 Dec sweep
+// removed the browser/no-upload why bullet + upload FAQ from
+// these entries, so why=2 and faqs=2 is the current structure.
 import { describe, expect, it } from 'vitest';
 import { toolMetaFull } from '../../toolsMetaDetails';
 
@@ -23,21 +26,21 @@ describe('jpg-to-png aligned meta', () => {
     expect(meta?.howToStepsBn).toHaveLength(4);
     expect(meta?.howToStepsEn).toHaveLength(4);
     expect(meta?.howToStepsBn?.[3]).toContain('PNG-তে রূপান্তর করুন');
-    expect(meta?.whyBn?.length).toBeGreaterThanOrEqual(3);
-    expect(meta?.whyEn?.length).toBeGreaterThanOrEqual(3);
+    expect(meta?.whyBn).toHaveLength(2);
+    expect(meta?.whyEn).toHaveLength(2);
     expect(meta?.whyBn?.join(' ')).not.toContain('একসাথে অনেক');
   });
 
-  it('has 3 complete mirrored FAQs', () => {
-    expect(meta?.faqs).toHaveLength(3);
+  it('has 2 complete mirrored FAQs', () => {
+    expect(meta?.faqs).toHaveLength(2);
     for (const faq of meta?.faqs ?? []) {
       expect(faq.qBn.length).toBeGreaterThan(0);
       expect(faq.qEn.length).toBeGreaterThan(0);
       expect(faq.aBn.length).toBeGreaterThan(0);
       expect(faq.aEn.length).toBeGreaterThan(0);
     }
-    expect(meta?.faqs?.[0].qEn).toBe('Are my JPG files uploaded?');
-    expect(meta?.faqs?.[1].aBn).toContain('একটি করে ফাইল');
+    expect(meta?.faqs?.[0].qEn).toBe('Can I convert more than one JPG file?');
+    expect(meta?.faqs?.[0].aBn).toContain('একটি করে ফাইল');
   });
 
   it('has topics, no guide slugs, and one captioned how-to image', () => {

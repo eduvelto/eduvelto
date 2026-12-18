@@ -110,6 +110,17 @@ export const readingSpeedCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const wpm = words / minutes;
+    // 5,000 WPM (5 words in 0.001 min) is not reading — it is a
+    // mistyped time. Reject speeds no reader reaches (fix5).
+    if (Number.isFinite(wpm) && wpm > 2000) {
+      return {
+        ok: false,
+        error: {
+          bn: 'গতি ২,০০০ WPM-এর বেশি আসছে — সময়টি সম্ভবত ভুল বসানো হয়েছে, মিনিটে ঠিক সময়টি বসান।',
+          en: 'That works out above 2,000 WPM — the time was probably mistyped; enter the real time in minutes.',
+        },
+      };
+    }
     if (!Number.isFinite(wpm)) {
       return {
         ok: false,

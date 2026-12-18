@@ -96,11 +96,15 @@ describe('depth20B tool-specific fixes', () => {
       expect(r.note?.en).toContain('exactly as your doctor prescribed');
     }
   });
-  it('mobile: prototype-chain priorities rejected, fractional budget rejected', () => {
+  it('mobile: prototype-chain priorities rejected, fractional budget tiers by lower bound', () => {
     for (const p of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
       expect(mobileBudgetPickerSpec.compute({ budget: 20000, priority: p }).ok, p).toBe(false);
     }
-    expect(mobileBudgetPickerSpec.compute({ budget: 14999.5, priority: 'general' }).ok).toBe(false);
+    // 14,999.50 is real money just under the 15,000 tier bound: it
+    // stays in the budget tier and displays the fraction (fix5).
+    const frac = mobileBudgetPickerSpec.compute({ budget: 14999.5, priority: 'general' });
+    expect(frac.ok && frac.headline).toBe('বাজেট ফোন');
+    expect(frac.ok && frac.tiles[5].value).toBe('৳14,999.5');
     const lo = mobileBudgetPickerSpec.compute({ budget: 14999, priority: 'general' });
     expect(lo.ok && lo.headline).toBe('বাজেট ফোন');
     const hi = mobileBudgetPickerSpec.compute({ budget: 15000, priority: 'general' });

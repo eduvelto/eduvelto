@@ -24,8 +24,9 @@ describe('align-pdf-compressor', () => {
     expect(meta?.faqs?.some((f) => f.qEn.includes('select and search text'))).toBe(true);
   });
 
-  it('has 5 FAQs with visible answers and 4 how-to steps', () => {
-    expect(meta?.faqs).toHaveLength(5);
+  it('has 4 FAQs with visible answers and 4 how-to steps', () => {
+    // 4 since the 16 Dec browser/no-upload claim sweep (fix5).
+    expect(meta?.faqs).toHaveLength(4);
     for (const faq of meta?.faqs ?? []) {
       expect(faq.aBn.length).toBeGreaterThan(10);
       expect(faq.aEn.length).toBeGreaterThan(10);

@@ -75,6 +75,7 @@ export type InitialDataPayload =
       popular: PayloadHomePopularBook[];
     };
 
+export function stripSuspenseDiagnosticTemplates(html: string): string;
 export function escapeHtml(value: unknown): string;
 export function getGuideSlugs(source: string): string[];
 export function getGuidePaths(source: string): string[];

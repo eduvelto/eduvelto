@@ -69,7 +69,7 @@ export function SlugGeneratorTool() {
         <p style={noteStyle} role="alert">{t({ bn: 'এই লেখা থেকে স্লাগ হয়নি — অক্ষর বা সংখ্যা আছে এমন শিরোনাম দিন। শুধু যতিচিহ্নে স্লাগ খালি থাকে।', en: 'No slug could be made from this text — give a title with letters or numbers. Punctuation alone gives an empty slug.' })}</p>
       ) : null}
       {single !== '' ? (
-        <p style={noteStyle}>
+        <p style={{ ...noteStyle, overflowWrap: 'anywhere' }}>
           {t({ bn: `দৈর্ঘ্য: ${[...single].length} অক্ষর`, en: `Length: ${[...single].length} characters` })}
           {hasBangla ? t({ bn: ` · URL-এ এনকোড আকার: ${encodeURIComponent(single)}`, en: ` · Encoded in a URL: ${encodeURIComponent(single)}` }) : null}
         </p>
