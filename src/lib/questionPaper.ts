@@ -113,6 +113,7 @@ export type QpgSectionType =
   | 'fill-in-blanks'
   | 'juktoborno'
   | 'shobdartho'
+  | 'matching'
   | 'written';
 
 export const QPG_SECTION_TYPES: Array<{
@@ -128,6 +129,9 @@ export const QPG_SECTION_TYPES: Array<{
   { id: 'fill-in-blanks', nameBn: 'শূন্যস্থান পূরণ', nameEn: 'Fill in the Blanks', questionType: 'short' },
   { id: 'juktoborno', nameBn: 'যুক্তবর্ণ', nameEn: 'Conjunct Letters', questionType: 'short' },
   { id: 'shobdartho', nameBn: 'শব্দার্থ', nameEn: 'Word Meaning', questionType: 'short' },
+  // Matching (মিলকরণ, batch 4): teacher-custom only today — the
+  // section draws the teacher's own matching questions (short type).
+  { id: 'matching', nameBn: 'মিলকরণ', nameEn: 'Matching', questionType: 'short' },
   { id: 'written', nameBn: 'রচনামূলক (লিখিত)', nameEn: 'Written / Essay', questionType: 'written' },
 ];
 
@@ -1160,6 +1164,130 @@ export interface QpgPaperSetup {
    *  in the preview and clean Pro PDF/DOCX. The free watermarked PDF
    *  deliberately strips it back to QPG_DEFAULT_LAYOUT. */
   layout?: QpgLayoutOptions;
+  /** Language of the PRINTED paper's fixed labels (header fields,
+   *  instructions label, answer-count note, OMR/answer-key sheets) —
+   *  batch 4, 18 Dec 2026. An English-version paper previously still
+   *  printed বিষয়/শ্রেণি/পূর্ণমান/সময় around English questions.
+   *  Free (it is paper text, not layout). Undefined = 'bn', so every
+   *  existing paper/draft renders exactly as before. The teacher's
+   *  own text (title, subject, instructions, section headings) is
+   *  never translated — only the fixed labels switch. */
+  paperLanguage?: QpgPaperLanguage;
+}
+
+/** Printed-paper label language (see QpgPaperSetup.paperLanguage). */
+export type QpgPaperLanguage = 'bn' | 'en';
+
+export function qpgPaperLanguageOf(setup: QpgPaperSetup): QpgPaperLanguage {
+  return setup.paperLanguage === 'en' ? 'en' : 'bn';
+}
+
+/** Fixed labels printed on a paper, per paper language. One source
+ *  for the PDF DOM, the DOCX export, the on-screen preview header
+ *  and the plain-text export, so they can never disagree. */
+export interface QpgPaperLabels {
+  subject: string;
+  classLabel: string;
+  chapter: string;
+  date: string;
+  fullMarks: string;
+  time: string;
+  minutes: string;
+  subjectCode: string;
+  set: string;
+  instructions: string;
+  studentName: string;
+  roll: string;
+  section: string;
+  name: string;
+  continued: string;
+  customVariant: string;
+  cqInstruction: string;
+  marksWord: string;
+  emptySection: string;
+  emptySectionPractice: string;
+  answerKey: string;
+  answerKeyContinued: string;
+  hintsHeading: string;
+  omrTitle: string;
+  omrInstruction: string;
+  pageWord: string;
+}
+
+export const QPG_PAPER_LABELS: Record<QpgPaperLanguage, QpgPaperLabels> = {
+  bn: {
+    subject: 'বিষয়',
+    classLabel: 'শ্রেণি',
+    chapter: 'অধ্যায়',
+    date: 'তারিখ',
+    fullMarks: 'পূর্ণমান',
+    time: 'সময়',
+    minutes: 'মিনিট',
+    subjectCode: 'বিষয় কোড',
+    set: 'সেট',
+    instructions: 'নির্দেশনা',
+    studentName: 'শিক্ষার্থীর নাম',
+    roll: 'রোল',
+    section: 'শাখা',
+    name: 'নাম',
+    continued: 'চলমান',
+    customVariant: 'কাস্টম ভ্যারিয়েন্ট — প্রকৃত পরীক্ষার প্যাটার্ন নয়',
+    cqInstruction: 'উদ্দীপকটি পড়ে নিচের প্রশ্নগুলোর উত্তর দাও।',
+    marksWord: 'নম্বর',
+    emptySection: 'এই বিভাগের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।',
+    emptySectionPractice: 'এই বিভাগের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।',
+    answerKey: 'Answer Key',
+    answerKeyContinued: 'Answer Key (continued)',
+    hintsHeading: 'সৃজনশীল উত্তরের ইঙ্গিত / ব্যাখ্যা',
+    omrTitle: 'OMR উত্তরপত্র (Bubble Sheet)',
+    omrInstruction:
+      'প্রতিটি প্রশ্নের জন্য একটি বৃত্ত ভরাট করুন। একাধিক বৃত্ত ভরাট করলে উত্তরটি ভুল ধরা হবে।',
+    pageWord: 'পাতা',
+  },
+  en: {
+    subject: 'Subject',
+    classLabel: 'Class',
+    chapter: 'Chapter',
+    date: 'Date',
+    fullMarks: 'Full Marks',
+    time: 'Time',
+    minutes: 'minutes',
+    subjectCode: 'Subject Code',
+    set: 'Set',
+    instructions: 'Instructions',
+    studentName: 'Student Name',
+    roll: 'Roll',
+    section: 'Section',
+    name: 'Name',
+    continued: 'continued',
+    customVariant: 'Custom variant — not a real exam pattern',
+    cqInstruction: 'Read the stimulus and answer the questions below.',
+    marksWord: 'marks',
+    emptySection: 'Questions for this section are not ready yet.',
+    emptySectionPractice: 'Practice questions for this section are not ready yet.',
+    answerKey: 'Answer Key',
+    answerKeyContinued: 'Answer Key (continued)',
+    hintsHeading: 'Creative-question hints / explanations',
+    omrTitle: 'OMR Answer Sheet (Bubble Sheet)',
+    omrInstruction:
+      'Fill in one bubble for each question. Filling more than one bubble counts as a wrong answer.',
+    pageWord: 'Page',
+  },
+};
+
+export function qpgPaperLabels(setup: QpgPaperSetup): QpgPaperLabels {
+  return QPG_PAPER_LABELS[qpgPaperLanguageOf(setup)];
+}
+
+/** "Answer X of Y" note printed under a section heading. */
+export function qpgAnswerCountNote(
+  language: QpgPaperLanguage,
+  answerCount: number,
+  givenCount: number,
+): string {
+  return language === 'en'
+    ? `Answer ${answerCount} of the ${givenCount} questions in this section.`
+    : `এই বিভাগের ${answerCount}টি প্রশ্নের উত্তর দিতে হবে (মোট ${givenCount}টি প্রশ্ন দেওয়া আছে)।`;
 }
 
 /** One section of a multi-section paper (comparison fixes, 26 Nov
@@ -1579,6 +1707,118 @@ export function checkQpgPaperStandard(args: {
     passes,
     summaryBn,
   };
+}
+
+// ---------------------------------------------------------------------
+// Teacher review of a GENERATED paper (batch 4, 18 Dec 2026).
+// checkQpgPaperStandard above checks pool availability BEFORE
+// generation; nothing checked the finished paper after swaps, edits,
+// custom questions and মানবণ্টন changes. This is that final check —
+// advisory only, it never blocks printing/downloading: the teacher
+// decides. Pure: no I/O.
+// ---------------------------------------------------------------------
+
+export interface QpgPaperReview {
+  /** Computed full marks from the sections (answer X of Y counts X). */
+  computedMarks: number;
+  declaredMarks: number;
+  marksMatch: boolean;
+  /** Suggested duration from the question mix (qpgQuestionsTimeMinutes). */
+  suggestedMinutes: number;
+  timeMinutes: number;
+  /** Bangla warnings for the teacher; empty = nothing to flag. */
+  warningsBn: string[];
+}
+
+export function reviewQpgPaper(paper: QpgPaper): QpgPaperReview {
+  const warningsBn: string[] = [];
+  const sections = qpgPaperSections(paper);
+  const declaredMarks = paper.setup.totalMarks;
+  // Explicit sections carry exact per-section marks. A legacy
+  // single-section paper has no per-question section marks (the
+  // synthetic section rounds total ÷ count), so compute from the
+  // questions themselves — and when "answer X of Y" applies the
+  // answered mix is the teacher's choice, so no mismatch is claimed.
+  const computedMarks =
+    paper.sections && paper.sections.length > 0
+      ? qpgMultiSectionTotalMarks(sections)
+      : paper.setup.answerCount &&
+          paper.setup.answerCount > 0 &&
+          paper.setup.answerCount < paper.questions.length
+        ? declaredMarks
+        : qpgQuestionsTotalMarks(paper.questions);
+  const marksMatch = computedMarks === declaredMarks;
+  if (paper.questions.length === 0) {
+    warningsBn.push('পেপারে কোনো প্রশ্ন নেই।');
+  }
+  if (!marksMatch) {
+    warningsBn.push(
+      `পূর্ণমান মিলছে না — বিভাগ অনুযায়ী হিসাব ${computedMarks}, পেপারে লেখা ${declaredMarks}।`,
+    );
+  }
+  for (const section of sections) {
+    if (section.questionIds.length === 0 && paper.sections && paper.sections.length > 0) {
+      warningsBn.push(`“${section.headingBn}” বিভাগে কোনো প্রশ্ন নেই — ছাপার কাগজে খালি বিভাগ আসবে।`);
+    }
+    if (
+      section.answerCount !== undefined &&
+      section.answerCount > 0 &&
+      section.answerCount >= section.questionIds.length &&
+      section.questionIds.length > 0
+    ) {
+      warningsBn.push(
+        `“${section.headingBn}” বিভাগে উত্তর দিতে হবে ${section.answerCount}টি, কিন্তু প্রশ্নই আছে ${section.questionIds.length}টি — সবগুলোর উত্তর দিতে হবে ধরা হবে।`,
+      );
+    }
+  }
+  // Duplicate questions in one paper (same id twice, or same text
+  // from two sources) — a swap/custom-add can create these silently.
+  const seenIds = new Set<string>();
+  const seenText = new Map<string, number>();
+  paper.questions.forEach((q, i) => {
+    if (seenIds.has(q.id)) {
+      warningsBn.push(`${i + 1} নম্বর প্রশ্নটি পেপারে দুইবার আছে।`);
+    }
+    seenIds.add(q.id);
+    const key = q.questionText.trim().toLowerCase().replace(/\s+/g, ' ');
+    const first = seenText.get(key);
+    if (key && first !== undefined && paper.questions[first].id !== q.id) {
+      warningsBn.push(`${first + 1} ও ${i + 1} নম্বর প্রশ্নের লেখা একই — দুইবার ছাপা হবে।`);
+    } else if (key) {
+      seenText.set(key, i);
+    }
+    if (q.type === 'mcq') {
+      if (!q.options || q.options.length < 2) {
+        warningsBn.push(`${i + 1} নম্বর MCQ-তে অপশন নেই বা একটি মাত্র আছে।`);
+      } else if (!q.correctLetter) {
+        warningsBn.push(`${i + 1} নম্বর MCQ-র সঠিক উত্তর দেওয়া নেই — উত্তরপত্রে আসবে না।`);
+      } else if (!q.options.some((o) => o.letter === q.correctLetter)) {
+        warningsBn.push(`${i + 1} নম্বর MCQ-র সঠিক উত্তর (${q.correctLetter}) অপশনগুলোর মধ্যে নেই।`);
+      }
+    }
+    if (q.type === 'cq' && q.parts && q.parts.length > 0) {
+      const partsMarks = q.parts.reduce((sum, p) => sum + p.marks, 0);
+      if (q.marks !== undefined && q.marks !== partsMarks) {
+        warningsBn.push(
+          `${i + 1} নম্বর সৃজনশীলের অংশগুলোর নম্বর যোগ করে ${partsMarks}, কিন্তু প্রশ্নের নম্বর লেখা ${q.marks}।`,
+        );
+      }
+    }
+  });
+  const suggestedMinutes = qpgQuestionsTimeMinutes(paper.questions);
+  const timeMinutes = paper.setup.timeMinutes;
+  if (paper.questions.length > 0 && timeMinutes > 0 && suggestedMinutes > 0) {
+    if (timeMinutes < suggestedMinutes / 2) {
+      warningsBn.push(
+        `সময় ${timeMinutes} মিনিট — এই প্রশ্নগুলোর জন্য আনুমানিক ${suggestedMinutes} মিনিট লাগতে পারে, সময় কম হতে পারে।`,
+      );
+    } else if (timeMinutes > suggestedMinutes * 3) {
+      warningsBn.push(
+        `সময় ${timeMinutes} মিনিট — এই প্রশ্নগুলোর জন্য আনুমানিক ${suggestedMinutes} মিনিটই যথেষ্ট হতে পারে।`,
+      );
+    }
+  }
+  return { computedMarks, declaredMarks, marksMatch, suggestedMinutes, timeMinutes, warningsBn };
 }
 
 // ---------------------------------------------------------------------

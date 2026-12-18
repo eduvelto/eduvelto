@@ -142,11 +142,11 @@ describe('Auto Exam Header (Day 4)', () => {
   it('the rendered paper header shows those fields (never blank)', () => {
     // Header lines in the PDF renderer: title, subject/class/chapter,
     // date + full marks + time + subject code + set.
-    expect(PDF_LIB_SRC).toContain('বিষয়: ${setup.subject}');
-    expect(PDF_LIB_SRC).toContain('শ্রেণি: ${setup.classLabel}');
-    expect(PDF_LIB_SRC).toContain('পূর্ণমান: ${setup.totalMarks}');
-    expect(PDF_LIB_SRC).toContain('সময়: ${setup.timeMinutes} মিনিট');
-    expect(PDF_LIB_SRC).toContain('সেট: ${setup.setCode');
+    expect(PDF_LIB_SRC).toContain('${labels.subject}: ${setup.subject}');
+    expect(PDF_LIB_SRC).toContain('${labels.classLabel}: ${setup.classLabel}');
+    expect(PDF_LIB_SRC).toContain('${labels.fullMarks}: ${setup.totalMarks}');
+    expect(PDF_LIB_SRC).toContain('${labels.time}: ${setup.timeMinutes} ${labels.minutes}');
+    expect(PDF_LIB_SRC).toContain('${labels.set}: ${setup.setCode');
     // Every header field has an editable input in the generator form.
     for (const label of [
       'পরীক্ষার শিরোনাম',
@@ -173,8 +173,8 @@ describe('OMR attach end-to-end (Day 4)', () => {
   });
 
   it('the OMR sheet itself carries the paper title + set code, one row per question', () => {
-    expect(PDF_LIB_SRC).toContain('OMR উত্তরপত্র (Bubble Sheet)');
-    expect(PDF_LIB_SRC).toContain('সেট: ${paper.setup.setCode');
+    expect(PDF_LIB_SRC).toContain('labels.omrTitle');
+    expect(PDF_LIB_SRC).toContain('${labels.set}: ${paper.setup.setCode');
     expect(PDF_LIB_SRC).toContain("paper.questions.map((_q, i) => i)");
   });
 

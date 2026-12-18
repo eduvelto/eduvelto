@@ -47,8 +47,11 @@ import {
   QPG_VERIFIED_CHAPTER_ID,
   QPG_DEFAULT_LAYOUT,
   QPG_WATERMARK_TEXT,
+  qpgAnswerCountNote,
   qpgLayoutOf,
   qpgOptionLabel,
+  qpgPaperLabels,
+  qpgPaperLanguageOf,
   qpgPaperSections,
   type QpgPaper,
   type QpgPaperSection,
@@ -216,6 +219,8 @@ function richEl(
  *  across pages. */
 export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLElement {
   const { setup } = paper;
+  const labels = qpgPaperLabels(setup);
+  const paperLanguage = qpgPaperLanguageOf(setup);
   // Empty-section wording splits per paper (29 Nov 2026): a paper built
   // only from the owner-verified BCS English batch keeps "যাচাইকৃত";
   // any paper touching the Academic practice pool reads "অনুশীলন".
@@ -284,22 +289,22 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
     // Restored 8-field exam header (Turn 32): Exam Name (title above),
     // Class, Subject, Chapter, Time, Full Marks, Subject Code, Set Code.
     header.appendChild(
-      el('div', `বিষয়: ${setup.subject}  •  শ্রেণি: ${setup.classLabel}  •  অধ্যায়: ${paper.chapterNameBn}`, { fontSize: '14px', marginTop: '4px' }),
+      el('div', `${labels.subject}: ${setup.subject}  •  ${labels.classLabel}: ${setup.classLabel}  •  ${labels.chapter}: ${paper.chapterNameBn}`, { fontSize: '14px', marginTop: '4px' }),
     );
     // Seed (Day 4 hardening, 26 Nov 2026): printed only for set
     // papers (ক/খ/গ/ঘ) — re-entering it rebuilds the identical set.
     const seedPart = setup.setCode && setup.seed !== undefined ? `    •    Seed: ${setup.seed}` : '';
-    const metaLine = `তারিখ: ${setup.examDate}    •    পূর্ণমান: ${setup.totalMarks}    •    সময়: ${setup.timeMinutes} মিনিট    •    বিষয় কোড: ${setup.subjectCode.trim() || '—'}    •    সেট: ${setup.setCode || '—'}${seedPart}`;
+    const metaLine = `${labels.date}: ${setup.examDate}    •    ${labels.fullMarks}: ${setup.totalMarks}    •    ${labels.time}: ${setup.timeMinutes} ${labels.minutes}    •    ${labels.subjectCode}: ${setup.subjectCode.trim() || '—'}    •    ${labels.set}: ${setup.setCode || '—'}${seedPart}`;
     header.appendChild(el('div', metaLine, { fontSize: '13px', marginTop: '4px' }));
     header.appendChild(
-      el('div', paper.isCustomVariant ? 'কাস্টম ভ্যারিয়েন্ট — প্রকৃত পরীক্ষার প্যাটার্ন নয়' : paper.patternLabelBn, {
+      el('div', paper.isCustomVariant ? labels.customVariant : paperLanguage === 'en' ? paper.patternLabelEn : paper.patternLabelBn, {
         fontSize: '12px', color: '#555555', marginTop: '4px',
       }),
     );
   } else {
     header.appendChild(el('div', setup.title, { fontSize: '16px', fontWeight: '700', marginTop: '4px' }));
     header.appendChild(
-      el('div', `সেট: ${setup.setCode || '—'}${setup.setCode && setup.seed !== undefined ? `  •  Seed: ${setup.seed}` : ''}  •  বিষয় কোড: ${setup.subjectCode.trim() || '—'}  •  (চলমান)`, {
+      el('div', `${labels.set}: ${setup.setCode || '—'}${setup.setCode && setup.seed !== undefined ? `  •  Seed: ${setup.seed}` : ''}  •  ${labels.subjectCode}: ${setup.subjectCode.trim() || '—'}  •  (${labels.continued})`, {
         fontSize: '12px', color: '#555555', marginTop: '2px',
       }),
     );
@@ -326,7 +331,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       fontSize: '13px', marginBottom: '12px',
     } as Partial<CSSStyleDeclaration>);
     info.className = 'qpg-student-info';
-    for (const label of ['শিক্ষার্থীর নাম', 'রোল', 'শাখা']) {
+    for (const label of [labels.studentName, labels.roll, labels.section]) {
       const span = el('span', `${label}: ____________________`, {});
       info.appendChild(span);
     }
@@ -336,7 +341,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
   if (!opts.continuation && setup.instructions.trim()) {
     const ins = document.createElement('div');
     Object.assign(ins.style, { fontSize: '13px', marginBottom: '14px', lineHeight: '1.6' } as Partial<CSSStyleDeclaration>);
-    ins.appendChild(el('strong', 'নির্দেশনা: ', { fontSize: '13px' }));
+    ins.appendChild(el('strong', `${labels.instructions}: `, { fontSize: '13px' }));
     ins.appendChild(document.createTextNode(setup.instructions));
     root.appendChild(ins);
   }
@@ -353,7 +358,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
     // beyond X are the extra alternatives, printed on the paper.
     if (setup.answerCount && setup.answerCount > 0 && setup.answerCount < paper.questions.length) {
       root.appendChild(
-        el('div', `এই বিভাগের ${setup.answerCount}টি প্রশ্নের উত্তর দিতে হবে (মোট ${paper.questions.length}টি প্রশ্ন দেওয়া আছে)।`, {
+        el('div', qpgAnswerCountNote(paperLanguage, setup.answerCount, paper.questions.length), {
           fontSize: '13px', marginBottom: '10px',
         } as Partial<CSSStyleDeclaration>, 'qpg-answer-count'),
       );
@@ -404,7 +409,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
         el('div', item.section.headingBn, { fontSize: '15px', fontWeight: '700', marginBottom: '6px' }),
       );
       block.appendChild(
-        el('div', paperVerified ? 'এই বিভাগের যাচাইকৃত প্রশ্ন এখনো তৈরি হয়নি।' : 'এই বিভাগের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।', {
+        el('div', paperVerified ? labels.emptySection : labels.emptySectionPractice, {
           fontSize: '13px', color: '#555555',
         }),
       );
@@ -439,7 +444,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
           sec.section.answerCount < sec.section.questionIds.length
         ) {
           qBlock.appendChild(
-            el('div', `এই বিভাগের ${sec.section.answerCount}টি প্রশ্নের উত্তর দিতে হবে (মোট ${sec.section.questionIds.length}টি প্রশ্ন দেওয়া আছে)।`, {
+            el('div', qpgAnswerCountNote(paperLanguage, sec.section.answerCount, sec.section.questionIds.length), {
               fontSize: '13px', marginBottom: '10px',
             } as Partial<CSSStyleDeclaration>, 'qpg-answer-count'),
           );
@@ -452,10 +457,12 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       // letter — CQ is written work. The whole block never splits
       // across pages (same rule as MCQ blocks).
       qBlock.appendChild(
-        richEl('div', `${qi + 1}. `, q.stimulus ?? q.questionText, qpgRichEnabled(q), { fontWeight: '600' }),
+        richEl('div', `${qi + 1}. `, q.stimulus ?? q.questionText, qpgRichEnabled(q), {
+          fontWeight: '600', whiteSpace: 'pre-line',
+        } as Partial<CSSStyleDeclaration>),
       );
       qBlock.appendChild(
-        el('div', 'উদ্দীপকটি পড়ে নিচের প্রশ্নগুলোর উত্তর দাও।', {
+        el('div', labels.cqInstruction, {
           fontSize: '13px', fontStyle: 'italic', marginTop: '4px',
         } as Partial<CSSStyleDeclaration>),
       );
@@ -465,14 +472,18 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       } as Partial<CSSStyleDeclaration>);
       q.parts.forEach((p) => {
         qParts.appendChild(
-          richEl('div', `${p.label}. `, `${p.question} (${p.marks} নম্বর)`, qpgRichEnabled(q), {
+          richEl('div', `${p.label}. `, `${p.question} (${p.marks} ${labels.marksWord})`, qpgRichEnabled(q), {
             fontSize: optFontSize, marginTop: '4px',
           } as Partial<CSSStyleDeclaration>),
         );
       });
       qBlock.appendChild(qParts);
     } else {
-      qBlock.appendChild(richEl('div', `${qi + 1}. `, q.questionText, qpgRichEnabled(q), { fontWeight: '600' }));
+      qBlock.appendChild(
+        richEl('div', `${qi + 1}. `, q.questionText, qpgRichEnabled(q), {
+          fontWeight: '600', whiteSpace: 'pre-line',
+        } as Partial<CSSStyleDeclaration>),
+      );
       const qOpts = document.createElement('div');
       Object.assign(qOpts.style, {
         display: 'grid',
@@ -490,7 +501,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
 
   if (opts.showFooter !== false) {
     root.appendChild(
-      el('div', `Created with Eduvelto.com${setup.setCode ? ` • সেট ${setup.setCode}` : ''} — Eduvelto, Smart Tools & Learning Hub for Everyone`, {
+      el('div', `Created with Eduvelto.com${setup.setCode ? ` • ${labels.set} ${setup.setCode}` : ''} — Eduvelto, Smart Tools & Learning Hub for Everyone`, {
         fontSize: '11px', color: '#777777', textAlign: 'center', marginTop: '14px',
       }, 'qpg-paper-footer'),
     );
@@ -666,6 +677,7 @@ export function drawQpgPageNumber(
   canvas: HTMLCanvasElement,
   pageNumber: number,
   totalPages: number,
+  pageWord = 'পাতা',
 ): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -677,7 +689,7 @@ export function drawQpgPageNumber(
   ctx.textBaseline = 'bottom';
   const size = Math.round(canvas.width / 48);
   ctx.font = `${size}px sans-serif`;
-  ctx.fillText(`পাতা ${pageNumber} / ${totalPages}`, canvas.width / 2, canvas.height - Math.round(size * 0.6));
+  ctx.fillText(`${pageWord} ${pageNumber} / ${totalPages}`, canvas.width / 2, canvas.height - Math.round(size * 0.6));
   ctx.restore();
 }
 
@@ -744,7 +756,8 @@ export async function renderPaperCanvases(
     for (const dom of doms) {
       const shot = await html2canvas(dom, { scale: 2, backgroundColor: '#ffffff' });
       if (opts.watermarked) drawQpgCenteredWatermark(shot, opts.userLabel);
-      if (opts.showPageNumbers) drawQpgPageNumber(shot, canvases.length + 1, doms.length);
+      if (opts.showPageNumbers)
+        drawQpgPageNumber(shot, canvases.length + 1, doms.length, qpgPaperLabels(paper.setup).pageWord);
       canvases.push(shot);
       opts.onPageRendered?.(canvases.length, doms.length);
     }
@@ -765,6 +778,7 @@ export function buildOmrBubbleSheetDom(
   paper: QpgPaper,
   opts: { rowIndices?: number[]; continuation?: boolean } = {},
 ): HTMLElement {
+  const labels = qpgPaperLabels(paper.setup);
   const root = document.createElement('div');
   Object.assign(root.style, {
     width: `${QPG_PAPER_DOM_WIDTH}px`,
@@ -787,21 +801,21 @@ export function buildOmrBubbleSheetDom(
     position: 'relative',
   } as Partial<CSSStyleDeclaration>);
   root.appendChild(
-    el('div', 'OMR উত্তরপত্র (Bubble Sheet)', { fontSize: '18px', fontWeight: '700', textAlign: 'center' }),
+    el('div', labels.omrTitle, { fontSize: '18px', fontWeight: '700', textAlign: 'center' }),
   );
   root.appendChild(
-    el('div', `${paper.setup.title}  •  সেট: ${paper.setup.setCode || '—'}${paper.setup.setCode && paper.setup.seed !== undefined ? `  •  Seed: ${paper.setup.seed}` : ''}  •  বিষয় কোড: ${paper.setup.subjectCode.trim() || '—'}`, {
+    el('div', `${paper.setup.title}  •  ${labels.set}: ${paper.setup.setCode || '—'}${paper.setup.setCode && paper.setup.seed !== undefined ? `  •  Seed: ${paper.setup.seed}` : ''}  •  ${labels.subjectCode}: ${paper.setup.subjectCode.trim() || '—'}`, {
       fontSize: '13px', textAlign: 'center', marginTop: '6px',
     }),
   );
   if (!opts.continuation) {
     root.appendChild(
-      el('div', 'নাম: ______________________    রোল: ______________    শ্রেণি: ______________', {
+      el('div', `${labels.name}: ______________________    ${labels.roll}: ______________    ${labels.classLabel}: ______________`, {
         fontSize: '13px', marginTop: '14px',
       }),
     );
     root.appendChild(
-      el('div', 'প্রতিটি প্রশ্নের জন্য একটি বৃত্ত ভরাট করুন। একাধিক বৃত্ত ভরাট করলে উত্তরটি ভুল ধরা হবে।', {
+      el('div', labels.omrInstruction, {
         fontSize: '13px', marginTop: '8px', marginBottom: '14px',
       }),
     );
@@ -949,13 +963,14 @@ export function buildAnswerKeyDom(
   hintIndices: number[] = [],
 ): HTMLElement {
   const layout = qpgLayoutOf(paper.setup);
+  const labels = qpgPaperLabels(paper.setup);
   const root = document.createElement('div');
   Object.assign(root.style, {
     width: `${QPG_PAPER_DOM_WIDTH}px`, background: '#ffffff', color: '#111111',
     fontFamily: layout.font === 'serif' ? SERIF_STACK : layout.font === 'sans' ? SANS_STACK : FONT_STACK,
     padding: '40px 44px', boxSizing: 'border-box', position: 'relative',
   } as Partial<CSSStyleDeclaration>);
-  root.appendChild(el('div', continuation ? 'Answer Key (continued)' : 'Answer Key', {
+  root.appendChild(el('div', continuation ? labels.answerKeyContinued : labels.answerKey, {
     fontSize: '20px', fontWeight: '700', textAlign: 'center', marginBottom: '8px',
   }));
   root.appendChild(el('div', paper.setup.title, {
@@ -977,20 +992,26 @@ export function buildAnswerKeyDom(
     .map((i) => ({ i, q: paper.questions[i] }))
     .filter(({ q }) => q && ((q.parts ?? []).some((part) => part.answerOutline?.trim()) || q.explanation?.trim()));
   if (hints.length > 0) {
-    root.appendChild(el('div', 'সৃজনশীল উত্তরের ইঙ্গিত / ব্যাখ্যা', {
+    root.appendChild(el('div', labels.hintsHeading, {
       fontSize: '15px', fontWeight: '700', marginTop: '20px', marginBottom: '8px',
     }));
     for (const { i, q } of hints) {
       const block = document.createElement('div');
       Object.assign(block.style, { fontSize: '13px', lineHeight: '1.6', marginBottom: '10px' } as Partial<CSSStyleDeclaration>);
-      block.appendChild(richEl('div', `${i + 1}. `, q.questionText, qpgRichEnabled(q), { fontWeight: '600' }));
+      block.appendChild(
+        richEl('div', `${i + 1}. `, q.questionText, qpgRichEnabled(q), {
+          fontWeight: '600', whiteSpace: 'pre-line',
+        } as Partial<CSSStyleDeclaration>),
+      );
       for (const part of q.parts ?? []) {
         if (part.answerOutline?.trim()) {
           block.appendChild(el('div', `${part.label}. ${part.answerOutline}`, { paddingLeft: '18px' }));
         }
       }
       if (q.explanation?.trim()) {
-        block.appendChild(el('div', q.explanation, { paddingLeft: '18px' }));
+        block.appendChild(
+          el('div', q.explanation, { paddingLeft: '18px', whiteSpace: 'pre-line' } as Partial<CSSStyleDeclaration>),
+        );
       }
       root.appendChild(block);
     }

@@ -71,6 +71,7 @@ import {
   qpgModelSectionQuestions,
   qpgModelTests,
   qpgMultiSectionTotalMarks,
+  qpgPaperLabels,
   qpgPaperSections,
   qpgQuestionsTimeMinutes,
   qpgQuestionsTotalMarks,
@@ -78,6 +79,7 @@ import {
   qpgSectionsForQuestions,
   qpgTypeForQKind,
   replaceQpgQuestion,
+  reviewQpgPaper,
   saveQpgFlowPrefill,
   selectQpgQuestions,
   QPG_PENDING_TRACK3_EXAMS,
@@ -88,6 +90,7 @@ import {
   type QpgPaper,
   type QpgCombinedPaper,
   type QpgPaperSection,
+  type QpgPaperLanguage,
   type QpgPaperSetup,
   type QpgPrimaryTerm,
   type QpgQuestion,
@@ -471,6 +474,7 @@ export default function QuestionPaperGeneratorPage() {
   const [customKind, setCustomKind] = useState<'mcq' | 'cq' | QpgTeacherCustomKind>('mcq');
   const [customExplanation, setCustomExplanation] = useState('');
   const [customTfAnswer, setCustomTfAnswer] = useState<'A' | 'B'>('A');
+  const [customMatchingPairs, setCustomMatchingPairs] = useState('');
   const [customStem, setCustomStem] = useState('');
   const [customParts, setCustomParts] = useState(['', '', '', '']);
   const [customPartMarks, setCustomPartMarks] = useState([1, 2, 3, 4]);
@@ -539,12 +543,14 @@ export default function QuestionPaperGeneratorPage() {
   const [editTitle, setEditTitle] = useState('');
   const [editInstructions, setEditInstructions] = useState('');
   const [editTimeMinutes, setEditTimeMinutes] = useState(30);
+  const [editPaperLanguage, setEditPaperLanguage] = useState<QpgPaperLanguage>('bn');
   const [editorSections, setEditorSections] = useState<EditorSection[]>([]);
   useEffect(() => {
     if (!paper) return;
     setEditTitle(paper.setup.title);
     setEditInstructions(paper.setup.instructions);
     setEditTimeMinutes(paper.setup.timeMinutes);
+    setEditPaperLanguage(paper.setup.paperLanguage === 'en' ? 'en' : 'bn');
     setEditorSections(
       qpgPaperSections(paper).map((s) => ({
         id: s.id,
@@ -1383,6 +1389,7 @@ export default function QuestionPaperGeneratorPage() {
         sectionHeading: first?.headingBn ?? paper.setup.sectionHeading,
         instructions: editInstructions,
         timeMinutes: Math.max(5, editTimeMinutes || 5),
+        paperLanguage: editPaperLanguage,
         totalMarks: qpgMultiSectionTotalMarks(nextSections),
         answerCount: first?.answerCount,
       },
@@ -1397,11 +1404,16 @@ export default function QuestionPaperGeneratorPage() {
         text: customText,
         explanation: customExplanation,
         trueFalseAnswer: customTfAnswer,
+        matchingPairs: customMatchingPairs,
         chapterId: chapterIds[0],
         id: `teacher-custom-${customKind}-${Date.now().toString(36)}`,
       });
       if (!q) {
-        setCustomError('প্রশ্নটি লিখুন।');
+        setCustomError(
+          customKind === 'matching'
+            ? 'অন্তত ২টি জোড়া লিখুন — প্রতি লাইনে: বাম পাশ | ডান পাশ।'
+            : 'প্রশ্নটি লিখুন।',
+        );
         return;
       }
       setCustomQuestions((prev) => [...prev, q]);
@@ -1413,6 +1425,7 @@ export default function QuestionPaperGeneratorPage() {
       }
       setCustomText('');
       setCustomExplanation('');
+      setCustomMatchingPairs('');
       setCustomError('');
       setStructureMsg('নিজের প্রশ্ন যোগ হয়েছে — পেপার তৈরি/প্রয়োগ করলে আসবে।');
       return;
@@ -1517,6 +1530,17 @@ export default function QuestionPaperGeneratorPage() {
   const extrasForSectionType = (type: QpgSectionType): QpgQuestion[] => {
     const questionType = QPG_SECTION_TYPES.find((t) => t.id === type)?.questionType ?? 'mcq';
     const inPaper = new Set(paper?.questions.map((q) => q.id) ?? []);
+    // Fill/matching sections draw ONLY the teacher's own questions of
+    // that kind (batch 4) — bank short questions must not print
+    // under a শূন্যস্থান/মিলকরণ heading. যুক্তবর্ণ/শব্দার্থ have no
+    // pool or custom kind yet, so they honestly offer none.
+    if (type === 'fill-in-blanks' || type === 'matching') {
+      const marker = type === 'matching' ? '-matching-' : '-fill-';
+      return paperPool.filter(
+        (q) => q.source === 'teacher-custom' && q.id.includes(marker) && !inPaper.has(q.id),
+      );
+    }
+    if (type === 'juktoborno' || type === 'shobdartho') return [];
     return paperPool.filter((q) => q.type === questionType && !inPaper.has(q.id));
   };
 
@@ -3246,6 +3270,17 @@ export default function QuestionPaperGeneratorPage() {
               </select>
             </label>
             <label style={{ fontSize: 13 }}>
+              পেপারের ভাষা (ছাপার হেডার/নির্দেশনার লেবেল)
+              <select
+                value={setup.paperLanguage ?? 'bn'}
+                onChange={(e) => setOverride('paperLanguage', e.target.value as QpgPaperLanguage)}
+                style={fieldStyle()}
+              >
+                <option value="bn">বাংলা (বিষয়, শ্রেণি, পূর্ণমান…)</option>
+                <option value="en">English (Subject, Class, Full Marks…)</option>
+              </select>
+            </label>
+            <label style={{ fontSize: 13 }}>
               সিড (Seed — একই seed-এ একই সেট আবার তৈরি হয়)
               <ClearableNumberInput
                 value={seed}
@@ -3381,13 +3416,30 @@ export default function QuestionPaperGeneratorPage() {
               <Button size="sm" variant={customKind === 'written' ? 'primary' : 'outline'} onClick={() => setCustomKind('written')}>রচনামূলক</Button>
               <Button size="sm" variant={customKind === 'fill' ? 'primary' : 'outline'} onClick={() => setCustomKind('fill')}>শূন্যস্থান</Button>
               <Button size="sm" variant={customKind === 'true-false' ? 'primary' : 'outline'} onClick={() => setCustomKind('true-false')}>সত্য/মিথ্যা</Button>
+              <Button size="sm" variant={customKind === 'matching' ? 'primary' : 'outline'} onClick={() => setCustomKind('matching')}>মিলকরণ</Button>
             </div>
             {customKind !== 'mcq' && customKind !== 'cq' ? (
               <>
                 <label style={{ fontSize: 13, display: 'block' }}>
-                  {customKind === 'fill' ? 'বাক্য (শূন্যস্থানে ____ দিন)' : 'প্রশ্ন'}
+                  {customKind === 'fill'
+                    ? 'বাক্য (শূন্যস্থানে ____ দিন)'
+                    : customKind === 'matching'
+                      ? 'নির্দেশনা (ঐচ্ছিক — না লিখলে “বাম পাশের সঙ্গে ডান পাশ মেলাও।”)'
+                      : 'প্রশ্ন'}
                   <input type="text" value={customText} onChange={(e) => setCustomText(e.target.value)} style={fieldStyle()} />
                 </label>
+                {customKind === 'matching' ? (
+                  <label style={{ fontSize: 13, display: 'block', marginTop: 8 }}>
+                    জোড়াগুলো — প্রতি লাইনে একটি: বাম পাশ | ডান পাশ (ডান পাশ ছাপার সময় এলোমেলো ক্রমে আসবে; সঠিক জোড়া শুধু উত্তরপত্রে থাকবে)
+                    <textarea
+                      value={customMatchingPairs}
+                      onChange={(e) => setCustomMatchingPairs(e.target.value)}
+                      rows={5}
+                      placeholder={'ঢাকা | বাংলাদেশের রাজধানী\nপদ্মা | একটি নদী'}
+                      style={fieldStyle()}
+                    />
+                  </label>
+                ) : null}
                 {customKind === 'true-false' ? (
                   <label style={{ fontSize: 13, display: 'block', marginTop: 8, maxWidth: 220 }}>
                     সঠিক উত্তর
@@ -3483,7 +3535,7 @@ export default function QuestionPaperGeneratorPage() {
                 {customQuestions.map((q) => (
                   <div key={q.id} style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}>
                     <span style={{ fontSize: 13, flex: 1 }}>
-                      {q.type === 'cq' ? 'সৃজনশীল: ' : q.type === 'short' ? 'সংক্ষিপ্ত: ' : q.type === 'written' ? 'রচনামূলক: ' : 'MCQ: '}<QpgRichText text={q.questionText} rich={qpgRichEnabled(q)} />
+                      {q.type === 'cq' ? 'সৃজনশীল: ' : q.id.includes('-matching-') ? 'মিলকরণ: ' : q.type === 'short' ? 'সংক্ষিপ্ত: ' : q.type === 'written' ? 'রচনামূলক: ' : 'MCQ: '}<QpgRichText text={q.questionText} rich={qpgRichEnabled(q)} />
                     </span>
                     <Button size="sm" variant="ghost" onClick={() => setCustomQuestions((prev) => prev.filter((x) => x.id !== q.id))}>
                       সরান
@@ -3768,8 +3820,8 @@ export default function QuestionPaperGeneratorPage() {
                 <div style={{ fontWeight: 700, fontSize: 16 }}>{setup.institutionName || 'প্রতিষ্ঠানের নাম'}</div>
                 <div style={{ fontWeight: 700, marginTop: 4 }}>{setup.title}</div>
                 <div style={{ fontSize: 13, marginTop: 4 }}>
-                  বিষয়: {setup.subject} • শ্রেণি: {setup.classLabel} • পূর্ণমান: {setup.totalMarks} • সময়: {setup.timeMinutes} মিনিট
-                  {setCode ? ` • সেট ${setCode}` : ''}
+                  {qpgPaperLabels(setup).subject}: {setup.subject} • {qpgPaperLabels(setup).classLabel}: {setup.classLabel} • {qpgPaperLabels(setup).fullMarks}: {setup.totalMarks} • {qpgPaperLabels(setup).time}: {setup.timeMinutes} {qpgPaperLabels(setup).minutes}
+                  {setCode ? ` • ${qpgPaperLabels(setup).set} ${setCode}` : ''}
                 </div>
                 <hr style={{ border: 'none', borderTop: '2px solid #111', margin: '12px 0' }} />
                 <p style={{ fontSize: 13, color: 'var(--ink-soft)' }}>
@@ -3826,6 +3878,16 @@ export default function QuestionPaperGeneratorPage() {
             {paper.setup.title} — {paper.questions.length}টি প্রশ্ন • পূর্ণমান {paper.setup.totalMarks} •{' '}
             {paper.setup.timeMinutes} মিনিট • {paper.patternLabelBn}
           </p>
+          {reviewQpgPaper(paper).warningsBn.length > 0 ? (
+            <div className="qpg-no-print" style={{ marginBottom: 12 }}>
+              <AlertBox tone="info">
+                <strong>শিক্ষকের যাচাই (ছাপার আগে দেখে নিন — বাধ্যতামূলক নয়):</strong>
+                {reviewQpgPaper(paper).warningsBn.map((w) => (
+                  <div key={w} style={{ fontSize: 13, marginTop: 4 }}>⚠ {w}</div>
+                ))}
+              </AlertBox>
+            </div>
+          ) : null}
 
           {/* Multi-section মানবণ্টন editor (comparison fixes, G2+G3):
               the paper is a list of sections — each with its own
@@ -3859,6 +3921,17 @@ export default function QuestionPaperGeneratorPage() {
                   onCommit={setEditTimeMinutes}
                   style={fieldStyle()}
                 />
+              </label>
+              <label style={{ fontSize: 13 }}>
+                পেপারের ভাষা (ছাপার লেবেল)
+                <select
+                  value={editPaperLanguage}
+                  onChange={(e) => setEditPaperLanguage(e.target.value as QpgPaperLanguage)}
+                  style={fieldStyle()}
+                >
+                  <option value="bn">বাংলা</option>
+                  <option value="en">English</option>
+                </select>
               </label>
             </div>
             <label style={{ fontSize: 13, display: 'block', marginTop: 10 }}>
@@ -4264,7 +4337,7 @@ export default function QuestionPaperGeneratorPage() {
                       <strong>উত্তর / ব্যাখ্যা</strong>
                       {paper.questions.map((q, i) =>
                         q.explanation?.trim() ? (
-                          <div key={q.id} style={{ fontSize: 13, marginTop: 6 }}>
+                          <div key={q.id} style={{ fontSize: 13, marginTop: 6, whiteSpace: 'pre-line' }}>
                             {i + 1}. {q.explanation}
                           </div>
                         ) : null,
