@@ -20,6 +20,7 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   PDF_COMPRESSION_LEVELS,
   PDF_COMPRESS_PRESETS,
+  PDF_COMPRESS_MAX_MB,
   compressPdf,
   type PdfCompressionLevel,
   type PdfCompressPreset,
@@ -217,6 +218,11 @@ export function PdfCompressorTool({
       setError('not-pdf');
       return;
     }
+    if (next.size > PDF_COMPRESS_MAX_MB * 1024 * 1024) {
+      setFile(null);
+      setError('too-big');
+      return;
+    }
     setFile(next);
   }
 
@@ -305,8 +311,8 @@ export function PdfCompressorTool({
         />
         <p style={noteStyle}>
           {t({
-            bn: 'ফাইলটি এখানে টেনে এনে ছেড়েও দিতে পারেন।',
-            en: 'You can also drag and drop the file here.',
+            bn: `ফাইলটি এখানে টেনে এনে ছেড়েও দিতে পারেন — সর্বোচ্চ ${PDF_COMPRESS_MAX_MB} MB।`,
+            en: `You can also drag and drop the file here — at most ${PDF_COMPRESS_MAX_MB} MB.`,
           })}
         </p>
         {file ? (
@@ -609,6 +615,8 @@ export function PdfCompressorTool({
             ? t({ bn: 'লক্ষ্য আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 500 KB), অথবা "লক্ষ্য ছাড়া" বাছুন।', en: 'The target size is not valid — enter a number above 0 (e.g. 500 KB), or choose "No target".' })
             : error === 'not-pdf'
             ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
+            : error === 'too-big'
+            ? t({ bn: `ফাইলটি ${PDF_COMPRESS_MAX_MB} MB-এর বেশি — ছোট ফাইল বাছুন।`, en: `The file is over ${PDF_COMPRESS_MAX_MB} MB — choose a smaller file.` })
             : t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })}
         </p>
       ) : null}

@@ -88,12 +88,26 @@ export function PdfReaderTool() {
   const [thumbs, setThumbs] = useState<Array<string | null>>([]);
   const [thumbProgress, setThumbProgress] = useState('');
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const thumbsRef = useRef<Array<string | null>>([]);
+  thumbsRef.current = thumbs;
   const renderToken = useRef(0);
   const printUrlRef = useRef<string | null>(null);
 
   const pageCount = opened?.doc.numPages ?? 0;
+  const openedRef = useRef<OpenedPdf | null>(null);
+  openedRef.current = opened;
+  useEffect(
+    () => () => {
+      if (openedRef.current) void openedRef.current.doc.destroy().catch(() => undefined);
+    },
+    [],
+  );
 
   function clearAll(): void {
+    // Release the pdf.js document (worker + page caches) — without
+    // this every opened file stayed resident until the tab closed,
+    // which matters for 50 MB / thousand-page files (phase2 fix).
+    if (opened) void opened.doc.destroy().catch(() => undefined);
     setFile(null);
     setOpened(null);
     setPage(1);
@@ -161,6 +175,7 @@ export function PdfReaderTool() {
     const canvas = canvasRef.current;
     const scale = (zoom / 100) * READER_BASE_SCALE;
     let cancelled = false;
+    let renderTask: { cancel: () => void; promise: Promise<unknown> } | null = null;
     void (async () => {
       try {
         const pdfPage = await opened.doc.getPage(page);
@@ -170,27 +185,40 @@ export function PdfReaderTool() {
         canvas.height = Math.max(1, Math.round(viewport.height));
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
-        await pdfPage.render({ canvas, viewport }).promise;
+        renderTask = pdfPage.render({ canvas, viewport });
+        await renderTask.promise;
       } catch {
-        /* a stale render racing a newer one — ignore */
+        /* a stale/cancelled render racing a newer one — ignore */
       }
     })();
     return () => {
       cancelled = true;
+      // Two renders on one canvas corrupt each other — cancel the
+      // stale one instead of letting it race the new page/zoom.
+      renderTask?.cancel();
     };
   }, [opened, page, zoom]);
 
-  // Thumbnails: progressively, in small chunks, so long files never freeze the tab.
+  // Thumbnails: progressively, in small chunks, so long files never
+  // freeze the tab — and only for a window around the current page.
+  // Rendering ALL thumbnails of a 1,000-page file kept 1,000 data
+  // URLs in memory and burned minutes of CPU for pages the reader
+  // may never visit (phase2 fix, 18 Dec 2026); pages outside the
+  // window keep their numbered placeholder and render when the
+  // reader gets near them.
   useEffect(() => {
     if (!opened) return;
     let cancelled = false;
     const total = opened.doc.numPages;
+    const windowStart = Math.max(1, page - 40);
+    const windowEnd = Math.min(total, page + 40);
     void (async () => {
-      for (let start = 1; start <= total; start += THUMB_CHUNK) {
+      for (let start = windowStart; start <= windowEnd; start += THUMB_CHUNK) {
         if (cancelled) return;
-        const end = Math.min(total, start + THUMB_CHUNK - 1);
+        const end = Math.min(windowEnd, start + THUMB_CHUNK - 1);
         const updates: Array<{ index: number; url: string }> = [];
         for (let n = start; n <= end; n++) {
+          if (thumbsRef.current[n - 1]) continue;
           try {
             const pdfPage = await opened.doc.getPage(n);
             if (cancelled) return;
@@ -207,13 +235,16 @@ export function PdfReaderTool() {
           }
         }
         if (cancelled) return;
+        if (updates.length === 0) continue;
         setThumbs((prev) => {
           const next = [...prev];
           for (const u of updates) next[u.index] = u.url;
           return next;
         });
         setThumbProgress(
-          t({ bn: `ছোট ছবি বানানো হচ্ছে… ${end} / ${total}`, en: `Making thumbnails… ${end} / ${total}` }),
+          total > 81
+            ? t({ bn: `ছোট ছবি বানানো হচ্ছে… পাতা ${windowStart}–${windowEnd} / ${total}`, en: `Making thumbnails… pages ${windowStart}–${windowEnd} of ${total}` })
+            : t({ bn: `ছোট ছবি বানানো হচ্ছে… ${end} / ${total}`, en: `Making thumbnails… ${end} / ${total}` }),
         );
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
@@ -222,7 +253,7 @@ export function PdfReaderTool() {
     return () => {
       cancelled = true;
     };
-  }, [opened, t]);
+  }, [opened, page, t]);
 
   function zoomOut(): void {
     setZoom((z) => {

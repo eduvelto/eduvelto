@@ -115,7 +115,11 @@ function tokenise(
  * (র্) in front of its cluster. Follows the classic reorder rules.
  */
 function rearrangeBijoyToUnicode(text: string): string {
-  let a = [...text];
+  // In-place splice, never [...slice, ...slice] rebuilds: rebuilding
+  // the whole array per rule hit made conversion O(n^2) with huge
+  // allocations — a 40,000-char paste took ~8 s and froze the tab
+  // (phase2 fix, 18 Dec 2026). Splice is a fast memmove.
+  const a = [...text];
   for (let i = 0; i < a.length; i++) {
     // Rule A: kar + halant + next -> halant + next + kar.
     if (
@@ -124,7 +128,8 @@ function rearrangeBijoyToUnicode(text: string): string {
       (isKar(a[i - 1]) || isNukta(a[i - 1])) &&
       i < a.length - 1
     ) {
-      a = [...a.slice(0, i - 1), a[i], a[i + 1], a[i - 1], ...a.slice(i + 2)];
+      const kar = a[i - 1];
+      a.splice(i - 1, 3, a[i], a[i + 1], kar);
     }
     // Rule B: র + halant + kar -> kar + র + halant.
     if (
@@ -135,7 +140,9 @@ function rearrangeBijoyToUnicode(text: string): string {
       !isHalant(a[i - 2]) &&
       isKar(a[i + 1])
     ) {
-      a = [...a.slice(0, i - 1), a[i + 1], a[i - 1], a[i], ...a.slice(i + 2)];
+      const reph = a[i - 1];
+      const halant = a[i];
+      a.splice(i - 1, 3, a[i + 1], reph, halant);
     }
     // Rule C: reph — র + halant after a cluster moves in front of it.
     if (i < a.length - 1 && a[i] === REPH_LETTER && isHalant(a[i + 1]) && !isHalant(a[i - 1])) {
@@ -146,13 +153,8 @@ function rearrangeBijoyToUnicode(text: string): string {
         else if (j === 1 && isKar(a[i - j])) j += 1;
         else break;
       }
-      a = [
-        ...a.slice(0, i - j),
-        a[i],
-        a[i + 1],
-        ...a.slice(i - j, i),
-        ...a.slice(i + 2),
-      ];
+      const cluster = a.slice(i - j, i);
+      a.splice(i - j, j + 2, a[i], a[i + 1], ...cluster);
       i += 1;
       continue;
     }
@@ -173,17 +175,13 @@ function rearrangeBijoyToUnicode(text: string): string {
         joined = 'ৌ';
         extra = 1;
       }
-      a = [
-        ...a.slice(0, i),
-        ...a.slice(i + 1, i + j + 1),
-        joined,
-        ...a.slice(i + j + extra + 1),
-      ];
+      const cluster = a.slice(i + 1, i + j + 1);
+      a.splice(i, j + extra + 1, ...cluster, joined);
       i += j;
     }
     // Rule E: চন্দ্রবিন্দু before a post-kar swaps places with it.
     if (i < a.length - 1 && a[i] === CHANDRABINDU && isPostKar(a[i + 1])) {
-      a = [...a.slice(0, i), a[i + 1], a[i], ...a.slice(i + 2)];
+      a.splice(i, 2, a[i + 1], a[i]);
     }
   }
   return a.join('');
@@ -195,7 +193,7 @@ function rearrangeBijoyToUnicode(text: string): string {
  * cluster. Follows the classic reorder rules.
  */
 function rearrangeUnicodeToBijoy(text: string): string {
-  let a = [...text];
+  const a = [...text]; // in-place splice — see rearrangeBijoyToUnicode
   let barrier = 0;
   for (let i = 0; i < a.length; i++) {
     // Rule A: a pre-kar moves before the consonant cluster in front of it.
@@ -207,7 +205,8 @@ function rearrangeUnicodeToBijoy(text: string): string {
         if (isHalant(a[i - j - 1])) j += 2;
         else break;
       }
-      a = [...a.slice(0, i - j), a[i], ...a.slice(i - j, i), ...a.slice(i + 1)];
+      const cluster = a.slice(i - j, i);
+      a.splice(i - j, j + 1, a[i], ...cluster);
       barrier = i + 1;
       continue;
     }
@@ -222,14 +221,9 @@ function rearrangeUnicodeToBijoy(text: string): string {
           break;
         } else break;
       }
-      a = [
-        ...a.slice(0, i - 1),
-        ...a.slice(i + j + 1, i + j + foundPreKar + 1),
-        ...a.slice(i + 1, i + j + 1),
-        a[i - 1],
-        a[i],
-        ...a.slice(i + j + foundPreKar + 1),
-      ];
+      const preKar = a.slice(i + j + 1, i + j + foundPreKar + 1);
+      const cluster = a.slice(i + 1, i + j + 1);
+      a.splice(i - 1, j + foundPreKar + 2, ...preKar, ...cluster, a[i - 1], a[i]);
       i += j + foundPreKar;
       barrier = i + 1;
       continue;
