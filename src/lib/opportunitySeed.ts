@@ -802,8 +802,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'itm-antwerp-dgd-scholarship-2027', type: 'scholarship',
-    titleBn: 'ITM অ্যান্টওয়ার্প মাস্টার্স বৃত্তি ২০২৭ (জনস্বাস্থ্য ও ট্রপিক্যাল মেডিসিন)',
-    titleEn: 'ITM Antwerp Master’s Scholarships 2027 (Public Health & Tropical Medicine)',
+    titleBn: 'ITM অ্যান্টওয়ার্প মাস্টার্স বৃত্তি ২০২৭',
+    titleEn: 'ITM Antwerp Master’s Scholarships 2027',
     organizationBn: 'ইনস্টিটিউট অব ট্রপিক্যাল মেডিসিন, অ্যান্টওয়ার্প, বেলজিয়াম', organizationEn: 'Institute of Tropical Medicine Antwerp, Belgium',
     countryBn: 'বেলজিয়াম (নিম্ন ও মধ্যম আয়ের দেশের শিক্ষার্থীদের জন্য)', countryEn: 'Belgium (for students from low- or middle-income countries)',
     eligibilityBn: 'স্বাস্থ্য-সংশ্লিষ্ট ডিগ্রি, পূর্ণকালীন ট্র্যাকে ২+ বছরের অভিজ্ঞতা, ইংরেজি IELTS 6.5 বা সমমান।',
@@ -819,8 +819,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'unfccc-remote-internship-2027', type: 'internship',
-    titleBn: 'UNFCCC রিমোট ইন্টার্নশিপ ২০২৭ (স্টেকহোল্ডার এনগেজমেন্ট)',
-    titleEn: 'UNFCCC Remote Internship 2027 (Stakeholder Engagement Team)',
+    titleBn: 'UNFCCC রিমোট ইন্টার্নশিপ ২০২৭',
+    titleEn: 'UNFCCC Remote Internship 2027',
     organizationBn: 'জাতিসংঘ জলবায়ু পরিবর্তন সচিবালয় (UNFCCC)', organizationEn: 'UN Climate Change Secretariat (UNFCCC)',
     countryBn: 'রিমোট (বাসা থেকে)', countryEn: 'Remote',
     eligibilityBn: 'স্নাতকোত্তর শিক্ষার্থী বা শেষ ১২ মাসে সম্পন্ন, অথবা স্নাতকের শেষ বর্ষ; সংশ্লিষ্ট বিষয় ও সাবলীল ইংরেজি।',

@@ -25,8 +25,8 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const HOME_FALLBACK_TITLE_BN = 'Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম';
-const HOME_FALLBACK_TITLE_EN = "Eduvelto — Bangladesh's Free Education Platform";
+const HOME_FALLBACK_TITLE_BN = 'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব';
+const HOME_FALLBACK_TITLE_EN = "Eduvelto — Smart Tools & Learning Hub for Everyone";
 
 export function useNotFoundMeta(title: string, active: boolean): void {
   const { lang } = useLanguage();

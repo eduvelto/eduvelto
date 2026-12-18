@@ -386,13 +386,13 @@ type RouteSeoEntry = {
 
 const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/': {
-    title: 'Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম',
+    title: 'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব',
     description:
-      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — BCS, ব্যাংক, NTRCA, ভর্তি প্রস্তুতি, ডিকশনারি ও ফ্রি অনলাইন টুল — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম।',
+      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। BCS, ব্যাংক, NTRCA, ভর্তি প্রস্তুতি, ডিকশনারি ও ফ্রি অনলাইন টুল এক জায়গায়।',
     crumb: 'হোম',
-    titleEn: 'Eduvelto — Bangladesh\'s Free Education Platform',
+    titleEn: 'Eduvelto — Smart Tools & Learning Hub for Everyone',
     descriptionEn:
-      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — BCS, Bank, NTRCA, admission, dictionary and free online tools. Bangladesh\'s free education platform.',
+      'Eduvelto — Smart Tools & Learning Hub for Everyone. Free online tools, dictionary, BCS, Bank, NTRCA and admission preparation in one place.',
     crumbEn: 'Home',
   },
   '/why-eduvelto': {

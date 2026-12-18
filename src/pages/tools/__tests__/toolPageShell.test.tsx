@@ -93,7 +93,7 @@ describe('ToolPageHeader', () => {
         kind: 'file',
       }),
     );
-    expect(html).toContain('<h1');
+    expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain('Merge PDF');
     expect(html).not.toContain('পিডিএফ মার্জার');
     expect(html).not.toContain('ব্রাউজারেই চলে');

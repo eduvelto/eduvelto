@@ -692,12 +692,12 @@ describe('resolveRouteSeo — public routes', () => {
     // Owner headline (30 Nov 2026) prepended; "প্রাথমিক শিক্ষক"
     // and "ডিজিটাল লাইব্রেরি" dropped to stay within 160 chars
     // (157 chars).
-    expect(seo!.title).toBe('Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম');
+    expect(seo!.title).toBe('Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব');
     // SEO Phase 4 (13 Dec 2026): dictionary + free tools named in
     // the description (top-traffic sections were missing); owner
     // headline kept; 156 chars.
     expect(seo!.description).toBe(
-      'Learn Without Limits, Grow Beyond Horizons. Eduvelto — BCS, ব্যাংক, NTRCA, ভর্তি প্রস্তুতি, ডিকশনারি ও ফ্রি অনলাইন টুল — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম।',
+      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। BCS, ব্যাংক, NTRCA, ভর্তি প্রস্তুতি, ডিকশনারি ও ফ্রি অনলাইন টুল এক জায়গায়।',
     );
     expect(seo!.title).not.toContain('সেরা');
     expect(seo!.description).not.toContain('সেরা');
@@ -1928,7 +1928,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(33);
+    expect(published.length).toBe(36);
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(
@@ -2374,7 +2374,7 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 
   it('resolveFallbackSeo returns the English home title with noindex', () => {
     const fb = resolveFallbackSeo('/jobs/primary', 'en')!;
-    expect(fb.title).toBe("Eduvelto — Bangladesh's Free Education Platform");
+    expect(fb.title).toBe("Eduvelto — Smart Tools & Learning Hub for Everyone");
     expect(fb.title).not.toMatch(BN);
     expect(fb.canonical).toBe(`${SITE_URL}/en/`);
     expect(fb.robots).toBe('noindex, nofollow');
@@ -2399,13 +2399,13 @@ describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
     expect(SITEMAP_URLS.length).toBe(470); // 16 Dec 2026 alias consolidation: /opportunities/cv-builder retired (301 to CV tool)
   });
 
-  it('English home title drops "Best"; Bangla title is unchanged', () => {
+  it('home titles match the approved tagline (18 Dec 2026)', () => {
     const en = resolveRouteSeo('/', 'en')!;
-    expect(en.title).toBe("Eduvelto — Bangladesh's Free Education Platform");
+    expect(en.title).toBe("Eduvelto — Smart Tools & Learning Hub for Everyone");
     expect(en.title).not.toMatch(/best/i);
     expect(en.description).not.toMatch(/best/i);
     const bn = resolveRouteSeo('/')!;
-    expect(bn.title).toBe('Eduvelto — বাংলাদেশের ফ্রি শিক্ষা প্ল্যাটফর্ম');
+    expect(bn.title).toBe('Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব');
   });
 
   it('/why-eduvelto English title drops "Best" — its Bangla counterpart has no superlative', () => {
