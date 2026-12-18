@@ -8,7 +8,8 @@ import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { renderMergedPhotoSignature, type MergeArrangement } from '../../lib/tools/mergePhotoSignature';
+import { MAX_MERGE_PX, MERGE_EXACT_PRESETS, renderMergedPhotoSignature, type MergeArrangement } from '../../lib/tools/mergePhotoSignature';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { formatBytes } from '../../lib/tools/imageCanvas';
 import { encodeUnderTarget, parseMaxKbInput } from '../../lib/tools/targetSize';
 import { ToolSection } from './eduToolUi';
@@ -45,6 +46,11 @@ export function MergePhotoSignatureTool() {
   // Depth slice (17 Dec 2026): optional exact-KB target + stale-result
   // invalidation on any option change.
   const [targetKbInput, setTargetKbInput] = useState('');
+  // Exact output size (18 Dec 2026): original native size, a preset
+  // canvas, or custom exact pixels.
+  const [exactSize, setExactSize] = useState<'original' | 'photo300sig80' | 'photo600sig160' | 'custom'>('original');
+  const [customW, setCustomW] = useState('300');
+  const [customH, setCustomH] = useState('380');
   const [resultTarget, setResultTarget] = useState<{ kb: number; met: boolean } | null>(null);
   const resultUrlRef = useRef<string | null>(null);
 
@@ -79,6 +85,18 @@ export function MergePhotoSignatureTool() {
 
   async function handleMerge(): Promise<void> {
     if (!photo || !signature) return;
+    let exact: { width: number; height: number } | null = null;
+    if (exactSize === 'photo300sig80' || exactSize === 'photo600sig160') {
+      exact = MERGE_EXACT_PRESETS[exactSize];
+    } else if (exactSize === 'custom') {
+      const w = parseLocalizedNumber(customW);
+      const h = parseLocalizedNumber(customH);
+      if (w === null || h === null || !Number.isInteger(w) || !Number.isInteger(h) || w < 10 || h < 10 || w > MAX_MERGE_PX || h > MAX_MERGE_PX) {
+        setError('bad-exact-size');
+        return;
+      }
+      exact = { width: w, height: h };
+    }
     const parsed = parseMaxKbInput(targetKbInput);
     if (parsed.invalid) {
       setError('bad-target');
@@ -97,6 +115,7 @@ export function MergePhotoSignatureTool() {
         signatureWidthPct: sigWidthPct,
         outputType,
         quality,
+        ...(exact ? { outputWidth: exact.width, outputHeight: exact.height } : {}),
       });
       let result = await render(0.92);
       if (parsed.kb !== null && result.blob.size > parsed.kb * 1024) {
@@ -156,6 +175,33 @@ export function MergePhotoSignatureTool() {
         </div>
       </div>
       <div style={{ marginTop: 12 }}>
+        <label style={labelStyle} htmlFor="merge-exact-size">{t({ bn: 'ফলাফলের ঠিক মাপ (পিক্সেল)', en: 'Exact output size (px)' })}</label>
+        <select id="merge-exact-size" style={inputStyle} value={exactSize} onChange={(e) => { invalidateResult(); setExactSize(e.target.value as typeof exactSize); }}>
+          <option value="original">{t({ bn: 'ছবির আসল মাপ', en: "Photo's original size" })}</option>
+          <option value="photo300sig80">{t({ bn: 'প্রিসেট ৩০০×৩৮০ (ছবি ৩০০×৩০০ + স্বাক্ষর ৩০০×৮০)', en: 'Preset 300×380 (photo 300×300 + signature 300×80)' })}</option>
+          <option value="photo600sig160">{t({ bn: 'প্রিসেট ৬০০×৭৬০ (ছবি ৬০০×৬০০ + স্বাক্ষর ৬০০×১৬০)', en: 'Preset 600×760 (photo 600×600 + signature 600×160)' })}</option>
+          <option value="custom">{t({ bn: 'নিজের মাপ', en: 'Custom size' })}</option>
+        </select>
+        {exactSize === 'custom' ? (
+          <div style={{ ...gridStyle, marginTop: 8 }}>
+            <div>
+              <label style={labelStyle} htmlFor="merge-exact-w">{t({ bn: 'প্রস্থ (পিক্সেল)', en: 'Width (px)' })}</label>
+              <input id="merge-exact-w" style={inputStyle} type="text" inputMode="numeric" value={customW} onChange={(e) => { invalidateResult(); setCustomW(e.target.value); }} />
+            </div>
+            <div>
+              <label style={labelStyle} htmlFor="merge-exact-h">{t({ bn: 'উচ্চতা (পিক্সেল)', en: 'Height (px)' })}</label>
+              <input id="merge-exact-h" style={inputStyle} type="text" inputMode="numeric" value={customH} onChange={(e) => { invalidateResult(); setCustomH(e.target.value); }} />
+            </div>
+          </div>
+        ) : null}
+        <p style={noteStyle}>
+          {t({
+            bn: 'প্রিসেট বা নিজের মাপ বাছলে ফলাফল ঠিক সেই পিক্সেল মাপেরই হবে — ছবি ও স্বাক্ষর নিজ নিজ জায়গায় অনুপাত ঠিক রেখে ফিট হবে, কাটা বা টানা হবে না। আপনার ফরমে যে মাপ চাওয়া হয়েছে সেটাই বাছুন।',
+            en: 'With a preset or custom size, the result is exactly those pixels — the photo and signature each fit their area with aspect kept, never cropped or stretched. Choose the size your own form asks for.',
+          })}
+        </p>
+      </div>
+      <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="merge-sig-width">
           {t({ bn: 'স্বাক্ষরের প্রস্থ (ছবির প্রস্থের শতাংশ)', en: 'Signature width (% of photo width)' })} — {sigWidthPct}%
         </label>
@@ -185,7 +231,9 @@ export function MergePhotoSignatureTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'bad-target'
+            : error === 'bad-exact-size'
+              ? t({ bn: 'ঠিক মাপের প্রস্থ ও উচ্চতা ১০ থেকে ৪০০০ পিক্সেলের মধ্যে পূর্ণসংখ্যা দিন।', en: 'Enter whole-number width and height between 10 and 4000 px for the exact size.' })
+              : error === 'bad-target'
               ? t({ bn: 'সর্বোচ্চ আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 100), অথবা ফাঁকা রাখুন।', en: 'The maximum size is not valid — enter a number above 0 (e.g. 100), or leave it blank.' })
               : error === 'target-needs-jpg'
                 ? t({ bn: 'KB সীমা দিলে ফরম্যাট JPG বাছুন — PNG-র মান কমিয়ে আকার ছোট করা যায় না।', en: 'Choose JPG format when setting a KB limit — a PNG cannot be shrunk by lowering quality.' })

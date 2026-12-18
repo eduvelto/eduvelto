@@ -61,34 +61,215 @@ export function formatBytes(n: number): string {
 // only rewrites header bytes; the pixels are untouched.
 // ---------------------------------------------------------------------------
 
+interface JpegSegment { marker: number; start: number; dataStart: number; end: number }
+
+/**
+ * Header segments of a JPEG, in order, stopping at SOS (start of scan)
+ * or EOI — entropy-coded data after SOS is never parsed. Pure.
+ * Markers with no length field (RSTn, SOI, EOI, TEM) are skipped.
+ */
+function jpegHeaderSegments(bytes: Uint8Array): JpegSegment[] {
+  const segments: JpegSegment[] = [];
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return segments;
+  let pos = 2;
+  while (pos + 4 <= bytes.length) {
+    if (bytes[pos] !== 0xff) break;
+    // Skip padding 0xFF bytes before the marker code.
+    let markerPos = pos;
+    while (markerPos + 1 < bytes.length && bytes[markerPos + 1] === 0xff) markerPos += 1;
+    const marker = bytes[markerPos + 1];
+    if (marker === 0xda || marker === 0xd9) break; // SOS / EOI: header ends
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) {
+      pos = markerPos + 2; // standalone marker, no length
+      continue;
+    }
+    const len = (bytes[markerPos + 2] << 8) | bytes[markerPos + 3];
+    if (len < 2 || markerPos + 2 + len > bytes.length) break;
+    segments.push({ marker, start: markerPos, dataStart: markerPos + 4, end: markerPos + 2 + len });
+    pos = markerPos + 2 + len;
+  }
+  return segments;
+}
+
+function isJfifSegment(bytes: Uint8Array, seg: JpegSegment): boolean {
+  return (
+    seg.marker === 0xe0 &&
+    seg.end - seg.dataStart >= 12 &&
+    bytes[seg.dataStart] === 0x4a && bytes[seg.dataStart + 1] === 0x46 &&
+    bytes[seg.dataStart + 2] === 0x49 && bytes[seg.dataStart + 3] === 0x46 &&
+    bytes[seg.dataStart + 4] === 0x00
+  );
+}
+
+/**
+ * DPI from an EXIF APP1 segment (phone photos often carry EXIF first
+ * and no JFIF at all): TIFF IFD0 tags XResolution (0x011A, rational)
+ * and ResolutionUnit (0x0128; 2 = inch, 3 = cm). Pure; null when the
+ * segment is not EXIF or carries no usable resolution.
+ */
+function readExifDpi(bytes: Uint8Array, seg: JpegSegment): number | null {
+  const d = seg.dataStart;
+  // 'Exif\0\0' then TIFF header.
+  if (seg.end - d < 14) return null;
+  if (bytes[d] !== 0x45 || bytes[d + 1] !== 0x78 || bytes[d + 2] !== 0x69 ||
+      bytes[d + 3] !== 0x66 || bytes[d + 4] !== 0 || bytes[d + 5] !== 0) return null;
+  const tiff = d + 6;
+  const little = bytes[tiff] === 0x49 && bytes[tiff + 1] === 0x49;
+  const big = bytes[tiff] === 0x4d && bytes[tiff + 1] === 0x4d;
+  if (!little && !big) return null;
+  const u16 = (off: number) => (little ? bytes[off] | (bytes[off + 1] << 8) : (bytes[off] << 8) | bytes[off + 1]);
+  const u32 = (off: number) =>
+    (little
+      ? bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)
+      : (bytes[off] << 24) | (bytes[off + 1] << 16) | (bytes[off + 2] << 8) | bytes[off + 3]) >>> 0;
+  if (tiff + 8 > seg.end || u16(tiff + 2) !== 42) return null;
+  const ifd = tiff + u32(tiff + 4);
+  if (ifd + 2 > seg.end) return null;
+  const count = u16(ifd);
+  let xRes: number | null = null;
+  let unit = 2; // EXIF default when the tag is absent
+  for (let i = 0; i < count; i += 1) {
+    const entry = ifd + 2 + i * 12;
+    if (entry + 12 > seg.end) break;
+    const tag = u16(entry);
+    const type = u16(entry + 2);
+    if (tag === 0x011a && type === 5) {
+      const valueOff = tiff + u32(entry + 8);
+      if (valueOff + 8 <= seg.end) {
+        const num = u32(valueOff);
+        const den = u32(valueOff + 4);
+        if (den > 0 && num > 0) xRes = num / den;
+      }
+    } else if (tag === 0x0128 && type === 3) {
+      unit = u16(entry + 8);
+    }
+  }
+  if (xRes === null) return null;
+  if (unit === 2) return Math.round(xRes);
+  if (unit === 3) return Math.round(xRes * 2.54); // per cm -> dpi
+  return null;
+}
+
+/**
+ * Rewrite EXIF X/YResolution in place (when present) so EXIF-preferring
+ * readers do not keep seeing the old DPI after a JFIF rewrite. The
+ * ResolutionUnit tag is kept; the rational is converted to match it.
+ * Mutates `bytes`; no-op without a usable EXIF segment. Pure apart
+ * from the mutation of the caller's copy.
+ */
+function rewriteExifDpi(bytes: Uint8Array, dpi: number): void {
+  for (const seg of jpegHeaderSegments(bytes)) {
+    if (seg.marker !== 0xe1) continue;
+    const d = seg.dataStart;
+    if (seg.end - d < 14) continue;
+    if (bytes[d] !== 0x45 || bytes[d + 1] !== 0x78 || bytes[d + 2] !== 0x69 ||
+        bytes[d + 3] !== 0x66 || bytes[d + 4] !== 0 || bytes[d + 5] !== 0) continue;
+    const tiff = d + 6;
+    const little = bytes[tiff] === 0x49 && bytes[tiff + 1] === 0x49;
+    const big = bytes[tiff] === 0x4d && bytes[tiff + 1] === 0x4d;
+    if (!little && !big) continue;
+    const u16 = (off: number) => (little ? bytes[off] | (bytes[off + 1] << 8) : (bytes[off] << 8) | bytes[off + 1]);
+    const u32 = (off: number) =>
+      (little
+        ? bytes[off] | (bytes[off + 1] << 8) | (bytes[off + 2] << 16) | (bytes[off + 3] << 24)
+        : (bytes[off] << 24) | (bytes[off + 1] << 16) | (bytes[off + 2] << 8) | bytes[off + 3]) >>> 0;
+    const put32 = (off: number, v: number) => {
+      if (little) { bytes[off] = v & 0xff; bytes[off + 1] = (v >> 8) & 0xff; bytes[off + 2] = (v >> 16) & 0xff; bytes[off + 3] = (v >> 24) & 0xff; }
+      else { bytes[off] = (v >> 24) & 0xff; bytes[off + 1] = (v >> 16) & 0xff; bytes[off + 2] = (v >> 8) & 0xff; bytes[off + 3] = v & 0xff; }
+    };
+    if (tiff + 8 > seg.end || u16(tiff + 2) !== 42) continue;
+    const ifd = tiff + u32(tiff + 4);
+    if (ifd + 2 > seg.end) continue;
+    const count = u16(ifd);
+    let unit = 2;
+    const resOffsets: number[] = [];
+    for (let i = 0; i < count; i += 1) {
+      const entry = ifd + 2 + i * 12;
+      if (entry + 12 > seg.end) break;
+      const tag = u16(entry);
+      const type = u16(entry + 2);
+      if ((tag === 0x011a || tag === 0x011b) && type === 5) {
+        const valueOff = tiff + u32(entry + 8);
+        if (valueOff + 8 <= seg.end) resOffsets.push(valueOff);
+      } else if (tag === 0x0128 && type === 3) {
+        unit = u16(entry + 8);
+      }
+    }
+    // Rational with denominator 100 keeps cm conversion accurate.
+    const numerator = unit === 3 ? Math.round((dpi / 2.54) * 100) : dpi * 100;
+    for (const off of resOffsets) {
+      put32(off, numerator);
+      put32(off + 4, 100);
+    }
+    return;
+  }
+}
+
 export function readJpegDpi(bytes: Uint8Array): number | null {
-  if (bytes.length < 20 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
-  // APP0 marker must follow SOI: FF E0 <len hi> <len lo> 'JFIF\0' <ver 2> <units> <Xdensity 2> <Ydensity 2>
-  if (bytes[2] !== 0xff || bytes[3] !== 0xe0) return null;
-  if (bytes[6] !== 0x4a || bytes[7] !== 0x46 || bytes[8] !== 0x49 || bytes[9] !== 0x46 || bytes[10] !== 0x00) return null;
-  const units = bytes[13];
-  const xDensity = (bytes[14] << 8) | bytes[15];
-  if (xDensity === 0) return null;
-  if (units === 1) return xDensity; // dots per inch
-  if (units === 2) return Math.round(xDensity * 2.54); // dots per cm -> dpi
-  return null; // units 0 = aspect ratio only, no density
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+  // Scan every header segment (18 Dec 2026): EXIF-first phone JPEGs
+  // have APP1 before (or instead of) the JFIF APP0, so checking only
+  // bytes 2-3 reported "not written" for photos that do carry a DPI.
+  let exifDpi: number | null = null;
+  for (const seg of jpegHeaderSegments(bytes)) {
+    if (isJfifSegment(bytes, seg)) {
+      const units = bytes[seg.dataStart + 7];
+      const xDensity = (bytes[seg.dataStart + 8] << 8) | bytes[seg.dataStart + 9];
+      if (xDensity === 0) continue;
+      if (units === 1) return xDensity; // dots per inch
+      if (units === 2) return Math.round(xDensity * 2.54); // dots per cm -> dpi
+      continue; // units 0 = aspect ratio only, no density
+    }
+    if (seg.marker === 0xe1 && exifDpi === null) exifDpi = readExifDpi(bytes, seg);
+  }
+  return exifDpi;
 }
 
 export function setJpegDpi(bytes: Uint8Array, dpi: number): Uint8Array {
   if (!Number.isFinite(dpi) || dpi < 1 || dpi > 65535) throw new Error('DPI must be between 1 and 65535');
-  const out = new Uint8Array(bytes);
-  if (out.length < 20 || out[0] !== 0xff || out[1] !== 0xd8) throw new Error('Not a JPEG file');
-  if (out[2] !== 0xff || out[3] !== 0xe0) throw new Error('JPEG has no JFIF APP0 header to write DPI into');
-  if (out[6] !== 0x4a || out[7] !== 0x46 || out[8] !== 0x49 || out[9] !== 0x46 || out[10] !== 0x00) {
-    throw new Error('JPEG has no JFIF APP0 header to write DPI into');
-  }
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error('Not a JPEG file');
   const d = Math.round(dpi);
-  out[13] = 1; // units: dots per inch
-  out[14] = (d >> 8) & 0xff;
-  out[15] = d & 0xff;
-  out[16] = (d >> 8) & 0xff;
-  out[17] = d & 0xff;
+  const jfif = jpegHeaderSegments(bytes).find((seg) => isJfifSegment(bytes, seg));
+  if (jfif) {
+    const out = new Uint8Array(bytes);
+    out[jfif.dataStart + 7] = 1; // units: dots per inch
+    out[jfif.dataStart + 8] = (d >> 8) & 0xff;
+    out[jfif.dataStart + 9] = d & 0xff;
+    out[jfif.dataStart + 10] = (d >> 8) & 0xff;
+    out[jfif.dataStart + 11] = d & 0xff;
+    rewriteExifDpi(out, d);
+    return out;
+  }
+  // No JFIF header (typical EXIF-only phone JPEG): insert a standard
+  // 18-byte JFIF APP0 segment right after SOI instead of failing.
+  // Pixels and every existing segment stay byte-for-byte.
+  const app0 = new Uint8Array([
+    0xff, 0xe0, 0x00, 0x10, // APP0, length 16
+    0x4a, 0x46, 0x49, 0x46, 0x00, // 'JFIF\0'
+    0x01, 0x01, // version 1.1
+    0x01, // units: dots per inch
+    (d >> 8) & 0xff, d & 0xff, // X density
+    (d >> 8) & 0xff, d & 0xff, // Y density
+    0x00, 0x00, // no thumbnail
+  ]);
+  const out = new Uint8Array(bytes.length + app0.length);
+  out.set(bytes.subarray(0, 2), 0);
+  out.set(app0, 2);
+  out.set(bytes.subarray(2), 2 + app0.length);
+  rewriteExifDpi(out, d);
   return out;
+}
+
+/** Pixel dimensions from a JPEG SOF0/1/2 segment, or null. Pure. */
+export function readJpegPixelSize(bytes: Uint8Array): { width: number; height: number } | null {
+  for (const seg of jpegHeaderSegments(bytes)) {
+    if (seg.marker !== 0xc0 && seg.marker !== 0xc1 && seg.marker !== 0xc2) continue;
+    if (seg.end - seg.dataStart < 5) return null;
+    const height = (bytes[seg.dataStart + 1] << 8) | bytes[seg.dataStart + 2];
+    const width = (bytes[seg.dataStart + 3] << 8) | bytes[seg.dataStart + 4];
+    return width > 0 && height > 0 ? { width, height } : null;
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------
@@ -134,6 +315,18 @@ function pngChunks(bytes: Uint8Array): Array<{ type: string; start: number; data
     if (type === 'IEND') break;
   }
   return chunks;
+}
+
+/** Pixel dimensions from a PNG IHDR chunk, or null. Pure. */
+export function readPngPixelSize(bytes: Uint8Array): { width: number; height: number } | null {
+  if (!isPng(bytes)) return null;
+  const ihdr = pngChunks(bytes).find((c) => c.type === 'IHDR');
+  if (!ihdr || ihdr.dataEnd - ihdr.dataStart < 8) return null;
+  const u32 = (off: number) =>
+    ((bytes[off] << 24) | (bytes[off + 1] << 16) | (bytes[off + 2] << 8) | bytes[off + 3]) >>> 0;
+  const width = u32(ihdr.dataStart);
+  const height = u32(ihdr.dataStart + 4);
+  return width > 0 && height > 0 ? { width, height } : null;
 }
 
 export function readPngDpi(bytes: Uint8Array): number | null {

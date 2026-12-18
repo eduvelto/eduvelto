@@ -102,3 +102,39 @@ export function refineUpscaleScale(
     Math.round(((loScale + hiScale) / 2) * 1000) / 1000
   );
 }
+
+/** Largest target the tool accepts: 10 MB in KB (the input limit). */
+export const MAX_INCREASE_TARGET_KB = 10240;
+
+/**
+ * Validate a target-KB entry (18 Dec 2026). Returns the target in KB
+ * or null when invalid: not a number, zero/negative, or above
+ * MAX_INCREASE_TARGET_KB — an unbounded target (e.g. 999999) used to
+ * run the full 3x ladder and only then report failure. Pure.
+ */
+export function validateIncreaseTargetKb(value: number): number | null {
+  if (!Number.isFinite(value) || value <= 0 || value > MAX_INCREASE_TARGET_KB) return null;
+  return value;
+}
+
+export interface IncreaseAssessment {
+  /** Delivered size reached at least the target. */
+  reached: boolean;
+  /** Delivered size as a percentage of the target (100 = exact). */
+  percentOfTarget: number;
+  /** True when reached and within 5% above the target. */
+  closeToTarget: boolean;
+}
+
+/** Honest result check: actual bytes vs the target asked for. Pure. */
+export function assessIncreaseResult(actualBytes: number, targetKb: number): IncreaseAssessment {
+  if (!Number.isFinite(actualBytes) || actualBytes < 0) throw new Error('actualBytes must be 0 or more');
+  const valid = validateIncreaseTargetKb(targetKb);
+  if (valid === null) throw new Error('targetKb must be above 0');
+  const actualKb = actualBytes / 1024;
+  return {
+    reached: actualKb >= valid,
+    percentOfTarget: Math.round((actualKb / valid) * 1000) / 10,
+    closeToTarget: actualKb >= valid && actualKb <= valid * 1.05,
+  };
+}

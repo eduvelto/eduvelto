@@ -19,7 +19,26 @@ export interface MergePhotoSignatureOptions {
   outputType?: 'image/jpeg' | 'image/png';
   /** JPEG quality 0–1 (default 0.92). Ignored for PNG. */
   quality?: number;
+  /**
+   * Exact output canvas (18 Dec 2026): when both are set, the result
+   * is exactly outputWidth x outputHeight px — photo and signature
+   * are fitted inside their areas (aspect kept, centred, padded),
+   * never stretched or cropped. Unset = photo's native size.
+   */
+  outputWidth?: number;
+  outputHeight?: number;
 }
+
+/** Exact-size preset canvases (preset sizes only — always check the
+ *  size your own form asks for; no official claim is made here). */
+export const MERGE_EXACT_PRESETS = {
+  photo300sig80: { width: 300, height: 380 },
+  photo600sig160: { width: 600, height: 760 },
+} as const;
+export type MergeExactPresetName = keyof typeof MERGE_EXACT_PRESETS;
+
+/** Largest exact-output side (matches other image tools' guard). */
+export const MAX_MERGE_PX = 4000;
 
 export interface Rect {
   x: number;
@@ -92,6 +111,89 @@ export function computeMergeLayout(
   };
 }
 
+/** Fit a source rect inside an area, aspect kept, centred. Pure. */
+export function containRect(
+  sourceWidth: number,
+  sourceHeight: number,
+  area: Rect,
+): Rect {
+  assertDims(sourceWidth, sourceHeight, 'Source');
+  assertDims(area.w, area.h, 'Area');
+  const scale = Math.min(area.w / sourceWidth, area.h / sourceHeight);
+  const w = Math.max(1, Math.round(sourceWidth * scale));
+  const h = Math.max(1, Math.round(sourceHeight * scale));
+  return {
+    x: area.x + Math.round((area.w - w) / 2),
+    y: area.y + Math.round((area.h - h) / 2),
+    w,
+    h,
+  };
+}
+
+/**
+ * Exact-canvas layout (18 Dec 2026). Pure.
+ *
+ * 'below': the signature strip is the bottom 80/380 of the canvas
+ * (so the 300x380 preset gives a 300x300 photo area + 300x80
+ * signature strip, and 600x760 doubles both); photo and signature
+ * each fit inside their area. 'overlay-bottom-right': the photo
+ * fits the whole canvas and the signature sits at the bottom-right
+ * at signatureWidthPct of the canvas width.
+ *
+ * Hand-checks: photo 600x800 + sig 300x80 into 300x380 below ->
+ * photo area 300x300, photo drawn 225x300 at (38,0); sig strip
+ * 300x80 at y=300, sig drawn 300x80 at (0,300).
+ */
+export function computeExactMergeLayout(
+  photoWidth: number,
+  photoHeight: number,
+  sigWidth: number,
+  sigHeight: number,
+  canvasWidth: number,
+  canvasHeight: number,
+  arrangement: MergeArrangement = 'below',
+  signatureWidthPct = 50,
+): MergeLayout {
+  assertDims(photoWidth, photoHeight, 'Photo');
+  assertDims(sigWidth, sigHeight, 'Signature');
+  if (
+    !Number.isInteger(canvasWidth) || !Number.isInteger(canvasHeight) ||
+    canvasWidth < 10 || canvasHeight < 10 ||
+    canvasWidth > MAX_MERGE_PX || canvasHeight > MAX_MERGE_PX
+  ) {
+    throw new Error(`Exact output size must be whole pixels between 10 and ${MAX_MERGE_PX} per side, got ${canvasWidth}x${canvasHeight}`);
+  }
+  if (!Number.isFinite(signatureWidthPct) || signatureWidthPct < 10 || signatureWidthPct > 100) {
+    throw new Error(`Signature width must be between 10% and 100% of the photo width, got ${signatureWidthPct}`);
+  }
+  const canvas = { width: canvasWidth, height: canvasHeight };
+  if (arrangement === 'overlay-bottom-right') {
+    const photo = containRect(photoWidth, photoHeight, { x: 0, y: 0, w: canvasWidth, h: canvasHeight });
+    const pad = Math.min(12, Math.floor(Math.min(canvasWidth, canvasHeight) / 4));
+    let sigW = Math.round((canvasWidth * signatureWidthPct) / 100);
+    let sigH = Math.max(1, Math.round((sigHeight * sigW) / sigWidth));
+    const maxW = Math.max(1, canvasWidth - 2 * pad);
+    const maxH = Math.max(1, canvasHeight - 2 * pad);
+    if (sigW > maxW || sigH > maxH) {
+      const scale = Math.min(maxW / sigW, maxH / sigH);
+      sigW = Math.max(1, Math.floor(sigW * scale));
+      sigH = Math.max(1, Math.floor(sigH * scale));
+    }
+    return {
+      canvas,
+      photo,
+      signature: { x: Math.max(pad, canvasWidth - sigW - pad), y: Math.max(pad, canvasHeight - sigH - pad), w: sigW, h: sigH },
+    };
+  }
+  const stripH = Math.max(1, Math.round((canvasHeight * 80) / 380));
+  const photoAreaH = canvasHeight - stripH;
+  return {
+    canvas,
+    photo: containRect(photoWidth, photoHeight, { x: 0, y: 0, w: canvasWidth, h: photoAreaH }),
+    signature: containRect(sigWidth, sigHeight, { x: 0, y: photoAreaH, w: canvasWidth, h: stripH }),
+  };
+}
+
 // Minimal canvas surface this tool needs (structural, injectable for tests).
 interface MergeCtx {
   drawImage: (img: unknown, x: number, y: number, w: number, h: number) => void;
@@ -138,14 +240,29 @@ export async function renderMergedPhotoSignature(
     ((w: number, h: number) => realImageDeps().createCanvas!(w, h) as unknown as MergeCanvas);
   const photo = await loadImage(photoFile);
   const sig = await loadImage(signatureFile);
-  const layout = computeMergeLayout(
-    photo.naturalWidth,
-    photo.naturalHeight,
-    sig.naturalWidth,
-    sig.naturalHeight,
-    arrangement,
-    signatureWidthPct,
-  );
+  const hasExact = options.outputWidth !== undefined || options.outputHeight !== undefined;
+  if (hasExact && (options.outputWidth === undefined || options.outputHeight === undefined)) {
+    throw new Error('Exact output size needs both a width and a height');
+  }
+  const layout = hasExact
+    ? computeExactMergeLayout(
+        photo.naturalWidth,
+        photo.naturalHeight,
+        sig.naturalWidth,
+        sig.naturalHeight,
+        options.outputWidth as number,
+        options.outputHeight as number,
+        arrangement,
+        signatureWidthPct,
+      )
+    : computeMergeLayout(
+        photo.naturalWidth,
+        photo.naturalHeight,
+        sig.naturalWidth,
+        sig.naturalHeight,
+        arrangement,
+        signatureWidthPct,
+      );
   const canvas = createCanvas(layout.canvas.width, layout.canvas.height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Could not get a 2d canvas context to draw these images');

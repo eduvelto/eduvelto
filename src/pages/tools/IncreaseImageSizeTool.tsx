@@ -11,7 +11,8 @@ import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, 
 import { formatBytes, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import { resizeImage } from '../../lib/tools/imageResizer';
-import { planUpscaleSteps, refineUpscaleScale } from '../../lib/tools/increaseImageSize';
+import { assessIncreaseResult, MAX_INCREASE_TARGET_KB, planUpscaleSteps, refineUpscaleScale, validateIncreaseTargetKb } from '../../lib/tools/increaseImageSize';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const TARGET_CHIPS = [100, 200, 500];
 
@@ -22,12 +23,16 @@ export function IncreaseImageSizeTool() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
-  const [resultInfo, setResultInfo] = useState<{ width: number; height: number; size: number; original: boolean; reached: boolean } | null>(null);
+  const [resultInfo, setResultInfo] = useState<{ width: number; height: number; size: number; original: boolean; reached: boolean; targetKb: number; percentOfTarget: number } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
-  function handleFile(next: File | null): void {
-    setResultUrl(null);
+  function invalidateResult(): void {
+    setResultUrl((prev) => { if (prev) URL.revokeObjectURL(prev); return null; });
     setResultInfo(null);
+  }
+
+  function handleFile(next: File | null): void {
+    invalidateResult();
     setError(null);
     if (!next) {
       setFile(null);
@@ -48,8 +53,9 @@ export function IncreaseImageSizeTool() {
 
   async function handleIncrease(): Promise<void> {
     if (!file) return;
-    const target = Number(targetKb);
-    if (!Number.isFinite(target) || target <= 0) {
+    const parsedTarget = parseLocalizedNumber(targetKb);
+    const target = parsedTarget === null ? null : validateIncreaseTargetKb(parsedTarget);
+    if (target === null) {
       setError('bad-target');
       return;
     }
@@ -62,7 +68,7 @@ export function IncreaseImageSizeTool() {
       const plan = planUpscaleSteps(currentKb, target);
       const img = await loadImageFromFile(file);
       if (plan.alreadyMet) {
-        setResultInfo({ width: img.naturalWidth, height: img.naturalHeight, size: file.size, original: true, reached: true });
+        setResultInfo({ width: img.naturalWidth, height: img.naturalHeight, size: file.size, original: true, reached: true, targetKb: target, percentOfTarget: assessIncreaseResult(file.size, target).percentOfTarget });
         setResultUrl(URL.createObjectURL(file));
         return;
       }
@@ -140,7 +146,7 @@ export function IncreaseImageSizeTool() {
       const delivered =
         above ?? (lastBlob ? { blob: lastBlob, width: lastW, height: lastH } : null);
       if (!delivered) throw new Error('no encode');
-      setResultInfo({ width: delivered.width, height: delivered.height, size: delivered.blob.size, original: false, reached: above !== null });
+      setResultInfo({ width: delivered.width, height: delivered.height, size: delivered.blob.size, original: false, reached: above !== null, targetKb: target, percentOfTarget: assessIncreaseResult(delivered.blob.size, target).percentOfTarget });
       setResultUrl(URL.createObjectURL(delivered.blob));
     } catch {
       setError('failed');
@@ -165,10 +171,10 @@ export function IncreaseImageSizeTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="inc-target">{t({ bn: 'লক্ষ্য সাইজ (KB)', en: 'Target size (KB)' })}</label>
-          <input id="inc-target" style={inputStyle} type="number" min="1" value={targetKb} onChange={(e) => setTargetKb(e.target.value)} />
+          <input id="inc-target" style={inputStyle} type="text" inputMode="decimal" value={targetKb} onChange={(e) => { invalidateResult(); setError(null); setTargetKb(e.target.value); }} />
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
             {TARGET_CHIPS.map((kb) => (
-              <button key={kb} type="button" style={{ minHeight: 36, padding: '6px 12px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontSize: 14, fontWeight: 600, cursor: 'pointer' }} onClick={() => setTargetKb(String(kb))}>
+              <button key={kb} type="button" style={{ minHeight: 36, padding: '6px 12px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', fontSize: 14, fontWeight: 600, cursor: 'pointer' }} onClick={() => { invalidateResult(); setError(null); setTargetKb(String(kb)); }}>
                 {kb} KB
               </button>
             ))}
@@ -193,7 +199,7 @@ export function IncreaseImageSizeTool() {
             : error === 'too-big'
               ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
               : error === 'bad-target'
-                ? t({ bn: 'সঠিক লক্ষ্য সাইজ দিন (KB-তে, ০-এর বেশি)।', en: 'Enter a valid target size in KB, above 0.' })
+                ? t({ bn: `সঠিক লক্ষ্য সাইজ দিন (KB-তে, ০-এর বেশি, সর্বোচ্চ ${MAX_INCREASE_TARGET_KB} KB)।`, en: `Enter a valid target size in KB, above 0 and at most ${MAX_INCREASE_TARGET_KB} KB.` })
                 : t({ bn: 'সাইজ বাড়ানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not increase the size — the file may be corrupt or unsupported.' })}
         </p>
       ) : null}
@@ -214,8 +220,14 @@ export function IncreaseImageSizeTool() {
               {t({ bn: '৩ গুণ পর্যন্ত বড় করেও লক্ষ্য সাইজে পৌঁছানো যায়নি — এটাই সবচেয়ে বড় সংস্করণ।', en: 'Even at 3× upscale the target size was not reached — this is the largest version.' })}
             </p>
           ) : null}
+          <p style={{ margin: '0 0 6px', fontSize: 14 }}>
+            {t({
+              bn: `লক্ষ্য ছিল ${resultInfo.targetKb} KB — ফলাফল লক্ষ্যের ${resultInfo.percentOfTarget}%।`,
+              en: `Target was ${resultInfo.targetKb} KB — the result is ${resultInfo.percentOfTarget}% of the target.`,
+            })}
+          </p>
           <img src={resultUrl} alt={t({ bn: 'বড় করা ছবির প্রিভিউ', en: 'Preview of the enlarged image' })} style={{ display: 'block', maxWidth: '100%', maxHeight: 320, marginTop: 12, borderRadius: 8, border: '1px solid var(--line)' }} />
-          <a ref={downloadRef} href={resultUrl} download={file?.type === 'image/png' ? 'enlarged.png' : 'enlarged.jpg'} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
+          <a ref={downloadRef} href={resultUrl} download={`${(file?.name ?? 'image').replace(/\.[^.]+$/, '') || 'image'}-enlarged.${file?.type === 'image/png' ? 'png' : 'jpg'}`} style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}
