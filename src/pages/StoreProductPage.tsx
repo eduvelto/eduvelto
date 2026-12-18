@@ -163,8 +163,8 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
           <p style={{ margin: '8px 0 0', fontSize: 15 }}>
             <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
               {t({
-                bn: `আন্তর্জাতিক ক্রেতাদের জন্য: তৎক্ষণাৎ ডাউনলোড (USD) — $${product.priceUsd}`,
-                en: `For international buyers: Instant download (USD) — $${product.priceUsd}`,
+                bn: `আন্তর্জাতিক ক্রেতাদের জন্য: USD-তে কিনুন — $${product.priceUsd} (বাইরের চেকআউট পেজ খুলবে)`,
+                en: `For international buyers: Buy in USD — $${product.priceUsd} (opens an external checkout page)`,
               })}
             </a>
           </p>

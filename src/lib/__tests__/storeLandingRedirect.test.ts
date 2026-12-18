@@ -37,7 +37,7 @@ const P10 = storeProductById('p10');
 
 describe('old Primary landing URL 301s to the p10 landing page', () => {
   it.each([
-    ['/store/primary-question-bank', 'https://eduvelto.com/bn/store/primary-teacher-recruitment-question-bank'],
+    ['/store/primary-question-bank', 'https://eduvelto.com/en/store/primary-teacher-recruitment-question-bank'], // bare = English default (17 Dec 2026)
     ['/bn/store/primary-question-bank', 'https://eduvelto.com/bn/store/primary-teacher-recruitment-question-bank'],
     ['/en/store/primary-question-bank', 'https://eduvelto.com/en/store/primary-teacher-recruitment-question-bank'],
   ] as const)('%s 301s to %s', async (src, target) => {

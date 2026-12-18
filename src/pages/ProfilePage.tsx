@@ -179,11 +179,17 @@ export default function ProfilePage() {
     if (!draftOfferResolved) {
       setDraftOffer(draftImportCandidates(profile, readAnonymousJobDraft()));
     }
+    const nuGroup = isNuGroupSlug(profile.admissionTargetGroup) ? profile.admissionTargetGroup : '';
+    setAdmissionTargetGroup(nuGroup);
+    // A stored group with a missing institution used to leave the group
+    // selector disabled yet populated (and a save silently cleared it).
+    // National University is the only institution, so infer it.
     setAdmissionTargetInstitution(
-      isNuInstitutionSlug(profile.admissionTargetInstitution) ? profile.admissionTargetInstitution : '',
-    );
-    setAdmissionTargetGroup(
-      isNuGroupSlug(profile.admissionTargetGroup) ? profile.admissionTargetGroup : '',
+      isNuInstitutionSlug(profile.admissionTargetInstitution)
+        ? profile.admissionTargetInstitution
+        : nuGroup
+          ? 'national-university'
+          : '',
     );
   }, [profile]);
 
@@ -641,8 +647,15 @@ export default function ProfilePage() {
           <select
             style={inputStyle}
             value={admissionTargetGroup}
-            onChange={(e) => setAdmissionTargetGroup(e.target.value)}
-            disabled={admissionTargetInstitution === ''}
+            aria-describedby="nu-target-group-help"
+            onChange={(e) => {
+              setAdmissionTargetGroup(e.target.value);
+              // Choosing a group implies the (only) target institution —
+              // the selector must never sit disabled with no explanation.
+              if (e.target.value !== '' && admissionTargetInstitution === '') {
+                setAdmissionTargetInstitution('national-university');
+              }
+            }}
           >
             <option value="">{t({ bn: '— বাছাই করুন —', en: '— Choose —' })}</option>
             {NU_GROUPS.map((g) => (
@@ -652,6 +665,12 @@ export default function ProfilePage() {
             ))}
           </select>
         </label>
+        <p id="nu-target-group-help" style={{ color: 'var(--ink-soft)', fontSize: 13, margin: '4px 0 10px' }}>
+          {t({
+            bn: 'শাখা বাছাই করলেই লক্ষ্য প্রতিষ্ঠান হিসেবে জাতীয় বিশ্ববিদ্যালয় ধরা হবে।',
+            en: 'Choosing a group sets National University as your target institution.',
+          })}
+        </p>
         <div style={{ margin: '6px 0 14px' }}>
           <p style={{ margin: '0 0 8px', fontWeight: 600 }}>
             <T bn="ভর্তি প্রস্তুতির মোড" en="Admission preparation mode" />

@@ -847,8 +847,8 @@ export function ProductCard({
         <p style={{ margin: '6px 0 0', fontSize: 14 }}>
           <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
             {t({
-              bn: `আন্তর্জাতিক ক্রেতাদের জন্য: তৎক্ষণাৎ ডাউনলোড (USD) — $${product.priceUsd}`,
-              en: `For international buyers: Instant download (USD) — $${product.priceUsd}`,
+              bn: `আন্তর্জাতিক ক্রেতাদের জন্য: USD-তে কিনুন — $${product.priceUsd} (বাইরের চেকআউট পেজ খুলবে)`,
+              en: `For international buyers: Buy in USD — $${product.priceUsd} (opens an external checkout page)`,
             })}
           </a>
         </p>
@@ -901,8 +901,8 @@ export default function StorePage() {
       </p>
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'দুটি উপায়ে কিনুন: (১) বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF বা ZIP ডাউনলোড করুন; (২) আন্তর্জাতিক ক্রেতারা Gumroad-এর প্রোডাক্টগুলো USD-তে কিনে তৎক্ষণাৎ ডাউনলোড করতে পারেন।',
-          en: 'Two ways to buy: (1) pay with bKash/Nagad and enter the TrxID — the PDF or ZIP downloads after the check; (2) international buyers can pay in USD on Gumroad for instant download of the Gumroad products.',
+          bn: 'বাংলাদেশ থেকে বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF বা ZIP ডাউনলোড করুন। দেশের বাইরের ক্রেতাদের জন্য নির্দিষ্ট কিছু প্রোডাক্টে USD-তে আন্তর্জাতিক চেকআউটের লিংকও আছে।',
+          en: 'In Bangladesh, pay with bKash/Nagad and enter the TrxID — the PDF or ZIP downloads after the check. For buyers outside Bangladesh, selected products also have a USD international checkout link.',
         })}
       </p>
       <p
@@ -974,8 +974,8 @@ export default function StorePage() {
         </ol>
         <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
           {t({
-            bn: 'দেশের বাইরে থেকে কিনতে চাইলে: Gumroad-এর প্রোডাক্টগুলো USD-তে কেনা যায় (প্রোডাক্টের নিচের লিংক দেখুন); বাকি প্রোডাক্টের জন্য WhatsApp-এ মেসেজ করুন — আন্তর্জাতিক পেমেন্ট চালু হলে এখানে জানানো হবে।',
-            en: 'Ordering from outside Bangladesh: the Gumroad products can be bought in USD (see the link under each product); for the rest, message us on WhatsApp — we will announce here when international payment opens.',
+            bn: 'দেশের বাইরে থেকে কিনতে চাইলে: নির্দিষ্ট প্রোডাক্টের নিচে USD চেকআউটের লিংক আছে; লিংক না থাকলে WhatsApp-এ মেসেজ করুন।',
+            en: 'Ordering from outside Bangladesh: selected products have a USD checkout link under the product; if there is no link, message us on WhatsApp.',
           })}
         </p>
       </div>

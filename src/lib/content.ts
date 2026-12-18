@@ -132,6 +132,8 @@ export interface DirectoryRow {
    *  listing (§1.2a); absent on older directory docs, which render
    *  exactly as before (no badge). */
   sourceType?: string;
+  /** Optional: present only if the directory row carries it. */
+  bilingual?: boolean;
   /** Cascading-filter fields — loader-stored, optional; see Book.stream. */
   stream?: 'general' | 'madrasa' | 'technical' | 'higher';
   level?: string;
@@ -227,6 +229,7 @@ function toDirectoryRow(id: string, d: Record<string, unknown>): DirectoryRow {
     title: (d.title as string) ?? '',
     reviewStatus: (d.reviewStatus as string) ?? '',
     sourceType: typeof d.sourceType === 'string' ? d.sourceType : undefined,
+    bilingual: d.bilingual === true ? true : undefined,
     stream: typeof d.stream === 'string' ? (d.stream as DirectoryRow['stream']) : undefined,
     level: typeof d.level === 'string' ? d.level : undefined,
     group: typeof d.group === 'string' ? d.group : undefined,
@@ -574,25 +577,71 @@ export function listBooksForClassPage(
 }
 
 /** One page of Published directory rows, server-side (50 reads at most). Same index note as listPublishedBooksPage. */
-export async function listPublishedDirectoryPage(
+// Session cache for slim directory pages (18 Dec 2026 library-speed fix):
+// browse/filter/Next used to read full `books` docs, each carrying its
+// PDF as base64 (~17 MB per 50-book page). Directory rows are slim, and
+// caching per filter+cursor makes revisits/filter toggles free.
+const directoryPageCache = new Map<string, Promise<PageResult<DirectoryRow>>>();
+const directoryPageByIdCache = new Map<string, Promise<{ items: DirectoryRow[]; lastDocId: string | null }>>();
+
+export function listPublishedDirectoryPage(
   filters: DirectoryFilters,
   cursor: QueryDocumentSnapshot<DocumentData> | null,
 ): Promise<PageResult<DirectoryRow>> {
-  if (!db) return { items: [], lastDoc: null, hasMore: false };
-  const constraints: QueryConstraint[] = [
-    ...directoryConstraints(filters),
-    orderBy(documentId()),
-    limit(PAGE_SIZE),
-  ];
-  if (cursor) constraints.push(startAfter(cursor));
-  const snap = await getDocs(query(collection(db, 'educationDirectory'), ...constraints));
-  const rows = snap.docs.map((s) => toDirectoryRow(s.id, s.data()));
-  rows.sort(compareDirectoryRows);
-  return {
-    items: rows,
-    lastDoc: snap.docs[snap.docs.length - 1] ?? null,
-    hasMore: snap.size === PAGE_SIZE,
-  };
+  if (!db) return Promise.resolve({ items: [], lastDoc: null, hasMore: false });
+  const key = JSON.stringify({ filters, cursor: cursor?.id ?? null });
+  const cached = directoryPageCache.get(key);
+  if (cached) return cached;
+  const p = (async (): Promise<PageResult<DirectoryRow>> => {
+    const constraints: QueryConstraint[] = [
+      ...directoryConstraints(filters),
+      orderBy(documentId()),
+      limit(PAGE_SIZE),
+    ];
+    if (cursor) constraints.push(startAfter(cursor));
+    const snap = await getDocs(query(collection(db!, 'educationDirectory'), ...constraints));
+    const rows = snap.docs.map((s) => toDirectoryRow(s.id, s.data()));
+    rows.sort(compareDirectoryRows);
+    return {
+      items: rows,
+      lastDoc: snap.docs[snap.docs.length - 1] ?? null,
+      hasMore: snap.size === PAGE_SIZE,
+    };
+  })().catch((err: unknown) => {
+    directoryPageCache.delete(key);
+    throw err;
+  });
+  directoryPageCache.set(key, p);
+  return p;
+}
+
+/** One page of slim directory rows with a document-ID cursor. */
+export function listPublishedDirectoryPageById(
+  filters: DirectoryFilters,
+  lastDocId: string | null,
+  pageSize: number,
+): Promise<{ items: DirectoryRow[]; lastDocId: string | null }> {
+  if (!db) return Promise.resolve({ items: [], lastDocId: null });
+  const key = JSON.stringify({ filters, lastDocId, pageSize });
+  const cached = directoryPageByIdCache.get(key);
+  if (cached) return cached;
+  const p = (async () => {
+    const constraints: QueryConstraint[] = [
+      ...directoryConstraints(filters),
+      orderBy(documentId()),
+      limit(pageSize),
+    ];
+    if (lastDocId) constraints.push(startAfter(lastDocId));
+    const snap = await getDocs(query(collection(db!, 'educationDirectory'), ...constraints));
+    const rows = snap.docs.map((s) => toDirectoryRow(s.id, s.data()));
+    rows.sort(compareDirectoryRows);
+    return { items: rows, lastDocId: snap.docs[snap.docs.length - 1]?.id ?? null };
+  })().catch((err: unknown) => {
+    directoryPageByIdCache.delete(key);
+    throw err;
+  });
+  directoryPageByIdCache.set(key, p);
+  return p;
 }
 
 // ---- session caches for the search path only ---------------------------------
@@ -619,7 +668,12 @@ export function getAllPublishedBooksCached(): Promise<Book[]> {
 
 let allDirectoryCache: Promise<DirectoryRow[]> | null = null;
 export function getAllPublishedDirectoryCached(): Promise<DirectoryRow[]> {
-  if (!allDirectoryCache) allDirectoryCache = listPublishedDirectory();
+  if (!allDirectoryCache) {
+    allDirectoryCache = listPublishedDirectory().catch((err: unknown) => {
+      allDirectoryCache = null;
+      throw err;
+    });
+  }
   return allDirectoryCache;
 }
 

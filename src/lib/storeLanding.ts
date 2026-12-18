@@ -144,8 +144,8 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
     faq.push({
       q: { bn: 'বাংলাদেশের বাইরে থেকে কেনা যাবে?', en: 'Can I buy from outside Bangladesh?' },
       a: {
-        bn: `হ্যাঁ — আন্তর্জাতিক ক্রেতাদের জন্য Gumroad-এ USD-তে তৎক্ষণাৎ ডাউনলোডের ব্যবস্থা আছে ($${product.priceUsd})।`,
-        en: `Yes — international buyers can download instantly in USD on Gumroad ($${product.priceUsd}).`,
+        bn: `হ্যাঁ — আন্তর্জাতিক ক্রেতাদের জন্য USD-তে তৎক্ষণাৎ ডাউনলোডের ব্যবস্থা আছে ($${product.priceUsd})।`,
+        en: `Yes — international buyers can download instantly in USD ($${product.priceUsd}).`,
       },
     });
   }

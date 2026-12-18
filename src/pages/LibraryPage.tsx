@@ -41,12 +41,11 @@ import AdSlot from '../components/AdSlot';
 import {
   getAllPublishedDirectoryCached,
   isNctbBook,
-  listPublishedBooksPage,
-  listPublishedBooksPageById,
-  sortBooks,
+  listPublishedDirectoryPage,
+  listPublishedDirectoryPageById,
   PAGE_SIZE,
-  type Book,
   type BookFilters,
+  type DirectoryFilters,
   type DirectoryRow,
   type PageResult,
 } from '../lib/content';
@@ -104,9 +103,23 @@ export default function LibraryPage() {
     if (params.get('q') || params.get('type') || params.get('class') || params.get('dept')) return null;
     return d;
   });
-  const [pages, setPages] = useState<PageResult<Book>[]>(() =>
+  // Browse reads SLIM directory rows, never full `books` docs: each book
+  // doc carries its PDF as base64, so a 50-book page cost ~17 MB on the
+  // wire (signed-in QA, 18 Dec 2026). The prerender seed is mapped to
+  // the same row shape.
+  const [pages, setPages] = useState<PageResult<DirectoryRow>[]>(() =>
     initialLibrary
-      ? [{ items: sortBooks(initialLibrary.books), lastDoc: null, hasMore: initialLibrary.hasMore }]
+      ? [{
+          items: initialLibrary.books.map((b) => ({
+            id: b.id, bookId: b.id, type: b.educationType, board: b.board,
+            program: b.program, classLevel: b.classLevel, department: b.department,
+            subject: b.subject, paperCode: b.paperCode, paperTitle: b.title,
+            title: b.title, reviewStatus: b.reviewStatus, sourceType: b.sourceType,
+            bilingual: b.bilingual || undefined,
+          })),
+          lastDoc: null,
+          hasMore: initialLibrary.hasMore,
+        }]
       : [],
   );
   const [pageIndex, setPageIndex] = useState(0);
@@ -159,9 +172,13 @@ export default function LibraryPage() {
   const searching = query.trim().length > 0;
 
   const loadPage = useCallback(
-    async (f: BookFilters, cursor: PageResult<Book>['lastDoc']) => {
-      const res = await listPublishedBooksPage(f, cursor);
-      return res;
+    async (f: BookFilters, cursor: PageResult<DirectoryRow>['lastDoc']) => {
+      const df: DirectoryFilters = {
+        type: f.educationType,
+        classLevel: f.classLevel,
+        department: f.department,
+      };
+      return listPublishedDirectoryPage(df, cursor);
     },
     [],
   );
@@ -270,7 +287,7 @@ export default function LibraryPage() {
     if (!currentPage || !currentPage.hasMore) return;
     setLoading(true);
     try {
-      let next: PageResult<Book>;
+      let next: PageResult<DirectoryRow>;
       if (currentPage.lastDoc) {
         next = await loadPage(filters, currentPage.lastDoc);
       } else if (nextIdCursor) {
@@ -278,7 +295,11 @@ export default function LibraryPage() {
         // resume by document id — the same orderBy(documentId())
         // shape, no snapshot needed. hasMore mirrors the snapshot
         // path (a full page means a next page may exist).
-        const res = await listPublishedBooksPageById(filters, nextIdCursor, PAGE_SIZE);
+        const res = await listPublishedDirectoryPageById(
+          { type: filters.educationType, classLevel: filters.classLevel, department: filters.department },
+          nextIdCursor,
+          PAGE_SIZE,
+        );
         next = { items: res.items, lastDoc: null, hasMore: res.items.length === PAGE_SIZE };
         setNextIdCursor(res.lastDocId);
       } else {
@@ -483,8 +504,8 @@ export default function LibraryPage() {
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                 {pageBooks.map((b) => (
-                  <Card key={b.id} hover>
-                    <Link to={`/library/${b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                  <Card key={b.bookId || b.id} hover>
+                    <Link to={`/library/${b.bookId || b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
                       {b.title}
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
