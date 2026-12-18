@@ -8,9 +8,9 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolSection } from './eduToolUi';
 import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
-import { formatBytes, loadImageFromFile } from '../../lib/tools/imageCanvas';
+import { formatBytes } from '../../lib/tools/imageCanvas';
 import { realImageDeps } from '../../lib/tools/imageConvert';
-import { computeSignatureDims, getSignaturePresetDims, signatureDimsFromMm, type SignaturePresetName } from '../../lib/tools/resizeSignature';
+import { getSignaturePresetDims, renderSignatureExactBox, signatureDimsFromMm, type SignaturePresetName } from '../../lib/tools/resizeSignature';
 import { resizeImage } from '../../lib/tools/imageResizer';
 import { encodeUnderTarget, parseMaxKbInput } from '../../lib/tools/targetSize';
 
@@ -102,13 +102,22 @@ export function ResizeSignatureTool() {
     setError(null);
     invalidateResult();
     try {
-      const img = await loadImageFromFile(file);
-      const dims = computeSignatureDims(img.naturalWidth, img.naturalHeight, target.width, target.height, keepAspect);
-      const encode = (quality: number) => resizeImage(
-        file,
-        { width: dims.width, height: dims.height, lockAspectRatio: false, outputType: format, quality },
-        realImageDeps(),
-      );
+      // Exact-box mode (18 Dec 2026): with aspect kept, the output is
+      // always exactly the preset pixels — the signature fits inside
+      // with padding (white for JPG, transparent for PNG) instead of
+      // coming out smaller than the box a form checks for.
+      const dims = target;
+      const encode = async (quality: number): Promise<Blob> => {
+        if (keepAspect) {
+          const rendered = await renderSignatureExactBox(file, target.width, target.height, format, quality);
+          return rendered.blob;
+        }
+        return resizeImage(
+          file,
+          { width: dims.width, height: dims.height, lockAspectRatio: false, outputType: format, quality },
+          realImageDeps(),
+        );
+      };
       let blob: Blob;
       if (parsed.kb !== null) {
         const encoded = await encodeUnderTarget(encode, parsed.kb * 1024);
@@ -182,11 +191,11 @@ export function ResizeSignatureTool() {
         <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: 4 }}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, minHeight: 44 }}>
             <input type="checkbox" checked={keepAspect} onChange={(e) => { invalidateResult(); setKeepAspect(e.target.checked); }} />
-            {t({ bn: 'অনুপাত ঠিক রাখুন (ফিট)', en: 'Keep aspect ratio (fit)' })}
+            {t({ bn: 'অনুপাত ঠিক রেখে ঠিক মাপে (প্যাডিংসহ)', en: 'Keep aspect, exact size (padded)' })}
           </label>
         </div>
       </div>
-      <p style={noteStyle}>{t({ bn: 'অনুপাত ঠিক রাখলে ছবিটি বাক্সের ভেতরে ফিট হবে; বন্ধ করলে ঠিক মাপে টেনে বসানো হবে।', en: 'With aspect kept, the image fits inside the box; off, it is stretched to the exact size.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'অনুপাত ঠিক রাখলে ফলাফল সবসময় ঠিক প্রিসেট মাপেরই হবে — স্বাক্ষর ভেতরে ফিট হয়ে চারপাশে ফাঁকা জায়গা (JPG-তে সাদা, PNG-তে স্বচ্ছ) থাকবে, টানা হবে না। বন্ধ করলে ঠিক মাপে টেনে বসানো হবে।', en: 'With aspect kept, the result is always exactly the preset size — the signature fits inside with padding around it (white for JPG, transparent for PNG) and is never stretched. Off, it is stretched to the exact size.' })}</p>
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="sig-target-kb">
           {t({ bn: 'সর্বোচ্চ ফাইল আকার (KB) — ঐচ্ছিক', en: 'Maximum file size (KB) — optional' })}
