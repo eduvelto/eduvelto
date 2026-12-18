@@ -290,7 +290,7 @@ export function FlashcardMakerTool() {
           ) : (
             <>
               {current ? (
-                <div style={{ marginTop: 14, border: '1px solid var(--line)', borderRadius: 12, padding: '24px 18px', textAlign: 'center', background: 'var(--card)', cursor: 'pointer', minHeight: 160 }} onClick={() => setFlipped((f) => !f)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setFlipped((f) => !f); }}>
+                <div style={{ marginTop: 14, border: '1px solid var(--line)', borderRadius: 12, padding: '24px 18px', textAlign: 'center', background: 'var(--card)', cursor: 'pointer', minHeight: 160 }} onClick={() => setFlipped((f) => !f)} role="button" tabIndex={0} aria-pressed={flipped} aria-label={flipped ? t({ bn: 'উত্তর দেখানো হচ্ছে — চাপ দিলে প্রশ্ন', en: 'Answer shown — press for the question' }) : t({ bn: 'প্রশ্ন দেখানো হচ্ছে — চাপ দিলে উত্তর', en: 'Question shown — press for the answer' })} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped((f) => !f); } }}>
                   <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 8px' }}>{flipped ? t({ bn: 'উত্তর — চাপ দিলে প্রশ্ন দেখাবে', en: 'Answer — tap to see the question' }) : t({ bn: 'প্রশ্ন — চাপ দিলে উত্তর দেখাবে', en: 'Question — tap to see the answer' })}</p>
                   <p style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>{flipped ? current.back : current.front}</p>
                 </div>

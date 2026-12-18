@@ -499,6 +499,13 @@ p a {
   outline: 3px solid var(--teal-text);
   outline-offset: 2px;
 }
+/* Global keyboard focus (batch4 QA): inline-styled buttons/links
+   outside the .ev-* classes had no guaranteed focus ring. Dark
+   theme overrides the colour to gold further down. */
+:focus-visible {
+  outline: 3px solid var(--teal-text);
+  outline-offset: 2px;
+}
 .ev-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -1279,6 +1286,9 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   .ev-progress > span,
   .ev-card-hover,
   .ev-btn,
+  .ev-speak-node--current .ev-speak-node__circle,
+  .ev-speak-quest__step--current,
+  .ev-speak-board__stop--current,
   .ev-reveal {
     animation: none !important;
     transition: none !important;
@@ -4571,6 +4581,15 @@ html[data-theme="dark"] .ev-progress > span {
 }
 html[data-theme="dark"] :focus-visible {
   outline-color: var(--amber);
+}
+/* Admissions map markers are SVG <g role="button">: an outline box
+   around the group is unreliable, so focus thickens the marker ring. */
+.ev-map-marker:focus {
+  outline: none;
+}
+.ev-map-marker:focus-visible circle:nth-of-type(2) {
+  stroke: var(--teal-text);
+  stroke-width: 5;
 }
 html[data-theme="dark"] .ev-header {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);

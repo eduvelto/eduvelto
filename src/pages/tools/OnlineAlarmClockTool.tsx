@@ -44,6 +44,9 @@ function beep(): void {
       const start = ctx.currentTime + i * 0.6;
       osc.start(start);
       osc.stop(start + 0.4);
+      // Close the context after the last beep — a fresh context per
+      // ring otherwise accumulates toward the browser's cap.
+      if (i === 4) osc.onended = () => { void ctx.close().catch(() => undefined); };
     }
   } catch {
     // Audio unavailable — the visual "ringing" state still shows.

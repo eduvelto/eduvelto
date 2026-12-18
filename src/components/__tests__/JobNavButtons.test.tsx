@@ -61,8 +61,8 @@ async function renderButtons(lang: 'bn' | 'en', items: typeof ITEMS): Promise<st
 describe('JobNavButtons', () => {
   it('renders every item as a whole-button link with title, desc and meta (Bangla)', async () => {
     const html = await renderButtons('bn', ITEMS);
-    expect(html).toContain('href="/admissions/du/ka"');
-    expect(html).toContain('href="/admissions/medical/mbbs"');
+    expect(html).toContain('href="/bn/admissions/du/ka"');
+    expect(html).toContain('href="/bn/admissions/medical/mbbs"');
     expect(html).toContain('ক ইউনিট (বিজ্ঞান)');
     expect(html).toContain('বিষয়: পদার্থবিজ্ঞান • রসায়ন');
     expect(html).toContain('ধরন যাচাইকৃত ✓');

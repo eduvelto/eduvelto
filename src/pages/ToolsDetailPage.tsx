@@ -1,6 +1,6 @@
 // Eduvelto — Tools detail page (26 Nov 2026, 100-Tools Project, Phase 1).
 //
-// /:lang/tools/:slug — ONE slug-driven component for all 105 tools
+// /:lang/tools/:slug — ONE slug-driven component for every registered tool
 // (NOT 100 page files). The slug is looked up in the single source
 // of truth (toolBySlug in src/lib/toolsMeta.ts):
 //
@@ -109,19 +109,25 @@ function ToolLoadingFallback({ name }: { name: string }) {
 export default function ToolsDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useLanguage();
-  // Recent tools (12 Dec 2026): remember this visit in the
-  // visitor's own browser for the tools-hub "recent" row.
-  useEffect(() => {
-    if (slug) recordRecentTool(resolveToolSlug(slug));
-  }, [slug]);
   // Slug aliases (6 Dec 2026, TOOL_SLUG_ALIASES): an aliased slug
-  // redirects to its canonical tool URL BEFORE the lookup — the
-  // tool stays findable under the name the owner asked for
-  // (/bn/tools/pdf-resizer → /bn/tools/pdf-page-resizer) without
-  // a second tool, a second meta entry or a sitemap entry.
-  if (slug && resolveToolSlug(slug) !== slug) {
-    return <Navigate to={langUrl(`/tools/${resolveToolSlug(slug)}`, lang)} replace />;
-  }
+  // redirects to its canonical tool URL — the tool stays findable
+  // under the name the owner asked for (/bn/tools/pdf-resizer →
+  // /bn/tools/pdf-page-resizer) without a second tool, a second
+  // meta entry or a sitemap entry. The redirect is RETURNED only
+  // after every hook below has run (batch4 QA): returning early
+  // here changed the hook count when navigation reused this
+  // component instance across an alias ↔ canonical slug change,
+  // which crashes React ("rendered fewer hooks than expected").
+  const aliasTarget = slug && resolveToolSlug(slug) !== slug ? resolveToolSlug(slug) : null;
+  // Recent tools (12 Dec 2026): remember this visit in the
+  // visitor's own browser for the tools-hub "recent" row. Only
+  // real tools are recorded — an unknown slug (404 branch below)
+  // must not evict a real tool from the capped recent list.
+  useEffect(() => {
+    if (slug && toolBySlug(resolveToolSlug(slug))) {
+      recordRecentTool(resolveToolSlug(slug));
+    }
+  }, [slug]);
   // Speed (15 Dec 2026): slim registry meta renders the tool at
   // once; the heavy below-fold prose (toolsMetaDetails ~268 KB gz +
   // toolsGuides) dynamic-imports at idle and merges in. Before, both
@@ -133,28 +139,41 @@ export default function ToolsDetailPage() {
   // sections. On the client nothing is registered and the idle
   // dynamic import below is unchanged.
   const syncContent = slug ? registeredToolContent(slug) : null;
-  const [idleFullMeta, setFullMeta] = useState<FullToolMeta | undefined>(undefined);
-  const [idleGuide, setGuide] = useState<{ guideBn: string; guideEn: string } | undefined>(undefined);
-  const [idleGuideSections, setGuideSections] = useState<ToolGuideSections | undefined>(undefined);
-  const [idleDetailsLoaded, setDetailsLoaded] = useState(false);
-  const fullMeta = syncContent?.fullMeta ?? idleFullMeta;
-  const guide = syncContent?.guide ?? idleGuide;
-  const guideSections = syncContent?.guideSections ?? idleGuideSections;
-  const detailsLoaded = syncContent !== null || idleDetailsLoaded;
+  // Idle-loaded prose is keyed by the slug it was loaded FOR
+  // (batch4 QA): unkeyed state survived a tool → tool navigation
+  // (same component instance), so the previous tool's full meta /
+  // guide rendered under the new tool's URL until the idle import
+  // for the new slug landed.
+  const [idle, setIdle] = useState<{
+    slug: string;
+    fullMeta: FullToolMeta | undefined;
+    guide: { guideBn: string; guideEn: string } | undefined;
+    guideSections: ToolGuideSections | undefined;
+  } | null>(null);
+  const idleForSlug = idle && idle.slug === slug ? idle : null;
+  const fullMeta = syncContent?.fullMeta ?? idleForSlug?.fullMeta;
+  const guide = syncContent?.guide ?? idleForSlug?.guide;
+  const guideSections = syncContent?.guideSections ?? idleForSlug?.guideSections;
+  const detailsLoaded = syncContent !== null || idleForSlug !== null;
   useEffect(() => {
-    if (!slug) return;
+    // No idle prose for an alias redirect or an unknown slug (404).
+    if (!slug || aliasTarget || !toolBySlug(slug)) return;
     let live = true;
     const load = () => {
       Promise.all([import('../lib/toolsMetaDetails'), import('../lib/toolsGuides')])
         .then(([details, guides]) => {
           if (!live) return;
-          setFullMeta(details.toolMetaFull(slug));
-          setGuide(guides.toolGuideBySlug(slug));
-          setGuideSections(guides.toolGuideSectionsBySlug(slug));
-          setDetailsLoaded(true);
+          setIdle({
+            slug,
+            fullMeta: details.toolMetaFull(slug),
+            guide: guides.toolGuideBySlug(slug),
+            guideSections: guides.toolGuideSectionsBySlug(slug),
+          });
         })
         .catch(() => {
-          if (live) setDetailsLoaded(true);
+          if (live) {
+            setIdle({ slug, fullMeta: undefined, guide: undefined, guideSections: undefined });
+          }
         });
     };
     let idleId: number | undefined;
@@ -169,8 +188,13 @@ export default function ToolsDetailPage() {
       if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
       if (timer !== undefined) clearTimeout(timer);
     };
-  }, [slug]);
+  }, [slug, aliasTarget]);
   const meta: FullToolMeta | undefined = fullMeta ?? slimMeta;
+
+  // Alias redirect — after all hooks (see aliasTarget above).
+  if (aliasTarget) {
+    return <Navigate to={langUrl(`/tools/${aliasTarget}`, lang)} replace />;
+  }
 
   if (!meta) {
     return (

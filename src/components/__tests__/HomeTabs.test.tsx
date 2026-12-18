@@ -23,7 +23,7 @@ const CSS_SRC = readFileSync(resolve(__dirname, '../home-redesign.css'), 'utf8')
 
 function setupWindow(stored: string | null) {
   const store: Record<string, string> = {};
-  if (stored) store['eduvelto-language'] = stored;
+  store['eduvelto-language'] = stored ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { search: '', href: 'https://eduvelto.com/' },
     localStorage: {
@@ -78,10 +78,14 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
     expect(html).toContain('শ্রেণি, বই ও বিষয়');
     expect(html).toContain('প্রশ্নপত্র তৈরি করুন');
     expect(html).not.toContain('→');
-    // All six panels render in the DOM (inactive ones hidden).
-    for (const panel of ['EDU PANEL', 'QM PANEL', 'JOBS PANEL', 'ADMISSIONS PANEL', 'OPPORTUNITIES PANEL', 'SERVICES PANEL']) {
-      expect(html).toContain(panel);
+    // Browser render (faked window): only the ACTIVE panel mounts;
+    // the other five tabpanels exist but stay empty + hidden until
+    // their tab is first opened.
+    expect(html).toContain('EDU PANEL');
+    for (const panel of ['QM PANEL', 'JOBS PANEL', 'ADMISSIONS PANEL', 'OPPORTUNITIES PANEL', 'SERVICES PANEL']) {
+      expect(html).not.toContain(panel);
     }
+    expect(html.match(/role="tabpanel"/g)).toHaveLength(6);
   });
 
   it('places the question-maker tab right after education', async () => {

@@ -74,13 +74,11 @@ const ONE_GATE_30S = [
 
 /** One gate per file, 15s (ads rollout B3). */
 const ONE_GATE_15S = [
-  'ImageCompressorTool.tsx',
   'ImageResizerTool.tsx',
   'ImageCropperTool.tsx',
   'JpgToPngTool.tsx',
   'PngToJpgTool.tsx',
   'WebpConverterTool.tsx',
-  'HeicToJpgTool.tsx',
   'ImageWatermarkMakerTool.tsx',
   'ImageRotateFlipTool.tsx',
   'ImageFilterTool.tsx',
@@ -100,10 +98,13 @@ const ONE_GATE_15S = [
   'HtmlToMarkdownTool.tsx',
 ];
 
-/** Two gates per file, 15s — each guards a DIFFERENT download. */
+/** Multiple gates per file, 15s — each guards a DIFFERENT download
+ *  (one marker per gate; gate count must equal marker count). */
 const TWO_GATE_15S: Record<string, string[]> = {
   'ImageColorPickerTool.tsx': ['eduvelto-palette.txt', 'eduvelto-palette.css'],
-  'QrCodeGeneratorTool.tsx': ['eduvelto-qr.png', 'downloadSvg'],
+  'ImageCompressorTool.tsx': ['zipRef', 'rowRefs'],
+  'HeicToJpgTool.tsx': ['zipRef', 'rowRefs'],
+  'QrCodeGeneratorTool.tsx': ['eduvelto-qr.png', 'downloadSvg', 'currentBatch.url'],
   'BarcodeGeneratorTool.tsx': ['downloadPng', 'downloadSvg'],
   'BackgroundRemoverTool.tsx': ['background-removed.png', 'background-removed-ai.png'],
 };
@@ -148,11 +149,11 @@ describe('ads rollout: one rewarded gate per download action', () => {
     }
   });
 
-  it('each two-download 15s tool has exactly two gates, each for its own file', () => {
+  it('each multi-download 15s tool has one gate per download, each for its own file', () => {
     for (const [file, markers] of Object.entries(TWO_GATE_15S)) {
       const text = src(TOOLS_DIR, file);
-      expect(gateCount(text), `${file}: exactly two rewarded gates`).toBe(2);
-      expect((text.match(/durationSeconds=\{15\}/g) ?? []).length, `${file}: both gates 15s`).toBe(2);
+      expect(gateCount(text), `${file}: one rewarded gate per download`).toBe(markers.length);
+      expect((text.match(/durationSeconds=\{15\}/g) ?? []).length, `${file}: all gates 15s`).toBe(markers.length);
       for (const marker of markers) {
         expect(text, `${file}: guards ${marker}`).toContain(marker);
       }

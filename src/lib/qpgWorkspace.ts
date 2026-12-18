@@ -6,7 +6,7 @@
 // no server storage — saved papers live in this browser only until the
 // owner decides on account sync.
 
-import type { QpgPaper, QpgQuestion } from './questionPaper';
+import { qpgPaperLabels, type QpgPaper, type QpgQuestion } from './questionPaper';
 import { qpgRichEnabled, stripQpgRichText } from './qpgRichText';
 
 // ---------------------------------------------------------------------
@@ -238,24 +238,46 @@ export function duplicateQpgSavedPaper(
 // Teacher-custom short / written / fill / true-false (batch 2)
 // ---------------------------------------------------------------------
 
-export type QpgTeacherCustomKind = 'short' | 'written' | 'fill' | 'true-false';
+export type QpgTeacherCustomKind = 'short' | 'written' | 'fill' | 'true-false' | 'matching';
+
+/** Parse teacher matching pairs: one pair per line, "বাম | ডান"
+ *  (a tab also separates). Blank/incomplete lines are skipped,
+ *  never guessed. Pure. */
+export function parseQpgMatchingPairs(
+  raw: string,
+): Array<{ left: string; right: string }> {
+  const pairs: Array<{ left: string; right: string }> = [];
+  for (const line of raw.split(/\r?\n/)) {
+    const at = line.search(/[|\t]/);
+    if (at < 0) continue;
+    const left = line.slice(0, at).trim();
+    const right = line.slice(at + 1).trim();
+    if (left && right) pairs.push({ left, right });
+  }
+  return pairs;
+}
 
 /** Build one teacher-custom question reusing existing shapes:
  *  short/written/fill are non-MCQ types (fill rides the 'short'
  *  type, matching QPG_SECTION_TYPES), true-false is an MCQ with
- *  two options (সত্য/মিথ্যা). `explanation` is the teacher's own
- *  answer note — it surfaces in the answer key (PDF/DOCX/screen),
- *  never on the student paper. Returns null on empty text. Pure. */
+ *  two options (সত্য/মিথ্যা), matching (মিলকরণ, batch 4) rides the
+ *  'short' type with the two columns in the question text and the
+ *  correct pairs in `explanation`. `explanation` is the teacher's
+ *  own answer note — it surfaces in the answer key
+ *  (PDF/DOCX/screen), never on the student paper. Returns null on
+ *  empty text (matching: fewer than 2 complete pairs). Pure. */
 export function buildTeacherCustomQuestion(args: {
   kind: QpgTeacherCustomKind;
   text: string;
   explanation?: string;
   trueFalseAnswer?: 'A' | 'B';
+  /** Matching only: "বাম | ডান" lines (see parseQpgMatchingPairs). */
+  matchingPairs?: string;
   chapterId?: string;
   id: string;
 }): QpgQuestion | null {
   const text = args.text.trim();
-  if (!text) return null;
+  if (!text && args.kind !== 'matching') return null;
   const base: QpgQuestion = {
     id: args.id,
     chapterId: args.chapterId ?? 'teacher-custom',
@@ -275,6 +297,26 @@ export function buildTeacherCustomQuestion(args: {
     sourceNote: 'Teacher-added question for this paper only.',
     marks: 2,
   };
+  if (args.kind === 'matching') {
+    const pairs = parseQpgMatchingPairs(args.matchingPairs ?? '');
+    if (pairs.length < 2) return null;
+    // Right column rotated by one so no row starts already matched
+    // (deterministic — the same pairs always print the same paper;
+    // duplicate right-side texts are the teacher's own choice).
+    const right = pairs.map((_, i) => pairs[(i + 1) % pairs.length].right);
+    const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ'];
+    const lines = pairs.map(
+      (p, i) => `${i + 1}. ${p.left} — ${letters[i] ?? i + 1}. ${right[i]}`,
+    );
+    const answer = pairs.map((p) => `${p.left} = ${p.right}`).join('\n');
+    const note = (args.explanation ?? '').trim();
+    return {
+      ...base,
+      questionText: `${text || 'বাম পাশের সঙ্গে ডান পাশ মেলাও।'}\n${lines.join('\n')}`,
+      explanation: note ? `${answer}\n${note}` : answer,
+      marks: pairs.length,
+    };
+  }
   if (args.kind === 'written') return { ...base, type: 'written', marks: 10 };
   if (args.kind === 'true-false') {
     return {
@@ -385,17 +427,18 @@ export function qpgPaperExportJson(paper: QpgPaper): string {
 }
 
 export function qpgPaperExportText(paper: QpgPaper): string {
+  const labels = qpgPaperLabels(paper.setup);
   const lines: string[] = [
     paper.setup.institutionName || '',
     paper.setup.title,
-    `বিষয়: ${paper.setup.subject} • শ্রেণি: ${paper.setup.classLabel} • পূর্ণমান: ${paper.setup.totalMarks} • সময়: ${paper.setup.timeMinutes} মিনিট`,
-    paper.setup.setCode ? `সেট: ${paper.setup.setCode}` : '',
+    `${labels.subject}: ${paper.setup.subject} • ${labels.classLabel}: ${paper.setup.classLabel} • ${labels.fullMarks}: ${paper.setup.totalMarks} • ${labels.time}: ${paper.setup.timeMinutes} ${labels.minutes}`,
+    paper.setup.setCode ? `${labels.set}: ${paper.setup.setCode}` : '',
     '',
   ].filter((l) => l !== '');
   paper.questions.forEach((q, i) => {
     lines.push(`${i + 1}. ${qpgRichEnabled(q) ? stripQpgRichText(q.questionText) : q.questionText}`);
     if (q.type === 'cq' && q.parts) {
-      for (const p of q.parts) lines.push(`   ${p.label}. ${qpgRichEnabled(q) ? stripQpgRichText(p.question) : p.question} (${p.marks} নম্বর)`);
+      for (const p of q.parts) lines.push(`   ${p.label}. ${qpgRichEnabled(q) ? stripQpgRichText(p.question) : p.question} (${p.marks} ${labels.marksWord})`);
     } else {
       for (const o of q.options ?? []) lines.push(`   (${o.letter}) ${qpgRichEnabled(q) ? stripQpgRichText(o.text) : o.text}`);
     }

@@ -510,7 +510,7 @@ const MENUS: Menu[] = [
           { to: '/founder', bn: 'প্রতিষ্ঠাতা', en: 'Founder' },
           { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
           { to: '/support', bn: 'Eduvelto-কে সহায়তা করুন', en: 'Support Eduvelto' },
-          { to: '/privacy', bn: 'গোপনীয়তা নীতি', en: 'Privacy Policy' },
+          { to: '/privacy-policy', bn: 'গোপনীয়তা নীতি', en: 'Privacy Policy' },
         ],
       },
     ],

@@ -34,7 +34,9 @@ function alCss(): string {
 .al-slot.filled { border-color: #4f46e5; background: #e0e7ff; }
 .al-result { min-height: 28px; font-size: 14px; font-weight: 700; margin-top: 6px; }
 .al-search { padding: 0 12px; margin-bottom: 10px; }
-.al-search input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; box-sizing: border-box; }
+.al-search input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; box-sizing: border-box; font-family: inherit; }
+.al-search input:focus-visible { outline: 3px solid #0a3d2c; outline-offset: 2px; }
+.al-slot, .al-chip { font-family: inherit; color: inherit; }
 .al-inventory { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px; }
 .al-chip { background: #fff; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: transform 0.1s, border-color 0.1s; }
 .al-chip:hover { border-color: #4f46e5; transform: translateY(-2px); }
@@ -179,13 +181,13 @@ export default function InfiniteAlchemyGamePage() {
             {bn ? 'নিচের যেকোনো ২টি মৌলে চাপ দিয়ে মেলান!' : 'Tap any 2 elements below to combine them!'}
           </div>
           <div className="al-slots">
-            <div className={`al-slot${slot1 ? ' filled' : ''}`} onClick={() => clearSlot(1)}>
+            <button type="button" className={`al-slot${slot1 ? ' filled' : ''}`} onClick={() => clearSlot(1)} aria-label={slot1 ? (bn ? `${slot1} সরান` : `Clear ${slot1}`) : (bn ? 'মৌল ১ খালি' : 'Element 1 empty')}>
               {slot1 ?? (bn ? 'মৌল ১' : 'Element 1')}
-            </div>
+            </button>
             <div style={{ fontSize: 20, fontWeight: 900, color: '#4f46e5' }}>+</div>
-            <div className={`al-slot${slot2 ? ' filled' : ''}`} onClick={() => clearSlot(2)}>
+            <button type="button" className={`al-slot${slot2 ? ' filled' : ''}`} onClick={() => clearSlot(2)} aria-label={slot2 ? (bn ? `${slot2} সরান` : `Clear ${slot2}`) : (bn ? 'মৌল ২ খালি' : 'Element 2 empty')}>
               {slot2 ?? (bn ? 'মৌল ২' : 'Element 2')}
-            </div>
+            </button>
           </div>
           <div className="al-result" style={{ color: resultColor }}>
             {resultMsg}
@@ -202,13 +204,14 @@ export default function InfiniteAlchemyGamePage() {
         </div>
         <div className="al-inventory">
           {filtered.map((item) => (
-            <div
+            <button
+              type="button"
               key={item}
               className={`al-chip${item === lastNew ? ' new-badge' : ''}`}
               onClick={() => selectItem(item)}
             >
               {item}
-            </div>
+            </button>
           ))}
         </div>
         <div className="al-footer">

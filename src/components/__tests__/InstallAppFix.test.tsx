@@ -12,9 +12,20 @@
 // static branches (in-app: version only; browser: loading state +
 // /install link).
 // Run: npx vitest run src/components/__tests__/InstallAppFix.test.tsx
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
+// Bangla assertions: pin the language (English became the default
+// for new visitors on 17 Dec 2026, so an unpinned render is English).
+vi.mock('../../i18n/LanguageContext', () => ({
+  useLanguage: () => ({
+    lang: 'bn',
+    tabLang: 'bn',
+    t: (entry: { bn: string; en: string }) => entry.bn,
+    setLanguage: () => {},
+  }),
+}));
+
 import InstallPage from '../../pages/InstallPage';
 import AppUpdateSection from '../AppUpdateSection';
 
@@ -66,7 +77,7 @@ describe('InstallPage', () => {
     mockWindow(false);
     const html = renderWithRouter(<InstallPage />);
     expect(html).toContain('সর্বশেষ ভার্সনের তথ্য আনা হচ্ছে');
-    expect(html).toContain('href="/install"');
+    expect(html).toContain('href="/bn/install"');
   });
 
   it('in-app: shows the "already using the app" view with a Home button, no install steps', () => {
@@ -74,7 +85,7 @@ describe('InstallPage', () => {
     const html = renderWithRouter(<InstallPage />);
     expect(html).toContain('আপনি ইতিমধ্যেই Eduvelto অ্যাপ ব্যবহার করছেন');
     expect(html).toContain('হোমে ফিরুন');
-    expect(html).toContain('href="/"');
+    expect(html).toContain('href="/bn"');
     expect(html).not.toContain('Play Store অ্যাপ নেই');
     expect(html).not.toContain('Android / কম্পিউটারে ইনস্টল');
     expect(html).not.toContain('অ্যাপ ইনস্টল করুন');
@@ -84,7 +95,7 @@ describe('InstallPage', () => {
     mockWindow(true);
     const html = renderWithRouter(<InstallPage />);
     expect(html).toContain('আপনার ভার্সন:');
-    expect(html).toContain('v0.1.0');
+    expect(html).toContain('v0.3.0');
     expect(html).toContain('আপনি Eduvelto অ্যাপ ব্যবহার করছেন।');
     expect(html).not.toContain('সর্বশেষ ভার্সন');
   });
@@ -105,18 +116,18 @@ describe('AppUpdateSection', () => {
     mockWindow(false);
     const html = renderWithRouter(<AppUpdateSection />);
     expect(html).toContain('আপনার ভার্সন:');
-    expect(html).toContain('v0.1.0');
+    expect(html).toContain('v0.3.0');
     expect(html).toContain('সর্বশেষ ভার্সনের তথ্য আনা হচ্ছে');
-    expect(html).toContain('href="/install"');
+    expect(html).toContain('href="/bn/install"');
   });
 
   it('in-app: shows the bundled version only — no latest-version claim, no /install link', () => {
     mockWindow(true);
     const html = renderWithRouter(<AppUpdateSection />);
     expect(html).toContain('আপনার ভার্সন:');
-    expect(html).toContain('v0.1.0');
+    expect(html).toContain('v0.3.0');
     expect(html).toContain('আপনি Eduvelto অ্যাপ ব্যবহার করছেন।');
     expect(html).not.toContain('সর্বশেষ ভার্সন');
-    expect(html).not.toContain('href="/install"');
+    expect(html).not.toContain('href="/bn/install"');
   });
 });

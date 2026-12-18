@@ -16,7 +16,7 @@ vi.mock('../../../lib/auth', () => ({
 
 async function renderTool(storedLang?: string): Promise<string> {
   const store: Record<string, string> = {};
-  if (storedLang) store['eduvelto-language'] = storedLang;
+  store['eduvelto-language'] = storedLang ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname: 'eduvelto.web.app', search: '', href: 'https://eduvelto.web.app/' },
     localStorage: {
@@ -59,7 +59,7 @@ describe('PdfWatermarkTool rendered HTML', () => {
     expect(html).toContain('id="pdf-wm-position"');
     expect(html).toContain('টাইলড');
     expect(html).toContain('ওয়াটারমার্ক বসান');
-    expect(html).toContain('সার্ভারে যায় না');
+    expect(html).not.toContain('সার্ভারে যায় না');
   });
 
   it('shows the rotation, colour and page-list controls (Alignment 1A)', async () => {

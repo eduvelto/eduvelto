@@ -79,7 +79,7 @@ const MORE_LINKS = [
   { to: '/about', bn: 'আমাদের সম্পর্কে', en: 'About' },
   { to: '/founder', bn: 'প্রতিষ্ঠাতা', en: 'Founder' },
   { to: '/contact', bn: 'যোগাযোগ', en: 'Contact' },
-  { to: '/privacy', bn: 'গোপনীয়তা নীতি', en: 'Privacy Policy' },
+  { to: '/privacy-policy', bn: 'গোপনীয়তা নীতি', en: 'Privacy Policy' },
 ];
 
 const MENU_SECTIONS: {

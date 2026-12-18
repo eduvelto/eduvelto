@@ -23,7 +23,7 @@ async function renderTool(
   initialHeightUnit?: HeightUnit,
 ): Promise<string> {
   const store: Record<string, string> = {};
-  if (stored) store['eduvelto-language'] = stored;
+  store['eduvelto-language'] = stored ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname: 'eduvelto.web.app', pathname: '/', search: '', href: 'https://eduvelto.web.app/' },
     localStorage: {

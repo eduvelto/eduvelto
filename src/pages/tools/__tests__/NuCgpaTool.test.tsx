@@ -14,7 +14,7 @@ vi.mock('../../../lib/auth', () => ({
 
 async function renderTool(stored?: string | null): Promise<string> {
   const store: Record<string, string> = {};
-  if (stored) store['eduvelto-language'] = stored;
+  store['eduvelto-language'] = stored ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname: 'eduvelto.web.app', pathname: '/', search: '', href: 'https://eduvelto.web.app/' },
     localStorage: {
@@ -29,10 +29,16 @@ async function renderTool(stored?: string | null): Promise<string> {
     documentElement: { lang: '' },
   };
   vi.resetModules();
-  const [toolMod, ctxMod] = await Promise.all([
+  const [toolMod, ctxMod, phasedMod, allMod] = await Promise.all([
     import('../NuCgpaTool'),
     import('../../../i18n/LanguageContext'),
+    import('../../../i18n/phasedStrings'),
+    import('../../../i18n/phased/all'),
   ]);
+  // Phased tables load async on the client (effect never runs in
+  // renderToString); entry-server registers them synchronously for
+  // prerender — do the same here.
+  phasedMod.registerPhasedStrings(allMod.PHASED_STRINGS);
   const { NuCgpaTool } = toolMod;
   const { LanguageProvider } = ctxMod;
   try {

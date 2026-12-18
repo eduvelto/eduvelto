@@ -17,7 +17,7 @@
 //
 // ZERO SERVER STORAGE: generation is 100% client-side; the .docx is
 // built in memory and downloaded via a blob URL. No server cost.
-import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgLayoutOf, qpgOptionLabel, qpgPaperSections, type QpgPaper } from './questionPaper';
+import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgAnswerCountNote, qpgLayoutOf, qpgOptionLabel, qpgPaperLabels, qpgPaperLanguageOf, qpgPaperSections, type QpgPaper } from './questionPaper';
 import { parseQpgRichText, qpgRichEnabled } from './qpgRichText';
 
 export interface QpgDocxOptions {
@@ -44,30 +44,38 @@ function richRuns(
 ): import('docx').TextRun[] {
   const runs: import('docx').TextRun[] = [];
   if (prefix) runs.push(new TextRun({ text: prefix, bold: baseBold }));
+  // Line breaks become real Word breaks (matching columns and other
+  // teacher multi-line text must not collapse into one line).
+  const pushText = (value: string, extra: object) => {
+    value.split('\n').forEach((line, i) => {
+      if (i > 0) runs.push(new TextRun({ break: 1 }));
+      if (line) runs.push(new TextRun({ text: line, ...extra }));
+    });
+  };
   if (!rich) {
-    runs.push(new TextRun({ text, bold: baseBold }));
+    pushText(text, { bold: baseBold });
     return runs;
   }
   for (const seg of parseQpgRichText(text)) {
-    runs.push(new TextRun({
-      text: seg.text,
+    pushText(seg.text, {
       bold: baseBold || seg.bold,
       italics: seg.italic,
       underline: seg.underline ? {} : undefined,
       highlight: seg.highlight ? 'yellow' : undefined,
-    }));
+    });
   }
   return runs;
 }
 
-function headerLine(paper: QpgPaper): string {
+function headerLines(paper: QpgPaper): string[] {
   const s = paper.setup;
-  const set = s.setCode ? `সেট: ${s.setCode}` : 'সেট: —';
+  const labels = qpgPaperLabels(s);
+  const set = `${labels.set}: ${s.setCode || '—'}`;
   const code = s.subjectCode ? s.subjectCode : '—';
   return [
-    `বিষয়: ${s.subject} • শ্রেণি: ${s.classLabel} • অধ্যায়: ${paper.chapterNameBn}`,
-    `তারিখ: ${s.examDate} • পূর্ণমান: ${s.totalMarks} • সময়: ${s.timeMinutes} মিনিট • বিষয় কোড: ${code} • ${set}`,
-  ].join('\n');
+    `${labels.subject}: ${s.subject} • ${labels.classLabel}: ${s.classLabel} • ${labels.chapter}: ${paper.chapterNameBn}`,
+    `${labels.date}: ${s.examDate} • ${labels.fullMarks}: ${s.totalMarks} • ${labels.time}: ${s.timeMinutes} ${labels.minutes} • ${labels.subjectCode}: ${code} • ${set}`,
+  ];
 }
 
 /**
@@ -84,6 +92,7 @@ export async function buildPaperDocxDocument(
   }
   const { AlignmentType, Document, HeadingLevel, Paragraph, TextRun } = await import('docx');
   const s = paper.setup;
+  const labels = qpgPaperLabels(s);
   // Empty-section wording splits per paper (29 Nov 2026) — same rule
   // as buildPaperDom in ./questionPaperPdf: verified only when every
   // question in the paper comes from the BCS English batch.
@@ -115,14 +124,14 @@ export async function buildPaperDocxDocument(
       }),
     );
   }
-  children.push(
-    new Paragraph({ text: headerLine(paper), alignment: AlignmentType.CENTER }),
-  );
+  for (const line of headerLines(paper)) {
+    children.push(new Paragraph({ text: line, alignment: AlignmentType.CENTER }));
+  }
   if (s.instructions.trim()) {
     children.push(
       new Paragraph({
         children: [
-          new TextRun({ text: 'নির্দেশনা: ', bold: true }),
+          new TextRun({ text: `${labels.instructions}: `, bold: true }),
           new TextRun({ text: s.instructions }),
         ],
       }),
@@ -144,7 +153,7 @@ export async function buildPaperDocxDocument(
     ) {
       children.push(
         new Paragraph({
-          text: `এই বিভাগের ${section.answerCount}টি প্রশ্নের উত্তর দিতে হবে (মোট ${section.questionIds.length}টি প্রশ্ন দেওয়া আছে)।`,
+          text: qpgAnswerCountNote(qpgPaperLanguageOf(s), section.answerCount, section.questionIds.length),
         }),
       );
     }
@@ -162,12 +171,12 @@ export async function buildPaperDocxDocument(
         );
         children.push(
           new Paragraph({
-            children: [new TextRun({ text: 'উদ্দীপকটি পড়ে নিচের প্রশ্নগুলোর উত্তর দাও।', italics: true })],
+            children: [new TextRun({ text: labels.cqInstruction, italics: true })],
           }),
         );
         for (const p of q.parts) {
           children.push(
-            new Paragraph({ children: richRuns(TextRun, `${p.label}. `, `${p.question} (${p.marks} নম্বর)`, qpgRichEnabled(q)) }),
+            new Paragraph({ children: richRuns(TextRun, `${p.label}. `, `${p.question} (${p.marks} ${labels.marksWord})`, qpgRichEnabled(q)) }),
           );
         }
         continue;
@@ -183,7 +192,7 @@ export async function buildPaperDocxDocument(
     }
     if (section.questionIds.length === 0) {
       children.push(
-        new Paragraph({ text: paperVerified ? 'এই বিভাগের প্রশ্ন এখনো তৈরি হয়নি।' : 'এই বিভাগের অনুশীলন প্রশ্ন এখনো তৈরি হয়নি।' }),
+        new Paragraph({ text: paperVerified ? labels.emptySection : labels.emptySectionPractice }),
       );
     }
   }
@@ -192,7 +201,7 @@ export async function buildPaperDocxDocument(
     paper.questions.some((q) => (q.type === 'mcq' && q.correctLetter) || q.explanation?.trim())
   ) {
     children.push(
-      new Paragraph({ text: 'Answer Key', heading: HeadingLevel.HEADING_2 }),
+      new Paragraph({ text: labels.answerKey, heading: HeadingLevel.HEADING_2 }),
     );
     // MCQ letters + short/written/fill explanations (batch 2) —
     // the numbers stay the paper numbers so the key lines up.
@@ -201,7 +210,9 @@ export async function buildPaperDocxDocument(
         children.push(new Paragraph({ text: `${i + 1}. ${qpgLayoutOf(paper.setup).optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(qpgLayoutOf(paper.setup), q.correctLetter)}` }));
       }
       if (q.explanation?.trim()) {
-        children.push(new Paragraph({ text: `${i + 1}. ${q.explanation.trim()}` }));
+        children.push(
+          new Paragraph({ children: richRuns(TextRun, `${i + 1}. `, q.explanation.trim(), false) }),
+        );
       }
     });
   }

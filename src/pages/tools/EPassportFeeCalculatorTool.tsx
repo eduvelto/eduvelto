@@ -63,8 +63,8 @@ export function EPassportFeeCalculatorTool() {
       descEn="Work out the official e-passport fee — 48/64 pages, 5/10 years, regular/express.">
       <p style={noteStyle}>
         {t({
-          bn: 'দেশের ভেতরের ফি মাত্র (১৫% ভ্যাটসহ) — বিদেশের মিশনে ফি আলাদা। টাকা দেওয়ার আগে epassport.gov.bd-তে মিলিয়ে নিন। ১০ বছরের মেয়াদ শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য।',
-          en: 'In-country fees only (including 15% VAT) — missions abroad charge different fees. Confirm on epassport.gov.bd before paying. 10-year validity is only for applicants aged 18 and above.',
+          bn: 'উৎস: ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর (epassport.gov.bd)-এর ফি তালিকা। দেশের ভেতরের ফি মাত্র (১৫% ভ্যাটসহ) — বিদেশের মিশনে ফি আলাদা। ফি বদলাতে পারে, তাই টাকা দেওয়ার আগে epassport.gov.bd-তে মিলিয়ে নিন। ১০ বছরের মেয়াদ শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য।',
+          en: 'Source: Department of Immigration & Passports fee table (epassport.gov.bd). In-country fees only (including 15% VAT) — missions abroad charge different fees. Fees can change, so confirm on epassport.gov.bd before paying. 10-year validity is only for applicants aged 18 and above.',
         })}
       </p>
 
