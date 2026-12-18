@@ -68,7 +68,7 @@ describe('depth21C blank/boolean/non-finite are not numbers', () => {
   });
   it('Bangla digits are accepted', () => {
     const salary = salaryNetPayCalculatorSpec.compute({ monthlyGross: '৫০০০০' });
-    expect(salary.ok && salary.headline).toBe('৳48,333.33');
+    expect(salary.ok && salary.headline).toBe('৳48,125');
     const sanch = sanchayapatraCalculatorSpec.compute({ scheme: 'five-year', amount: '১০০০০০' });
     expect(sanch.ok && sanch.headline).toBe('৳53,235');
     const savings = savingsRateCalculatorSpec.compute({ monthlyIncome: '৬০০০০', monthlyExpenses: '৪৫০০০' });

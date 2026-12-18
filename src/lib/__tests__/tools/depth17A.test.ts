@@ -69,7 +69,7 @@ describe('depth17A blank / Bangla-digit / boolean inputs (all 8)', () => {
     const fitra = fitraCalculatorSpec.compute({ perPersonAmount: '১১০', members: '৫' });
     expect(fitra.ok && fitra.headline).toBe('৳550');
     const rebate = incomeTaxRebateCalculatorSpec.compute({ taxableIncome: '১০০০০০০', investment: '২০০০০০' });
-    expect(rebate.ok && rebate.headline).toBe('৳30,000');
+    expect(rebate.ok && rebate.headline).toBe('৳20,000');
     const pension = pensionCalculatorSpec.compute({ lastBasicPay: '৫০০০০', serviceYears: '২৫', pensionRatePercent: '৯০' });
     expect(pension.ok && pension.headline).toBe('৳22,500');
     const land = landTaxCalculatorSpec.compute({ areaDecimal: '১০', landCategory: '১০' });
@@ -175,5 +175,20 @@ describe('depth17A vehicle tax / internet data tiles and tiny values', () => {
     expect(tiny.ok && tiny.headline).not.toBe('0 GB');
     const zero = internetDataUsageCalculatorSpec.compute({ hours: 0, quality: 'hd', days: 30 });
     expect(zero.ok && zero.headline).toBe('0 GB');
+  });
+});
+
+describe('phase2c dated rates (Finance Act 2026)', () => {
+  it('rebate AY2026-27: lowest of 3% income, 10% investment, ৳7,50,000', () => {
+    const r = incomeTaxRebateCalculatorSpec.compute({ taxableIncome: 1000000, investment: 200000 });
+    expect(r.ok && r.headline).toBe('৳20,000');
+    const capped = incomeTaxRebateCalculatorSpec.compute({ taxableIncome: 100000000, investment: 10000000 });
+    expect(capped.ok && capped.headline).toBe('৳750,000');
+  });
+  it('vehicle AIT bands from 1 July 2026', () => {
+    expect(vehicleTaxCalculatorSpec.compute({ engineCC: '3000' })).toMatchObject({ ok: true, headline: '৳200,000' });
+    expect(vehicleTaxCalculatorSpec.compute({ engineCC: '3500' })).toMatchObject({ ok: true, headline: '৳250,000' });
+    expect(vehicleTaxCalculatorSpec.compute({ engineCC: '4500' })).toMatchObject({ ok: true, headline: '৳400,000' });
+    expect(vehicleTaxCalculatorSpec.compute({ engineCC: '4501' })).toMatchObject({ ok: true, headline: '৳500,000' });
   });
 });

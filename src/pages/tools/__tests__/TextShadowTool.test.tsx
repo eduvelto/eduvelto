@@ -51,8 +51,8 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('TextShadowTool rendered HTML', () => {
   it('renders the input and options panel side by side in Bangla', async () => {
-    const html = await renderTool();
-    expect(html).toContain('লেখার ছায়ার অফসেট, ব্লার, রং আর স্বচ্ছতা');
+    const html = await renderTool('bn');
+    expect(html).toContain('লেখার ছায়ার অফসেট, ব্লার, রং আর অস্বচ্ছতা');
     expect(html).toContain('id="textshadow-text"');
     expect(html).toContain('ছায়ার রং');
     expect(html).toContain('CSS কপি করুন');

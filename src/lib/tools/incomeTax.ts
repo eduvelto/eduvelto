@@ -4,8 +4,9 @@
  * The tax slabs are EDITABLE DATA, never hardcoded as fact: the
  * caller passes the slabs, and the UI lets the user change every
  * limit and rate. The default below is a STARTING VALUE ONLY, taken
- * from the general individual slabs of the Finance Act 2025
- * (assessment year 2025-26, National Board of Revenue) — rates
+ * from the general individual slabs for assessment years 2026-27
+ * and 2027-28 (National Board of Revenue budget speech 2025-26,
+ * Annex B, 2 June 2025; maintained in the 2026 budget) — rates
  * change with every budget, so the tool labels the result
  * "আনুমানিক" (estimated) and tells the user to check the current
  * NBR slabs before filing. It is NOT tax advice.
@@ -18,9 +19,9 @@
 
 /** Dated source label for the default slabs (shown in the UI). */
 export const BD_TAX_SOURCE_BN =
-  'উৎস: জাতীয় রাজস্ব বোর্ড (NBR), অর্থ আইন ২০২৫ (করবর্ষ ২০২৫-২৬) — ২৭ নভেম্বর ২০২৬-এ দেখা শুরুর মান। হার প্রতি বাজেটে বদলাতে পারে; দাখিলের আগে NBR-এ যাচাই করুন।';
+  'উৎস: জাতীয় রাজস্ব বোর্ড (NBR) — করবর্ষ ২০২৬-২৭ ও ২০২৭-২৮-এর স্ল্যাব (বাজেট বক্তৃতা ২০২৫-২৬, পরিশিষ্ট খ, ২ জুন ২০২৫; ১৮ ডিসেম্বর ২০২৬-এ যাচাই)। হার প্রতি বাজেটে বদলাতে পারে; দাখিলের আগে NBR-এ যাচাই করুন।';
 export const BD_TAX_SOURCE_EN =
-  'Source: National Board of Revenue (NBR), Finance Act 2025 (assessment year 2025-26) — starting values as seen 27 Nov 2026. Rates change with every budget; check the current NBR slabs before filing.';
+  'Source: National Board of Revenue (NBR) — slabs for assessment years 2026-27 and 2027-28 (Budget Speech 2025-26, Annex B, 2 June 2025; verified 18 Dec 2026). Rates change with every budget; check the current NBR slabs before filing.';
 
 export interface TaxSlab {
   /** Cumulative upper income limit of this slab; null = no upper limit. */
@@ -31,10 +32,11 @@ export interface TaxSlab {
 
 /**
  * Default slabs (STARTING VALUES ONLY — editable in the UI).
- * General individual taxpayer: first ৳350,000 tax-free, then 5% up
- * to ৳450,000, 10% up to ৳850,000, 15% up to ৳1,350,000, 20% up to
- * ৳1,850,000, 25% on the next ৳2,000,000 (up to ৳3,850,000), and
- * 30% on the remainder. This is the ONE slab table for the site:
+ * General individual taxpayer (AY 2026-27 / 2027-28): first
+ * ৳375,000 tax-free, then 10% on the next ৳300,000 (up to
+ * ৳675,000), 15% on the next ৳400,000 (up to ৳1,075,000), 20% on
+ * the next ৳500,000 (up to ৳1,575,000), 25% on the next
+ * ৳2,000,000 (up to ৳3,575,000), and 30% on the remainder. This is the ONE slab table for the site:
  * the salary-net-pay spec imports it too, so the two tools cannot
  * drift apart (they disagreed above ৳38.5 lakh before 17 Dec 2026
  * because this table was missing the 30% top slab).
@@ -43,13 +45,12 @@ export interface TaxSlab {
  * freedom fighters) have different tax-free limits — the UI's
  * editable first slab covers that.
  */
-export const DEFAULT_BD_TAX_SLABS_2025_26: TaxSlab[] = [
-  { upTo: 350000, ratePercent: 0 },
-  { upTo: 450000, ratePercent: 5 },
-  { upTo: 850000, ratePercent: 10 },
-  { upTo: 1350000, ratePercent: 15 },
-  { upTo: 1850000, ratePercent: 20 },
-  { upTo: 3850000, ratePercent: 25 },
+export const DEFAULT_BD_TAX_SLABS_2026_27: TaxSlab[] = [
+  { upTo: 375000, ratePercent: 0 },
+  { upTo: 675000, ratePercent: 10 },
+  { upTo: 1075000, ratePercent: 15 },
+  { upTo: 1575000, ratePercent: 20 },
+  { upTo: 3575000, ratePercent: 25 },
   { upTo: null, ratePercent: 30 },
 ];
 
@@ -61,7 +62,7 @@ export interface IncomeTaxInput {
 }
 
 export interface SlabBreakdown {
-  /** Human-readable slab range, e.g. "৳350,001 – ৳450,000" (labels built by the caller/UI). */
+  /** Human-readable slab range, e.g. "৳375,001 – ৳675,000" (labels built by the caller/UI). */
   upTo: number | null;
   ratePercent: number;
   /** Income falling inside this slab. */
@@ -110,9 +111,9 @@ function validateSlabs(slabs: TaxSlab[]): void {
 /**
  * Calculate estimated income tax from editable slabs.
  *
- * Hand-check (default slabs): income 600,000 -> first 350,000 at
- * 0% = 0; next 100,000 at 5% = 5,000; remaining 150,000 at 10% =
- * 15,000; total tax 20,000; monthly 1,666.67; effective rate 3.33%.
+ * Hand-check (default slabs): income 600,000 -> first 375,000 at
+ * 0% = 0; remaining 225,000 at 10% = 22,500; total tax 22,500;
+ * monthly 1,875; effective rate 3.75%.
  * Income 300,000 -> tax 0 (inside the tax-free slab).
  */
 export function calculateIncomeTax(input: IncomeTaxInput): IncomeTaxResult {

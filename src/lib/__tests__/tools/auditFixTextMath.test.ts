@@ -13,7 +13,7 @@ import { calculateEmi } from '../../lifeCalculators';
 import { futureValueWithContributions, requiredMonthlyContribution } from '../../tools/compoundEngine';
 import { normalizeBanglaDigits } from '../../tools/banglaDigits';
 import { parseHeightInput } from '../../tools/bmi';
-import { calculateIncomeTax, DEFAULT_BD_TAX_SLABS_2025_26 } from '../../tools/incomeTax';
+import { calculateIncomeTax, DEFAULT_BD_TAX_SLABS_2026_27 } from '../../tools/incomeTax';
 import { salaryNetPayCalculatorSpec } from '../../tools/specs/salaryNetPayCalculator';
 import { qrRenderKey, currentQrDataUrl } from '../../tools/qrBarcode';
 
@@ -216,16 +216,16 @@ describe('Bangla digits', () => {
 
 describe('income tax vs salary net pay slabs agree', () => {
   it('৳60,00,000/yr gives the same tax in both tools (30% top slab)', () => {
-    const tax = calculateIncomeTax({ annualIncome: 6000000, slabs: DEFAULT_BD_TAX_SLABS_2025_26 }).tax;
-    expect(tax).toBe(1365000);
+    const tax = calculateIncomeTax({ annualIncome: 6000000, slabs: DEFAULT_BD_TAX_SLABS_2026_27 }).tax;
+    expect(tax).toBe(1417500);
     const r = salaryNetPayCalculatorSpec.compute({ monthlyGross: 500000 });
     expect(r.ok).toBe(true);
     if (r.ok) {
       const yearly = r.tiles.find((t) => t.label.en === 'Yearly tax');
-      expect(yearly?.value).toContain('1,365,000');
+      expect(yearly?.value).toContain('1,417,500');
     }
   });
-  it('below ৳38.5 lakh unchanged: ৳6,00,000/yr -> ৳20,000', () => {
-    expect(calculateIncomeTax({ annualIncome: 600000, slabs: DEFAULT_BD_TAX_SLABS_2025_26 }).tax).toBe(20000);
+  it('AY 2026-27 slabs: ৳6,00,000/yr -> ৳22,500', () => {
+    expect(calculateIncomeTax({ annualIncome: 600000, slabs: DEFAULT_BD_TAX_SLABS_2026_27 }).tax).toBe(22500);
   });
 });

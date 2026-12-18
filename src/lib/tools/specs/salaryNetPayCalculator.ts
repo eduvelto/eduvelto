@@ -1,7 +1,7 @@
 // Eduvelto — Salary Net Pay Calculator (generated tool, tools-generator batch 02, 2 Dec 2026).
 //
 // Monthly gross salary -> annual gross, income tax under the NBR slabs for
-// assessment year 2025-26 (general taxpayer), and monthly net pay. The slab
+// assessment years 2026-27 and 2027-28 (general taxpayer), and monthly net pay. The slab
 // table is labelled indicative in the source note — confirm with NBR.
 // Slabs come from the ONE shared table in ../incomeTax (same table the
 // income-tax calculator uses) so the two tools can never disagree.
@@ -14,7 +14,7 @@ function num(value: unknown): number {
   if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
   return Number.NaN;
 }
-import { calculateIncomeTax, DEFAULT_BD_TAX_SLABS_2025_26 } from '../incomeTax';
+import { calculateIncomeTax, DEFAULT_BD_TAX_SLABS_2026_27 } from '../incomeTax';
 
 function fmt(n: number): string {
   if (n === 0) return '0'; // never '-0'
@@ -27,7 +27,7 @@ function fmt(n: number): string {
 }
 
 function yearlyTax(income: number): number {
-  return calculateIncomeTax({ annualIncome: income, slabs: DEFAULT_BD_TAX_SLABS_2025_26 }).tax;
+  return calculateIncomeTax({ annualIncome: income, slabs: DEFAULT_BD_TAX_SLABS_2026_27 }).tax;
 }
 
 export const salaryNetPayCalculatorSpec: GeneratedToolSpec = {
@@ -46,8 +46,8 @@ export const salaryNetPayCalculatorSpec: GeneratedToolSpec = {
     'income tax salary bangladesh', 'নেট বেতন ক্যালকুলেটর', 'মাসিক বেতন হিসাব',
   ],
   sourceNote: {
-    bn: 'কর বছর ২০২৫-২৬ (অ্যাসেসমেন্ট বছর), সাধারণ করদাতা — অর্থ আইন ২০২৫: প্রথম ৩,৫০,০০০ টাকা ০%, পরের ১,০০,০০০ টাকা ৫%, পরের ৪,০০,০০০ টাকা ১০%, পরের ৫,০০,০০০ টাকা ১৫%, পরের ৫,০০,০০০ টাকা ২০%, পরের ২০,০০,০০০ টাকা ২৫%, বাকি ৩০%। নির্দেশক হার — এনবিআরের সঙ্গে মিলিয়ে নিন।',
-    en: 'Tax year 2025-26 (assessment year), general taxpayer — Finance Act 2025: first ৳350,000 at 0%, next ৳100,000 at 5%, next ৳400,000 at 10%, next ৳500,000 at 15%, next ৳500,000 at 20%, next ৳2,000,000 at 25%, remainder at 30%. Indicative rates — confirm with NBR.',
+    bn: 'করবর্ষ ২০২৬-২৭ ও ২০২৭-২৮, সাধারণ করদাতা — NBR বাজেট বক্তৃতা ২০২৫-২৬ (পরিশিষ্ট খ, ২ জুন ২০২৫): প্রথম ৩,৭৫,০০০ টাকা ০%, পরের ৩,০০,০০০ টাকা ১০%, পরের ৪,০০,০০০ টাকা ১৫%, পরের ৫,০০,০০০ টাকা ২০%, পরের ২০,০০,০০০ টাকা ২৫%, বাকি ৩০%। নির্দেশক হার — এনবিআরের সঙ্গে মিলিয়ে নিন।',
+    en: 'Assessment years 2026-27 and 2027-28, general taxpayer — NBR Budget Speech 2025-26 (Annex B, 2 June 2025): first ৳375,000 at 0%, next ৳300,000 at 10%, next ৳400,000 at 15%, next ৳500,000 at 20%, next ৳2,000,000 at 25%, remainder at 30%. Indicative rates — confirm with NBR.',
   },
   fields: [
     {
@@ -59,7 +59,7 @@ export const salaryNetPayCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 50000,
     },
   ],
-  example: { inputs: { monthlyGross: 50000 }, headline: '৳48,333.33' },
+  example: { inputs: { monthlyGross: 50000 }, headline: '৳48,125' },
   compute: (inputs) => {
     const monthly = num(inputs.monthlyGross);
     if (!Number.isFinite(monthly) || monthly < 0 || monthly > 1000000000000) {

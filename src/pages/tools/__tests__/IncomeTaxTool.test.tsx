@@ -48,7 +48,7 @@ async function renderTool(stored?: string | null): Promise<string> {
 
 describe('IncomeTaxTool rendered HTML', () => {
   it('renders income input and the editable slab table in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('id="income-tax-income"');
     expect(html).toContain('বার্ষিক আয়');
     expect(html).toContain('করের ধাপ');
@@ -56,7 +56,7 @@ describe('IncomeTaxTool rendered HTML', () => {
     expect(html).toContain('উদাহরণ বসান');
     // Dated source label: slabs are editable starting values, never fact.
     expect(html).toContain('জাতীয় রাজস্ব বোর্ড');
-    expect(html).toContain('২৭ নভেম্বর ২০২৬');
+    expect(html).toContain('১৮ ডিসেম্বর ২০২৬');
     expect(html).not.toContain('<h1');
   });
 

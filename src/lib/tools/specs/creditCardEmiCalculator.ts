@@ -59,7 +59,7 @@ export const creditCardEmiCalculatorSpec: GeneratedToolSpec = {
       key: 'annualRate',
       kind: 'number',
       label: { bn: 'বার্ষিক সুদের হার (%)', en: 'Annual interest rate (%)' },
-      min: 5,
+      min: 0,
       max: 36,
       step: 0.5,
       defaultValue: 24,
@@ -97,12 +97,12 @@ export const creditCardEmiCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    if (rate < 5 || rate > 36) {
+    if (rate < 0 || rate > 36) {
       return {
         ok: false,
         error: {
-          bn: 'বার্ষিক সুদের হার ৫% থেকে ৩৬%-এর মধ্যে হতে হবে।',
-          en: 'The annual interest rate must be between 5% and 36%.',
+          bn: 'বার্ষিক সুদের হার ০% থেকে ৩৬%-এর মধ্যে হতে হবে। ০% ইএমআই অফারের জন্য হার ০ বসান।',
+          en: 'The annual interest rate must be between 0% and 36%. Enter 0 for a 0% EMI offer.',
         },
       };
     }
@@ -116,7 +116,8 @@ export const creditCardEmiCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const r = rate / 1200;
-    const emi = (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    // 0% EMI offer: no interest, the amount is split evenly.
+    const emi = r === 0 ? principal / months : (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
     const total = emi * months;
     const interest = total - principal;
     return {

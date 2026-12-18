@@ -149,7 +149,7 @@ export function MockDataGeneratorTool() {
         </ol>
         <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
         <p style={infoTextStyle}>{t({ bn: 'মক ডেটা মানে আসলের মতো আকৃতির বানানো রেকর্ড — ডেটাবেজ ভরতে, ইমপোর্ট পরীক্ষা করতে বা আসল মানুষের তথ্য না দেখিয়ে ডিজাইন দেখাতে ব্যবহৃত হয়। সিড হলো একটি সংখ্যা, যা এলোমেলো ধারাটিকে স্থির করে দেয়।', en: 'Invented records shaped like real ones, used to fill a database, test an import or show a design without exposing real people\'s details. A seed is a number that fixes the random sequence.' })}</p>
-        <p style={infoTextStyle}>{t({ bn: 'শেয়ার করা নিরাপদ — নামগুলো ছোট একটি ভেতরের তালিকা থেকে এলোমেলোভাবে জোড়া লাগানো হয়, আর প্রতিটি ইমেইল উদাহরণের জন্য সংরক্ষিত ডোমেইনে থাকে। ডেটা আপনার কম্পিউটারেই বানানো হয়; সাইন-আপ নেই, সার্ভার নেই।', en: 'Safe to share. Emails use the reserved example.com domains and phone numbers use the 555-01xx range set aside for fiction, so nothing reaches a real person. The data is generated on your computer. No sign-up and no server.' })}</p>
+        <p style={infoTextStyle}>{t({ bn: 'শেয়ার করা নিরাপদ — নামগুলো ছোট একটি ভেতরের তালিকা থেকে এলোমেলোভাবে জোড়া লাগানো হয়, আর প্রতিটি ইমেইল উদাহরণের জন্য সংরক্ষিত ডোমেইনে থাকে। সাইন-আপ ছাড়াই ব্যবহার করা যায়।', en: 'Safe to share. Emails use the reserved example.com domains and phone numbers use the 555-01xx range set aside for fiction, so nothing reaches a real person. No sign-up needed.' })}</p>
         <h3 style={infoTitleStyle}>{t({ bn: 'সচরাচর জিজ্ঞাসা', en: 'Frequently asked questions' })}</h3>
         <details>
           <summary style={faqSummaryStyle}>{t({ bn: 'নাম আর ইমেইল কি আসল?', en: 'Are the names and emails real?' })}</summary>

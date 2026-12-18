@@ -1,8 +1,9 @@
 // Eduvelto — Income Tax Rebate Calculator (generated tool, tools-generator batch 07, 3 Dec 2026).
 //
-// Assessment year 2025-26 (Income Tax Act 2023): the rebate is the
-// lowest of 3% of taxable income, 15% of the eligible investment and
-// ৳10,00,000. Only eligible investments count — sanchayapatra, life
+// Assessment year 2026-27 (Income Tax Act 2023 s.78, as amended by
+// Finance Act 2026 s.61, gazette 30 June 2026): the rebate is the
+// lowest of 3% of taxable income, 10% of the eligible investment and
+// ৳7,50,000. Only eligible investments count — sanchayapatra, life
 // insurance premium, DPS and approved shares or funds, within their
 // own limits.
 import type { GeneratedToolSpec } from './types';
@@ -34,12 +35,12 @@ export const incomeTaxRebateCalculatorSpec: GeneratedToolSpec = {
   relatedSlugs: ['income-tax-calculator', 'salary-net-pay-calculator', 'zakat-calculator'],
   icon: 'taxDoc',
   keywords: [
-    'income tax rebate calculator Bangladesh', 'investment rebate NBR', 'tax rebate 2025-26',
+    'income tax rebate calculator Bangladesh', 'investment rebate NBR', 'tax rebate 2026-27',
     'আয়কর রেয়াত ক্যালকুলেটর', 'বিনিয়োগ রেয়াত',
   ],
   sourceNote: {
-    bn: 'উৎস: জাতীয় রাজস্ব বোর্ড (NBR) — আয়কর আইন ২০২৩, ধারা ৭৮; অর্থ অধ্যাদেশ ২০২৫ (করবর্ষ ২০২৫-২৬): রেয়াত হলো করযোগ্য আয়ের ৩%, বিনিয়োগের ১৫% ও ১০ লাখ টাকার মধ্যে সর্বনিম্ন (নভেম্বর ২০২৬)।',
-    en: 'Source: National Board of Revenue (NBR) — Income Tax Act 2023, section 78; Finance Ordinance 2025 (assessment year 2025-26): the rebate is the lowest of 3% of taxable income, 15% of investment and ৳10,00,000 (November 2026).',
+    bn: 'উৎস: জাতীয় রাজস্ব বোর্ড (NBR) — আয়কর আইন ২০২৩, ধারা ৭৮; অর্থ আইন ২০২৬, ধারা ৬১ (গেজেট ৩০ জুন ২০২৬, করবর্ষ ২০২৬-২৭): রেয়াত হলো করযোগ্য আয়ের ৩%, বিনিয়োগের ১০% ও ৭.৫ লাখ টাকার মধ্যে সর্বনিম্ন (১৮ ডিসেম্বর ২০২৬-এ যাচাই)।',
+    en: 'Source: National Board of Revenue (NBR) — Income Tax Act 2023, section 78; Finance Act 2026, section 61 (gazette 30 June 2026, assessment year 2026-27): the rebate is the lowest of 3% of taxable income, 10% of investment and ৳7,50,000 (verified 18 Dec 2026).',
   },
   fields: [
     {
@@ -61,7 +62,7 @@ export const incomeTaxRebateCalculatorSpec: GeneratedToolSpec = {
       defaultValue: 200000,
     },
   ],
-  example: { inputs: { taxableIncome: 1000000, investment: 200000 }, headline: '৳30,000' },
+  example: { inputs: { taxableIncome: 1000000, investment: 200000 }, headline: '৳20,000' },
   compute: (inputs) => {
     const income = num(inputs.taxableIncome);
     const investment = num(inputs.investment);
@@ -84,8 +85,8 @@ export const incomeTaxRebateCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const byIncome = (income * 3) / 100;
-    const byInvestment = (investment * 15) / 100;
-    const rebate = Math.min(byIncome, byInvestment, 1000000);
+    const byInvestment = (investment * 10) / 100;
+    const rebate = Math.min(byIncome, byInvestment, 750000);
     return {
       ok: true,
       headline: `৳${fmt(rebate)}`,
@@ -93,13 +94,13 @@ export const incomeTaxRebateCalculatorSpec: GeneratedToolSpec = {
       tiles: [
         { label: { bn: 'আয়কর রেয়াত', en: 'Income tax rebate' }, value: `৳${fmt(rebate)}` },
         { label: { bn: 'আয়ের ৩%', en: '3% of income' }, value: `৳${fmt(byIncome)}` },
-        { label: { bn: 'বিনিয়োগের ১৫%', en: '15% of investment' }, value: `৳${fmt(byInvestment)}` },
+        { label: { bn: 'বিনিয়োগের ১০%', en: '10% of investment' }, value: `৳${fmt(byInvestment)}` },
       ],
       note: {
-        bn: 'কেবল অনুমোদিত বিনিয়োগ (সঞ্চয়পত্র, জীবন বীমা, ডিপিএস, অনুমোদিত শেয়ার বা ফান্ড) রেয়াতের আওতায় আসে, প্রতিটির নিজস্ব সীমা আছে। করবর্ষ ২০২৫-২৬-এর নিয়ম ধরা হয়েছে; রিটার্ন দেওয়ার আগে NBR-এর চলতি নির্দেশনা দেখে নিন।',
-        en: 'Only eligible investments (sanchayapatra, life insurance, DPS, approved shares or funds) count for the rebate, each within its own limit. The assessment year 2025-26 rule is used; check the current NBR guidance before filing.',
+        bn: 'কেবল অনুমোদিত বিনিয়োগ (সঞ্চয়পত্র, জীবন বীমা, ডিপিএস, অনুমোদিত শেয়ার বা ফান্ড) রেয়াতের আওতায় আসে, প্রতিটির নিজস্ব সীমা আছে। করবর্ষ ২০২৬-২৭-এর নিয়ম ধরা হয়েছে; রিটার্ন দেওয়ার আগে NBR-এর চলতি নির্দেশনা দেখে নিন।',
+        en: 'Only eligible investments (sanchayapatra, life insurance, DPS, approved shares or funds) count for the rebate, each within its own limit. The assessment year 2026-27 rule is used; check the current NBR guidance before filing.',
       },
-      copyText: `Income tax rebate: lowest of 3% of income (≈৳${fmt(byIncome)}), 15% of investment (≈৳${fmt(byInvestment)}) and ৳1,000,000 ≈ ৳${fmt(rebate)}.`,
+      copyText: `Income tax rebate: lowest of 3% of income (≈৳${fmt(byIncome)}), 10% of investment (≈৳${fmt(byInvestment)}) and ৳750,000 ≈ ৳${fmt(rebate)}.`,
     };
   },
 };
