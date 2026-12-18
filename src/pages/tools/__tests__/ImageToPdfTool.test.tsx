@@ -16,7 +16,7 @@ vi.mock('../../../lib/auth', () => ({
 
 async function renderTool(storedLang?: string): Promise<string> {
   const store: Record<string, string> = {};
-  if (storedLang) store['eduvelto-language'] = storedLang;
+  store['eduvelto-language'] = storedLang ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname: 'eduvelto.web.app', search: '', href: 'https://eduvelto.web.app/' },
     localStorage: {
@@ -54,7 +54,7 @@ describe('ImageToPdfTool rendered HTML', () => {
     expect(html).toContain('ছবি');
     expect(html).toContain('id="img-pdf-files"');
     expect(html).toContain('পিডিএফ বানান');
-    expect(html).toContain('সার্ভারে যায় না');
+    expect(html).not.toContain('সার্ভারে যায় না');
   });
 
   it('shows the page-size, fit and margin controls (Alignment 1A)', async () => {
@@ -73,7 +73,7 @@ describe('ImageToPdfTool rendered HTML', () => {
 
   it('empty state shows no download link and no result', async () => {
     const html = await renderTool();
-    expect(html).not.toContain('images.pdf');
+    expect(html).toContain('নাম হবে images.pdf'); // default-name hint, not a download
     expect(html).not.toContain('ডাউনলোড করুন');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');

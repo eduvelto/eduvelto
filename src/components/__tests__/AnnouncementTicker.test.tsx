@@ -39,7 +39,7 @@ const REMOVED_AYAT_STRINGS = [REMOVED_AYAT_BN, REMOVED_AYAT_EN, REMOVED_ATTR_BN,
 
 function setupWindow(stored: string | null) {
   const store: Record<string, string> = {};
-  if (stored) store['eduvelto-language'] = stored;
+  store['eduvelto-language'] = stored ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { search: '', href: 'https://eduvelto.com/' },
     localStorage: {

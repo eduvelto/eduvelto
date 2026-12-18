@@ -60,8 +60,8 @@ import '../components/dictionary/dictionary-redesign.css';
 
 const INDEX = SEARCH_INDEX as unknown as readonly SearchIndexEntry[];
 
-/** The 17 sidebar categories (brief §5). `soon` = no real content
- *  yet — links to the honest status page, never an empty list. */
+/** The live/starter sidebar categories. Unbuilt dictionaries are
+ *  not listed (AdSense fix, 1 Dec 2026) — no coming-soon chips. */
 const CATEGORIES: { to: string; bn: string; en: string; icon: string; status: 'live' | 'starter' }[] = [
   { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla', icon: '🔤', status: 'live' },
   { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English', icon: '🌐', status: 'live' },

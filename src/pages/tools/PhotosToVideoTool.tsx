@@ -148,6 +148,7 @@ export function PhotosToVideoTool() {
       }
       if (recorder.state !== 'inactive') recorder.stop();
       await stopped;
+      stream.getTracks().forEach((tr) => tr.stop());
       const blob = new Blob(chunks, { type: mime });
       if (blob.size === 0) throw new Error('Recording produced no video data');
       setResult({ bytes: blob.size, mime, duration: total });

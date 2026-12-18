@@ -48,7 +48,8 @@ function hbCss(): string {
 .hb-bg-blue { background: #2563eb; color: #fff; } .hb-bg-red { background: #dc2626; color: #fff; } .hb-bg-green { background: #16a34a; color: #fff; } .hb-bg-dark { background: #1e293b; color: #fff; }
 .hb-arena h2 { font-size: 28px; margin: 0 0 10px; } .hb-arena p { font-size: 15px; opacity: 0.9; max-width: 400px; line-height: 1.5; margin: 0; }
 .hb-btn { background: #facc15; color: #0f172a; border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 15px; }
-.hb-num-input { font-size: 28px; text-align: center; padding: 8px; width: 220px; border-radius: 8px; border: none; margin-top: 12px; font-weight: 700; outline: none; }
+.hb-num-input { font-size: 28px; text-align: center; padding: 8px; width: 220px; border-radius: 8px; border: none; margin-top: 12px; font-weight: 700; }
+.hb-num-input:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
 .hb-target { position: absolute; width: 52px; height: 52px; background: radial-gradient(circle, #fff 20%, #ef4444 25%, #ef4444 50%, #fff 55%, #ef4444 60%); border-radius: 50%; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 .hb-chimp-grid { display: grid; grid-template-columns: repeat(5, 52px); gap: 8px; }
 .hb-chimp-cell { width: 52px; height: 52px; border: 2px solid rgba(255,255,255,0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; cursor: pointer; box-sizing: border-box; }

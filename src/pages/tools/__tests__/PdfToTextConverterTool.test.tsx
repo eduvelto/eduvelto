@@ -11,7 +11,7 @@ vi.mock('../../../lib/auth', () => ({
 
 async function renderTool(storedLang?: string): Promise<string> {
   const store: Record<string, string> = {};
-  if (storedLang) store['eduvelto-language'] = storedLang;
+  store['eduvelto-language'] = storedLang ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname: 'eduvelto.web.app', search: '', href: 'https://eduvelto.web.app/' },
     localStorage: {

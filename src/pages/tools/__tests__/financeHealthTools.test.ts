@@ -95,6 +95,7 @@ describe('calculateWorkingDays', () => {
       totalDays: 7,
       weekendDays: 2,
       holidayDays: 0,
+      invalidHolidays: [],
     });
   });
   it('same week, Sat–Sun weekend -> 5 working, 2 weekend', () => {
@@ -103,6 +104,7 @@ describe('calculateWorkingDays', () => {
       totalDays: 7,
       weekendDays: 2,
       holidayDays: 0,
+      invalidHolidays: [],
     });
   });
   it('a weekday holiday is counted, not a working day', () => {
@@ -111,6 +113,7 @@ describe('calculateWorkingDays', () => {
       totalDays: 7,
       weekendDays: 2,
       holidayDays: 1,
+      invalidHolidays: [],
     });
   });
   it('a holiday falling on a weekend stays a weekend day', () => {

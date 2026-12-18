@@ -16,7 +16,17 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { Route, Routes } from 'react-router-dom';
 import ToolsDetailPage from '../ToolsDetailPage';
-import { TOOL_GUIDE_SECTIONS } from '../../lib/toolsGuides';
+import { TOOL_GUIDE_SECTIONS, toolGuideBySlug, toolGuideSectionsBySlug } from '../../lib/toolsGuides';
+import { toolMetaFull } from '../../lib/toolsMetaDetails';
+import { registerToolContent } from '../../lib/toolContentRegistry';
+import { TOOL_CATEGORY_HUB_SLUGS } from '../../lib/toolCategoryHubSlugs';
+
+// Phase 3.1 split: guide prose idle-loads on the client and is
+// registered synchronously only by entry-server for prerender.
+// renderToString here must register the same way, or the guide /
+// FAQ / related sections never appear in the test HTML (batch4 QA
+// — this suite rotted when the split landed).
+registerToolContent({ toolMetaFull, toolGuideBySlug, toolGuideSectionsBySlug });
 
 const mockLangState = vi.hoisted(() => ({ lang: 'bn' as 'bn' | 'en' }));
 
@@ -111,8 +121,29 @@ describe('ToolsDetailPage guide rendering', () => {
     // Tool-SEO program (27 Nov 2026): relatedToolsFor(meta, 5).
     mockLangState.lang = 'bn';
     const html = renderTool('/bn/tools/bmi-calculator');
-    const links = html.match(/href="\/bn\/tools\/[a-z0-9-]+"/g) ?? [];
+    // Related-tool cards only: the breadcrumb also links the
+    // category hub (/bn/tools/health-calculators), which is not a
+    // related tool.
+    const links = (html.match(/href="\/bn\/tools\/[a-z0-9-]+"/g) ?? []).filter(
+      (href) => !TOOL_CATEGORY_HUB_SLUGS.some((hub) => href === `href="/bn/tools/${hub}"`),
+    );
     expect(links.length).toBe(5);
     expect(new Set(links).size).toBe(5);
+  });
+
+  it('unknown slug renders the soft-404 branch with a link back to all tools', () => {
+    mockLangState.lang = 'bn';
+    const html = renderTool('/bn/tools/no-such-tool-xyz');
+    expect(html).toContain('পাতা পাওয়া যায়নি');
+    expect(html).toContain('এই ঠিকানায় কোনো টুল নেই।');
+    expect(html).toContain('href="/bn/tools"');
+  });
+
+  it('unknown slug in English renders the English 404 branch', () => {
+    mockLangState.lang = 'en';
+    const html = renderTool('/en/tools/no-such-tool-xyz');
+    expect(html).toContain('Page not found');
+    expect(html).toContain('There is no tool at this address.');
+    expect(html).toContain('href="/en/tools"');
   });
 });

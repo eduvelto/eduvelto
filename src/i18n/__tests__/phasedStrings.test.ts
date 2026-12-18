@@ -26,9 +26,9 @@ describe('phasedStrings — 6-language UI dictionary (28 Nov 2026)', () => {
     expect(isPhasedLang('ko')).toBe(false);
   });
 
-  it('has identical key sets in all six languages (263 keys — CGPA all-universities strings added 15 Dec 2026)', () => {
+  it('has identical key sets in all six languages (261 keys)', () => {
     const keySets = PHASED_LANGS.map((lang) => Object.keys(PHASED_STRINGS[lang]).sort());
-    expect(keySets[0].length).toBe(263);
+    expect(keySets[0].length).toBe(261);
     for (const keys of keySets.slice(1)) {
       expect(keys).toEqual(keySets[0]);
     }

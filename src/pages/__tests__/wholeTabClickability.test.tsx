@@ -166,7 +166,7 @@ describe('Whole-tab clickability (1 Dec 2026)', () => {
   it('DashboardBookCard: the whole card is one link to the book', async () => {
     const { DashboardBookCard } = await import('../../components/DashboardBookCard');
     const html = await renderWithProviders('bn', React.createElement(DashboardBookCard, { book: BOOK }));
-    expectWholeCardLink(html, '/library/b1');
+    expectWholeCardLink(html, '/bn/library/b1');
     expect(html).toContain('গণিত — ষষ্ঠ শ্রেণি');
   });
 
@@ -176,7 +176,7 @@ describe('Whole-tab clickability (1 Dec 2026)', () => {
       'bn',
       React.createElement(BooksTab, { data: baseData({ books: [BOOK], bookTotal: 1 }) }),
     );
-    expectWholeCardLink(html, '/library/b1');
+    expectWholeCardLink(html, '/bn/library/b1');
   });
 
   it('SubjectsTab: each subject card is one link to the subject', async () => {
@@ -185,7 +185,7 @@ describe('Whole-tab clickability (1 Dec 2026)', () => {
       'bn',
       React.createElement(SubjectsTab, { data: baseData({ subjects: ['গণিত'], books: [BOOK] }) }),
     );
-    expectWholeCardLink(html, '/class/class-6-8/subjects/%E0%A6%97%E0%A6%A3%E0%A6%BF%E0%A6%A4');
+    expectWholeCardLink(html, '/bn/class/class-6-8/subjects/%E0%A6%97%E0%A6%A3%E0%A6%BF%E0%A6%A4');
   });
 
   it('TestsTab: each quiz card is one link to the quiz', async () => {

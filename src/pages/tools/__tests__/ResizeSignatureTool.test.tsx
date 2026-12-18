@@ -8,7 +8,7 @@ vi.mock('../../../lib/auth', () => ({
 
 async function renderTool(storedLang?: string): Promise<string> {
   const store: Record<string, string> = {};
-  if (storedLang) store['eduvelto-language'] = storedLang;
+  store['eduvelto-language'] = storedLang ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname: 'eduvelto.web.app', search: '', href: 'https://eduvelto.web.app/' },
     localStorage: { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; } },
@@ -36,7 +36,7 @@ describe('ResizeSignatureTool rendered HTML', () => {
     expect(html).toContain('স্বাক্ষরের ছবি');
     expect(html).toContain('প্রিসেট');
     expect(html).toContain('নিজের মাপ (মিমি) দিন');
-    expect(html).toContain('অনুপাত ঠিক রাখুন (ফিট)');
+    expect(html).toContain('অনুপাত ঠিক রেখে ঠিক মাপে (প্যাডিংসহ)');
     expect(html).toContain('আকার বদলান');
     expect(html).toContain('id="sig-file"');
     expect(html).toContain('টেলিটক স্বাক্ষর (৩০০×৮০)');
@@ -53,7 +53,7 @@ describe('ResizeSignatureTool rendered HTML', () => {
     expect(html).toContain('Resize Signature');
     expect(html).toContain('Signature image');
     expect(html).toContain('Preset');
-    expect(html).toContain('Keep aspect ratio (fit)');
+    expect(html).toContain('Keep aspect, exact size (padded)');
     expect(html).not.toContain('স্বাক্ষরের আকার বদলান');
   });
 });

@@ -25,10 +25,10 @@ const PRODUCTION_HOST = 'eduvelto.web.app';
 async function renderSlot(
   hostname: string,
   placement: AdPlacement,
-  opts: { stored?: string | null; matchMediaMatches?: boolean } = {},
+  opts: { stored?: string | null; matchMediaMatches?: boolean; onUnfilled?: () => void } = {},
 ): Promise<string> {
   const store: Record<string, string> = {};
-  if (opts.stored) store['eduvelto-language'] = opts.stored;
+  store['eduvelto-language'] = opts.stored ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname, search: '', href: `https://${hostname}/` },
     localStorage: {
@@ -63,7 +63,7 @@ async function renderSlot(
   const { LanguageProvider } = ctxMod;
   try {
     return renderToString(
-      React.createElement(LanguageProvider, null, React.createElement(AdSlot, { placement })),
+      React.createElement(LanguageProvider, null, React.createElement(AdSlot, { placement, onUnfilled: opts.onUnfilled })),
     );
   } finally {
     delete (globalThis as unknown as { window?: unknown }).window;
@@ -182,24 +182,9 @@ describe('AdSlot rendered HTML', () => {
     // is unchanged. The live collapse → callback → nav-drop behaviour
     // is verified by the Playwright probe (local preview: real AdSense
     // answers unfilled; live after deploy).
-    (globalThis as unknown as { window: unknown }).window = {
-      location: { hostname: PREVIEW_HOST },
-    };
-    vi.resetModules();
-    const mod = await import('../AdSlot');
-    const AdSlot = mod.default;
-    try {
-      const html = renderToString(
-        React.createElement(AdSlot, {
-          placement: 'bottom-banner' as AdPlacement,
-          onUnfilled: () => {},
-        }),
-      );
-      expect(html).toContain('data-ad-placement="bottom-banner"');
-      expect(html).toContain('বিজ্ঞাপনের স্থান');
-    } finally {
-      delete (globalThis as unknown as { window?: unknown }).window;
-    }
+    const html = await renderSlot(PREVIEW_HOST, 'bottom-banner', { onUnfilled: () => {} });
+    expect(html).toContain('data-ad-placement="bottom-banner"');
+    expect(html).toContain('বিজ্ঞাপনের স্থান');
   });
 });
 

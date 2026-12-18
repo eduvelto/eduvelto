@@ -266,11 +266,19 @@ export default function PracticeDraftsPage({ bank }: { bank: 'job' | 'admission'
                       fontWeight: revealed && (isCorrect || isPicked) ? 700 : 400,
                     };
                     return (
-                      <li key={o.letter} style={style} onClick={() => !revealed && setAnswered((prev) => ({ ...prev, [q.id]: o.letter }))}>
-                        <strong>{o.letter}. </strong>
-                        {o.text}
-                        {revealed && isCorrect ? ` — ${t({ bn: 'সঠিক উত্তর', en: 'Correct answer' })}` : ''}
-                        {revealed && isPicked && !isCorrect ? ` — ${t({ bn: 'ভুল উত্তর', en: 'Wrong answer' })}` : ''}
+                      <li key={o.letter} style={{ margin: '4px 0' }}>
+                        <button
+                          type="button"
+                          style={{ ...style, margin: 0, width: '100%', textAlign: 'left', font: 'inherit', color: 'inherit', opacity: 1 }}
+                          disabled={revealed}
+                          aria-pressed={isPicked}
+                          onClick={() => setAnswered((prev) => ({ ...prev, [q.id]: o.letter }))}
+                        >
+                          <strong>{o.letter}. </strong>
+                          {o.text}
+                          {revealed && isCorrect ? ` — ${t({ bn: 'সঠিক উত্তর', en: 'Correct answer' })}` : ''}
+                          {revealed && isPicked && !isCorrect ? ` — ${t({ bn: 'ভুল উত্তর', en: 'Wrong answer' })}` : ''}
+                        </button>
                       </li>
                     );
                   })}

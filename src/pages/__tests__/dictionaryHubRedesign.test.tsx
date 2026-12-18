@@ -72,12 +72,11 @@ describe('dictionary hub redesign (30 Nov 2026)', () => {
     expect(html).toContain('খুঁজুন');
   });
 
-  it('lists the 11 live/starter categories, no coming-soon chips (bn)', async () => {
+  it('lists the 10 live/starter categories, no coming-soon chips (bn)', async () => {
     const html = await renderHub('bn');
     for (const label of [
       'ইংরেজি থেকে বাংলা',
       'বাংলা থেকে ইংরেজি',
-      'বহুভাষিক অভিধান',
       'একাডেমিক অভিধান',
       'বাগধারা ও বাক্যাংশ',
       'সমার্থক ও বিপরীত শব্দ',

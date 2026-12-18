@@ -116,6 +116,10 @@
   padding: 10px 14px;
   font-family: inherit;
 }
+.ev-dict-hero-search:focus-within {
+  outline: 3px solid var(--amber, #d9a441);
+  outline-offset: 2px;
+}
 .ev-dict-hero-search input::placeholder {
   color: #57616a;
 }

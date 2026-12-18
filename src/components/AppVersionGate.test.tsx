@@ -40,7 +40,7 @@ type GateMod = typeof import('./AppVersionGate');
 
 function setupWindow(stored?: string | null) {
   const store: Record<string, string> = {};
-  if (stored) store['eduvelto-language'] = stored;
+  store['eduvelto-language'] = stored ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { search: '', href: 'https://eduvelto.com/' },
     localStorage: {
@@ -105,7 +105,7 @@ describe('AppVersionBlockedScreen', () => {
     expect(html).toContain('এই পুরোনো ভার্সনটি আর ব্যবহার করা যাবে না');
     expect(html).toContain('নতুন চ্যাপ্টার ও পরীক্ষা যোগ হয়েছে।');
     expect(html).toContain('নতুন ভার্সন ডাউনলোড করুন');
-    expect(html).toContain('href="/install"');
+    expect(html).toContain('href="/bn/install"');
     expect(html).toContain('0.2.0');
   });
 
@@ -125,7 +125,7 @@ describe('AppVersionBlockedScreen', () => {
       React.createElement(m.AppVersionBlockedScreen, { config: null }),
     );
     expect(html).toContain('নতুন ভার্সন এসেছে');
-    expect(html).toContain('href="/install"');
+    expect(html).toContain('href="/bn/install"');
   });
 
   it('uses a plain <a> for an absolute download URL', async () => {
@@ -148,10 +148,11 @@ describe('AppVersionBlockedScreen', () => {
         <AppVersionBlockedScreen config={forcedConfig} />
       </MemoryRouter>,
     );
-    expect(html).toContain('ডাউনলোড লিঙ্ক এখনো দেওয়া হয়নি');
-    expect(html).toContain('আপনি Eduvelto Android অ্যাপ ব্যবহার করছেন');
-    expect(html).not.toContain('নতুন ভার্সন ডাউনলোড করুন');
-    expect(html).not.toContain('href="/install"');
+    expect(html).toContain('The download link for the new version has not been shared yet');
+    expect(html).toContain('You are using the Eduvelto Android app.');
+    expect(html).not.toContain('Download the new version');
+    expect(html).not.toContain('href="/bn/install"');
+    expect(html).not.toContain('href="/en/install"');
     expect(html).toContain('href="/login"');
   });
 
@@ -164,7 +165,7 @@ describe('AppVersionBlockedScreen', () => {
         />
       </MemoryRouter>,
     );
-    expect(html).toContain('নতুন ভার্সন ডাউনলোড করুন');
+    expect(html).toContain('Download the new version');
     expect(html).toContain('href="https://example.com/app"');
   });
 });
@@ -176,7 +177,7 @@ describe('AppVersionUpdateBar', () => {
     );
     expect(html).toContain('নতুন ভার্সন এসেছে');
     expect(html).toContain('0.2.0');
-    expect(html).toContain('href="/install"');
+    expect(html).toContain('href="/bn/install"');
   });
 
   it('shows the English update bar when English is selected', async () => {

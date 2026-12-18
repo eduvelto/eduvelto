@@ -17,7 +17,7 @@ vi.mock('../../../lib/auth', () => ({
 
 async function renderTool(storedLang?: string): Promise<string> {
   const store: Record<string, string> = {};
-  if (storedLang) store['eduvelto-language'] = storedLang;
+  store['eduvelto-language'] = storedLang ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { hostname: 'eduvelto.web.app', search: '', href: 'https://eduvelto.web.app/' },
     localStorage: {
@@ -62,7 +62,7 @@ describe('PdfPageResizerTool rendered HTML', () => {
     expect(html).toContain('নতুন পাতার আকার');
     expect(html).toContain('ফাইল সরান');
     expect(html).toContain('আকার বদলান');
-    expect(html).toContain('আপনার ফাইল এই ব্রাউজার ট্যাবেই থাকে');
+    expect(html).not.toContain('ব্রাউজার ট্যাবেই থাকে');
     // Below-the-fold sections live in toolsMeta + the shared shell
     // now, not in this component (6 Dec 2026 redesign).
     expect(html).not.toContain('কীভাবে করবেন');
@@ -88,7 +88,7 @@ describe('PdfPageResizerTool rendered HTML', () => {
     expect(html).toContain('New page size');
     expect(html).toContain('Remove files');
     expect(html).toContain('Resize the pages');
-    expect(html).toContain('Your files stay in this browser tab');
+    expect(html).not.toContain('stay in this browser');
     expect(html).not.toContain('সব পাতা A4, Letter, A3, A5, Legal');
   });
 });

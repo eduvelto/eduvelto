@@ -155,7 +155,7 @@ export default function AdmissionsMap() {
                     setSelectedId(marker.id);
                   }
                 }}
-                style={{ cursor: 'pointer', outline: 'none' }}
+                className="ev-map-marker" style={{ cursor: 'pointer' }}
               >
                 <circle cx={pos.x} cy={pos.y} r={20} fill="transparent" />
                 <circle

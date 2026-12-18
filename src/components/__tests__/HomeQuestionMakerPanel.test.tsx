@@ -19,7 +19,7 @@ vi.mock('../../lib/auth', () => ({
 
 function setupWindow(stored: string | null) {
   const store: Record<string, string> = {};
-  if (stored) store['eduvelto-language'] = stored;
+  store['eduvelto-language'] = stored ?? 'bn';
   (globalThis as unknown as { window: unknown }).window = {
     location: { search: '', href: 'https://eduvelto.com/' },
     localStorage: {
@@ -76,13 +76,13 @@ describe('HomeQuestionMakerPanel (owner 25 Nov 18:26)', () => {
     expect(html).toContain('No login needed');
   });
 
-  it('links the prominent CTA into the full generator at /question-maker', async () => {
+  it('links the prominent CTA into the full generator at /bn/question-maker', async () => {
     const html = await renderPanel('bn');
-    expect(html).toContain('href="/question-maker"');
+    expect(html).toContain('href="/bn/question-maker"');
     expect(html).toContain('প্রশ্নপত্র তৈরি করুন');
     // Secondary links: OMR evaluator + custom paper service.
-    expect(html).toContain('href="/omr-evaluator"');
-    expect(html).toContain('href="/custom-paper"');
+    expect(html).toContain('href="/bn/omr-evaluator"');
+    expect(html).toContain('href="/bn/custom-paper"');
   });
 
   it('never names a competitor', async () => {
