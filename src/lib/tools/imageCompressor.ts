@@ -66,6 +66,12 @@ export interface ImageCompressionResult {
  *  target can always be typed instead. */
 export const IMAGE_TARGET_PRESETS_KB = [20, 50, 100, 200] as const;
 
+/** Largest single input the tool accepts, in MB (per file in a batch). */
+export const IMAGE_COMPRESS_MAX_MB = 10;
+
+/** Most images one batch run accepts. */
+export const IMAGE_COMPRESS_MAX_BATCH = 20;
+
 /** Lowest encode quality target mode will use. Below ~0.3 a JPEG
  *  turns visibly blocky, so a tighter target downscales the image
  *  further instead of destroying quality at a large size. */
@@ -490,4 +496,119 @@ export async function compressImage(
     qualityUsed: winner.quality,
     outputType: winner.blob.type || outputType,
   };
+}
+
+/**
+ * Output name for one compressed image, from the ACTUAL delivered
+ * type: the original is sometimes delivered untouched (e.g. PNG
+ * bytes), and naming it .jpg from the format selector would be
+ * wrong. Pure: ('photo.PNG', 'image/jpeg') -> 'photo-compressed.jpg'.
+ */
+export function compressedOutputName(inputName: string, outputType: string): string {
+  const ext =
+    outputType === 'image/png'
+      ? 'png'
+      : outputType === 'image/webp'
+        ? 'webp'
+        : outputType === 'image/jpeg'
+          ? 'jpg'
+          : (inputName.split('.').pop() ?? 'jpg').toLowerCase();
+  const base = inputName.split(/[\\/]/).pop() ?? inputName;
+  const stem = base.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_').trim() || 'image';
+  return `${stem}-compressed.${ext}`;
+}
+
+/**
+ * De-duplicate output names so two inputs like "photo.png" and
+ * "photo.webp" compressed to JPG do not overwrite each other in the
+ * ZIP: photo-compressed.jpg, photo-compressed-2.jpg, … Pure.
+ */
+export function dedupeOutputNames(names: string[]): string[] {
+  const seen = new Map<string, number>();
+  return names.map((name) => {
+    const count = (seen.get(name.toLowerCase()) ?? 0) + 1;
+    seen.set(name.toLowerCase(), count);
+    if (count === 1) return name;
+    const dot = name.lastIndexOf('.');
+    return dot > 0 ? `${name.slice(0, dot)}-${count}${name.slice(dot)}` : `${name}-${count}`;
+  });
+}
+
+/** HEIC/HEIF inputs cannot be decoded here — the UI points those
+ *  users at the dedicated HEIC tools instead of a generic failure. */
+export function isHeicImageFile(file: Blob & { name?: string }): boolean {
+  if (file.type === 'image/heic' || file.type === 'image/heif') return true;
+  return /\.(heic|heif)$/i.test(file.name ?? '');
+}
+
+export interface BatchCompressItem {
+  inputName: string;
+  /** De-duplicated output name; empty when the file failed. */
+  outputName: string;
+  ok: boolean;
+  result?: ImageCompressionResult;
+  /** Per-file failure kind when ok is false. */
+  error?: 'heic' | 'not-image' | 'too-big' | 'failed';
+}
+
+/**
+ * Compress several images one by one with the SAME options — in
+ * target mode the exact-KB target applies to each file separately,
+ * so every delivered image is checked against the target on its own.
+ * A bad file never kills the batch: it comes back as an honest
+ * per-file error while the rest still compress.
+ * onProgress(done, total) fires after each file.
+ */
+export async function compressImageBatch(
+  files: (Blob & { name?: string })[],
+  options: ImageCompressionOptions = {},
+  deps: ImageDomDeps = {},
+  onProgress?: (done: number, total: number) => void,
+): Promise<BatchCompressItem[]> {
+  const items: BatchCompressItem[] = [];
+  for (let i = 0; i < files.length; i += 1) {
+    const file = files[i];
+    const inputName = file.name ?? 'image';
+    if (isHeicImageFile(file)) {
+      items.push({ inputName, outputName: '', ok: false, error: 'heic' });
+    } else if (file.size > IMAGE_COMPRESS_MAX_MB * 1024 * 1024) {
+      items.push({ inputName, outputName: '', ok: false, error: 'too-big' });
+    } else {
+      try {
+        assertImageFile(file);
+        const result = await compressImage(file, options, deps);
+        items.push({
+          inputName,
+          outputName: compressedOutputName(inputName, result.outputType),
+          ok: true,
+          result,
+        });
+      } catch (err) {
+        const notImage =
+          err instanceof Error && /Expected an image file|empty or missing/.test(err.message);
+        items.push({ inputName, outputName: '', ok: false, error: notImage ? 'not-image' : 'failed' });
+      }
+    }
+    onProgress?.(i + 1, files.length);
+  }
+  // De-duplicate the successful names (failed rows keep '').
+  const okNames = dedupeOutputNames(items.filter((item) => item.ok).map((item) => item.outputName));
+  let next = 0;
+  for (const item of items) {
+    if (item.ok) {
+      item.outputName = okNames[next];
+      next += 1;
+    }
+  }
+  return items;
+}
+
+/** ZIP of the successful batch results (jszip loaded lazily). */
+export async function buildCompressedZip(items: BatchCompressItem[]): Promise<Blob> {
+  const ok = items.filter((item) => item.ok && item.result);
+  if (ok.length === 0) throw new Error('No compressed images to zip');
+  const { default: JSZip } = await import('jszip');
+  const zip = new JSZip();
+  for (const item of ok) zip.file(item.outputName, item.result!.blob);
+  return zip.generateAsync({ type: 'blob' });
 }

@@ -53,7 +53,9 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('ImageCompressorTool rendered HTML', () => {
   it('renders the form in Bangla with target KB + format only (P2-1 option cut)', async () => {
-    const html = await renderTool();
+    // Explicit 'bn': English is the default for new visitors since
+    // 17 Dec 2026, so an unstored render is English now.
+    const html = await renderTool('bn');
     expect(html).toContain('ছবি ছোট করুন');
     expect(html).toContain('ছবির ফাইল');
     expect(html).toContain('id="img-compress-file"');
@@ -82,12 +84,17 @@ describe('ImageCompressorTool rendered HTML', () => {
     // Drag/drop + paste hint and clear/reset (16 Dec 2026):
     expect(html).toContain('টেনে এনে ছাড়তে বা পেস্টও');
     expect(html).toContain('মুছে আবার শুরু করুন');
+    // Batch (18 Dec 2026): multiple files, target per image, ZIP:
+    expect(html).toContain('multiple');
+    expect(html).toContain('এক বা একাধিক ছবি');
+    expect(html).toContain('একই লক্ষ্য প্রতিটি ছবির জন্য আলাদাভাবে');
+    expect(html).toContain('সর্বোচ্চ ২০টি ছবি');
     // The banned privacy line must never appear:
     expect(html).not.toContain('সব কাজ ব্রাউজারেই হয়, ফাইল আপলোড হয় না');
   });
 
   it('empty state shows no download link, preview or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('compressed.jpg');
     expect(html).not.toContain('ডাউনলোড করুন');
     expect(html).not.toContain('role="status"');
@@ -112,6 +119,9 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('200 KB');
     expect(html).toContain('drag &amp; drop');
     expect(html).toContain('Clear / reset');
+    expect(html).toContain('multiple');
+    expect(html).toContain('one or more images');
+    expect(html).toContain('same target applies to each one separately');
   });
 });
 
