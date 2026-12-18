@@ -383,6 +383,7 @@ export async function applyEditorItemsToPdf(
         }
         if (!regularFont) regularFont = await doc.embedFont(StandardFonts.Helvetica);
         if (!boldFont) boldFont = await doc.embedFont(StandardFonts.HelveticaBold);
+        const textFont = item.bold ? boldFont : regularFont;
         // Multi-line text draws line by line (a raw '\n' used to
         // become a literal '?' in the PDF), tabs become spaces, and
         // replaced characters count per code point (an emoji is one
@@ -400,7 +401,7 @@ export async function applyEditorItemsToPdf(
             x: item.x,
             y: item.y - lineIndex * size * 1.2,
             size,
-            font: item.bold ? boldFont : regularFont,
+            font: textFont,
             color: rgb(c.r, c.g, c.b),
           });
         });
