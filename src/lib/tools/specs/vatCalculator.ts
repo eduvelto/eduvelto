@@ -40,8 +40,8 @@ export const vatCalculatorSpec: GeneratedToolSpec = {
     'ভ্যাট ক্যালকুলেটর', 'ভ্যাট হিসাব', 'মূসক হিসাব',
   ],
   sourceNote: {
-    bn: 'বাংলাদেশে ভ্যাটের সাধারণ হার ১৫% — মূল্য সংযোজন কর ও সম্পূরক শুল্ক আইন, ২০১২ (এনবিআর); কিছু পণ্য ও সেবায় হ্রাসকৃত হার প্রযোজ্য।',
-    en: 'The standard VAT rate in Bangladesh is 15% under the VAT and Supplementary Duty Act, 2012 (NBR); reduced rates apply to some goods and services.',
+    bn: 'বাংলাদেশে ভ্যাটের সাধারণ হার ১৫% — মূল্য সংযোজন কর ও সম্পূরক শুল্ক আইন, ২০১২, ধারা ১৫(৩) (এনবিআর; ১৮ ডিসেম্বর ২০২৬-এ যাচাই); কিছু পণ্য ও সেবায় হ্রাসকৃত হার প্রযোজ্য।',
+    en: 'The standard VAT rate in Bangladesh is 15% under the VAT and Supplementary Duty Act, 2012, section 15(3) (NBR; verified 18 Dec 2026); reduced rates apply to some goods and services.',
   },
   fields: [
     {

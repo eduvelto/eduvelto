@@ -56,8 +56,8 @@ export const sanchayapatraCalculatorSpec: GeneratedToolSpec = {
     'সঞ্চয়পত্র ক্যালকুলেটর', 'সঞ্চয়পত্র মুনাফা', 'সঞ্চয়পত্র সুদ হিসাব',
   ],
   sourceNote: {
-    bn: 'হার: অর্থ বিভাগের বিজ্ঞপ্তি, জুলাই–ডিসেম্বর ২০২৬ (৫ বছর ১১.৮৩%, ৩ মাস অন্তর ১১.৮২%, পরিবার ১১.৯৩%, পেনশনার ১১.৯৮% — ৭.৫ লাখ পর্যন্ত); মুনাফায় ১০% উৎসে কর। হার বদলাতে পারে, কেনার আগে মিলিয়ে নিন।',
-    en: 'Rates: Finance Division notice, Jul–Dec 2026 (5-year 11.83%, 3-monthly 11.82%, Paribar 11.93%, Pensioner 11.98% — up to ৳7.5 lakh); 10% source tax on profit. Rates can change — check before buying.',
+    bn: 'হার: অভ্যন্তরীণ সম্পদ বিভাগের বিজ্ঞপ্তি (২ জুলাই ২০২৬), জুলাই–ডিসেম্বর ২০২৬ (৫ বছর ১১.৮৩%, ৩ মাস অন্তর ১১.৮২%, পরিবার ১১.৯৩%, পেনশনার ১১.৯৮% — মোট বিনিয়োগ ৭.৫ লাখ পর্যন্ত; তার বেশি হলে পুরো অঙ্কে কম হার)। ধাপ সব স্কিম মিলিয়ে মোট বিনিয়োগের উপর; মুনাফায় ১০% উৎসে কর। হার বদলাতে পারে, কেনার আগে মিলিয়ে নিন।',
+    en: 'Rates: Internal Resources Division notice (2 July 2026), Jul–Dec 2026 (5-year 11.83%, 3-monthly 11.82%, Paribar 11.93%, Pensioner 11.98% — total investment up to ৳7.5 lakh; above that the lower rate applies to the whole amount). The tier is on total investment across all schemes; 10% source tax on profit. Rates can change — check before buying.',
   },
   fields: [
     {

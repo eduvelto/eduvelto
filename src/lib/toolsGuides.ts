@@ -279,7 +279,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মোট কর, মাসিক কর ও কার্যকর হার দেখুন।`,
         `দাখিলের আগে NBR-এর বর্তমান স্ল্যাব মিলিয়ে নিন।`,
       ],
-      formula: `কর = প্রতিটি স্ল্যাবের (স্ল্যাবের আয় × স্ল্যাবের হার) যোগফল। টুলটি NBR-এর অর্থ আইন ২০২৫-এর স্ল্যাব দিয়ে শুরু হয়: প্রথম 350,000 টাকা করমুক্ত।`,
+      formula: `কর = প্রতিটি স্ল্যাবের (স্ল্যাবের আয় × স্ল্যাবের হার) যোগফল। টুলটি NBR-এর করবর্ষ ২০২৬-২৭/২০২৭-২৮ স্ল্যাব দিয়ে শুরু হয়: প্রথম 375,000 টাকা করমুক্ত, তারপর ১০%, ১৫%, ২০%, ২৫%, বাকিতে ৩০%।`,
       example: `উদাহরণ: করযোগ্য আয় 500,000 টাকা; স্ল্যাব: প্রথম 300,000 টাকায় 0%, পরের 200,000 টাকায় 10%। প্রথম স্ল্যাবে কর নেই, দ্বিতীয় স্ল্যাবে 20,000 টাকা; মোট কর 20,000 টাকা। কার্যকর হার 4%। আয় 600,000 টাকা হলে শুধু বাড়তি 100,000 টাকার ওপর বেশি হার পড়ে, পুরো আয়ের ওপর নয়।`,
       faq: [
         { q: `প্রান্তিক হার আর কার্যকর হার কী?`, a: `আয়ের শেষ অংশের হার প্রান্তিক হার; মোট করকে মোট আয় দিয়ে ভাগ করলে কার্যকর হার পাওয়া যায়, যা প্রায় সবসময় কম হয়।` },
@@ -296,7 +296,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the total tax, monthly tax and effective rate.`,
         `Before filing, check the current NBR slabs.`,
       ],
-      formula: `Tax = the sum over slabs of (income in the slab × that slab's rate). The tool starts with the NBR Finance Act 2025 slabs: the first 350,000 is tax-free.`,
+      formula: `Tax = sum over slabs of (income in slab × slab rate). Starting NBR AY 2026-27/2027-28 slabs: first 375,000 tax-free, then 10%, 15%, 20%, 25%, 30% on the rest.`,
       example: `Example: taxable income 500,000, with slabs you enter: 0% on the first 300,000 and 10% on the next 200,000. The first slab gives no tax; the second gives 20,000, so total tax is 20,000. The effective rate is 4%. If income rose to 600,000, only the extra 100,000 would be taxed at the higher rate, not the whole amount.`,
       faq: [
         { q: `What are the marginal and effective rates?`, a: `The marginal rate is the rate on the last part of your income; the effective rate is total tax divided by total income, and it is almost always lower.` },
@@ -5168,7 +5168,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-rotate': {
     bn: {
       title: `পিডিএফ ঘোরান`,
-      intro: `পিডিএফ ঘোরান টুল দিয়ে PDF-এর সব পাতা বা বেছে নেওয়া পাতা ৯০°, ১৮০° বা ২৭০° ঘোরানো যায়। স্ক্যান করা ফাইল উল্টো এলে বা ফোনে তোলা PDF আড়াআড়ি হলে এটি কাজে আসে। বিজোড় বা জোড় পাতা একসঙ্গে ঘোরানো যায়, আর ফাইল না থাকলে ব্রাউজারেই এক পাতার নমুনা PDF বানিয়ে চেষ্টা করা যায়। ঘূর্ণন নতুন ফাইলে লেখা হয় — আসল ফাইল অপরিবর্তিত থাকে।`,
+      intro: `পিডিএফ ঘোরান টুল দিয়ে PDF-এর সব পাতা বা বেছে নেওয়া পাতা ৯০°, ১৮০° বা ২৭০° ঘোরানো যায়। স্ক্যান করা ফাইল উল্টো এলে বা ফোনে তোলা PDF আড়াআড়ি হলে এটি কাজে আসে। বিজোড় বা জোড় পাতা একসঙ্গে ঘোরানো যায়, আর ফাইল না থাকলে এক পাতার নমুনা PDF বানিয়ে চেষ্টা করা যায়। ঘূর্ণন নতুন ফাইলে লেখা হয় — আসল ফাইল অপরিবর্তিত থাকে।`,
       howTo: [
         `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ৫০ MB)।`,
         `“সব পাতা ৯০°” বোতামে সব পাতা একসঙ্গে ঘোরান, বা প্রতিটি পাতার পাশে আলাদা ঘূর্ণন বাছুন।`,
@@ -5179,7 +5179,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: একটি স্ক্যান করা PDF-এর সব পাতা উল্টো থাকলে “সব পাতা ১৮০°” চাপুন — সব পাতা সোজা হয়ে যাবে। শুধু ৩ নম্বর পাতা আড়াআড়ি থাকলে শুধু সেটিতে ৯০° বাছুন।`,
       faq: [
         { q: `আসল ফাইল কি বদলে যায়?`, a: `না, ঘূর্ণন নতুন ফাইলে লেখা হয়। আপনার আসল PDF অপরিবর্তিত থাকে।` },
-        { q: `নমুনা PDF কী?`, a: `ফাইল না থাকলে ব্রাউজারেই এক পাতার নমুনা PDF বানানো যায় — টুলটি পরীক্ষা করে দেখার জন্য।` },
+        { q: `নমুনা PDF কী?`, a: `ফাইল না থাকলে এক পাতার নমুনা PDF বানানো যায় — টুলটি পরীক্ষা করে দেখার জন্য।` },
         { q: `পাসওয়ার্ড দেওয়া PDF কি ঘোরানো যায়?`, a: `না, পাসওয়ার্ড দেওয়া PDF পড়া যায় না। পাসওয়ার্ড সরিয়ে তারপর চেষ্টা করুন।` },
         { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `সর্বোচ্চ ৫০ MB। এর বড় ফাইল দিলে ভুল বার্তা দেখাবে।` },
       ],
@@ -10592,8 +10592,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `বার্ষিক আয়করের পরিমাণ দেখুন।`,
         `মাসিক নেট বেতন দেখুন, অর্থাৎ কর বাদে প্রতি মাসে হাতে পাওয়া টাকা।`,
       ],
-      formula: `নিয়ম: বার্ষিক আয় = মাসিক মোট বেতন × ১২। কর বছর ২০২৫-২৬-এ সাধারণ করদাতার প্রথম ৩,৫০,০০০ টাকা করমুক্ত, এরপর ধাপে ধাপে ৫%, ১০%, ১৫%, ২০%, ২৫% ও বাকি অংশে ৩০% হার বসে। মাসিক নেট = মাসিক বেতন − বার্ষিক কর ÷ ১২।`,
-      example: `উদাহরণ: মাসিক মোট বেতন ৫০,০০০ টাকা হলে বার্ষিক আয় ৬,০০,০০০ টাকা। কর = ১,০০,০০০ × ৫% + ১,৫০,০০০ × ১০% = ২০,০০০ টাকা। মাসিক কর প্রায় ১,৬৬৬.৬৭ টাকা, তাই মাসিক নেট বেতন প্রায় ৪৮,৩৩৩.৩৩ টাকা।`,
+      formula: `নিয়ম: বার্ষিক আয় = মাসিক মোট বেতন × ১২। করবর্ষ ২০২৬-২৭ ও ২০২৭-২৮-এ সাধারণ করদাতার প্রথম ৩,৭৫,০০০ টাকা করমুক্ত, এরপর ধাপে ধাপে ১০%, ১৫%, ২০%, ২৫% ও বাকি অংশে ৩০% হার বসে। মাসিক নেট = মাসিক বেতন − বার্ষিক কর ÷ ১২।`,
+      example: `উদাহরণ: মাসিক মোট বেতন ৫০,০০০ টাকা হলে বার্ষিক আয় ৬,০০,০০০ টাকা। প্রথম ৩,৭৫,০০০ টাকা করমুক্ত, বাকি ২,২৫,০০০ × ১০% = ২২,৫০০ টাকা কর। মাসিক কর ১,৮৭৫ টাকা, তাই মাসিক নেট বেতন ৪৮,১২৫ টাকা।`,
       faq: [
         { q: `নারী বা প্রবীণ করদাতার ক্ষেত্রে কি একই হিসাব?`, a: `না। নারী ও ৬৫ বছর বা তার বেশি বয়সী করদাতাদের করমুক্ত সীমা বেশি, তাই তাদের কর এই হিসাবের চেয়ে কম হতে পারে।` },
         { q: `বোনাস বা অন্য আয় কি এখানে ধরা হয়?`, a: `না, শুধু মাসিক মোট বেতন ধরা হয়। বোনাস বা অন্য আয় থাকলে প্রকৃত কর বদলে যেতে পারে।` },
@@ -10610,8 +10610,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the yearly income tax amount.`,
         `Read the monthly net pay, the amount left each month after tax.`,
       ],
-      formula: `Rule: annual income = monthly gross salary × 12. For tax year 2025-26, a general taxpayer pays no tax on the first ৳350,000, then 5%, 10%, 15%, 20% and 25% on successive slabs, and 30% on the remainder. Monthly net = monthly salary − yearly tax ÷ 12.`,
-      example: `Example: with a monthly gross salary of ৳50,000, annual income is ৳600,000. Tax = ৳100,000 × 5% + ৳150,000 × 10% = ৳20,000. Monthly tax is about ৳1,666.67, so monthly net pay is about ৳48,333.33.`,
+      formula: `Rule: annual income = monthly gross salary × 12. For assessment years 2026-27 and 2027-28, a general taxpayer pays no tax on the first ৳375,000, then 10%, 15%, 20% and 25% on successive slabs, and 30% on the remainder. Monthly net = monthly salary − yearly tax ÷ 12.`,
+      example: `Example: with a monthly gross salary of ৳50,000, annual income is ৳600,000. The first ৳375,000 is tax-free, so tax = ৳225,000 × 10% = ৳22,500. Monthly tax is ৳1,875, so monthly net pay is ৳48,125.`,
       faq: [
         { q: `Is the same calculation used for women or senior taxpayers?`, a: `No. Women and taxpayers aged 65 or above have a higher tax-free limit, so their tax may be lower than this estimate.` },
         { q: `Are bonuses or other income included?`, a: `No, only the monthly gross salary is counted. Bonuses or other income can change the actual tax.` },
@@ -12701,37 +12701,37 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'income-tax-rebate-calculator': {
     bn: {
       title: `আয়কর রেয়াত ক্যালকুলেটর`,
-      intro: `আয়কর রেয়াত ক্যালকুলেটর আপনার করযোগ্য আয় ও অনুমোদিত বিনিয়োগ থেকে বছরে কত টাকা আয়কর রেয়াত পাবেন তা হিসাব করে। হিসাবটি করবর্ষ ২০২৫-২৬-এর নিয়ম অনুযায়ী হয়। রিটার্ন দেওয়ার আগে বিনিয়োগ করে রেয়াত বাড়ানো যাবে কি না, তা আগেই বুঝতে এটি কাজে লাগে।`,
+      intro: `আয়কর রেয়াত ক্যালকুলেটর আপনার করযোগ্য আয় ও অনুমোদিত বিনিয়োগ থেকে বছরে কত টাকা আয়কর রেয়াত পাবেন তা হিসাব করে। হিসাবটি করবর্ষ ২০২৬-২৭-এর নিয়ম অনুযায়ী হয় (অর্থ আইন ২০২৬)। রিটার্ন দেওয়ার আগে বিনিয়োগ করে রেয়াত বাড়ানো যাবে কি না, তা আগেই বুঝতে এটি কাজে লাগে।`,
       howTo: [
         `করযোগ্য আয়ের ঘরে ওই বছরের মোট করযোগ্য আয় টাকায় লিখুন।`,
         `বিনিয়োগের ঘরে অনুমোদিত খাতে মোট কত টাকা বিনিয়োগ করেছেন তা লিখুন।`,
         `ফলাফলে রেয়াতের পরিমাণ দেখুন।`,
-        `আয়ের ৩% ও বিনিয়োগের ১৫% — এই দুটি সংখ্যার সঙ্গে মিলিয়ে দেখুন কোনটি রেয়াত ঠিক করে দিল।`,
+        `আয়ের ৩% ও বিনিয়োগের ১০% — এই দুটি সংখ্যার সঙ্গে মিলিয়ে দেখুন কোনটি রেয়াত ঠিক করে দিল।`,
       ],
-      formula: `নিয়ম (করবর্ষ ২০২৫-২৬): রেয়াত হলো তিনটি সংখ্যার মধ্যে সর্বনিম্ন — করযোগ্য আয়ের ৩%, অনুমোদিত বিনিয়োগের ১৫% এবং ১০,০০,০০০ টাকা। অর্থাৎ বিনিয়োগ বাড়ালেই রেয়াত বাড়ে না; আয়ের ৩% সীমায় পৌঁছালে তার বেশি আর পাওয়া যায় না।`,
-      example: `উদাহরণ: করযোগ্য আয় ১০,০০,০০০ টাকা ও বিনিয়োগ ২,০০,০০০ টাকা হলে আয়ের ৩% = ৩০,০০০ টাকা এবং বিনিয়োগের ১৫% = ৩০,০০০ টাকা। দুটোই ১০,০০,০০০ টাকার সীমার নিচে, তাই রেয়াত ৩০,০০০ টাকা।`,
+      formula: `নিয়ম (করবর্ষ ২০২৬-২৭, অর্থ আইন ২০২৬): রেয়াত হলো তিনটি সংখ্যার মধ্যে সর্বনিম্ন — করযোগ্য আয়ের ৩%, অনুমোদিত বিনিয়োগের ১০% এবং ৭,৫০,০০০ টাকা। অর্থাৎ বিনিয়োগ বাড়ালেই রেয়াত বাড়ে না; আয়ের ৩% সীমায় পৌঁছালে তার বেশি আর পাওয়া যায় না।`,
+      example: `উদাহরণ: করযোগ্য আয় ১০,০০,০০০ টাকা ও বিনিয়োগ ২,০০,০০০ টাকা হলে আয়ের ৩% = ৩০,০০০ টাকা এবং বিনিয়োগের ১০% = ২০,০০০ টাকা। দুটোই ৭,৫০,০০০ টাকার সীমার নিচে, তাই রেয়াত সর্বনিম্নটি — ২০,০০০ টাকা।`,
       faq: [
         { q: `কোন বিনিয়োগ রেয়াতের আওতায় আসে?`, a: `কেবল অনুমোদিত বিনিয়োগ — সঞ্চয়পত্র, জীবন বীমা প্রিমিয়াম, ডিপিএস ও অনুমোদিত শেয়ার বা ফান্ড — প্রতিটির নিজস্ব সীমার মধ্যে। অন্য খরচ এই হিসাবে আসে না।` },
-        { q: `বিনিয়োগ বেশি করলে কি রেয়াত সব সময় বাড়বে?`, a: `না। রেয়াত আয়ের ৩% ও ১০,০০,০০০ টাকার সীমার বেশি হতে পারে না, তাই ওই সীমায় পৌঁছানোর পর অতিরিক্ত বিনিয়োগে রেয়াত বাড়ে না।` },
-        { q: `এই হিসাব কোন করবর্ষের নিয়মে হয়?`, a: `করবর্ষ ২০২৫-২৬-এর নিয়মে। রিটার্ন দেওয়ার আগে জাতীয় রাজস্ব বোর্ডের (NBR) চলতি নির্দেশনা দেখে নিন, কারণ নিয়ম বদলাতে পারে।` },
+        { q: `বিনিয়োগ বেশি করলে কি রেয়াত সব সময় বাড়বে?`, a: `না। রেয়াত আয়ের ৩% ও ৭,৫০,০০০ টাকার সীমার বেশি হতে পারে না, তাই ওই সীমায় পৌঁছানোর পর অতিরিক্ত বিনিয়োগে রেয়াত বাড়ে না।` },
+        { q: `এই হিসাব কোন করবর্ষের নিয়মে হয়?`, a: `করবর্ষ ২০২৬-২৭-এর নিয়মে (অর্থ আইন ২০২৬, ধারা ৬১)। রিটার্ন দেওয়ার আগে জাতীয় রাজস্ব বোর্ডের (NBR) চলতি নির্দেশনা দেখে নিন, কারণ নিয়ম বদলাতে পারে।` },
         { q: `রেয়াত কি আমার পুরো কর কমিয়ে দেবে?`, a: `রেয়াত আপনার প্রদেয় কর থেকে বাদ যায়, তবে কতটা কমবে তা আপনার মোট করের ওপর নির্ভর করে। এই টুল শুধু রেয়াতের পরিমাণটাই হিসাব করে।` },
       ],
     },
     en: {
       title: `Income Tax Rebate Calculator`,
-      intro: `The Income Tax Rebate Calculator works out how much income tax rebate you get in a year from your taxable income and eligible investment. It follows the assessment year 2025-26 rule. It helps you see, before filing your return, whether investing more would raise your rebate.`,
+      intro: `The Income Tax Rebate Calculator works out how much income tax rebate you get in a year from your taxable income and eligible investment. It follows the assessment year 2026-27 rule (Finance Act 2026). It helps you see, before filing your return, whether investing more would raise your rebate.`,
       howTo: [
         `Enter your total taxable income for the year, in taka.`,
         `Enter how much you have invested in eligible schemes, in taka.`,
         `Read the rebate amount in the result.`,
-        `Compare it with 3% of income and 15% of investment to see which figure set the rebate.`,
+        `Compare it with 3% of income and 10% of investment to see which figure set the rebate.`,
       ],
-      formula: `Rule (assessment year 2025-26): the rebate is the lowest of three figures — 3% of taxable income, 15% of eligible investment, and ৳10,00,000. So investing more does not always raise the rebate; once you reach the 3%-of-income limit, no more is available.`,
-      example: `Example: with taxable income of ৳1,000,000 and investment of ৳200,000, 3% of income is ৳30,000 and 15% of investment is also ৳30,000. Both are below the ৳10,00,000 cap, so the rebate is ৳30,000.`,
+      formula: `Rule (assessment year 2026-27, Finance Act 2026): the rebate is the lowest of three figures — 3% of taxable income, 10% of eligible investment, and ৳7,50,000. So investing more does not always raise the rebate; once you reach the 3%-of-income limit, no more is available.`,
+      example: `Example: with taxable income of ৳1,000,000 and investment of ৳200,000, 3% of income is ৳30,000 and 10% of investment is ৳20,000. Both are below the ৳7,50,000 cap, so the rebate is the lowest figure — ৳20,000.`,
       faq: [
         { q: `Which investments count for the rebate?`, a: `Only eligible investments — sanchayapatra, life insurance premiums, DPS and approved shares or funds — each within its own limit. Other spending does not count here.` },
-        { q: `Will investing more always increase the rebate?`, a: `No. The rebate cannot exceed 3% of income or the ৳10,00,000 cap, so extra investment beyond that point does not raise it.` },
-        { q: `Which assessment year's rule is used?`, a: `The assessment year 2025-26 rule. Check the current National Board of Revenue (NBR) guidance before filing, as the rule can change.` },
+        { q: `Will investing more always increase the rebate?`, a: `No. The rebate cannot exceed 3% of income or the ৳7,50,000 cap, so extra investment beyond that point does not raise it.` },
+        { q: `Which assessment year's rule is used?`, a: `The assessment year 2026-27 rule (Finance Act 2026, section 61). Check the current National Board of Revenue (NBR) guidance before filing, as the rule can change.` },
         { q: `Will the rebate wipe out my whole tax?`, a: `The rebate is deducted from the tax you owe, but how much it saves depends on your total tax. This tool works out only the rebate amount.` },
       ],
     },
@@ -14284,7 +14284,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `বাইক ঋণ ইএমআই ক্যালকুলেটর মোটরবাইক ঋণের পরিমাণ, বার্ষিক সুদের হার ও মেয়াদ থেকে মাসিক কিস্তি (ইএমআই), মোট সুদ ও মোট পরিশোধের অঙ্ক বের করে। ঋণ নেওয়ার আগে মাসিক খরচের ধারণা পেতে এটি কাজে লাগে। হার ও মেয়াদ আপনার নিজের দেওয়া — ব্যাংকভেদে এগুলো বদলায়। মোটরবাইক কেনার ঋণের জন্যই এটি — ডাউন পেমেন্ট বাদ দিয়ে ঋণের অঙ্ক বসান; গাড়ির জন্য Car Loan EMI, আর সাধারণ ঋণের জন্য Loan EMI Calculator ব্যবহার করুন।`,
       howTo: [
         `ঋণের পরিমাণ টাকায় লিখুন।`,
-        `বার্ষিক সুদের হার শতকরায় লিখুন।`,
+        `বার্ষিক সুদের হার শতকরায় লিখুন — ০% ইএমআই অফার হলে ০ লিখুন।`,
         `মেয়াদ বছরে লিখুন (১ থেকে ৫ বছর)।`,
         `ফলাফলে মাসিক ইএমআই, মোট সুদ, মোট পরিশোধ ও কিস্তির সংখ্যা দেখুন।`,
       ],
@@ -14302,7 +14302,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `The Bike Loan EMI Calculator works out the monthly instalment (EMI), total interest and total repayment on a motorcycle loan from the loan amount, annual interest rate and tenure. It helps you estimate the monthly cost before taking a loan. The rate and tenure are your own entries — they vary from bank to bank. This is for buying a motorcycle — enter the loan amount after your down payment; for a car use the Car Loan EMI Calculator, and for a general loan the Loan EMI Calculator.`,
       howTo: [
         `Enter the loan amount in taka.`,
-        `Enter the annual interest rate in percent.`,
+        `Enter the annual interest rate in percent — enter 0 for a 0% EMI offer.`,
         `Enter the tenure in years (1 to 5 years).`,
         `Read the monthly EMI, total interest, total repayment and number of instalments.`,
       ],
@@ -14322,11 +14322,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `ক্রেডিট কার্ড ইএমআই ক্যালকুলেটর বলে দেয় কার্ডের কেনাকাটা কিস্তিতে (ইএমআই) নিলে মাসিক কিস্তি, মোট পরিশোধ ও মোট সুদ কত হবে। কেনাকাটা কিস্তিতে নেওয়ার আগে আসল খরচ বুঝতে এটি কাজে লাগে। হার ও মেয়াদ আপনার নিজের দেওয়া — ব্যাংক ও অফারভেদে এগুলো বদলায়। এটি কার্ডের কেনাকাটা কিস্তিতে বদলানোর হিসাব, নতুন ঋণ নয়; কার্ডের পুরো বকেয়া শোধের পরিকল্পনায় Credit Card Payoff Calculator ব্যবহার করুন।`,
       howTo: [
         `কেনাকাটার অঙ্ক টাকায় লিখুন।`,
-        `বার্ষিক সুদের হার শতকরায় লিখুন।`,
+        `বার্ষিক সুদের হার শতকরায় লিখুন — ০% ইএমআই অফার হলে ০ লিখুন।`,
         `মেয়াদ মাসে লিখুন (৩ থেকে ২৪ মাস)।`,
         `ফলাফলে মাসিক কিস্তি, মোট পরিশোধ ও মোট সুদ দেখুন।`,
       ],
-      formula: `সূত্র (হ্রাসমান জের): EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), যেখানে P = কেনাকাটার অঙ্ক, r = বার্ষিক হার ÷ ১২০০, n = মেয়াদ মাসে। মোট সুদ = EMI × n − P।`,
+      formula: `সূত্র (হ্রাসমান জের): EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), যেখানে P = কেনাকাটার অঙ্ক, r = বার্ষিক হার ÷ ১২০০, n = মেয়াদ মাসে। মোট সুদ = EMI × n − P। হার ০% হলে সুদ নেই — EMI = P ÷ n।`,
       example: `উদাহরণ: কেনাকাটা ৳৫০,০০০, বার্ষিক হার ২৪%, মেয়াদ ১২ মাস। r = 24 ÷ 1200 = 0.02। EMI = 50000 × 0.02 × (1.02)^12 ÷ ((1.02)^12 − 1) ≈ ৳৪,৭২৭.৯৮। মোট পরিশোধ ৪,৭২৭.৯৮ × ১২ ≈ ৳৫৬,৭৩৫.৭৬, মোট সুদ ≈ ৳৬,৭৩৫.৭৬।`,
       faq: [
         { q: `হ্রাসমান জের মানে কী?`, a: `প্রতিমাসে কিস্তির এক অংশ আসল কমায়, তাই পরের মাসে সুদ হিসাব হয় কম আসলের ওপর — সুদ ধীরে ধীরে কমে আসে।` },
@@ -14340,11 +14340,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `The Credit Card EMI Calculator shows the monthly instalment, total payment and total interest when you convert a credit card purchase into EMI. It helps you see the real cost before choosing instalments. The rate and tenure are your own entries — they vary by bank and offer. This converts a card purchase into instalments — it is not a new loan; to plan paying off a whole card balance use the Credit Card Payoff Calculator.`,
       howTo: [
         `Enter the purchase amount in taka.`,
-        `Enter the annual interest rate in percent.`,
+        `Enter the annual interest rate in percent — enter 0 for a 0% EMI offer.`,
         `Enter the tenure in months (3 to 24 months).`,
         `Read the monthly instalment, total payment and total interest.`,
       ],
-      formula: `Formula (reducing balance): EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the purchase amount, r = annual rate ÷ 1200, and n is the tenure in months. Total interest = EMI × n − P.`,
+      formula: `Formula (reducing balance): EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the purchase amount, r = annual rate ÷ 1200, and n is the tenure in months. Total interest = EMI × n − P. At a 0% rate there is no interest — EMI = P ÷ n.`,
       example: `Example: a purchase of ৳50,000 at 24% a year over 12 months. r = 24 ÷ 1200 = 0.02. EMI = 50000 × 0.02 × (1.02)^12 ÷ ((1.02)^12 − 1) ≈ ৳4,727.98. Total payment is 4,727.98 × 12 ≈ ৳56,735.76, so total interest is about ৳6,735.76.`,
       faq: [
         { q: `What does reducing balance mean?`, a: `Each instalment repays part of the principal, so the next month's interest is charged on a smaller balance and falls over time.` },
@@ -14836,7 +14836,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `Before taking a personal loan, this calculator shows the monthly instalment (EMI) and the total interest you will pay. Enter the loan amount, the annual interest rate and the tenure to see the monthly EMI, total interest, total repayment and number of instalments. This is specifically for unsecured personal loans; for a car or bike use the Car/Bike Loan EMI Calculator, and for card purchases on instalments use the Credit Card EMI Calculator.`,
       howTo: [
         `Enter the loan amount in taka.`,
-        `Enter the annual interest rate in percent.`,
+        `Enter the annual interest rate in percent — enter 0 for a 0% EMI offer.`,
         `Enter the tenure in years — 1 to 5 years for a personal loan, in whole months (e.g. 1.5 years = 18 months).`,
         `Read the monthly EMI and total interest in the result.`,
       ],
@@ -18083,19 +18083,19 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'text-shadow-generator': {
     bn: {
       title: `টেক্সট শ্যাডো জেনারেটর`,
-      intro: `টেক্সট শ্যাডো জেনারেটর দিয়ে শিরোনাম বা বাটনের লেখায় ছায়া বসিয়ে text-shadow CSS বানানো যায়। নিজের লেখা লিখে অফসেট, ব্লার, রং ও স্বচ্ছতা বদলালে প্রিভিউতে সঙ্গে সঙ্গে ফলাফল দেখা যায়। লেখার রং ও পটভূমির রংও বদলে নিজের পেজের মতো করে যাচাই করা যায়।`,
+      intro: `টেক্সট শ্যাডো জেনারেটর দিয়ে শিরোনাম বা বাটনের লেখায় ছায়া বসিয়ে text-shadow CSS বানানো যায়। নিজের লেখা লিখে অফসেট, ব্লার, রং ও অস্বচ্ছতা বদলালে প্রিভিউতে সঙ্গে সঙ্গে ফলাফল দেখা যায়। লেখার রং ও পটভূমির রংও বদলে নিজের পেজের মতো করে যাচাই করা যায়।`,
       howTo: [
         `প্রিভিউ লেখার ঘরে নিজের শিরোনাম বা শব্দটি লিখুন।`,
         `ডানে-বামে ও উপরে-নিচে অফসেটের স্লাইডারে ছায়ার দূরত্ব ঠিক করুন।`,
-        `ব্লার, ছায়ার রং ও স্বচ্ছতা বাছুন; লেখা ও পটভূমির রংও মিলিয়ে নিন।`,
+        `ব্লার, ছায়ার রং ও অস্বচ্ছতা বাছুন; লেখা ও পটভূমির রংও মিলিয়ে নিন।`,
         `CSS কপি করুন বোতামে text-shadow লাইনটি নিন।`,
       ],
-      formula: `নিয়ম: text-shadow: অফসেট-x অফসেট-y ব্লার রং; — বক্স শ্যাডোর মতো এখানে স্প্রেড বা ইনসেট নেই। রং ও স্বচ্ছতা মিলে একটি rgba() মান হয়, আর ব্লার শূন্য হলে ছায়ার ধার একদম তীক্ষ্ণ থাকে।`,
-      example: `উদাহরণ: অফসেট ২px ও ২px, ব্লার ৪px, কালো রং ০.৫ স্বচ্ছতায় দিলে CSS হয় text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); — লেখার ডানে-নিচে হালকা নরম ছায়া।`,
+      formula: `নিয়ম: text-shadow: অফসেট-x অফসেট-y ব্লার রং; — বক্স শ্যাডোর মতো এখানে স্প্রেড বা ইনসেট নেই। রং ও অস্বচ্ছতা মিলে একটি rgba() মান হয়, আর ব্লার শূন্য হলে ছায়ার ধার একদম তীক্ষ্ণ থাকে।`,
+      example: `উদাহরণ: অফসেট ২px ও ২px, ব্লার ৪px, কালো রং ০.৫ অঅস্বচ্ছতায় দিলে CSS হয় text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); — লেখার ডানে-নিচে হালকা নরম ছায়া।`,
       faq: [
         { q: `ছায়া লেখার বামে বা উপরে নেওয়া যায় কি?`, a: `হ্যাঁ, অফসেট ঋণাত্মক করলে ছায়া বামে বা উপরে সরে যায়।` },
         { q: `গ্লো বা জ্বলজ্বলে ভাব কীভাবে আসে?`, a: `অফসেট শূন্য রেখে ব্লার বাড়ান আর উজ্জ্বল রং বাছুন; ছায়া তখন লেখার চারদিকে ছড়িয়ে গ্লো হয়।` },
-        { q: `ছোট লেখায় ছায়া দেওয়া ঠিক কি?`, a: `ছোট লেখায় ভারী ছায়া পড়া কঠিন করে। হালকা স্বচ্ছতা ও কম ব্লার রাখলে পড়তে সুবিধা থাকে।` },
+        { q: `ছোট লেখায় ছায়া দেওয়া ঠিক কি?`, a: `ছোট লেখায় ভারী ছায়া পড়া কঠিন করে। হালকা অস্বচ্ছতা ও কম ব্লার রাখলে পড়তে সুবিধা থাকে।` },
         { q: `একাধিক ছায়া দেওয়া যায় কি?`, a: `টুলটি একটি ছায়ার CSS দেয়; কপি করা লাইনে কমা দিয়ে আরও মান নিজে যোগ করা যায়।` },
       ],
     },
@@ -18199,16 +18199,16 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `গ্লাসমরফিজম জেনারেটর`,
       intro: `গ্লাসমরফিজম জেনারেটর ফ্রস্টেড গ্লাসের মতো কার্ডের CSS বানায় — আধা-স্বচ্ছ পটভূমি, পেছনের ব্লার আর হালকা বর্ডার মিলিয়ে। রঙিন ছবি বা গ্রেডিয়েন্টের উপর কার্ড বসালে পেছনের রং ঝাপসা হয়ে কাচের ভাব আসে। স্লাইডারে মান বদলে প্রিভিউ দেখে CSS কপি করা যায়।`,
       howTo: [
-        `কাচের রং বাছুন — সাধারণত সাদা — আর স্বচ্ছতার স্লাইডার ঠিক করুন।`,
+        `কাচের রং বাছুন — সাধারণত সাদা — আর অঅস্বচ্ছতার স্লাইডার ঠিক করুন।`,
         `ব্লারের পরিমাণ ঠিক করুন; বেশি ব্লারে পেছনের ছবি বেশি ঝাপসা হয়।`,
-        `বর্ডারের স্বচ্ছতা, পুরুত্ব ও কোণার গোল ভাব ঠিক করুন।`,
+        `বর্ডারের অস্বচ্ছতা, পুরুত্ব ও কোণার গোল ভাব ঠিক করুন।`,
         `চাইলে নরম ছায়া চালু রেখে CSS কপি করুন এবং রঙিন পটভূমির উপর কার্ডটি বসান।`,
       ],
-      formula: `নিয়ম: background হয় রং ও স্বচ্ছতা মিলিয়ে rgba() মান, backdrop-filter: blur(...) পেছনের অংশ ঝাপসা করে, সঙ্গে একই রঙের হালকা বর্ডার ও border-radius। -webkit- উপসর্গসহ লাইনটিও দেওয়া হয় যাতে Safari-তেও ব্লার চলে।`,
-      example: `উদাহরণ: সাদা রং, স্বচ্ছতা ০.২, ব্লার ১২px, বর্ডার ১px ও স্বচ্ছতা ০.৩, কোণা ১৬px হলে CSS-এর শুরু হয় background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3);`,
+      formula: `নিয়ম: background হয় রং ও অস্বচ্ছতা মিলিয়ে rgba() মান, backdrop-filter: blur(...) পেছনের অংশ ঝাপসা করে, সঙ্গে একই রঙের হালকা বর্ডার ও border-radius। -webkit- উপসর্গসহ লাইনটিও দেওয়া হয় যাতে Safari-তেও ব্লার চলে।`,
+      example: `উদাহরণ: সাদা রং, অস্বচ্ছতা ০.২, ব্লার ১২px, বর্ডার ১px ও অস্বচ্ছতা ০.৩, কোণা ১৬px হলে CSS-এর শুরু হয় background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3);`,
       faq: [
         { q: `সমতল পটভূমিতে কাচের ভাব আসে না কেন?`, a: `ব্লার তখনই দেখা যায় যখন কার্ডের পেছনে রঙিন কিছু থাকে। সমতল রঙে কার্ডটি শুধু হালকা রঙের মতো দেখায়।` },
-        { q: `লেখা পড়া যাবে তো?`, a: `স্বচ্ছতা খুব কম হলে পেছনের ছবি লেখার সঙ্গে মিশে পড়া কঠিন হয়। লেখার রঙের সঙ্গে বৈপরীত্য যাচাই করে নিন।` },
+        { q: `লেখা পড়া যাবে তো?`, a: `অস্বচ্ছতা খুব কম হলে পেছনের ছবি লেখার সঙ্গে মিশে পড়া কঠিন হয়। লেখার রঙের সঙ্গে বৈপরীত্য যাচাই করে নিন।` },
         { q: `ছায়া বন্ধ করা যায় কি?`, a: `হ্যাঁ, ছায়ার অপশন বন্ধ করলে box-shadow লাইনটি CSS-এ থাকে না।` },
         { q: `সব ব্রাউজারে backdrop-filter চলে কি?`, a: `আধুনিক ব্রাউজারে চলে; Safari-র জন্য -webkit- লাইনটিও CSS-এ দেওয়া থাকে। পুরোনো ব্রাউজারে কার্ডটি শুধু আধা-স্বচ্ছ দেখাবে।` },
       ],
@@ -18217,7 +18217,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Glassmorphism Generator`,
       intro: `The Glassmorphism Generator builds CSS for a frosted-glass card — a semi-transparent background, backdrop blur and a light border together. Over a colourful photo or gradient, colours behind blur into glass. Adjust, preview and copy the CSS.`,
       howTo: [
-        `Pick the glass colour — usually white — and set the transparency slider.`,
+        `Pick the glass colour — usually white — and set the opacity slider.`,
         `Set the blur amount; more blur makes the picture behind softer.`,
         `Adjust border opacity, border width and corner radius.`,
         `Copy the CSS and place the card over a colourful background.`,
@@ -22730,7 +22730,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `মাসে গড়ে কত পড়ে তা দেখুন।`,
         `একই মালিকের অতিরিক্ত গাড়ি থাকলে তার করের অঙ্কটিও দেখে নিন।`,
       ],
-      formula: `নিয়ম: ধাপ অনুযায়ী বার্ষিক অগ্রিম কর — ১৫০০ সিসি পর্যন্ত ২৫,০০০ টাকা, ১৫০১–২০০০ সিসিতে ৫০,০০০, ২০০১–২৫০০ সিসিতে ৭৫,০০০, ২৫০১–৩০০০ সিসিতে ১,২৫,০০০, ৩০০১–৩৫০০ সিসিতে ১,৫০,০০০ এবং তার বেশি হলে ২,০০,০০০ টাকা। অতিরিক্ত প্রতিটি গাড়িতে ৫০% বেশি, মাসের গড় = বার্ষিক অঙ্ক ÷ ১২।`,
+      formula: `নিয়ম (অর্থ আইন ২০২৬, ১ জুলাই ২০২৬ থেকে): ধাপ অনুযায়ী বার্ষিক অগ্রিম কর — ১৫০০ সিসি পর্যন্ত ২৫,০০০ টাকা, ১৫০১–২০০০ সিসিতে ৫০,০০০, ২০০১–২৫০০ সিসিতে ৭৫,০০০, ২৫০১–৩০০০ সিসিতে ২,০০,০০০, ৩০০১–৩৫০০ সিসিতে ২,৫০,০০০, ৩৫০১–৪৫০০ সিসিতে ৪,০০,০০০ এবং তার বেশি হলে ৫,০০,০০০ টাকা। অতিরিক্ত প্রতিটি গাড়িতে ৫০% বেশি, মাসের গড় = বার্ষিক অঙ্ক ÷ ১২।`,
       example: `উদাহরণ: ১৫০০ সিসি পর্যন্ত ধাপ বাছলে বার্ষিক অগ্রিম কর আসে ২৫,০০০ টাকা। মাসে গড়ে ২৫,০০০ ÷ ১২ ≈ ২,০৮৩.৩৩ টাকা, আর অতিরিক্ত গাড়ির কর ২৫,০০০ × ১.৫ = ৩৭,৫০০ টাকা।`,
       faq: [
         { q: `এটি কি গাড়ির সব খরচ?`, a: `না, শুধু বার্ষিক অগ্রিম আয়কর; নিবন্ধন বা ফিটনেস ফি এতে নেই।` },
@@ -22748,7 +22748,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `See what that averages per month.`,
         `If the same owner has another car, check its tax amount too.`,
       ],
-      formula: `Rule: yearly advance tax by band — up to 1500 cc is ৳25,000; 1501–2000 cc ৳50,000; 2001–2500 cc ৳75,000; 2501–3000 cc ৳125,000; 3001–3500 cc ৳150,000; above that ৳200,000. Each additional car pays 50% more, and the monthly average is the yearly amount ÷ 12.`,
+      formula: `Rule (Finance Act 2026, from 1 July 2026): yearly advance tax by band — up to 1500 cc is ৳25,000; 1501–2000 cc ৳50,000; 2001–2500 cc ৳75,000; 2501–3000 cc ৳200,000; 3001–3500 cc ৳250,000; 3501–4500 cc ৳400,000; above that ৳500,000. Each additional car pays 50% more, and the monthly average is the yearly amount ÷ 12.`,
       example: `Example: the up-to-1500 cc band gives yearly advance tax of ৳25,000. That averages 25,000 ÷ 12 ≈ ৳2,083.33 a month, and an additional car would pay 25,000 × 1.5 = ৳37,500.`,
       faq: [
         { q: `Is this the car's whole cost?`, a: `No, only the yearly advance income tax; registration and fitness fees are not included.` },
@@ -23037,7 +23037,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: মোট ফিতরা = প্রতিজনের পরিমাণ × সদস্য সংখ্যা। প্রতিজনের পরিমাণ ১ থেকে ১০,০০০ টাকার মধ্যে হতে হবে। গম, যব, খেজুর বা কিশমিশের হিসাবে হার আলাদা হয়, আর প্রতি বছর নতুন হার ঘোষণা হয়।`,
       example: `উদাহরণ: প্রতিজনে ১১০ টাকা আর সদস্য ৫ জন হলে মোট ফিতরা ১১০ × ৫ = ৫৫০ টাকা। ঘোষিত হার বদলালে প্রথম ঘরের পরিমাণ বদলালেই মোটও বদলে যাবে।`,
       faq: [
-        { q: `টুলে বসানো ১১০ টাকাই কি এবারের হার?`, a: `না, এটি শুরুর মান মাত্র; চলতি বছরের ঘোষিত হার দেখে পরিমাণটি বদলে নিন।` },
+        { q: `টুলে বসানো ১১০ টাকাই কি এবারের হার?`, a: `২০২৬ সালে (১৪৪৭ হিজরি) ইসলামিক ফাউন্ডেশনের ঘোষিত সর্বনিম্ন হারই ১১০ টাকা (গম/আটা), সর্বোচ্চ ২,৮০৫ টাকা। অন্য জিনিসের হিসাবে দিলে সেই হার বসান, আর নতুন বছর এলে ঘোষিত হার দেখে বদলে নিন।` },
         { q: `কোন জিনিসের হিসাবে ফিতরা দেব?`, a: `সেটি টুল ঠিক করে না; নিজের মাজহাব ও আলেমের পরামর্শ অনুযায়ী হার বেছে বসান।` },
         { q: `সদস্য সংখ্যা ভগ্নাংশ দেওয়া যায় কি?`, a: `না, সদস্য সংখ্যা ১ থেকে ৫০-এর মধ্যে পূর্ণ সংখ্যা হতে হবে।` },
         { q: `ফিতরা কখন দিতে হয়?`, a: `ঈদের নামাজের আগেই দিয়ে দেওয়া উচিত।` },
@@ -23055,7 +23055,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: total fitra = amount per person × number of members. The per-person amount must be between 1 and 10,000 taka. Rates differ by item — wheat, barley, dates or raisins — and a new rate is announced every year.`,
       example: `Example: at 110 taka per person for 5 members, the total is 110 × 5 = 550 taka. If the announced rate changes, changing the first field updates the total.`,
       faq: [
-        { q: `Is the prefilled 110 taka this year's rate?`, a: `No, it is only a starting value; check the current year's announced rate and change it.` },
+        { q: `Is the prefilled 110 taka this year's rate?`, a: `For 2026 (1447 Hijri) the Islamic Foundation's announced minimum is 110 taka (wheat/flour), with a maximum of 2,805 taka. Enter a different item's rate if you use one, and update it when a new year is announced.` },
         { q: `Which item should I base it on?`, a: `The tool does not decide that; follow your madhab and a scholar's advice, then enter that rate.` },
         { q: `Can the member count be a fraction?`, a: `No, members must be a whole number between 1 and 50.` },
         { q: `When should fitra be given?`, a: `Before the Eid prayer.` },
@@ -23876,7 +23876,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ধারণ খরচে কী কী ধরা হয়?`, a: `গুদাম ভাড়ার অংশ, পণ্যে আটকে থাকা টাকার সুদ, বিমা ও নষ্ট হওয়ার ঝুঁকি — এক একক এক বছর রাখার মোট খরচের ধারণা বসান।` },
         { q: `চাহিদা মৌসুম অনুযায়ী বদলালে কী হবে?`, a: `EOQ ধরে নেয় চাহিদা সারা বছর প্রায় সমান। মৌসুমি পণ্যে ফলাফল শুরুর ধারণা হিসেবে নিয়ে ব্যস্ত মৌসুমে বেশি মজুত রাখুন।` },
         { q: `বেশি কিনলে ছাড় পেলে হিসাব বদলাবে কি?`, a: `হ্যাঁ, পরিমাণভিত্তিক ছাড় এই হিসাবে নেই। ছাড়ের সাশ্রয় বাড়তি ধারণ খরচের চেয়ে বেশি হলে বড় অর্ডারই লাভজনক হতে পারে।` },
-        { q: `EOQ ভগ্নাংশ এলে কী করব?`, a: `কাছাকাছি পূর্ণ সংখ্যায় বা সরবরাহকারীর প্যাকের মাপে গোল করে নিন। কাছাকাছি পরিমাণে মোট খরচ প্রায় একই থাকে।` },
+        { q: `EOQ ভগ্নাংশ এলে কী করব?`, a: `টুল নিকটতম পূর্ণ সংখ্যাটি দেখায় — ঘাটতি এড়াতে সবসময় উপরের দিকে গোল করা হয় না, কারণ অর্ডার বারবার হয়। সরবরাহকারীর প্যাকের মাপ থাকলে কাছাকাছি প্যাক-সংখ্যা বেছে নিন; কাছাকাছি পরিমাণে মোট খরচ প্রায় একই থাকে।` },
       ],
     },
     en: {
@@ -23894,7 +23894,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What counts in holding cost?`, a: `A share of warehouse rent, interest on money tied up in stock, insurance and spoilage risk — enter your estimate of keeping one unit for a year.` },
         { q: `What if demand changes by season?`, a: `The EOQ model assumes fairly steady demand all year. For seasonal goods, treat the result as a starting point and hold more stock in the busy season.` },
         { q: `Does a bulk discount change the answer?`, a: `Yes, quantity discounts are not in this model. If the discount saving beats the extra holding cost, a larger order can still pay.` },
-        { q: `What if the EOQ is not a whole number?`, a: `Round to a whole number or your supplier pack size. A nearby quantity keeps the total cost almost the same.` },
+        { q: `What if the EOQ is not a whole number?`, a: `The tool shows the nearest whole unit — it is not always rounded up to cover a shortfall, because orders repeat. If your supplier sells fixed pack sizes, choose the nearest pack quantity; a nearby quantity keeps the total cost almost the same.` },
       ],
     },
   },

@@ -209,7 +209,7 @@ export function BatchRenameTool() {
         runLabelEn="Rename the files"
         busyLabelBn="সাজানো হচ্ছে…"
         busyLabelEn="Renaming…"
-        noteBn="নতুন নামের কপিগুলো ব্রাউজারেই ZIP-এ ভরা হয় — আসল ফাইল ছোঁয়া হয় না, আপলোডও হয় না।"
+        noteBn="নতুন নামের কপিগুলো ZIP ফাইলে পাওয়া যায় — আসল ফাইল ছোঁয়া হয় না।"
         noteEn="The originals are not touched or uploaded."
         dropZone={
           <MultiFileDropZone

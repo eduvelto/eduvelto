@@ -114,8 +114,8 @@ export const mobileBudgetPickerSpec: GeneratedToolSpec = {
     'মোবাইল বাজেট গাইড', 'মোবাইল কেনার গাইড', 'বাজেটে মোবাইল',
   ],
   sourceNote: {
-    bn: 'বাজেট আপনি বসাবেন; স্পেসিফিকেশন-নির্দেশিকা মাত্র — এখানে কোনো ফোনের দাম দেওয়া হয়নি, দাম প্রতিদিন বদলায়।',
-    en: 'You enter the budget; this is a specification guide only — no phone price is listed here, prices change daily.',
+    bn: 'বাজেট আপনি বসাবেন; স্পেসিফিকেশন-নির্দেশিকা মাত্র (ডিসেম্বর ২০২৬-এর ধারণা) — এখানে কোনো ফোনের দাম দেওয়া হয়নি, দাম প্রতিদিন বদলায়।',
+    en: 'You enter the budget; this is a specification guide only (December 2026 guidance) — no phone price is listed here, prices change daily.',
   },
   fields: [
     {

@@ -103,7 +103,7 @@ export function TextShadowTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="টেক্সট শ্যাডো জেনারেটর" titleEn="Text Shadow Generator" descBn="লেখার ছায়ার অফসেট, ব্লার, রং আর স্বচ্ছতা ঠিক করুন, আপনার নিজের লেখায় দেখুন, আর CSS কপি করুন।" descEn="Set the offset, blur, colour and opacity of a text shadow, see it on your own words and copy the CSS." />
+      <ToolHero titleBn="টেক্সট শ্যাডো জেনারেটর" titleEn="Text Shadow Generator" descBn="লেখার ছায়ার অফসেট, ব্লার, রং আর অস্বচ্ছতা (opacity) ঠিক করুন, আপনার নিজের লেখায় দেখুন, আর CSS কপি করুন।" descEn="Set the offset, blur, colour and opacity of a text shadow, see it on your own words and copy the CSS." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}
@@ -113,7 +113,7 @@ export function TextShadowTool() {
         runLabelEn="Copy CSS"
         busyLabelBn="কপি হচ্ছে…"
         busyLabelEn="Copying…"
-        noteBn="রং আর স্বচ্ছতা মিলে একটি rgba() মান হয়, যা সরাসরি বসানো যায়।"
+        noteBn="রং আর অস্বচ্ছতা মিলে একটি rgba() মান হয়, যা সরাসরি বসানো যায়।"
         noteEn="Colour and opacity become one rgba() value in the CSS."
         dropZone={
           <div>
@@ -141,7 +141,7 @@ export function TextShadowTool() {
             <SliderRow id="textshadow-x" labelBn="ডানে-বামে অফসেট" labelEn="Horizontal offset" value={offsetX} min={-20} max={20} step={1} unit="px" onChange={setOffsetX} />
             <SliderRow id="textshadow-y" labelBn="উপরে-নিচে অফসেট" labelEn="Vertical offset" value={offsetY} min={-20} max={20} step={1} unit="px" onChange={setOffsetY} />
             <SliderRow id="textshadow-blur" labelBn="ব্লার" labelEn="Blur" value={blur} min={0} max={40} step={1} unit="px" onChange={setBlur} />
-            <SliderRow id="textshadow-opacity" labelBn="স্বচ্ছতা" labelEn="Opacity" value={opacity} min={0} max={1} step={0.05} unit="" onChange={setOpacity} />
+            <SliderRow id="textshadow-opacity" labelBn="অস্বচ্ছতা" labelEn="Opacity" value={opacity} min={0} max={1} step={0.05} unit="" onChange={setOpacity} />
             {colorRow('textshadow-color', 'ছায়ার রং', 'Shadow colour', color, (v) => { setColor(v); setError(null); setDone(null); })}
             {colorRow('textshadow-textcolor', 'লেখার রং', 'Text colour', textColor, setTextColor)}
             {colorRow('textshadow-bgcolor', 'পটভূমির রং', 'Background colour', bgColor, setBgColor)}

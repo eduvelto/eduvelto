@@ -2,7 +2,7 @@
 // PrintxPDF replication). Renders inside ToolsDetailPage's PageShell
 // (no own h1 / Breadcrumb). Engine: buildGlassCss() in
 // src/lib/tools/glassmorphism.ts. Make a frosted glass card with
-// backdrop blur, transparency and a light border, preview it and copy
+// backdrop blur, opacity and a light border, preview it and copy
 // the CSS. 100% in-browser; nothing is uploaded.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -90,7 +90,7 @@ export function GlassmorphismTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="গ্লাসমরফিজম জেনারেটর" titleEn="Glassmorphism Generator" descBn="ব্যাকড্রপ ব্লার, স্বচ্ছতা আর হালকা বর্ডার দিয়ে ফ্রস্টেড গ্লাস কার্ড বানান, প্রিভিউ দেখুন, আর CSS কপি করুন।" descEn="Make a frosted glass card with backdrop blur, transparency and a light border, preview it and copy the CSS." />
+      <ToolHero titleBn="গ্লাসমরফিজম জেনারেটর" titleEn="Glassmorphism Generator" descBn="ব্যাকড্রপ ব্লার, অস্বচ্ছতা (opacity) আর হালকা বর্ডার দিয়ে ফ্রস্টেড গ্লাস কার্ড বানান, প্রিভিউ দেখুন, আর CSS কপি করুন।" descEn="Make a frosted glass card with backdrop blur, opacity and a light border, preview it and copy the CSS." />
       <PdfBatchLayout
         hasFile={false}
         onRemoveFiles={() => {}}
@@ -140,9 +140,9 @@ export function GlassmorphismTool() {
               />
             </div>
             <p style={noteStyle}>{t({ bn: 'সাদা হলো ক্লাসিক পছন্দ; গাঢ় ডিজাইনে রঙিন গ্লাসও মানায়।', en: 'White is the classic choice; tinted glass works on dark designs.' })}</p>
-            <SliderRow id="glass-opacity" labelBn="স্বচ্ছতা" labelEn="Transparency" value={opacity} min={0} max={1} step={0.05} unit="" onChange={setOpacity} />
+            <SliderRow id="glass-opacity" labelBn="অস্বচ্ছতা" labelEn="Opacity" value={opacity} min={0} max={1} step={0.05} unit="" onChange={setOpacity} />
             <SliderRow id="glass-blur" labelBn="ব্লার" labelEn="Blur" value={blurPx} min={0} max={40} step={1} unit="px" onChange={setBlurPx} />
-            <SliderRow id="glass-border-opacity" labelBn="বর্ডারের স্বচ্ছতা" labelEn="Border opacity" value={borderOpacity} min={0} max={1} step={0.05} unit="" onChange={setBorderOpacity} />
+            <SliderRow id="glass-border-opacity" labelBn="বর্ডারের অস্বচ্ছতা" labelEn="Border opacity" value={borderOpacity} min={0} max={1} step={0.05} unit="" onChange={setBorderOpacity} />
             <SliderRow id="glass-border-width" labelBn="বর্ডারের পুরুত্ব" labelEn="Border width" value={borderWidthPx} min={0} max={5} step={1} unit="px" onChange={setBorderWidthPx} />
             <SliderRow id="glass-radius" labelBn="কোণার গোল" labelEn="Corner radius" value={radiusPx} min={0} max={40} step={1} unit="px" onChange={setRadiusPx} />
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, margin: '12px 0 0', cursor: 'pointer' }}>

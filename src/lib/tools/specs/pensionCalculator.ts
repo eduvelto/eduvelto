@@ -38,8 +38,8 @@ export const pensionCalculatorSpec: GeneratedToolSpec = {
     'পেনশন ক্যালকুলেটর', 'সরকারি পেনশন হিসাব',
   ],
   sourceNote: {
-    bn: 'উৎস: অর্থ বিভাগ, অর্থ মন্ত্রণালয় — সরকারি পেনশন বিধি: ২৫ বছর বা বেশি চাকরিতে মোট পেনশন শেষ মূল বেতনের ৯০%; অর্ধেক সমর্পণের বিনিময়ে আনুতোষিক, ২০ বছর বা বেশি চাকরিতে প্রতি টাকায় ২৩০ টাকা (নভেম্বর ২০২৬)।',
-    en: 'Source: Finance Division, Ministry of Finance — government pension rules: 25 or more years of service gives a gross pension of 90% of last basic pay; half is surrendered for gratuity at ৳230 per taka for 20 or more years of service (November 2026).',
+    bn: 'উৎস: অর্থ বিভাগ, অর্থ মন্ত্রণালয় — সরকারি পেনশন বিধি: ২৫ বছর বা বেশি চাকরিতে মোট পেনশন শেষ মূল বেতনের ৯০%; অর্ধেক সমর্পণের বিনিময়ে আনুতোষিকের হার প্রতি টাকায় — ৫ থেকে ১০ বছরের কম চাকরিতে ২৬৫, ১০ থেকে ১৫ বছরের কমে ২৬০, ১৫ থেকে ২০ বছরের কমে ২৪৫, ২০ বছর বা বেশিতে ২৩০ টাকা (১ জুলাই ২০২৬ থেকে কার্যকর গেজেটে হার অপরিবর্তিত; ১৮ ডিসেম্বর ২০২৬-এ যাচাই)।',
+    en: 'Source: Finance Division, Ministry of Finance — government pension rules: 25 or more years of service gives a gross pension of 90% of last basic pay; half is surrendered for gratuity at, per taka surrendered, ৳265 (5 to under 10 years), ৳260 (10 to under 15), ৳245 (15 to under 20) and ৳230 (20 or more) — rates unchanged in the gazette effective 1 July 2026 (verified 18 Dec 2026).',
   },
   fields: [
     {

@@ -14,9 +14,10 @@
 // - 10-year validity only for applicants aged 18 and above.
 // - Source note (shown on the page): in-country fees only — missions
 //   abroad charge different fees; confirm on epassport.gov.bd before paying.
-// FLAG (depth24): fees verified 2 Dec 2026 — dated government rates;
-// re-confirm on epassport.gov.bd before any future change. Do not
-// edit the table from memory.
+// Fees re-verified unchanged 18 Dec 2026 against the official
+// epassport.gov.bd passport-fees page — dated government rates;
+// re-confirm there before any future change. Do not edit the
+// table from memory.
 // Pure logic: no React, no network, no storage.
 
 export type PassportPages = 48 | 64;

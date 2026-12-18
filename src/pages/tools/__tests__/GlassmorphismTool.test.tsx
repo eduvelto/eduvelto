@@ -51,8 +51,8 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('GlassmorphismTool rendered HTML', () => {
   it('renders the input and options panel side by side in Bangla', async () => {
-    const html = await renderTool();
-    expect(html).toContain('ব্যাকড্রপ ব্লার, স্বচ্ছতা আর হালকা বর্ডার');
+    const html = await renderTool('bn');
+    expect(html).toContain('ব্যাকড্রপ ব্লার, অস্বচ্ছতা');
     expect(html).toContain('id="glass-color"');
     expect(html).toContain('গ্লাসের রং');
     expect(html).toContain('CSS কপি করুন');
