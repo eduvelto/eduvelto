@@ -379,6 +379,8 @@ export const PRERENDER_STATIC_PATHS = [
   '/disclaimer',
   '/copyright-policy',
   '/faq',
+  // Phase 3.1 (18 Dec 2026): BD government holidays 2026 page.
+  '/holidays',
   '/creator',
   '/accessibility',
   '/life',
@@ -1156,7 +1158,7 @@ export const LINK_REWRITE_SEGMENTS = [
   'custom-paper', 'dictionary', 'english-course', 'verified-answers',
   'store', 'news', 'games', 'faq', 'accessibility', 'copyright-policy',
   'convert', 'services', 'sports', 'sheet-builder', 'smartboard',
-  'contribute', 'my-orders', 'whatsapp', 'exam', 'progress', 'routine',
+  'contribute', 'my-orders', 'whatsapp', 'exam', 'progress', 'routine', 'holidays',
   'social', 'free-quiz', 'mock-exam', 'live-exam',
 ];
 
@@ -1410,10 +1412,10 @@ export function getThinDictionarySlugs(thinWordsSource) {
   return slugs;
 }
 
-/** Converter pair URLs for the sitemap ONLY (28 Nov 2026, owner
- *  safety rule 4): pair pages are NOT prerendered as static HTML —
- *  one dynamic client-side route (/convert/:pair) renders every
- *  registry pair, and this function returns only the genuinely
+/** Converter pair URLs (28 Nov 2026, owner safety rule 4;
+ *  prerendered since Phase 3.1, 18 Dec 2026): one dynamic
+ *  client-side route (/convert/:pair) renders every registry
+ *  pair, and this function returns only the genuinely
  *  useful pairs for the sitemap: pairs starting from a commonly-used
  *  unit (SITEMAP_FROM_UNITS in lifeConverters.ts, 152 paths).
  *  Currency is deliberately NOT here: the site has no live
@@ -2457,6 +2459,35 @@ export function buildDictionaryShell(template) {
   return out;
 }
 
+/** The clean not-found shell (Phase 3.1, 18 Dec 2026):
+ *  dist/not-found-shell.html — the vite template with ALL home SEO
+ *  stripped (no canonical, no hreflang, no Open Graph/Twitter, no
+ *  JSON-LD, no description) plus a not-found title and robots
+ *  noindex. The Pages Function serves it with HTTP 404 for
+ *  unknown routes and unknown dictionary words, so a junk URL
+ *  never carries the homepage's canonical/OG identity. The body
+ *  and scripts stay, so the SPA still boots and renders the
+ *  branded NotFoundPage. Head comments are stripped too — several
+ *  mention canonical/hreflang and would read as leftover SEO. */
+export function buildNotFoundShell(template) {
+  const headStart = template.indexOf('<head>');
+  const headEnd = template.indexOf('</head>');
+  if (headStart === -1 || headEnd === -1) {
+    throw new Error('not-found shell: template shape changed');
+  }
+  const headInner = stripShellSeo(template.slice(headStart + '<head>'.length, headEnd))
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    .replace(/<meta name="robots"[^>]*>/g, '');
+  return (
+    template.slice(0, headStart + '<head>'.length) +
+    headInner +
+    '\n    <title>Page not found — Eduvelto</title>' +
+    '\n    <meta name="robots" content="noindex, nofollow" />\n  ' +
+    template.slice(headEnd)
+  );
+}
+
 function writeFile(outDir, relPath, content) {
   const full = join(outDir, relPath);
   mkdirSync(dirname(full), { recursive: true });
@@ -2664,13 +2695,13 @@ async function main() {
   } catch (err) {
     console.warn(`WARN: could not derive practice-group paths: ${err.message}`);
   }
-  // --- Converter pair sitemap paths (28 Nov 2026, owner safety
-  //  rule 4) --- Derived from the lifeConverters source of truth
-  //  (src/lib/lifeConverters.ts) — ONLY the genuinely useful pairs
-  //  (starting from a commonly-used unit). They go in the sitemap
-  //  ONLY: NO static HTML is rendered for them (one dynamic
-  //  /convert/:pair route serves every registry pair client-side),
-  //  keeping the deployed file count and build time sane. A future
+  // --- Converter pair paths (28 Nov 2026, owner safety rule 4;
+  //  prerendered since Phase 3.1, 18 Dec 2026) --- Derived from
+  //  the lifeConverters source of truth (src/lib/lifeConverters.ts)
+  //  — ONLY the genuinely useful pairs (starting from a
+  //  commonly-used unit). They join staticPaths below: bn+en HTML
+  //  is rendered for each and the sitemap entry comes from the
+  //  same loop (count unchanged). A future
   //  unit adds its pairs automatically — no prerender-list edit per
   //  unit. No currency pairs: the site has no live exchange-rate
   //  source.
@@ -2678,7 +2709,7 @@ async function main() {
   try {
     const convertersSource = readFileSync(join(root, 'src/lib/lifeConverters.ts'), 'utf8');
     convertPairPaths = getConvertPairPaths(convertersSource);
-    console.log(`Convert pairs (sitemap only): ${convertPairPaths.length} paths`);
+    console.log(`Convert pairs (prerendered + sitemap): ${convertPairPaths.length} paths`);
   } catch (err) {
     console.warn(`WARN: could not derive convert pair paths: ${err.message}`);
   }
@@ -2717,7 +2748,12 @@ async function main() {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
 
-  const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths, ...dictionaryWordPaths, ...practiceGroupPaths];
+  // Phase 3.1 (18 Dec 2026): convert pair pages (152) are
+  // PRERENDERED like every other static path — they join
+  // staticPaths, so the loop below renders bn+en HTML and pushes
+  // their sitemap entries. The old sitemap-only push is removed,
+  // so the sitemap count is unchanged.
+  const staticPaths = [...PRERENDER_STATIC_PATHS, ...academicPracticePaths, ...toolPaths, ...dictionaryWordPaths, ...practiceGroupPaths, ...convertPairPaths];
   const dictionaryWordPathSet = new Set(dictionaryWordPaths);
   const slice = parseSlice(process.env.PRERENDER_SLICE);
   const inSlice = (i) => !slice || i % slice.of === slice.at;
@@ -2774,7 +2810,7 @@ async function main() {
       // fully first time, so this rarely fires after page one.
       // question-maker joined 18 Dec 2026 (Phase 3 SEO): it
       // prerendered shell-only with no H1 in the static HTML.
-      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary|jobs|admissions|question-maker)(\/|$)/.test(url)) {
+      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary|jobs|admissions|question-maker|convert|faq|holidays)(\/|$)/.test(url)) {
         await new Promise((r) => setTimeout(r, 10));
         const retry = render(url, initialData);
         if (retry.html.length > html.length) ({ html, helmet } = retry);
@@ -2832,9 +2868,9 @@ async function main() {
   // practice paths (hub + subjects + chapters) + the derived tool
   // paths (hub + tools) + the derived dictionary word paths
   // (6,795 word pages) + the derived practice-group paths (Question
-  // SEO Phase B, 4 Dec 2026). Converter pair paths are NOT in
-  // staticPaths — they are sitemap-only and never prerendered (F5,
-  // 8 Dec 2026: pushed to the sitemap directly, below).
+  // SEO Phase B, 4 Dec 2026) + the converter pair paths (152,
+  // prerendered since Phase 3.1 — sitemap entries come from this
+  // same loop, so the sitemap count did not change).
   // Thin dictionary word pages are likewise never rendered since
   // coordinator #13 (7 Dec 2026): they are skipped in the render
   // branch below (Cloudflare 20,000-file limit + slice OOM) — and
@@ -2900,17 +2936,9 @@ async function main() {
     }
   }
 
-  // F5 (8 Dec 2026): convert pair pages join the sitemap ONLY now that
-  // they have real SEO (the /convert/:pair branch in src/lib/seo.ts).
-  // They are NOT prerendered — one dynamic route serves them
-  // client-side — so this adds sitemap entries without adding files.
-  for (const pairPath of convertPairPaths) {
-    pushSitemapUrl({
-      loc: canonicalUrl(pairPath, 'bn'),
-      bn: canonicalUrl(pairPath, 'bn'),
-      en: canonicalUrl(pairPath, 'en'),
-    });
-  }
+  // Convert pair sitemap entries are pushed by the static-pages
+  // loop above (Phase 3.1: the pairs are prerendered static paths
+  // now) — no separate push, so the sitemap count is unchanged.
 
   // --- Book pages (both langs) ---
   for (let bi = 0; bi < books.length; bi += 1) {
@@ -2985,6 +3013,9 @@ async function main() {
   const dictionaryData = buildDictionaryWordsData(dictionaryWordEntries, thinDictionarySlugs);
   writeFile(distDir, 'dictionary-words.json', `${JSON.stringify(dictionaryData)}\n`);
   writeFile(distDir, 'dictionary-shell.html', buildDictionaryShell(template));
+  // Clean not-found shell (Phase 3.1): written in full by every
+  // slice run, like the dictionary shell.
+  writeFile(distDir, 'not-found-shell.html', buildNotFoundShell(template));
   console.log(`Dictionary data: ${Object.keys(dictionaryData).length} words -> dist/dictionary-words.json + dictionary-shell.html`);
 
   console.log(`Rendered pages: ${rendered} (${staticPaths.length} static paths (${phasedStatic} phased x 8 langs, rest x 2 langs) + ${books.length} books x 2 langs)`);

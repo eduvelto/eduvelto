@@ -74,6 +74,8 @@ import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from 
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
 import { toolWebApplicationJsonLd } from './toolSeo';
+import { FAQ_CONTENT, faqPageJsonLdFor } from './faqContent';
+import { HOLIDAYS_FAQ } from './holidays2026';
 import { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, dictionaryBnForSlug, ogLocaleForLang, type SeoData } from './seoCore';
 
 export { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, ogLocaleForLang };
@@ -282,7 +284,8 @@ export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {
     setMetaByProperty('og:title', seo.title);
     setMetaByProperty('og:description', seo.description);
     setMetaByProperty('og:type', seo.ogType ?? 'website');
-    setMetaByProperty('og:url', seo.canonical);
+    if (seo.canonical) setMetaByProperty('og:url', seo.canonical);
+    else document.querySelector('meta[property="og:url"]')?.remove();
     // OG locale follows the page language (IMP-34): setMetaByProperty
     // updates the static shell tags in place (bn_BD + en_US alternate
     // for the default bn home shell; swapped on EN pages). The other
@@ -306,7 +309,8 @@ export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {
     // noindex leaking onto a real page would hide it from Google.
     if (seo.robots) setMetaByName('robots', seo.robots);
     else removeMetaByName('robots');
-    setCanonical(seo.canonical);
+    if (seo.canonical) setCanonical(seo.canonical);
+    else document.querySelector('link[rel="canonical"]')?.remove();
     // hreflang (Phase 1, 25 Nov 2026, SSG + bilingual; widened to 8
     // languages 28 Nov 2026; scoped 30 Nov 2026): reciprocal URLs
     // only for the languages the page exists in as static content
@@ -315,14 +319,22 @@ export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {
     // so a route change from a phased page cannot leave hi/ar/…
     // links behind on a bn/en-only page. The canonical itself is
     // already lang-prefixed (see resolveRouteSeo).
-    const hreflang = hreflangUrlsForPage(seo.canonical, lang);
-    for (const [l, href] of Object.entries(hreflang)) {
-      if (l === 'xDefault') continue;
-      setLink('alternate', l, href);
-    }
-    setLink('alternate', 'x-default', hreflang.xDefault);
-    for (const l of SUPPORTED_LANGS) {
-      if (!(l in hreflang)) {
+    if (seo.canonical) {
+      const hreflang = hreflangUrlsForPage(seo.canonical, lang);
+      for (const [l, href] of Object.entries(hreflang)) {
+        if (l === 'xDefault') continue;
+        setLink('alternate', l, href);
+      }
+      setLink('alternate', 'x-default', hreflang.xDefault);
+      for (const l of SUPPORTED_LANGS) {
+        if (!(l in hreflang)) {
+          document.querySelector(`link[rel="alternate"][hreflang="${l}"]`)?.remove();
+        }
+      }
+    } else {
+      // No canonical (noindex fallback): no hreflang either, and
+      // stale alternates from the previous route are removed.
+      for (const l of [...SUPPORTED_LANGS, 'x-default']) {
         document.querySelector(`link[rel="alternate"][hreflang="${l}"]`)?.remove();
       }
     }
@@ -1133,6 +1145,19 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn:
       'Answers to the most-asked questions about Eduvelto — free features, question papers, store and library.',
     crumbEn: 'FAQ',
+  },
+  // Phase 3.1 (18 Dec 2026): BD government holidays 2026 — a real
+  // content page (not a tool), bn+en, FAQPage schema from the same
+  // shared items the page renders (lib/holidays2026.ts).
+  '/holidays': {
+    title: 'সরকারি ছুটির তালিকা ২০২৬ — আজকে কি সরকারি ছুটি? | Eduvelto',
+    description:
+      'বাংলাদেশ সরকারের ঘোষিত ২০২৬ সালের সরকারি ছুটির তালিকা — সাধারণ ছুটি ও নির্বাহী আদেশে ছুটি, আজ ছুটি কি না ও পরের ছুটি কবে।',
+    crumb: 'সরকারি ছুটি ২০২৬',
+    titleEn: 'Bangladesh Holidays 2026 — Is Today a Holiday? | Eduvelto',
+    descriptionEn:
+      'Bangladesh government holidays 2026 as announced — general holidays and holidays by executive order, whether today is a holiday and when the next one falls.',
+    crumbEn: 'Holidays 2026',
   },
   '/creator': {
     title: 'ক্রিয়েটর হাব — থাম্বনেইল, কেস, শব্দ গণনা | Eduvelto',
@@ -5725,6 +5750,13 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       });
     }
   }
+  if (path === '/faq' || path === '/holidays') {
+    // FAQPage (Phase 3.1, 18 Dec 2026): built from the SAME shared
+    // items the page renders (lib/faqContent.ts FAQ_CONTENT /
+    // lib/holidays2026.ts HOLIDAYS_FAQ), so schema and visible
+    // questions/answers match word for word in both languages.
+    jsonLd.push(faqPageJsonLdFor(path === '/faq' ? FAQ_CONTENT : HOLIDAYS_FAQ, lang, canonical));
+  }
   if (path === '/jobs') {
     // ItemList (23 Nov 2026, Gemini fold-in): the hub renders a real
     // card grid of all 15 exam hubs — list them with their real URLs.
@@ -6611,7 +6643,10 @@ export function resolveFallbackSeo(pathname: string, lang: SupportedLang = 'bn')
   return {
     title: homeOverlay?.title ?? (lang === 'bn' ? home.title : home.titleEn),
     description: homeOverlay?.description ?? (lang === 'bn' ? home.description : home.descriptionEn),
-    canonical: `${SITE_URL}/${lang}/`,
+    // Phase 3.1 (18 Dec 2026): NO canonical — an unknown URL must
+    // not canonicalise to the homepage (the clean not-found shell
+    // carries no canonical/hreflang/OG either). SeoHead omits the
+    // canonical link, hreflang and og:url when it is absent.
     ogType: 'website',
     ogImage: OG_IMAGE_URL,
     robots: 'noindex, nofollow',

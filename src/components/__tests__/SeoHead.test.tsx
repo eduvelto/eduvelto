@@ -5,7 +5,8 @@
 // (renderToString + helmet context) — the same path the prerender
 // script reads — and asserts the exact tag set a crawler sees:
 // title, description, canonical, reciprocal hreflang (bn / en /
-// x-default -> bn), OG + Twitter, robots only when asked, and one
+// x-default -> en, bn on Bangla-only pages), OG + Twitter, robots
+// only when asked, and one
 // JSON-LD script per object.
 
 import { describe, expect, it } from 'vitest';
@@ -47,7 +48,7 @@ describe('<SeoHead />', () => {
     // parser (the prerender script normalises it to lowercase).
     expect(out.link).toContain('hrefLang="bn" href="https://eduvelto.com/bn/jobs/bcs"');
     expect(out.link).toContain('hrefLang="en" href="https://eduvelto.com/en/jobs/bcs"');
-    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/bn/jobs/bcs"');
+    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/en/jobs/bcs"');
   });
 
   it('uses the en canonical + en locale on en pages', () => {
@@ -59,7 +60,7 @@ describe('<SeoHead />', () => {
       jsonLd: [],
     });
     expect(out.link).toContain('rel="canonical" href="https://eduvelto.com/en/jobs/bcs"');
-    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/bn/jobs/bcs"');
+    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/en/jobs/bcs"');
     expect(out.meta).toContain('property="og:locale" content="en_US"');
     expect(out.meta).toContain('property="og:locale:alternate" content="bn_BD"');
   });
@@ -130,13 +131,16 @@ describe('<SeoHead />', () => {
     });
     expect(out.link).toContain('hrefLang="bn" href="https://eduvelto.com/bn/jobs/bcs"');
     expect(out.link).toContain('hrefLang="en" href="https://eduvelto.com/en/jobs/bcs"');
-    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/bn/jobs/bcs"');
+    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/en/jobs/bcs"');
     expect(out.link).not.toContain('hrefLang="hi"');
     expect(out.link).not.toContain('hrefLang="ar"');
     expect(out.link).not.toContain('hrefLang="id"');
   });
 
-  it('emits all 8 hreflang alternates on phased pages', () => {
+  it('scopes phased pages to indexable locales only (bn/en, x-default -> en)', () => {
+    // Phased pages render in 8 languages, but hi/ar/pt/fr/id are
+    // noindexed (isIndexableLocale) — advertising them as hreflang
+    // alternates would contradict the sitemap (bn/en only).
     const out = renderSeoHead({
       title: 'বিএমআই ক্যালকুলেটর | Eduvelto',
       description: 'BMI হিসাব করুন।',
@@ -144,9 +148,41 @@ describe('<SeoHead />', () => {
       lang: 'bn',
       jsonLd: [],
     });
-    for (const l of ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']) {
-      expect(out.link).toContain(`hrefLang="${l}" href="https://eduvelto.com/${l}/tools/bmi-calculator"`);
+    expect(out.link).toContain('hrefLang="bn" href="https://eduvelto.com/bn/tools/bmi-calculator"');
+    expect(out.link).toContain('hrefLang="en" href="https://eduvelto.com/en/tools/bmi-calculator"');
+    for (const l of ['hi', 'ar', 'es', 'pt', 'fr', 'id']) {
+      expect(out.link).not.toContain(`hrefLang="${l}"`);
     }
-    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/bn/tools/bmi-calculator"');
+    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/en/tools/bmi-calculator"');
+  });
+
+  it('Bangla-only pages advertise bn only, x-default -> bn (Phase 3.1)', () => {
+    // /question-maker's body is Bangla on every URL; its /en/ URL is
+    // noindexed and the sitemap lists bn only, so hreflang must not
+    // advertise an English alternate.
+    const out = renderSeoHead({
+      title: 'প্রশ্নপত্র বানান | Eduvelto',
+      description: 'প্রশ্নপত্র বানান।',
+      canonical: 'https://eduvelto.com/bn/question-maker',
+      lang: 'bn',
+      jsonLd: [],
+    });
+    expect(out.link).toContain('hrefLang="bn" href="https://eduvelto.com/bn/question-maker"');
+    expect(out.link).not.toContain('hrefLang="en"');
+    expect(out.link).toContain('hrefLang="x-default" href="https://eduvelto.com/bn/question-maker"');
+  });
+
+  it('emits no canonical, hreflang or og:url when canonical is absent (noindex fallback)', () => {
+    const out = renderSeoHead({
+      title: 'Eduvelto',
+      description: 'Free education platform.',
+      lang: 'en',
+      robots: 'noindex, nofollow',
+      jsonLd: [],
+    });
+    expect(out.link).not.toContain('rel="canonical"');
+    expect(out.link).not.toContain('hrefLang=');
+    expect(out.meta).not.toContain('property="og:url"');
+    expect(out.meta).toContain('name="robots" content="noindex, nofollow"');
   });
 });

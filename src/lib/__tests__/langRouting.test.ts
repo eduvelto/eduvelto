@@ -137,6 +137,16 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
     expect(h.xDefault).toBe('https://eduvelto.com/en/jobs/bcs');
   });
 
+  it('Bangla-only QPG pages advertise bn only, x-default -> bn (Phase 3.1)', () => {
+    for (const path of ['/custom-paper', '/pricing', '/question-paper-generator', '/question-maker', '/omr-evaluator']) {
+      expect([...langsForBarePath(path)], path).toEqual(['bn']);
+      const h = hreflangUrlsForPage(path, 'bn');
+      expect(h.bn, path).toBe(`https://eduvelto.com/bn${path}`);
+      expect('en' in h, path).toBe(false);
+      expect(h.xDefault, path).toBe(`https://eduvelto.com/bn${path}`);
+    }
+  });
+
   it('the src phased list matches the prerender sitemap list exactly', async () => {
     // scripts/prerender.mjs is the single source for the sitemap;
     // src/lib/langRouting.ts mirrors it for on-page hreflang. If

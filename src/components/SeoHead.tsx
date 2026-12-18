@@ -38,8 +38,9 @@ export type SeoHeadProps = {
   description: string;
   /** Absolute canonical URL, lang-prefixed (e.g. https://eduvelto.com/bn/jobs/bcs) —
    *  EXCEPT app routes (/exam, /progress), whose canonical is the bare URL
-   *  (23:00 check, 25 Nov 2026). */
-  canonical: string;
+   *  (23:00 check, 25 Nov 2026). Absent only for the noindex
+   *  fallback (Phase 3.1): no canonical, no hreflang, no og:url. */
+  canonical?: string;
   lang: SupportedLang;
   ogType?: string;
   ogImage?: string;
@@ -58,15 +59,15 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
   // actually exists in as static content (indexable locales only —
   // bn/en, plus es for /privacy-policy) — see hreflangUrlsForPage;
   // the sitemap scopes the same way.
-  const isBareCanonical = stripLangPrefix(new URL(canonical).pathname).lang === null;
-  const hreflang = isBareCanonical ? null : hreflangUrlsForPage(canonical, lang);
+  const isBareCanonical = !canonical || stripLangPrefix(new URL(canonical).pathname).lang === null;
+  const hreflang = isBareCanonical || !canonical ? null : hreflangUrlsForPage(canonical, lang);
   const ogLocale = ogLocaleForLang(lang);
   const image = ogImage ?? OG_IMAGE_URL;
   return (
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={canonical} />
+      {canonical ? <link rel="canonical" href={canonical} /> : null}
       {/* No fragment wrapper: react-helmet-async drops fragment
           children, so each alternate is a direct conditional child.
           Phased 8-language rollout (28 Nov 2026): one hreflang link
@@ -82,7 +83,7 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={ogType ?? 'website'} />
-      <meta property="og:url" content={canonical} />
+      {canonical ? <meta property="og:url" content={canonical} /> : null}
       <meta property="og:locale" content={ogLocale.locale} />
       {ogLocale.alternates.map((alt) => (
         <meta key={alt} property="og:locale:alternate" content={alt} />
@@ -113,8 +114,8 @@ export function seoHeadData(props: SeoHeadProps) {
   // Otherwise the alternates are scoped to the page's real static
   // languages (indexable locales only — bn/en, plus es for
   // /privacy-policy) — see hreflangUrlsForPage.
-  const isBareCanonical = stripLangPrefix(new URL(props.canonical).pathname).lang === null;
-  const hreflang = isBareCanonical ? null : hreflangUrlsForPage(props.canonical, props.lang);
+  const isBareCanonical = !props.canonical || stripLangPrefix(new URL(props.canonical).pathname).lang === null;
+  const hreflang = isBareCanonical || !props.canonical ? null : hreflangUrlsForPage(props.canonical, props.lang);
   return {
     title: props.title,
     description: props.description,
@@ -122,6 +123,7 @@ export function seoHeadData(props: SeoHeadProps) {
     hreflang,
     ogLocale: ogLocaleForLang(props.lang),
     ogImage: props.ogImage ?? OG_IMAGE_URL,
-    alternateLangUrl: (target: SupportedLang) => alternateLangUrl(props.canonical, target),
+    alternateLangUrl: (target: SupportedLang) =>
+      props.canonical ? alternateLangUrl(props.canonical, target) : '',
   };
 }

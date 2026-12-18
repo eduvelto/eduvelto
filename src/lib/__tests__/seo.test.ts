@@ -1469,12 +1469,12 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     }
   });
 
-  it('resolveFallbackSeo noindexes junk URLs with the home canonical', () => {
+  it('resolveFallbackSeo noindexes junk URLs with NO canonical (Phase 3.1)', () => {
     const home = resolveRouteSeo('/')!;
     const junk = resolveFallbackSeo('/jobs/primary');
     expect(junk).not.toBeNull();
     expect(junk!.robots).toBe('noindex, nofollow');
-    expect(junk!.canonical).toBe(`${SITE_URL}/bn/`);
+    expect(junk!.canonical).toBeUndefined();
     expect(junk!.title).toBe(home.title);
     expect(junk!.description).toBe(home.description);
     // /founder resolves in resolveRouteSeo since Phase 2, so the
@@ -2400,7 +2400,7 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
     const fb = resolveFallbackSeo('/jobs/primary', 'en')!;
     expect(fb.title).toBe("Eduvelto — Smart Tools & Learning Hub for Everyone");
     expect(fb.title).not.toMatch(BN);
-    expect(fb.canonical).toBe(`${SITE_URL}/en/`);
+    expect(fb.canonical).toBeUndefined();
     expect(fb.robots).toBe('noindex, nofollow');
     expect(resolveFallbackSeo('/founder', 'en')!.robots).toBe('noindex, nofollow');
   });
@@ -2703,7 +2703,7 @@ describe('resolveRouteSeo — bilingual /:lang canonicals (Phase 1, 25 Nov 2026)
 
   it('fallback SEO on a lang-prefixed junk URL keeps the lang + noindex', () => {
     const fb = resolveFallbackSeo('/en/jobs/not-an-exam', 'en')!;
-    expect(fb.canonical).toBe('https://eduvelto.com/en/');
+    expect(fb.canonical).toBeUndefined();
     expect(fb.robots).toBe('noindex, nofollow');
   });
 });
@@ -2773,7 +2773,7 @@ describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 
       expect(seo.description.length).toBeLessThanOrEqual(160);
       expect(seo.canonical).toBe(`${SITE_URL}/${lang}/${hub}/practice-drafts/${slug}`);
       // hreflang bn/en via the existing helpers, x-default → en (default).
-      const hreflang = hreflangUrlsForPage(seo.canonical, lang);
+      const hreflang = hreflangUrlsForPage(seo.canonical!, lang);
       expect(hreflang.bn).toBe(`${SITE_URL}/bn/${hub}/practice-drafts/${slug}`);
       expect(hreflang.en).toBe(`${SITE_URL}/en/${hub}/practice-drafts/${slug}`);
       expect(hreflang.xDefault).toBe(`${SITE_URL}/en/${hub}/practice-drafts/${slug}`);

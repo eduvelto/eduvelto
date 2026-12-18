@@ -151,3 +151,5 @@ export function buildDictionaryWordsData(
   thinSlugs: Set<string>,
 ): Record<string, [string, string, string, string, string, string, number]>;
 export function buildDictionaryShell(template: string): string;
+
+export function buildNotFoundShell(template: string): string;

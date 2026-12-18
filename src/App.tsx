@@ -226,6 +226,7 @@ const CertificatePolicyPage = lazy(() => import('./pages/CertificatePolicyPage')
 const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage'));
 const CopyrightPolicyPage = lazy(() => import('./pages/CopyrightPolicyPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
+const HolidaysPage = lazy(() => import('./pages/HolidaysPage'));
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'));
 const OpportunityHubPage = lazy(() => import('./pages/OpportunityHubPage'));
 const OpportunityDetailPage = lazy(() => import('./pages/OpportunityDetailPage'));
@@ -1744,6 +1745,7 @@ export default function App() {
         <Route path="disclaimer" element={<DisclaimerPage />} />
         <Route path="copyright-policy" element={<CopyrightPolicyPage />} />
         <Route path="faq" element={<FaqPage />} />
+        <Route path="holidays" element={<HolidaysPage />} />
         <Route path="accessibility" element={<AccessibilityPage />} />
         {/* Locale-prefixed exam/progress/routine/social (25 Nov 2026):
             these four pages were top-level routes only (/exam, /progress,
@@ -1857,6 +1859,7 @@ export default function App() {
         <Route path="/smartboard" element={<LegacyRedirect />} />
         <Route path="/smartboard/*" element={<LegacyRedirect />} />
         <Route path="/faq" element={<LegacyRedirect />} />
+        <Route path="/holidays" element={<LegacyRedirect />} />
         <Route path="/creator" element={<LegacyRedirect />} />
         <Route path="/accessibility" element={<LegacyRedirect />} />
         <Route path="/copyright-policy" element={<LegacyRedirect />} />

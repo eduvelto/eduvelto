@@ -37,6 +37,7 @@ import type { FullToolMeta } from '../lib/toolsMetaDetails';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import type { ToolGuideSections } from '../lib/toolsGuides';
 import { faqPageJsonLd, relatedToolsFor } from '../lib/toolSeo';
+import { registeredToolContent } from '../lib/toolContentRegistry';
 import { langUrl, SITE_URL } from '../lib/langRouting';
 import { ToolIcon } from '../components/ToolIcon';
 import AdSlot from '../components/AdSlot';
@@ -126,10 +127,20 @@ export default function ToolsDetailPage() {
   // toolsGuides) dynamic-imports at idle and merges in. Before, both
   // blocked the tool UI itself on every tool page.
   const slimMeta = slug ? toolBySlug(slug) : undefined;
-  const [fullMeta, setFullMeta] = useState<FullToolMeta | undefined>(undefined);
-  const [guide, setGuide] = useState<{ guideBn: string; guideEn: string } | undefined>(undefined);
-  const [guideSections, setGuideSections] = useState<ToolGuideSections | undefined>(undefined);
-  const [detailsLoaded, setDetailsLoaded] = useState(false);
+  // Phase 3.1 (18 Dec 2026): SSR/prerender registers the heavy
+  // prose synchronously (entry-server + toolContentRegistry), so
+  // the static HTML carries the guide, FAQ and below-the-fold
+  // sections. On the client nothing is registered and the idle
+  // dynamic import below is unchanged.
+  const syncContent = slug ? registeredToolContent(slug) : null;
+  const [idleFullMeta, setFullMeta] = useState<FullToolMeta | undefined>(undefined);
+  const [idleGuide, setGuide] = useState<{ guideBn: string; guideEn: string } | undefined>(undefined);
+  const [idleGuideSections, setGuideSections] = useState<ToolGuideSections | undefined>(undefined);
+  const [idleDetailsLoaded, setDetailsLoaded] = useState(false);
+  const fullMeta = syncContent?.fullMeta ?? idleFullMeta;
+  const guide = syncContent?.guide ?? idleGuide;
+  const guideSections = syncContent?.guideSections ?? idleGuideSections;
+  const detailsLoaded = syncContent !== null || idleDetailsLoaded;
   useEffect(() => {
     if (!slug) return;
     let live = true;
@@ -218,11 +229,20 @@ export default function ToolsDetailPage() {
   const guideText = guide ? (lang === 'bn' ? guide.guideBn : guide.guideEn) : null;
   // Tool-SEO program (27 Nov 2026): 5 related tools, same-category first.
   const related = relatedToolsFor(meta, 5);
-  // FAQPage JSON-LD from this tool's structured guide (same canonical
-  // as resolveRouteSeo). Renders only when the guide has FAQs; the
+  // FAQPage JSON-LD matching the VISIBLE FAQs (Phase 3.1): the
+  // structured guide's FAQ block (ToolGuide) plus the details
+  // FAQ section (ToolPageSections meta.faqs), in visible order,
+  // deduped by question. Same canonical as resolveRouteSeo; the
   // body <script> is picked up by SSR/prerender like the head tags.
-  const faqJsonLd = guideSections
-    ? faqPageJsonLd(guideSections[lang === 'bn' ? 'bn' : 'en'].faq, `${SITE_URL}/${lang}/tools/${meta.slug}`)
+  const visibleFaqs = [
+    ...(guideSections ? guideSections[lang === 'bn' ? 'bn' : 'en'].faq : []),
+    ...(detailsLoaded ? (meta.faqs ?? []).map((f) => ({
+      q: lang === 'bn' ? f.qBn : f.qEn,
+      a: lang === 'bn' ? f.aBn : f.aEn,
+    })) : []),
+  ].filter((item, i, all) => all.findIndex((x) => x.q === item.q) === i);
+  const faqJsonLd = visibleFaqs.length > 0
+    ? faqPageJsonLd(visibleFaqs, `${SITE_URL}/${lang}/tools/${meta.slug}`)
     : undefined;
   const ToolUI =
     TOOL_COMPONENTS[meta.slug] ??
