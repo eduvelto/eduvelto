@@ -374,6 +374,11 @@ const NEWS_SLUGS = new Set([
   'comilla-university-admission-2026-27',
   'civil-surgeon-jashore-recruitment-199-posts-2026',
   'government-circulars-mid-december-2026-roundup',
+  'sciences-po-emile-boutmy-scholarship-2027',
+  'university-of-amsterdam-llams-scholarship-2027',
+  'uppsala-university-global-scholarship-2027',
+  'university-of-gothenburg-axel-adler-scholarship-2027',
+  'chittagong-university-admission-2026-27',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity

@@ -307,9 +307,9 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(33);
+    expect(OPPORTUNITY_SEED).toHaveLength(36);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(33);
+    expect(rendered).toHaveLength(36);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'adb-japan-scholarship',
       'au-emerging-global-leader-2027',
@@ -322,8 +322,10 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'epfl-excellence-fellowship-2027',
       'erasmus-mundus-joint-masters-2027',
       'gates-cambridge-2027',
+      'geneva-academy-llm-mas-scholarship-2027',
       'global-ugrad-2027',
       'google-skillshop',
+      'itm-antwerp-dgd-scholarship-2027',
       'jj-wbgsp-2027',
       'kaggle-learn',
       'kaist-fall-2027',
@@ -341,6 +343,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'sydney-rtp-international-2027',
       'turkiye-scholarships-2027',
       'undrr-intern-pm-2026',
+      'unfccc-remote-internship-2027',
       'unicef-writer-editor-2026',
       'unsw-international-term2-2027',
       'upwork',
