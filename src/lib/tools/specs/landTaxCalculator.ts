@@ -1,7 +1,9 @@
 // Eduvelto — Land Tax Calculator (generated tool, tools-generator batch 06, 3 Dec 2026).
 //
 // Bangladesh land development tax (ভূমি উন্নয়ন কর), per decimal per year.
-// Reported schedule (in force since 2015, as reported): agricultural land
+// Reported schedule (in force since 2015, as reported; NOT yet
+// confirmed against the official gazette schedule — 18 Dec 2026):
+// agricultural land
 // exempt up to 25 bigha; residential ৳10 rural, ৳20 upazila pourashava,
 // ৳40 district town, ৳50 other city corporations, ৳60 large city
 // corporations; commercial ৳300 in large city corporations.
@@ -46,8 +48,8 @@ export const landTaxCalculatorSpec: GeneratedToolSpec = {
     'ভূমি উন্নয়ন কর ক্যালকুলেটর', 'জমির খাজনা হিসাব', 'ভূমি কর প্রতি শতক',
   ],
   sourceNote: {
-    bn: 'হারের তালিকা: ভূমি মন্ত্রণালয়ের প্রতিবেদিত তালিকা (২০১৫ থেকে প্রযোজ্য বলে প্রতিবেদিত) ও ভূমি উন্নয়ন কর আইন ২০২৩ — ওয়েব অনুসন্ধান, ৩ ডিসেম্বর ২০২৬।',
-    en: 'Rate table: Ministry of Land reported schedule (reported in force since 2015) and Land Development Tax Act 2023 — web search, 3 December 2026.',
+    bn: 'হারের তালিকা: ভূমি মন্ত্রণালয়ের প্রতিবেদিত তালিকা (২০১৫ থেকে প্রযোজ্য বলে প্রতিবেদিত) ও ভূমি উন্নয়ন কর আইন ২০২৩ — ওয়েব অনুসন্ধান, ৩ ডিসেম্বর ২০২৬। এই হারের তালিকা এখনো সরকারি গেজেটের সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি, তাই এটিকে আনুষ্ঠানিক হার ধরা যাবে না।',
+    en: 'Rate table: Ministry of Land reported schedule (reported in force since 2015) and Land Development Tax Act 2023 — web search, 3 December 2026. This rate schedule has not yet been confirmed against the official gazette, so it must not be treated as the official rate list.',
   },
   fields: [
     {
@@ -127,8 +129,8 @@ export const landTaxCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'বার্ষিক কর', en: 'Yearly tax' }, value: `৳${fmt(tax)}` },
       ],
       note: {
-        bn: 'হার এলাকা ও ব্যবহারভেদে বদলায় — গ্রামে আবাসিক ১০ টাকা থেকে বড় সিটি করপোরেশনে বাণিজ্যিক ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত, তবে দাখিলার জন্য ১০ টাকা লাগে। এটা আনুমানিক হিসাব — ভূমি অফিসে মিলিয়ে নিন।',
-        en: 'Rates vary by area and use — from ৳10 per decimal for rural residential land to ৳300 for commercial land in large city corporations. Agricultural land is exempt up to 25 bigha, though a ৳10 dakhila fee applies. This is an estimate — confirm at the land office.',
+        bn: 'হার এলাকা ও ব্যবহারভেদে বদলায় — গ্রামে আবাসিক ১০ টাকা থেকে বড় সিটি করপোরেশনে বাণিজ্যিক ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত, তবে দাখিলার জন্য ১০ টাকা লাগে। হারের তালিকা এখনো সরকারি গেজেটের সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি — এটা আনুমানিক হিসাব, ভূমি অফিসে মিলিয়ে নিন।',
+        en: 'Rates vary by area and use — from ৳10 per decimal for rural residential land to ৳300 for commercial land in large city corporations. Agricultural land is exempt up to 25 bigha, though a ৳10 dakhila fee applies. The rate schedule has not yet been confirmed against the official gazette — this is an estimate, confirm at the land office.',
       },
       copyText: `Land tax: ${fmt(area)} decimals, ${cat.en} at ৳${fmt(cat.rate)} per decimal → ৳${fmt(tax)} per year.`,
     };

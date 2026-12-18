@@ -1,10 +1,13 @@
 // Eduvelto — prerender script tests (Phase 1, SSG + bilingual,
 // 25 Nov 2026, feature/ssg-bilingual-support).
 //
-// Tests the script against the LOCAL fixture (the 24 Nov 2026
-// backup — real data, never invented) and against stubbed
-// Firestore REST responses. The live-REST prerender run itself is
-// pending the quota reset and is NOT exercised here.
+// Tests the script against the committed fixture
+// (scripts/fixtures/books.json — real data, never invented) and
+// against stubbed Firestore REST responses. Batch3 (18 Dec 2026):
+// these tests used to read ../backups/eduvelto-backup-20261124-*.json
+// outside the repo; that file rotated away and 10 tests died with
+// ENOENT in every worktree. The committed fixture is the only book
+// source a test may depend on.
 
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -58,10 +61,9 @@ import { DICTIONARY_PRERENDER_LIMIT as TS_DICTIONARY_PRERENDER_LIMIT } from '../
 import type { Book } from '../content';
 import { bookSeoData, buildBookSummary as buildBookSummaryTs } from '../seo';
 
-const BACKUP_PATH = join(process.cwd(), '..', 'backups', 'eduvelto-backup-20261124-014508.json');
 // The prerender's live book source (30 Nov 2026 Honours deletion): the
-// fixture, not the 24 Nov backup — the sitemap-coverage test must derive
-// from the same books the prerender renders.
+// committed fixture — every test below derives from the same books
+// the prerender renders, never from an uncommitted backup file.
 const FIXTURE_PATH = join(process.cwd(), 'scripts', 'fixtures', 'books.json');
 
 function readSitemapPaths(): string[] {
@@ -204,17 +206,17 @@ describe('PRERENDER_STATIC_PATHS', () => {
   });
 });
 
-describe('normalizeBooksFixture (24 Nov backup)', () => {
-  it('loads all 609 real books, skips none, uses doc id + single title', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+describe('normalizeBooksFixture (committed fixture)', () => {
+  it('loads all 182 real books, skips none, uses doc id + single title', () => {
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books, skipped } = normalizeBooksFixture(raw);
-    expect(books.length).toBe(609);
+    expect(books.length).toBe(182);
     expect(skipped).toBe(0);
-    const first = books.find((b) => b.id === 'hons-211001');
-    expect(first?.title).toBe('History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD)');
-    expect(first?.subject).toBe('Bangla');
-    expect(first?.chapterCount).toBe(3);
-    expect(first?.questionCount).toBe(26);
+    const first = books.find((b) => b.id === 'c8-agriculture');
+    expect(first?.title).toBe('কৃষিশিক্ষা');
+    expect(first?.subject).toBe('কৃষিশিক্ষা');
+    expect(first?.chapterCount).toBe(6);
+    expect(first?.questionCount).toBe(106);
     for (const b of books) {
       expect(b.id).toBeTruthy();
       expect(b.title).toBeTruthy();
@@ -237,9 +239,9 @@ describe('normalizeBooksFixture (24 Nov backup)', () => {
 
 describe('buildBookHead agrees with bookSeoData', () => {
   it('produces the same title, description and canonical as src/lib/seo.ts', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
-    const book = books.find((b) => b.id === 'hons-211001');
+    const book = books.find((b) => b.id === 'c8-agriculture');
     expect(book).toBeDefined();
     for (const lang of ['bn', 'en'] as const) {
       const expected = bookSeoData(book!, lang);
@@ -247,19 +249,19 @@ describe('buildBookHead agrees with bookSeoData', () => {
       expect(head).toContain(`<title>${expected.title}</title>`);
       expect(head).toContain(`content="${expected.description}"`);
       expect(head).toContain(`rel="canonical" href="${expected.canonical}"`);
-      expect(head).toContain('hreflang="bn" href="https://eduvelto.com/bn/books/hons-211001"');
-      expect(head).toContain('hreflang="en" href="https://eduvelto.com/en/books/hons-211001"');
-      expect(head).toContain('hreflang="x-default" href="https://eduvelto.com/en/books/hons-211001"');
+      expect(head).toContain('hreflang="bn" href="https://eduvelto.com/bn/books/c8-agriculture"');
+      expect(head).toContain('hreflang="en" href="https://eduvelto.com/en/books/c8-agriculture"');
+      expect(head).toContain('hreflang="x-default" href="https://eduvelto.com/en/books/c8-agriculture"');
       expect(head).toContain('"@type":"Book"');
       expect(head).toContain('"isAccessibleForFree":true');
-      expect(head).toContain('History and Culture of Bangladesh and Bengalees');
+      expect(head).toContain('কৃষিশিক্ষা');
     }
   });
 
   it('prerendered summary HTML carries the same paragraph as lib/seo.ts', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
-    const book = books.find((b) => b.id === 'hons-211001');
+    const book = books.find((b) => b.id === 'c8-agriculture');
     expect(book).toBeDefined();
     for (const lang of ['bn', 'en'] as const) {
       const html = buildBookSummaryHtml(book!, lang);
@@ -561,33 +563,35 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
 // ---------------------------------------------------------------------------
 
 describe('normalizeBooksFixture carries the payload fields', () => {
-  it('hons-211001 carries bilingual/educationType/credit/marks', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+  it('c8-agriculture carries bilingual/educationType/marks', () => {
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
-    const first = books.find((b) => b.id === 'hons-211001');
+    const first = books.find((b) => b.id === 'c8-agriculture');
     expect(first?.bilingual).toBe(false);
-    expect(first?.educationType).toBe('Higher');
-    expect(first?.credit).toBe(4);
+    expect(first?.educationType).toBe('Class 8');
     expect(first?.marks).toBe(100);
-    expect(books.filter((b) => b.bilingual === true).length).toBe(64);
+    expect(books.filter((b) => b.bilingual === true).length).toBe(42);
   });
 });
 
-describe('normalizeChaptersFixture (24 Nov backup)', () => {
-  it('loads all 2,307 real chapters, skips none', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+describe('normalizeChaptersFixture (committed fixture)', () => {
+  it('loads all 991 real chapters, skips none', () => {
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { chapters, skipped } = normalizeChaptersFixture(raw);
-    expect(chapters.length).toBe(2307);
+    expect(chapters.length).toBe(991);
     expect(skipped).toBe(0);
-    expect(chapters.filter((c) => c.reviewStatus === 'Published').length).toBe(2305);
-    expect(chapters.filter((c) => c.reviewStatus === 'Under Review').length).toBe(2);
-    // The fixture carries NO isPreview flags (verified 25 Nov 2026):
+    expect(chapters.filter((c) => c.reviewStatus === 'Published').length).toBe(991);
+    expect(chapters.filter((c) => c.reviewStatus === 'Under Review').length).toBe(0);
+    // The fixture carries NO isPreview flags:
     // guest payloads honestly carry zero chapters until the loader
     // sets isPreview on live rows.
     expect(chapters.filter((c) => c.isPreview === true).length).toBe(0);
-    const hons = chapters.filter((c) => c.bookId === 'hons-211001');
-    expect(hons.map((c) => c.id)).toEqual(['hons-211001--part-a', 'hons-211001--part-b', 'hons-211001--part-c']);
-    expect(hons.map((c) => c.order)).toEqual([1, 2, 3]);
+    const agri = chapters.filter((c) => c.bookId === 'c8-agriculture');
+    expect(agri.map((c) => c.id)).toEqual([
+      'c8-agriculture--ch-01', 'c8-agriculture--ch-02', 'c8-agriculture--ch-03',
+      'c8-agriculture--ch-04', 'c8-agriculture--ch-05', 'c8-agriculture--ch-06',
+    ]);
+    expect(agri.map((c) => c.order)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it('skips docs without id/bookId/title instead of inventing them', () => {
@@ -684,31 +688,29 @@ describe('parseChapterRestDoc / fetchChaptersFromRest', () => {
   });
 });
 
-describe('buildClassLevelCounts (24 Nov backup)', () => {
+describe('buildClassLevelCounts (committed fixture)', () => {
   it('counts all five levels from the books (loader stats cover only four)', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const counts = buildClassLevelCounts(books);
     expect(counts).toEqual([
-      { slug: 'class-6-8', bookCount: 0, subjectCount: 0 },
+      { slug: 'class-6-8', bookCount: 12, subjectCount: 12 },
       { slug: 'class-9-10', bookCount: 26, subjectCount: 3 },
       { slug: 'hsc', bookCount: 37, subjectCount: 3 },
       { slug: 'technical', bookCount: 72, subjectCount: 3 },
       { slug: 'madrasa', bookCount: 35, subjectCount: 1 },
     ]);
-    // The loader stats cover only 4 of 5 levels — Technical (72) and
-    // Madrasa (35) have no stats doc, so a stats-based payload would
-    // show a false zero for them. The book-derived counts cover all.
-    // (Honours removed 30 Nov 2026 — the 24 Nov backup's 439 Honours
-    // books belong to no level any more, so the level total is 170.)
-    expect(counts.reduce((s, c) => s + c.bookCount, 0)).toBe(170);
+    // Every fixture book belongs to exactly one level (Honours was
+    // removed 30 Nov 2026 and is not in the fixture), so the level
+    // total is the whole fixture: 182.
+    expect(counts.reduce((s, c) => s + c.bookCount, 0)).toBe(182);
   });
 
   it('agrees with the TS booksForClass / subjectsForClass formulas', () => {
     // The .mjs mirror table (CLASS_LEVEL_BOOK_FILTERS) must stay in
     // sync with CLASS_LEVELS — this cross-check fails the suite on
     // drift instead of shipping wrong counts.
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const counts = buildClassLevelCounts(books);
     const tsBooks = books as unknown as Book[];
@@ -723,45 +725,45 @@ describe('buildClassLevelCounts (24 Nov backup)', () => {
 
 describe('__INITIAL_DATA__ payload builders', () => {
   it('buildBookPayload carries the book + preview chapters only', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const { chapters } = normalizeChaptersFixture(raw);
-    const book = books.find((b) => b.id === 'hons-211001');
+    const book = books.find((b) => b.id === 'c8-agriculture');
     const preview = chapters.filter(
-      (c) => c.bookId === 'hons-211001' && c.reviewStatus === 'Published' && c.isPreview === true,
+      (c) => c.bookId === 'c8-agriculture' && c.reviewStatus === 'Published' && c.isPreview === true,
     );
     expect(book).toBeDefined();
-    if (!book) throw new Error('fixture book hons-211001 missing');
-    const payload = buildBookPayload('/bn/books/hons-211001', book, preview);
+    if (!book) throw new Error('fixture book c8-agriculture missing');
+    const payload = buildBookPayload('/bn/books/c8-agriculture', book, preview);
     expect(payload.kind).toBe('book');
-    expect(payload.path).toBe('/bn/books/hons-211001');
+    expect(payload.path).toBe('/bn/books/c8-agriculture');
     expect(payload.book.title).toBe(book?.title);
-    expect(payload.book.credit).toBe(4);
+    expect(payload.book.marks).toBe(100);
     expect(payload.chapters).toEqual([]);
     // No lesson/question content ever rides in a payload.
     expect(JSON.stringify(payload)).not.toContain('questions');
   });
 
   it('buildLibraryPayload carries page 1 (50 books) + the id cursor', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const payload = buildLibraryPayload('/bn/books', books);
     expect(payload.kind).toBe('library');
     expect(payload.books).toHaveLength(50);
     expect(payload.hasMore).toBe(true);
     // Document-ID order: the 50th book by id is the cursor.
-    expect(payload.lastDocId).toBe('hons-212609');
+    expect(payload.lastDocId).toBe('mad-alim-al-fiqh-1st-paper');
     // Never the whole library on one page.
     expect(payload.books.length).toBeLessThan(books.length);
   });
 
   it('buildClassIndexPayload carries all five levels', () => {
-    const raw = JSON.parse(readFileSync(BACKUP_PATH, 'utf8'));
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const payload = buildClassIndexPayload('/bn/class', books);
     expect(payload?.kind).toBe('class-index');
     expect(payload?.levels).toHaveLength(5);
-    expect(payload?.levels.reduce((s, l) => s + l.bookCount, 0)).toBe(170);
+    expect(payload?.levels.reduce((s, l) => s + l.bookCount, 0)).toBe(182);
   });
 });
 

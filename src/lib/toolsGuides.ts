@@ -2367,7 +2367,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ল্যাপ কি মুছে ফেলা যাবে?`, a: `না, ল্যাপ একবার ধরলে তালিকায় থেকে যায়। নতুন করে শুরু করতে টাইমার রিসেট করুন।` },
         { q: `সময় কি থামিয়ে আবার চালু করা যাবে?`, a: `হ্যাঁ, থামান ও আবার চালু করা যায়। থামা সময় যোগ হয় না।` },
         { q: `কুইজে কতটি ল্যাপ ধরা যাবে?`, a: `ল্যাপের কোনো নির্দিষ্ট সীমা নেই।` },
-        { q: `আমার সময়ের তথ্য কি কোথাও পাঠানো হয়?`, a: `না, টাইমার আপনার ডিভাইসেই চলে।` },
+        { q: `পাতা বন্ধ করলে ল্যাপের তালিকা থাকবে কি?`, a: `না, পাতা বন্ধ বা রিসেট করলে ল্যাপের তালিকা মুছে যায়। দরকার হলে সময়গুলো লিখে রাখুন।` },
       ],
     },
     en: {
@@ -5146,7 +5146,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কতগুলো ফাইল মার্জ করা যায়?`, a: `একসঙ্গে সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।` },
         { q: `পাসওয়ার্ড দেওয়া PDF কি মার্জ হয়?`, a: `না, পাসওয়ার্ড দেওয়া PDF মার্জ করা যায় না। পাসওয়ার্ড সরিয়ে তারপর চেষ্টা করুন।` },
         { q: `পাতার পরিসর কীভাবে লিখব?`, a: `“1,3-5” ধরনে — কমা দিয়ে আলাদা পাতা, হাইফেন দিয়ে পরিসর। পাতার নম্বর ১ থেকে শুরু হয়।` },
-        { q: `আমার ফাইল কি সার্ভারে যায়?`, a: `না` },
+        { q: `মার্জ করা ফাইলের নাম কী হবে?`, a: `নাম না দিলে ফাইলের নাম হবে eduvelto-merged.pdf। চাইলে মার্জ করার আগেই নিজের পছন্দের নাম লিখে দেওয়া যায়।` },
       ],
     },
     en: {
@@ -5269,7 +5269,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `CSV to Excel`,
-      intro: `The CSV to Excel tool turns CSV data into an Excel (.xlsx) file — by pasting text or uploading a .csv file. The delimiter (comma, semicolon, tab) is detected automatically, but can also be chosen by hand. The first row can be treated as a header, a sheet name can be given, and the first 11 rows are previewed. Dates stay as text — they are not converted to Excel dates. Everything runs in the browser; .xls (old Excel) is not supported.`,
+      intro: `The CSV to Excel tool turns CSV data into an Excel (.xlsx) file — by pasting text or uploading a .csv file. The delimiter (comma, semicolon, tab) is detected automatically, but can also be chosen by hand. The first row can be treated as a header, a sheet name can be given, and the first 11 rows are previewed. Dates stay as text — they are not converted to Excel dates. .xls (old Excel) is not supported.`,
       howTo: [
         `Paste CSV text, or upload a .csv file (at most 10 MB).`,
         `Pick a delimiter — automatic detection, or comma/semicolon/tab.`,
@@ -5304,12 +5304,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `.xls ফাইল কি চলবে?`, a: `না, শুধু .xlsx (নতুন Excel) সমর্থিত। পুরনো .xls ফাইল দিলে ভুল বার্তা দেখাবে — Excel-এ খুলে .xlsx হিসেবে সংরক্ষণ করুন।` },
         { q: `একাধিক শিট থাকলে কী হয়?`, a: `সব শিটের তালিকা দেখানো হয় — যে শিটটি চান সেটি বাছুন। একবারে একটি শিটই CSV হয়।` },
         { q: `কমা আছে এমন ঘর কীভাবে লেখা হয়?`, a: `সেই ঘরটি কোটেশন চিহ্নের ভেতরে লেখা হয় — যেমন “ঢাকা, বাংলাদেশ”। এতে CSV ঠিকভাবে পড়া যায়।` },
-        { q: `ফাইল কি সার্ভারে যায়?`, a: `না` },
+        { q: `ফলাফল কীভাবে নেব?`, a: `ফলাফল কপি করা যায়, বা .csv ফাইল হিসেবে ডাউনলোড করা যায়।` },
       ],
     },
     en: {
       title: `Excel to CSV`,
-      intro: `The Excel to CSV tool extracts CSV data from an Excel (.xlsx) file — without a spreadsheet app, right in the browser. If the file has several sheets, you can pick which sheet to use. The delimiter can be chosen (comma, semicolon, tab). The result can be copied or downloaded as a .csv file. Old .xls files are not supported.`,
+      intro: `The Excel to CSV tool extracts CSV data from an Excel (.xlsx) file — without a spreadsheet app. If the file has several sheets, you can pick which sheet to use. The delimiter can be chosen (comma, semicolon, tab). The result can be copied or downloaded as a .csv file. Old .xls files are not supported.`,
       howTo: [
         `Upload a .xlsx file (at most 5 MB).`,
         `If there are several sheets, pick one.`,
@@ -9955,12 +9955,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `জমির ধরন ও এলাকা বেছে নিন — কৃষি, আবাসিক বা বাণিজ্যিক।`,
         `ফলাফলে বার্ষিক ভূমি উন্নয়ন কর দেখুন।`,
       ],
-      formula: `সূত্র: বার্ষিক কর = জমির পরিমাণ (শতক) × প্রতি শতকের হার। প্রতিবেদিত হার: আবাসিক গ্রাম ১০ টাকা, উপজেলা পৌরসভা ২০ টাকা, জেলা শহর ৪০ টাকা, অন্যান্য সিটি করপোরেশন ৫০ টাকা, বড় সিটি করপোরেশন ৬০ টাকা, বাণিজ্যিক (বড় সিটি করপোরেশন) ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত।`,
+      formula: `সূত্র: বার্ষিক কর = জমির পরিমাণ (শতক) × প্রতি শতকের হার। প্রতিবেদিত হার: আবাসিক গ্রাম ১০ টাকা, উপজেলা পৌরসভা ২০ টাকা, জেলা শহর ৪০ টাকা, অন্যান্য সিটি করপোরেশন ৫০ টাকা, বড় সিটি করপোরেশন ৬০ টাকা, বাণিজ্যিক (বড় সিটি করপোরেশন) ৩০০ টাকা প্রতি শতক। কৃষি জমি ২৫ বিঘা পর্যন্ত করমুক্ত। এই হারের তালিকা এখনো সরকারি গেজেটের সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি, তাই এটিকে আনুষ্ঠানিক হার ধরা যাবে না।`,
       example: `উদাহরণ: গ্রামে ১০ শতক আবাসিক জমির বার্ষিক কর = ১০ × ১০ = ১০০ টাকা।`,
       faq: [
         { q: `কৃষি জমিতে কি কর দিতে হয়?`, a: `২৫ বিঘা (৮২৫ শতক) পর্যন্ত কৃষি জমি ভূমি উন্নয়ন কর থেকে মুক্ত, আর টুলে এই করমুক্ত হিসাবটাই আছে। তার বেশি জমি হলে হার প্রযোজ্য হয় — সেই হার টুলে নেই, তাই ভূমি অফিসে যাচাই করুন।` },
         { q: `শতক, বিঘা ও একরের সম্পর্ক কী?`, a: `১ বিঘা = ৩৩ শতক এবং ১ একর = ১০০ শতক। জমির পরিমাণ আগে শতকে বদলে নিন।` },
-        { q: `এই হিসাব কি চূড়ান্ত?`, a: `এটি প্রতিবেদিত হারের ভিত্তিতে হিসাব। প্রকৃত দাবি জানতে ভূমি অফিসের খতিয়ান ও দাবি যাচাই করুন — বকেয়া বা জরিমানা থাকলে পরিমাণ বদলাতে পারে।` },
+        { q: `এই হিসাব কি চূড়ান্ত?`, a: `না। এটি প্রতিবেদিত হারের ভিত্তিতে হিসাব, আর হারের তালিকা এখনো সরকারি গেজেটের সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি। প্রকৃত দাবি জানতে ভূমি অফিসের খতিয়ান ও দাবি যাচাই করুন — বকেয়া বা জরিমানা থাকলে পরিমাণ বদলাতে পারে।` },
         { q: `কর কোথায় দিতে হয়?`, a: `ভূমি অফিসে বা সরকারি অনলাইন ভূমি সেবার মাধ্যমে দেওয়া যায়।` },
       ],
     },
@@ -9972,12 +9972,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose the land type and area — agricultural, residential or commercial.`,
         `Read the yearly land development tax in the result.`,
       ],
-      formula: `Formula: yearly tax = area (decimals) × rate per decimal. Reported rates: residential rural ৳10, upazila pourashava ৳20, district town ৳40, other city corporations ৳50, large city corporations ৳60, commercial (large city corporation) ৳300 per decimal. Agricultural land is exempt up to 25 bigha.`,
+      formula: `Formula: yearly tax = area (decimals) × rate per decimal. Reported rates: residential rural ৳10, upazila pourashava ৳20, district town ৳40, other city corporations ৳50, large city corporations ৳60, commercial (large city corporation) ৳300 per decimal. Agricultural land is exempt up to 25 bigha. This rate schedule has not yet been confirmed against the official gazette, so it must not be treated as the official rate list.`,
       example: `Example: 10 decimals of rural residential land = 10 × ৳10 = ৳100 per year.`,
       faq: [
         { q: `Is agricultural land taxed?`, a: `Agricultural land up to 25 bigha (825 decimals) is exempt from land development tax, and that exempt case is what this tool covers. Above that a rate applies — the tool has no such rate, so check with the land office.` },
         { q: `How do decimal, bigha and acre relate?`, a: `1 bigha = 33 decimals and 1 acre = 100 decimals. Convert your area to decimals first.` },
-        { q: `Is this figure final?`, a: `It uses the reported rate schedule. Check the land office record and demand for the actual amount — arrears or penalties can change it.` },
+        { q: `Is this figure final?`, a: `No. It uses the reported rate schedule, which has not yet been confirmed against the official gazette. Check the land office record and demand for the actual amount — arrears or penalties can change it.` },
         { q: `Where is the tax paid?`, a: `At the land office or through the government online land services.` },
       ],
     },
