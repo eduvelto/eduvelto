@@ -78,6 +78,8 @@ export const VOLUME_UNITS: UnitOption[] = [
   { id: 'teaspoon', bn: 'চা চামচ', en: 'Teaspoon (tsp)' },
 ];
 export function convertVolume(value: number, from: string, to: string): number | null {
+  // Magnitude quantity (like pressure/cooking): negative is a typing error.
+  if (!isValidValue(value) || value < 0) return null;
   return convertLinear(value, from, to, VOLUME_TABLE);
 }
 
@@ -109,6 +111,8 @@ export const DATA_STORAGE_UNITS: UnitOption[] = [
   { id: 'tebibyte', bn: 'টেবিবাইট (TiB)', en: 'Tebibyte (TiB)' },
 ];
 export function convertDataStorage(value: number, from: string, to: string): number | null {
+  // Magnitude quantity (like pressure/cooking): negative is a typing error.
+  if (!isValidValue(value) || value < 0) return null;
   return convertLinear(value, from, to, DATA_STORAGE_TABLE);
 }
 
@@ -132,6 +136,8 @@ export const DATA_TRANSFER_UNITS: UnitOption[] = [
   { id: 'gigabyte-per-second', bn: 'গিগাবাইট/সেকেন্ড', en: 'Gigabytes per second (GB/s)' },
 ];
 export function convertDataTransferSpeed(value: number, from: string, to: string): number | null {
+  // Magnitude quantity (like pressure/cooking): negative is a typing error.
+  if (!isValidValue(value) || value < 0) return null;
   return convertLinear(value, from, to, DATA_TRANSFER_TABLE);
 }
 
@@ -181,6 +187,8 @@ export const ENERGY_UNITS: UnitOption[] = [
   { id: 'electronvolt', bn: 'ইলেকট্রনভোল্ট', en: 'Electronvolt (eV)' },
 ];
 export function convertEnergy(value: number, from: string, to: string): number | null {
+  // Magnitude quantity (like pressure/cooking): negative is a typing error.
+  if (!isValidValue(value) || value < 0) return null;
   return convertLinear(value, from, to, ENERGY_TABLE);
 }
 
@@ -200,6 +208,8 @@ export const POWER_UNITS: UnitOption[] = [
   { id: 'btu-per-hour', bn: 'বিটিইউ/ঘণ্টা', en: 'BTU per hour (BTU/h)' },
 ];
 export function convertPower(value: number, from: string, to: string): number | null {
+  // Magnitude quantity (like pressure/cooking): negative is a typing error.
+  if (!isValidValue(value) || value < 0) return null;
   return convertLinear(value, from, to, POWER_TABLE);
 }
 
@@ -261,6 +271,8 @@ export const FREQUENCY_UNITS: UnitOption[] = [
   { id: 'terahertz', bn: 'টেরাহার্জ', en: 'Terahertz (THz)' },
 ];
 export function convertFrequency(value: number, from: string, to: string): number | null {
+  // Magnitude quantity (like pressure/cooking): negative is a typing error.
+  if (!isValidValue(value) || value < 0) return null;
   return convertLinear(value, from, to, FREQUENCY_TABLE);
 }
 
