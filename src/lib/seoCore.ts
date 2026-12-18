@@ -20,7 +20,9 @@ import type { SupportedLang } from './langRouting';
 export type SeoData = {
   title: string;
   description: string;
-  canonical: string;
+  /** Absent only for the noindex fallback (Phase 3.1, 18 Dec
+   *  2026): an unknown URL must not canonicalise to the homepage. */
+  canonical?: string;
   ogType?: string;
   ogImage?: string;
   /** 'noindex, nofollow' — only for pages that must not be indexed

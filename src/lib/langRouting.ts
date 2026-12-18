@@ -161,8 +161,24 @@ export const PHASED_BARE_PATHS: readonly string[] = [
  *  (scripts/prerender.mjs) exactly: bn everywhere, en except the
  *  Bangla-only pages, es only for /privacy-policy and the /tools hub
  *  (owner order 15 Dec 2026). */
+/** Bangla-only pages (Phase 3.1, 18 Dec 2026): the QPG pages whose
+ *  body is Bangla on every URL — isIndexableLocale (src/lib/seo.ts)
+ *  noindexes their /en/ URL and the sitemap lists bn only
+ *  (indexableLangsForPath, scripts/prerender.mjs), but this helper
+ *  still advertised bn+en, so on-page hreflang pointed at a
+ *  noindexed English alternate. Keep in sync with BANGLA_ONLY_PATHS
+ *  in seo.ts and SITEMAP_BANGLA_ONLY_PATHS in prerender.mjs. */
+export const BANGLA_ONLY_BARE_PATHS: readonly string[] = [
+  '/custom-paper',
+  '/pricing',
+  '/question-paper-generator',
+  '/question-maker',
+  '/omr-evaluator',
+];
+
 export function langsForBarePath(barePath: string): readonly SupportedLang[] {
   const clean = barePath.replace(/\/+$/, '') || '/';
+  if (BANGLA_ONLY_BARE_PATHS.includes(clean)) return ['bn'] as const;
   if (clean === '/privacy-policy' || clean === '/tools') return ['bn', 'en', 'es'] as const;
   return ['bn', 'en'] as const;
 }
@@ -182,7 +198,10 @@ export function hreflangUrlsForPage(
     : stripLangPrefix(pathOrCanonical).path;
   const out = {} as Record<string, string> & { xDefault: string };
   for (const lang of langsForBarePath(bare)) out[lang] = canonicalUrl(bare, lang);
-  out.xDefault = out.en;
+  // x-default -> en (default language), except Bangla-only pages
+  // where no indexable English version exists — there it points at
+  // the Bangla URL, matching the sitemap (u.en ?? u.bn).
+  out.xDefault = out.en ?? out.bn;
   return out;
 }
 
@@ -301,6 +320,9 @@ export const LEGACY_PUBLIC_SEGMENTS: readonly string[] = [
   'games', 'faq', 'accessibility', 'copyright-policy', 'convert',
   'services', 'sports', 'sheet-builder', 'smartboard', 'contribute',
   'my-orders',
+  // Phase 3.1 (18 Dec 2026): /holidays is a real lang-prefixed
+  // content page (BD government holidays 2026).
+  'holidays',
 ];
 
 /** Short legacy aliases that never existed as routes but were used

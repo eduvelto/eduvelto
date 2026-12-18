@@ -37,6 +37,9 @@ import { registerSeoResolvers } from './lib/seoCore';
 import { registerDictionaryBnLookupForSeo } from './lib/dictionary';
 import { setServerInitialData } from './lib/initialData';
 import { registerPhasedStrings } from './i18n/phasedStrings';
+import { registerToolContent } from './lib/toolContentRegistry';
+import { toolMetaFull } from './lib/toolsMetaDetails';
+import { toolGuideBySlug, toolGuideSectionsBySlug } from './lib/toolsGuides';
 import { PHASED_STRINGS } from './i18n/phased/all';
 
 // Entry-chunk refactor (12 Dec 2026): RouteSeo lazy-loads lib/seo
@@ -55,6 +58,13 @@ registerDictionaryBnLookupForSeo();
 // SSR registers all six synchronously so prerendered /es, /ar, …
 // pages keep translated chrome in static HTML.
 registerPhasedStrings(PHASED_STRINGS);
+
+// Phase 3.1 (18 Dec 2026): register the heavy tool prose
+// (toolsMetaDetails + toolsGuides) synchronously so prerendered
+// tool pages carry their guide, FAQ, below-the-fold sections and
+// matching FAQPage JSON-LD in static HTML. SSR bundle only — the
+// client keeps the idle dynamic-import path in ToolsDetailPage.
+registerToolContent({ toolMetaFull, toolGuideBySlug, toolGuideSectionsBySlug });
 
 // Phase 2 (16 Dec 2026, owner "SEO/index sob koro"): preload the
 // public content templates so their React.lazy chunks are resolved
@@ -77,6 +87,11 @@ export const ssrReady: Promise<unknown> = Promise.all([
   // Phase 3 SEO (18 Dec 2026): /question-maker prerendered shell-only
   // (no H1/body in static HTML) — preload its landing template too.
   import('./pages/QuestionMakerLandingPage'),
+  // Phase 3.1 (18 Dec 2026): /faq, /holidays and the convert-pair
+  // pages prerender their real body, not the Suspense shell.
+  import('./pages/FaqPage'),
+  import('./pages/HolidaysPage'),
+  import('./pages/ConvertPairPage'),
   import('./pages/OpportunityDetailPage'),
   import('./pages/OpportunityHubPage'),
   import('./pages/StoreProductPage'),

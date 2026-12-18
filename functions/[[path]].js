@@ -122,7 +122,7 @@ const LANG_EXACT = new Set([
   // 12 Dec 2026 (SEO audit): these three policy pages are prerendered
   // and in the sitemap, but were missing here — the matcher 404ed
   // them (X-Robots-Tag: noindex) on direct fetch/Googlebot.
-  'copyright-policy', 'faq', 'accessibility', 'creator',
+  'copyright-policy', 'faq', 'accessibility', 'creator', 'holidays',
   'exam', 'mock-exam', 'live-exam', 'free-quiz', 'progress', 'routine', 'social',
   'login', 'register', 'register/role', 'teacher/register', 'admission',
 ]);
@@ -1005,6 +1005,61 @@ export function buildDictionaryWordPage(shell, lang, slug, entry) {
     .replace('<!--DICT_BODY-->', body);
 }
 
+// Clean not-found response (Phase 3.1, 18 Dec 2026): unknown
+// routes and unknown dictionary words get dist/not-found-shell.html
+// (prerendered: no canonical, no hreflang, no OG, no JSON-LD,
+// robots noindex) with HTTP 404 — never the homepage shell, whose
+// canonical/OG identity a junk URL must not carry. ASSETS.fetch of
+// a MISSING file returns the SPA shell with ok=true on this
+// deployment, so every candidate body is validated (noindex
+// present, canonical absent) before it is served: not-found shell
+// first, then the static /404.html, then a minimal inline page.
+// The homepage is never a fallback here.
+const INLINE_NOT_FOUND_HTML =
+  '<!doctype html><html lang="en"><head><meta charset="UTF-8" />' +
+  '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
+  '<meta name="robots" content="noindex, nofollow" />' +
+  '<title>Page not found — Eduvelto</title></head>' +
+  '<body style="font-family: system-ui, sans-serif; text-align: center; padding: 48px 16px">' +
+  '<h1 style="font-size: 24px">Page not found</h1>' +
+  '<p><a href="/">Go home</a></p></body></html>';
+function isCleanNotFoundBody(body) {
+  return (
+    typeof body === 'string' &&
+    body.includes('name="robots"') &&
+    body.includes('noindex') &&
+    !body.includes('rel="canonical"') &&
+    !body.includes('hreflang=') &&
+    !body.includes('property="og:')
+  );
+}
+export async function notFoundResponse(context, url) {
+  for (const assetPath of ['/not-found-shell.html', '/404.html']) {
+    try {
+      const res = await context.env.ASSETS.fetch(new URL(assetPath, url));
+      if (!res.ok) continue;
+      const body = await res.text();
+      if (!isCleanNotFoundBody(body)) continue;
+      return new Response(body, {
+        status: 404,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex',
+          'Cache-Control': 'no-store',
+        },
+      });
+    } catch { /* try the next fallback */ }
+  }
+  return new Response(INLINE_NOT_FOUND_HTML, {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Robots-Tag': 'noindex',
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   // Host unification FIRST, before any asset/prerender/SPA logic:
@@ -1322,7 +1377,7 @@ export async function onRequest(context) {
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
     // Phase 1 links fix (15 Dec 2026): footer policy pages 404ed bare.
-    'faq', 'accessibility', 'copyright-policy', 'creator',
+    'faq', 'accessibility', 'copyright-policy', 'creator', 'holidays',
   ]);
   const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games', 'services', 'store', 'convert']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
@@ -1453,15 +1508,8 @@ export async function onRequest(context) {
   // needs no fetch, so it decides first; the prerender fetch below
   // only runs for routes the matcher already knows.)
   if (!isKnownRoute(cleanPath)) {
-    const shell = await context.env.ASSETS.fetch(new URL('/index.html', url));
-    return new Response(await shell.text(), {
-      status: 404,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'X-Robots-Tag': 'noindex',
-        'Cache-Control': 'no-store',
-      },
-    });
+    // Clean not-found shell (Phase 3.1) — never the home shell.
+    return notFoundResponse(context, url);
   }
   // Dictionary word page (15 Dec 2026) — Function-served from
   // dictionary-words.json + dictionary-shell.html (see
@@ -1474,15 +1522,8 @@ export async function onRequest(context) {
       const { data, shell } = await loadDictionaryAssets(context, url);
       const entry = data[dictMatch[2]];
       if (!entry) {
-        const shellRes = await context.env.ASSETS.fetch(new URL('/index.html', url));
-        return new Response(await shellRes.text(), {
-          status: 404,
-          headers: {
-            'Content-Type': 'text/html; charset=utf-8',
-            'X-Robots-Tag': 'noindex',
-            'Cache-Control': 'no-store',
-          },
-        });
+        // Unknown dictionary word: clean not-found shell, 404.
+        return notFoundResponse(context, url);
       }
       return new Response(buildDictionaryWordPage(shell, dictMatch[1], dictMatch[2], entry), {
         status: 200,
