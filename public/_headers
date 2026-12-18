@@ -1,12 +1,18 @@
 # Cloudflare Pages headers (P0-1 + small-items cache fix).
-# Security headers (12 Dec 2026 audit): safe set only — NO
-# X-Frame-Options/frame-ancestors (the /embed/:slug tool pages must
-# stay frameable by other sites) and NO CSP yet (AdSense/Firebase/
-# Fonts origins need a tested report-only pass first).
+# Security headers (12 Dec 2026 audit; Slice D 18 Dec 2026): HSTS +
+# X-Frame-Options added here for direct static-asset requests.
+# Page responses go through functions/[[path]].js, whose wrapper
+# sets the same headers plus CSP frame-ancestors 'self' — and
+# REMOVES frame protection for /embed/:slug, which must stay
+# frameable by other sites. No full CSP yet (AdSense/Firebase/
+# Fonts origins need a tested report-only pass first). HSTS has no
+# preload directive (preload is effectively irreversible).
 # Permissions-Policy keeps camera/microphone/display-capture/
 # geolocation available to this origin only (scanner, QR reader,
 # voice/screen recorder, location tools) and denies them to embeds.
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=(), serial=()

@@ -140,6 +140,23 @@ export default function ToolsHubPage() {
         .tools-hub-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--line-strong); }
         .tools-hub-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
         .tools-hub-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        /* Slice D (18 Dec 2026): card chrome as classes, not per-card
+           inline styles — inline style attributes were ~406KB of the
+           ~830KB prerendered /en/tools HTML (643 cards). Same look,
+           same links, every tool still in the static HTML. */
+        .tools-hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+        .tools-hub-card-link { display: block; text-decoration: none; color: var(--heading); min-height: 44px; }
+        .tools-hub-card-title { display: block; font-size: 16px; font-family: var(--font-head); }
+        /* No display here: .tools-hub-desc's -webkit-box must win or
+           the 2-line clamp does nothing (the old inline display:block
+           silently broke the clamp). */
+        .tools-hub-card-desc { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.5; }
+        .tools-hub-card-open { display: block; color: var(--teal-text); font-weight: 700; font-size: 14px; margin-top: 10px; }
+        .tools-hub-cat-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 28px 0 4px; }
+        .tools-hub-cat-title { font-family: var(--font-head); font-size: 20px; color: var(--heading); margin: 0; }
+        .tools-hub-cat-link { color: var(--teal-text); font-weight: 700; font-size: 14px; }
+        .tools-hub-cat-bar { width: 48px; height: 4px; border-radius: 2px; margin: 0 0 6px; }
+        .tools-hub-cat-blurb { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
       `}</style>
 
       {/* Hero band */}
@@ -267,44 +284,31 @@ export default function ToolsHubPage() {
           const accent = ACCENTS[index % ACCENTS.length];
           return (
             <section key={category.key} aria-labelledby={`tools-${category.key}`}>
-              <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 12px', margin: '28px 0 4px' }}>
-                <h2
-                  id={`tools-${category.key}`}
-                  style={{ fontFamily: 'var(--font-head)', fontSize: 20, color: 'var(--heading)', margin: 0 }}
-                >
+              <div className="tools-hub-cat-head">
+                <h2 id={`tools-${category.key}`} className="tools-hub-cat-title">
                   {tx(category.titleBn, category.titleEn, CATEGORY_ES[category.key]?.title ?? category.titleEn)}
                 </h2>
                 {q === '' && (
-                  <Link
-                    to={toolCategoryHubPath(category.key)}
-                    style={{ color: 'var(--teal-text)', fontWeight: 700, fontSize: 14 }}
-                  >
+                  <Link to={toolCategoryHubPath(category.key)} className="tools-hub-cat-link">
                     {tx('বিভাগের পাতা →', 'Category page →', 'Página de la categoría →')}
                   </Link>
                 )}
               </div>
-              <div aria-hidden="true" style={{ width: 48, height: 4, borderRadius: 2, background: accent.bar, margin: '0 0 6px' }} />
-              <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>
+              <div aria-hidden="true" className="tools-hub-cat-bar" style={{ background: accent.bar }} />
+              <p className="tools-hub-cat-blurb">
                 {tx(category.blurbBn, category.blurbEn, CATEGORY_ES[category.key]?.blurb ?? category.blurbEn)}
               </p>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-                  gap: 14,
-                }}
-              >
+              <div className="tools-hub-grid">
                 {tools.map((tool) => {
                   const tm = toolMetaForLang(tool, lang);
                   return (
                     <Link
                       key={tool.slug}
                       to={langUrl(`/tools/${tool.slug}`, lang)}
-                      className="ev-card tools-hub-card"
-                      style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)', minHeight: 44 }}
+                      className="ev-card tools-hub-card tools-hub-card-link"
                     >
                       <ToolIcon slug={tool.slug} category={tool.category} size={44} style={{ marginBottom: 10 }} />
-                      <strong style={{ display: 'block', fontSize: 16, fontFamily: 'var(--font-head)' }}>
+                      <strong className="tools-hub-card-title">
                         {/* Display-name rule (5 Dec 2026): the card
                             title is the English tool name on both
                             /bn and /en; the description below stays
@@ -312,10 +316,10 @@ export default function ToolsHubPage() {
                             localised title too. */}
                         {toolDisplayName(tool)}
                       </strong>
-                      <span className="tools-hub-desc" style={{ display: 'block', color: 'var(--muted)', fontSize: 14, marginTop: 6, lineHeight: 1.5 }}>
+                      <span className="tools-hub-desc tools-hub-card-desc">
                         {t({ bn: tool.descriptionBn, en: tm.description })}
                       </span>
-                      <span style={{ display: 'block', color: 'var(--teal-text)', fontWeight: 700, fontSize: 14, marginTop: 10 }}>
+                      <span className="tools-hub-card-open">
                         {t({ bn: 'খুলুন →', en: 'Open →' })}
                       </span>
                     </Link>

@@ -153,6 +153,24 @@ describe('TOOL_GUIDE_SECTIONS (all guides — tool-SEO program loose guard)', ()
       ].join(' ');
       expect(fullText, `${slug} must not claim verified status`).not.toContain('যাচাইকৃত');
       expect(fullText, `${slug} must not claim #1`).not.toContain('#1');
+      // Owner rule (16 Dec 2026): no browser-processing / no-upload
+      // claim anywhere public. Storage-in-browser facts (notes,
+      // signatures, decks) are functional and stay; processing
+      // claims do not. Batch3 (18 Dec 2026) removed the last guide
+      // instances: csv-to-excel, excel-to-csv, pdf-merger,
+      // quiz-stopwatch-timer.
+      for (const banned of [
+        'runs in the browser',
+        'run in the browser',
+        'right in the browser',
+        'no upload',
+        'never leaves your',
+        'ফাইল কি সার্ভারে যায়',
+        'আপলোড হয় না',
+        'ডিভাইসেই চলে',
+      ]) {
+        expect(fullText.toLowerCase(), `${slug} must not claim: ${banned}`).not.toContain(banned);
+      }
     }
   });
 });

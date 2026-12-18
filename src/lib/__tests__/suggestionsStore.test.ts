@@ -79,7 +79,10 @@ describe('Suggestion PDF Store — Ministries PDF for sale, other categories sti
   it('the store is routed under /:lang + the bare URL redirects (client + server agree)', () => {
     expect(APP_SRC).toContain('<Route path="suggestions" element={<SuggestionsPage />} />');
     expect(APP_SRC).toContain('<Route path="/suggestions" element={<LegacyRedirect />} />');
-    expect(legacyRedirectTarget('/suggestions')).toBe('/bn/suggestions');
+    // English is the default for new visitors (17 Dec 2026): the
+    // bare URL redirects to /en unless a saved language says bn.
+    expect(legacyRedirectTarget('/suggestions')).toBe('/en/suggestions');
+    expect(legacyRedirectTarget('/suggestions', 'bn')).toBe('/bn/suggestions');
     expect(legacyRedirectTarget('/suggestions', 'en')).toBe('/en/suggestions');
   });
 

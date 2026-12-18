@@ -2,13 +2,14 @@
 # Public pages are crawlable under /bn/, /en/ and the six phased
 # languages (/hi/, /ar/, /es/, /pt/, /fr/, /id/) on phased pages only. /books/ is deliberately
 # NOT disallowed any more — book pages are public prerendered content now.
-# Login-gated, admin and noindex routes stay disallowed.
+# Login-gated, admin and noindex routes stay disallowed — EXCEPT
+# /login and /register (Slice D, 18 Dec 2026): they are crawlable
+# so crawlers can SEE their noindex header/meta (a disallowed URL
+# can still be indexed URL-only; the noindex is never read).
 
 User-agent: *
 Allow: /
 Disallow: /app/
-Disallow: /login
-Disallow: /register
 Disallow: /admin
 Disallow: /ceo
 Disallow: /profile
@@ -65,10 +66,6 @@ Disallow: /bn/routine
 Disallow: /en/routine
 Disallow: /bn/directory
 Disallow: /en/directory
-Disallow: /bn/login
-Disallow: /en/login
-Disallow: /bn/register
-Disallow: /en/register
 Disallow: /bn/offline
 Disallow: /en/offline
 Disallow: /bn/jobs/dashboard

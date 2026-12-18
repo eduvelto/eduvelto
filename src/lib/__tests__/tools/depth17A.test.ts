@@ -7,6 +7,7 @@ import { landTaxCalculatorSpec } from '../../tools/specs/landTaxCalculator';
 import { vehicleTaxCalculatorSpec } from '../../tools/specs/vehicleTaxCalculator';
 import { workHoursCalculatorSpec } from '../../tools/specs/workHoursCalculator';
 import { internetDataUsageCalculatorSpec } from '../../tools/specs/internetDataUsageCalculator';
+import { TOOL_GUIDE_SECTIONS } from '../../toolsGuides';
 
 // Depth17 slice A: apr / fitra / income-tax-rebate / pension / land-tax /
 // vehicle-tax / work-hours / internet-data-usage. Rates and slabs are
@@ -150,6 +151,27 @@ describe('depth17A land tax agricultural exemption boundary', () => {
     expect(at.ok && at.headline).toBe('৳0');
     expect(landTaxCalculatorSpec.compute({ areaDecimal: 826, landCategory: '0' }).ok).toBe(false);
     expect(landTaxCalculatorSpec.compute({ areaDecimal: 100000, landCategory: '0' }).ok).toBe(false);
+  });
+  it('rate schedule is marked not-yet-confirmed against the official gazette (18 Dec 2026)', () => {
+    // Act verified, schedule partial: no official-rate claim until a
+    // readable gazette schedule confirms it. Rates themselves unchanged.
+    expect(landTaxCalculatorSpec.sourceNote?.bn).toContain('সরকারি গেজেটের সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি');
+    expect(landTaxCalculatorSpec.sourceNote?.en).toContain('not yet been confirmed against the official gazette');
+    const r = landTaxCalculatorSpec.compute({ areaDecimal: 10, landCategory: '10' });
+    if (r.ok) {
+      expect(r.note?.bn).toContain('সরকারি গেজেটের সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি');
+      expect(r.note?.en).toContain('not yet been confirmed against the official gazette');
+    }
+    const guide = TOOL_GUIDE_SECTIONS['land-tax-calculator'];
+    expect(guide.bn.formula).toContain('সরকারি গেজেটের সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি');
+    expect(guide.en.formula).toContain('not yet been confirmed against the official gazette');
+    expect(guide.bn.faq.map((f) => f.a).join(' ')).toContain('নিশ্চিত করা হয়নি');
+    expect(guide.en.faq.map((f) => f.a).join(' ')).toContain('not yet been confirmed');
+    // Reported rates still the ones in the table — marking, not guessing.
+    for (const [cat, headline] of [['10', '৳100'], ['60', '৳600'], ['300', '৳3,000']] as const) {
+      const out = landTaxCalculatorSpec.compute({ areaDecimal: 10, landCategory: cat });
+      expect(out.ok && out.headline).toBe(headline);
+    }
   });
   it('tile values are language-neutral', () => {
     const r = landTaxCalculatorSpec.compute({ areaDecimal: 10, landCategory: '10' });

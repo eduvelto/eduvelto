@@ -60,7 +60,14 @@ export function SeoHead({ title, description, canonical, lang, ogType, ogImage, 
   // bn/en, plus es for /privacy-policy) — see hreflangUrlsForPage;
   // the sitemap scopes the same way.
   const isBareCanonical = !canonical || stripLangPrefix(new URL(canonical).pathname).lang === null;
-  const hreflang = isBareCanonical || !canonical ? null : hreflangUrlsForPage(canonical, lang);
+  // Slice D (18 Dec 2026): a noindexed page (phased hi/ar/pt/fr/id,
+  // non-indexable es, thin pages) must not carry hreflang alternates.
+  // The indexable bn/en/es twins do not list it back, so its cluster
+  // was non-reciprocal and pointed crawlers at a set it is not part
+  // of. Noindex + self-canonical only; indexable pages keep the
+  // full reciprocal set.
+  const isNoindex = !!robots && robots.includes('noindex');
+  const hreflang = isBareCanonical || !canonical || isNoindex ? null : hreflangUrlsForPage(canonical, lang);
   const ogLocale = ogLocaleForLang(lang);
   const image = ogImage ?? OG_IMAGE_URL;
   return (
@@ -115,7 +122,9 @@ export function seoHeadData(props: SeoHeadProps) {
   // languages (indexable locales only — bn/en, plus es for
   // /privacy-policy) — see hreflangUrlsForPage.
   const isBareCanonical = !props.canonical || stripLangPrefix(new URL(props.canonical).pathname).lang === null;
-  const hreflang = isBareCanonical || !props.canonical ? null : hreflangUrlsForPage(props.canonical, props.lang);
+  // Same noindex rule as <SeoHead /> above (Slice D, 18 Dec 2026).
+  const isNoindex = !!props.robots && props.robots.includes('noindex');
+  const hreflang = isBareCanonical || !props.canonical || isNoindex ? null : hreflangUrlsForPage(props.canonical, props.lang);
   return {
     title: props.title,
     description: props.description,

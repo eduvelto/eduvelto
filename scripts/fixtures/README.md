@@ -3,15 +3,16 @@
 `books.json` is the ONLY book data the Cloudflare Pages build may use.
 It is a minimal, public-safe extract from a daily Firestore backup:
 
-- **Published books only** (609) + all chapters (2,307), with ONLY the
+- **Published books only** (182) + their chapters (991), with ONLY the
   fields `scripts/prerender.mjs` reads (`normalizeBooksFixture` /
   `normalizeChaptersFixture` whitelist). No users, donations, orders,
-  emails, phone numbers, or any other collection — the raw backup
-  (57 MB) must NEVER be committed to this public repo.
-- Source: `eduvelto-backup-20261127-082915.json` (exported
-  2026-11-27T08:29:15Z). All 609 books were Published; the library has
-  no Class 1–5 books, so the 27 Nov Class 1–5 deletion did not change
-  this fixture.
+  emails, phone numbers, or any other collection — a raw backup
+  must NEVER be committed to this public repo.
+- Source: `books-chapters-live-20261204T220229.json` (exported
+  2026-12-04T22:02:29Z, per the fixture's own `metadata` block —
+  that block is the source of truth for counts; this README was
+  corrected to match it on 18 Dec 2026, batch3). Honours books are
+  not in the fixture (removed 30 Nov 2026).
 - Chapters carry `reviewStatus` + `isPreview`; none has `isPreview`
   set, so book payloads honestly carry zero preview chapters (same as
   the full-backup path — see the comment in `prerender.mjs` main()).
