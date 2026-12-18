@@ -30,9 +30,14 @@ function median(values: number[]): number {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-function randomBytes(n: number): Uint8Array {
+// Exported for tests. crypto.getRandomValues throws QuotaExceededError
+// above 65,536 bytes per call, so the 2 MiB upload body must be filled
+// in chunks (a single call made every upload measurement fail).
+export function randomBytes(n: number): Uint8Array {
   const buf = new Uint8Array(n);
-  crypto.getRandomValues(buf);
+  for (let offset = 0; offset < n; offset += 65536) {
+    crypto.getRandomValues(buf.subarray(offset, Math.min(n, offset + 65536)));
+  }
   return buf;
 }
 
