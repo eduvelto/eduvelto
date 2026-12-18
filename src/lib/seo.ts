@@ -400,11 +400,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/': {
     title: 'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব',
     description:
-      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। BCS, ব্যাংক, NTRCA, ভর্তি প্রস্তুতি, ডিকশনারি ও ফ্রি অনলাইন টুল এক জায়গায়।',
+      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। PDF ও ছবির টুল, ডিকশনারি, BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি এক জায়গায়।',
     crumb: 'হোম',
     titleEn: 'Eduvelto — Smart Tools & Learning Hub for Everyone',
     descriptionEn:
-      'Eduvelto — Smart Tools & Learning Hub for Everyone. Free online tools, dictionary, BCS, Bank, NTRCA and admission preparation in one place.',
+      'Eduvelto — Smart Tools & Learning Hub for Everyone. Free PDF and image tools, dictionary, and BCS, Bank, NTRCA and admission preparation.',
     crumbEn: 'Home',
   },
   '/why-eduvelto': {

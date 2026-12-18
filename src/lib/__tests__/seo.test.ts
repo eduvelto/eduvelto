@@ -695,9 +695,11 @@ describe('resolveRouteSeo — public routes', () => {
     expect(seo!.title).toBe('Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব');
     // SEO Phase 4 (13 Dec 2026): dictionary + free tools named in
     // the description (top-traffic sections were missing); owner
-    // headline kept; 156 chars.
+    // headline kept; 156 chars. Phase 3.2 (18 Dec 2026): the
+    // generic "free online tools" became the concrete top-intent
+    // "PDF ও ছবির টুল" (122 chars); title/tagline unchanged.
     expect(seo!.description).toBe(
-      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। BCS, ব্যাংক, NTRCA, ভর্তি প্রস্তুতি, ডিকশনারি ও ফ্রি অনলাইন টুল এক জায়গায়।',
+      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। PDF ও ছবির টুল, ডিকশনারি, BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি এক জায়গায়।',
     );
     expect(seo!.title).not.toContain('সেরা');
     expect(seo!.description).not.toContain('সেরা');

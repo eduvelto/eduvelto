@@ -162,6 +162,10 @@ export default function Footer() {
           <Link to="/jobs">{t({ bn: 'চাকরি', en: 'Jobs' })}</Link>
           <Link to="/opportunities">{t({ bn: 'সুযোগ হাব', en: 'Opportunity Hub' })}</Link>
           <Link to="/tools">{t({ bn: 'টুলস', en: 'Tools' })}</Link>
+          {/* Phase 3.2 (18 Dec 2026): /holidays had no inbound internal
+              link (sitemap only) — footer Learn column, both languages
+              via LangLink (/bn/holidays, /en/holidays). */}
+          <Link to="/holidays">{t({ bn: 'সরকারি ছুটি ২০২৬', en: 'Bangladesh Holidays 2026' })}</Link>
           <Link to="/exam">{t({ bn: 'পরীক্ষা', en: 'Exams' })}</Link>
           <Link to="/suggestions">{t({ bn: 'সাজেশন PDF', en: 'Suggestion PDFs' })}</Link>
           <Link to="/progress">{t({ bn: 'আমার অগ্রগতি', en: 'My Progress' })}</Link>

@@ -232,7 +232,11 @@ describe('Phase 3.1 — top-tool meta wording', () => {
     const tool = toolBySlug('image-compressor')!;
     expect(tool.descriptionEn).toContain('JPG, PNG or WebP');
     expect(tool.descriptionBn).toContain('JPG, PNG বা WebP');
-    expect(tool.seoTitleEn).toContain('WebP');
+    // Phase 3.2 (18 Dec 2026): the EN title moved from formats to
+    // the India/US exam-form intent (target KB sizes, verified
+    // presets); formats stay in both descriptions, bn title kept.
+    expect(tool.seoTitleEn).toContain('20KB');
+    expect(tool.seoTitleBn).toContain('WebP');
   });
 
   it('no browser/no-upload claims and no counts in the new meta', () => {
