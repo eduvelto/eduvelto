@@ -32,7 +32,8 @@ function pwCss(): string {
 .pw-best { background: #0f766e; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .pw-body { padding: 16px 18px; }
 .pw-input { width: 100%; box-sizing: border-box; padding: 14px 16px; font-size: 18px; border-radius: 10px; border: 2px solid #334155; background: #1e293b; color: #f8fafc; outline: none; }
-.pw-input:focus { border-color: #38bdf8; }
+.pw-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45); }
+.pw-input:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 .pw-progress { margin: 12px 0 4px; font-size: 14px; font-weight: 700; color: #cbd5e1; }
 .pw-bar { height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; }
 .pw-bar-fill { height: 100%; background: #22c55e; transition: width 0.25s; }

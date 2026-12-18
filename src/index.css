@@ -5318,7 +5318,10 @@ html[data-theme="dark"] .ev-job-theme a:not(.ev-btn) {
   background: #1e3a5f;
   color: #fff;
   text-decoration: none;
-  outline: none;
+}
+.ev-job-nav-btn:focus-visible {
+  outline: 3px solid var(--amber, #d9a441);
+  outline-offset: 2px;
 }
 .ev-job-nav-btn-title {
   display: block;

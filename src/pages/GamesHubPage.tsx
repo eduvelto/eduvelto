@@ -49,7 +49,8 @@ function ghCss(): string {
 .gh-hero h1 { font-size: 28px; font-weight: 900; margin: 0 0 8px; letter-spacing: -0.5px; }
 .gh-hero p { font-size: 14px; color: #cbd5e1; max-width: 540px; margin: 0 auto; line-height: 1.5; }
 .gh-search { width: 100%; background: var(--card); border: 2px solid var(--line); padding: 14px 18px; border-radius: 14px; font-size: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); outline: none; transition: border-color 0.2s; box-sizing: border-box; color: var(--ink); }
-.gh-search:focus { border-color: #0f766e; }
+.gh-search:focus { border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25); }
+.gh-search:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; }
 .gh-filters { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none; }
 .gh-filters::-webkit-scrollbar { display: none; }
 .gh-filter { background: var(--card); border: 1px solid var(--line); padding: 8px 16px; border-radius: 25px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; transition: all 0.15s; }
