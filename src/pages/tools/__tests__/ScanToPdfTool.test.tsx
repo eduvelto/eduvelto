@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('ScanToPdfTool rendered HTML', () => {
   it('renders the camera panel, photo drop zone and options panel in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn') // explicit: site default is English since 17 Dec 2026;
     // The hero headline is the English display name in both locales
     // (unified-shell display-name rule in toolUi.tsx); the Bangla
     // title "ডক স্ক্যানার" lives in toolsMeta and the page shell.
@@ -82,7 +82,7 @@ describe('ScanToPdfTool rendered HTML', () => {
   });
 
   it('empty state shows no filmstrip and no result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('পাতা 1');
     expect(html).not.toContain('পাতার PDF তৈরি হয়েছে');
     expect(html).not.toContain('role="status"');
@@ -112,7 +112,7 @@ describe('ScanToPdfTool rendered HTML', () => {
   });
 
   it('v0.2.8 Phase 2/3: presets, OCR, PDF import, TXT/DOCX and library render', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     // Presets (by size, never "detected").
     expect(html).toContain('স্ক্যানের ধরন (আকার অনুযায়ী)');
     expect(html).toContain('আইডি / ড্রাইভিং লাইসেন্স');

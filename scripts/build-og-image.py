@@ -3,11 +3,12 @@
 
 Purpose-built social-preview image for Open Graph / Twitter cards
 (SEO-009: the old og:image was public/logo.png, 2729x912, 386 KB,
-with no width/height tags). Navy background, approved white logo
-lockup, Bangla tagline, eduvelto.com in gold. No claims, no numbers.
+with no width/height tags). Navy background, white symbol +
+wordmark (the old logo lockup carries the retired slogan, Phase 3.5
+18 Dec 2026), current tagline, eduvelto.com in gold. No claims, no numbers.
 
 Re-run: ~/workspace/.venv-img/bin/python scripts/build-og-image.py
-Inputs: brand-assets/final/eduvelto-logo-white-transparent.png
+Inputs: brand-assets/final/eduvelto-symbol-white-transparent.png
 Output: public/og-image.jpg (quality 88).
 """
 from PIL import Image, ImageDraw, ImageFont
@@ -24,16 +25,21 @@ img = Image.new("RGB", (W, H), NAVY)
 draw = ImageDraw.Draw(img)
 
 logo = Image.open(
-    "../brand-assets/final/eduvelto-logo-white-transparent.png"
+    "../brand-assets/final/eduvelto-symbol-white-transparent.png"
 ).convert("RGBA")
-# Logo lockup: keep aspect, width 620.
-lw = 620
-lh = round(lw * logo.height / logo.width)
+# Symbol + wordmark, centred as one lockup (no retired slogan).
+lh = 190
+lw = round(lh * logo.width / logo.height)
 logo = logo.resize((lw, lh), Image.LANCZOS)
-img.paste(logo, ((W - lw) // 2, 78), logo)
+f_word = ImageFont.truetype(LATIN_FONT, 92)
+word = "Eduvelto"
+ww = draw.textlength(word, font=f_word)
+x0 = (W - (lw + 28 + ww)) / 2
+img.paste(logo, (round(x0), 92), logo)
+draw.text((x0 + lw + 28, 138), word, font=f_word, fill=WHITE)
 
-tagline = "শেখো, এগিয়ে যাও, স্বপ্ন গড়ো"
-f_tag = ImageFont.truetype(BN_FONT, 46)
+tagline = "Smart Tools & Learning Hub for Everyone"
+f_tag = ImageFont.truetype(LATIN_FONT, 40)
 tw = draw.textlength(tagline, font=f_tag)
 draw.text(((W - tw) / 2, 400), tagline, font=f_tag, fill=WHITE)
 

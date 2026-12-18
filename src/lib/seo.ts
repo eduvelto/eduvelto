@@ -1803,6 +1803,18 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'Free lessons and guides — job preparation, English, CV and study techniques. BCS English questions.',
     crumbEn: 'Lessons',
   },
+  // Study hub pilot (Phase 3.5, 18 Dec 2026): reuses class /
+  // library / guides / English surfaces, no new content system.
+  '/study': {
+    title: 'পড়াশোনা — শ্রেণি, বই ও গাইড | Eduvelto',
+    description:
+      'শ্রেণিভিত্তিক পড়াশোনা, ডিজিটাল লাইব্রেরি, স্টাডি গাইড ও ইংরেজি কোর্স — এক জায়গা থেকে শুরু করুন, সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+    crumb: 'পড়াশোনা',
+    titleEn: 'Study — Classes, Books & Guides | Eduvelto',
+    descriptionEn:
+      'Class-wise study, the digital library, study guides and the English course — start in one place, completely free. Eduvelto.',
+    crumbEn: 'Study',
+  },
   // World Dictionary (30 Nov 2026): 12-tab dictionary hub + word
   // pages. Static strings only — never import word data into seo.ts.
   '/dictionary': {

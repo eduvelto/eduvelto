@@ -166,6 +166,15 @@ export default function Footer() {
               link (sitemap only) — footer Learn column, both languages
               via LangLink (/bn/holidays, /en/holidays). */}
           <Link to="/holidays">{t({ bn: 'সরকারি ছুটি ২০২৬', en: 'Bangladesh Holidays 2026' })}</Link>
+          <Link to="/study">{t({ bn: 'পড়াশোনা', en: 'Study' })}</Link>
+          <Link to="/learn">{t({ bn: 'পাঠ ও গাইড', en: 'Lessons & Guides' })}</Link>
+          <Link to="/guides">{t({ bn: 'স্টাডি গাইড', en: 'Study Guides' })}</Link>
+          <Link to="/verified-answers">{t({ bn: 'যাচাইকৃত উত্তর', en: 'Verified Answers' })}</Link>
+          <Link to="/news">{t({ bn: 'শিক্ষা সংবাদ', en: 'Education News' })}</Link>
+          <Link to="/store">{t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</Link>
+          <Link to="/games">{t({ bn: 'গেমস', en: 'Games' })}</Link>
+          <Link to="/english-course">{t({ bn: 'ইংরেজি কোর্স', en: 'English Course' })}</Link>
+          <Link to="/class">{t({ bn: 'শ্রেণিভিত্তিক পড়াশোনা', en: 'Study by Class' })}</Link>
           <Link to="/exam">{t({ bn: 'পরীক্ষা', en: 'Exams' })}</Link>
           <Link to="/suggestions">{t({ bn: 'সাজেশন PDF', en: 'Suggestion PDFs' })}</Link>
           <Link to="/progress">{t({ bn: 'আমার অগ্রগতি', en: 'My Progress' })}</Link>

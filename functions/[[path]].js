@@ -107,7 +107,7 @@ const LANG_EXACT = new Set([
   'jobs/model-test', 'jobs/viva', 'jobs/career', 'jobs/cv', 'jobs/bcs/practice/english',
   'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
   'custom-paper', 'sheet-builder', 'smartboard', 'contribute', 'my-orders', 'whatsapp',
-  'learn', 'learn/practice', 'learn/bcs-english-tense', 'learn/bcs-english-preposition',
+  'learn', 'study', 'learn/practice', 'learn/bcs-english-tense', 'learn/bcs-english-preposition',
   'guides',
   'opportunities', 'opportunities/interview-prep',
   'opportunities/career-guidance', 'opportunities/entrepreneurship', 'opportunities/income',
@@ -654,7 +654,7 @@ const TOOL_SLUGS = new Set([
 ]);
 const BARE_EXACT = new Set([
   'bcs', 'bank', 'primary', 'ntrca', 'admission', 'guides', 'support',
-  'suggestions', 'skills', 'search', 'about', 'why-eduvelto', 'founder',
+  'suggestions', 'skills', 'search', 'study', 'about', 'why-eduvelto', 'founder',
   'contact', 'privacy', 'privacy-policy', 'terms', 'editorial-policy',
   'content-accuracy', 'certificate-policy', 'disclaimer', 'install',
   'ai-teacher', 'ai-assistant', 'register', 'register/role', 'login',
@@ -893,7 +893,7 @@ const DICT_ORG_JSON_LD = {
   '@context': 'https://schema.org', '@type': 'Organization',
   '@id': 'https://eduvelto.com#organization', name: 'Eduvelto',
   alternateName: 'এডুভেল্টো', url: 'https://eduvelto.com',
-  logo: 'https://eduvelto.com/logo.png', slogan: 'Learn • Grow • Achieve',
+  logo: 'https://eduvelto.com/logo.png', slogan: 'Smart Tools & Learning Hub for Everyone',
   description: 'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
   foundingLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'BD', addressLocality: "Cox's Bazar" } },

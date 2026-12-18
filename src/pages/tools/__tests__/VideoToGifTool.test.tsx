@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('VideoToGifTool rendered HTML', () => {
   it('renders the input and options panel in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn') // explicit: site default is English since 17 Dec 2026;
     expect(html).toContain('Video to GIF');
     expect(html).toContain('ভিডিওর ১৫ সেকেন্ড পর্যন্ত অংশ লুপ করা অ্যানিমেটেড GIF বানান');
     expect(html).toContain('id="video-gif-file"');
@@ -68,7 +68,7 @@ describe('VideoToGifTool rendered HTML', () => {
   });
 
   it('empty state shows no download link and no result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('GIF তৈরি হয়েছে');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');

@@ -294,7 +294,7 @@ export function AdminLayout() {
           <img src="/logo-white.png" alt="Eduvelto" className="ev-admin-brand-logo" />
           <span className="ev-admin-brand-text">
             <strong>Eduvelto</strong>
-            <span>{t({ bn: 'শেখো · এগিয়ে যাও · স্বপ্ন গড়ো', en: 'Learn · Grow · Achieve' })}</span>
+            <span>{t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}</span>
           </span>
         </Link>
       </div>

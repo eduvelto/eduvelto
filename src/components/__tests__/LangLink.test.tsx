@@ -20,10 +20,12 @@ describe('langAwareTo (Phase 1 links fix, 15 Dec 2026)', () => {
     expect(langAwareTo('https://example.com/x', 'en')).toBe('https://example.com/x');
   });
   it('bare policy/store/dictionary URLs now have a legacy target (were 404 / bn-bounce)', () => {
-    expect(legacyRedirectTarget('/faq')).toBe('/bn/faq');
+    expect(legacyRedirectTarget('/faq')).toBe('/en/faq');
     expect(legacyRedirectTarget('/accessibility', 'en')).toBe('/en/accessibility');
-    expect(legacyRedirectTarget('/copyright-policy')).toBe('/bn/copyright-policy');
-    expect(legacyRedirectTarget('/store/medical-last-minute-note')).toBe('/bn/store/medical-last-minute-note');
+    expect(legacyRedirectTarget('/copyright-policy')).toBe('/en/copyright-policy');
+    expect(legacyRedirectTarget('/store/medical-last-minute-note')).toBe('/en/store/medical-last-minute-note');
+    expect(legacyRedirectTarget('/study', 'bn')).toBe('/bn/study');
+    expect(langAwareTo('/study', 'en')).toBe('/en/study');
     expect(legacyRedirectTarget('/dictionary/infection', 'en')).toBe('/en/dictionary/infection');
     expect(legacyRedirectTarget('/login')).toBeNull();
   });

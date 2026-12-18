@@ -49,7 +49,7 @@ async function renderTool(stored?: string | null): Promise<string> {
 
 describe('BackgroundRemoverTool rendered HTML', () => {
   it('renders Smart AI by default in Bangla (16 Dec 2026 remove.bg-style)', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn') // explicit: site default is English since 17 Dec 2026;
     expect(html).toContain('id="bg-file"');
     expect(html).toContain('স্মার্ট AI');
     expect(html).toContain('ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন');
@@ -70,7 +70,7 @@ describe('BackgroundRemoverTool rendered HTML', () => {
   });
 
   it('empty state shows no preview, result or download link', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');
     expect(html).not.toContain('<img');

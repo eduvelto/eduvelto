@@ -56,7 +56,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('PdfMergerTool rendered HTML (PrintxPDF design)', () => {
   it('renders the two step cards side by side in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn') // explicit: site default is English since 17 Dec 2026;
     expect(html).toContain('PDF Merger');
     expect(html).toContain('ফাইল দিয়ে শুরু করুন');
     expect(html).toContain('ফাইল এখানে ছাড়ুন');
@@ -69,13 +69,13 @@ describe('PdfMergerTool rendered HTML (PrintxPDF design)', () => {
   });
 
   it('Remove files is always visible next to the Run button, even with no files', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).toContain('সব ফাইল সরান');
     expect(html).toContain('disabled');
   });
 
   it('empty state shows no result and no download', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('একত্র হয়েছে');
     expect(html).not.toContain('ডাউনলোড করুন');
     expect(html).toContain('এখনো কোনো ফাইল যোগ হয়নি');

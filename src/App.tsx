@@ -59,6 +59,7 @@ const AppToolsPage = lazy(() => import('./pages/app/AppToolsPage'));
 const AppToolPage = lazy(() => import('./pages/app/AppToolPage'));
 const AppFilesPage = lazy(() => import('./pages/app/AppFilesPage'));
 const AppStudioPage = lazy(() => import('./pages/app/AppStudioPage'));
+const AppStudyPage = lazy(() => import('./pages/app/AppStudyPage'));
 const AppAiArtPage = lazy(() => import('./pages/app/AppAiArtPage'));
 const ClassDashboardPage = lazy(() => import('./pages/ClassDashboardPage'));
 const ClassSubjectPage = lazy(() => import('./pages/ClassSubjectPage'));
@@ -135,6 +136,7 @@ const AdminQpgContributionsPage = lazy(() => import('./pages/AdminQpgContributio
 const WhatsappRedirectPage = lazy(() => import('./pages/WhatsappRedirectPage'));
 const PublicLessonPage = lazy(() => import('./pages/PublicLessonPage'));
 const LearnHubPage = lazy(() => import('./pages/LearnHubPage'));
+const StudyHubPage = lazy(() => import('./pages/StudyHubPage'));
 /* Brand-SEO wave 1 (24 Nov 2026): 10 static public guides + 4 trust
    pages. Same pattern as PublicLessonPage — static data, no login,
    zero Firestore reads. Each guide route is explicit (slug prop),
@@ -423,7 +425,7 @@ function RouteLoadingFallback() {
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 16px', textAlign: 'center' }}>
       <div style={{ fontSize: 24, fontWeight: 800 }}>Eduvelto</div>
-      <div style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>শেখো, এগিয়ে যাও, স্বপ্ন গড়ো</div>
+      <div style={{ marginTop: 8, fontSize: 14, color: 'var(--muted)' }}>সবার জন্য স্মার্ট টুলস ও শেখার হাব</div>
     </main>
   );
 }
@@ -908,6 +910,9 @@ export default function App() {
             firebase.json (302), this route is the dev/preview fallback. */}
         <Route path="whatsapp" element={<WhatsappRedirectPage />} />
         <Route path="learn" element={<LearnHubPage />} />
+        {/* Study hub pilot (Phase 3.5, 18 Dec 2026): one entry point
+            reusing class/library/guides/English surfaces. */}
+        <Route path="study" element={<StudyHubPage />} />
         {/* Academic chapter practice (Education Hub, 26 Nov 2026):
             same verified bank as the Question Maker — hub, then one
             subject's units, then one unit's interactive practice.
@@ -1809,6 +1814,7 @@ export default function App() {
         <Route path="/jobs" element={<LegacyRedirect />} />
         <Route path="/jobs/*" element={<LegacyRedirect />} />
         <Route path="/learn" element={<LegacyRedirect />} />
+        <Route path="/study" element={<LegacyRedirect />} />
         <Route path="/learn/*" element={<LegacyRedirect />} />
         <Route path="/opportunities" element={<LegacyRedirect />} />
         <Route path="/opportunities/*" element={<LegacyRedirect />} />
@@ -1993,6 +1999,7 @@ export default function App() {
           <Route path="tools/:slug" element={<AppToolPage />} />
           <Route path="files" element={<AppFilesPage />} />
           <Route path="studio" element={<AppStudioPage />} />
+          <Route path="study" element={<AppStudyPage />} />
           <Route path="ai-art" element={<AppAiArtPage />} />
           <Route path="*" element={<Navigate to="/app" replace />} />
         </Route>

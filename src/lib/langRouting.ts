@@ -269,6 +269,7 @@ export const LEGACY_PUBLIC_SEGMENTS: readonly string[] = [
   'admissions',
   'jobs',
   'learn',
+  'study',
   'guides',
   'opportunities',
   'library',

@@ -16,6 +16,9 @@ import { StaticRouter } from 'react-router-dom/server';
 import { Route, Routes } from 'react-router-dom';
 import ToolsDetailPage from '../ToolsDetailPage';
 import LifePdfToolsPage from '../LifePdfToolsPage';
+import { registerToolContent } from '../../lib/toolContentRegistry';
+import { toolMetaFull } from '../../lib/toolsMetaDetails';
+import { toolGuideBySlug, toolGuideSectionsBySlug } from '../../lib/toolsGuides';
 
 const mockLangState = vi.hoisted(() => ({ lang: 'bn' as 'bn' | 'en' }));
 
@@ -110,6 +113,11 @@ describe('ToolsDetailPage ad slots (ads rollout B1)', () => {
   });
 
   it('slots do not displace the guide: a guided tool still shows its guide', () => {
+    // Phase 3.1: guide prose is idle-loaded on the client and only
+    // synchronous in SSR/prerender via the registry (entry-server
+    // registers it) — register the same resolvers here so this
+    // renderToString sees the guide the prerendered page carries.
+    registerToolContent({ toolMetaFull, toolGuideBySlug, toolGuideSectionsBySlug });
     mockLangState.lang = 'bn';
     const html = renderTool(PREVIEW_HOST, '/bn/tools/bmi-calculator');
     expect(html).toContain('কীভাবে ব্যবহার করবেন');

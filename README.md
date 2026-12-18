@@ -1,6 +1,6 @@
 # Eduvelto — Free Education & Tools for Bangladesh
 
-**শেখো, এগিয়ে যাও, স্বপ্ন গড়ো — Learn, Grow, Achieve.**
+**সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান। Smart Tools & Learning Hub for Everyone.**
 
 [**eduvelto.com**](https://eduvelto.com) — Bangladesh's free education platform, in Bangla and English. Free forever: books, verified questions, job and admission preparation, and **267 free online tools** — no sign-up needed to use the tools, and file tools (PDF, image, video) process everything in your browser, so your files are never uploaded anywhere.
 

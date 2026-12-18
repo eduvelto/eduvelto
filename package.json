@@ -2,7 +2,7 @@
   "name": "eduvelto",
   "private": true,
   "version": "0.3.0",
-  "description": "Eduvelto — free digital education platform for Bangladesh (Vite + React + Firebase Spark). Tagline: শেখো, এগিয়ে যাও, স্বপ্ন গড়ো / Learn, Grow, Achieve.",
+  "description": "Eduvelto — free digital education platform for Bangladesh (Vite + React + Firebase Spark). Tagline: Smart Tools & Learning Hub for Everyone.",
   "type": "module",
   "scripts": {
     "dev": "vite",

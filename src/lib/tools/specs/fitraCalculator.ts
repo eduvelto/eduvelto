@@ -2,8 +2,9 @@
 //
 // Total fitra = per-person amount × family members. The per-person
 // amount is user-entered; the default is the Islamic Foundation
-// Bangladesh 2025 minimum (wheat/flour). Rates are set again every
-// Ramadan, so always check the current year's rate.
+// Bangladesh 2026 minimum (wheat/flour, ৳110 — see sourceNote).
+// Rates are set again every Ramadan, so always check the current
+// year's rate.
 import type { GeneratedToolSpec } from './types';
 
 import { parseLocalizedNumber } from '../banglaDigits';

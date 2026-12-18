@@ -33,8 +33,8 @@ export default function WhyEduveltoPage() {
       </p>
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'শেখো, এগিয়ে যাও, স্বপ্ন গড়ো — এই লক্ষ্য নিয়ে Eduvelto তৈরি হয়েছে বাংলাদেশের শিক্ষার্থীদের জন্য। এখানে চাকরি প্রস্তুতি, বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি, শ্রেণিভিত্তিক পড়াশোনা ও ডিজিটাল লাইব্রেরি — সব এক জায়গায়, সম্পূর্ণ বিনামূল্যে। কোনো ফি নেই, কোনো লুকানো খরচ নেই।',
-          en: 'Learn, Grow, Achieve — Eduvelto was built for the students of Bangladesh with this goal. Job preparation, university admission preparation, class-wise study and a digital library — all in one place, completely free. No fees, no hidden costs.',
+          bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান। — এই লক্ষ্য নিয়ে Eduvelto তৈরি হয়েছে বাংলাদেশের শিক্ষার্থীদের জন্য। এখানে চাকরি প্রস্তুতি, বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি, শ্রেণিভিত্তিক পড়াশোনা ও ডিজিটাল লাইব্রেরি — সব এক জায়গায়, সম্পূর্ণ বিনামূল্যে। কোনো ফি নেই, কোনো লুকানো খরচ নেই।',
+          en: 'Learn Without Limits, Grow Beyond Horizons. Eduvelto was built for the students of Bangladesh with this goal. Job preparation, university admission preparation, class-wise study and a digital library — all in one place, completely free. No fees, no hidden costs.',
         })}
       </p>
 

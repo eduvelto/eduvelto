@@ -822,7 +822,7 @@ export default function AppStudioPage() {
       setBrandLogoSrc(dataUrl);
       setBrandLogoName(file.name);
       setBrandNote(
-        saved ? 'Logo saved on this device.' : 'Logo loaded for this design, but it could not be saved.',
+        saved ? 'Logo saved.' : 'Logo loaded for this design, but it could not be saved.',
       );
     } catch {
       setBrandNote('Could not add that logo — try a different image.');
@@ -849,7 +849,7 @@ export default function AppStudioPage() {
     const ok = saveBrandKit(brandKit);
     setBrandNote(
       ok
-        ? 'Brand kit saved on this device — no account, no cloud.'
+        ? 'Brand kit saved.'
         : 'Could not save the brand kit — storage is unavailable.',
     );
   }
@@ -1645,7 +1645,7 @@ export default function AppStudioPage() {
               Upload a photo
             </button>
             <p style={{ fontSize: 13, color: APP_COLORS.muted, marginTop: 10, lineHeight: 1.5 }}>
-              Photos are added as a layer (downscaled to 2048px) and stay on your device. Select
+              Photos are added as a layer (downscaled to 2048px). Select
               a photo to remove its solid-colour background with BG Remove.
             </p>
           </div>
@@ -1655,7 +1655,7 @@ export default function AppStudioPage() {
           <div>
             <h2 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 10px' }}>Brand Kit</h2>
             <p style={{ fontSize: 13, color: APP_COLORS.muted, margin: '0 0 12px', lineHeight: 1.5 }}>
-              Your brand, saved on this device only — no account, no cloud. Applying it sets
+              Your brand kit for quick reuse. Applying it sets
               the background gradient from your two brand colours, the headline font (and
               accent colour, when set) on the biggest text, the body font on the rest, and
               adds your logo at the top-left.

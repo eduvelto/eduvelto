@@ -13,6 +13,7 @@ import {
   PHASED_BARE_PATHS,
   PHASED_LANGS,
   PRERENDER_STATIC_PATHS,
+  SITEMAP_EXCLUDE_PATHS,
   TOP_20_TOOL_SLUGS,
   buildBookHead,
   buildBookSummary,
@@ -143,8 +144,18 @@ describe('PRERENDER_STATIC_PATHS', () => {
     ]);
     const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
     const bookPaths = new Set(books.map((b) => `/books/${b.id}`));
-    const expected = new Set([...prerendered, ...bookPaths]);
+    // Personal/noindex static pages are prerendered but deliberately
+    // excluded from the sitemap (SITEMAP_EXCLUDE_PATHS, 12 Dec 2026:
+    // /dictionary/my-vocabulary + /dictionary/my-history) — the
+    // derived expected set must subtract them, and they must stay out.
+    const expected = new Set(
+      [...prerendered, ...bookPaths].filter((p) => !SITEMAP_EXCLUDE_PATHS.has(p)),
+    );
     expect(sitemapPaths.length).toBe(expected.size);
+    for (const excluded of SITEMAP_EXCLUDE_PATHS) {
+      expect(sitemapPaths).not.toContain(`/bn${excluded}`);
+      expect(sitemapPaths).not.toContain(excluded);
+    }
     for (const p of sitemapPaths) {
       // Sitemap locs are bn canonicals (/bn/about, /bn for home) —
       // strip the /bn prefix to get the bare path the prerender renders.

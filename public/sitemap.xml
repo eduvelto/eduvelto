@@ -1057,6 +1057,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/learn" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/study</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/study" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/study" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/study" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/admissions</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/admissions" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/admissions" />

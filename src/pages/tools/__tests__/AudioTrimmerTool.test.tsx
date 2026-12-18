@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('AudioTrimmerTool rendered HTML', () => {
   it('renders the input and options panel in Bangla', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn') // explicit: site default is English since 17 Dec 2026;
     expect(html).toContain('Audio Trimmer');
     expect(html).toContain('অডিও ফাইলের একটি অংশ শুরু ও শেষের সময় দিয়ে কেটে নিন');
     expect(html).toContain('id="audio-trim-file"');
@@ -67,7 +67,7 @@ describe('AudioTrimmerTool rendered HTML', () => {
   });
 
   it('empty state shows no download link and no result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('কাটা অংশের দৈর্ঘ্য');
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');

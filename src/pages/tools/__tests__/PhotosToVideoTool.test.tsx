@@ -50,7 +50,7 @@ async function renderTool(storedLang?: string): Promise<string> {
 
 describe('PhotosToVideoTool rendered HTML', () => {
   it('renders the form in Bangla with photo input, seconds and resolution', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn') // explicit: site default is English since 17 Dec 2026;
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Photos to Video');
@@ -68,7 +68,7 @@ describe('PhotosToVideoTool rendered HTML', () => {
   });
 
   it('empty state shows no download link or result', async () => {
-    const html = await renderTool();
+    const html = await renderTool('bn');
     expect(html).not.toContain('photos-video.webm');
     expect(html).not.toContain('photos-video.mp4');
     expect(html).not.toContain('role="status"');

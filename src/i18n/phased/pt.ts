@@ -104,7 +104,7 @@ const table: Record<string, string> = {
     "Life Services": "Serviços do dia a dia",
     "265 free tools": "265 ferramentas grátis",
     // Homepage / core pages
-    "Learn, Grow, Achieve": "Aprenda, cresça, conquiste",
+    "Smart Tools & Learning Hub for Everyone": "Ferramentas inteligentes e centro de aprendizagem para todos",
     "Eduvelto — one platform, endless possibilities!": "Eduvelto — uma plataforma, possibilidades infinitas!",
     "Make learning easy, preparation smart, success certain.": "Torne o aprendizado fácil, a preparação inteligente e o sucesso certo.",
     "Free Online Tools": "Ferramentas online grátis",

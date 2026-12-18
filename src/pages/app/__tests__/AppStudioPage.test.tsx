@@ -276,13 +276,15 @@ describe('AppStudioPage editor (v0.2.8)', () => {
     expect(text).toContain('Heading font');
     expect(text).toContain('Body font');
     expect(text).toContain('Logo');
-    expect(text).toContain('no account, no cloud');
+    expect(text).toContain('Your brand kit for quick reuse');
+    expect(text).not.toContain('no account, no cloud');
+    expect(text).not.toContain('stay on your device');
     expect(findButton(container, 'Save brand kit')).not.toBeNull();
     expect(findButton(container, 'Apply to design')).not.toBeNull();
     expect(findButton(container, 'Upload logo')).not.toBeNull();
     // Saving the kit writes it to localStorage.
     click(findButton(container, 'Save brand kit'));
-    await waitFor(() => (container.textContent ?? '').includes('Brand kit saved on this device'));
+    await waitFor(() => (container.textContent ?? '').includes('Brand kit saved.'));
     expect(window.localStorage.getItem('eduvelto-brand-kit-v1')).toContain('Poppins');
   });
 

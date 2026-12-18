@@ -45,12 +45,12 @@ export default function AboutPage() {
   return (
     <PageShell titleBn="Eduvelto সম্পর্কে" titleEn="About Eduvelto">
       <p style={{ fontSize: 17, lineHeight: 1.7 }}>
-        <strong>Eduvelto</strong> — {t({ bn: 'শেখো, এগিয়ে যাও, স্বপ্ন গড়ো', en: 'Learn, Grow, Achieve' })}.
+        <strong>Eduvelto</strong> — {t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}.
       </p>
       <p style={{ lineHeight: 1.7 }}>
         {t({
-          bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি ডিজিটাল শিক্ষা প্ল্যাটফর্ম। এখানে পাঠ, পরীক্ষা ও ডিজিটাল লাইব্রেরি এক জায়গায় — সম্পূর্ণ বিনামূল্যে — বাংলায় ও ইংরেজিতে — যাতে দেশের যেকোনো প্রান্তের শিক্ষার্থী শিখতে, এগিয়ে যেতে ও স্বপ্ন গড়তে পারে.',
-          en: 'Eduvelto is a digital education platform for students of Bangladesh. It brings together lessons, exams and a digital library in one place — completely free — in Bangla and in English — so that a student anywhere in the country can learn, grow and achieve, without cost standing in the way.',
+          bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি ডিজিটাল শিক্ষা প্ল্যাটফর্ম। এখানে পাঠ, পরীক্ষা ও ডিজিটাল লাইব্রেরি এক জায়গায় — সম্পূর্ণ বিনামূল্যে — বাংলায় ও ইংরেজিতে — যাতে দেশের যেকোনো প্রান্তের শিক্ষার্থী সীমা ছাড়িয়ে শিখতে পারে.',
+          en: 'Eduvelto is a digital education platform for students of Bangladesh. It brings together lessons, exams and a digital library in one place — completely free — in Bangla and in English — so that a student anywhere in the country can learn without limits, without cost standing in the way.',
         })}
       </p>
       <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'যা যা আছে', en: 'What Eduvelto offers' })}</h2>
