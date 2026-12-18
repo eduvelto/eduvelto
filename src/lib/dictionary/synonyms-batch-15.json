@@ -22,13 +22,11 @@
   },
   {
     "w": "august",
-    "synonyms": [
-      "aug"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
-    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
-    "checkedAt": "2026-12-12"
+    "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending; abbreviation \"aug\" removed 2026-12-19 (not a synonym)",
+    "checkedAt": "2026-12-19"
   },
   {
     "w": "birthday",

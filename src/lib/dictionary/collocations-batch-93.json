@@ -75,5 +75,49 @@
     "status": "ai-generated",
     "source": "AI-generated collocations (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
     "checkedAt": "2026-12-15"
+  },
+  {
+    "w": "trillion",
+    "collocations": [
+      "one trillion",
+      "a trillion dollars",
+      "trillion dollar industry"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations, sense-checked against seed definition 2026-12-19 — human verification pending",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "w": "protestant",
+    "collocations": [
+      "protestant church",
+      "protestant faith",
+      "protestant reformation"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations, sense-checked against seed definition 2026-12-19 — human verification pending",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "w": "atlantic",
+    "collocations": [
+      "atlantic ocean",
+      "atlantic coast",
+      "atlantic crossing"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations, sense-checked against seed definition 2026-12-19 — human verification pending",
+    "checkedAt": "2026-12-19"
+  },
+  {
+    "w": "olympics",
+    "collocations": [
+      "summer olympics",
+      "winter olympics",
+      "olympics opening ceremony"
+    ],
+    "status": "ai-generated",
+    "source": "AI-generated collocations, sense-checked against seed definition 2026-12-19 — human verification pending",
+    "checkedAt": "2026-12-19"
   }
 ]

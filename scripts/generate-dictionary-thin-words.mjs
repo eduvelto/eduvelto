@@ -7,9 +7,10 @@
 // AI-generated and labelled human-verification-pending in the UI,
 // never counted as verified — same status as AI synonyms.
 //
-// A thin word page stays LIVE for users and STAYS in the sitemap, but
-// carries robots 'noindex, nofollow' (see isThinDictionaryWord() in
-// src/lib/seo.ts) until enrichment lifts it out of this set.
+// A thin word page stays LIVE for users but is EXCLUDED from the
+// sitemap and not prerendered, and carries robots 'noindex, nofollow'
+// (see isThinDictionaryWord() in src/lib/seo.ts) until enrichment
+// lifts it out of this set.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write
@@ -298,7 +299,10 @@ const result = computeThinWords();
 const text = render(result);
 if (check) {
   const current = readFileSync(OUT, 'utf8');
-  if (current !== text) {
+  // The generated header carries the generation date; exclude it from
+  // the drift comparison or --check fails every new day (19 Dec 2026).
+  const stripDate = (t) => t.replace(/^\/\/ Generated \d{4}-\d{2}-\d{2}:/m, '// Generated <date>:');
+  if (stripDate(current) !== stripDate(text)) {
     console.error(
       'dictionaryThinWords.ts is stale: regenerated set has ' +
         result.thin.length +

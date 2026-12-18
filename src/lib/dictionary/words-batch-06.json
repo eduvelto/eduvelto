@@ -449,7 +449,8 @@
 "pos": "adj",
 "def": "relating to or bordering the Atlantic Ocean",
 "bn": "আটলান্টিক",
-"ex": "Atlantic currents"
+"ex": "Atlantic currents",
+"ipa": "/ətˈlæntɪk/"
 },
 {
 "w": "auditor",
@@ -3136,8 +3137,8 @@
 "w": "holding",
 "pos": "n",
 "def": "the act of retaining something",
-"bn": "ধারণ",
-"ex": "that hat is my property",
+"bn": "ধারণ; মালিকানা",
+"ex": "Her holding in the company is small.",
 "ipa": "/ˈhəʉɫdɪŋ/"
 },
 {
@@ -5334,7 +5335,8 @@
 "pos": "n",
 "def": "an adherent of Protestantism",
 "bn": "রোমের পোপের কর্তৃত্ব অস্বীকারকারী খ্রিষ্টান",
-"ex": "She is a Protestant."
+"ex": "She is a Protestant.",
+"ipa": "/ˈprɒtɪstənt/"
 },
 {
 "w": "pudding",
