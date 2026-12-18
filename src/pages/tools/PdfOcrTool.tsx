@@ -168,7 +168,14 @@ export function PdfOcrTool() {
       }
     } catch (e) {
       setProgress('');
-      setError(e instanceof Error ? e.message : t({ bn: 'লেখা বের করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not extract the text — check the file is a valid PDF.' }));
+      const msg = e instanceof Error ? e.message : '';
+      setError(
+        /pages — this tool|up to \d+ pages/i.test(msg)
+          ? t({ bn: 'ফাইলটিতে অনেক পাতা — একবারে সর্বোচ্চ ৫০ পাতা পড়া যায়। ফাইলটি ভাগ করে আবার চেষ্টা করুন।', en: 'This file has too many pages — at most 50 pages can be read at a time. Split the file and try again.' })
+          : /password-protected/i.test(msg)
+            ? t({ bn: 'এই PDF-এ পাসওয়ার্ড দেওয়া আছে — আগে PDF Unlocker দিয়ে লক খুলুন।', en: 'This PDF is password-protected — unlock it with the PDF Unlocker first.' })
+            : t({ bn: 'লেখা বের করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not extract the text — check the file is a valid PDF.' }),
+      );
     } finally {
       setBusy(false);
     }

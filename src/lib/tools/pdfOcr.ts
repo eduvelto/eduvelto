@@ -26,6 +26,15 @@ import { extractPdfText } from './pdfToText';
 import { PDF_TO_TEXT_MAX_PAGES } from './pdfToText';
 
 export const PDF_OCR_MAX_PAGES = PDF_TO_TEXT_MAX_PAGES;
+/**
+ * A page whose text layer holds fewer non-whitespace characters
+ * than this is treated as a scan and OCR'd anyway (phase2 fix,
+ * 18 Dec 2026): scanned books often carry a stray text layer with
+ * only the page number / a header, and the old "any text = keep"
+ * rule returned just "1" for a full scanned page. When OCR finds
+ * no more than the text layer had, the exact text layer is kept.
+ */
+export const PDF_OCR_MIN_TEXT_CHARS = 20;
 /** Render scale for OCR pages: 144 DPI — tesseract reads printed text well at this size. */
 export const PDF_OCR_RENDER_SCALE = 2;
 
@@ -242,16 +251,21 @@ export async function ocrPdf(
     standardFontDataUrl: options.standardFontDataUrl,
     onProgress: (done, total) => options.onProgress?.(done, total),
   });
+  const textChars = (text: string): number => text.replace(/\s+/g, '').length;
   const pages: OcrPageResult[] = extracted.perPage.map((p) => ({
     page: p.page,
     text: p.text,
-    source: (p.text.trim() !== '' ? 'text' : 'ocr') as OcrPageSource,
+    source: (textChars(p.text) >= PDF_OCR_MIN_TEXT_CHARS ? 'text' : 'ocr') as OcrPageSource,
   }));
-  const ocrPages = pages.filter((p) => p.source === 'ocr').map((p) => p.page);
-  const textPages = pages.filter((p) => p.source === 'text').map((p) => p.page);
+  const candidatePages = pages.filter((p) => p.source === 'ocr').map((p) => p.page);
 
-  // Phase 2 — OCR only the pages that have no text.
-  if (ocrPages.length > 0) {
+  // Phase 2 — OCR only the pages without a usable text layer.
+  // Progress stays monotonic across the phases: phase 1 reported
+  // (done, pageCount); phase 2 continues from pageCount towards
+  // pageCount + candidates instead of jumping back to the page
+  // number (the old sequence went 3/3 then 2/3 — phase2 fix).
+  let ocrDone = 0;
+  if (candidatePages.length > 0) {
     const { doc } = await openPdfForRender(pdf, options.standardFontDataUrl);
     const deps = options.deps ?? defaultPdfDomDeps();
     // One tesseract worker for the whole call (unless the caller
@@ -259,7 +273,7 @@ export async function ocrPdf(
     const owned = options.recognize ? null : await createDefaultRecognizer(language);
     const recognize = options.recognize ?? owned!.recognize;
     try {
-      for (const n of ocrPages) {
+      for (const n of candidatePages) {
         const page = await doc.getPage(n);
         const viewport = page.getViewport({ scale: PDF_OCR_RENDER_SCALE });
         const width = Math.max(1, Math.round(viewport.width));
@@ -274,14 +288,32 @@ export async function ocrPdf(
         const dataUrl = (canvas as unknown as HTMLCanvasElement).toDataURL('image/png');
         const text = await recognize(dataUrl, language);
         const target = pages.find((p) => p.page === n);
-        if (target) target.text = text;
-        options.onProgress?.(n, extracted.pageCount);
+        if (target) {
+          // Keep whichever read more: a near-empty text layer
+          // ("Chapter 1") beats an OCR that found nothing, and a
+          // full OCR beats a stray page-number text layer.
+          if (textChars(text) > textChars(target.text)) {
+            target.text = text;
+          } else {
+            target.source = 'text';
+          }
+        }
+        ocrDone += 1;
+        options.onProgress?.(
+          extracted.pageCount + ocrDone,
+          extracted.pageCount + candidatePages.length,
+        );
       }
     } finally {
       await owned?.close();
+      // Release the pdf.js document/worker memory — a 50-page scan
+      // otherwise stays resident until the tab is closed.
+      await doc.destroy().catch(() => undefined);
     }
   }
 
+  const ocrPages = pages.filter((p) => p.source === 'ocr').map((p) => p.page);
+  const textPages = pages.filter((p) => p.source === 'text').map((p) => p.page);
   const text = pages.map((p) => `--- Page ${p.page} ---\n${p.text}`).join('\n\n');
   return { pageCount: extracted.pageCount, pages, text, ocrPages, textPages };
 }

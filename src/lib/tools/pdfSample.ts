@@ -29,8 +29,14 @@ export function downloadBlob(filename: string, blob: Blob): void {
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  // The anchor must be in the document for the click to start a
+  // download in every browser, and the object URL must outlive the
+  // click: revoking after 1s can cancel a large blob download that
+  // the browser has not finished reading yet (phase2 fix).
+  document.body.appendChild(a);
   a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 /** "report.pdf" -> "report"; strips directories and a .pdf suffix. */

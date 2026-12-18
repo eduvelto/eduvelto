@@ -21,6 +21,24 @@
 
 export const PDF_TO_JPG_MAX_MB = 10;
 export const PDF_TO_JPG_MAX_PAGES = 50;
+/**
+ * Canvas safety cap (phase2 fix, 18 Dec 2026): an A0/A1 poster page
+ * at 300 DPI is a ~140-megapixel canvas, which mobile browsers
+ * refuse or crash on (blank image / dead tab). Rendering is refused
+ * with a clear message above this many pixels — about an A3 page at
+ * 300 DPI (4961x3508 ≈ 17.4 MP) still works; A2 at 300 DPI does not,
+ * and the user is told to pick a lower DPI instead of getting a
+ * silently blank JPG.
+ */
+export const PDF_RENDER_MAX_PIXELS = 24_000_000;
+
+export function assertRenderSizeSafe(width: number, height: number): void {
+  if (width * height > PDF_RENDER_MAX_PIXELS) {
+    throw new Error(
+      `This page is too large to render at the chosen quality (${width}x${height}px) — choose a lower DPI`,
+    );
+  }
+}
 
 export interface PdfPageSize {
   width: number;
@@ -193,13 +211,18 @@ export async function getPdfInfo(pdf: Blob): Promise<PdfInfo> {
     }
     throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
   }
-  const pages: PdfPageSize[] = [];
-  for (let n = 1; n <= doc.numPages; n++) {
-    const page = await doc.getPage(n);
-    const viewport = page.getViewport({ scale: 1 });
-    pages.push({ width: viewport.width, height: viewport.height });
+  try {
+    const pages: PdfPageSize[] = [];
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n);
+      const viewport = page.getViewport({ scale: 1 });
+      pages.push({ width: viewport.width, height: viewport.height });
+      page.cleanup();
+    }
+    return { pageCount: doc.numPages, pages };
+  } finally {
+    await doc.destroy().catch(() => undefined);
   }
-  return { pageCount: doc.numPages, pages };
 }
 
 /**
@@ -243,6 +266,7 @@ export async function renderPdfToJpegs(
     }
     throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
   }
+  try {
   // Duplicates render once (first occurrence wins): rendering page 2
   // twice would also clash on the same output file name in a ZIP.
   const wanted = [
@@ -273,6 +297,7 @@ export async function renderPdfToJpegs(
     const viewport = page.getViewport({ scale: options.scale });
     const width = Math.max(1, Math.round(viewport.width));
     const height = Math.max(1, Math.round(viewport.height));
+    assertRenderSizeSafe(width, height);
     const canvas = deps.createCanvas(width, height);
     // pdf.js 5.4 takes the canvas element (it gets the 2d context
     // itself); passing canvasContext instead is ignored when canvas
@@ -286,9 +311,13 @@ export async function renderPdfToJpegs(
       );
     });
     out.push({ pageNumber: n, width, height, blob });
+    page.cleanup();
     options.onProgress?.(i + 1, wanted.length);
   }
   return out;
+  } finally {
+    await doc.destroy().catch(() => undefined);
+  }
 }
 
 export interface PdfThumbnail {
@@ -324,6 +353,7 @@ export async function renderPdfThumbnails(
     throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
   }
   const out: PdfThumbnail[] = [];
+  try {
   for (let n = 1; n <= doc.numPages; n++) {
     const page = await doc.getPage(n);
     const base = page.getViewport({ scale: 1 });
@@ -340,6 +370,10 @@ export async function renderPdfThumbnails(
       dataUrl = '';
     }
     out.push({ pageNumber: n, width, height, dataUrl });
+    page.cleanup();
   }
   return out;
+  } finally {
+    await doc.destroy().catch(() => undefined);
+  }
 }

@@ -481,7 +481,9 @@ export function sanitizePdfFileName(raw: string, fallback = 'eduvelto-merged.pdf
     .replace(/^[\s.]+/, '')
     .trim();
   if (cleaned === '' || cleaned === '.' || cleaned === '..') return fallback;
-  return `${cleaned.slice(0, 100)}.pdf`;
+  // Slice by code points so an emoji/Bangla name is never cut in
+  // half of a surrogate pair (a lone surrogate breaks downloads).
+  return `${[...cleaned].slice(0, 100).join('')}.pdf`;
 }
 
 export async function mergePdfs(
@@ -509,6 +511,9 @@ export async function mergePdfs(
     }
     const pageCount = src.getPageCount();
     const wanted = file.pages ?? src.getPageIndices().map((i) => i + 1);
+    if (wanted.length === 0) {
+      throw new Error(`"${file.name}" contributes no pages — select at least one page from it`);
+    }
     wanted.forEach((p) => {
       if (!Number.isInteger(p) || p < 1 || p > pageCount) {
         throw new Error(
@@ -516,13 +521,18 @@ export async function mergePdfs(
         );
       }
     });
+    // Validate rotations BEFORE copying, so a bad value cannot
+    // leave a half-built output behind.
+    wanted.forEach((p) => {
+      const rot = file.rotations?.[p] ?? 0;
+      if (rot !== 0 && ![90, 180, 270].includes(rot)) {
+        throw new Error(`Rotation for page ${p} must be 90, 180 or 270 degrees, got ${rot}`);
+      }
+    });
     const copied = await output.copyPages(src, wanted.map((p) => p - 1));
     copied.forEach((page, i) => {
       const rot = file.rotations?.[wanted[i]] ?? 0;
       if (rot !== 0) {
-        if (![90, 180, 270].includes(rot)) {
-          throw new Error(`Rotation for page ${wanted[i]} must be 90, 180 or 270 degrees, got ${rot}`);
-        }
         // Additive, like the organizer: a page already rotated 90°
         // plus "rotate 90°" must end at 180°, not stay at 90°.
         page.setRotation(degrees(normalizeRotation(page.getRotation().angle + rot)));

@@ -62,6 +62,14 @@
 import { effectiveTargetBytes } from './targetSize';
 
 export type PdfCompressionLevel = 'lossless' | 'light' | 'balanced' | 'strong';
+
+/**
+ * Largest file the compressor accepts (phase2 fix, 18 Dec 2026):
+ * there was NO limit, so a several-hundred-MB PDF was copied into
+ * memory once per target-size attempt and froze/crashed the tab
+ * with no explanation. 50 MB matches the other PDF batch tools.
+ */
+export const PDF_COMPRESS_MAX_MB = 50;
 export type PdfCompressPreset = 'email' | 'web' | 'print';
 
 export interface PdfCompressSettings {
@@ -331,6 +339,11 @@ async function imagePass(
   const { PDFName, PDFDict, PDFRawStream, PDFNumber, PDFArray, decodePDFRawStream } = pdfLib;
   let processed = 0;
   let skipped = 0;
+  // The same image XObject is often shared by many pages (a logo on
+  // every page). Re-encoding it per page wasted seconds on long
+  // files and inflated the processed count; remember the outcome
+  // per object and reuse it (phase2 fix, 18 Dec 2026).
+  const seen = new Map<string, { replacementRef: unknown } | 'skipped'>();
 
   const pages = doc.getPages();
   let pagesDone = 0;
@@ -349,21 +362,34 @@ async function imagePass(
     const maxEdge = maxImageEdgePx(page.getWidth(), page.getHeight(), maxDpi);
 
     for (const [name, ref] of xobjects.entries()) {
+      // Key includes the page's max edge: the same image shown
+      // bigger on another page may need a larger replacement.
+      const refKey = `${String(ref)}|${maxEdge}`;
+      const prior = seen.get(refKey);
+      if (prior !== undefined) {
+        if (prior !== 'skipped') {
+          xobjects.set(name, prior.replacementRef as never);
+        }
+        continue;
+      }
       try {
         const obj = doc.context.lookup(ref);
         if (!(obj instanceof PDFRawStream)) {
-          skipped += 1;
+          seen.set(refKey, 'skipped');
           continue;
         }
         const dict = obj.dict;
         const subtype = dict.lookup(PDFName.of('Subtype'));
         if (!(subtype instanceof PDFName) || subtype.asString() !== '/Image') {
-          skipped += 1;
+          // Form/pattern XObjects are not images — do not report
+          // them to the user as "images skipped".
+          seen.set(refKey, 'skipped');
           continue;
         }
         // Transparency masks must survive — never touch masked images.
         if (dict.lookup(PDFName.of('SMask'))) {
           skipped += 1;
+          seen.set(refKey, 'skipped');
           continue;
         }
         const widthObj = dict.lookup(PDFName.of('Width'));
@@ -371,12 +397,14 @@ async function imagePass(
         const bpcObj = dict.lookup(PDFName.of('BitsPerComponent'));
         if (!(widthObj instanceof PDFNumber) || !(heightObj instanceof PDFNumber)) {
           skipped += 1;
+          seen.set(refKey, 'skipped');
           continue;
         }
         const width = widthObj.asNumber();
         const height = heightObj.asNumber();
         if (width < 8 || height < 8) {
           skipped += 1;
+          seen.set(refKey, 'skipped');
           continue;
         }
         // Filter names (single name or array of names).
@@ -391,6 +419,7 @@ async function imagePass(
         }
         if (filters.some((f) => f === '/JPXDecode' || f === '/CCITTFaxDecode' || f === '/JBIG2Decode')) {
           skipped += 1;
+          seen.set(refKey, 'skipped');
           continue;
         }
         const isJpeg = filters.includes('/DCTDecode');
@@ -399,6 +428,7 @@ async function imagePass(
         // A JPEG at high quality that is already small enough gains nothing.
         if (isJpeg && !needsDownscale && quality >= 0.9) {
           skipped += 1;
+          seen.set(refKey, 'skipped');
           continue;
         }
 
@@ -469,9 +499,11 @@ async function imagePass(
         const jpegBytes = await canvasToJpegBytes(canvas, quality);
         const replacement = await doc.embedJpg(jpegBytes);
         xobjects.set(name, replacement.ref);
+        seen.set(refKey, { replacementRef: replacement.ref });
         processed += 1;
       } catch {
         skipped += 1;
+        seen.set(refKey, 'skipped');
       }
     }
   }
@@ -632,6 +664,9 @@ async function compressOnce(
 export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): Promise<PdfCompressionResult> {
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('compressPdf needs a non-empty PDF file');
+  }
+  if (pdf.size > PDF_COMPRESS_MAX_MB * 1024 * 1024) {
+    throw new Error(`This PDF is larger than ${PDF_COMPRESS_MAX_MB} MB — choose a smaller file`);
   }
   const originalBytes = pdf.size;
   const settings = resolveCompressSettings(options.level ?? 'light', {

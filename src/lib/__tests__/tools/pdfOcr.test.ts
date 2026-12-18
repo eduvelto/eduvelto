@@ -19,7 +19,7 @@ async function makeMixedPdf(): Promise<File> {
   for (let i = 1; i <= 3; i++) {
     const page = doc.addPage([400, 600]);
     if (i === 3) continue;
-    page.drawText(`Real text page ${i}`, { x: 50, y: 500, size: 24, font, color: rgb(0, 0, 0) });
+    page.drawText(`Real text page ${i} with a full sentence of readable words`, { x: 50, y: 500, size: 14, font, color: rgb(0, 0, 0) });
   }
   const bytes = await doc.save();
   return new File([bytes as BlobPart], 'mixed.pdf', { type: 'application/pdf' });

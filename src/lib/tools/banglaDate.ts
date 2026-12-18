@@ -128,8 +128,13 @@ function addGregorianDays(year: number, month: number, day: number, offset: numb
 /** Gregorian date -> Bangla date (Bangladesh revised calendar). Null on bad input. */
 export function gregorianToBangla(year: number, month: number, day: number): BanglaDate | null {
   if (!isValidGregorian(year, month, day)) return null;
+  // Symmetric with banglaToGregorian (Bangla year 1–9999): before
+  // 14 Apr 594 the Bangla year would be 0 or negative — a date
+  // picker happily offers year 0001, and "-594 Poush" is not a date
+  // anyone can use (phase2 fix, 18 Dec 2026).
   const onOrAfterNewYear = month > 4 || (month === 4 && day >= 14);
   const banglaYear = onOrAfterNewYear ? year - 593 : year - 594;
+  if (banglaYear < 1 || banglaYear > 9999) return null;
   const startYear = banglaYear + 593; // Gregorian year of 1 Boishakh
   const offset = gregorianDayDiff(startYear, 4, 14, year, month, day);
   let remaining = offset;

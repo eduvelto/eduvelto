@@ -93,6 +93,15 @@ export function PdfMergerTool() {
       setError(t({ bn: `"${oversize.name}" ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।`, en: `"${oversize.name}" is over 50 MB — choose a smaller file.` }));
       return;
     }
+    // Total cap (phase2 fix): 25 files x 50 MB could ask the tab
+    // for over a gigabyte of copies and crash it mid-merge.
+    const totalBytes =
+      entries.reduce((sum, e) => sum + e.file.size, 0) +
+      pdfs.reduce((sum, f) => sum + f.size, 0);
+    if (totalBytes > 200 * 1024 * 1024) {
+      setError(t({ bn: 'সব ফাইল মিলিয়ে ২০০ MB-এর বেশি — কম ফাইল বেছে ধাপে ধাপে মার্জ করুন।', en: 'The files add up to over 200 MB — merge fewer files at a time, in steps.' }));
+      return;
+    }
     const added: MergeEntry[] = [];
     for (const file of pdfs) {
       try {
@@ -221,7 +230,7 @@ export function PdfMergerTool() {
         {/* Options panel — RIGHT */}
         <div className="ev-pdf2b-opts" style={optionsCardStyle}>
           <ToolStepHeader step="2" titleBn="সেটিংস ঠিক করুন" titleEn="Set your options" />
-          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম। দুই বা ততোধিক PDF — একসাথে সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB।', en: 'The order you set is the order in the final PDF. Two or more PDFs — up to 25 at once, each up to 50 MB.' })}</p>
+          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম। দুই বা ততোধিক PDF — একসাথে সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB, সব মিলিয়ে সর্বোচ্চ ২০০ MB।', en: 'The order you set is the order in the final PDF. Two or more PDFs — up to 25 at once, each up to 50 MB, 200 MB in total.' })}</p>
           {entries.length > 0 ? (
             <>
               <Tiles items={[

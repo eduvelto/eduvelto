@@ -383,17 +383,26 @@ export async function applyEditorItemsToPdf(
         }
         if (!regularFont) regularFont = await doc.embedFont(StandardFonts.Helvetica);
         if (!boldFont) boldFont = await doc.embedFont(StandardFonts.HelveticaBold);
-        const safe = latinSafeText(item.text);
-        for (let i = 0; i < item.text.length; i++) {
-          if (safe[i] !== item.text[i]) replacedChars += 1;
-        }
+        // Multi-line text draws line by line (a raw '\n' used to
+        // become a literal '?' in the PDF), tabs become spaces, and
+        // replaced characters count per code point (an emoji is one
+        // replaced character, not two surrogate halves).
+        const size = Math.min(EDITOR_MAX_TEXT_SIZE, Math.max(EDITOR_MIN_TEXT_SIZE, item.size));
         const c = hexToRgb(item.color);
-        page.drawText(safe, {
-          x: item.x,
-          y: item.y,
-          size: Math.min(EDITOR_MAX_TEXT_SIZE, Math.max(EDITOR_MIN_TEXT_SIZE, item.size)),
-          font: item.bold ? boldFont : regularFont,
-          color: rgb(c.r, c.g, c.b),
+        item.text.split(/\r\n|\r|\n/).forEach((line, lineIndex) => {
+          const expanded = line.replace(/\t/g, '    ');
+          const safe = latinSafeText(expanded);
+          for (const ch of expanded) {
+            if (latinSafeText(ch) !== ch) replacedChars += 1;
+          }
+          if (safe === '') return;
+          page.drawText(safe, {
+            x: item.x,
+            y: item.y - lineIndex * size * 1.2,
+            size,
+            font: item.bold ? boldFont : regularFont,
+            color: rgb(c.r, c.g, c.b),
+          });
         });
       } else if (item.kind === 'rect' || item.kind === 'highlight') {
         if (

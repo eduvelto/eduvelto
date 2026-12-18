@@ -97,6 +97,13 @@ export function BijoyTool({ initialDirection }: { initialDirection: BijoyDirecti
 
   const loadFile = async (file: File | undefined) => {
     if (!file) return;
+    // A multi-MB binary picked by mistake would freeze the tab in
+    // the textarea + converter; text files for conversion are far
+    // smaller than this (phase2 fix, 18 Dec 2026).
+    if (file.size > 5 * 1024 * 1024) {
+      setFileError(true);
+      return;
+    }
     try {
       setInput(await file.text());
       setFileError(false);
@@ -111,8 +118,12 @@ export function BijoyTool({ initialDirection }: { initialDirection: BijoyDirecti
     const a = document.createElement('a');
     a.href = url;
     a.download = toUnicode ? 'unicode.txt' : 'bijoy.txt';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // Revoking immediately can cancel the download in some
+    // browsers before it reads the blob (phase2 fix).
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
   };
 
   const copyOutput = async () => {
@@ -263,7 +274,7 @@ export function BijoyTool({ initialDirection }: { initialDirection: BijoyDirecti
       </p>
       {fileError ? (
         <p style={{ ...noteStyle, color: '#b3261e' }} role="alert">
-          {t({ bn: 'ফাইলটি পড়া যায়নি — .txt ফাইল বেছে আবার চেষ্টা করুন।', en: 'That file could not be read — choose a .txt file and try again.' })}
+          {t({ bn: 'ফাইলটি পড়া যায়নি — ৫ MB-এর ছোট .txt ফাইল বেছে আবার চেষ্টা করুন।', en: 'That file could not be read — choose a .txt file under 5 MB and try again.' })}
         </p>
       ) : null}
     </section>

@@ -9,7 +9,49 @@
 const EN_ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
   'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const EN_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const EN_SCALES = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion'];
+const EN_SCALES = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion'];
+
+/**
+ * Plain decimal string for a finite non-negative number, expanding
+ * exponent notation: String(0.0000001) is "1e-7", and splitting that
+ * on '.' used to yield NO fractional digits, so the words came out
+ * as "zero point " with nothing after it (phase2 fix, 18 Dec 2026).
+ */
+function plainDecimalString(abs: number): string {
+  const raw = String(abs);
+  if (!/[eE]/.test(raw)) return raw;
+  const [mantissa, expText] = raw.split(/[eE]/);
+  const exp = Number(expText);
+  const [intDigits, fracDigits = ''] = mantissa.split('.');
+  const digits = intDigits + fracDigits;
+  const pointAt = intDigits.length + exp;
+  if (pointAt <= 0) return `0.${'0'.repeat(-pointAt)}${digits}`;
+  if (pointAt >= digits.length) return digits + '0'.repeat(pointAt - digits.length);
+  return `${digits.slice(0, pointAt)}.${digits.slice(pointAt)}`;
+}
+
+/**
+ * Round to 2 decimals (poisha) half-up on the DECIMAL string, not on
+ * the binary float: Math.round(1.005 * 100) is 100 (1.005 is stored
+ * as 1.00499999…), so a cheque for ৳1.005 used to read "Taka one
+ * only" instead of ৳1.01. The shortest-round-trip string is what the
+ * user typed, so rounding that is the honest amount.
+ */
+function roundToPoisha(value: number): number {
+  const plain = plainDecimalString(Math.abs(value));
+  const [intPart, fracPart = ''] = plain.split('.');
+  const frac = (fracPart + '000').slice(0, 3);
+  let poisha = Number(frac.slice(0, 2));
+  let taka = Number(intPart);
+  if (Number(frac[2]) >= 5) {
+    poisha += 1;
+    if (poisha === 100) {
+      poisha = 0;
+      taka += 1;
+    }
+  }
+  return taka + poisha / 100;
+}
 
 function enBelow1000(n: number): string {
   const parts: string[] = [];
@@ -27,6 +69,9 @@ function enBelow1000(n: number): string {
 
 export function numberToEnglishWords(value: number): string {
   if (!Number.isFinite(value)) throw new Error('Enter a finite number.');
+  // Beyond sextillion the scale word would be silently dropped
+  // (1e24 used to read as just "one") — refuse instead of lying.
+  if (Math.abs(value) >= 1e24) throw new Error('Number is too large to write in English words.');
   if (value === 0) return 'zero';
   const negative = value < 0;
   const abs = Math.abs(value);
@@ -47,7 +92,7 @@ export function numberToEnglishWords(value: number): string {
   }
   let out = groups.join(' ');
   if (fracPart > 0) {
-    const digits = String(abs).split('.')[1] ?? '';
+    const digits = plainDecimalString(abs).split('.')[1] ?? '';
     out += ` point ${[...digits].map((d) => (d === '0' ? 'zero' : EN_ONES[Number(d)])).join(' ')}`;
   }
   return negative ? `negative ${out}` : out;
@@ -92,7 +137,7 @@ export function numberToBanglaWords(value: number): string {
   const fracPart = abs - intPart;
   let out = bnInt(intPart);
   if (fracPart > 0) {
-    const digits = String(abs).split('.')[1] ?? '';
+    const digits = plainDecimalString(abs).split('.')[1] ?? '';
     out += ` দশমিক ${[...digits].map((d) => BN_WORDS[Number(d)]).join(' ')}`;
   }
   return negative ? `ঋণাত্মক ${out}` : out;
@@ -102,9 +147,13 @@ export function numberToBanglaWords(value: number): string {
 export function parseNumberInput(raw: string): number | null {
   const bnDigits = '০১২৩৪৫৬৭৮৯';
   const latin = raw.trim().replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d))).replace(/,/g, '');
-  if (latin === '' || !/^-?\d+(\.\d+)?$/.test(latin)) return null;
+  if (latin === '' || !/^-?(\d+(\.\d+)?|\.\d+)$/.test(latin)) return null;
   const n = Number(latin);
-  return Number.isFinite(n) ? n : null;
+  // 24+ integer digits cannot be written out exactly (and the
+  // English scale words run out) — reject so the UI shows its
+  // "valid number" message instead of wrong words.
+  if (!Number.isFinite(n) || Math.abs(n) >= 1e24) return null;
+  return n;
 }
 
 /**
@@ -159,7 +208,7 @@ export interface TakaChequeWords {
 
 export function takaChequeWords(value: number): TakaChequeWords | null {
   if (!Number.isFinite(value) || value < 0) return null;
-  const roundedAmount = Math.round(value * 100) / 100;
+  const roundedAmount = roundToPoisha(value);
   if (!Number.isFinite(roundedAmount)) return null;
   const taka = Math.floor(roundedAmount);
   const poisha = Math.round((roundedAmount - taka) * 100);
@@ -182,7 +231,7 @@ export function takaChequeWords(value: number): TakaChequeWords | null {
 export function formatSouthAsianAmount(value: number): string {
   if (!Number.isFinite(value)) return '—';
   const negative = value < 0;
-  const abs = Math.round(Math.abs(value) * 100) / 100;
+  const abs = roundToPoisha(value);
   const intPart = String(Math.floor(abs));
   const frac = Math.round((abs - Math.floor(abs)) * 100);
   let grouped: string;
