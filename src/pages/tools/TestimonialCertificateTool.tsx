@@ -171,13 +171,25 @@ const valueStyle: CSSProperties = {
   textUnderlineOffset: '0.25cqw',
 };
 
-/** Print rules: only the certificate prints, on one A4 landscape page. */
+/** Print rules: only the certificate prints, on one A4 landscape page.
+ * Everything that is not the certificate (or an ancestor of it) is
+ * display:none so the page height collapses to the certificate alone.
+ * The old visibility:hidden + position:fixed rules kept the full
+ * ~10,000px page height, so the fixed certificate repeated on every
+ * printed page (8 copies, QA 18 Dec 2026). Same :has() pattern as
+ * OpportunityCvBuilderPage / Calendar3In1Tool. Ancestors are reset
+ * (margin/padding/max-width/min-height) so shell containers cannot
+ * shrink, offset or push the certificate onto a second page. Width
+ * is 99.9%, not 100%: at exactly 297mm wide the 297/210 aspect
+ * height is exactly the 210mm page height, and sub-pixel rounding
+ * spilled a blank second page (verified print-to-PDF 18 Dec 2026). */
 const PRINT_CSS = `
 @media print {
   @page { size: A4 landscape; margin: 0; }
-  body * { visibility: hidden !important; }
-  #testimonial-cert-print, #testimonial-cert-print * { visibility: visible !important; }
-  #testimonial-cert-print { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; margin: 0 !important; }
+  html, body { margin: 0 !important; padding: 0 !important; height: auto !important; min-height: 0 !important; }
+  body *:not(:has(#testimonial-cert-print)):not(#testimonial-cert-print):not(#testimonial-cert-print *) { display: none !important; }
+  body *:has(#testimonial-cert-print) { margin: 0 !important; padding: 0 !important; max-width: none !important; width: auto !important; height: auto !important; min-height: 0 !important; position: static !important; transform: none !important; box-shadow: none !important; border: none !important; background: none !important; }
+  #testimonial-cert-print { position: static !important; width: 99.9% !important; margin: 0 auto !important; break-inside: avoid !important; page-break-inside: avoid !important; }
 }
 `;
 
