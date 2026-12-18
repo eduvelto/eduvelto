@@ -40,7 +40,7 @@
 // This module is PURE (no Firebase imports) so it is unit-testable
 // without an emulator (src/lib/gating.test.ts).
 
-export type LoginWallKind = 'exam' | 'result' | 'chapter' | 'lesson';
+export type LoginWallKind = 'exam' | 'result' | 'chapter' | 'lesson' | 'practice';
 
 export interface LoginWallCopy {
   titleBn: string;
@@ -65,6 +65,13 @@ export function loginWallCopy(kind: LoginWallKind): LoginWallCopy {
         titleEn: 'Sign in to see the result',
         bodyBn: 'আপনার পরীক্ষার ফলাফল দেখতে লগইন করুন।',
         bodyEn: 'Sign in to see your exam result.',
+      };
+    case 'practice':
+      return {
+        titleBn: 'অনুশীলন করতে লগইন করুন',
+        titleEn: 'Sign in to practise',
+        bodyBn: 'অধ্যায়ভিত্তিক অনুশীলন করতে হলে লগইন বা রেজিস্ট্রেশন করতে হবে। শ্রেণি ও অধ্যায়ের তালিকা লগইন ছাড়াই দেখা যায়।',
+        bodyEn: 'You need to sign in or register for chapter practice. The class and chapter lists can be browsed without signing in.',
       };
     case 'chapter':
     case 'lesson':

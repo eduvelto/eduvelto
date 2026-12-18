@@ -15,8 +15,11 @@
 //   /learn/practice/:classId/:subjectId          (subject — its units)
 //   /learn/practice/:classId/:subjectId/:chapterId (chapter — interactive practice)
 //
-// Static data only — zero Firestore reads, no login (same pattern as
-// the public BCS English practice). A chapter exists only when it
+// Static data only — zero Firestore reads. Hub + subject listings
+// stay public/crawlable; the chapter practice itself (questions,
+// answers, explanations = studying) requires login (Batch 3,
+// 18 Dec 2026, owner login-study rule — same wall as exams/lessons).
+// A chapter exists only when it
 // holds practice questions; any other class/subject/chapter shows the
 // honest "প্রস্তুতি চলছে" empty state, never filler, never NEEDS-REVIEW
 // drafts, never invented questions.
@@ -29,6 +32,13 @@ import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAuth } from '../lib/auth';
+import LoginWall from '../components/LoginWall';
+import {
+  practiceRetryWrongAnswers,
+  practiceWrongIds,
+  type PracticeLetter,
+} from '../lib/practiceRetry';
 import {
   PUBLIC_ACADEMIC_QUESTIONS,
   publicAcademicChaptersFor,
@@ -111,8 +121,8 @@ function PracticeHub() {
       />
       <p style={{ fontSize: 16, lineHeight: 1.75 }}>
         {lang === 'bn'
-          ? 'প্রতিটি অধ্যায়ের (Unit) অনুশীলন প্রশ্ন দিয়ে অনুশীলন করুন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন। প্রশ্নগুলো NCTB বইয়ের পাঠের সাথে মিলিয়ে একবার দেখা হয়েছে। লগইন ছাড়াই অনুশীলন করা যায়।'
-          : 'Practise with practice questions for every chapter (Unit) — see the correct answer and explanation as soon as you answer. Every question was checked once against its NCTB book lesson. No login needed.'}
+          ? 'প্রতিটি অধ্যায়ের (Unit) অনুশীলন প্রশ্ন দিয়ে অনুশীলন করুন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন। প্রশ্নগুলো NCTB বইয়ের পাঠের সাথে মিলিয়ে একবার দেখা হয়েছে। অনুশীলন করতে লগইন করুন — রেজিস্ট্রেশন ফ্রি।'
+          : 'Practise with practice questions for every chapter (Unit) — see the correct answer and explanation as soon as you answer. Every question was checked once against its NCTB book lesson. Sign in to practise — registration is free.'}
       </p>
       <p style={{ margin: '0 0 16px' }}>
         <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
@@ -135,7 +145,7 @@ function PracticeHub() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {publicAcademicChaptersFor(r.classId, r.subjectId).map((c) => (
               <Chip key={c.id} tone="blue">
-                {c.name} ({lang === 'bn' ? toBnDigits(c.questionCount) : c.questionCount})
+                {c.name}
               </Chip>
             ))}
           </div>
@@ -207,7 +217,7 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {c.topics.map((t) => (
                 <Chip key={t.id} tone="blue">
-                  {t.id} ({lang === 'bn' ? toBnDigits(t.count) : t.count})
+                  {t.id}
                 </Chip>
               ))}
             </div>
@@ -334,7 +344,8 @@ function ChapterPractice({
   chapterId: string;
 }) {
   const { lang } = useLanguage();
-  const [answers, setAnswers] = useState<Record<string, 'A' | 'B' | 'C' | 'D'>>({});
+  const { user, loading: authLoading } = useAuth();
+  const [answers, setAnswers] = useState<Record<string, PracticeLetter>>({});
   const questions = useMemo(
     () => publicAcademicQuestionsForChapter(chapterId),
     [chapterId],
@@ -344,6 +355,7 @@ function ChapterPractice({
       publicAcademicChaptersFor(classId, subjectId).find((c) => c.id === chapterId),
     [classId, subjectId, chapterId],
   );
+  const wrongIds = practiceWrongIds(questions, answers);
   const answeredCount = questions.filter((q) => answers[q.id] !== undefined).length;
   const correctCount = questions.filter((q) => answers[q.id] === q.correctLetter).length;
   const allAnswered = questions.length > 0 && answeredCount === questions.length;
@@ -371,6 +383,40 @@ function ChapterPractice({
         />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
           <LinkButton to={`/learn/practice/${classId}/${subjectId}`} variant="primary">
+            {lang === 'bn' ? '← অধ্যায়ের তালিকা' : '← Chapter list'}
+          </LinkButton>
+        </div>
+      </PageShell>
+    );
+  }
+
+  // Login-study gate: signed-out visitors see the chapter title +
+  // wall only — never a question, option or explanation. While auth
+  // loads, show the same shell without questions (no flash of either
+  // the wall at a signed-in student or questions at a guest).
+  if (authLoading || !user) {
+    return (
+      <PageShell titleBn={`${chapter.name} — অনুশীলন`} titleEn={`${chapter.name} — Practice`} wide>
+        <Breadcrumb
+          items={[
+            { label: lang === 'bn' ? 'শিক্ষা কার্যক্রম' : 'Academic Learning', to: '/class' },
+            { label: lang === 'bn' ? 'অনুশীলন' : 'Practice', to: '/learn/practice' },
+            {
+              label: `${classLabel(classId, lang)} — ${subjectLabel(classId, subjectId, lang)}`,
+              to: `/learn/practice/${classId}/${subjectId}`,
+            },
+            { label: chapter.name },
+          ]}
+        />
+        {authLoading ? (
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)' }}>
+            {lang === 'bn' ? 'লোড হচ্ছে…' : 'Loading…'}
+          </p>
+        ) : (
+          <LoginWall kind="practice" contextTitle={chapter.name} />
+        )}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24 }}>
+          <LinkButton to={`/learn/practice/${classId}/${subjectId}`} variant="outline">
             {lang === 'bn' ? '← অধ্যায়ের তালিকা' : '← Chapter list'}
           </LinkButton>
         </div>
@@ -449,7 +495,24 @@ function ChapterPractice({
           </p>
         ) : null}
         {answeredCount > 0 ? (
-          <div style={{ marginTop: 12 }}>
+          <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {wrongIds.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setAnswers((prev) => practiceRetryWrongAnswers(questions, prev))}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: 8,
+                  border: '1px solid var(--hatch-widget-border, #ddd)',
+                  background: 'var(--card-subtle)',
+                  cursor: 'pointer',
+                  fontSize: 14,
+                  color: 'inherit',
+                }}
+              >
+                {lang === 'bn' ? 'শুধু ভুলগুলো আবার চেষ্টা করুন' : 'Retry only the wrong ones'}
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={() => setAnswers({})}

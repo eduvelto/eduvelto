@@ -214,23 +214,22 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('১টি প্রশ্ন');
   });
 
-  it('chapter page renders the questions with options and 0/N progress', async () => {
+  it('chapter page is login-gated signed-out: wall, never questions (Batch 3)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/english/acad-class-6-eng-lesson-1',
     );
     expect(html).toContain('Lesson 1: Going to a New School');
-    expect(html).toContain('What should we do at a new school?');
-    expect(html).toContain('Introduce ourselves to new friends and teachers');
-    expect(html).toContain('অগ্রগতি');
-    expect(html).toContain('০/১টি উত্তর দিয়েছেন');
-    expect(html).toContain('সঠিক: ০টি');
+    expect(html).toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).not.toContain('What should we do at a new school?');
+    expect(html).not.toContain('Introduce ourselves to new friends and teachers');
+    expect(html).not.toContain('অগ্রগতি');
   });
 
   it('unknown chapter shows the honest empty state, never questions', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/english/acad-class-6-eng-lesson-99',
     );
-    expect(html).toContain('প্রস্তুতি চলছে');
+    expect(html).toContain('ধাপে ধাপে যোগ হচ্ছে');
     expect(html).not.toContain('What should we do at a new school?');
     expect(html).toContain('অধ্যায়ের তালিকা');
   });
@@ -242,19 +241,18 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('৪টি প্রশ্ন');
   });
 
-  it('a non-English chapter page renders the questions with options and 0/N progress', async () => {
+  it('a non-English chapter page is login-gated signed-out (Batch 3)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/math/acad-class-6-mat-chapter-1',
     );
     expect(html).toContain('১. স্বাভাবিক সংখ্যা ও ভগ্নাংশ');
-    expect(html).toContain('অগ্রগতি');
-    expect(html).toContain('০/৪টি উত্তর দিয়েছেন');
-    expect(html).toContain('সঠিক: ০টি');
+    expect(html).toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).not.toContain('অগ্রগতি');
   });
 
   it('unknown subject shows the honest empty state', async () => {
     const html = await renderPractice('/bn/learn/practice/class-11/math');
-    expect(html).toContain('প্রস্তুতি চলছে');
+    expect(html).toContain('ধাপে ধাপে যোগ হচ্ছে');
     expect(html).toContain('অনুশীলনের তালিকা');
   });
 
@@ -265,15 +263,14 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('২টি প্রশ্ন');
   });
 
-  it('a Class 9 chapter page renders the questions with options and 0/N progress', async () => {
+  it('a Class 9 chapter page is login-gated signed-out (Batch 3)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-9/math/acad-class-9-mat-chapter-1',
     );
     expect(html).toContain('অধ্যায় ১: বাস্তব সংখ্যা');
-    expect(html).toContain('√2 কোন ধরনের সংখ্যা?');
-    expect(html).toContain('অগ্রগতি');
-    expect(html).toContain('০/২টি উত্তর দিয়েছেন');
-    expect(html).toContain('সঠিক: ০টি');
+    expect(html).toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).not.toContain('√2 কোন ধরনের সংখ্যা?');
+    expect(html).not.toContain('অগ্রগতি');
   });
 
   it('a Class 10 subject page lists the same chapters as Class 9', async () => {
@@ -292,14 +289,13 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).toContain('/learn/practice/class-11/physics/acad-class-11-phy-p2-chapter-1');
   });
 
-  it('a Class 11 chapter page renders the questions with options and 0/N progress', async () => {
+  it('a Class 11 chapter page is login-gated signed-out (Batch 3)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-11/physics/acad-class-11-phy-p1-chapter-2',
     );
     expect(html).toContain('অধ্যায় ২: ভেক্টর (১ম পত্র)');
-    expect(html).toContain('অগ্রগতি');
-    expect(html).toContain('০/২টি উত্তর দিয়েছেন');
-    expect(html).toContain('সঠিক: ০টি');
+    expect(html).toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).not.toContain('অগ্রগতি');
   });
 
   it('a Class 12 subject page lists the same chapters as Class 11', async () => {
@@ -316,15 +312,14 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('২টি প্রশ্ন');
   });
 
-  it('a Class 8 chapter page renders the questions with options and 0/N progress', async () => {
+  it('a Class 8 chapter page is login-gated signed-out (Batch 3)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-8/math/acad-class-8-mat-chapter-1',
     );
     expect(html).toContain('১. প্যাটার্ন');
-    expect(html).toContain('১, ৩, ৫, ৭, ... ধারার পরের সংখ্যা কোনটি?');
-    expect(html).toContain('অগ্রগতি');
-    expect(html).toContain('০/২টি উত্তর দিয়েছেন');
-    expect(html).toContain('সঠিক: ০টি');
+    expect(html).toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).not.toContain('১, ৩, ৫, ৭, ... ধারার পরের সংখ্যা কোনটি?');
+    expect(html).not.toContain('অগ্রগতি');
   });
 
   it('a Class 7 subject page lists its chapters without counts', async () => {
@@ -341,13 +336,12 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('৪টি প্রশ্ন');
   });
 
-  it('a Class 6 depth chapter page renders the questions with options and 0/N progress', async () => {
+  it('a Class 6 depth chapter page is login-gated signed-out (Batch 3)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/math-depth/acad-class-6-mat-depth-chapter-1',
     );
     expect(html).toContain('১. স্বাভাবিক সংখ্যা ও ভগ্নাংশ');
-    expect(html).toContain('অগ্রগতি');
-    expect(html).toContain('০/৫টি উত্তর দিয়েছেন');
-    expect(html).toContain('সঠিক: ০টি');
+    expect(html).toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).not.toContain('অগ্রগতি');
   });
 });

@@ -48,8 +48,8 @@ const HUB_LINKS = [
     to: '/learn/practice',
     bn: 'অধ্যায়ভিত্তিক অনুশীলন',
     en: 'Chapter Practice',
-    descBn: 'অধ্যায় অনুযায়ী অনুশীলন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা।',
-    descEn: 'Practise chapter by chapter — see the correct answer and explanation as you answer.',
+    descBn: 'অধ্যায় অনুযায়ী অনুশীলন — লগইন করে উত্তর দিন, সঠিক উত্তর ও ব্যাখ্যা দেখুন।',
+    descEn: 'Practise chapter by chapter — sign in to answer and see the correct answer and explanation.',
   },
   {
     to: '/exam',
