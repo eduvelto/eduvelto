@@ -23,6 +23,7 @@ import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PUBLIC_LESSONS } from '../lib/publicLessons';
 import { PUBLIC_GUIDES } from '../lib/publicGuides';
+import StudyEcosystemLinks from '../components/StudyEcosystemLinks';
 
 export default function LearnHubPage() {
   const { lang, t } = useLanguage();
@@ -87,6 +88,7 @@ export default function LearnHubPage() {
           </p>
         </Card>
       </div>
+      <StudyEcosystemLinks exclude={['/learn']} />
     </PageShell>
   );
 }

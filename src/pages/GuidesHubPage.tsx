@@ -13,6 +13,7 @@ import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PHASE2_GUIDES, type PublicGuideCategory } from '../lib/publicGuides';
+import StudyEcosystemLinks from '../components/StudyEcosystemLinks';
 
 const CATEGORY_ORDER: PublicGuideCategory[] = ['bcs', 'primary', 'bank', 'ntrca', 'admission', 'nctb', 'pdf', 'tools', 'finance', 'health', 'government'];
 
@@ -96,6 +97,7 @@ export default function GuidesHubPage() {
         })}
         <Link to="/learn">{t({ bn: 'পাঠ ও গাইড', en: 'Lessons and guides' })}</Link>
       </p>
+      <StudyEcosystemLinks exclude={['/guides', '/learn']} />
     </PageShell>
   );
 }

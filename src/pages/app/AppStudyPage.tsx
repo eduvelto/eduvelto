@@ -13,6 +13,10 @@ const LINKS = [
   { href: '/en/guides', label: 'Study Guides', desc: 'In-depth guides by topic.' },
   { href: '/en/learn', label: 'Lessons and Guides', desc: 'Preparation guides and lessons.' },
   { href: '/en/english-course', label: 'English Course', desc: 'Learn and practise English step by step.' },
+  { href: '/en/dictionary', label: 'Dictionary', desc: 'Word meanings, pronunciation and examples.' },
+  { href: '/en/learn/practice', label: 'Chapter Practice', desc: 'Practise chapter by chapter with explanations.' },
+  { href: '/en/exam', label: 'Exams', desc: 'Model tests and MCQ exams — log in to take an exam.' },
+  { href: '/en/question-maker', label: 'Question Maker', desc: 'Build chapter-wise question papers.' },
 ];
 
 export default function AppStudyPage() {

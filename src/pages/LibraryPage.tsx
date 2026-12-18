@@ -35,6 +35,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
+import StudyEcosystemLinks from '../components/StudyEcosystemLinks';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, SkeletonCards } from '../components/ui';
 import AdSlot from '../components/AdSlot';
@@ -551,6 +552,7 @@ export default function LibraryPage() {
       </p>
       {/* Second in-feed ad slot, lower down the list — revealed on scroll. Renders nothing until AdSense is configured. */}
       <AdSlot placement="in-feed-2" />
+      <StudyEcosystemLinks exclude={['/library']} />
     </PageShell>
   );
 }

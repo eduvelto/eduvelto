@@ -554,6 +554,12 @@ export default function DictionaryHubPage() {
           <Link to={langUrl('/english-course', lang)}>
             {t({ bn: 'ইংরেজি দক্ষতা বাড়ান', en: 'Improve Your English Skills' })}
           </Link>
+          <Link to={langUrl('/learn/english-vocabulary-building', lang)}>
+            {t({ bn: 'শব্দভান্ডার বাড়ানোর গাইড', en: 'Vocabulary Building Guide' })}
+          </Link>
+          <Link to={langUrl('/study', lang)}>
+            {t({ bn: 'পড়াশোনা হাব', en: 'Study Hub' })}
+          </Link>
         </nav>
       </div>
     </PageShell>

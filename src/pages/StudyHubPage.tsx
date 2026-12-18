@@ -45,6 +45,27 @@ const HUB_LINKS = [
     descEn: 'Learn and practise English step by step.',
   },
   {
+    to: '/learn/practice',
+    bn: 'অধ্যায়ভিত্তিক অনুশীলন',
+    en: 'Chapter Practice',
+    descBn: 'অধ্যায় অনুযায়ী অনুশীলন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা।',
+    descEn: 'Practise chapter by chapter — see the correct answer and explanation as you answer.',
+  },
+  {
+    to: '/exam',
+    bn: 'পরীক্ষা',
+    en: 'Exams',
+    descBn: 'মডেল টেস্ট ও MCQ পরীক্ষা — লগইন করে পরীক্ষা দিন।',
+    descEn: 'Model tests and MCQ exams — log in to take an exam.',
+  },
+  {
+    to: '/question-maker',
+    bn: 'প্রশ্নপত্র তৈরি',
+    en: 'Question Maker',
+    descBn: 'শিক্ষক ও কোচিংয়ের জন্য অধ্যায়ভিত্তিক প্রশ্নপত্র বানান।',
+    descEn: 'Build chapter-wise question papers for teachers and coaching.',
+  },
+  {
     to: '/dictionary',
     bn: 'ডিকশনারি',
     en: 'Dictionary',

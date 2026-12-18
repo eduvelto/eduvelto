@@ -369,8 +369,13 @@ const MENUS: Menu[] = [
         bn: 'লাইব্রেরি',
         en: 'Library',
         items: [
+          { to: '/study', bn: 'পড়াশোনা হাব', en: 'Study Hub' },
           { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
           { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
+          { to: '/learn/practice', bn: 'অধ্যায়ভিত্তিক অনুশীলন', en: 'Chapter Practice' },
+          { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
+          { to: '/learn', bn: 'পাঠ ও গাইড', en: 'Lessons & Guides' },
+          { to: '/guides', bn: 'স্টাডি গাইড', en: 'Study Guides' },
         ],
       },
       {

@@ -66,3 +66,44 @@ describe('Study hub pilot (Phase 3.5)', () => {
     expect(resolveRouteSeo('/bn/study')?.robots).toBeUndefined();
   });
 });
+
+// Phase 3.6 batch 1: ecosystem cross-links (study hub QM/exam/practice,
+// app study dictionary/QM/exam/practice, shared strip excludes current).
+import StudyEcosystemLinks from '../../components/StudyEcosystemLinks';
+
+describe('Education Ecosystem batch 1 (Phase 3.6)', () => {
+  it('study hub links practice, exam and question maker (bn + en)', () => {
+    const bn = renderStudy('bn');
+    expect(bn).toContain('/bn/learn/practice');
+    expect(bn).toContain('/bn/exam');
+    expect(bn).toContain('/bn/question-maker');
+    const en = renderStudy('en');
+    expect(en).toContain('/en/learn/practice');
+    expect(en).toContain('/en/exam');
+    expect(en).toContain('/en/question-maker');
+  });
+
+  it('app study links dictionary, practice, exam and question maker', () => {
+    const html = renderToString(<AppStudyPage />);
+    expect(html).toContain('href="/en/dictionary"');
+    expect(html).toContain('href="/en/learn/practice"');
+    expect(html).toContain('href="/en/exam"');
+    expect(html).toContain('href="/en/question-maker"');
+  });
+
+  it('shared strip links the ecosystem and excludes the current page', () => {
+    mockLangState.lang = 'en';
+    const html = renderToString(
+      <StaticRouter location="/en/learn">
+        <Routes>
+          <Route path="/:lang/learn" element={<StudyEcosystemLinks exclude={['/learn']} />} />
+        </Routes>
+      </StaticRouter>,
+    );
+    expect(html).toContain('/en/study');
+    expect(html).toContain('/en/class');
+    expect(html).toContain('/en/question-maker');
+    expect(html).toContain('/en/dictionary');
+    expect(html).not.toContain('href="/en/learn"');
+  });
+});

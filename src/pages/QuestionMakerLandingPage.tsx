@@ -155,7 +155,9 @@ export default function QuestionMakerLandingPage() {
 
       <p style={{ fontSize: 13, color: 'var(--muted)' }}>
         আরও দেখুন: <Link to="/jobs/bcs/practice/english">BCS ইংরেজি অনুশীলন</Link> •{' '}
-        <Link to="/learn">ফ্রি পাঠ ও গাইড</Link>
+        <Link to="/learn/practice">অধ্যায়ভিত্তিক অনুশীলন</Link> •{' '}
+        <Link to="/class">শ্রেণিভিত্তিক পড়াশোনা</Link> • <Link to="/exam">পরীক্ষা</Link> •{' '}
+        <Link to="/study">পড়াশোনা হাব</Link> • <Link to="/learn">ফ্রি পাঠ ও গাইড</Link>
       </p>
     </PageShell>
   );

@@ -24,6 +24,7 @@ import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Card, Chip, LinkButton, SkeletonCards } from '../components/ui';
 import LoginWall from '../components/LoginWall';
+import StudyEcosystemLinks from '../components/StudyEcosystemLinks';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
@@ -216,6 +217,7 @@ export default function ExamPage() {
     return (
       <PageShell titleBn="পরীক্ষা" titleEn="Exam" wide>
         <LoginWall kind="exam" />
+        <StudyEcosystemLinks exclude={['/exam']} />
       </PageShell>
     );
   }
@@ -329,6 +331,7 @@ export default function ExamPage() {
           })}
         </div>
       )}
+      <StudyEcosystemLinks exclude={['/exam']} />
     </PageShell>
   );
 }

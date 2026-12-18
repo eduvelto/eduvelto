@@ -20,6 +20,7 @@ import { CLASS_LEVELS, booksForClass, subjectsForClass } from '../lib/classLevel
 import { publicAcademicClassSubjects } from '../lib/publicAcademic';
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from '../lib/qpgTaxonomy';
 import { useLanguage } from '../i18n/LanguageContext';
+import StudyEcosystemLinks from '../components/StudyEcosystemLinks';
 
 /** Practice coverage, one line per class: subjects with verified
  *  practice — derived from the verified pool and the QPG's
@@ -184,6 +185,7 @@ export default function ClassIndexPage() {
           </Link>
         </Card>
       ) : null}
+      <StudyEcosystemLinks exclude={['/class', '/learn/practice']} />
     </PageShell>
   );
 }

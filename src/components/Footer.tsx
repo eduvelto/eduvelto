@@ -176,6 +176,8 @@ export default function Footer() {
           <Link to="/english-course">{t({ bn: 'ইংরেজি কোর্স', en: 'English Course' })}</Link>
           <Link to="/class">{t({ bn: 'শ্রেণিভিত্তিক পড়াশোনা', en: 'Study by Class' })}</Link>
           <Link to="/exam">{t({ bn: 'পরীক্ষা', en: 'Exams' })}</Link>
+          <Link to="/learn/practice">{t({ bn: 'অধ্যায়ভিত্তিক অনুশীলন', en: 'Chapter Practice' })}</Link>
+          <Link to="/question-maker">{t({ bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' })}</Link>
           <Link to="/suggestions">{t({ bn: 'সাজেশন PDF', en: 'Suggestion PDFs' })}</Link>
           <Link to="/progress">{t({ bn: 'আমার অগ্রগতি', en: 'My Progress' })}</Link>
         </div>

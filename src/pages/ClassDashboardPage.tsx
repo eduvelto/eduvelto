@@ -30,6 +30,7 @@ import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Card, Chip, LinkButton, ProgressBar, Reveal, SkeletonCards } from '../components/ui';
 import AdSlot from '../components/AdSlot';
+import StudyEcosystemLinks from '../components/StudyEcosystemLinks';
 import { useAuth } from '../lib/auth';
 import { useLanguage, T, TabT } from '../i18n/LanguageContext';
 import { listBooksForClass, listBooksForClassPage, getPublishedBook, type Book, type ClassListCursor } from '../lib/content';
@@ -562,10 +563,13 @@ export default function ClassDashboardPage() {
               {!ready ? (
                 // 28 Nov 2026 (completeness audit): honest empty state
                 // instead of the "coming soon" hero.
-                <EmptyState
-                  bn="এই শ্রেণির কোনো বই এখনো প্রকাশিত হয়নি। কনটেন্ট প্রকাশিত হলে এখানে দেখা যাবে।"
-                  en="No books for this class are published yet. Content will appear here once it is published."
-                />
+                <>
+                  <EmptyState
+                    bn="এই শ্রেণির কোনো বই এখনো প্রকাশিত হয়নি। কনটেন্ট প্রকাশিত হলে এখানে দেখা যাবে। ততক্ষণে নিচের পড়াশোনার জায়গাগুলো থেকে শুরু করুন।"
+                    en="No books for this class are published yet. Content will appear here once it is published. Meanwhile, start from the study places below."
+                  />
+                  <StudyEcosystemLinks exclude={['/class']} />
+                </>
               ) : (
                 <>
                   {/* Continue learning — real attempts only, never a fake % */}
