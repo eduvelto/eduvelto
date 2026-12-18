@@ -39,8 +39,8 @@ export const mobileRechargeCalculatorSpec: GeneratedToolSpec = {
     'মোবাইল রিচার্জ ক্যালকুলেটর', 'রিচার্জে কত টাকা কাটে',
   ],
   sourceNote: {
-    bn: 'উৎস: NBR বাজেট ২০২৪-২৫ — সম্পূরক শুল্ক ২০%, ভ্যাট ১৫% ও সারচার্জ ১% মিলে প্রতি ১০০ টাকায় প্রায় ২৮ টাকা কাটা যায় (TBS, জুন ২০২৪); ২০২৫ সালের জানুয়ারিতে আরও ৩ শতাংশ সম্পূরক শুল্কের খবর প্রকাশিত হয়।',
-    en: 'Source: NBR budget 2024-25 — supplementary duty 20%, VAT 15% and a 1% surcharge together take about ৳28 per ৳100 (TBS, June 2024); reports in January 2025 said a further 3-point supplementary duty was added.',
+    bn: 'উৎস: NBR বাজেট ২০২৪-২৫ — সম্পূরক শুল্ক ২০%, ভ্যাট ১৫% ও সারচার্জ ১% মিলে প্রতি ১০০ টাকায় প্রায় ২৮ টাকা কাটা যায় (TBS, জুন ২০২৪)। ২০২৫ সালের জানুয়ারিতে আরও ৩ শতাংশ সম্পূরক শুল্কের খবর প্রকাশিত হলেও তা এখনো অফিসিয়াল NBR বিজ্ঞপ্তির সঙ্গে মিলিয়ে নিশ্চিত করা হয়নি — বর্তমান হার অপারেটরের নিয়ম অনুযায়ী বসিয়ে নিন।',
+    en: 'Source: NBR budget 2024-25 — supplementary duty 20%, VAT 15% and a 1% surcharge together take about ৳28 per ৳100 (TBS, June 2024). A further 3-point supplementary duty was reported in January 2025 but has not yet been confirmed against an official NBR notice — enter the current rate from your operator.',
   },
   fields: [
     {

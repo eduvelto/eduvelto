@@ -45,8 +45,8 @@ export const festivalBonusCalculatorSpec: GeneratedToolSpec = {
     'উৎসব ভাতা ক্যালকুলেটর', 'ঈদ বোনাস হিসাব', 'বোনাস ক্যালকুলেটর',
   ],
   sourceNote: {
-    bn: 'বাংলাদেশ শ্রম বিধিমালা ২০১৫-এর বিধি ১১১(৫) অনুযায়ী এক বছর চাকরির পর বছরে ২টি উৎসব ভাতা প্রাপ্য, প্রতিটি মূল বেতনের সমান পর্যন্ত; সরকারি কর্মচারীরা ঈদুল ফিতর ও ঈদুল আজহায় মূল বেতনের ১০০% পান। বেসরকারি খাতে নিয়ম ভিন্ন হতে পারে।',
-    en: 'Under rule 111(5) of the Bangladesh Labour Rules 2015, after one year of service a worker is entitled to 2 festival bonuses a year, each up to one month\u2019s basic pay; government employees receive 100% of basic pay for Eid-ul-Fitr and Eid-ul-Azha. Private-sector practice varies.',
+    bn: 'বাংলাদেশ শ্রম বিধিমালা ২০১৫-এর বিধি ১১১(৫) অনুযায়ী এক বছর চাকরির পর বছরে ২টি উৎসব ভাতা প্রাপ্য, প্রতিটি মূল বেতনের সমান পর্যন্ত; সরকারি কর্মচারীরা ঈদুল ফিতর ও ঈদুল আজহায় মূল বেতনের ১০০% পান। বেসরকারি খাতে নিয়ম ভিন্ন হতে পারে — বর্তমান বিধি ও নিজের প্রতিষ্ঠানের নীতির সঙ্গে মিলিয়ে নিন।',
+    en: 'Under rule 111(5) of the Bangladesh Labour Rules 2015, after one year of service a worker is entitled to 2 festival bonuses a year, each up to one month\u2019s basic pay; government employees receive 100% of basic pay for Eid-ul-Fitr and Eid-ul-Azha. Private-sector practice varies — check the current rules and your workplace policy.',
   },
   fields: [
     {

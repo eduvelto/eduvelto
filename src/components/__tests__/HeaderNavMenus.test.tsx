@@ -115,7 +115,7 @@ describe('header nav menus', () => {
 
   it('more menu holds former secondary pages', () => {
     const menus = menusBlock();
-    for (const to of ['/directory', '/routine', '/progress', '/health', '/life', '/about', '/privacy']) {
+    for (const to of ['/directory', '/routine', '/progress', '/health', '/life', '/about', '/privacy-policy']) {
       expect(menus).toContain(`to: '${to}'`);
     }
     expect(NAV_SRC).not.toContain('const SECONDARY');

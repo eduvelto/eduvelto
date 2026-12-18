@@ -2,21 +2,21 @@
 
 **সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান। Smart Tools & Learning Hub for Everyone.**
 
-[**eduvelto.com**](https://eduvelto.com) — Bangladesh's free education platform, in Bangla and English. Free forever: books, verified questions, job and admission preparation, and **267 free online tools** — no sign-up needed to use the tools, and file tools (PDF, image, video) process everything in your browser, so your files are never uploaded anywhere.
+[**eduvelto.com**](https://eduvelto.com) — Bangladesh's free education platform, in Bangla and English. Free forever: books, questions, job and admission preparation, and free online tools — no sign-up needed to use the tools.
 
 ## What is on Eduvelto
 
-- **267 free tools** — PDF, image, finance, health, education, job, teacher, text, developer, utility, video and music tools. Every tool below links straight to its page on eduvelto.com.
-- **Library** — 609 books, 2,307 chapters ([eduvelto.com/bn/books](https://eduvelto.com/bn/books)).
+- **Free tools** — PDF, image, finance, health, education, job, teacher, text, developer, utility, video and music tools. Every tool below links straight to its page on eduvelto.com.
+- **Library** — class-wise books and chapters ([eduvelto.com/bn/books](https://eduvelto.com/bn/books)).
 - **Job preparation** — BCS, bank, NTRCA and government-job exams with real exam patterns ([eduvelto.com/bn/jobs](https://eduvelto.com/bn/jobs)).
 - **Admission preparation** — GST cluster, DU, RU, CU, JU, Medical and more ([eduvelto.com/bn/admissions](https://eduvelto.com/bn/admissions)).
-- **Question Paper Generator** — build MCQ / CQ / combined papers from the verified question bank ([eduvelto.com/bn/question-paper-generator](https://eduvelto.com/bn/question-paper-generator)).
+- **Question Paper Generator** — build MCQ / CQ / combined papers from the question bank ([eduvelto.com/bn/question-paper-generator](https://eduvelto.com/bn/question-paper-generator)).
 - **AI Assistant** — study help in Bangla and English ([eduvelto.com/bn/ai-assistant](https://eduvelto.com/bn/ai-assistant)).
 - **All tools** — [eduvelto.com/bn/tools](https://eduvelto.com/bn/tools).
 
-Library counts are from the live site, 27 Nov 2026. Tools are free to use; the site is supported by ads — nothing is paywalled.
+Tools are free to use; the site is supported by ads — nothing is paywalled.
 
-## All 267 free tools
+## Free tools
 
 ### পিডিএফ ও ডকুমেন্ট — PDF & Document (15)
 
