@@ -6,7 +6,17 @@
 // no server storage — saved papers live in this browser only until the
 // owner decides on account sync.
 
-import { qpgPaperLabels, type QpgPaper, type QpgQuestion } from './questionPaper';
+import {
+  qpgPaperLabels,
+  qpgCqPartLabel,
+  qpgPaperLanguageOf,
+  qpgPaperRenderIndices,
+  qpgPaperSections,
+  qpgSectionHeading,
+  type QpgPaper,
+  type QpgQuestion,
+} from './questionPaper';
+import { qpgShuffleSeeded } from './questionPaperSets';
 import { qpgRichEnabled, stripQpgRichText } from './qpgRichText';
 
 // ---------------------------------------------------------------------
@@ -37,16 +47,24 @@ export const QPG_EMPTY_STRUCTURE: QpgStructure = {
 
 /** Answered count for X-of-Y: 0/invalid/>= given means answer all. */
 export function qpgAnsweredCount(given: number, answerCount: number): number {
-  if (!Number.isFinite(answerCount) || answerCount <= 0 || answerCount >= given) return given;
+  const safeGiven = Number.isFinite(given) ? Math.max(0, Math.floor(given)) : 0;
+  if (!Number.isFinite(answerCount) || answerCount <= 0 || answerCount >= safeGiven) return safeGiven;
   return Math.max(1, Math.floor(answerCount));
+}
+
+function safeCount(n: number): number {
+  return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
+}
+function safeMarks(n: number): number {
+  return Number.isFinite(n) ? Math.max(0, n) : 0;
 }
 
 /** Total marks of a structure — X-of-Y counts only the answered X
  *  (7 given, answer any 5, 3 marks each = 15, not 21). Pure. */
 export function qpgStructureTotalMarks(s: QpgStructure): number {
   return (
-    qpgAnsweredCount(s.mcqCount, s.mcqAnswerCount) * Math.max(1, s.mcqMarks) +
-    qpgAnsweredCount(s.cqCount, s.cqAnswerCount) * Math.max(1, s.cqMarks)
+    qpgAnsweredCount(s.mcqCount, s.mcqAnswerCount) * safeMarks(s.mcqMarks) +
+    qpgAnsweredCount(s.cqCount, s.cqAnswerCount) * safeMarks(s.cqMarks)
   );
 }
 
@@ -103,17 +121,35 @@ export interface QpgPresetSelection {
 export function qpgSelectForStructure(
   pool: readonly QpgQuestion[],
   s: QpgStructure,
+  opts: { seed?: number } = {},
 ): QpgPresetSelection {
-  const mcq = pool.filter((q) => q.type === 'mcq');
-  const cq = pool.filter((q) => q.type === 'cq');
-  const takeMcq = s.mcqCount > 0 ? mcq.slice(0, s.mcqCount) : [];
-  const takeCq = s.cqCount > 0 ? cq.slice(0, s.cqCount) : [];
+  const seen = new Set<string>();
+  const unique = pool.filter((q) => {
+    if (seen.has(q.id)) return false;
+    seen.add(q.id);
+    return true;
+  });
+  // With a seed the pick is a reproducible random draw from the
+  // whole pool (same seed + pool = same paper); without one it is
+  // the first N in pool order, as before.
+  const mcqAll = unique.filter((q) => q.type === 'mcq');
+  const cqAll = unique.filter((q) => q.type === 'cq');
+  const mcq = opts.seed !== undefined && Number.isFinite(opts.seed)
+    ? qpgShuffleSeeded(mcqAll, opts.seed)
+    : mcqAll;
+  const cq = opts.seed !== undefined && Number.isFinite(opts.seed)
+    ? qpgShuffleSeeded(cqAll, opts.seed + 7919)
+    : cqAll;
+  const wantMcq = safeCount(s.mcqCount);
+  const wantCq = safeCount(s.cqCount);
+  const takeMcq = mcq.slice(0, wantMcq);
+  const takeCq = cq.slice(0, wantCq);
   return {
     selectedIds: [...takeMcq, ...takeCq].map((q) => q.id),
     mcqTaken: takeMcq.length,
     cqTaken: takeCq.length,
-    mcqShortfall: Math.max(0, s.mcqCount - takeMcq.length),
-    cqShortfall: Math.max(0, s.cqCount - takeCq.length),
+    mcqShortfall: Math.max(0, wantMcq - takeMcq.length),
+    cqShortfall: Math.max(0, wantCq - takeCq.length),
   };
 }
 
@@ -166,15 +202,27 @@ function isSavedPaper(v: unknown): v is QpgSavedPaper {
   if (!v || typeof v !== 'object') return false;
   const s = v as Record<string, unknown>;
   const paper = s.paper as Record<string, unknown> | undefined;
-  return (
-    typeof s.id === 'string' &&
-    typeof s.name === 'string' &&
-    typeof s.savedAt === 'string' &&
-    !!paper &&
-    typeof paper === 'object' &&
-    Array.isArray(paper.questions) &&
-    !!paper.setup &&
-    typeof paper.setup === 'object'
+  if (
+    typeof s.id !== 'string' ||
+    typeof s.name !== 'string' ||
+    typeof s.savedAt !== 'string' ||
+    !paper ||
+    typeof paper !== 'object' ||
+    !Array.isArray(paper.questions) ||
+    !paper.setup ||
+    typeof paper.setup !== 'object'
+  ) {
+    return false;
+  }
+  const setup = paper.setup as Record<string, unknown>;
+  if (typeof setup.title !== 'string' || typeof setup.totalMarks !== 'number') return false;
+  return (paper.questions as unknown[]).every(
+    (q) =>
+      !!q &&
+      typeof q === 'object' &&
+      typeof (q as Record<string, unknown>).id === 'string' &&
+      typeof (q as Record<string, unknown>).questionText === 'string' &&
+      typeof (q as Record<string, unknown>).type === 'string',
   );
 }
 
@@ -300,11 +348,22 @@ export function buildTeacherCustomQuestion(args: {
   if (args.kind === 'matching') {
     const pairs = parseQpgMatchingPairs(args.matchingPairs ?? '');
     if (pairs.length < 2) return null;
-    // Right column rotated by one so no row starts already matched
-    // (deterministic — the same pairs always print the same paper;
-    // duplicate right-side texts are the teacher's own choice).
-    const right = pairs.map((_, i) => pairs[(i + 1) % pairs.length].right);
-    const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ'];
+    // Right column rotated by the offset that leaves the fewest
+    // rows already matched (duplicate right-side texts can defeat
+    // a fixed rotate-by-one). Deterministic for the same pairs.
+    let bestOffset = 1;
+    let bestMatched = Infinity;
+    for (let offset = 1; offset < pairs.length; offset++) {
+      const matched = pairs.filter(
+        (pair, i) => pairs[(i + offset) % pairs.length].right === pair.right,
+      ).length;
+      if (matched < bestMatched) {
+        bestMatched = matched;
+        bestOffset = offset;
+      }
+    }
+    const right = pairs.map((_, i) => pairs[(i + bestOffset) % pairs.length].right);
+    const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ', 'ট', 'ঠ', 'ড', 'ঢ', 'ণ', 'ত', 'থ', 'দ', 'ধ', 'ন'];
     const lines = pairs.map(
       (p, i) => `${i + 1}. ${p.left} — ${letters[i] ?? i + 1}. ${right[i]}`,
     );
@@ -435,14 +494,43 @@ export function qpgPaperExportText(paper: QpgPaper): string {
     paper.setup.setCode ? `${labels.set}: ${paper.setup.setCode}` : '',
     '',
   ].filter((l) => l !== '');
+  // Print order (sections in order) with section headings, so the
+  // text file numbers questions exactly like the printed paper.
+  const sections = qpgPaperSections(paper);
+  const multi = (paper.sections?.length ?? 0) > 1;
+  const renderIndices = qpgPaperRenderIndices(paper);
+  const numberOf = new Map(renderIndices.map((qi, at) => [qi, at + 1]));
+  const byIdQueues = new Map<string, number[]>();
   paper.questions.forEach((q, i) => {
-    lines.push(`${i + 1}. ${qpgRichEnabled(q) ? stripQpgRichText(q.questionText) : q.questionText}`);
+    const list = byIdQueues.get(q.id) ?? [];
+    list.push(i);
+    byIdQueues.set(q.id, list);
+  });
+  const used = new Set<number>();
+  const emit = (qi: number) => {
+    const q = paper.questions[qi];
+    if (!q) return;
+    const n = numberOf.get(qi) ?? qi + 1;
+    lines.push(`${n}. ${qpgRichEnabled(q) ? stripQpgRichText(q.questionText) : q.questionText}`);
     if (q.type === 'cq' && q.parts) {
-      for (const p of q.parts) lines.push(`   ${p.label}. ${qpgRichEnabled(q) ? stripQpgRichText(p.question) : p.question} (${p.marks} ${labels.marksWord})`);
+      for (const part of q.parts) lines.push(`   ${qpgCqPartLabel(part.label, qpgPaperLanguageOf(paper.setup))}. ${qpgRichEnabled(q) ? stripQpgRichText(part.question) : part.question} (${part.marks} ${labels.marksWord})`);
     } else {
       for (const o of q.options ?? []) lines.push(`   (${o.letter}) ${qpgRichEnabled(q) ? stripQpgRichText(o.text) : o.text}`);
     }
     lines.push('');
+  };
+  for (const section of sections) {
+    if (multi) lines.push(qpgSectionHeading(section, qpgPaperLanguageOf(paper.setup)), '');
+    for (const qid of section.questionIds) {
+      const qi = (byIdQueues.get(qid) ?? []).find((i) => !used.has(i));
+      if (qi !== undefined) {
+        used.add(qi);
+        emit(qi);
+      }
+    }
+  }
+  paper.questions.forEach((_q, i) => {
+    if (!used.has(i)) emit(i);
   });
   lines.push('Created with Eduvelto.com');
   return lines.join('\n');
@@ -465,9 +553,12 @@ export function parseQpgCustomImport(raw: string): {
   const text = raw.trim();
   if (!text) return { questions: [], skipped: 0 };
   const letters = ['A', 'B', 'C', 'D'] as const;
+  const banglaLetters: Record<string, string> = { 'ক': 'A', 'খ': 'B', 'গ': 'C', 'ঘ': 'D' };
   const valid = (q: string, opts: string[], correct: string): QpgImportedQuestion | null => {
     const options = opts.map((o) => o.trim()).filter(Boolean);
-    const letter = correct.trim().toUpperCase();
+    const rawLetter = correct.trim();
+    const letter = banglaLetters[rawLetter] ?? rawLetter.toUpperCase();
+    if (new Set(options.map((o) => o.toLowerCase())).size !== options.length) return null;
     if (!q.trim() || options.length !== 4 || !letters.includes(letter as (typeof letters)[number])) {
       return null;
     }
@@ -486,9 +577,15 @@ export function parseQpgCustomImport(raw: string): {
       for (const row of rows) {
         const r = (row ?? {}) as Record<string, unknown>;
         const opts = Array.isArray(r.options)
-          ? r.options.map((o) =>
-              typeof o === 'string' ? o : String((o as Record<string, unknown>)?.text ?? ''),
-            )
+          ? [...r.options]
+              .sort((a, b) => {
+                const la = typeof a === 'object' && a ? String((a as Record<string, unknown>).letter ?? '') : '';
+                const lb = typeof b === 'object' && b ? String((b as Record<string, unknown>).letter ?? '') : '';
+                return la && lb ? la.localeCompare(lb) : 0;
+              })
+              .map((o) =>
+                typeof o === 'string' ? o : String((o as Record<string, unknown>)?.text ?? ''),
+              )
           : [];
         const got = valid(
           String(r.questionText ?? r.question ?? ''),
@@ -517,5 +614,6 @@ export function parseQpgCustomImport(raw: string): {
 }
 
 export function qpgShareText(paper: QpgPaper, url: string): string {
-  return `${paper.setup.title} — ${paper.setup.subject} (${paper.setup.classLabel}), পূর্ণমান ${paper.setup.totalMarks}, সময় ${paper.setup.timeMinutes} মিনিট। Eduvelto Question Maker দিয়ে তৈরি: ${url}`;
+  const labels = qpgPaperLabels(paper.setup);
+  return `${paper.setup.title} — ${paper.setup.subject} (${paper.setup.classLabel}), ${labels.fullMarks} ${paper.setup.totalMarks}, ${labels.time} ${paper.setup.timeMinutes} ${labels.minutes}। Eduvelto Question Maker দিয়ে তৈরি: ${url}`;
 }

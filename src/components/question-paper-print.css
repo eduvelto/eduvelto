@@ -54,30 +54,41 @@
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    /* The preview image IS a full A4 page (its own margins are
+       baked in), so the print margin is zero — a 12mm margin
+       shrank every page and the footer spilled to a blank page. */
+    margin: 0;
   }
 
-  /* Print only the paper preview area — hide the app chrome. */
-  body * {
-    visibility: hidden;
-  }
-  .qpg-print-area,
-  .qpg-print-area * {
-    visibility: visible;
+  /* Print only the paper preview area — hide the app chrome.
+     display:none (not visibility) so hidden chrome takes no
+     space and cannot leave blank pages before the paper. */
+  body *:not(.qpg-print-area):not(.qpg-print-area *):not(:has(.qpg-print-area)) {
+    display: none !important;
   }
   .qpg-print-area {
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: static;
     width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 
   /* One preview page image per printed page — never split one. */
   .qpg-preview-page {
     break-inside: avoid;
     page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
     display: block;
-    width: 100%;
+    width: 210mm;
+    height: 297mm;
+    object-fit: contain;
+  }
+  .qpg-preview-page:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
   }
 
   /* Never print a blurred/blacked-out preview. */
@@ -102,12 +113,15 @@
 
   /* Print footer credit — visible only on paper. */
   .qpg-print-footer {
+    /* Fixed footer repeats on each printed page without taking
+       flow space (no trailing blank page). */
     display: block !important;
-    margin-top: 10mm;
-    padding-top: 3mm;
-    border-top: 1px solid #999;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 4mm;
     text-align: center;
-    font-size: 11pt;
+    font-size: 9pt;
     color: #333;
   }
 

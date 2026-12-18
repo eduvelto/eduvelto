@@ -766,7 +766,25 @@ export default function QuestionPaperGeneratorPage() {
   // with what is available now) — later runs select all as normal.
   const availableIdsKey = availableQuestions.map((q) => q.id).join(',');
   const draftRestoreSkipRef = useRef(restoredDraft !== null);
+  // A preset/demo pick must survive the available-list change it
+  // itself triggers (e.g. qKind mcq -> combined): the next
+  // select-all run is skipped once, keeping the preset's picks.
+  const selectionPresetSkipRef = useRef(false);
+  const armSelectionPresetSkip = () => {
+    selectionPresetSkipRef.current = true;
+    // If the available list never changes, the flag must not leak
+    // into a later chapter change and skip its select-all.
+    window.setTimeout(() => {
+      selectionPresetSkipRef.current = false;
+    }, 1500);
+  };
   useEffect(() => {
+    if (selectionPresetSkipRef.current) {
+      selectionPresetSkipRef.current = false;
+      const availableSet = new Set(availableQuestions.map((q) => q.id));
+      setSelectedIds((prev) => prev.filter((id) => availableSet.has(id)));
+      return;
+    }
     if (draftRestoreSkipRef.current) {
       draftRestoreSkipRef.current = false;
       const availableSet = new Set(availableQuestions.map((q) => q.id));
@@ -1126,41 +1144,57 @@ export default function QuestionPaperGeneratorPage() {
     // kind keeps its shuffled set order), so question numbers run
     // 1..N in render order.
     const hasCq = ordered.some((q) => q.type === 'cq');
-    const paperQuestions = hasCq
-      ? [...ordered.filter((q) => q.type === 'mcq'), ...ordered.filter((q) => q.type === 'cq')]
-      : ordered;
+    // Group by type in section order (MCQ-like, CQ, short,
+    // written), keeping the set shuffle inside each type. EVERY
+    // type is kept — short/written/custom questions must not
+    // vanish just because a CQ is present.
+    const typeOrder = ['mcq', 'multi-completion', 'situation-set', 'picture-based', 'cq', 'short', 'written'] as const;
+    const paperQuestions = typeOrder.flatMap((t) => ordered.filter((q) => q.type === t));
     // Structure controls (slice 2): per-type marks + answer X of Y
-    // ride on the sections; total recomputes from answered counts.
+    // ride on the MCQ/CQ sections only; other sections keep their
+    // own marks. Total recomputes from answered counts.
     const structureActive = structure.mcqCount + structure.cqCount > 0;
-    const sections = qpgSectionsForQuestions(paperQuestions).map((sec) =>
-      sec.type === 'cq'
-        ? {
-            ...sec,
-            marksPerQuestion: structureActive ? Math.max(1, structure.cqMarks) : sec.marksPerQuestion,
-            answerCount:
-              structureActive && structure.cqAnswerCount > 0 && structure.cqAnswerCount < sec.questionIds.length
-                ? structure.cqAnswerCount
-                : undefined,
-          }
-        : {
-            ...sec,
-            marksPerQuestion: structureActive ? Math.max(1, structure.mcqMarks) : sec.marksPerQuestion,
-            answerCount:
-              structureActive && structure.mcqAnswerCount > 0 && structure.mcqAnswerCount < sec.questionIds.length
-                ? structure.mcqAnswerCount
-                : undefined,
-          },
-    );
+    const sections = qpgSectionsForQuestions(paperQuestions).map((sec) => {
+      if (!structureActive) return sec;
+      if (sec.type === 'cq') {
+        return {
+          ...sec,
+          marksPerQuestion: Math.max(1, structure.cqMarks),
+          answerCount:
+            structure.cqAnswerCount > 0 && structure.cqAnswerCount < sec.questionIds.length
+              ? structure.cqAnswerCount
+              : undefined,
+        };
+      }
+      if (sec.type === 'mcq') {
+        return {
+          ...sec,
+          marksPerQuestion: Math.max(1, structure.mcqMarks),
+          answerCount:
+            structure.mcqAnswerCount > 0 && structure.mcqAnswerCount < sec.questionIds.length
+              ? structure.mcqAnswerCount
+              : undefined,
+        };
+      }
+      return sec;
+    });
+    const multiType = new Set(paperQuestions.map((q) => q.type)).size > 1;
+    // Total marks/time follow the ACTUAL paper (custom questions
+    // included) unless the teacher typed an override.
+    const exactTotal = qpgMultiSectionTotalMarks(sections);
     const built = buildQpgPaper({
-      setup: structureActive
-        ? {
-            ...setup,
-            totalMarks: qpgMultiSectionTotalMarks(sections),
-            answerCount: sections[0]?.answerCount,
-          }
-        : setup,
+      setup: {
+        ...setup,
+        totalMarks:
+          overrides.totalMarks !== undefined && !structureActive ? setup.totalMarks : exactTotal,
+        timeMinutes:
+          overrides.timeMinutes !== undefined
+            ? setup.timeMinutes
+            : Math.max(setup.timeMinutes, qpgQuestionsTimeMinutes(paperQuestions)),
+        answerCount: structureActive ? sections[0]?.answerCount : setup.answerCount,
+      },
       questions: paperQuestions,
-      sections: hasCq || structureActive ? sections : undefined,
+      sections: hasCq || structureActive || multiType ? sections : undefined,
       isCustomVariant: false,
       kind: 'chapter-paper',
       patternLabelBn: 'অধ্যায়ভিত্তিক প্রশ্নপত্র — অনুশীলন প্রশ্ন',
@@ -1406,7 +1440,7 @@ export default function QuestionPaperGeneratorPage() {
         trueFalseAnswer: customTfAnswer,
         matchingPairs: customMatchingPairs,
         chapterId: chapterIds[0],
-        id: `teacher-custom-${customKind}-${Date.now().toString(36)}`,
+        id: `teacher-custom-${customKind}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       });
       if (!q) {
         setCustomError(
@@ -1439,7 +1473,7 @@ export default function QuestionPaperGeneratorPage() {
       }
       const labels = ['ক', 'খ', 'গ', 'ঘ'] as const;
       const cq: QpgQuestion = {
-        id: `teacher-custom-cq-${Date.now().toString(36)}`,
+        id: `teacher-custom-cq-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
         chapterId: chapterIds[0] ?? 'teacher-custom',
         chapterNameBn: 'শিক্ষকের নিজের প্রশ্ন',
         topicId: 'teacher-custom',
@@ -1484,9 +1518,13 @@ export default function QuestionPaperGeneratorPage() {
       setCustomError('প্রশ্ন ও চারটি অপশনই লিখুন।');
       return;
     }
+    if (new Set(options.map((o) => o.toLowerCase())).size !== options.length) {
+      setCustomError('একই অপশন দুইবার লেখা হয়েছে — চারটি আলাদা অপশন লিখুন।');
+      return;
+    }
     const sectionId = customSectionId || editorSections[0]?.id;
     const q: QpgQuestion = {
-      id: `teacher-custom-${Date.now().toString(36)}`,
+      id: `teacher-custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       chapterId: chapterIds[0] ?? 'teacher-custom',
       chapterNameBn: 'শিক্ষকের নিজের প্রশ্ন',
       topicId: 'teacher-custom',
@@ -1557,7 +1595,7 @@ export default function QuestionPaperGeneratorPage() {
       return [
         ...prev,
         {
-          id: `section-${Date.now().toString(36)}-${prev.length}`,
+          id: `section-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
           headingBn: qpgDefaultSectionHeading(type, prev.length),
           type,
           questionIds: [],
@@ -1598,8 +1636,31 @@ export default function QuestionPaperGeneratorPage() {
    *  first N MCQ + M CQ, set marks/time/title overrides, report any
    *  shortfall honestly (never invent questions to fill a preset). */
   const applyStructure = (next: QpgStructure, titleBn?: string) => {
-    const pool = stream === 'job_admission' ? (jobMode === 'practice' ? practiceQuestions : jobAvailable) : selectionPool;
-    const sel = qpgSelectForStructure(pool, next);
+    // Pool = the chapter pool with the teacher's topic/source/
+    // difficulty filters applied (type open, so MCQ + CQ both
+    // count), drawn at random with the paper seed — reproducible
+    // for the same seed, different when the seed changes.
+    const pool =
+      stream === 'job_admission'
+        ? jobMode === 'practice'
+          ? practiceQuestions
+          : jobAvailable
+        : selectQpgQuestions(
+            {
+              chapterIds,
+              topicIds,
+              exerciseIds,
+              type: 'all',
+              difficulty: difficultyFilter,
+              count: selectionPool.length,
+              source: sourceFilter,
+              cognitiveLevel: cognitiveFilter,
+              nature: natureFilter,
+            },
+            selectionPool,
+          ).questions;
+    const sel = qpgSelectForStructure(pool, next, { seed });
+    armSelectionPresetSkip();
     setStructure(next);
     if (next.cqCount > 0 && level !== 'primary') setQKind('combined');
     setSelectedIds(sel.selectedIds);
@@ -1644,6 +1705,7 @@ export default function QuestionPaperGeneratorPage() {
     const pool = QPG_VERIFIED_POOL.filter((q) => q.chapterId === QPG_VERIFIED_CHAPTER_ID);
     const sel = qpgSelectForStructure(pool, demoStructure);
     setStructure(demoStructure);
+    armSelectionPresetSkip();
     setSelectedIds(sel.selectedIds);
     setOverrides((prev) => ({ ...prev, title: 'ডেমো প্রশ্নপত্র — ক্লাস টেস্ট', totalMarks: 10, timeMinutes: 15 }));
     setPaper(null);
@@ -1682,20 +1744,22 @@ export default function QuestionPaperGeneratorPage() {
 
   const persistSavedPapers = (next: QpgSavedPaper[]) => {
     setSavedPapers(next);
-    saveQpgSavedPapers(next);
+    if (!saveQpgSavedPapers(next)) {
+      setShareMsg('সেভ করা যায়নি — জায়গা শেষ হয়ে থাকতে পারে। পুরনো সেভ করা পেপার মুছে আবার চেষ্টা করুন।');
+    }
   };
 
   const saveCurrentPaper = () => {
     if (!paper) return;
     const entry: QpgSavedPaper = {
-      id: `saved-${Date.now().toString(36)}`,
+      id: `saved-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       name: saveName.trim() || paper.setup.title,
       savedAt: new Date().toISOString(),
       paper,
     };
     persistSavedPapers(upsertQpgSavedPaper(savedPapers, entry));
     setSaveName('');
-    setShareMsg(`“${entry.name}” এই ব্রাউজারে সেভ হয়েছে।`);
+    setShareMsg(`“${entry.name}” সেভ হয়েছে।`);
   };
 
   const reopenSavedPaper = (entry: QpgSavedPaper) => {
@@ -1748,7 +1812,7 @@ export default function QuestionPaperGeneratorPage() {
     }
     const letters = ['A', 'B', 'C', 'D'] as const;
     const added: QpgQuestion[] = questions.map((q, i) => ({
-      id: `teacher-import-${Date.now().toString(36)}-${i}`,
+      id: `teacher-import-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}-${i}`,
       chapterId: chapterIds[0] ?? 'teacher-custom',
       chapterNameBn: 'শিক্ষকের নিজের প্রশ্ন',
       topicId: 'teacher-custom',
@@ -2374,7 +2438,12 @@ export default function QuestionPaperGeneratorPage() {
                                 key={t.id}
                                 variant={topicIds.includes(t.id) ? 'primary' : 'outline'}
                                 size="sm"
-                                onClick={() => setTopicIds(toggleIn(topicIds, t.id))}
+                                onClick={() => {
+                                  // Picking a topic also selects its chapter —
+                                  // a topic filter alone would empty the pool.
+                                  if (!chapterIds.includes(ch.id)) setChapterIds([...chapterIds, ch.id]);
+                                  setTopicIds(toggleIn(topicIds, t.id));
+                                }}
                               >
                                 {isQpgLibraryChapterId(ch.id) || ch.hideCount ? t.nameBn : `${t.nameBn} (${t.verifiedCount})`}
                               </Button>
@@ -2403,7 +2472,10 @@ export default function QuestionPaperGeneratorPage() {
                                   variant={exerciseIds.includes(ex.id) ? 'primary' : 'outline'}
                                   size="sm"
                                   disabled={ex.verifiedCount === 0}
-                                  onClick={() => setExerciseIds(toggleIn(exerciseIds, ex.id))}
+                                  onClick={() => {
+                                    if (!chapterIds.includes(ch.id)) setChapterIds([...chapterIds, ch.id]);
+                                    setExerciseIds(toggleIn(exerciseIds, ex.id));
+                                  }}
                                 >
                                   অনুশীলনী {ex.numberBn} ({ex.verifiedCount})
                                 </Button>
@@ -3704,10 +3776,10 @@ export default function QuestionPaperGeneratorPage() {
           </Card>
 
           <Card style={{ marginBottom: 16 }}>
-            <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>সেভ করা প্রশ্নপত্র (এই ব্রাউজারে)</h2>
+            <h2 style={{ margin: '0 0 4px', fontSize: 16 }}>সেভ করা প্রশ্নপত্র</h2>
             <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 10px' }}>
               তৈরি পেপার নাম দিয়ে সেভ করে রাখুন, পরে আবার খুলে সম্পাদনা করুন। এগুলো শুধু এই
-              ব্রাউজারেই থাকে — অ্যাকাউন্টে সিঙ্ক এখনো নেই।
+              অ্যাকাউন্টে সিঙ্ক এখনো নেই।
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
               <input
@@ -3739,7 +3811,7 @@ export default function QuestionPaperGeneratorPage() {
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                         <Button size="sm" variant="outline" onClick={() => reopenSavedPaper(entry)}>খুলুন</Button>
                         <Button size="sm" variant="ghost" onClick={() => { setRenameId(entry.id); setRenameText(entry.name); }}>নাম বদলান</Button>
-                        <Button size="sm" variant="ghost" onClick={() => persistSavedPapers(duplicateQpgSavedPaper(savedPapers, entry.id, `saved-${Date.now().toString(36)}`, new Date().toISOString()))}>কপি করুন</Button>
+                        <Button size="sm" variant="ghost" onClick={() => persistSavedPapers(duplicateQpgSavedPaper(savedPapers, entry.id, `saved-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`, new Date().toISOString()))}>কপি করুন</Button>
                         <Button size="sm" variant="ghost" onClick={() => persistSavedPapers(deleteQpgSavedPaper(savedPapers, entry.id))}>মুছুন</Button>
                       </div>
                     </>

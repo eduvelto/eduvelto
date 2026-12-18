@@ -52,7 +52,10 @@ import {
   qpgOptionLabel,
   qpgPaperLabels,
   qpgPaperLanguageOf,
+  qpgCqPartLabel,
+  qpgPaperRenderIndices,
   qpgPaperSections,
+  qpgSectionHeading,
   type QpgPaper,
   type QpgPaperSection,
 } from './questionPaper';
@@ -124,7 +127,13 @@ export type QpgPaperPageItem =
  *  item per question (no empty-section items). */
 export function qpgPaperPageItems(paper: QpgPaper): QpgPaperPageItem[] {
   const sections = qpgPaperSections(paper);
-  const byId = new Map(paper.questions.map((q, i) => [q.id, i]));
+  const queues = new Map<string, number[]>();
+  paper.questions.forEach((q, i) => {
+    const list = queues.get(q.id) ?? [];
+    list.push(i);
+    queues.set(q.id, list);
+  });
+  const used = new Set<number>();
   const items: QpgPaperPageItem[] = [];
   for (const section of sections) {
     if (section.questionIds.length === 0) {
@@ -132,11 +141,25 @@ export function qpgPaperPageItems(paper: QpgPaper): QpgPaperPageItem[] {
       continue;
     }
     for (const qid of section.questionIds) {
-      const index = byId.get(qid);
-      if (index !== undefined) items.push({ kind: 'question', index });
+      const index = (queues.get(qid) ?? []).find((i) => !used.has(i));
+      if (index !== undefined) {
+        used.add(index);
+        items.push({ kind: 'question', index });
+      }
     }
   }
+  // Orphans (in the paper but in no section) print at the end —
+  // a question must never silently vanish from the PDF.
+  paper.questions.forEach((_q, i) => {
+    if (!used.has(i)) items.push({ kind: 'question', index: i });
+  });
   return items;
+}
+
+/** Printed number (1-based) for a question index, by render order. */
+export function qpgPrintedNumber(paper: QpgPaper, questionIndex: number): number {
+  const at = qpgPaperRenderIndices(paper).indexOf(questionIndex);
+  return at >= 0 ? at + 1 : questionIndex + 1;
 }
 
 /** Which section a question (by paper index) belongs to, and whether
@@ -161,9 +184,9 @@ function isMultiSectionPaper(paper: QpgPaper): boolean {
   return (paper.sections?.length ?? 0) > 1;
 }
 
-const FONT_STACK = "'Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif";
-const SERIF_STACK = "'Noto Serif Bengali','Hind Siliguri',Georgia,'Times New Roman',serif";
-const SANS_STACK = "Arial,'Hind Siliguri','Noto Sans Bengali',Helvetica,sans-serif";
+const FONT_STACK = "'EduDigits','Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif";
+const SERIF_STACK = "'EduDigits','Noto Serif Bengali','Hind Siliguri',Georgia,'Times New Roman',serif";
+const SANS_STACK = "'EduDigits',Arial,'Hind Siliguri','Noto Sans Bengali',Helvetica,sans-serif";
 
 function el(
   tag: string,
@@ -237,7 +260,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
   const qMargin = layout.spacing === 'compact' ? '8px' : layout.spacing === 'relaxed' ? '20px' : '14px';
   const qLineHeight = layout.spacing === 'compact' ? '1.45' : layout.spacing === 'relaxed' ? '1.75' : '1.6';
   const root = document.createElement('div');
-  const marginMm = Math.min(25, Math.max(10, setup.marginMm ?? 12));
+  const marginMm = Math.min(25, Math.max(10, Number.isFinite(setup.marginMm) ? (setup.marginMm as number) : 12));
   const marginPx = Math.round(marginMm * 3.78);
   Object.assign(root.style, {
     width: `${QPG_PAPER_DOM_WIDTH}px`,
@@ -406,7 +429,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
         breakInside: 'avoid', pageBreakInside: 'avoid',
       } as Partial<CSSStyleDeclaration>);
       block.appendChild(
-        el('div', item.section.headingBn, { fontSize: '15px', fontWeight: '700', marginBottom: '6px' }),
+        el('div', qpgSectionHeading(item.section, paperLanguage), { fontSize: '15px', fontWeight: '700', marginBottom: '6px' }),
       );
       block.appendChild(
         el('div', paperVerified ? labels.emptySection : labels.emptySectionPractice, {
@@ -426,6 +449,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
     Object.assign(qBlock.style, {
       marginBottom: qMargin, fontSize: qFontSize, lineHeight: qLineHeight,
       breakInside: 'avoid', pageBreakInside: 'avoid',
+      overflowWrap: 'anywhere',
     } as Partial<CSSStyleDeclaration>);
     // Multi-section: the section heading rides INSIDE the first
     // question block of its section (so it can never orphan at a
@@ -434,7 +458,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       const sec = sectionOfQuestion(paper, qi);
       if (sec?.isFirst) {
         qBlock.appendChild(
-          el('div', sec.section.headingBn, {
+          el('div', qpgSectionHeading(sec.section, paperLanguage), {
             fontSize: '15px', fontWeight: '700', marginBottom: '10px',
           } as Partial<CSSStyleDeclaration>, 'qpg-section-heading'),
         );
@@ -457,7 +481,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       // letter — CQ is written work. The whole block never splits
       // across pages (same rule as MCQ blocks).
       qBlock.appendChild(
-        richEl('div', `${qi + 1}. `, q.stimulus ?? q.questionText, qpgRichEnabled(q), {
+        richEl('div', `${qpgPrintedNumber(paper, qi)}. `, q.stimulus ?? q.questionText, qpgRichEnabled(q), {
           fontWeight: '600', whiteSpace: 'pre-line',
         } as Partial<CSSStyleDeclaration>),
       );
@@ -472,7 +496,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       } as Partial<CSSStyleDeclaration>);
       q.parts.forEach((p) => {
         qParts.appendChild(
-          richEl('div', `${p.label}. `, `${p.question} (${p.marks} ${labels.marksWord})`, qpgRichEnabled(q), {
+          richEl('div', `${qpgCqPartLabel(p.label, paperLanguage)}. `, `${p.question} (${p.marks} ${labels.marksWord})`, qpgRichEnabled(q), {
             fontSize: optFontSize, marginTop: '4px',
           } as Partial<CSSStyleDeclaration>),
         );
@@ -480,14 +504,17 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
       qBlock.appendChild(qParts);
     } else {
       qBlock.appendChild(
-        richEl('div', `${qi + 1}. `, q.questionText, qpgRichEnabled(q), {
+        richEl('div', `${qpgPrintedNumber(paper, qi)}. `, q.questionText, qpgRichEnabled(q), {
           fontWeight: '600', whiteSpace: 'pre-line',
         } as Partial<CSSStyleDeclaration>),
       );
       const qOpts = document.createElement('div');
       Object.assign(qOpts.style, {
         display: 'grid',
-        gridTemplateColumns: layout.columns === 1 ? '1fr' : '1fr 1fr',
+        gridTemplateColumns:
+          layout.columns === 1 || (q.options ?? []).some((o) => o.text.length > 42)
+            ? '1fr'
+            : '1fr 1fr',
         gap: '2px 18px', marginTop: '4px', paddingLeft: '22px',
       } as Partial<CSSStyleDeclaration>);
       (q.options ?? []).forEach((o) => {
@@ -534,13 +561,16 @@ export function paginateQpgBlocks(
   let page: number[] = [];
   let budget = firstPageBudget;
   let used = 0;
+  const safeFirst = Number.isFinite(firstPageBudget) && firstPageBudget > 0 ? firstPageBudget : QPG_A4_PAGE_HEIGHT_PX;
+  const safeLater = Number.isFinite(laterPageBudget) && laterPageBudget > 0 ? laterPageBudget : safeFirst;
+  budget = safeFirst;
   for (let i = 0; i < blockHeights.length; i++) {
-    const h = blockHeights[i];
+    const h = Number.isFinite(blockHeights[i]) ? Math.max(0, blockHeights[i]) : 0;
     if (page.length > 0 && used + h > budget) {
       pages.push(page);
       page = [];
       used = 0;
-      budget = laterPageBudget;
+      budget = safeLater;
     }
     page.push(i);
     used += h;
@@ -550,6 +580,17 @@ export function paginateQpgBlocks(
 }
 
 type PageDomBuilder = (indices: number[], pageIndex: number, isLast: boolean) => HTMLElement;
+
+/** Wait for webfonts before measuring/rendering — measuring with a
+ *  fallback font paginates for the wrong metrics and the Bangla
+ *  text then reflows in the canvas. Best-effort, never throws. */
+async function waitForQpgFonts(): Promise<void> {
+  try {
+    await document.fonts?.ready;
+  } catch {
+    // Font loading state unavailable — render with what we have.
+  }
+}
 
 /** Build one DOM per page and VERIFY each fits a single A4 page
  *  (offsetHeight ≤ QPG_A4_PAGE_HEIGHT_PX). Measurement can drift from
@@ -705,6 +746,7 @@ export async function renderPaperCanvases(
   Object.assign(host.style, {
     position: 'fixed', left: '-10000px', top: '0', zIndex: '-1',
   } as Partial<CSSStyleDeclaration>);
+  await waitForQpgFonts();
   document.body.appendChild(host);
   try {
     // Probe: measure the real block heights + fixed overheads.
@@ -837,8 +879,9 @@ export function buildOmrBubbleSheetDom(
       fontSize: '14px', borderBottom: '1px solid #eeeeee', padding: '6px 0',
       breakInside: 'avoid', pageBreakInside: 'avoid',
     } as Partial<CSSStyleDeclaration>);
-    row.appendChild(el('span', `${qi + 1}.`, { fontWeight: '700' }));
-    (['A', 'B', 'C', 'D'] as const).forEach((letter) => {
+    row.appendChild(el('span', `${qpgPrintedNumber(paper, qi)}.`, { fontWeight: '700' }));
+    const letters = (paper.questions[qi].options ?? []).map((o) => o.letter);
+    (letters.length >= 2 ? letters : (['A', 'B', 'C', 'D'] as const)).forEach((letter) => {
       const bubble = document.createElement('span');
       Object.assign(bubble.style, {
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
@@ -874,6 +917,7 @@ export async function renderOmrSheetCanvases(
   Object.assign(host.style, {
     position: 'fixed', left: '-10000px', top: '0', zIndex: '-1',
   } as Partial<CSSStyleDeclaration>);
+  await waitForQpgFonts();
   document.body.appendChild(host);
   try {
     const probe = buildOmrBubbleSheetDom(paper);
@@ -952,7 +996,15 @@ export function addCanvasPagesToPdf(pdf: QpgPdfWriter, canvases: HTMLCanvasEleme
   canvases.forEach((c, i) => {
     if (i > 0) pdf.addPage();
     const img = c.toDataURL(`image/${QPG_PDF_IMAGE_FORMAT.toLowerCase() as 'jpeg'}`, QPG_PDF_IMAGE_QUALITY);
-    pdf.addImage(img, QPG_PDF_IMAGE_FORMAT, 0, 0, pageWidth, (c.height / c.width) * pageWidth);
+    // Fit inside one A4 page: an over-tall canvas (e.g. a long
+    // hint page) is scaled down, never clipped.
+    const pageHeight = 297;
+    const ratio = c.width > 0 ? c.height / c.width : QPG_A4_RATIO;
+    const naturalHeight = ratio * pageWidth;
+    const height = Math.min(pageHeight, naturalHeight);
+    // Within half a millimetre of A4 counts as A4 (canvas rounding).
+    const width = naturalHeight <= pageHeight + 0.5 ? pageWidth : height / ratio;
+    pdf.addImage(img, QPG_PDF_IMAGE_FORMAT, (pageWidth - width) / 2, 0, width, height);
   });
 }
 
@@ -983,7 +1035,7 @@ export function buildAnswerKeyDom(
   } as Partial<CSSStyleDeclaration>);
   indices.forEach((i) => {
     const q = paper.questions[i];
-    if (q?.correctLetter) grid.appendChild(el('div', `${i + 1}. ${layout.optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(layout, q.correctLetter)}`, {}));
+    if (q?.correctLetter) grid.appendChild(el('div', `${qpgPrintedNumber(paper, i)}. ${layout.optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(layout, q.correctLetter)}`, {}));
   });
   root.appendChild(grid);
   // CQ hints / short solutions where the bank carries them (slice 2):
@@ -999,13 +1051,13 @@ export function buildAnswerKeyDom(
       const block = document.createElement('div');
       Object.assign(block.style, { fontSize: '13px', lineHeight: '1.6', marginBottom: '10px' } as Partial<CSSStyleDeclaration>);
       block.appendChild(
-        richEl('div', `${i + 1}. `, q.questionText, qpgRichEnabled(q), {
+        richEl('div', `${qpgPrintedNumber(paper, i)}. `, q.questionText, qpgRichEnabled(q), {
           fontWeight: '600', whiteSpace: 'pre-line',
         } as Partial<CSSStyleDeclaration>),
       );
       for (const part of q.parts ?? []) {
         if (part.answerOutline?.trim()) {
-          block.appendChild(el('div', `${part.label}. ${part.answerOutline}`, { paddingLeft: '18px' }));
+          block.appendChild(el('div', `${qpgCqPartLabel(part.label, qpgPaperLanguageOf(paper.setup))}. ${part.answerOutline}`, { paddingLeft: '18px' }));
         }
       }
       if (q.explanation?.trim()) {
@@ -1037,13 +1089,33 @@ export async function renderAnswerKeyCanvases(paper: QpgPaper): Promise<HTMLCanv
   if (indices.length === 0 && hintIndices.length === 0) return [];
   const host = document.createElement('div');
   Object.assign(host.style, { position: 'fixed', left: '-10000px', top: '0', zIndex: '-1' } as Partial<CSSStyleDeclaration>);
+  await waitForQpgFonts();
   document.body.appendChild(host);
   try {
     const chunks: number[][] = [];
     for (let i = 0; i < indices.length; i += 80) chunks.push(indices.slice(i, i + 80));
     if (chunks.length === 0) chunks.push([]);
+    // Chunk hints by text volume, not a fixed count — four long
+    // CQ outlines overflow one A4 page while four one-line
+    // explanations waste it.
     const hintChunks: number[][] = [];
-    for (let i = 0; i < hintIndices.length; i += 4) hintChunks.push(hintIndices.slice(i, i + 4));
+    let current: number[] = [];
+    let currentChars = 0;
+    for (const i of hintIndices) {
+      const q = paper.questions[i];
+      const chars =
+        q.questionText.length +
+        (q.explanation?.length ?? 0) +
+        (q.parts ?? []).reduce((sum, part) => sum + part.answerOutline.length, 0);
+      if (current.length > 0 && currentChars + chars > 2200) {
+        hintChunks.push(current);
+        current = [];
+        currentChars = 0;
+      }
+      current.push(i);
+      currentChars += chars;
+    }
+    if (current.length > 0) hintChunks.push(current);
     const { default: html2canvas } = await import('html2canvas');
     const canvases: HTMLCanvasElement[] = [];
     for (let i = 0; i < chunks.length; i++) {

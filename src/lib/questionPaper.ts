@@ -110,6 +110,9 @@ export type QpgSectionType =
   | 'mcq'
   | 'cq'
   | 'short'
+  | 'multi-completion'
+  | 'situation-set'
+  | 'picture-based'
   | 'fill-in-blanks'
   | 'juktoborno'
   | 'shobdartho'
@@ -126,6 +129,9 @@ export const QPG_SECTION_TYPES: Array<{
   { id: 'mcq', nameBn: 'বহুনির্বাচনি (MCQ)', nameEn: 'MCQ', questionType: 'mcq' },
   { id: 'cq', nameBn: 'সৃজনশীল (CQ)', nameEn: 'Creative (CQ)', questionType: 'cq' },
   { id: 'short', nameBn: 'সংক্ষিপ্ত প্রশ্ন', nameEn: 'Short Answer', questionType: 'short' },
+  { id: 'multi-completion', nameBn: 'বহুপদী প্রশ্ন', nameEn: 'Multiple Completion', questionType: 'multi-completion' },
+  { id: 'situation-set', nameBn: 'অভিন্ন তথ্যভিত্তিক প্রশ্ন', nameEn: 'Situation Set', questionType: 'situation-set' },
+  { id: 'picture-based', nameBn: 'ছবিভিত্তিক প্রশ্ন', nameEn: 'Picture-Based', questionType: 'picture-based' },
   { id: 'fill-in-blanks', nameBn: 'শূন্যস্থান পূরণ', nameEn: 'Fill in the Blanks', questionType: 'short' },
   { id: 'juktoborno', nameBn: 'যুক্তবর্ণ', nameEn: 'Conjunct Letters', questionType: 'short' },
   { id: 'shobdartho', nameBn: 'শব্দার্থ', nameEn: 'Word Meaning', questionType: 'short' },
@@ -388,10 +394,21 @@ export function isCqQuestion(q: QpgQuestion): boolean {
   return q.type === 'cq';
 }
 
-/** Marks one question carries: MCQ = 1, CQ = 10 (its parts summed). */
+/** Marks one question carries. Defaults match the bank packs
+ *  (MCQ/multi/situation/picture 1, short 2, written 5, CQ 10);
+ *  a CQ's parts are the source of truth when present. Invalid
+ *  stored marks (NaN / <= 0, e.g. a corrupt saved paper) fall
+ *  back to the type default instead of poisoning the total. */
 export function qpgQuestionMarks(q: QpgQuestion): number {
-  if (q.type === 'cq') return q.marks ?? 10;
-  return q.marks ?? 1;
+  if (q.type === 'cq' && q.parts && q.parts.length > 0) {
+    const parts = q.parts.reduce(
+      (sum, p) => sum + (Number.isFinite(p.marks) && p.marks > 0 ? p.marks : 0),
+      0,
+    );
+    if (parts > 0) return parts;
+  }
+  if (Number.isFinite(q.marks) && (q.marks as number) > 0) return q.marks as number;
+  return q.type === 'cq' ? 10 : q.type === 'short' ? 2 : q.type === 'written' ? 5 : 1;
 }
 
 /** Total marks of a question list (MCQ × 1 + CQ × 10). */
@@ -405,7 +422,20 @@ export function qpgQuestionsTotalMarks(questions: readonly QpgQuestion[]): numbe
  *  time freely. */
 export function qpgQuestionsTimeMinutes(questions: readonly QpgQuestion[]): number {
   let minutes = 0;
-  for (const q of questions) minutes += q.type === 'cq' ? 20 : q.type === 'written' ? 15 : q.type === 'short' ? 5 : 1;
+  for (const q of questions) {
+    minutes +=
+      q.type === 'cq'
+        ? 20
+        : q.type === 'written'
+          ? 15
+          : q.type === 'short'
+            ? Math.max(5, qpgQuestionMarks(q) * 2)
+            : q.type === 'situation-set'
+              ? 3
+              : q.type === 'multi-completion' || q.type === 'picture-based'
+                ? 2
+                : 1;
+  }
   return minutes;
 }
 
@@ -934,7 +964,15 @@ export function selectQpgQuestions(
 ): QpgSelectionResult {
   const reasonsBn: string[] = [];
   const reasonsEn: string[] = [];
-  let filtered = pool.filter((q) => sel.chapterIds.includes(q.chapterId));
+  // A question reachable through two selected chapters/pools must
+  // enter the paper once, never twice under the same id.
+  const seenPoolIds = new Set<string>();
+  const uniquePool = pool.filter((q) => {
+    if (seenPoolIds.has(q.id)) return false;
+    seenPoolIds.add(q.id);
+    return true;
+  });
+  let filtered = uniquePool.filter((q) => sel.chapterIds.includes(q.chapterId));
   if (sel.topicIds.length > 0) {
     filtered = filtered.filter((q) => sel.topicIds.includes(q.topicId));
   }
@@ -981,7 +1019,14 @@ export function selectQpgQuestions(
     }
   }
   if (sel.source && sel.source !== 'any') {
-    if (sel.source === 'board' || sel.source === 'repeated-board' || sel.source === 'test-exam') {
+    if (
+      sel.source === 'board' ||
+      sel.source === 'repeated-board' ||
+      sel.source === 'test-exam' ||
+      sel.source === 'multiple-schools' ||
+      sel.source === 'textbook' ||
+      sel.source === 'guide'
+    ) {
       // Honesty rule: these sources hold 0 verified questions today.
       reasonsBn.push('বোর্ড/টেস্ট প্রশ্ন এখনো নেই — এই ফিল্টারটি বন্ধ আছে।');
       reasonsEn.push('No verified board/test questions exist yet — this filter is disabled.');
@@ -991,24 +1036,29 @@ export function selectQpgQuestions(
     }
   }
   if (sel.cognitiveLevel && sel.cognitiveLevel !== 'any') {
-    // Verified questions carry no cognitive-level tags yet.
-    reasonsBn.push(
-      'অনুশীলন প্রশ্নে জ্ঞান/অনুধাবন/প্রয়োগ স্তর এখনো ট্যাগ করা হয়নি — আপাতত "সব স্তর" বেছে নিন।',
-    );
-    reasonsEn.push(
-      'Practice questions are not cognitive-level-tagged yet — please keep "All levels" for now.',
-    );
-    filtered = [];
+    // Filter by the real tag; untagged questions never match.
+    const before = filtered.length;
+    filtered = filtered.filter((q) => q.cognitiveLevel === sel.cognitiveLevel);
+    if (filtered.length === 0 && before > 0) {
+      reasonsBn.push(
+        'অনুশীলন প্রশ্নে জ্ঞান/অনুধাবন/প্রয়োগ স্তর এখনো ট্যাগ করা হয়নি — আপাতত "সব স্তর" বেছে নিন।',
+      );
+      reasonsEn.push(
+        'Practice questions are not cognitive-level-tagged yet — please keep "All levels" for now.',
+      );
+    }
   }
   if (sel.nature && sel.nature !== 'any') {
-    // Verified questions carry no nature tags yet.
-    reasonsBn.push(
-      'অনুশীলন প্রশ্নে গাণিতিক/তত্ত্বীয় ধরন এখনো ট্যাগ করা হয়নি — আপাতত "সব ধরন" বেছে নিন।',
-    );
-    reasonsEn.push(
-      'Practice questions are not nature-tagged yet — please keep "All natures" for now.',
-    );
-    filtered = [];
+    const before = filtered.length;
+    filtered = filtered.filter((q) => q.nature === sel.nature);
+    if (filtered.length === 0 && before > 0) {
+      reasonsBn.push(
+        'অনুশীলন প্রশ্নে গাণিতিক/তত্ত্বীয় ধরন এখনো ট্যাগ করা হয়নি — আপাতত "সব ধরন" বেছে নিন।',
+      );
+      reasonsEn.push(
+        'Practice questions are not nature-tagged yet — please keep "All natures" for now.',
+      );
+    }
   }
   if (sel.difficulty !== 'all') {
     // Real tags (Academic pool, wired 11 Dec 2026). Untagged
@@ -1025,7 +1075,7 @@ export function selectQpgQuestions(
     }
   }
   const available = filtered.length;
-  const requested = Math.max(0, Math.floor(sel.count));
+  const requested = Number.isFinite(sel.count) ? Math.max(0, Math.floor(sel.count)) : 0;
   const questions = filtered.slice(0, requested);
   const shortfall = Math.max(0, requested - questions.length);
   // Shortfall wording splits per selection (29 Nov 2026): the BCS
@@ -1280,6 +1330,40 @@ export function qpgPaperLabels(setup: QpgPaperSetup): QpgPaperLabels {
 }
 
 /** "Answer X of Y" note printed under a section heading. */
+/** Section heading in the paper's language. Generated headings
+ *  ("ক-বিভাগ: …") translate for an English paper; a teacher's own
+ *  heading text is never rewritten. */
+export function qpgSectionHeading(
+  section: { headingBn: string; type: QpgSectionType },
+  language: QpgPaperLanguage,
+): string {
+  if (language !== 'en') return section.headingBn;
+  const match = section.headingBn.match(/^([কখগঘঙচছজঝঞটঠ])-বিভাগ:\s*(.+)$/);
+  if (!match) return section.headingBn;
+  const letters: Record<string, string> = {
+    'ক': 'A', 'খ': 'B', 'গ': 'C', 'ঘ': 'D', 'ঙ': 'E', 'চ': 'F',
+    'ছ': 'G', 'জ': 'H', 'ঝ': 'I', 'ঞ': 'J', 'ট': 'K', 'ঠ': 'L',
+  };
+  const labelByBn: Record<string, string> = {
+    'বহুনির্বাচনি প্রশ্ন (MCQ)': 'Multiple Choice Questions (MCQ)',
+    'বহুপদী প্রশ্ন': 'Multiple Completion Questions',
+    'অভিন্ন তথ্যভিত্তিক প্রশ্ন': 'Situation Set Questions',
+    'ছবিভিত্তিক প্রশ্ন': 'Picture-Based Questions',
+    'সৃজনশীল প্রশ্ন (CQ)': 'Creative Questions (CQ)',
+    'সংক্ষিপ্ত প্রশ্ন': 'Short Questions',
+    'রচনামূলক প্রশ্ন': 'Written Questions',
+  };
+  const typeLabel = QPG_SECTION_TYPES.find((t) => t.id === section.type)?.nameEn;
+  const label = labelByBn[match[2].trim()] ?? typeLabel ?? match[2];
+  return `Section ${letters[match[1]] ?? match[1]}: ${label}`;
+}
+
+/** CQ part label in the paper's language (ক/খ/গ/ঘ or a/b/c/d). */
+export function qpgCqPartLabel(label: string, language: QpgPaperLanguage): string {
+  if (language !== 'en') return label;
+  return ({ 'ক': 'a', 'খ': 'b', 'গ': 'c', 'ঘ': 'd' } as Record<string, string>)[label] ?? label;
+}
+
 export function qpgAnswerCountNote(
   language: QpgPaperLanguage,
   answerCount: number,
@@ -1315,18 +1399,28 @@ export interface QpgPaperSection {
  *  setup). */
 export function qpgPaperSections(paper: QpgPaper): QpgPaperSection[] {
   if (paper.sections && paper.sections.length > 0) return paper.sections;
+  const uniformMarks =
+    paper.questions.length > 0 &&
+    paper.questions.every((q) => qpgQuestionMarks(q) === qpgQuestionMarks(paper.questions[0]))
+      ? qpgQuestionMarks(paper.questions[0])
+      : null;
   const marksPerQ =
-    paper.questions.length > 0
+    uniformMarks ??
+    (paper.questions.length > 0 && Number.isFinite(paper.setup.totalMarks)
       ? Math.max(1, Math.round(paper.setup.totalMarks / paper.questions.length))
-      : 1;
-  // Single-section papers keep the original shape; the type follows
-  // the questions (an all-CQ paper is a CQ section, not MCQ).
-  const allCq = paper.questions.length > 0 && paper.questions.every((q) => q.type === 'cq');
+      : 1);
+  // The synthetic type follows the questions when they share one
+  // type (an all-short paper is a short section, not MCQ).
+  const onlyType =
+    paper.questions.length > 0 &&
+    paper.questions.every((q) => q.type === paper.questions[0].type)
+      ? paper.questions[0].type
+      : 'mcq';
   return [
     {
       id: 'section-1',
       headingBn: paper.setup.sectionHeading,
-      type: allCq ? 'cq' : 'mcq',
+      type: onlyType,
       questionIds: paper.questions.map((q) => q.id),
       marksPerQuestion: marksPerQ,
       answerCount: paper.setup.answerCount,
@@ -1334,51 +1428,73 @@ export function qpgPaperSections(paper: QpgPaper): QpgPaperSection[] {
   ];
 }
 
-/** Build explicit sections for a question list, grouped by type —
- *  MCQ first (ক-বিভাগ), then CQ (খ-বিভাগ). Each section carries its
- *  own marks per question (MCQ 1, CQ 10), so a Combined paper's total
- *  is MCQ × 1 + CQ × 10. A single-kind list yields one section.
- *  The teacher's setup.sectionHeading is NOT overwritten here — for
- *  single-section papers the paper renders setup.sectionHeading; the
- *  section heading rides inside the first block only for
- *  multi-section papers (see buildPaperDom). */
+/** Question indices in PRINT order: sections in order, each
+ *  section's questions in order, then any question no section
+ *  references (an orphan from a saved/edited paper must still
+ *  print — never silently vanish). Duplicate ids consume
+ *  successive occurrences. Every renderer (paper, OMR, answer
+ *  key, DOCX, text export) numbers questions by this order, so
+ *  the numbers always agree. Pure. */
+export function qpgPaperRenderIndices(paper: QpgPaper): number[] {
+  const queues = new Map<string, number[]>();
+  paper.questions.forEach((q, i) => {
+    const list = queues.get(q.id) ?? [];
+    list.push(i);
+    queues.set(q.id, list);
+  });
+  const used = new Set<number>();
+  const order: number[] = [];
+  for (const section of qpgPaperSections(paper)) {
+    for (const qid of section.questionIds) {
+      const next = (queues.get(qid) ?? []).find((i) => !used.has(i));
+      if (next !== undefined) {
+        used.add(next);
+        order.push(next);
+      }
+    }
+  }
+  paper.questions.forEach((_q, i) => {
+    if (!used.has(i)) order.push(i);
+  });
+  return order;
+}
+
+/** Build explicit sections for a question list, grouped by type
+ *  AND marks (a section carries one marks-per-question, so mixed
+ *  marks split into sibling sections and the total stays exact).
+ *  All seven question types get a section — none is dropped.
+ *  Order: MCQ-like kinds, CQ, short, written. A single-kind list
+ *  yields one section. */
 export function qpgSectionsForQuestions(questions: readonly QpgQuestion[]): QpgPaperSection[] {
-  const sections: QpgPaperSection[] = [];
-  const mcq = qpgMcqQuestions(questions);
-  const cq = qpgCqQuestions(questions);
-  if (mcq.length > 0) {
-    sections.push({
-      id: 'section-mcq',
-      headingBn: 'ক-বিভাগ: বহুনির্বাচনি প্রশ্ন (MCQ)',
-      type: 'mcq',
-      questionIds: mcq.map((q) => q.id),
-      marksPerQuestion: 1,
-    });
-  }
-  if (cq.length > 0) {
-    sections.push({
-      id: 'section-cq',
-      headingBn: 'খ-বিভাগ: সৃজনশীল প্রশ্ন (CQ)',
-      type: 'cq',
-      questionIds: cq.map((q) => q.id),
-      marksPerQuestion: 10,
-    });
-  }
-  const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ'];
-  const extra: Array<{ type: 'short' | 'written'; label: string; marks: number }> = [
-    { type: 'short', label: 'সংক্ষিপ্ত প্রশ্ন', marks: 2 },
-    { type: 'written', label: 'রচনামূলক প্রশ্ন', marks: 5 },
+  const order: Array<{ type: QpgQuestionType; label: string }> = [
+    { type: 'mcq', label: 'বহুনির্বাচনি প্রশ্ন (MCQ)' },
+    { type: 'multi-completion', label: 'বহুপদী প্রশ্ন' },
+    { type: 'situation-set', label: 'অভিন্ন তথ্যভিত্তিক প্রশ্ন' },
+    { type: 'picture-based', label: 'ছবিভিত্তিক প্রশ্ন' },
+    { type: 'cq', label: 'সৃজনশীল প্রশ্ন (CQ)' },
+    { type: 'short', label: 'সংক্ষিপ্ত প্রশ্ন' },
+    { type: 'written', label: 'রচনামূলক প্রশ্ন' },
   ];
-  for (const e of extra) {
-    const qs = questions.filter((q) => q.type === e.type);
-    if (qs.length === 0) continue;
-    sections.push({
-      id: `section-${e.type}`,
-      headingBn: `${letters[sections.length] ?? ''}-বিভাগ: ${e.label}`,
-      type: e.type,
-      questionIds: qs.map((q) => q.id),
-      marksPerQuestion: qs[0].marks ?? e.marks,
-    });
+  const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ', 'ট', 'ঠ'];
+  const sections: QpgPaperSection[] = [];
+  for (const e of order) {
+    const byMarks = new Map<number, QpgQuestion[]>();
+    for (const q of questions) {
+      if (q.type !== e.type) continue;
+      const marks = qpgQuestionMarks(q);
+      const list = byMarks.get(marks) ?? [];
+      list.push(q);
+      byMarks.set(marks, list);
+    }
+    for (const [marks, qs] of byMarks) {
+      sections.push({
+        id: byMarks.size > 1 ? `section-${e.type}-${marks}` : `section-${e.type}`,
+        headingBn: `${letters[sections.length] ?? sections.length + 1}-বিভাগ: ${e.label}`,
+        type: e.type,
+        questionIds: qs.map((q) => q.id),
+        marksPerQuestion: marks,
+      });
+    }
   }
   return sections;
 }
@@ -1391,9 +1507,10 @@ export function qpgMultiSectionTotalMarks(sections: QpgPaperSection[]): number {
   // print but do not add to the full marks.
   return sections.reduce((sum, s) => {
     const given = s.questionIds.length;
-    const answered =
-      s.answerCount && s.answerCount > 0 && s.answerCount < given ? s.answerCount : given;
-    return sum + answered * Math.max(1, s.marksPerQuestion);
+    const rawAnswer = Number.isFinite(s.answerCount) ? Math.floor(s.answerCount as number) : 0;
+    const answered = rawAnswer > 0 && rawAnswer < given ? rawAnswer : given;
+    const marks = Number.isFinite(s.marksPerQuestion) ? Math.max(0, s.marksPerQuestion) : 0;
+    return sum + answered * marks;
   }, 0);
 }
 
@@ -1467,7 +1584,9 @@ export function defaultPaperSetup(args: {
    *  (unchanged MCQ behaviour). */
   totalMarks?: number;
 }): QpgPaperSetup {
-  const today = new Date().toISOString().slice(0, 10);
+  // Local calendar date (UTC would show yesterday in Dhaka mornings).
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   return {
     title: args.title,
     institutionName: '',
@@ -1476,8 +1595,14 @@ export function defaultPaperSetup(args: {
     subject: args.subject,
     classLabel: args.classLabel,
     examDate: today,
-    totalMarks: args.totalMarks ?? args.questionCount * args.marksPerQuestion,
-    timeMinutes: args.timeMinutes,
+    totalMarks: Math.max(
+      0,
+      Number.isFinite(args.totalMarks)
+        ? (args.totalMarks as number)
+        : (Number.isFinite(args.questionCount) ? args.questionCount : 0) *
+            (Number.isFinite(args.marksPerQuestion) ? args.marksPerQuestion : 0),
+    ),
+    timeMinutes: Number.isFinite(args.timeMinutes) ? Math.max(0, args.timeMinutes) : 0,
     instructions:
       'সব প্রশ্নের উত্তর দাও। প্রতিটি সঠিক উত্তরের জন্য নির্ধারিত নম্বর পাবে। ভুল উত্তরের জন্য নম্বর কাটা যেতে পারে (প্রশ্নপত্রে উল্লেখ থাকলে)।',
     sectionHeading: args.sectionHeading,
@@ -1618,8 +1743,10 @@ export function applyQpgTemplate(
   return {
     ...setup,
     title: template.titlePatternBn
-      .replace('{subject}', setup.subject)
-      .replace('{class}', setup.classLabel),
+      .split('{subject}')
+      .join(setup.subject)
+      .split('{class}')
+      .join(setup.classLabel),
     instructions: template.instructionsBn,
     sectionHeading: template.sectionHeading,
   };
@@ -1668,8 +1795,8 @@ export function checkQpgPaperStandard(args: {
 }): QpgStandardCheck {
   const verified = args.verified ?? true;
   const sections: QpgStandardSectionCheck[] = args.sections.map((s) => {
-    const requested = Math.max(0, Math.floor(s.requested));
-    const available = Math.max(0, Math.floor(s.available));
+    const requested = Number.isFinite(s.requested) ? Math.max(0, Math.floor(s.requested)) : 0;
+    const available = Number.isFinite(s.available) ? Math.max(0, Math.floor(s.available)) : 0;
     const shortfall = Math.max(0, requested - available);
     const sufficient = requested > 0 && shortfall === 0;
     return {
@@ -1688,7 +1815,7 @@ export function checkQpgPaperStandard(args: {
   });
   const totalRequested = sections.reduce((a, s) => a + s.requested, 0);
   const totalAvailable = sections.reduce((a, s) => a + s.available, 0);
-  const computedMarks = sections.reduce((a, s) => a + s.requested * s.marksPerQuestion, 0);
+  const computedMarks = sections.reduce((a, s) => a + s.requested * (Number.isFinite(s.marksPerQuestion) ? Math.max(0, s.marksPerQuestion) : 0), 0);
   const marksMatch = computedMarks === args.declaredMarks;
   const passes = sections.length > 0 && sections.every((s) => s.sufficient) && marksMatch;
   const summaryBn = passes
@@ -1805,6 +1932,53 @@ export function reviewQpgPaper(paper: QpgPaper): QpgPaperReview {
       }
     }
   });
+  // Section integrity: a question no section references, or a
+  // section referencing a question that is not in the paper, means
+  // the printed paper and the marks/key can disagree.
+  if (paper.sections && paper.sections.length > 0) {
+    const referenced = new Map<string, number>();
+    for (const section of sections) {
+      for (const qid of section.questionIds) {
+        referenced.set(qid, (referenced.get(qid) ?? 0) + 1);
+        if (!paper.questions.some((q) => q.id === qid)) {
+          warningsBn.push(
+            `“${section.headingBn}” বিভাগে এমন প্রশ্নের উল্লেখ আছে যা পেপারে নেই — ছাপায় আসবে না।`,
+          );
+        }
+      }
+    }
+    paper.questions.forEach((q, i) => {
+      if (!referenced.has(q.id)) {
+        warningsBn.push(`${i + 1} নম্বর প্রশ্নটি কোনো বিভাগে নেই — শেষে ছাপা হবে, বিভাগে যোগ করে নিন।`);
+      }
+    });
+  }
+  paper.questions.forEach((q, i) => {
+    if (!q.questionText.trim()) {
+      warningsBn.push(`${i + 1} নম্বর প্রশ্নের লেখা খালি।`);
+    }
+    if (q.type === 'cq' && (!q.parts || q.parts.length === 0)) {
+      warningsBn.push(`${i + 1} নম্বর সৃজনশীলের ক/খ/গ/ঘ অংশ নেই।`);
+    }
+    if (q.type === 'mcq' && q.options && q.options.length >= 2) {
+      const texts = q.options.map((o) => o.text.trim().toLowerCase());
+      if (new Set(texts).size !== texts.length) {
+        warningsBn.push(`${i + 1} নম্বর MCQ-তে একই অপশন দুইবার আছে।`);
+      }
+      if (texts.some((t) => !t)) {
+        warningsBn.push(`${i + 1} নম্বর MCQ-র একটি অপশন খালি।`);
+      }
+    }
+  });
+  if (!Number.isFinite(declaredMarks) || declaredMarks <= 0) {
+    warningsBn.push('পূর্ণমান ঠিকমতো দেওয়া নেই।');
+  }
+  if (!Number.isFinite(paper.setup.timeMinutes) || paper.setup.timeMinutes <= 0) {
+    warningsBn.push('সময় ঠিকমতো দেওয়া নেই।');
+  }
+  if (paper.setup.examDate && Number.isNaN(Date.parse(paper.setup.examDate))) {
+    warningsBn.push('পরীক্ষার তারিখ ঠিক ফরম্যাটে নেই।');
+  }
   const suggestedMinutes = qpgQuestionsTimeMinutes(paper.questions);
   const timeMinutes = paper.setup.timeMinutes;
   if (paper.questions.length > 0 && timeMinutes > 0 && suggestedMinutes > 0) {

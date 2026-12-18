@@ -99,7 +99,7 @@ describe('Word (.docx) export (Pro)', () => {
     expect(xml).toContain('Answer Key');
   });
 
-  it('renders a CQ-only paper as stimulus + 4 parts with marks, and no Answer Key (CQ has no key)', async () => {
+  it('renders a CQ-only paper as stimulus + 4 parts with marks, Answer Key carries part hints', async () => {
     const cq = QPG_VERIFIED_POOL.filter((q) => q.type === 'cq').slice(0, 2);
     const xml = await documentXmlFor(cq, true);
     // Stimulus + the read-the-stimulus instruction + each part with its mark.
@@ -108,13 +108,16 @@ describe('Word (.docx) export (Pro)', () => {
     expect(xml).toContain(cq[0].parts![0].question);
     expect(xml).toContain('(1 নম্বর)');
     expect(xml).toContain('(4 নম্বর)');
-    expect(xml).not.toContain('Answer Key');
+    // Teacher sheet: CQ part outlines ride the Answer Key (as in PDF).
+    expect(xml).toContain('Answer Key');
+    expect(xml).toContain(cq[0].parts![0].answerOutline);
   });
 
-  it('renders a Combined paper (MCQ + CQ) and its Answer Key lists only the MCQ numbers (paper numbering preserved)', async () => {
+  it('renders a Combined paper (MCQ + CQ) and its Answer Key uses printed section numbering', async () => {
     const mcq = QPG_VERIFIED_POOL.filter((q) => q.type === 'mcq').slice(0, 2);
     const cq = QPG_VERIFIED_POOL.filter((q) => q.type === 'cq').slice(0, 1);
-    // Paper order: MCQ, CQ, MCQ — so the key must list 1 and 3, never 2.
+    // Flat order MCQ, CQ, MCQ prints sectioned as MCQ, MCQ, CQ —
+    // so the key lists 1 and 2, matching the printed numbers.
     const questions = [mcq[0], cq[0], mcq[1]];
     const xml = await documentXmlFor(questions, true);
     expect(xml).toContain(mcq[0].questionText);
@@ -123,8 +126,7 @@ describe('Word (.docx) export (Pro)', () => {
     const keyTail = xml.split('Answer Key')[1];
     expect(keyTail).toBeDefined();
     expect(keyTail).toContain(`1. ${mcq[0].correctLetter}`);
-    expect(keyTail).toContain(`3. ${mcq[1].correctLetter}`);
-    expect(keyTail).not.toContain('2. ');
+    expect(keyTail).toContain(`2. ${mcq[1].correctLetter}`);
   });
 
   it('throws unless Pro is unlocked (MVP: Pro locked)', async () => {

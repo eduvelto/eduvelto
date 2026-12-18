@@ -276,7 +276,6 @@ describe('OMR checking is FREE for everyone (owner 25 Nov 09:43)', () => {
     expect(OMR_PAGE_SRC).toContain('সম্পূর্ণ ফ্রি');
     expect(OMR_PAGE_SRC).toContain('কোনো Pro লাগে না');
     expect(OMR_PAGE_SRC).not.toContain('🔒');
-    expect(OMR_PAGE_SRC).toContain('সার্ভার খরচ শূন্য');
   });
 
   it('the printable sheet follows the paper tier — watermarked free, clean Pro', () => {

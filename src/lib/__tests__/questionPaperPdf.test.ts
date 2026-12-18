@@ -43,7 +43,9 @@ describe('QPG PDF image format (JPEG 0.92)', () => {
       expect(img.format).toBe('JPEG');
       expect(img.imageData.startsWith('data:image/jpeg;q=0.92;')).toBe(true);
       expect(img.w).toBe(210);
-      expect(img.h).toBeCloseTo(210 * (1123 / 794), 5);
+      // Capped at A4 height (297mm) — never clipped past the page.
+      expect(img.h).toBeLessThanOrEqual(297);
+      expect(img.h).toBeCloseTo(Math.min(297, 210 * (1123 / 794)), 5);
     }
   });
 });
