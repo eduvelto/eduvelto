@@ -28,7 +28,7 @@ function errorMessage(error: CronFieldError, t: (v: { bn: string; en: string }) 
     case 'wrong-field-count':
       return t({ bn: '৫টি ঘর (বা সেকেন্ডসহ ৬টি) দিতে হয় — মিনিট ঘণ্টা তারিখ মাস সপ্তাহের দিন।', en: 'Give 5 fields (or 6 with seconds) — minute hour day-of-month month day-of-week.' });
     case 'unknown-shortcut':
-      return t({ bn: 'এই @-শর্টকাটটি চেনা যায়নি — @hourly, @daily, @weekly, @monthly বা @yearly ব্যবহার করুন।', en: 'Unknown @ shortcut — use @hourly, @daily, @weekly, @monthly or @yearly.' });
+      return t({ bn: 'এই @-শর্টকাটটি চেনা যায়নি — @hourly, @daily, @midnight, @weekly, @monthly, @yearly বা @annually ব্যবহার করুন।', en: 'Unknown @ shortcut — use @hourly, @daily, @midnight, @weekly, @monthly, @yearly or @annually.' });
     case 'empty-field':
       return t({ bn: `${field} ঘরটি খালি।`, en: `The ${field} field is empty.` });
     case 'out-of-range':
@@ -38,7 +38,7 @@ function errorMessage(error: CronFieldError, t: (v: { bn: string; en: string }) 
     case 'invalid-step':
       return t({ bn: `${field} ঘরে ধাপ (/) ১ বা তার বেশি হতে হবে।`, en: `The step (/) in the ${field} field must be 1 or more.` });
     case 'bad-range':
-      return t({ bn: `${field} ঘরে রেঞ্জ উল্টো — শুরুর মান শেষের মানের চেয়ে ছোট হতে হবে।`, en: `The range in the ${field} field is reversed — the start must be smaller than the end.` });
+      return t({ bn: `${field} ঘরে রেঞ্জ উল্টো — শুরুর মান শেষের মানের চেয়ে বড় হতে পারে না।`, en: `The range in the ${field} field is reversed — the start must not be larger than the end.` });
     case 'unknown-name':
       return t({ bn: `${field} ঘরে অচেনা নাম — মাসে JAN–DEC, সপ্তাহের দিনে SUN–SAT ব্যবহার করুন।`, en: `Unknown name in the ${field} field — use JAN–DEC for months and SUN–SAT for weekdays.` });
     default:
@@ -46,11 +46,14 @@ function errorMessage(error: CronFieldError, t: (v: { bn: string; en: string }) 
   }
 }
 
-function formatRun(date: Date): string {
+function formatRun(date: Date, withSeconds: boolean): string {
   const pad = (n: number): string => String(n).padStart(2, '0');
   const weekday = date.toLocaleDateString('en-US', { weekday: 'long' });
   const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  return `${weekday}, ${day} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  const time = withSeconds
+    ? `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+    : `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return `${weekday}, ${day} ${time}`;
 }
 
 export function CronExpressionExplainerTool() {
@@ -128,11 +131,18 @@ export function CronExpressionExplainerTool() {
               </p>
               <ol style={{ margin: '0 0 6px', paddingLeft: 20, fontSize: 15, lineHeight: 1.7 }}>
                 {runs.map((run, i) => (
-                  <li key={i}>{formatRun(run)}</li>
+                  <li key={i}>{formatRun(run, parsed.hasSeconds)}</li>
                 ))}
               </ol>
             </>
-          ) : null}
+          ) : (
+            <p style={noteStyle}>
+              {t({
+                bn: 'আগামী প্রায় এক বছরে এই সময়সূচির কোনো চলার সময় নেই — যেমন ৩০ ফেব্রুয়ারি কখনোই আসে না। তারিখ ও মাস মিলিয়ে দেখুন।',
+                en: 'This schedule has no run time in the next year or so — for example, 30 February never occurs. Check the day and month together.',
+              })}
+            </p>
+          )}
           <p style={noteStyle}>
             {t({
               bn: 'তারিখ ও সপ্তাহের দিন দুটোই দেওয়া থাকলে যেকোনো একটা মিললেই চলে (ক্রনের নিয়ম)। পরের সময়গুলো আপনার ডিভাইসের ঘড়ি অনুযায়ী বের করা হয়।',

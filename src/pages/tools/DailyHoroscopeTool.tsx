@@ -11,6 +11,7 @@ import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolSection, noteStyle, resultStyle, errorStyle, inputStyle, labelStyle } from './eduToolUi';
 import { ZODIAC_SIGNS, getDailyReading, localDateIso, signForDate, isValidMonthDay } from '../../lib/tools/horoscope';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 export function DailyHoroscopeTool() {
   const { t, lang } = useLanguage();
@@ -31,9 +32,9 @@ export function DailyHoroscopeTool() {
   const reading = useMemo(() => getDailyReading(sign.id, todayIso), [sign.id, todayIso]);
 
   function findByBirthday() {
-    const m = Number(birthMonth);
-    const d = Number(birthDay);
-    if (!m || !d || !isValidMonthDay(m, d)) {
+    const m = parseLocalizedNumber(birthMonth);
+    const d = parseLocalizedNumber(birthDay);
+    if (m === null || d === null || !isValidMonthDay(m, d)) {
       setBirthError(t({ bn: 'সঠিক তারিখ বেছে নিন — যেমন ফেব্রুয়ারিতে ৩০ দিন হয় না।', en: 'Pick a real date — February has no 30th, for example.' }));
       return;
     }
@@ -112,7 +113,7 @@ export function DailyHoroscopeTool() {
           </div>
           <div style={{ flex: '1 1 120px' }}>
             <label htmlFor="hs-day" style={labelStyle}>{t({ bn: 'দিন', en: 'Day' })}</label>
-            <input id="hs-day" type="number" min={1} max={31} style={inputStyle} value={birthDay}
+            <input id="hs-day" type="text" inputMode="numeric" style={inputStyle} value={birthDay}
               placeholder="1–31" onChange={(e) => setBirthDay(e.target.value)} />
           </div>
           <div style={{ alignSelf: 'flex-end' }}>

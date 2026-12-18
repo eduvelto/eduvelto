@@ -9,7 +9,7 @@ import {
   inputStyle, labelStyle, noteStyle, resultStyle,
 } from './eduToolUi';
 
-const BUTTONS = ['7', '8', '9', '/', '(', '4', '5', '6', '*', ')', '1', '2', '3', '-', '^', '0', '.', '%', '+', 'pi', 'sin(', 'cos(', 'tan(', 'sqrt(', 'log(', 'ln('];
+const BUTTONS = ['7', '8', '9', '/', '(', '4', '5', '6', '*', ')', '1', '2', '3', '-', '^', '0', '.', '%', '+', 'pi', 'sin(', 'cos(', 'tan(', 'sqrt(', 'log(', 'ln(', 'asin(', 'acos(', 'atan(', 'abs(', 'e'];
 
 export function ScientificCalculatorTool() {
   const { t } = useLanguage();
@@ -63,7 +63,7 @@ export function ScientificCalculatorTool() {
       ) : error ? (
         <p style={errorStyle} role="alert">{error}</p>
       ) : null}
-      <p style={noteStyle}>{t({ bn: 'sin, cos, tan, asin, acos, atan, log, ln, sqrt, abs, pi ও e ব্যবহার করা যায়।', en: 'sin, cos, tan, asin, acos, atan, log, ln, sqrt, abs, pi and e are supported.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'sin, cos, tan, asin, acos, atan, log, ln, sqrt, abs, pi ও e ব্যবহার করা যায়। শেষে % দিলে শতাংশ (৫০% = ০.৫); দুই সংখ্যার মাঝে % মানে ভাগশেষ (10%3 = 1)।', en: 'sin, cos, tan, asin, acos, atan, log, ln, sqrt, abs, pi and e are supported. A trailing % means percent (50% = 0.5); % between two numbers means remainder (10%3 = 1).' })}</p>
     </ToolSection>
   );
 }

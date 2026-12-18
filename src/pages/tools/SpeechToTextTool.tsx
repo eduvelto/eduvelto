@@ -150,7 +150,7 @@ export function SpeechToTextTool() {
         <CopyButton text={transcript} />
         <ClearButton onClear={() => { setTranscript(''); setInterim(''); }} disabled={transcript === ''} />
       </ButtonRow>
-      <p style={noteStyle}>{t({ bn: 'তবে Chrome-এ রূপান্তরের জন্য ব্রাউজার নিজে অনলাইন সেবা ব্যবহার করতে পারে।', en: 'Listening and converting to text happen in the browser — no audio file is uploaded. In Chrome, though, the browser itself may use an online service for the conversion.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'তবে Chrome-এ রূপান্তরের জন্য ব্রাউজার নিজে অনলাইন সেবা ব্যবহার করতে পারে।', en: 'In Chrome, the browser itself may use an online service for the conversion.' })}</p>
     </section>
   );
 }

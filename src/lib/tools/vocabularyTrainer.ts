@@ -41,7 +41,7 @@ export const VOCAB_DECK: readonly VocabCard[] = [
   { word: 'Neat', meaningBn: 'পরিপাটি', meaningEn: 'tidy', exampleEn: 'Keep your notebook neat.' },
   { word: 'Polite', meaningBn: 'ভদ্র', meaningEn: 'well-mannered', exampleEn: 'Be polite to your teachers.' },
   { word: 'Quiet', meaningBn: 'নীরব', meaningEn: 'silent', exampleEn: 'The library is quiet.' },
-  { word: 'Rapid', meaningBn: 'দ্রুত', meaningEn: 'very fast', exampleEn: 'The river flows rapid in monsoon.' },
+  { word: 'Rapid', meaningBn: 'দ্রুত', meaningEn: 'very fast', exampleEn: 'The river flows rapidly in the monsoon.' },
   { word: 'Simple', meaningBn: 'সহজ', meaningEn: 'easy', exampleEn: 'This is a simple question.' },
   { word: 'Timid', meaningBn: 'ভীরু', meaningEn: 'shy; fearful', exampleEn: 'The timid deer ran away.' },
   { word: 'Unique', meaningBn: 'অনন্য', meaningEn: 'one of a kind', exampleEn: 'Every person is unique.' },

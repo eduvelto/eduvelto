@@ -16,6 +16,7 @@ import {
   type PassportPages,
   type PassportValidityYears,
 } from '../../lib/tools/passportFee';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 function fmtBdt(value: number): string {
   return `৳${value.toLocaleString('en-US')}`;
@@ -30,17 +31,21 @@ export function EPassportFeeCalculatorTool() {
   const [age, setAge] = useState('25');
 
   const outcome = useMemo(() => {
+    // Blank is not 0 and Bangla digits (২৫) are accepted: parse with
+    // the shared localised parser and name the actual problem.
+    const ageNum = parseLocalizedNumber(age);
+    if (ageNum === null || ageNum < 0) return { kind: 'error' as const, code: 'age' as const };
+    const applicantsNum = parseLocalizedNumber(applicants);
+    if (applicantsNum === null || !Number.isInteger(applicantsNum) || applicantsNum < 1) {
+      return { kind: 'error' as const, code: 'applicants' as const };
+    }
+    if (validity === 10 && ageNum < 18) return { kind: 'error' as const, code: 'tenYear' as const };
     try {
-      const feePerPerson = lookupPassportFee({
-        pages,
-        validityYears: validity,
-        delivery,
-        ageYears: age.trim() === '' ? undefined : Number(age),
-      });
-      const total = totalPassportFee(feePerPerson, Number(applicants));
-      return { kind: 'ok' as const, feePerPerson, total };
-    } catch (err) {
-      return { kind: 'error' as const, message: err instanceof Error ? err.message : 'error' };
+      const feePerPerson = lookupPassportFee({ pages, validityYears: validity, delivery, ageYears: ageNum });
+      const total = totalPassportFee(feePerPerson, applicantsNum);
+      return { kind: 'ok' as const, feePerPerson, total, applicantsNum };
+    } catch {
+      return { kind: 'error' as const, code: 'applicants' as const };
     }
   }, [pages, validity, delivery, applicants, age]);
 
@@ -96,14 +101,14 @@ export function EPassportFeeCalculatorTool() {
           <label style={labelStyle} htmlFor="passport-age">
             {t({ bn: 'আবেদনকারীর বয়স (বছর)', en: 'Applicant\u2019s age (years)' })}
           </label>
-          <input id="passport-age" style={inputStyle} type="number" min="0" step="1" value={age}
+          <input id="passport-age" style={inputStyle} type="text" inputMode="numeric" value={age}
             onChange={(e) => setAge(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="passport-applicants">
             {t({ bn: 'আবেদনকারীর সংখ্যা', en: 'Number of applicants' })}
           </label>
-          <input id="passport-applicants" style={inputStyle} type="number" min="1" step="1" value={applicants}
+          <input id="passport-applicants" style={inputStyle} type="text" inputMode="numeric" value={applicants}
             onChange={(e) => setApplicants(e.target.value)} />
         </div>
       </div>
@@ -115,10 +120,11 @@ export function EPassportFeeCalculatorTool() {
       <div style={resultStyle} role="status">
         {outcome.kind === 'error' ? (
           <p style={{ ...errorStyle, margin: 0 }}>
-            {t({
-              bn: 'হিসাব করা যায়নি — ১০ বছরের মেয়াদ শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য; আর আবেদনকারীর সংখ্যা ১ বা তার বেশি হতে হবে।',
-              en: 'Could not calculate — 10-year validity is only for applicants aged 18 and above, and the number of applicants must be 1 or more.',
-            })}
+            {outcome.code === 'age'
+              ? t({ bn: 'আবেদনকারীর বয়স লিখুন (বছরে)।', en: 'Enter the applicant’s age in years.' })
+              : outcome.code === 'tenYear'
+                ? t({ bn: '১০ বছরের মেয়াদ শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য — ৫ বছরের মেয়াদ বেছে নিন।', en: '10-year validity is only for applicants aged 18 and above — choose 5 years.' })
+                : t({ bn: 'আবেদনকারীর সংখ্যা ১ বা তার বেশি পূর্ণ সংখ্যা হতে হবে।', en: 'The number of applicants must be a whole number of 1 or more.' })}
           </p>
         ) : (
           <>
@@ -130,7 +136,7 @@ export function EPassportFeeCalculatorTool() {
             </p>
             <Tiles items={[
               { label: t({ bn: 'মোট ফি', en: 'Total fee' }), value: fmtBdt(outcome.total) },
-              { label: t({ bn: 'আবেদনকারী', en: 'Applicants' }), value: applicants },
+              { label: t({ bn: 'আবেদনকারী', en: 'Applicants' }), value: String(outcome.applicantsNum) },
               { label: t({ bn: 'ডেলিভারি সময়', en: 'Delivery time' }), value: t(PASSPORT_DELIVERY_TIMES[delivery]) },
               { label: t({ bn: 'পাতা / মেয়াদ', en: 'Pages / validity' }), value: t({ bn: `${pages} পাতা / ${validity} বছর`, en: `${pages} pages / ${validity} years` }) },
             ]} />
@@ -142,7 +148,7 @@ export function EPassportFeeCalculatorTool() {
             </p>
             <div style={{ marginTop: 12 }}>
               <CopyBtn
-                text={`E-passport fee: ${fmtBdt(outcome.feePerPerson)} per person (${pages} pages, ${validity} years, ${PASSPORT_DELIVERY_LABELS[delivery].en}), total ${fmtBdt(outcome.total)} for ${applicants} applicant(s). Delivery: ${PASSPORT_DELIVERY_TIMES[delivery].en}. In-country fees only.`}
+                text={`E-passport fee: ${fmtBdt(outcome.feePerPerson)} per person (${pages} pages, ${validity} years, ${PASSPORT_DELIVERY_LABELS[delivery].en}), total ${fmtBdt(outcome.total)} for ${outcome.applicantsNum} applicant(s). Delivery: ${PASSPORT_DELIVERY_TIMES[delivery].en}. In-country fees only.`}
                 labelBn="ফল কপি করুন" labelEn="Copy result" />
             </div>
           </>

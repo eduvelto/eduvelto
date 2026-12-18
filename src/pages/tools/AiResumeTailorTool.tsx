@@ -12,7 +12,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { getProviderStatus } from '../../lib/aiProviders';
-import { aiFailureText, resumePrompt, splitResumeOutput } from '../../lib/tools/aiTools';
+import { RESUME_DETAILS_MAX_CHARS, RESUME_JD_MAX_CHARS, aiFailureText, resumePrompt, splitResumeOutput } from '../../lib/tools/aiTools';
 import { aiQuotaRemaining, askAiQuestion } from '../../lib/aiQuota';
 import {
   ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton,
@@ -25,7 +25,7 @@ const errorStyle: React.CSSProperties = { color: '#b3261e', fontSize: 14, margin
 const EXAMPLE_JD_EN =
   'Customer Service Executive — Eduvelto, Dhaka (remote). Reply to customer messages in Bangla and English, keep records in Google Sheets, and work 6 days a week. Needs: good Bangla and English writing, basic computer skills, polite communication.';
 const EXAMPLE_DETAILS_EN =
-  'Ali, Cox’s Bazar. HSC 2022 (Science), Honours 3rd year English. English teacher at a madrasa since 2023, private tuition. Runs a Facebook page with 50k followers; writes Bangla and English posts daily; basic MS Word, Excel and Canva.';
+  'Rahim, Dhaka. HSC 2021, BBA running. Worked two years at a local shop answering customer calls and messages in Bangla and English; keeps sales records in Google Sheets; basic MS Word, Excel and Canva.';
 
 export function AiResumeTailorTool() {
   const { t, lang } = useLanguage();
@@ -55,7 +55,7 @@ export function AiResumeTailorTool() {
     setBullets('');
     setCoverLetter('');
     setCachedResult(false);
-    const { result, cached } = await askAiQuestion(resumePrompt(jd, det), aiLang);
+    const { result, cached } = await askAiQuestion(resumePrompt(jd, det, aiLang), aiLang);
     setBusy(false);
     setRemaining(aiQuotaRemaining());
     if (result.kind !== 'ai') {
@@ -64,6 +64,14 @@ export function AiResumeTailorTool() {
       return;
     }
     const split = splitResumeOutput(result.text);
+    if (split.bullets === '' && split.coverLetter === '') {
+      // An empty AI reply must not look like a silent success.
+      setError(t({
+        bn: 'AI খালি উত্তর দিয়েছে — আবার চেষ্টা করুন।',
+        en: 'The AI returned an empty answer — please try again.',
+      }));
+      return;
+    }
     setBullets(split.bullets);
     setCoverLetter(split.coverLetter);
     setCachedResult(cached);
@@ -75,6 +83,8 @@ export function AiResumeTailorTool() {
     setBullets('');
     setCoverLetter('');
     setError(null);
+    setQuotaHit(false);
+    setCachedResult(false);
   }
 
   return (
@@ -135,9 +145,25 @@ export function AiResumeTailorTool() {
             : t({ bn: 'রিজিউমে ও কভার লেটার বানান', en: 'Tailor resume & cover letter' })}
         </button>
         <ExampleButton onLoad={loadExample} />
-        <ClearButton onClear={() => { setJobDescription(''); setDetails(''); setBullets(''); setCoverLetter(''); setError(null); }} disabled={jobDescription === '' && details === '' && bullets === '' && coverLetter === ''} />
+        <ClearButton onClear={() => { setJobDescription(''); setDetails(''); setBullets(''); setCoverLetter(''); setError(null); setQuotaHit(false); setCachedResult(false); }} disabled={jobDescription === '' && details === '' && bullets === '' && coverLetter === ''} />
       </ButtonRow>
+      {jobDescription.trim().length > RESUME_JD_MAX_CHARS || details.trim().length > RESUME_DETAILS_MAX_CHARS ? (
+        <p style={noteStyle}>
+          {t({
+            bn: 'লেখা বেশি লম্বা — পাঠানোর সময় প্রথম অংশটুকুই যাবে, যাতে বিজ্ঞাপন ও আপনার তথ্য দুটোই পৌঁছায়। সবচেয়ে জরুরি তথ্য আগে রাখুন।',
+            en: 'Your text is long — only the first part of each box will be sent, so both the advertisement and your details reach the AI. Put the most important information first.',
+          })}
+        </p>
+      ) : null}
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
+      {(bullets === '') !== (coverLetter === '') && (bullets !== '' || coverLetter !== '') ? (
+        <p style={noteStyle}>
+          {t({
+            bn: 'AI একটি অংশই দিয়েছে — অন্য অংশটি আসেনি। আবার চেষ্টা করলে দুটোই আসতে পারে।',
+            en: 'The AI returned only one section — the other did not come through. Trying again may return both.',
+          })}
+        </p>
+      ) : null}
       {bullets ? (
         <div style={{ marginTop: 16 }}>
           <label style={labelStyle} htmlFor="ai-resume-bullets">{t({ bn: 'সিভির পয়েন্ট (বিজ্ঞাপন অনুযায়ী)', en: 'Resume bullet points (tailored to the ad)' })}</label>

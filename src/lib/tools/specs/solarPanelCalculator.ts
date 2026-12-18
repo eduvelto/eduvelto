@@ -50,6 +50,7 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
       kind: 'number',
       label: { bn: 'দৈনিক বিদ্যুৎ চাহিদা (kWh)', en: 'Daily energy need (kWh)' },
       min: 0,
+      max: 100000,
       step: 0.1,
       defaultValue: 10,
       hint: { bn: 'মাসিক ইউনিট ÷ ৩০।', en: 'Monthly units ÷ 30.' },
@@ -59,6 +60,7 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
       kind: 'number',
       label: { bn: 'পিক সূর্য-ঘণ্টা (প্রতিদিন)', en: 'Peak sun hours (per day)' },
       min: 0,
+      max: 24,
       step: 0.1,
       defaultValue: 4.5,
     },
@@ -67,6 +69,7 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
       kind: 'number',
       label: { bn: 'একটি প্যানেলের ওয়াট', en: 'Watts per panel' },
       min: 0,
+      max: 2000,
       step: 10,
       defaultValue: 400,
     },
@@ -76,14 +79,17 @@ export const solarPanelCalculatorSpec: GeneratedToolSpec = {
     const dailyKwh = num(inputs.dailyKwh);
     const sunHours = num(inputs.sunHours);
     const panelWatts = num(inputs.panelWatts);
+    // Declared field bounds enforced here too: 1e308 kWh/day is not
+    // a real load and used to return an absurd panel count (fix5).
     if (
-      ![dailyKwh, sunHours, panelWatts].every((v) => Number.isFinite(v) && v > 0) || sunHours > 24
+      ![dailyKwh, sunHours, panelWatts].every((v) => Number.isFinite(v) && v > 0) ||
+      dailyKwh > 100000 || sunHours > 24 || panelWatts > 2000
     ) {
       return {
         ok: false,
         error: {
-          bn: 'চাহিদা, সূর্য-ঘণ্টা ও প্যানেলের ওয়াট ঠিকভাবে বসান।',
-          en: 'Enter the energy need, sun hours and panel watts correctly.',
+          bn: 'চাহিদা সর্বোচ্চ ১,০০,০০০ kWh, সূর্য-ঘণ্টা সর্বোচ্চ ২৪ ও প্যানেল সর্বোচ্চ ২,০০০ ওয়াট হতে হবে।',
+          en: 'The need must be at most 100,000 kWh a day, sun hours at most 24, and one panel at most 2,000 watts.',
         },
       };
     }

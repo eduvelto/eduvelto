@@ -14,10 +14,17 @@ export interface CornerRadii {
   bottomLeft: number;
 }
 
-/** Format a radius number without trailing zeros. */
+/** Format a radius number without trailing zeros. Tiny values keep
+ *  enough digits instead of collapsing to a fake 0, and huge values
+ *  never come out in exponent form (invalid in CSS lengths). */
 export function formatRadius(n: number): string {
-  if (!Number.isFinite(n)) throw new Error('কোণার মান সঠিক সংখ্যা হতে হবে।');
-  return Number(n.toFixed(2)).toString();
+  if (typeof n !== 'number' || !Number.isFinite(n)) {
+    throw new Error('কোণার মান সঠিক সংখ্যা হতে হবে।');
+  }
+  if (Math.abs(n) >= 1e15) throw new Error('কোণার মান অনেক বড়।');
+  const rounded = Number(n.toFixed(6));
+  if (n !== 0 && rounded === 0) return n.toPrecision(2);
+  return String(rounded);
 }
 
 /**
@@ -27,11 +34,22 @@ export function formatRadius(n: number): string {
  * otherwise four. The unit is appended to each value.
  */
 export function buildBorderRadius(corners: CornerRadii, unit: RadiusUnit): string {
-  const tl = Math.max(0, corners.topLeft);
-  const tr = Math.max(0, corners.topRight);
-  const br = Math.max(0, corners.bottomRight);
-  const bl = Math.max(0, corners.bottomLeft);
-  const v = (n: number): string => formatRadius(n) + unit;
+  if (unit !== 'px' && unit !== '%' && unit !== 'rem') {
+    throw new Error('একক px, % বা rem হতে হবে।');
+  }
+  const clamp = (n: number): number => {
+    if (typeof n !== 'number' || !Number.isFinite(n)) {
+      throw new Error('কোণার মান সঠিক সংখ্যা হতে হবে।');
+    }
+    return Math.max(0, n);
+  };
+  // Collapse on the FORMATTED values: 10.0000001 and 10 write the
+  // same CSS, so they should collapse like equal corners.
+  const tl = formatRadius(clamp(corners.topLeft));
+  const tr = formatRadius(clamp(corners.topRight));
+  const br = formatRadius(clamp(corners.bottomRight));
+  const bl = formatRadius(clamp(corners.bottomLeft));
+  const v = (s: string): string => s + unit;
   if (tl === tr && tr === br && br === bl) return v(tl);
   if (tl === br && tr === bl) return `${v(tl)} ${v(tr)}`;
   if (tr === bl) return `${v(tl)} ${v(tr)} ${v(br)}`;

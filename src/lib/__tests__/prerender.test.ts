@@ -48,6 +48,7 @@ import {
   parseFirestoreRestDoc,
   rewriteInternalHrefs,
   safeJsonForInlineScript,
+  stripSuspenseDiagnosticTemplates,
 } from '../../../scripts/prerender.mjs';
 import { CLASS_LEVELS, booksForClass, classFilterFromParam, matchesClassFilter, subjectsForClass } from '../classLevels';
 import { PRACTICE_GROUPS } from '../practiceGroupSeo';
@@ -1255,5 +1256,24 @@ describe('NCTB textbook payload + summary (Dec 2026)', () => {
     expect(matchesClassFilter({ educationType: 'Class 8', classLevel: 'Class 6' }, 'Class 6')).toBe(true);
     expect(classFilterFromParam('level:class-6-8')).toBe('level:class-6-8');
     expect(classFilterFromParam('Class 6')).toBe('Class 6');
+  });
+});
+
+describe('stripSuspenseDiagnosticTemplates (18 Dec 2026)', () => {
+  it('removes the React Suspense diagnostic template, keeps the fallback', () => {
+    const html =
+      '<div><template data-msg="The server did not finish this Suspense boundary: ' +
+      'The content was replaced with the fallback content" ' +
+      'data-stck="Error: file:///opt/buildhome/repo/dist-ssr/assets/ToolsDetailPage-x.js"></template>' +
+      '<p>লোড হচ্ছে…</p></div>';
+    const out = stripSuspenseDiagnosticTemplates(html);
+    expect(out).not.toContain('data-stck');
+    expect(out).not.toContain('did not finish this Suspense');
+    expect(out).toContain('লোড হচ্ছে…');
+  });
+
+  it('leaves ordinary templates and markup untouched', () => {
+    const html = '<template id="x"><p>hi</p></template><h1>Title</h1>';
+    expect(stripSuspenseDiagnosticTemplates(html)).toBe(html);
   });
 });

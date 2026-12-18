@@ -169,12 +169,13 @@ describe('depth18C decibel', () => {
     const pow = decibelCalculatorSpec.compute({ mode: 'power', value1: 10, value2: 1 });
     expect(pow.ok && pow.headline).toBe('10 dB');
   });
-  it('extreme ratios compute via log difference, not overflow error', () => {
-    const big = decibelCalculatorSpec.compute({ mode: 'power', value1: 1e308, value2: 1e-308 });
-    expect(big.ok && big.headline).toBe('6,160 dB');
-    if (big.ok) expect(big.tiles[0].value).toBe('10^616×');
-    const small = decibelCalculatorSpec.compute({ mode: 'power', value1: 1e-308, value2: 1e308 });
-    expect(small.ok && small.headline).toBe('-6,160 dB');
+  it('overflowing/underflowing ratios are rejected, not shown as 10^616', () => {
+    // Phase2 fix5 (18 Dec 2026): 1e308 vs 1e-308 is not a real
+    // power pair; auditLongtailA expects rejection.
+    expect(decibelCalculatorSpec.compute({ mode: 'power', value1: 1e308, value2: 1e-308 }).ok).toBe(false);
+    expect(decibelCalculatorSpec.compute({ mode: 'power', value1: 1e-308, value2: 1e308 }).ok).toBe(false);
+    const big = decibelCalculatorSpec.compute({ mode: 'power', value1: 1e150, value2: 1e-150 });
+    expect(big.ok && big.headline).toBe('3,000 dB');
   });
   it('tiny non-zero dB does not headline as 0 dB; ratio tile keeps precision', () => {
     const r = decibelCalculatorSpec.compute({ mode: 'power', value1: 10001, value2: 10000 });

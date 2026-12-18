@@ -8,7 +8,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { HADITHS } from '../../lib/tools/hadiths';
-import { dayOfYear } from '../../lib/tools/quranVerses';
+import { hadithIndexForDate } from '../../lib/tools/hadiths';
 import {
   cardStyle, resultStyle, headlineLabelStyle, noteStyle, buttonRowStyle,
   tileGridStyle, ToolHero, CopyButton, Tile,
@@ -16,7 +16,7 @@ import {
 
 export function DailyHadithTool() {
   const { t, lang } = useLanguage();
-  const todayIndex = useMemo(() => (dayOfYear(new Date()) - 1 + 7) % HADITHS.length, []);
+  const todayIndex = useMemo(() => hadithIndexForDate(new Date()), []);
   const [index, setIndex] = useState(todayIndex);
   const hadith = HADITHS[index];
 
@@ -33,7 +33,10 @@ export function DailyHadithTool() {
       />
       <div style={resultStyle} role="status">
         <p style={headlineLabelStyle}>
-          {t({ bn: 'আজকের হাদিস', en: "Today's hadith" })} — {t({ bn: `বিষয়: ${hadith.topicBn}`, en: `Topic: ${hadith.topicEn}` })}
+          {index === todayIndex
+            ? t({ bn: 'আজকের হাদিস', en: "Today's hadith" })
+            : t({ bn: 'হাদিস', en: 'Hadith' })}{' '}
+          — {t({ bn: `বিষয়: ${hadith.topicBn}`, en: `Topic: ${hadith.topicEn}` })}
         </p>
         <p style={{ fontSize: 18, lineHeight: 1.9, color: 'var(--heading)', margin: '12px 0' }}>
           {lang === 'bn' ? hadith.textBn : hadith.textEn}
@@ -49,7 +52,7 @@ export function DailyHadithTool() {
         </p>
         <div style={buttonRowStyle}>
           <CopyButton
-            text={`${hadith.textEn} (${hadith.source})`}
+            text={`${lang === 'bn' ? hadith.textBn : hadith.textEn} (${hadith.source})`}
             labelBn="হাদিস কপি করুন"
             labelEn="Copy hadith"
           />

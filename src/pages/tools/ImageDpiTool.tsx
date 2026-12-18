@@ -13,6 +13,7 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   DPI_PRESETS, validateDpi, detectDpiFileKind, isSupportedDpiFile, readDpi, setDpi, dpiFileName,
+  readPixelSize, printSizeAtDpi, verifyDpiWritten,
 } from '../../lib/tools/imageDpi';
 import { downloadBlob, formatBytes } from '../../lib/tools/imageCanvas';
 import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigits';
@@ -35,6 +36,9 @@ export function ImageDpiTool() {
   const [resultDpi, setResultDpi] = useState<number | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
   const [outputName, setOutputName] = useState('');
+  const [pixelSize, setPixelSize] = useState<{ width: number; height: number } | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
   const readTokenRef = useRef(0);
   const num = (n: number) => (lang === 'bn' ? toBanglaDigits(n) : String(n));
 
@@ -52,6 +56,10 @@ export function ImageDpiTool() {
     setCurrentKnown(false);
     setCurrentDpi(null);
     setBytes(null);
+    setPixelSize(null);
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    previewUrlRef.current = null;
+    setPreviewUrl(null);
     setError(null);
     if (!next) {
       setFile(null);
@@ -68,6 +76,9 @@ export function ImageDpiTool() {
       return;
     }
     setFile(next);
+    const url = URL.createObjectURL(next);
+    previewUrlRef.current = url;
+    setPreviewUrl(url);
     const reader = new FileReader();
     reader.onload = () => {
       if (readTokenRef.current !== token) return; // a newer file won
@@ -83,6 +94,7 @@ export function ImageDpiTool() {
         return;
       }
       setCurrentDpi(readDpi(data));
+      setPixelSize(readPixelSize(data));
       setCurrentKnown(true);
     };
     reader.onerror = () => { if (readTokenRef.current === token) setError('failed'); };
@@ -102,6 +114,10 @@ export function ImageDpiTool() {
     setError(null);
     try {
       const out = setDpi(bytes, dpi);
+      if (!verifyDpiWritten(out, dpi)) {
+        setError('failed');
+        return;
+      }
       const kind = detectDpiFileKind(bytes);
       const blob = new Blob([out as BlobPart], { type: kind === 'png' ? 'image/png' : 'image/jpeg' });
       setResultBlob(blob);
@@ -167,6 +183,29 @@ export function ImageDpiTool() {
           <strong>{currentDpi === null ? t({ bn: 'লেখা নেই', en: 'Not written' }) : `${num(currentDpi)} DPI`}</strong>
           {t({ bn: ' — ফাইলের আকার: ', en: ' — File size: ' })}
           {formatBytes(file.size)}
+        </p>
+      ) : null}
+      {previewUrl ? (
+        <img src={previewUrl} alt={t({ bn: 'ছবির প্রিভিউ', en: 'Preview of the image' })} style={{ display: 'block', maxWidth: '100%', maxHeight: 260, marginTop: 12, borderRadius: 8, border: '1px solid var(--line)' }} />
+      ) : null}
+      {pixelSize ? (
+        <p style={noteStyle}>
+          {t({ bn: 'পিক্সেল মাপ: ', en: 'Pixel size: ' })}
+          <strong>{num(pixelSize.width)}×{num(pixelSize.height)}</strong>
+          {currentDpi !== null ? (
+            <>
+              {t({ bn: ' — এখনকার DPI-তে ছাপার মাপ: ', en: ' — print size at the current DPI: ' })}
+              {(() => { const ps = printSizeAtDpi(pixelSize.width, pixelSize.height, currentDpi); return `${ps.widthIn}×${ps.heightIn} in (${ps.widthCm}×${ps.heightCm} cm)`; })()}
+            </>
+          ) : null}
+          {(() => {
+            const nd = parseLocalizedNumber(newDpi);
+            if (nd === null) return null;
+            try {
+              const ps = printSizeAtDpi(pixelSize.width, pixelSize.height, validateDpi(nd));
+              return <>{t({ bn: ' — নতুন DPI-তে ছাপার মাপ: ', en: ' — print size at the new DPI: ' })}{`${ps.widthIn}×${ps.heightIn} in (${ps.widthCm}×${ps.heightCm} cm)`}</>;
+            } catch { return null; }
+          })()}
         </p>
       ) : null}
       <div style={{ marginTop: 14 }}>

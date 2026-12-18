@@ -9,7 +9,7 @@
 // imageCanvas). WebP/GIF and other types carry no DPI field this tool
 // can rewrite, so they get an honest error instead of a fake result.
 
-import { readJpegDpi, readPngDpi, setJpegDpi, setPngDpi } from './imageCanvas';
+import { readJpegDpi, readPngDpi, setJpegDpi, setPngDpi, readJpegPixelSize, readPngPixelSize } from './imageCanvas';
 
 export const DPI_PRESETS = [72, 96, 150, 300, 600] as const;
 
@@ -73,4 +73,47 @@ export function dpiFileName(name: string, dpi: number, customName?: string): str
   const stem = (dot >= 0 ? clean.slice(0, dot) : clean).replace(/^[\s.]+|[\s.]+$/g, '') || 'photo';
   const ext = dot > 0 && /^\.(jpe?g|png)$/i.test(clean.slice(dot)) ? clean.slice(dot).toLowerCase() : '.jpg';
   return `${stem}-${valid}dpi${ext}`;
+}
+
+/** Pixel dimensions read from the file header (no decode), or null. Pure. */
+export function readPixelSize(bytes: Uint8Array): { width: number; height: number } | null {
+  const kind = detectDpiFileKind(bytes);
+  if (kind === 'jpeg') return readJpegPixelSize(bytes);
+  if (kind === 'png') return readPngPixelSize(bytes);
+  return null;
+}
+
+export interface PrintSize {
+  widthIn: number;
+  heightIn: number;
+  widthCm: number;
+  heightCm: number;
+}
+
+/**
+ * Print size a pixel size gives at a DPI: inches = px / dpi,
+ * cm = inches x 2.54, each rounded to 2 decimals. Pure.
+ * Hand-check: 1200x1800 at 300 DPI = 4x6 in = 10.16x15.24 cm.
+ */
+export function printSizeAtDpi(widthPx: number, heightPx: number, dpi: number): PrintSize {
+  if (!Number.isFinite(widthPx) || widthPx <= 0 || !Number.isFinite(heightPx) || heightPx <= 0) {
+    throw new Error('Pixel dimensions must be above 0');
+  }
+  const valid = validateDpi(dpi);
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  const widthIn = widthPx / valid;
+  const heightIn = heightPx / valid;
+  return { widthIn: r2(widthIn), heightIn: r2(heightIn), widthCm: r2(widthIn * 2.54), heightCm: r2(heightIn * 2.54) };
+}
+
+/**
+ * Output validation (18 Dec 2026): re-read the rewritten bytes and
+ * confirm the DPI actually stored is the one requested (PNG pHYs
+ * stores pixels-per-metre, so allow the rounding that round-trip
+ * makes — at most 1 DPI). Pure.
+ */
+export function verifyDpiWritten(bytes: Uint8Array, dpi: number): boolean {
+  const valid = validateDpi(dpi);
+  const stored = readDpi(bytes);
+  return stored !== null && Math.abs(stored - valid) <= 1;
 }

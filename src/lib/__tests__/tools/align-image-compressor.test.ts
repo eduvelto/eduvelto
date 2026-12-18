@@ -22,20 +22,21 @@ describe('align-image-compressor', () => {
     expect(meta?.whatItDoesEn).toContain('What is a WebP file?');
   });
 
-  it('has 5 why bullets and 5 how-to steps', () => {
-    expect(meta?.whyBn).toHaveLength(5);
-    expect(meta?.whyEn).toHaveLength(5);
+  it('has 4 why bullets and 5 how-to steps', () => {
+    // 4 since the 16 Dec browser/no-upload claim sweep (fix5).
+    expect(meta?.whyBn).toHaveLength(4);
+    expect(meta?.whyEn).toHaveLength(4);
     expect(meta?.howToStepsBn).toHaveLength(5);
     expect(meta?.howToStepsEn).toHaveLength(5);
   });
 
   it('is honest about HEIC: not supported', () => {
     expect(meta?.howToStepsBn?.[0]).toContain('HEIC ছবি এখনো চলে না');
-    expect(meta?.faqs?.some((f) => f.aBn.includes('HEIC ছবি এখনো সমর্থিত নয়'))).toBe(true);
+    expect(meta?.howToStepsEn?.[0]).toContain('HEIC photos are not supported yet');
   });
 
-  it('has 5 FAQs with visible answers', () => {
-    expect(meta?.faqs).toHaveLength(5);
+  it('has 4 FAQs with visible answers', () => {
+    expect(meta?.faqs).toHaveLength(4);
     for (const faq of meta?.faqs ?? []) {
       expect(faq.aBn.length).toBeGreaterThan(10);
       expect(faq.aEn.length).toBeGreaterThan(10);

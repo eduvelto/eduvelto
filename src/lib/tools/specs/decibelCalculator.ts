@@ -91,13 +91,23 @@ export const decibelCalculatorSpec: GeneratedToolSpec = {
       };
     }
     const ratio = v1 / v2;
-    // Log-difference form: v1/v2 itself overflows/underflows for extreme
-    // pairs (1e308 vs 1e-308) although the dB value is finite (depth18C).
+    // An overflowing/underflowing ratio (1e308 vs 1e-308) is not a
+    // real power/amplitude pair — reject it instead of showing a
+    // 10^616 ratio tile (phase2 fix5, 18 Dec 2026).
+    if (!Number.isFinite(ratio) || ratio === 0) {
+      return {
+        ok: false,
+        error: {
+          bn: 'দুটো মানের ব্যবধান এত বেশি যে অনুপাতটি হিসাবের সীমা ছাড়িয়ে যায় — কাছাকাছি মান বসান।',
+          en: 'The two values are so far apart that their ratio overflows — enter values closer together.',
+        },
+      };
+    }
     const logRatio = Math.log10(v1) - Math.log10(v2);
     const db = mode === 'power' ? 10 * logRatio : 20 * logRatio;
-    const ratioText = Number.isFinite(ratio) && ratio > 0
-      ? (ratio !== 1 && Math.abs(ratio - 1) < 0.01 ? String(Number(ratio.toPrecision(8))) : fmt(ratio))
-      : `10^${fmt(logRatio)}`;
+    const ratioText = ratio !== 1 && Math.abs(ratio - 1) < 0.01
+      ? String(Number(ratio.toPrecision(8)))
+      : fmt(ratio);
     const formula = mode === 'power' ? `10·log₁₀(${fmt(v1)} ÷ ${fmt(v2)})` : `20·log₁₀(${fmt(v1)} ÷ ${fmt(v2)})`;
     return {
       ok: true,

@@ -1164,6 +1164,18 @@ export const LINK_REWRITE_SEGMENTS = [
 // Pure helpers (exported for tests).
 // ---------------------------------------------------------------------------
 
+/** Strip React renderToString's Suspense-fallback diagnostic
+ *  template (data-msg/data-stck carrying build-machine stack paths,
+ *  incl. dist-ssr chunk hashes that 404 as /assets/*). The client
+ *  uses createRoot, so the markers are not needed for hydration;
+ *  the visible fallback element after the template stays. */
+export function stripSuspenseDiagnosticTemplates(html) {
+  return html.replace(
+    /<template data-msg="The server did not finish this Suspense boundary:[\s\S]*?<\/template>/g,
+    '',
+  );
+}
+
 export function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -2765,7 +2777,7 @@ async function main() {
         const retry = render(url, initialData);
         if (retry.html.length > html.length) ({ html, helmet } = retry);
       }
-      appHtml = html;
+      appHtml = stripSuspenseDiagnosticTemplates(html);
       if (helmet) {
         helmetHtml = [helmet.title.toString(), helmet.meta.toString(), helmet.link.toString(), helmet.script.toString()].join('\n    ');
         // Helmet's server string keeps React's hrefLang casing; HTML

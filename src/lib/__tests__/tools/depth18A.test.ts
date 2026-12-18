@@ -189,3 +189,17 @@ describe('depth18A tiny values never display as fake 0', () => {
     if (r.ok) for (const tile of r.tiles) expect(tile.value).not.toMatch(/[অ-হা-ৌ]/);
   });
 });
+
+describe('phase2c credit card 0% EMI', () => {
+  it('0% rate splits the amount evenly with no interest', () => {
+    const r = creditCardEmiCalculatorSpec.compute({ amount: 50000, annualRate: 0, months: 10 });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.headline).toBe('৳5,000');
+      expect(r.tiles.map((t) => t.value)).toContain('৳0');
+    }
+  });
+  it('negative rate still rejected', () => {
+    expect(creditCardEmiCalculatorSpec.compute({ amount: 50000, annualRate: -1, months: 10 }).ok).toBe(false);
+  });
+});

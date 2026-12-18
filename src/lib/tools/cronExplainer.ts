@@ -14,6 +14,8 @@
 // - When day-of-month AND day-of-week are both restricted, a run
 //   happens when EITHER matches (standard cron OR rule).
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export type CronFieldKind = 'seconds' | 'minute' | 'hour' | 'dayOfMonth' | 'month' | 'dayOfWeek';
 
 export interface CronFieldError {
@@ -107,7 +109,9 @@ function parseNumberToken(token: string, kind: CronFieldKind): { value: number |
   const { min, max } = FIELD_RANGES[kind];
   const lower = token.toLowerCase();
   const names = kind === 'month' ? MONTH_NAMES : kind === 'dayOfWeek' ? DOW_NAMES : null;
-  if (names && lower in names) return { value: names[lower] };
+  // Own-property only: 'constructor' in MONTH_NAMES is true via the
+  // prototype chain and used to resolve to a function as the value.
+  if (names && Object.prototype.hasOwnProperty.call(names, lower)) return { value: names[lower] };
   if (!/^\d+$/.test(token)) {
     // A bare word that is not a known name.
     if (/^[a-z]+$/.test(lower)) return { value: null, code: 'unknown-name' };
@@ -232,8 +236,15 @@ function explainField(kind: CronFieldKind, field: ParsedCronField): { bn: string
     };
     return every[kind];
   }
-  if (field.isStep && field.step !== null) {
+  if (field.isStep && field.step !== null && !field.raw.includes(',')) {
     const base = field.raw.split('/')[0];
+    // A step wider than the field (*/100 in minutes) matches one
+    // value only — listing it is honest, "every 100 minutes" is not.
+    if (field.values.size <= 1) {
+      const only = valueListText(kind, field.values, 'en');
+      const onlyBn = valueListText(kind, field.values, 'bn');
+      return { bn: `${unit.bn} ${onlyBn}`, en: `${unit.en} ${only}` };
+    }
     const stepText = String(field.step);
     if (base === '*') {
       return {
@@ -260,7 +271,10 @@ function explainField(kind: CronFieldKind, field: ParsedCronField): { bn: string
 }
 
 export function parseCron(expression: string): ParsedCron {
-  const trimmed = expression.trim();
+  // Bangla digits (৩০ ৯ * * *) mean the same as 30 9 * * *.
+  const trimmed = typeof expression === 'string'
+    ? normalizeBanglaDigits(expression).trim()
+    : '';
   const errors: CronFieldError[] = [];
   const emptyField = (_kind: CronFieldKind): ParsedCronField => ({ raw: '', values: new Set(), isWildcard: false, isStep: false, step: null });
   if (trimmed === '') {
@@ -275,7 +289,7 @@ export function parseCron(expression: string): ParsedCron {
   let body = trimmed;
   if (trimmed.startsWith('@')) {
     const key = trimmed.toLowerCase();
-    if (key in CRON_SHORTCUTS) {
+    if (Object.prototype.hasOwnProperty.call(CRON_SHORTCUTS, key)) {
       shortcut = key;
       body = CRON_SHORTCUTS[key];
     } else {
@@ -356,11 +370,29 @@ export function describeSchedule(parsed: ParsedCron): { bn: string; en: string }
     timeEn = `Every ${minute.step} minutes during hour ${pad(hourSingle)}`;
     timeBn = `${pad(hourSingle)}টার ঘণ্টায় প্রতি ${minute.step} মিনিটে`;
   } else if (minuteSingle !== null) {
-    timeEn = `At minute ${minuteSingle} of every hour ${hour.isWildcard ? '' : `(${valueListText('hour', hour.values, 'en')})`}`.trim();
-    timeBn = `প্রতি ঘণ্টার ${minuteSingle} মিনিটে`;
+    // Restricted hour list must be named in BOTH languages — the old
+    // text said "of every hour" even for e.g. 30 9,17 * * *.
+    timeEn = hour.isWildcard
+      ? `At minute ${minuteSingle} of every hour`
+      : `At minute ${minuteSingle} past hour ${valueListText('hour', hour.values, 'en')}`;
+    timeBn = hour.isWildcard
+      ? `প্রতি ঘণ্টার ${minuteSingle} মিনিটে`
+      : `${valueListText('hour', hour.values, 'bn')}টার ঘণ্টায় ${minuteSingle} মিনিটে`;
   } else {
-    timeEn = `At minutes ${valueListText('minute', minute.values, 'en')} of every hour`;
-    timeBn = `প্রতি ঘণ্টার ${valueListText('minute', minute.values, 'bn')} মিনিটে`;
+    timeEn = hour.isWildcard
+      ? `At minutes ${valueListText('minute', minute.values, 'en')} of every hour`
+      : `At minutes ${valueListText('minute', minute.values, 'en')} past hour ${valueListText('hour', hour.values, 'en')}`;
+    timeBn = hour.isWildcard
+      ? `প্রতি ঘণ্টার ${valueListText('minute', minute.values, 'bn')} মিনিটে`
+      : `${valueListText('hour', hour.values, 'bn')}টার ঘণ্টায় ${valueListText('minute', minute.values, 'bn')} মিনিটে`;
+  }
+  // A seconds field changes the actual run time — say so instead of
+  // silently describing the schedule as if it ran at :00 seconds.
+  if (parsed.hasSeconds && parsed.seconds && !parsed.seconds.isWildcard) {
+    const secEn = valueListText('seconds', parsed.seconds.values, 'en');
+    const secBn = valueListText('seconds', parsed.seconds.values, 'bn');
+    timeEn = `${timeEn}, at second ${secEn}`;
+    timeBn = `${timeBn}, ${secBn} সেকেন্ডে`;
   }
 
   // --- date part ---
@@ -414,22 +446,35 @@ function matchesAt(parsed: ParsedCron, date: Date): boolean {
 /**
  * The next `count` run times after `from` (exclusive), by stepping one
  * minute at a time, searching at most ~366 days ahead. Returns fewer
- * than `count` entries only when no run exists in that window. When a
- * seconds field is present it must include 0, otherwise no minute
- * boundary can match and [] is returned (documented limit: sub-minute
- * schedules are explained, not listed).
+ * than `count` entries only when no run exists in that window (for
+ * example 30 February, which never occurs). A seconds field is
+ * honoured: each listed second inside a matching minute is a run.
  */
 export function nextRuns(parsed: ParsedCron, from: Date, count = 3): Date[] {
   if (parsed.errors.length > 0) return [];
-  if (parsed.hasSeconds && parsed.seconds && !parsed.seconds.values.has(0)) return [];
-  const wanted = Math.max(1, Math.min(Math.floor(count) || 1, 10));
+  if (!(from instanceof Date) || !Number.isFinite(from.getTime())) return [];
+  if (!Number.isInteger(count) || count < 1) return [];
+  const wanted = Math.min(count, 10);
   const runs: Date[] = [];
   const cursor = new Date(from.getTime());
   cursor.setSeconds(0, 0);
-  cursor.setTime(cursor.getTime() + 60000); // strictly after `from`
   const maxSteps = 366 * 24 * 60;
+  // Seconds field: within each matching minute, every listed second
+  // strictly after `from` is a run (30 * * * * * runs at :30, it is
+  // not "no runs"). Without one, runs land on second 0.
+  const secondValues = parsed.hasSeconds && parsed.seconds
+    ? [...parsed.seconds.values].sort((a, b) => a - b)
+    : [0];
   for (let step = 0; step < maxSteps && runs.length < wanted; step++) {
-    if (matchesAt(parsed, cursor)) runs.push(new Date(cursor.getTime()));
+    if (matchesAt(parsed, cursor)) {
+      for (const sec of secondValues) {
+        const run = new Date(cursor.getTime() + sec * 1000);
+        if (run.getTime() > from.getTime()) {
+          runs.push(run);
+          if (runs.length >= wanted) break;
+        }
+      }
+    }
     cursor.setTime(cursor.getTime() + 60000);
   }
   return runs;

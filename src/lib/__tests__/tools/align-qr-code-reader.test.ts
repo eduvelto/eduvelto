@@ -31,15 +31,16 @@ describe('qr-code-reader aligned meta', () => {
     expect(entry?.whyEn).toHaveLength(4);
   });
 
-  it('has 5 FAQs with visible answers (Bn + En)', () => {
-    expect(entry?.faqs).toHaveLength(5);
+  it('has 4 FAQs with visible answers (Bn + En)', () => {
+    // 4 since the 16 Dec browser/no-upload claim sweep (fix5).
+    expect(entry?.faqs).toHaveLength(4);
     for (const faq of entry?.faqs ?? []) {
       expect(faq.qBn.length).toBeGreaterThan(0);
       expect(faq.qEn.length).toBeGreaterThan(0);
       expect(faq.aBn.length).toBeGreaterThan(0);
       expect(faq.aEn.length).toBeGreaterThan(0);
     }
-    expect(entry?.faqs?.[2].qEn).toMatch('uploaded');
+    expect(entry?.faqs?.[2].qEn).toMatch('inside a PDF');
   });
 
   it('has one labelled how-to screenshot, topics and the real guide', () => {

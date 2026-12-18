@@ -68,7 +68,7 @@ describe('depth21C blank/boolean/non-finite are not numbers', () => {
   });
   it('Bangla digits are accepted', () => {
     const salary = salaryNetPayCalculatorSpec.compute({ monthlyGross: '৫০০০০' });
-    expect(salary.ok && salary.headline).toBe('৳48,333.33');
+    expect(salary.ok && salary.headline).toBe('৳48,125');
     const sanch = sanchayapatraCalculatorSpec.compute({ scheme: 'five-year', amount: '১০০০০০' });
     expect(sanch.ok && sanch.headline).toBe('৳53,235');
     const savings = savingsRateCalculatorSpec.compute({ monthlyIncome: '৬০০০০', monthlyExpenses: '৪৫০০০' });
@@ -165,8 +165,11 @@ describe('depth21C per-tool fixes', () => {
     expect(exactOne.ok && exactOne.headline).toBe('1টি প্যানেল');
     const tiny = solarPanelCalculatorSpec.compute({ dailyKwh: 0.001, sunHours: 24, panelWatts: 400 });
     expect(tiny.ok && tiny.tiles?.[0].value).not.toBe('0 kW');
-    const huge = solarPanelCalculatorSpec.compute({ dailyKwh: 1e308, sunHours: 24, panelWatts: 1e308 });
-    expect(huge.ok && huge.headline).toBe('42টি প্যানেল');
+    // Phase2 fix5: absurd loads/panels beyond the declared bounds
+    // are rejected instead of returning a panel count.
+    expect(solarPanelCalculatorSpec.compute({ dailyKwh: 1e308, sunHours: 24, panelWatts: 1e308 }).ok).toBe(false);
+    expect(solarPanelCalculatorSpec.compute({ dailyKwh: 100001, sunHours: 4.5, panelWatts: 400 }).ok).toBe(false);
+    expect(solarPanelCalculatorSpec.compute({ dailyKwh: 10, sunHours: 4.5, panelWatts: 2001 }).ok).toBe(false);
     expect(solarPanelCalculatorSpec.compute({ dailyKwh: 10, sunHours: 25, panelWatts: 400 }).ok).toBe(false);
   });
 

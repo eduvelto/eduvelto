@@ -136,8 +136,8 @@ export const inventoryEoqCalculatorSpec: GeneratedToolSpec = {
         { label: { bn: 'পূর্ণ এককে অর্ডার (নিকটতম)', en: 'Whole units to order (nearest)' }, value: fmt(Math.max(1, Math.round(eoq))) },
       ],
       note: {
-        bn: 'সূত্র: EOQ = √(২ × চাহিদা × অর্ডার খরচ ÷ ধারণ খরচ)। EOQ-তে বার্ষিক অর্ডার খরচ ও ধারণ খরচ সমান হয়। এই হিসাব ধরে নেয় চাহিদা সারা বছর প্রায় সমান, পণ্য শেষ হয়ে যায় না এবং বেশি কিনলে দামে ছাড় নেই — মৌসুমি চাহিদা বা পরিমাণভিত্তিক ছাড় থাকলে ফলাফল শুধু শুরুর ধারণা হিসেবে নিন।',
-        en: 'Formula: EOQ = √(2 × demand × order cost ÷ holding cost). At the EOQ, annual ordering cost equals annual holding cost. The model assumes demand is fairly steady all year, stock does not run out and there is no quantity discount — with seasonal demand or bulk discounts, treat the result as a starting point only.',
+        bn: 'সূত্র: EOQ = √(২ × চাহিদা × অর্ডার খরচ ÷ ধারণ খরচ)। EOQ-তে বার্ষিক অর্ডার খরচ ও ধারণ খরচ সমান হয়। পূর্ণ এককের সংখ্যাটি নিকটতম পূর্ণ সংখ্যায় নেওয়া — ঘাটতি এড়াতে সবসময় উপরের দিকে নয়; প্যাকের মাপ অনুযায়ী কাছাকাছি সংখ্যা বেছে নিন। এই হিসাব ধরে নেয় চাহিদা সারা বছর প্রায় সমান, পণ্য শেষ হয়ে যায় না এবং বেশি কিনলে দামে ছাড় নেই — মৌসুমি চাহিদা বা পরিমাণভিত্তিক ছাড় থাকলে ফলাফল শুধু শুরুর ধারণা হিসেবে নিন।',
+        en: 'Formula: EOQ = √(2 × demand × order cost ÷ holding cost). At the EOQ, annual ordering cost equals annual holding cost. The whole-units figure is rounded to the nearest whole unit, not always up to cover a shortfall; choose the nearest pack size your supplier sells. The model assumes demand is fairly steady all year, stock does not run out and there is no quantity discount — with seasonal demand or bulk discounts, treat the result as a starting point only.',
       },
       copyText: `EOQ: demand ${fmt(demand)} units/year, order cost ৳${fmt(orderCost)}, holding ৳${fmt(holdingCost)}/unit/year → order ${fmt(eoq)} units, ${fmt(ordersPerYear)} orders/year, every ${fmt(cycleDays)} days, total annual ordering + holding cost ৳${fmt(totalCost)}.`,
     };

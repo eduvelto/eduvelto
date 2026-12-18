@@ -995,13 +995,39 @@ export const SUMMARIZER_STOPWORDS: ReadonlySet<string> = new Set([
   'having', 'do', 'does', 'did', 'doing', 'would', 'shall', 'could', 'ought', 'i', 'you', 'he',
   'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them', 'my', 'your', 'his', 'its', 'our',
   'their', 'this', 'that', 'these', 'those', 'what', 'which', 'who', 'whom', 'how', 'why', 'of', 'as',
+  // Common Bangla function words (the danda split already handled
+  // Bangla sentences; these stop এবং/হয়/আছে dominating the score).
+  'এবং', 'ও', 'আর', 'কিন্তু', 'যে', 'এই', 'সেই', 'একটি', 'একটা', 'আমি', 'তুমি',
+  'আপনি', 'সে', 'তারা', 'আমরা', 'হয়', 'হবে', 'ছিল', 'আছে', 'নেই', 'না', 'করে',
+  'করা', 'থেকে', 'জন্য', 'মধ্যে', 'উপর', 'নিয়ে', 'দিয়ে', 'মতো', 'যখন', 'তখন',
+  'যদি', 'তাহলে', 'তাই', 'খুব', 'আরও', 'সব', 'কোনো', 'কিছু', 'এটা', 'ওটা',
+  'যেমন', 'তবে', 'বা', 'কি', 'কী', 'কে', 'তার', 'তাদের', 'আমার', 'তোমার', 'এর',
 ]);
 
-/** Splits text into sentences on . ! ? followed by whitespace. Empty text → []. */
+const SENTENCE_ABBREVIATIONS = [
+  'dr', 'mr', 'mrs', 'ms', 'prof', 'sr', 'jr', 'st', 'vs', 'etc', 'fig', 'no',
+  'approx', 'dept', 'est', 'inc', 'ltd', 'co', 'jan', 'feb', 'mar', 'apr',
+  'jun', 'jul', 'aug', 'sep', 'sept', 'oct', 'nov', 'dec',
+];
+
+/** Splits text into sentences on . ! ? । — abbreviations (Dr., e.g.,
+ *  U.S.A., a single initial like "A. Rahman") and ellipses do not
+ *  split, and a Bangla danda splits even without a following space.
+ *  Empty text → []. */
 export function splitSentences(text: string): string[] {
-  return text
-    .split(/(?<=[.!?।])\s+/)
-    .map((s) => s.trim())
+  if (typeof text !== 'string') return [];
+  const DOT = '\u0001';
+  let protectedText = text.replace(/\.\.\.+/g, (m) => m.replace(/\./g, DOT));
+  protectedText = protectedText.replace(
+    new RegExp(`\\b(${SENTENCE_ABBREVIATIONS.join('|')})\\.`, 'gi'),
+    `$1${DOT}`,
+  );
+  protectedText = protectedText
+    .replace(/\b(?:[A-Za-z]\.){2,}/g, (m) => m.replace(/\./g, DOT)) // e.g. U.S.A.
+    .replace(/\b[A-Z]\.(?=\s+[A-Z])/g, (m) => m.replace('.', DOT)); // initial
+  return protectedText
+    .split(/(?<=[.!?।])\s+|(?<=।)(?=\S)/)
+    .map((s) => s.split(DOT).join('.').trim())
     .filter((s) => s !== '');
 }
 
@@ -1024,7 +1050,13 @@ export interface SummaryResult {
 export function summarizeText(text: string, maxSentences = 3): SummaryResult {
   const sentences = splitSentences(text);
   if (sentences.length === 0) return { summary: [], totalSentences: 0 };
-  const wanted = Math.max(1, Math.min(Math.floor(maxSentences) || 1, sentences.length));
+  // Blank/boolean/NaN counts fall back to the default 3 — never a
+  // silent 1 (Number(true)) or an accidental whole-text return.
+  const requested =
+    typeof maxSentences === 'number' && Number.isFinite(maxSentences)
+      ? Math.floor(maxSentences)
+      : 3;
+  const wanted = Math.max(1, Math.min(requested, sentences.length));
   if (sentences.length <= wanted) return { summary: sentences, totalSentences: sentences.length };
   const frequencies = new Map<string, number>();
   for (const sentence of sentences) {
@@ -1037,14 +1069,26 @@ export function summarizeText(text: string, maxSentences = 3): SummaryResult {
   const scored = sentences.map((sentence, index) => {
     const words = sentence.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
     let score = 0;
+    let counted = 0;
     for (const word of words) {
       if (SUMMARIZER_STOPWORDS.has(word)) continue;
       score += frequencies.get(word) ?? 0;
+      counted += 1;
     }
-    return { sentence, index, score };
+    // Normalise by length (sqrt) so a long sentence does not win
+    // just by containing more words than a short key sentence.
+    return { sentence, index, score: counted > 0 ? score / Math.sqrt(counted) : 0 };
   });
+  const seen = new Set<string>();
   const picked = [...scored]
     .sort((a, b) => b.score - a.score || a.index - b.index)
+    .filter((p) => {
+      // The same sentence twice in the summary helps nobody.
+      const key = p.sentence.toLowerCase().replace(/\s+/g, ' ');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .slice(0, wanted)
     .sort((a, b) => a.index - b.index);
   return { summary: picked.map((p) => p.sentence), totalSentences: sentences.length };

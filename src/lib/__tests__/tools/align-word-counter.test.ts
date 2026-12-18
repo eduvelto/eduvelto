@@ -23,11 +23,12 @@ describe('word-counter aligned meta', () => {
     expect(entry?.whatItDoesEn).toMatch('Reading time');
   });
 
-  it('has 3 how-to steps and 3 why bullets (Bn + En)', () => {
+  it('has 3 how-to steps and 2 why bullets (Bn + En)', () => {
+    // 2 why bullets since the 16 Dec claim sweep (fix5).
     expect(entry?.howToStepsBn).toHaveLength(3);
     expect(entry?.howToStepsEn).toHaveLength(3);
-    expect(entry?.whyBn).toHaveLength(3);
-    expect(entry?.whyEn).toHaveLength(3);
+    expect(entry?.whyBn).toHaveLength(2);
+    expect(entry?.whyEn).toHaveLength(2);
   });
 
   it('has 3 FAQs with visible answers (Bn + En)', () => {

@@ -30,9 +30,14 @@ function median(values: number[]): number {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-function randomBytes(n: number): Uint8Array {
+// Exported for tests. crypto.getRandomValues throws QuotaExceededError
+// above 65,536 bytes per call, so the 2 MiB upload body must be filled
+// in chunks (a single call made every upload measurement fail).
+export function randomBytes(n: number): Uint8Array {
   const buf = new Uint8Array(n);
-  crypto.getRandomValues(buf);
+  for (let offset = 0; offset < n; offset += 65536) {
+    crypto.getRandomValues(buf.subarray(offset, Math.min(n, offset + 65536)));
+  }
   return buf;
 }
 
@@ -149,7 +154,7 @@ export function InternetSpeedTestTool() {
       <p style={noteStyle}>
         {t({
           bn: 'সৎ ব্যাখ্যা: “পিং” এখানে ব্রাউজারের ফেচ লেটেন্সি — eduvelto.com-এ ছোট একটি অনুরোধ পাঠিয়ে উত্তর আসতে কত মিলিসেকেন্ড লাগল। ব্রাউজার দিয়ে আসল ICMP পিং করা যায় না, তাই এটিকে ICMP পিং বলা হয়নি। ডাউনলোড মাপা হয় আমাদের নিজের ৪ MB ফাইল দিয়ে। আপলোড মাপতে ব্রাউজার নিজে তৈরি করা ডেটা পাঠায়, সার্ভার ডেটা পড়ে ফেলে দেয়, কিছু সংরক্ষণ করে না।',
-          en: 'Honest explanation: “ping” here is browser fetch latency — how many milliseconds a small request to eduvelto.com took to answer. A browser cannot do a real ICMP ping, so this is not called ICMP ping. Download is measured with our own 4 MB file. For upload, the browser sends data it generates itself — none of your files is uploaded, the server discards the data, and nothing is stored.',
+          en: 'Honest explanation: “ping” here is browser fetch latency — how many milliseconds a small request to eduvelto.com took to answer. A browser cannot do a real ICMP ping, so this is not called ICMP ping. Download is measured with our own 4 MB file. For upload, the browser sends data it generates itself; the server discards the data and nothing is stored.',
         })}
       </p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>

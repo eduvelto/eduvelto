@@ -35,8 +35,8 @@ export const fitraCalculatorSpec: GeneratedToolSpec = {
     'ফিতরা ক্যালকুলেটর', 'ফিতরার পরিমাণ',
   ],
   sourceNote: {
-    bn: 'উৎস: ইসলামিক ফাউন্ডেশন বাংলাদেশ, জাতীয় সাদাকাতুল ফিতর নির্ধারণ কমিটি — ২০২৫ সালে সর্বনিম্ন ১১০ টাকা (গম/আটা), সর্বোচ্চ ২,৮০৫ টাকা (১১ মার্চ ২০২৫)।',
-    en: 'Source: Islamic Foundation Bangladesh, National Sadaqatul Fitr Determination Committee — 2025 minimum ৳110 per person (wheat/flour), maximum ৳2,805 (11 March 2025).',
+    bn: 'উৎস: ইসলামিক ফাউন্ডেশন বাংলাদেশ, জাতীয় সাদাকাতুল ফিতর নির্ধারণ কমিটি — ২০২৬ সালে (১৪৪৭ হিজরি) সর্বনিম্ন ১১০ টাকা (গম/আটা), সর্বোচ্চ ২,৮০৫ টাকা (২৫ ফেব্রুয়ারি ২০২৬; বাংলাদেশ সংবাদ সংস্থা)।',
+    en: 'Source: Islamic Foundation Bangladesh, National Sadaqatul Fitr Determination Committee — 2026 (1447 Hijri) minimum ৳110 per person (wheat/flour), maximum ৳2,805 (25 Feb 2026, via Bangladesh Sangbad Sangstha).',
   },
   fields: [
     {

@@ -59,9 +59,16 @@ export function priceFor(
   coinId: string,
   fiat: FiatCurrency,
 ): number | null {
+  // Own-property + shape check: a prototype-chain id such as
+  // "constructor" must not yield a function whose .usd is undefined
+  // dressed up as a price, and an unknown fiat must not silently
+  // fall through to BDT.
+  if (fiat !== 'USD' && fiat !== 'BDT') return null;
+  if (!Object.prototype.hasOwnProperty.call(prices, coinId)) return null;
   const entry = prices[coinId];
-  if (!entry) return null;
-  return fiat === 'USD' ? entry.usd : entry.bdt;
+  if (typeof entry !== 'object' || entry === null) return null;
+  const price = fiat === 'USD' ? entry.usd : entry.bdt;
+  return typeof price === 'number' && Number.isFinite(price) && price > 0 ? price : null;
 }
 
 /** Convert an amount. 'coinToFiat': coins -> fiat money.
@@ -77,5 +84,13 @@ export function convertCrypto(
   if (!Number.isFinite(pricePerCoin) || pricePerCoin <= 0) {
     throw new Error('No live price is available for this coin right now.');
   }
-  return direction === 'coinToFiat' ? amount * pricePerCoin : amount / pricePerCoin;
+  if (direction !== 'coinToFiat' && direction !== 'fiatToCoin') {
+    throw new Error('Unknown conversion direction.');
+  }
+  const result = direction === 'coinToFiat' ? amount * pricePerCoin : amount / pricePerCoin;
+  // A huge amount must not headline as Infinity.
+  if (!Number.isFinite(result)) {
+    throw new Error('That amount is too large to convert.');
+  }
+  return result;
 }

@@ -17,7 +17,9 @@ function num(value: unknown): number {
 }
 
 function fmt(n: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  // Show poisha exactly: 29,999.5 must not display as 30,000 while
+  // sitting in the tier below (phase2 fix5, 18 Dec 2026).
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
 
 interface Tier {
@@ -114,8 +116,8 @@ export const mobileBudgetPickerSpec: GeneratedToolSpec = {
     'মোবাইল বাজেট গাইড', 'মোবাইল কেনার গাইড', 'বাজেটে মোবাইল',
   ],
   sourceNote: {
-    bn: 'বাজেট আপনি বসাবেন; স্পেসিফিকেশন-নির্দেশিকা মাত্র — এখানে কোনো ফোনের দাম দেওয়া হয়নি, দাম প্রতিদিন বদলায়।',
-    en: 'You enter the budget; this is a specification guide only — no phone price is listed here, prices change daily.',
+    bn: 'বাজেট আপনি বসাবেন; স্পেসিফিকেশন-নির্দেশিকা মাত্র (ডিসেম্বর ২০২৬-এর ধারণা) — এখানে কোনো ফোনের দাম দেওয়া হয়নি, দাম প্রতিদিন বদলায়।',
+    en: 'You enter the budget; this is a specification guide only (December 2026 guidance) — no phone price is listed here, prices change daily.',
   },
   fields: [
     {
@@ -158,14 +160,15 @@ export const mobileBudgetPickerSpec: GeneratedToolSpec = {
         },
       };
     }
-    // Whole taka only: a fractional budget displayed rounded to the
-    // next tier boundary while classified in the tier below (depth20B).
-    if (budget < 5000 || budget > 200000 || !Number.isInteger(budget)) {
+    // Fractional taka is real money (29,999.50); tiers are picked by
+    // their lower bound, so it lands in mid-range, and fmt shows the
+    // fraction instead of rounding up to the next tier (fix5).
+    if (budget < 5000 || budget > 200000) {
       return {
         ok: false,
         error: {
-          bn: 'বাজেট ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে পূর্ণ টাকায় হতে হবে।',
-          en: 'The budget must be a whole number of taka between ৳5,000 and ৳200,000.',
+          bn: 'বাজেট ৫,০০০ থেকে ২,০০,০০০ টাকার মধ্যে হতে হবে।',
+          en: 'The budget must be between ৳5,000 and ৳200,000.',
         },
       };
     }

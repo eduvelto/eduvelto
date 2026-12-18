@@ -210,8 +210,13 @@ export const QURAN_VERSES: readonly QuranVerse[] = [
 
 /** Day-of-year (1-based) for a date, in local time. */
 export function dayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 0);
-  return Math.floor((date.getTime() - start.getTime()) / 86400000);
+  // Compare UTC midnights of the local calendar dates: dividing the
+  // local elapsed time by 86400000 is off by one for most of the year
+  // in DST time zones (a spring-forward day has only 23 hours).
+  if (Number.isNaN(date.getTime())) return 1;
+  const day = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const start = Date.UTC(date.getFullYear(), 0, 0);
+  return Math.round((day - start) / 86400000);
 }
 
 /** The verse for a given date — deterministic, cycles every 30 days. */
