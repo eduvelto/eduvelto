@@ -60,6 +60,10 @@ describe('HeicToJpgTool rendered HTML', () => {
     expect(html).not.toContain('id="heic-jpg-quality"');
     expect(html).not.toContain('JPG কোয়ালিটি');
     expect(html).not.toContain('<h1');
+    // Batch (18 Dec 2026): multiple photos at once.
+    expect(html).toContain('multiple');
+    expect(html).toContain('এক বা একাধিক HEIC ছবি');
+    expect(html).toContain('সর্বোচ্চ ২০টি ছবি');
   });
 
   it('renders the same form in English', async () => {
@@ -67,6 +71,8 @@ describe('HeicToJpgTool rendered HTML', () => {
     expect(html).toContain('HEIC to JPG');
     expect(html).toContain('HEIC photo');
     expect(html).toContain('Convert to JPG');
+    expect(html).toContain('multiple');
+    expect(html).toContain('one or more iPhone HEIC photos');
     expect(html).not.toContain('এইচইআইসি থেকে জেপিজি');
     expect(html).not.toContain('id="heic-jpg-quality"');
   });
