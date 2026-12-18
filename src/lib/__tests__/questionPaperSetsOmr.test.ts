@@ -235,8 +235,9 @@ describe('OMR sheet pagination — continuation-header measurement (Day 4 fix, 2
     const laterBudget = QPG_A4_PAGE_HEIGHT_PX - CONT_HEAD_BUGGY - CREDIT_H;
     expect(laterBudget).toBeLessThan(0);
     const pages = paginateQpgBlocks(rows, firstBudget, laterBudget);
-    expect(pages.length).toBe(17);
+    // Batch A guard: a non-positive later budget falls back to the
+    // first-page budget instead of one row per page.
+    expect(pages.length).toBe(2);
     expect(pages[0].length).toBe(19);
-    expect(pages.slice(1).every((p) => p.length === 1)).toBe(true);
   });
 });

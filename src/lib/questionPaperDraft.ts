@@ -57,7 +57,10 @@ export interface QpgDraft {
 const STREAMS: QpgStream[] = ['general', 'madrasah', 'technical', 'job_admission'];
 const TERMS: QpgPrimaryTerm[] = ['first', 'second', 'third'];
 const EXAM_KINDS: QpgSecondaryExamKind[] = ['half-yearly', 'annual'];
-const Q_KINDS: QpgSecondaryQKind[] = ['mcq', 'creative', 'combined', 'written'];
+const Q_KINDS: QpgSecondaryQKind[] = ['mcq', 'creative', 'combined', 'short', 'written'];
+const SOURCES = ['any','verified-batch','practice-batch','board','test-exam','repeated-board','multiple-schools','textbook','guide','teacher-custom','library-practice','pyq','practice-bank','primary-practice','secondary-practice'];
+const COGNITIVE = ['any','unspecified','knowledge','comprehension','application','higher'];
+const NATURES = ['any','unspecified','mathematical','theoretical'];
 const SET_CODES: Array<'' | QpgSetCode> = ['', 'ক', 'খ', 'গ', 'ঘ'];
 
 function isStringArray(v: unknown): v is string[] {
@@ -80,16 +83,34 @@ export function validateQpgDraft(parsed: unknown): QpgDraft | null {
   if (!TERMS.includes(parsed.term as QpgPrimaryTerm)) return null;
   if (!EXAM_KINDS.includes(parsed.examKind as QpgSecondaryExamKind)) return null;
   if (!Q_KINDS.includes(parsed.qKind as QpgSecondaryQKind)) return null;
-  if (typeof parsed.sourceFilter !== 'string') return null;
-  if (typeof parsed.cognitiveFilter !== 'string') return null;
-  if (typeof parsed.natureFilter !== 'string') return null;
+  if (!SOURCES.includes(parsed.sourceFilter as string)) return null;
+  if (!COGNITIVE.includes(parsed.cognitiveFilter as string)) return null;
+  if (!NATURES.includes(parsed.natureFilter as string)) return null;
   if (!isPlainObject(parsed.overrides)) return null;
   if (typeof parsed.templateId !== 'string') return null;
   if (!SET_CODES.includes(parsed.setCode as '' | QpgSetCode)) return null;
   if (typeof parsed.seed !== 'number' || !Number.isFinite(parsed.seed)) return null;
   if (typeof parsed.includeOmrSheet !== 'boolean') return null;
   if (typeof parsed.savedAt !== 'string') return null;
-  return parsed as unknown as QpgDraft;
+  const draft = parsed as unknown as QpgDraft;
+  // Dedupe id lists (a hand-edited/corrupt draft must not select
+  // the same chapter/question twice) and drop non-finite numeric
+  // overrides that would print as NaN on the paper.
+  const overrides = { ...draft.overrides };
+  for (const key of ['totalMarks', 'timeMinutes', 'answerCount', 'marginMm', 'seed'] as const) {
+    const value = overrides[key];
+    if (value !== undefined && (typeof value !== 'number' || !Number.isFinite(value))) {
+      delete overrides[key];
+    }
+  }
+  return {
+    ...draft,
+    chapterIds: [...new Set(draft.chapterIds)],
+    topicIds: [...new Set(draft.topicIds)],
+    exerciseIds: [...new Set(draft.exerciseIds)],
+    selectedIds: [...new Set(draft.selectedIds)],
+    overrides,
+  };
 }
 
 export function saveQpgDraft(draft: QpgDraft): boolean {

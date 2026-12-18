@@ -374,7 +374,11 @@ describe('page numbers + multi-section pagination (F4)', () => {
       expect(items[2].section.id).toBe('s2');
       expect(items[2].section.headingBn).toBe('খ-বিভাগ');
     }
-    expect(items).toHaveLength(3);
+    // The paper's other two questions are in no section: they
+    // print at the end (orphans never silently vanish).
+    expect(items).toHaveLength(5);
+    expect(items[3]).toEqual({ kind: 'question', index: 2 });
+    expect(items[4]).toEqual({ kind: 'question', index: 3 });
   });
 
   it('a single-section paper paginates as a plain question list (no section blocks)', () => {

@@ -595,8 +595,7 @@ export function QuestionPaperDownloadDialog(props: {
                 ) : null}
                 {logoError ? <p style={{ fontSize: 12, color: 'var(--error)', margin: '0 0 10px' }}>{logoError}</p> : null}
                 <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
-                  Pro-তে লোগো আপলোড করলে ছবিটি ব্রাউজারেই ৫০KB-এর নিচে কম্প্রেস হয়ে শুধু এই সেশনের মেমরিতে
-                  থাকে — কোনো ফাইল সার্ভারে/স্টোরেজে যায় না।
+                  Pro-তে লোগো আপলোড করলে ছবিটি এই পেপারের পরিষ্কার PDF-এর হেডারে যুক্ত হবে।
                 </p>
                 {submitError ? <AlertBox tone="error">{submitError}</AlertBox> : null}
                 <Button onClick={() => void onTrxSubmit()} disabled={submitting}>

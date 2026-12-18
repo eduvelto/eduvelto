@@ -17,7 +17,7 @@
 //
 // ZERO SERVER STORAGE: generation is 100% client-side; the .docx is
 // built in memory and downloaded via a blob URL. No server cost.
-import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgAnswerCountNote, qpgLayoutOf, qpgOptionLabel, qpgPaperLabels, qpgPaperLanguageOf, qpgPaperSections, type QpgPaper } from './questionPaper';
+import { QPG_BORDER_CREDIT, QPG_VERIFIED_CHAPTER_ID, qpgAnswerCountNote, qpgLayoutOf, qpgOptionLabel, qpgPaperLabels, qpgPaperLanguageOf, qpgCqPartLabel, qpgPaperRenderIndices, qpgPaperSections, qpgSectionHeading, type QpgPaper } from './questionPaper';
 import { parseQpgRichText, qpgRichEnabled } from './qpgRichText';
 
 export interface QpgDocxOptions {
@@ -29,7 +29,7 @@ export interface QpgDocxOptions {
 
 function safeDocxFileName(paper: QpgPaper): string {
   const base =
-    paper.setup.title.replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 40) || 'question-paper';
+    paper.setup.title.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '') || 'question-paper';
   return `${base}-pro-clean.docx`;
 }
 
@@ -127,6 +127,26 @@ export async function buildPaperDocxDocument(
   for (const line of headerLines(paper)) {
     children.push(new Paragraph({ text: line, alignment: AlignmentType.CENTER }));
   }
+  if (s.setCode && s.seed !== undefined) {
+    children.push(new Paragraph({ text: `Seed: ${s.seed}`, alignment: AlignmentType.CENTER }));
+  }
+  children.push(
+    new Paragraph({
+      text: paper.isCustomVariant
+        ? labels.customVariant
+        : qpgPaperLanguageOf(s) === 'en'
+          ? paper.patternLabelEn
+          : paper.patternLabelBn,
+      alignment: AlignmentType.CENTER,
+    }),
+  );
+  if (s.studentInfoLines) {
+    children.push(
+      new Paragraph({
+        text: `${labels.studentName}: ____________________    ${labels.roll}: ______________    ${labels.section}: ______________`,
+      }),
+    );
+  }
   if (s.instructions.trim()) {
     children.push(
       new Paragraph({
@@ -138,13 +158,24 @@ export async function buildPaperDocxDocument(
     );
   }
   const sections = qpgPaperSections(paper);
-  const byId = new Map(paper.questions.map((q) => [q.id, q]));
+  const byIdQueues = new Map<string, typeof paper.questions>();
+  for (const q of paper.questions) {
+    const list = byIdQueues.get(q.id) ?? [];
+    list.push(q);
+    byIdQueues.set(q.id, list);
+  }
+  const usedQuestions = new Set<object>();
+  const takeById = (qid: string) => {
+    const next = (byIdQueues.get(qid) ?? []).find((q) => !usedQuestions.has(q));
+    if (next) usedQuestions.add(next);
+    return next;
+  };
   // Question numbering is global across the paper (1..N), matching
   // the answer key and the OMR sheet — sections only group them.
   let globalIndex = 0;
   for (const section of sections) {
     children.push(
-      new Paragraph({ text: section.headingBn, heading: HeadingLevel.HEADING_2 }),
+      new Paragraph({ text: qpgSectionHeading(section, qpgPaperLanguageOf(s)), heading: HeadingLevel.HEADING_2, keepNext: true }),
     );
     if (
       section.answerCount &&
@@ -158,7 +189,7 @@ export async function buildPaperDocxDocument(
       );
     }
     for (const qid of section.questionIds) {
-      const q = byId.get(qid);
+      const q = takeById(qid);
       if (!q) continue;
       globalIndex += 1;
       if (q.type === 'cq' && q.parts && q.parts.length > 0) {
@@ -176,7 +207,7 @@ export async function buildPaperDocxDocument(
         );
         for (const p of q.parts) {
           children.push(
-            new Paragraph({ children: richRuns(TextRun, `${p.label}. `, `${p.question} (${p.marks} ${labels.marksWord})`, qpgRichEnabled(q)) }),
+            new Paragraph({ children: richRuns(TextRun, `${qpgCqPartLabel(p.label, qpgPaperLanguageOf(s))}. `, `${p.question} (${p.marks} ${labels.marksWord})`, qpgRichEnabled(q)) }),
           );
         }
         continue;
@@ -196,22 +227,51 @@ export async function buildPaperDocxDocument(
       );
     }
   }
+  // Orphans (in the paper, in no section) print at the end.
+  for (const q of paper.questions) {
+    if (usedQuestions.has(q)) continue;
+    globalIndex += 1;
+    children.push(
+      new Paragraph({
+        children: richRuns(TextRun, `${globalIndex}. `, q.type === 'cq' ? (q.stimulus ?? q.questionText) : q.questionText, qpgRichEnabled(q), true),
+        keepNext: true,
+      }),
+    );
+    if (q.type === 'cq' && q.parts) {
+      for (const part of q.parts) {
+        children.push(new Paragraph({ children: richRuns(TextRun, `${qpgCqPartLabel(part.label, qpgPaperLanguageOf(s))}. `, `${part.question} (${part.marks} ${labels.marksWord})`, qpgRichEnabled(q)) }));
+      }
+    } else {
+      (q.options ?? []).forEach((o) => {
+        children.push(new Paragraph({ children: richRuns(TextRun, `${qpgOptionLabel(qpgLayoutOf(paper.setup), o.letter)} `, o.text, qpgRichEnabled(q)) }));
+      });
+    }
+  }
   if (
     opts.includeAnswerKey &&
-    paper.questions.some((q) => (q.type === 'mcq' && q.correctLetter) || q.explanation?.trim())
+    paper.questions.some((q) => (q.type === 'mcq' && q.correctLetter) || q.explanation?.trim() || (q.parts ?? []).some((part) => part.answerOutline?.trim()))
   ) {
     children.push(
       new Paragraph({ text: labels.answerKey, heading: HeadingLevel.HEADING_2 }),
     );
     // MCQ letters + short/written/fill explanations (batch 2) —
     // the numbers stay the paper numbers so the key lines up.
-    paper.questions.forEach((q, i) => {
+    const renderIndices = qpgPaperRenderIndices(paper);
+    const numberOf = new Map(renderIndices.map((qi, at) => [qi, at + 1]));
+    renderIndices.forEach((i) => {
+      const q = paper.questions[i];
+      const n = numberOf.get(i) ?? i + 1;
       if (q.type === 'mcq' && q.correctLetter) {
-        children.push(new Paragraph({ text: `${i + 1}. ${qpgLayoutOf(paper.setup).optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(qpgLayoutOf(paper.setup), q.correctLetter)}` }));
+        children.push(new Paragraph({ text: `${n}. ${qpgLayoutOf(paper.setup).optionStyle === 'latin' ? q.correctLetter : qpgOptionLabel(qpgLayoutOf(paper.setup), q.correctLetter)}` }));
+      }
+      for (const part of q.parts ?? []) {
+        if (part.answerOutline?.trim()) {
+          children.push(new Paragraph({ children: richRuns(TextRun, `${n}. ${qpgCqPartLabel(part.label, qpgPaperLanguageOf(s))}. `, part.answerOutline.trim(), false) }));
+        }
       }
       if (q.explanation?.trim()) {
         children.push(
-          new Paragraph({ children: richRuns(TextRun, `${i + 1}. `, q.explanation.trim(), false) }),
+          new Paragraph({ children: richRuns(TextRun, `${n}. `, q.explanation.trim(), false) }),
         );
       }
     });
@@ -223,8 +283,31 @@ export async function buildPaperDocxDocument(
     }),
   );
 
+  const marginMm = Math.min(25, Math.max(10, Number.isFinite(s.marginMm) ? (s.marginMm as number) : 12));
+  const marginTwips = Math.round(marginMm * 56.7);
   return new Document({
-    sections: [{ children }],
+    styles: {
+      default: {
+        document: {
+          run: {
+            font: { ascii: 'Calibri', hAnsi: 'Calibri', cs: 'Hind Siliguri', eastAsia: 'Hind Siliguri' },
+            size: 24,
+          },
+          paragraph: { spacing: { line: 360 } },
+        },
+      },
+    },
+    sections: [
+      {
+        properties: {
+          page: {
+            size: { width: 11906, height: 16838 },
+            margin: { top: marginTwips, bottom: marginTwips, left: marginTwips, right: marginTwips },
+          },
+        },
+        children,
+      },
+    ],
   });
 }
 
@@ -245,6 +328,6 @@ export async function downloadCleanPaperDocx(
     a.click();
     a.remove();
   } finally {
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 }
