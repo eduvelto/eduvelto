@@ -425,7 +425,7 @@
 {
 "w": "CEO",
 "pos": "n",
-"def": "the corporate executive responsible for the operations of the firm; reports to a board of directors; may appoint other managers (including a president)",
+"def": "chief executive officer: the person with the highest position in a company, responsible for its overall management",
 "bn": "প্রধান নির্বাহী কর্মকর্তা",
 "ex": "The CEO announced the new plan."
 },
@@ -1201,7 +1201,7 @@
 "w": "gosh",
 "pos": "interj",
 "def": "A mild expression of surprise or enthusiasm.",
-"bn": "হায় ভগবান",
+"bn": "ওমা!; হায়!",
 "ex": "Gosh, I didn’t realize I’d cause so much trouble!",
 "ipa": "/ɡɒʃ/"
 },
@@ -1360,7 +1360,7 @@
 {
 "w": "huh",
 "pos": "interj",
-"def": "used to express amusement or subtle surprise.",
+"def": "used to express surprise, confusion, or to ask someone to repeat something",
 "bn": "তাই না",
 "ex": "Huh! I'm sure I locked it when I left.",
 "ipa": "/hʌ/"
@@ -1794,7 +1794,7 @@
 "pos": "n",
 "def": "a metric unit of length equal to one thousandth of a meter",
 "bn": "মিমি",
-"ex": "July is my favourite month."
+"ex": "The line is 10 mm long."
 },
 {
 "w": "mm-hmm",

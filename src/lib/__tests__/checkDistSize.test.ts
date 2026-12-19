@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // @ts-expect-error — plain .mjs build script, no type declarations
-import { findBrokenHtmlRefs } from '../../../scripts/check-dist-size.mjs';
+import { distBudgetWarnings, findBrokenHtmlRefs } from '../../../scripts/check-dist-size.mjs';
 
 function fixture(html: string, assets: string[] = []): string {
   const dir = mkdtempSync(join(tmpdir(), 'dist-guard-'));
@@ -42,5 +42,44 @@ describe('findBrokenHtmlRefs', () => {
     const problems = await findBrokenHtmlRefs(dir);
     expect(problems).toHaveLength(1);
     expect(problems[0].problem).toContain('data-stck');
+  });
+});
+
+describe('distBudgetWarnings (19 Dec 2026 near-limit guard)', () => {
+  const MiB = 1024 * 1024;
+
+  it('warns on a modnet-sized asset (24.69 MiB = 98.8% of cap)', () => {
+    const warnings = distBudgetWarnings({
+      oversized: [],
+      largest: { path: 'models/modnet.onnx', size: 24.69 * MiB },
+      total: 9436,
+    });
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('models/modnet.onnx');
+    expect(warnings[0]).toContain('98.8%');
+  });
+
+  it('stays silent well under both limits', () => {
+    expect(
+      distBudgetWarnings({
+        oversized: [],
+        largest: { path: 'assets/app.js', size: 2 * MiB },
+        total: 9436,
+      }),
+    ).toEqual([]);
+  });
+
+  it('warns on file count at/over 80% of 20,000', () => {
+    const warnings = distBudgetWarnings({
+      oversized: [],
+      largest: { path: 'assets/app.js', size: 2 * MiB },
+      total: 16000,
+    });
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('16000 files');
+  });
+
+  it('handles an empty dist', () => {
+    expect(distBudgetWarnings({ oversized: [], largest: null, total: 0 })).toEqual([]);
   });
 });

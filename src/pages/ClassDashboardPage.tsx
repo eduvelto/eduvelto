@@ -36,6 +36,7 @@ import { useLanguage, T, TabT } from '../i18n/LanguageContext';
 import { listBooksForClass, listBooksForClassPage, getPublishedBook, type Book, type ClassListCursor } from '../lib/content';
 import { listMyAttempts, listQuizzesForClass, listQuizzesForClassPage, bookTitleOf, type Quiz, type QuizAttempt } from '../lib/exams';
 import { getClassStats, type ClassStats, type ClassSubjectStats } from '../lib/classStats';
+import { takeClassDetailInitialData } from '../lib/initialData';
 import { listBookmarks } from '../lib/bookmarks';
 import {
   listQuizSummaries,
@@ -157,8 +158,33 @@ export default function ClassDashboardPage() {
   // ~25–30 reads instead of 638. When the stats doc does not exist yet
   // (before the first loader run that writes it), the page falls back to
   // the old full-list fetch — same reads as before, never a zero.
-  const [stats, setStats] = useState<ClassStats | null | undefined>(undefined);
-  const [books, setBooks] = useState<Book[] | null>(null);
+  // Prerender seed (19 Dec 2026, AdSense Low Value fix): the static
+  // HTML for /class/<slug> carries the level's first book page +
+  // book-side aggregates (__INITIAL_DATA__), so SSR renders the real
+  // dashboard instead of a loading shell and hydration starts from
+  // it. The live load() below still runs and replaces the seed with
+  // the stats doc (quiz aggregates included) — the seed's quizCount
+  // 0 is never displayed on the home tab (no-numbers rule) and is
+  // gone before the Tests tab can be opened from a fresh load.
+  const [seed] = useState(() => (def ? takeClassDetailInitialData(def.slug) : null));
+  const seedStats: ClassStats | null =
+    seed && def
+      ? {
+          slug: def.slug,
+          educationType: def.educationType,
+          classLevels: [...def.classLevels],
+          bookCount: seed.bookCount,
+          quizCount: 0,
+          totalQuestions: seed.totalQuestions,
+          totalChapters: seed.totalChapters,
+          totalQuizQuestions: 0,
+          subjects: seed.subjects.map((s) => ({ ...s, quizCount: 0 })),
+          quizTitles: {},
+          updatedAt: null,
+        }
+      : null;
+  const [stats, setStats] = useState<ClassStats | null | undefined>(seedStats ?? undefined);
+  const [books, setBooks] = useState<Book[] | null>(seed ? seed.books : null);
   const [booksPage, setBooksPage] = useState(1);
   const [booksCursors, setBooksCursors] = useState<Array<ClassListCursor | null>>([null]);
   const [quizzes, setQuizzes] = useState<Quiz[] | null>(null);
@@ -174,8 +200,14 @@ export default function ClassDashboardPage() {
   async function load() {
     if (!def) return;
     setError(false);
-    setStats(undefined);
-    setBooks(null);
+    // With a prerender seed for this slug, keep showing it while the
+    // live stats/books fetch runs (no flash back to the loading
+    // shell); the fetch results replace it below. A slug change has
+    // no seed (payload is consume-once, slug-checked), so it resets.
+    if (!seed || seedStats?.slug !== def.slug) {
+      setStats(undefined);
+      setBooks(null);
+    }
     setBooksPage(1);
     setBooksCursors([null]);
     setQuizzes(null);

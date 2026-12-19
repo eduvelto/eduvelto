@@ -6716,9 +6716,9 @@
 {
 "w": "corporation",
 "pos": "n",
-"def": "a business firm whose articles of incorporation have been approved in some state",
+"def": "a large company or organisation that is legally recognised as a single body",
 "bn": "নিগম",
-"ex": "He was a big chap with a corporation already, and a flat face rather like Dora's, and he had a thin black moustache",
+"ex": "The corporation employs thousands of people.",
 "ipa": "/ˌkɔː.pəˈɹeɪ.ʃən/"
 },
 {
@@ -19493,7 +19493,7 @@
 {
 "w": "occupation",
 "pos": "n",
-"def": "A person's job or profession.",
+"def": "a person's job or profession; the work that someone does",
 "bn": "পেশা",
 "ex": "Teaching is her occupation.",
 "ipa": "/ɒkjəˈpeɪʃən/"

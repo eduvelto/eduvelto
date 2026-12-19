@@ -1659,13 +1659,32 @@ async function handleRequest(context) {
     // 301 to the lang-prefixed canonical like faq above.
     'about', 'contact', 'privacy-policy', 'terms', 'editorial-policy',
     'founder', 'content-accuracy', 'disclaimer', 'certificate-policy',
+    // AdSense bare-route sweep (19 Dec 2026): the remaining
+    // LEGACY_PUBLIC_SEGMENTS single-segment routes (src/lib/
+    // langRouting.ts) still served the SPA shell with 200 at their
+    // bare URLs and only redirected client-side — crawlers saw a
+    // duplicate shell instead of the page. Same 301 treatment.
+    'support', 'suggestions', 'study', 'why-eduvelto', 'install',
+    'ai-teacher', 'ai-assistant', 'skills', 'search', 'guides',
   ]);
+  // Bare aliases whose target is NOT /{lang}/<same path> (mirrors
+  // LEGACY_ALIASES + the /privacy special case in langRouting.ts).
+  const BARE_ALIAS_REDIRECTS = {
+    bcs: '/jobs/bcs',
+    bank: '/jobs/bank',
+    primary: '/jobs/primary-teacher',
+    ntrca: '/jobs/ntrca',
+    admission: '/admissions',
+    privacy: '/privacy-policy',
+  };
   const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games', 'services', 'store', 'convert']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
     let bareTarget = null;
-    if (bareSegs.length === 1 && BARE_LANG_REDIRECTS.has(bareFirst)) {
+    if (bareSegs.length === 1 && BARE_ALIAS_REDIRECTS[bareFirst]) {
+      bareTarget = `/${defaultLang}${BARE_ALIAS_REDIRECTS[bareFirst]}`;
+    } else if (bareSegs.length === 1 && BARE_LANG_REDIRECTS.has(bareFirst)) {
       bareTarget = `/${defaultLang}/${bareFirst}`;
     } else if (BARE_PREFIX_REDIRECTS.has(bareFirst)) {
       if ((bareFirst === 'store' || bareFirst === 'convert') && bareSegs.length <= 2) {

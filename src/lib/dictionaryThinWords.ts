@@ -3,7 +3,7 @@
 // Generated 2026-12-19: 83 thin of 6865 words (present <= 3 of 6 fields: IPA / synonyms / CEFR / Bangla example / word family / collocations).
 // Coverage at generation: IPA 6768, synonyms 5910, CEFR 4013, Bangla examples 6244, word family 2125, collocations 2304.
 // By missing-count: {"0":0,"1":206,"2":6576,"3":3,"4":1,"5":19,"6":60}.
-// Indexable core (19 Dec 2026 cut): 1810 words; all other words noindex, follow + out of sitemap, pages stay live.
+// Indexable core (19 Dec 2026 cut): 1811 words; all other words noindex, follow + out of sitemap, pages stay live.
 /** Dictionary words that are thin (present <= 3 of the 6 enrichment fields, v2). */
 export const THIN_DICTIONARY_WORDS: ReadonlySet<string> = new Set([
   "aah",
@@ -7284,6 +7284,7 @@ export const INDEXABLE_DICTIONARY_WORDS: ReadonlySet<string> = new Set([
   "core",
   "corner",
   "corporate",
+  "corporation",
   "correlate",
   "correspondence",
   "corruption",
@@ -8699,4 +8700,4 @@ export const INDEXABLE_DICTIONARY_WORDS: ReadonlySet<string> = new Set([
 ]);
 
 /** How many dictionary words are in the indexable core. */
-export const INDEXABLE_DICTIONARY_WORD_COUNT = 1810;
+export const INDEXABLE_DICTIONARY_WORD_COUNT = 1811;

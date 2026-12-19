@@ -1707,9 +1707,13 @@ export function parseChapterRestDoc(doc) {
  *  always self-consistent — and they are exactly what the page's
  *  fallback (booksForClass over the live list) would compute. */
 export const CLASS_LEVEL_BOOK_FILTERS = [
-  // 5 Dec 2026 (library rollout): Class 8 books landed (12 books,
-  // imported Dec 2026) — mirror of the classLevels.ts patch.
-  { slug: 'class-6-8', educationType: 'Class 8', classLevels: ['Class 8'] },
+  // 19 Dec 2026 (AdSense class-detail prerender): mirror the current
+  // classLevels.ts mapping — Class 6–8 spans 'Class 6'/'Class 7'/
+  // 'Class 8' rows whose educationType varies by source (NCTB
+  // textbooks vs Class 8 question banks), so it matches on
+  // classLevel alone (levelMatchesRow). The old filter (educationType
+  // 'Class 8' + ['Class 8']) silently missed live Class 6/7 books.
+  { slug: 'class-6-8', educationType: 'Class 8', classLevels: ['Class 6', 'Class 7', 'Class 8'] },
   { slug: 'class-9-10', educationType: 'SSC', classLevels: ['SSC'] },
   { slug: 'hsc', educationType: 'HSC', classLevels: ['HSC'] },
   { slug: 'technical', educationType: 'Technical', classLevels: ['Ssc Vocational', 'Hsc Vocational', 'Bmt'] },
@@ -1719,10 +1723,22 @@ export const CLASS_LEVEL_BOOK_FILTERS = [
 /** Per-level {slug, bookCount, subjectCount} from a book list —
  *  the booksForClass / subjectsForClass formulas (distinct sorted
  *  departments). Levels with no educationType have no books (0/0). */
+/** Books belonging to one level — mirror of levelMatchesRow() in
+ *  src/lib/classLevels.ts (Class 6–8 matches on classLevel alone;
+ *  every other level also requires its educationType). */
+export function booksForClassLevel(books, slug) {
+  const filter = CLASS_LEVEL_BOOK_FILTERS.find((f) => f.slug === slug);
+  if (!filter || !filter.educationType) return [];
+  return books.filter(
+    (b) =>
+      filter.classLevels.includes(b.classLevel) &&
+      (slug === 'class-6-8' || b.educationType === filter.educationType),
+  );
+}
+
 export function buildClassLevelCounts(books) {
-  return CLASS_LEVEL_BOOK_FILTERS.map(({ slug, educationType, classLevels }) => {
-    if (!educationType) return { slug, bookCount: 0, subjectCount: 0 };
-    const levelBooks = books.filter((b) => b.educationType === educationType && classLevels.includes(b.classLevel));
+  return CLASS_LEVEL_BOOK_FILTERS.map(({ slug }) => {
+    const levelBooks = booksForClassLevel(books, slug);
     const subjects = [...new Set(levelBooks.map((b) => b.department).filter(Boolean))].sort();
     return { slug, bookCount: levelBooks.length, subjectCount: subjects.length };
   });
@@ -2310,6 +2326,44 @@ export function buildLibraryPayload(path, books) {
  *  levels, so they are not used here). Always all seven levels. */
 export function buildClassIndexPayload(path, books) {
   return { kind: 'class-index', path, levels: buildClassLevelCounts(books) };
+}
+
+/** Class-detail payload (AdSense Low Value fix, 19 Dec 2026): the
+ *  five /class/<slug> dashboards are indexable but prerendered as
+ *  ~230-word loading shells — their books/stats load from Firestore
+ *  client-side, so crawlers never saw the real body. This payload
+ *  carries the level's first page of books (20, document-ID order —
+ *  the same page size the dashboard fetches live) plus book-side
+ *  aggregates computed from the same books list, so SSR renders the
+ *  real dashboard (book cards + subject links) and hydration starts
+ *  from it before the live stats fetch replaces it. Quiz aggregates
+ *  are NOT carried (the prerender has no quiz source; the home tab
+ *  displays no quiz count) — the client seeds quizCount 0 only until
+ *  the live stats doc lands. Returns null for an unknown slug. */
+export function buildClassDetailPayload(path, slug, books) {
+  const filter = CLASS_LEVEL_BOOK_FILTERS.find((f) => f.slug === slug);
+  if (!filter) return null;
+  const levelBooks = booksForClassLevel(books, slug);
+  const subjects = new Map();
+  for (const b of levelBooks) {
+    const name = b.department || b.subject || '';
+    if (!name) continue;
+    const s = subjects.get(name) ?? { name, bookCount: 0, questionCount: 0, chapterCount: 0 };
+    s.bookCount += 1;
+    s.questionCount += b.questionCount ?? 0;
+    s.chapterCount += b.chapterCount ?? 0;
+    subjects.set(name, s);
+  }
+  return {
+    kind: 'class-detail',
+    path,
+    slug,
+    books: levelBooks.slice(0, 20).map(toPayloadBook),
+    bookCount: levelBooks.length,
+    totalQuestions: levelBooks.reduce((s, b) => s + (b.questionCount ?? 0), 0),
+    totalChapters: levelBooks.reduce((s, b) => s + (b.chapterCount ?? 0), 0),
+    subjects: [...subjects.values()].sort((a, b) => a.name.localeCompare(b.name)),
+  };
 }
 
 // Home payload (P0-2, 27 Nov 2026): the aggregates the homepage
@@ -3068,6 +3122,12 @@ async function main() {
         let initialData;
         if (barePath === '/books' || barePath === '/library') initialData = buildLibraryPayload(url, books);
         else if (barePath === '/class') initialData = buildClassIndexPayload(url, books);
+        else if (barePath.startsWith('/class/')) {
+          // Class dashboards (19 Dec 2026): seed books + aggregates
+          // so the indexable static HTML is the real dashboard, not
+          // a loading shell. Unknown slugs get no payload.
+          initialData = buildClassDetailPayload(url, barePath.slice('/class/'.length), books) ?? undefined;
+        }
         else if (barePath === '/') initialData = buildHomePayload(url, books);
         const page = await buildPage({ url, lang, initialData, prependHtml: buildHubLinksHtml(barePath, lang) });
         writeFile(distDir, outPath(lang, barePath), page);

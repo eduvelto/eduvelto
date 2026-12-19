@@ -260,6 +260,30 @@ describe('take* seams', () => {
     const got = mod.takeClassIndexInitialData();
     expect(got?.levels).toHaveLength(5);
   });
+
+  it('takeClassDetailInitialData is slug-checked (19 Dec 2026)', async () => {
+    const payload = {
+      kind: 'class-detail',
+      path: '/bn/class/hsc',
+      slug: 'hsc',
+      books: [{ id: 'hsc-bangla', title: 'HSC Bangla', department: 'Bangla', classLevel: 'HSC', educationType: 'HSC', chapterCount: 10, questionCount: 100 }],
+      bookCount: 37,
+      totalQuestions: 5000,
+      totalChapters: 300,
+      subjects: [{ name: 'Bangla', bookCount: 12, questionCount: 1000, chapterCount: 90 }],
+    };
+    setupDom({ pathname: '/bn/class/hsc', jsonText: JSON.stringify(payload) });
+    const mod = await loadReader();
+    // Wrong slug consumes the payload and returns null (live load).
+    expect(mod.takeClassDetailInitialData('madrasa')).toBeNull();
+    setupDom({ pathname: '/bn/class/hsc', jsonText: JSON.stringify(payload) });
+    const mod2 = await loadReader();
+    const got = mod2.takeClassDetailInitialData('hsc');
+    expect(got?.bookCount).toBe(37);
+    expect(got?.books).toHaveLength(1);
+    expect(got?.books[0].title).toBe('HSC Bangla');
+    expect(got?.subjects[0].name).toBe('Bangla');
+  });
 });
 
 describe('prerender-built payloads pass the reader (shared shape)', () => {

@@ -63,10 +63,27 @@ export type PayloadHomePopularBook = {
   chapterCount?: number;
 };
 
+export type PayloadClassSubject = {
+  name: string;
+  bookCount: number;
+  questionCount: number;
+  chapterCount: number;
+};
+
 export type InitialDataPayload =
   | { kind: 'book'; path: string; book: PrerenderBook; chapters: PrerenderChapter[] }
   | { kind: 'library'; path: string; books: PrerenderBook[]; lastDocId: string | null; hasMore: boolean }
   | { kind: 'class-index'; path: string; levels: PayloadClassLevel[] }
+  | {
+      kind: 'class-detail';
+      path: string;
+      slug: string;
+      books: PrerenderBook[];
+      bookCount: number;
+      totalQuestions: number;
+      totalChapters: number;
+      subjects: PayloadClassSubject[];
+    }
   | {
       kind: 'home';
       path: string;
@@ -136,6 +153,12 @@ export function toPayloadChapter(chapter: PrerenderChapter): PrerenderChapter;
 export function buildBookPayload(path: string, book: PrerenderBook, previewChapters: PrerenderChapter[]): Extract<InitialDataPayload, { kind: 'book' }>;
 export function buildLibraryPayload(path: string, books: PrerenderBook[]): Extract<InitialDataPayload, { kind: 'library' }>;
 export function buildClassIndexPayload(path: string, books: PrerenderBook[]): Extract<InitialDataPayload, { kind: 'class-index' }>;
+export function booksForClassLevel(books: PrerenderBook[], slug: string): PrerenderBook[];
+export function buildClassDetailPayload(
+  path: string,
+  slug: string,
+  books: PrerenderBook[],
+): Extract<InitialDataPayload, { kind: 'class-detail' }> | null;
 export function buildHomePayload(path: string, books: PrerenderBook[]): Extract<InitialDataPayload, { kind: 'home' }>;
 export function buildBookHead(book: PrerenderBook, lang: string): string;
 export function buildBookSummary(book: PrerenderBook, lang: string): string;

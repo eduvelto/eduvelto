@@ -464,7 +464,7 @@
 "w": "Aug",
 "pos": "n",
 "def": "the month following July and preceding September",
-"bn": "আগ",
+"bn": "আগস্ট (সংক্ষেপ)",
 "ex": "Aug is short for August."
 },
 {
@@ -1622,9 +1622,9 @@
 {
 "w": "Corp",
 "pos": "n",
-"def": "a business firm whose articles of incorporation have been approved in some state",
+"def": "short for corporation: a large business company",
 "bn": "কর্পোরেশন",
-"ex": "He works for a large corp."
+"ex": "The name of the corp. appears on the contract."
 },
 {
 "w": "corpse",
@@ -2121,9 +2121,9 @@
 {
 "w": "EC",
 "pos": "n",
-"def": "an international organization of European countries formed after World War II to reduce trade barriers and increase cooperation among its members",
+"def": "European Community: a group of European countries that worked together on trade and policy (later part of the European Union)",
 "bn": "ইউরোপীয় সম্প্রদায়",
-"ex": "he tried to take Britain into the European Union"
+"ex": "Britain joined the EC in 1973."
 },
 {
 "w": "Ed",
@@ -2160,14 +2160,14 @@
 {
 "w": "EEC",
 "pos": "n",
-"def": "an international organization of European countries formed after World War II to reduce trade barriers and increase cooperation among its members",
+"def": "European Economic Community: the former European trade group that later became part of the European Union",
 "bn": "ইউরোপীয় অর্থনৈতিক সম্প্রদায়",
-"ex": "he tried to take Britain into the European Union"
+"ex": "The EEC was formed in 1958 to reduce trade barriers in Europe."
 },
 {
 "w": "eg",
 "pos": "adv",
-"def": "\"for example\" or \"for the sake of an example\": used to introduce an illustrative example or short list of examples.",
+"def": "for example (used to introduce an example or a short list of examples)",
 "bn": "যেমন",
 "ex": "He likes fruit, eg apples and bananas."
 },
@@ -2647,7 +2647,7 @@
 "pos": "n",
 "def": "A unit of measure equal to twelve inches or one third of a yard, equal to exactly 30.48 centimetres.",
 "bn": "ফুট",
-"ex": "The flag pole at the local high school is about 20 feet high."
+"ex": "He is 6 ft tall."
 },
 {
 "w": "furnish",
@@ -2857,7 +2857,7 @@
 {
 "w": "gp",
 "pos": "n",
-"def": "a physician who is not a specialist but treats all illnesses",
+"def": "general practitioner: a doctor who treats general illnesses and is not a specialist",
 "bn": "জিপি",
 "ex": "She went to see her GP."
 },
@@ -3270,7 +3270,7 @@
 {
 "w": "ie",
 "pos": "adv",
-"def": "a figure of speech used as a way to provide further information, or to be more specific or exact about something",
+"def": "that is; in other words (used to explain something more exactly)",
 "bn": "অর্থাৎ",
 "ex": "He is a vegetarian, ie he eats no meat."
 },
@@ -3287,7 +3287,7 @@
 "pos": "n",
 "def": "a United Nations agency to promote trade by increasing the exchange stability of the major currencies",
 "bn": "আইএমএফ",
-"ex": "Your turn, your turn / It's just business, cattle prods and the IMF"
+"ex": "The IMF lends money to member countries in financial difficulty."
 },
 {
 "w": "imperial",
@@ -4576,7 +4576,7 @@
 "pos": "n",
 "def": "a metric unit of volume equal to one thousandth of a liter",
 "bn": "মিলি",
-"ex": "In addition, 0.5 ml of 1% lidocaine HCl was injected subcutaneously in the postauricular area for local anesthesia"
+"ex": "Add 250 ml of milk."
 },
 {
 "w": "monarch",
@@ -4677,7 +4677,7 @@
 {
 "w": "MP",
 "pos": "n",
-"def": "A Member of Parliament.",
+"def": "Member of Parliament: a person elected to represent an area in parliament",
 "bn": "এমপি",
 "ex": "She is the MP for York."
 },
@@ -4829,7 +4829,7 @@
 "pos": "n",
 "def": "Initialism of National Health Service",
 "bn": "এনএইচএস",
-"ex": "Thank god for the NHS, because if I had to pay for these sessions myself I wouldnʼt get close to halfway to recovery before bankrupting myself"
+"ex": "She works for the NHS as a nurse."
 },
 {
 "w": "Nicholas",
@@ -4945,9 +4945,9 @@
 {
 "w": "NT",
 "pos": "n",
-"def": "an organization concerned to preserve historic monuments and buildings and places of historical interest or natural beauty; founded in 1895 and supported by endowment and private subscription",
+"def": "National Trust: a British organisation that protects historic buildings and places of natural beauty",
 "bn": "ন্যাশনাল ট্রাস্ট",
-"ex": "The NT looks after old houses."
+"ex": "The NT looks after old houses and gardens."
 },
 {
 "w": "nuisance",
@@ -5302,7 +5302,7 @@
 {
 "w": "pp",
 "pos": "n",
-"def": "Initialism of percentage point",
+"def": "initialism of percentage point(s): the unit for the difference between two percentages",
 "bn": "শতাংশ পয়েন্ট",
 "ex": "Inflation rose by two pp."
 },
@@ -5404,7 +5404,7 @@
 {
 "w": "RAF",
 "pos": "n",
-"def": "the airforce of Great Britain",
+"def": "Royal Air Force: the air force of the United Kingdom",
 "bn": "আরএএফ",
 "ex": "He joined the RAF."
 },
@@ -6225,7 +6225,7 @@
 "w": "St",
 "pos": "n",
 "def": "Short for Saint or Street.",
-"bn": "সেন্ট",
+"bn": "সেন্ট; রাস্তা (সংক্ষেপ)",
 "ex": "St Paul's Cathedral is in London."
 },
 {
@@ -6553,7 +6553,7 @@
 "pos": "n",
 "def": "The most populous city in Australia.",
 "bn": "সিডনি",
-"ex": "Sydney is the most populous city in Australia."
+"ex": "Sydney is a large city in Australia."
 },
 {
 "w": "takeover",
@@ -6600,7 +6600,7 @@
 "pos": "n",
 "def": "Short for telephone.",
 "bn": "টেলি",
-"ex": "How much is that Rolls Royce? We are talking telephone numbers."
+"ex": "Tel: 01234 567890."
 },
 {
 "w": "telecommunication",

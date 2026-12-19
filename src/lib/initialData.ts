@@ -88,10 +88,29 @@ export interface PayloadClassLevel {
   subjectCount: number;
 }
 
+/** One subject row of a class-detail payload: book-side aggregates
+ *  only (no quiz counts — the prerender has no quiz source). */
+export interface PayloadClassSubject {
+  name: string;
+  bookCount: number;
+  questionCount: number;
+  chapterCount: number;
+}
+
 export type InitialData =
   | { kind: 'book'; path: string; book: PayloadBook; chapters: PayloadChapter[] }
   | { kind: 'library'; path: string; books: PayloadBook[]; lastDocId: string | null; hasMore: boolean }
   | { kind: 'class-index'; path: string; levels: PayloadClassLevel[] }
+  | {
+      kind: 'class-detail';
+      path: string;
+      slug: string;
+      books: PayloadBook[];
+      bookCount: number;
+      totalQuestions: number;
+      totalChapters: number;
+      subjects: PayloadClassSubject[];
+    }
   | { kind: 'home'; path: string; countsByType: Record<string, number>; honoursCount: number; mastersCount: number; totalCount: number; popular: HomePopularBook[] };
 
 /** One Popular-Books row as carried in the home payload: only the
@@ -212,6 +231,25 @@ export function isInitialData(v: unknown): v is InitialData {
       );
     case 'class-index':
       return Array.isArray(v.levels) && v.levels.every(isPayloadClassLevel);
+    case 'class-detail':
+      return (
+        typeof v.slug === 'string' &&
+        v.slug !== '' &&
+        Array.isArray(v.books) &&
+        v.books.every(isPayloadBook) &&
+        typeof v.bookCount === 'number' &&
+        typeof v.totalQuestions === 'number' &&
+        typeof v.totalChapters === 'number' &&
+        Array.isArray(v.subjects) &&
+        v.subjects.every(
+          (s) =>
+            isRecord(s) &&
+            typeof s.name === 'string' &&
+            typeof s.bookCount === 'number' &&
+            typeof s.questionCount === 'number' &&
+            typeof s.chapterCount === 'number',
+        )
+      );
     case 'home':
       return isHomePayload(v);
     default:
@@ -372,6 +410,32 @@ export function takeClassIndexInitialData(): { levels: PayloadClassLevel[] } | n
   const slugs = new Set(d.levels.map((s) => s.slug));
   if (!CLASS_LEVELS.every((def) => slugs.has(def.slug))) return null;
   return { levels: d.levels };
+}
+
+/**
+ * Class-detail seam (19 Dec 2026): the dashboard's first book page +
+ * book-side aggregates for THIS slug, or null — in which case the
+ * page loads live as before. Consumes the payload on every call.
+ * Quiz aggregates are absent by design (see buildClassDetailPayload
+ * in scripts/prerender.mjs); the caller seeds them as 0 until the
+ * live stats doc replaces the seed.
+ */
+export function takeClassDetailInitialData(slug: string): {
+  books: Book[];
+  bookCount: number;
+  totalQuestions: number;
+  totalChapters: number;
+  subjects: PayloadClassSubject[];
+} | null {
+  const d = readInitialData();
+  if (!d || d.kind !== 'class-detail' || d.slug !== slug) return null;
+  return {
+    books: d.books.map(hydrateBook),
+    bookCount: d.bookCount,
+    totalQuestions: d.totalQuestions,
+    totalChapters: d.totalChapters,
+    subjects: d.subjects,
+  };
 }
 
 /** Home seam: the payload's aggregates (counts + Popular Books),

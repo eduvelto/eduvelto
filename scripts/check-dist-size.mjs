@@ -32,6 +32,36 @@ export const PAGES_MAX_ASSET_BYTES = 25 * 1024 * 1024;
  *  production stayed stale for ~16 batches. Fail loudly here. */
 export const PAGES_MAX_FILES = 20000;
 
+/** Near-limit warning thresholds (19 Dec 2026): warn BEFORE the hard
+ *  fail so a growing asset (modnet.onnx at 24.69 MiB = 98.8% of the
+ *  cap) or file count is caught in the build log while there is still
+ *  room to act. Warnings never fail the build. */
+export const PAGES_ASSET_WARN_RATIO = 0.9;
+export const PAGES_FILES_WARN_RATIO = 0.8;
+
+/**
+ * Pure near-limit check for a checkDistSize() result. Returns warning
+ * strings (possibly empty): largest asset at/over 90% of the asset
+ * limit, and/or file count at/over 80% of the deployment file limit.
+ */
+export function distBudgetWarnings(result, limitBytes = PAGES_MAX_ASSET_BYTES) {
+  const warnings = [];
+  if (result.largest && result.largest.size >= limitBytes * PAGES_ASSET_WARN_RATIO) {
+    warnings.push(
+      `largest asset ${result.largest.path} is ${formatMiB(result.largest.size)} ` +
+        `(${((result.largest.size / limitBytes) * 100).toFixed(1)}% of the ${formatMiB(limitBytes)} ` +
+        'Cloudflare Pages single-asset limit) — it must not grow',
+    );
+  }
+  if (result.total >= PAGES_MAX_FILES * PAGES_FILES_WARN_RATIO) {
+    warnings.push(
+      `${result.total} files is ${((result.total / PAGES_MAX_FILES) * 100).toFixed(1)}% of the ` +
+        `${PAGES_MAX_FILES}-file Cloudflare Pages deployment limit`,
+    );
+  }
+  return warnings;
+}
+
 /**
  * Walk `dir` recursively and return every file over `limitBytes`,
  * largest first: [{ path, size }]. `path` is relative to `dir`.
@@ -197,6 +227,9 @@ if (isMain) {
               ? ` (largest: ${result.largest.path} — ${formatMiB(result.largest.size)})`
               : ''),
         );
+        for (const warning of distBudgetWarnings(result, limitBytes)) {
+          console.warn(`check-dist-size: WARNING — ${warning}`);
+        }
       }
     }
   }

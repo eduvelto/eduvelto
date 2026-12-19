@@ -24,6 +24,7 @@ import {
   buildDictionaryShell,
   buildDictionaryWordsData,
   buildHubLinksHtml,
+  buildClassDetailPayload,
   buildClassIndexPayload,
   buildClassLevelCounts,
   buildInitialDataScriptTag,
@@ -787,6 +788,37 @@ describe('__INITIAL_DATA__ payload builders', () => {
     expect(payload?.levels).toHaveLength(5);
     expect(payload?.levels.reduce((s, l) => s + l.bookCount, 0)).toBe(182);
   });
+
+  it('buildClassDetailPayload carries first book page + aggregates (19 Dec 2026)', () => {
+    const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
+    const { books } = normalizeBooksFixture(raw);
+    const payload = buildClassDetailPayload('/bn/class/hsc', 'hsc', books);
+    expect(payload?.kind).toBe('class-detail');
+    expect(payload?.slug).toBe('hsc');
+    expect(payload?.bookCount).toBe(37);
+    expect(payload?.books).toHaveLength(20); // dashboard page size
+    expect(payload?.subjects.reduce((s, x) => s + x.bookCount, 0)).toBe(37);
+    expect(payload?.totalChapters).toBeGreaterThan(0);
+    // Every carried book belongs to the level; no question content.
+    for (const b of payload?.books ?? []) {
+      expect(b.educationType).toBe('HSC');
+      expect(b.classLevel).toBe('HSC');
+    }
+    expect(JSON.stringify(payload)).not.toContain('"questions"');
+    // Unknown slug: no payload (page loads live, never a fake seed).
+    expect(buildClassDetailPayload('/bn/class/nope', 'nope', books)).toBeNull();
+    // Class 6–8 matches on classLevel alone (NCTB rows carry mixed
+    // educationType) — mirror of levelMatchesRow in classLevels.ts.
+    const mixed = [
+      ...books,
+      { id: 'c6-bangla', title: 'Class 6 Bangla', educationType: 'NCTB', classLevel: 'Class 6', department: 'Bangla', questionCount: 0, chapterCount: 5 },
+      { id: 'ssc-leak', title: 'SSC leak', educationType: 'NCTB', classLevel: 'SSC', department: 'Bangla', questionCount: 0, chapterCount: 5 },
+    ];
+    const c68 = buildClassDetailPayload('/bn/class/class-6-8', 'class-6-8', mixed as never);
+    expect(c68?.bookCount).toBe(13); // 12 fixture Class 8 + 1 Class 6 NCTB
+    expect(c68?.books.map((b) => b.id)).toContain('c6-bangla');
+    expect(c68?.books.map((b) => b.id)).not.toContain('ssc-leak');
+  });
 });
 
 describe('__INITIAL_DATA__ script tag (CSP-safe carrier)', () => {
@@ -1215,7 +1247,7 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
     // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
     // 6782 after words batch-07 (+70) + whichever/thou lift (19 Dec 2026).
-    expect(rendered).toHaveLength(1810); // owner indexation cut 19 Dec 2026: strong core only
+    expect(rendered).toHaveLength(1811); // owner indexation cut 19 Dec 2026: strong core only
     expect(rendered).not.toContain('/dictionary/abandon'); // non-core: live + noindex, follow
     expect(rendered).toContain('/dictionary/be');
     expect(rendered).not.toContain('/dictionary/color'); // non-core: live + noindex, follow
