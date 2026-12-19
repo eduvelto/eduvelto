@@ -112,9 +112,9 @@
     "w": "charter"
   },
   {
-    "bn": "অপরাধী দৌড়াতে শুরু করে এবং পুলিশ তার পিছু নেয়।",
-    "checkedAt": "2026-12-12",
-    "ex": "the culprit started to run and the cop took off in pursuit",
+    "bn": "ধাওয়াটি নদীর কাছে শেষ হয়েছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "The chase ended near the river.",
     "status": "ai-translated",
     "w": "chase"
   },
@@ -168,9 +168,9 @@
     "w": "cigarette"
   },
   {
-    "bn": "তারা ইউরোপের একটি দীর্ঘ সফরে গিয়েছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "they took an extended tour of Europe",
+    "bn": "বাল্ব জ্বালাতে বর্তনীর মধ্য দিয়ে বিদ্যুৎ প্রবাহিত হয়।",
+    "checkedAt": "2026-12-19",
+    "ex": "Electricity flows through the circuit to light the bulb.",
     "status": "ai-translated",
     "w": "circuit"
   }

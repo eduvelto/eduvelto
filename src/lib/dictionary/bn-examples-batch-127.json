@@ -98,9 +98,9 @@
     "w": "preference"
   },
   {
-    "bn": "এই ধারণার ওপর ভিত্তি করে যে সে আহত হয়েছে, আমরা অনুমান করতে পারি যে সে খেলবে না।",
-    "checkedAt": "2026-12-13",
-    "ex": "on the assumption that he has been injured, we can infer that he will not play",
+    "bn": "যুক্তিটি একটি ভুল পূর্বধারণার ওপর দাঁড়িয়ে আছে।",
+    "checkedAt": "2026-12-19",
+    "ex": "The argument rests on a false premise.",
     "status": "ai-translated",
     "w": "premise"
   },

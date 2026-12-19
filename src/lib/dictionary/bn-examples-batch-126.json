@@ -21,9 +21,9 @@
     "w": "passage"
   },
   {
-    "bn": "দলের এমন কেউ যে তার কাজের সঠিক অংশ করে না।",
-    "checkedAt": "2026-12-13",
-    "ex": "Somebody in a team who does not do their fair share of the work.",
+    "bn": "প্রত্যেক যাত্রীকে টিকিট দেখাতে হবে।",
+    "checkedAt": "2026-12-19",
+    "ex": "Every passenger must show a ticket.",
     "status": "ai-translated",
     "w": "passenger"
   },
@@ -70,16 +70,16 @@
     "w": "personality"
   },
   {
-    "bn": "নাগরিকদের অধিকারের নিরাপত্তা দিতে একটি সরকারি বাহিনী প্রয়োজন।",
-    "checkedAt": "2026-12-13",
-    "ex": "a public force is necessary to give security to the rights of citizens",
+    "bn": "সব কর্মীকে সভায় উপস্থিত থাকতে হবে।",
+    "checkedAt": "2026-12-19",
+    "ex": "All personnel must attend the meeting.",
     "status": "ai-translated",
     "w": "personnel"
   },
   {
-    "bn": "দৃষ্টবাদী মত থেকে যা আসে তা বিবেচনা করুন।",
-    "checkedAt": "2026-12-13",
-    "ex": "consider what follows from the positivist view",
+    "bn": "একজন শিক্ষার্থীর দৃষ্টিভঙ্গি থেকে নিয়মটি উপকারী।",
+    "checkedAt": "2026-12-19",
+    "ex": "From a student's perspective, the rule is helpful.",
     "status": "ai-translated",
     "w": "perspective"
   },

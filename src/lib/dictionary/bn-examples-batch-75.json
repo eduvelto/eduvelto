@@ -105,9 +105,9 @@
     "w": "tune"
   },
   {
-    "bn": "টেলিভিশন একটি মাধ্যম কারণ এটি দুর্লভও নয়, ভালোমতো সেদ্ধও নয়।",
-    "checkedAt": "2026-12-12",
-    "ex": "Television is a medium because it is neither rare nor well done",
+    "bn": "আমরা প্রতি সন্ধ্যায় টিভিতে খবর দেখি।",
+    "checkedAt": "2026-12-19",
+    "ex": "We watch the news on TV every evening.",
     "status": "ai-translated",
     "w": "tv"
   },

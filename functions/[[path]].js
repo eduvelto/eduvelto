@@ -1206,6 +1206,16 @@ export function isNoindexPath(cleanPath) {
   }
   if (rest.length === 0) return false;
   if (NOINDEX_FIRST_SEGMENTS.has(rest[0])) return true;
+  // Mirror NOINDEX_STATIC in src/lib/seo.ts (personal dictionary
+  // pages, health shells, circulars/calendar) so the edge
+  // X-Robots-Tag matches the prerendered robots meta — audit
+  // 19 Dec 2026 found /bn/dictionary/my-vocabulary meta-only.
+  if (new Set([
+    '/dictionary/my-vocabulary', '/dictionary/my-history',
+    '/health', '/health/medicines', '/health/diseases',
+    '/health/doctors', '/health/hospitals',
+    '/jobs/circulars', '/jobs/calendar',
+  ]).has(`/${rest.join('/')}`)) return true;
   // Login-gated dashboards inside public sections.
   if ((rest[0] === 'jobs' || rest[0] === 'admissions') && rest[1] === 'dashboard') return true;
   // Thin clusters noindexed 19 Dec 2026 (AdSense Low Value final
@@ -1229,7 +1239,10 @@ export function isNoindexFollowPath(cleanPath) {
   const bare = `/${rest.join('/')}`;
   return (
     /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(bare) ||
-    /^\/books\/[^/]+$/.test(bare) ||
+    // Book detail + login-gated chapter reader (chapter added
+    // 19 Dec 2026 Phase 1: chapter URLs served the 200 home shell
+    // with home canonical and no robots signal at the edge).
+    /^\/books\/[^/]+(\/chapters\/[^/]+)?$/.test(bare) ||
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(bare) ||
     /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(bare)
   );
@@ -1244,19 +1257,28 @@ export function isNoindexFollowPath(cleanPath) {
  *  prerendered phased page keeps its self-canonical + real title.
  *  Either way the robots meta is guaranteed present. */
 export function applyNoindexToHtml(html, cleanPath) {
-  let out = html.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g, '');
+  // SSR head tags carry data-rh="true" BEFORE rel/name/property
+  // (react-helmet), so every pattern below allows leading
+  // attributes — the anchored forms silently missed live on
+  // 19 Dec 2026: practice/thin pages gained a second contradictory
+  // noindex,nofollow meta, and /bn/login kept the home canonical +
+  // hreflang the home-shell cleanup exists to strip.
+  let out = html.replace(/<link[^>]*hreflang="[^"]*"[^>]*>/g, '');
   const isHomeShell =
     cleanPath !== '/bn' &&
-    /<link rel="canonical" href="https:\/\/eduvelto\.com\/bn"\s*\/?>/.test(out);
+    /<link[^>]*rel="canonical" href="https:\/\/eduvelto\.com\/bn"\s*\/?>/.test(out);
   if (isHomeShell) {
     out = out
-      .replace(/<link rel="canonical"[^>]*>/, '')
-      .replace(/<meta property="og:[^>]*>/g, '')
-      .replace(/<meta name="twitter:[^>]*>/g, '')
-      .replace(/<title>[\s\S]*?<\/title>/, '<title>Eduvelto</title>');
+      .replace(/<link[^>]*rel="canonical"[^>]*>/, '')
+      .replace(/<meta[^>]*property="og:[^>]*>/g, '')
+      .replace(/<meta[^>]*name="twitter:[^>]*>/g, '')
+      .replace(/<title[^>]*>[\s\S]*?<\/title>/, '<title>Eduvelto</title>');
   }
-  if (!/<meta name="robots"[^>]*noindex/.test(out)) {
-    out = out.replace(/<\/head>/, '<meta name="robots" content="noindex, nofollow" /></head>');
+  if (!/<meta[^>]*name="robots"[^>]*noindex/.test(out)) {
+    const robots = isNoindexFollowPath(cleanPath)
+      ? 'noindex, follow'
+      : 'noindex, nofollow';
+    out = out.replace(/<\/head>/, `<meta name="robots" content="${robots}" /></head>`);
   }
   return out;
 }
@@ -1280,11 +1302,15 @@ export async function withSecurityHeaders(response, cleanPath) {
     }
   }
   const noindex = isNoindexPath(cleanPath);
-  if (noindex) {
+  if (noindex && response.status === 200) {
     headers.set(
       'X-Robots-Tag',
       isNoindexFollowPath(cleanPath) ? 'noindex, follow' : 'noindex, nofollow',
     );
+  } else if (noindex && !headers.has('X-Robots-Tag')) {
+    // Non-200 (e.g. unknown slug under a thin cluster): plain
+    // noindex — 'follow' only describes live thin pages.
+    headers.set('X-Robots-Tag', 'noindex');
   }
   const isHtml = (headers.get('Content-Type') ?? '').includes('text/html');
   if (isHtml) headers.delete('Access-Control-Allow-Origin');
@@ -1344,6 +1370,11 @@ async function handleRequest(context) {
     '/en/tools/pdf-page-extractor': '/en/tools/pdf-splitter',
     '/bn/tools/jpg-to-pdf': '/bn/tools/image-to-pdf',
     '/en/tools/jpg-to-pdf': '/en/tools/image-to-pdf',
+    // 19 Dec 2026 AdSense audit: /convert hub 404ed while 152
+    // convert pair pages are indexable — 301 the hub guess to the
+    // real Unit Converter tool (no new thin hub page).
+    '/bn/convert': '/bn/tools/unit-converter',
+    '/en/convert': '/en/tools/unit-converter',
     // 18 Dec 2026 (Phase 3 SEO): pdf-resizer alias joins the server
     // 301s (was client-only), and every tool alias/retired slug also
     // 301s under the phased languages — tools/<slug> is a closed set
@@ -1621,6 +1652,13 @@ async function handleRequest(context) {
     'custom-paper', 'sheet-builder', 'contribute', 'my-orders', 'whatsapp', 'store',
     // Phase 1 links fix (15 Dec 2026): footer policy pages 404ed bare.
     'faq', 'accessibility', 'copyright-policy', 'creator', 'holidays',
+    // AdSense Phase 3 (19 Dec 2026): bare trust URLs (/terms,
+    // /privacy-policy — both previously indexed bare) served the
+    // homepage prerender with 200 and only redirected client-side,
+    // so crawlers saw a duplicate home page instead of the policy.
+    // 301 to the lang-prefixed canonical like faq above.
+    'about', 'contact', 'privacy-policy', 'terms', 'editorial-policy',
+    'founder', 'content-accuracy', 'disclaimer', 'certificate-policy',
   ]);
   const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games', 'services', 'store', 'convert']);
   const bareSegs = cleanPath.split('/').filter(Boolean);

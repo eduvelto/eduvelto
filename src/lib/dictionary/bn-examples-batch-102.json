@@ -63,9 +63,9 @@
     "w": "ballot"
   },
   {
-    "bn": "অভিজাত সমাজ সেখানে যায়।",
-    "checkedAt": "2026-12-12",
-    "ex": "the smart set goes there",
+    "bn": "স্কুলের ব্যান্ড বার্ষিক অনুষ্ঠানে বাজনা বাজিয়েছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "The school band played at the annual function.",
     "status": "ai-translated",
     "w": "band"
   },
@@ -98,9 +98,9 @@
     "w": "basketball"
   },
   {
-    "bn": "অধিকাংশ আমেরিকান ‘ডব্লিউসি’ বোঝে না এবং অনেক ব্রিটিশ ‘বাথরুম’ নিয়ে হাসিঠাট্টা করে, কিন্তু প্রায় সবাই ‘টয়লেট’ বা ‘ল্যাভাটরি’ বোঝে।",
-    "checkedAt": "2026-12-12",
-    "ex": "Most Americans don't know 'WC' and many Brits mock 'bathroom' but almost everyone understands 'toilet' or 'lavatory'.",
+    "bn": "সে স্কুলে যাওয়ার আগে গোসল করে।",
+    "checkedAt": "2026-12-19",
+    "ex": "He takes a bath before going to school.",
     "status": "ai-translated",
     "w": "bath"
   },
@@ -133,9 +133,9 @@
     "w": "bean"
   },
   {
-    "bn": "এখানকার সেবা নিয়ে আমার একটি অভিযোগ আছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "I have a gripe about the service here",
+    "bn": "আমরা রাতের খাবারের জন্য আলু দিয়ে গোমাংস রান্না করেছিলাম।",
+    "checkedAt": "2026-12-19",
+    "ex": "We cooked beef with potatoes for dinner.",
     "status": "ai-translated",
     "w": "beef"
   },

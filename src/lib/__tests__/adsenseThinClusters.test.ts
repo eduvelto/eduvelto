@@ -86,6 +86,10 @@ describe('book detail noindex (audit Part B blocker 2)', () => {
     expect(isSitemapExcludedThinPath('/books/c8-bangla')).toBe(true);
     expect(isSitemapExcludedThinPath('/books')).toBe(false);
     expect(isNoindexPath('/bn/books/c8-bangla')).toBe(true);
+    // Chapter reader (login-gated) — same signal as book detail;
+    // it previously served the home shell with no robots at all.
+    expect(isNoindexPath('/bn/books/c8-bangla/chapters/chapter-1')).toBe(true);
+    expect(isNoindexPath('/en/books/c8-bangla/chapters/xyz')).toBe(true);
     expect(isNoindexPath('/bn/books')).toBe(false);
     expect(isNoindexPath('/bn/jobs/practice-drafts/job-bcs-english')).toBe(true);
     expect(isNoindexPath('/bn/jobs/practice-drafts')).toBe(true);
@@ -161,4 +165,31 @@ describe('dictionary sense fixes (audit Part B blocker 3)', () => {
       expect(word.ex.toLowerCase()).toContain(slug);
     },
   );
+
+  // Phase 1 sense pass (19 Dec 2026): 36 core entries whose
+  // definition/Bangla meaning/example described different senses
+  // (airline = "a hose that carries air", cope = priest's garment,
+  // flour example about flowers, …) were aligned to the main
+  // learner sense with an original example containing the headword
+  // (Bangla example translation updated to match).
+  it.each([
+    'airline', 'arrest', 'band', 'bath', 'beef', 'biscuit', 'cafe',
+    'chase', 'circuit', 'closure', 'cope', 'demand', 'fare',
+    'fascinating', 'flour', 'headache', 'knife', 'mall', 'occupation',
+    'outlet', 'pan', 'passenger', 'personnel', 'perspective',
+    'premise', 'resort', 'runner', 'signature', 'sock', 'source',
+    'spot', 'terminal', 'tower', 'tv', 'viewer', 'worst',
+  ])('%s example contains the headword after the sense pass', (slug) => {
+    const word = dictionaryWordBySlug(slug)!;
+    expect(word.ex.toLowerCase()).toContain(slug);
+    expect(word.def.trim().length).toBeGreaterThan(0);
+    expect(word.bn.trim().length).toBeGreaterThan(0);
+  });
+
+  it('airline/cope/fare definitions match their Bangla sense', () => {
+    expect(dictionaryWordBySlug('airline')!.def).not.toContain('hose');
+    expect(dictionaryWordBySlug('cope')!.bn).toContain('সামলানো');
+    expect(dictionaryWordBySlug('fare')!.def.toLowerCase()).toContain('travel');
+    expect(dictionaryWordBySlug('mall')!.bn).toContain('শপিং মল');
+  });
 });

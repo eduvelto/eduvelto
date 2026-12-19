@@ -952,9 +952,9 @@
 {
 "w": "airline",
 "pos": "n",
-"def": "a hose that carries air under pressure",
-"bn": "এয়ারলাইন",
-"ex": "But already there are some commercial air­lines in the United States which use airplanes cap­able of more than 200 miles an hour",
+"def": "A company that carries passengers or goods by plane.",
+"bn": "এয়ারলাইন; বিমান সংস্থা",
+"ex": "The airline flies from Dhaka to Chattogram every day.",
 "ipa": "/ˈɛəˌlaɪn/"
 },
 {
@@ -1798,9 +1798,9 @@
 {
 "w": "arrest",
 "pos": "n",
-"def": "the act of apprehending (especially apprehending a criminal)",
-"bn": "রোধ",
-"ex": "the policeman on the beat got credit for the collar",
+"def": "The act of taking a person into custody by the police.",
+"bn": "গ্রেপ্তার",
+"ex": "His arrest surprised everyone in the village.",
 "ipa": "/əˈɹɛst/"
 },
 {
@@ -2542,9 +2542,9 @@
 {
 "w": "band",
 "pos": "n",
-"def": "an unofficial association of people or groups",
-"bn": "বন্ধনী",
-"ex": "the smart set goes there",
+"def": "A group of people who play music together, or a group joined for a common purpose.",
+"bn": "দল; ব্যান্ড",
+"ex": "The school band played at the annual function.",
 "ipa": "/bænd/"
 },
 {
@@ -2694,9 +2694,9 @@
 {
 "w": "bath",
 "pos": "n",
-"def": "A substance or preparation in which something is immersed.",
-"bn": "স্নান",
-"ex": "Most Americans don't know 'WC' and many Brits mock 'bathroom' but almost everyone understands 'toilet' or 'lavatory'.",
+"def": "The act of washing your body, or a container filled with water for washing.",
+"bn": "স্নান; গোসল",
+"ex": "He takes a bath before going to school.",
 "ipa": "/bɐːθ/"
 },
 {
@@ -2768,7 +2768,7 @@
 "pos": "n",
 "def": "The meat from a cow, bull or other bovine.",
 "bn": "গোমাংস",
-"ex": "I have a gripe about the service here",
+"ex": "We cooked beef with potatoes for dinner.",
 "ipa": "/biːf/"
 },
 {
@@ -3032,7 +3032,7 @@
 "pos": "n",
 "def": "A small, flat, baked good which is either hard and crisp or else soft but firm: a cookie.",
 "bn": "বিস্কুট",
-"ex": "Weighed myself at the gym and have hit 10st 8lb, a sure sign of things getting out of control",
+"ex": "She ate a biscuit with her tea.",
 "ipa": "/ˈbɪskɪt/"
 },
 {
@@ -3775,8 +3775,8 @@
 "w": "cafe",
 "pos": "n",
 "def": "A small restaurant of any genre.",
-"bn": "ক্যাফে",
-"ex": "1982, Joni Mitchell, Chinese Café / Unchained Melody (song)",
+"bn": "ক্যাফে; ছোট রেস্তোরাঁ",
+"ex": "We met at a small cafe near the college.",
 "ipa": "/ˈkæfeɪ/"
 },
 {
@@ -4445,9 +4445,9 @@
 {
 "w": "chase",
 "pos": "n",
-"def": "A rectangular steel or iron frame into which pages or columns of type are locked for printing or plate-making.",
-"bn": "পিছু নেওয়া",
-"ex": "the culprit started to run and the cop took off in pursuit",
+"def": "The act of running after someone or something to catch them.",
+"bn": "পিছু ধাওয়া",
+"ex": "The chase ended near the river.",
 "ipa": "/tʃeɪs/"
 },
 {
@@ -4645,9 +4645,9 @@
 {
 "w": "circuit",
 "pos": "n",
-"def": "Enclosed path of an electric current, usually designed for a certain function.",
-"bn": "সীমা",
-"ex": "they took an extended tour of Europe",
+"def": "A closed path through which electric current flows.",
+"bn": "বর্তনী; চক্র",
+"ex": "Electricity flows through the circuit to light the bulb.",
 "ipa": "/ˈsəɾ.kɪʈ/"
 },
 {
@@ -4917,9 +4917,9 @@
 {
 "w": "closure",
 "pos": "n",
-"def": "A method of ending a parliamentary debate and securing an immediate vote upon a measure before a legislative body.",
-"bn": "বন্ধ হওয়া",
-"ex": "the ship's rapid rate of closing gave them little time to avoid a collision",
+"def": "The act of closing something, or the end of an activity.",
+"bn": "বন্ধ হওয়া; সমাপ্তি",
+"ex": "The closure of the bridge caused long traffic jams.",
 "ipa": "/ˈkləʊ.ʒə(ɹ)/"
 },
 {
@@ -6668,9 +6668,9 @@
 {
 "w": "cope",
 "pos": "v",
-"def": "succeed in doing, achieving, or producing (something) with the limited or inadequate means available",
-"bn": "বিশেষ অনুষ্ঠানে পরিধেয় ধর্মযাজকদের ঢিলে পোশাক",
-"ex": "We got by on just a gallon of gas",
+"def": "To deal successfully with a difficult situation.",
+"bn": "সামলানো; মোকাবিলা করা",
+"ex": "She learned to cope with the pressure of exams.",
 "ipa": "/kəʊp/"
 },
 {
@@ -7945,9 +7945,9 @@
 {
 "w": "demand",
 "pos": "n",
-"def": "The desire to purchase goods and services.",
-"bn": "জোর করে দাবি করা",
-"ex": "God has no need of men to accomplish His work",
+"def": "A strong request for something, or the desire of buyers for goods and services.",
+"bn": "চাহিদা; দাবি",
+"ex": "There is a high demand for skilled workers.",
 "ipa": "/dɪˈmɑːnd/"
 },
 {
@@ -11636,9 +11636,9 @@
 {
 "w": "fare",
 "pos": "n",
-"def": "an agenda of things to do",
+"def": "The money you pay to travel by bus, train, or plane.",
 "bn": "যাত্রীভাড়া",
-"ex": "they worked rapidly down the menu of reports",
+"ex": "The bus fare to the city is fifty taka.",
 "ipa": "/fɛə(ɹ)/"
 },
 {
@@ -11653,8 +11653,8 @@
 "w": "fascinating",
 "pos": "adj",
 "def": "capable of arousing and holding the attention",
-"bn": "চটুল",
-"ex": "Roosevelt was a captivating speaker",
+"bn": "আকর্ষণীয়; মুগ্ধকর",
+"ex": "It is a fascinating story about the river.",
 "ipa": "/ˈfæsɪˌneɪtɪŋ/"
 },
 {
@@ -12172,7 +12172,7 @@
 "pos": "n",
 "def": "Powder obtained by grinding or milling cereal grains, especially wheat, or other foodstuffs such as soybeans and potatoes, and used to bake bread, cakes, and pastry.",
 "bn": "ময়দা",
-"ex": "We transplanted the flowers to a larger pot.",
+"ex": "Add flour and water to make the dough.",
 "ipa": "/ˈflaʊə/"
 },
 {
@@ -13811,8 +13811,8 @@
 "w": "headache",
 "pos": "n",
 "def": "A pain or ache in the head.",
-"bn": "মাথা ব্যাথা",
-"ex": "New York traffic is a constant concern",
+"bn": "মাথা ব্যথা",
+"ex": "I have a headache, so I need some rest.",
 "ipa": "/ˈhɛdeɪk/"
 },
 {
@@ -16369,9 +16369,9 @@
 {
 "w": "knife",
 "pos": "n",
-"def": "Any blade-like part in a tool or a machine designed for cutting, such as that of a chipper.",
+"def": "A tool with a sharp blade used for cutting.",
 "bn": "ছুরি",
-"ex": "tongues of flame licked at the walls",
+"ex": "Use a knife to cut the mango.",
 "ipa": "/naɪf/"
 },
 {
@@ -17519,9 +17519,9 @@
 {
 "w": "mall",
 "pos": "n",
-"def": "A public walk; a level shaded walk, a promenade.",
-"bn": "বড় কাঠের মুগুর",
-"ex": "a good plaza should have a movie house",
+"def": "A large building with many shops inside.",
+"bn": "শপিং মল; বিপণিবিতান",
+"ex": "We bought shoes at the mall.",
 "ipa": "/mɔːl/"
 },
 {
@@ -19493,9 +19493,9 @@
 {
 "w": "occupation",
 "pos": "n",
-"def": "The control of a country or region by a hostile army.",
-"bn": "দখল",
-"ex": "he's not in my line of business",
+"def": "A person's job or profession.",
+"bn": "পেশা",
+"ex": "Teaching is her occupation.",
 "ipa": "/ɒkjəˈpeɪʃən/"
 },
 {
@@ -19996,9 +19996,9 @@
 {
 "w": "outlet",
 "pos": "n",
-"def": "A wall-mounted device such as a socket or receptacle connected to an electrical system at which current is taken to supply utilization equipment or appliances.",
-"bn": "নির্গমনপথ",
-"ex": "he blocked the way out",
+"def": "A place where goods are sold, or an opening through which something flows out.",
+"bn": "বিক্রয়কেন্দ্র; নির্গমনপথ",
+"ex": "The company opened a new outlet in the town.",
 "ipa": "/ˈaʊtlɛt/"
 },
 {
@@ -20285,7 +20285,7 @@
 "pos": "n",
 "def": "A wide, flat receptacle used around the house, especially for cooking.",
 "bn": "কড়াই",
-"ex": "The steel band transforms the people who play in it and dance to it, and fosters links between them",
+"ex": "Heat some oil in the pan.",
 "ipa": "/pæn/"
 },
 {
@@ -20508,7 +20508,7 @@
 "pos": "n",
 "def": "a traveler riding in a vehicle (a boat or bus or car or plane or train etc.) who is not operating it",
 "bn": "যাত্রী",
-"ex": "Somebody in a team who does not do their fair share of the work.",
+"ex": "Every passenger must show a ticket.",
 "ipa": "/ˈpæsənd͡ʒə/"
 },
 {
@@ -20850,17 +20850,17 @@
 {
 "w": "personnel",
 "pos": "n",
-"def": "group of people willing to obey orders",
+"def": "The people who work for an organisation.",
 "bn": "কর্মিবৃন্দ",
-"ex": "a public force is necessary to give security to the rights of citizens",
+"ex": "All personnel must attend the meeting.",
 "ipa": "/-el/"
 },
 {
 "w": "perspective",
 "pos": "n",
-"def": "The ability to consider things in such relative perspective.",
-"bn": "চিত্রাঙ্কান বিদ্যা",
-"ex": "consider what follows from the positivist view",
+"def": "A particular way of thinking about something.",
+"bn": "দৃষ্টিভঙ্গি",
+"ex": "From a student's perspective, the rule is helpful.",
 "ipa": "/pɚˈspɛktɪv/"
 },
 {
@@ -21779,8 +21779,8 @@
 "w": "premise",
 "pos": "n",
 "def": "a statement that is assumed to be true and from which a conclusion can be drawn",
-"bn": "প্রতিজ্ঞা",
-"ex": "on the assumption that he has been injured, we can infer that he will not play",
+"bn": "ভিত্তি; পূর্বধারণা",
+"ex": "The argument rests on a false premise.",
 "ipa": "/ˈpɹɛ.mɪs/"
 },
 {
@@ -24377,9 +24377,9 @@
 {
 "w": "resort",
 "pos": "n",
-"def": "a hotel located in a resort area",
-"bn": "অবলম্বন করা",
-"ex": "his only recourse was the police",
+"def": "A place where people go for a holiday.",
+"bn": "অবকাশকেন্দ্র",
+"ex": "Cox's Bazar is a popular resort town.",
 "ipa": "/ɹɨˈzɔ(ɹ)t/"
 },
 {
@@ -24985,9 +24985,9 @@
 {
 "w": "runner",
 "pos": "n",
-"def": "someone who imports or exports without paying duties",
-"bn": "ধাবনকারী",
-"ex": "I just got back from my morning run.",
+"def": "A person who runs, especially in races.",
+"bn": "দৌড়বিদ; ধাবনকারী",
+"ex": "The runner finished the race in ten minutes.",
 "ipa": "/ˈɹʌnə/"
 },
 {
@@ -26169,7 +26169,7 @@
 "pos": "n",
 "def": "A person's name, written by that person, used as identification or to signify approval of accompanying material, such as a legal contract.",
 "bn": "স্বাক্ষর",
-"ex": "this room needs a woman's touch",
+"ex": "Please put your signature at the bottom of the form.",
 "ipa": "/ˈsɪɡnətʃə/"
 },
 {
@@ -26625,7 +26625,7 @@
 "pos": "n",
 "def": "A knitted or woven covering for the foot.",
 "bn": "ছোটো মোজা",
-"ex": "In the county of Wexford, where the beam was much shorter",
+"ex": "I lost one sock in the wash.",
 "ipa": "/sɒk/"
 },
 {
@@ -26793,7 +26793,7 @@
 "pos": "n",
 "def": "The person, place or thing from which something (information, goods, etc.) comes or is acquired.",
 "bn": "উৎস",
-"ex": "Jupiter was the origin of the radiation",
+"ex": "The river is a source of water for the village.",
 "ipa": "/sɔːs/"
 },
 {
@@ -27163,9 +27163,9 @@
 {
 "w": "spot",
 "pos": "n",
-"def": "a point located with respect to surface features of some region",
-"bn": "ক্ষুদ্র (বিশেষত গোল) দাগ",
-"ex": "I gave him a bit of my mind",
+"def": "A small mark on a surface, or a particular place.",
+"bn": "দাগ; জায়গা",
+"ex": "There is a dark spot on your shirt.",
 "ipa": "/spɒt/"
 },
 {
@@ -28840,9 +28840,9 @@
 {
 "w": "terminal",
 "pos": "n",
-"def": "A harbour facility where ferries embark and disembark passengers and load and unload vehicles.",
-"bn": "প্রান্তিক",
-"ex": "the end of the pier",
+"def": "A building where passengers begin or end a journey by bus, train, or plane.",
+"bn": "টার্মিনাল; প্রান্ত",
+"ex": "We waited at the bus terminal.",
 "ipa": "/ˈtɚmɪnəl/"
 },
 {
@@ -29513,7 +29513,7 @@
 "pos": "n",
 "def": "Any very tall building or structure; skyscraper.",
 "bn": "মিনার",
-"ex": "the test tube held a column of white powder",
+"ex": "The tower can be seen from far away.",
 "ipa": "/ˈtaʊ.ə(ɹ)/"
 },
 {
@@ -30056,8 +30056,8 @@
 "w": "tv",
 "pos": "n",
 "def": "An electronic communication medium that allows the transmission of real-time visual images, and often sound.",
-"bn": "দূর থেকে দেখা",
-"ex": "Television is a medium because it is neither rare nor well done",
+"bn": "টেলিভিশন",
+"ex": "We watch the news on TV every evening.",
 "ipa": "/tiviː/"
 },
 {
@@ -30942,9 +30942,9 @@
 {
 "w": "viewer",
 "pos": "n",
-"def": "Any optical device used to view photographic slides.",
+"def": "A person who watches television or a video.",
 "bn": "দর্শক",
-"ex": "the spectators applauded the performance",
+"ex": "Every viewer enjoyed the programme.",
 "ipa": "/ˈvjuːə/"
 },
 {
@@ -31720,7 +31720,7 @@
 "pos": "adj",
 "def": "(superlative of ‘bad’) most wanting in quality or value or condition",
 "bn": "সবচেয়ে খারাপ",
-"ex": "Abducting children is bad for mothers.",
+"ex": "That was the worst day of my life.",
 "ipa": "/wɜːst/"
 },
 {

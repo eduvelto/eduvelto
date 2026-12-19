@@ -86,6 +86,49 @@ describe('applyNoindexToHtml', () => {
     // Existing noindex meta is not duplicated.
     expect(out.match(/name="robots"/g)).toHaveLength(1);
   });
+
+  it('SSR data-rh head: existing noindex,follow meta is not duplicated (19 Dec 2026)', () => {
+    // Live bug: react-helmet puts data-rh="true" before name=, the
+    // anchored regex missed it, and thin-cluster pages shipped a
+    // second contradictory noindex,nofollow meta.
+    const ssr =
+      '<html lang="bn"><head><title data-rh="true">Practice</title>' +
+      '<meta data-rh="true" name="robots" content="noindex, follow"/>' +
+      '<link data-rh="true" rel="canonical" href="https://eduvelto.com/bn/learn/practice/class-6/bangla"/>' +
+      '</head><body>practice</body></html>';
+    const out = applyNoindexToHtml(ssr, '/bn/learn/practice/class-6/bangla');
+    expect(out.match(/name="robots"/g)).toHaveLength(1);
+    expect(out).toContain('content="noindex, follow"');
+    expect(out).not.toContain('nofollow');
+    expect(out).toContain('rel="canonical"');
+  });
+
+  it('SSR data-rh home shell: canonical/hreflang/OG/title stripped (19 Dec 2026)', () => {
+    const shell =
+      '<html lang="bn"><head><title data-rh="true">Eduvelto home</title>' +
+      '<link data-rh="true" rel="canonical" href="https://eduvelto.com/bn"/>' +
+      '<link data-rh="true" rel="alternate" hreflang="bn" href="https://eduvelto.com/bn"/>' +
+      '<meta data-rh="true" property="og:url" content="https://eduvelto.com/bn"/>' +
+      '<meta data-rh="true" name="twitter:card" content="summary"/>' +
+      '</head><body>shell</body></html>';
+    const out = applyNoindexToHtml(shell, '/bn/login');
+    expect(out).not.toContain('rel="canonical"');
+    expect(out).not.toContain('hreflang=');
+    expect(out).not.toContain('property="og:');
+    expect(out).not.toContain('name="twitter:');
+    expect(out).toContain('<title>Eduvelto</title>');
+    expect(out).toContain('<meta name="robots" content="noindex, nofollow" />');
+  });
+
+  it('injected robots meta matches the follow paths', () => {
+    const bare = '<html><head><title>T</title></head><body>x</body></html>';
+    expect(applyNoindexToHtml(bare, '/bn/books/c8-bangla')).toContain(
+      'content="noindex, follow"',
+    );
+    expect(applyNoindexToHtml(bare, '/bn/login')).toContain(
+      'content="noindex, nofollow"',
+    );
+  });
 });
 
 describe('withSecurityHeaders', () => {

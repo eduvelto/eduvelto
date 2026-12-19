@@ -98,9 +98,9 @@
     "w": "sign"
   },
   {
-    "bn": "এই ঘরটিতে একজন নারীর ছোঁয়া প্রয়োজন।",
-    "checkedAt": "2026-12-13",
-    "ex": "this room needs a woman's touch",
+    "bn": "অনুগ্রহ করে ফরমের নিচে আপনার স্বাক্ষর দিন।",
+    "checkedAt": "2026-12-19",
+    "ex": "Please put your signature at the bottom of the form.",
     "status": "ai-translated",
     "w": "signature"
   },

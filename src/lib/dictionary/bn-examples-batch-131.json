@@ -105,9 +105,9 @@
     "w": "rumour"
   },
   {
-    "bn": "আমি সবেমাত্র আমার সকালের দৌড় শেষ করে ফিরে এলাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "I just got back from my morning run.",
+    "bn": "দৌড়বিদ দশ মিনিটে দৌড় শেষ করেছিলেন।",
+    "checkedAt": "2026-12-19",
+    "ex": "The runner finished the race in ten minutes.",
     "status": "ai-translated",
     "w": "runner"
   },

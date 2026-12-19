@@ -143,6 +143,19 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/faq', '/en/faq'],
     ['/accessibility', '/en/accessibility'],
     ['/copyright-policy', '/en/copyright-policy'],
+    // AdSense Phase 3 (19 Dec 2026): bare trust URLs served the
+    // homepage prerender with 200 (client-side redirect only).
+    ['/about', '/en/about'],
+    ['/contact', '/en/contact'],
+    ['/privacy-policy', '/en/privacy-policy'],
+    ['/terms', '/en/terms'],
+    ['/editorial-policy', '/en/editorial-policy'],
+    ['/founder', '/en/founder'],
+    ['/content-accuracy', '/en/content-accuracy'],
+    ['/disclaimer', '/en/disclaimer'],
+    ['/certificate-policy', '/en/certificate-policy'],
+    ['/bn/convert', '/bn/tools/unit-converter'],
+    ['/en/convert', '/en/tools/unit-converter'],
     ['/store/medical-last-minute-note', '/en/store/medical-last-minute-note'],
     ['/store/bcs-preliminary-question-bank', '/en/store/bcs-preliminary-question-bank'],
     // Alias consolidation (16 Dec 2026): legacy hub URLs 301 to canonical tools.
@@ -529,9 +542,9 @@ describe('trailing-slash duplicates 301 to the clean path (F6, 8 Dec 2026)', () 
   // slash forms were 200 duplicates / 2-hop chains. All must land
   // on the final canonical URL in ONE 301.
   it.each([
-    ['/founder/', '/founder'],
+    ['/founder/', '/en/founder'],
     ['/login/', '/login'],
-    ['/about/', '/about'],
+    ['/about/', '/en/about'],
     ['/bn//tools/weather', '/bn/tools/weather'],
     ['/bn/tools/weather//', '/bn/tools/weather'],
     ['/bn//', '/bn'],
@@ -553,7 +566,7 @@ describe('trailing-slash duplicates 301 to the clean path (F6, 8 Dec 2026)', () 
   it('preserves the query string on the bare-variant redirect', async () => {
     const res = await onRequest(mockContext('https://eduvelto.com/founder/?x=1'));
     expect(res.status).toBe(301);
-    expect(res.headers.get('Location')).toBe('https://eduvelto.com/founder?x=1');
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/en/founder?x=1');
   });
 
   it('asset paths with a trailing slash are not redirected', async () => {
@@ -626,7 +639,7 @@ describe('dictionary word pages served by the Function (15 Dec 2026, 20k file li
     const res = await onRequest(dictContext('https://eduvelto.com/bn/dictionary/color'));
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain('<meta name="robots" content="noindex" />');
+    expect(html).toContain('<meta name="robots" content="noindex, follow" />');
     expect(html).not.toContain('DefinedTerm');
     expect(html).toContain('বাংলা অর্থ: রং');
   });
