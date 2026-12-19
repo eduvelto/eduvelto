@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PRACTICE_GROUPS } from '../practiceGroupSeo';
+import { resolveRouteSeo } from '../seo';
 
 function edgeSlugs(name: string): Set<string> {
   const source = readFileSync(
@@ -42,5 +43,34 @@ describe('practice-drafts sitemap/edge slug sync (19 Dec 2026)', () => {
   it('no duplicate practice-group slugs', () => {
     const slugs = PRACTICE_GROUPS.map((g) => g.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+});
+describe('practice-drafts noindex + sitemap exclusion (AdSense audit Part B blocker 1, 19 Dec 2026)', () => {
+  it('hubs carry noindex, follow in bn + en but stay resolvable (live)', () => {
+    for (const hub of ['jobs', 'admissions']) {
+      for (const lang of ['bn', 'en'] as const) {
+        const seo = resolveRouteSeo(`/${hub}/practice-drafts`, lang);
+        expect(seo, `${hub} ${lang}`).not.toBeNull();
+        expect(seo!.robots).toBe('noindex, follow');
+      }
+    }
+  });
+
+  it('every group page carries noindex, follow in bn + en', () => {
+    for (const g of PRACTICE_GROUPS) {
+      const hub = g.bank === 'job' ? 'jobs' : 'admissions';
+      for (const lang of ['bn', 'en'] as const) {
+        const seo = resolveRouteSeo(`/${hub}/practice-drafts/${g.slug}`, lang);
+        expect(seo, `${g.slug} ${lang}`).not.toBeNull();
+        expect(seo!.robots).toBe('noindex, follow');
+      }
+    }
+  });
+
+  it('prerender excludes hubs + group paths from the sitemap', () => {
+    const src = readFileSync(join(process.cwd(), 'scripts', 'prerender.mjs'), 'utf8');
+    expect(src).toContain("'/jobs/practice-drafts',");
+    expect(src).toContain("'/admissions/practice-drafts',");
+    expect(src).toContain('!practiceGroupPathSet.has(barePath)');
   });
 });

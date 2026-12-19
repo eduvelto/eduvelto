@@ -1113,6 +1113,12 @@ const SITEMAP_BANGLA_ONLY_PATHS = new Set([
 export const SITEMAP_EXCLUDE_PATHS = new Set([
   '/dictionary/my-vocabulary',
   '/dictionary/my-history',
+  // Practice-drafts hubs (AdSense Low Value audit Part B blocker 1,
+  // 19 Dec 2026): noindex, follow in src/lib/seo.ts — a noindexed
+  // page must not be submitted. Group detail pages are excluded via
+  // practiceGroupPathSet in the sitemap loop below. Pages stay live.
+  '/jobs/practice-drafts',
+  '/admissions/practice-drafts',
 ]);
 export function indexableLangsForPath(barePath) {
   const langs = ['bn'];
@@ -2733,7 +2739,7 @@ async function main() {
   try {
     const practiceGroupSource = readFileSync(join(root, 'src/lib/practiceGroupSeo.ts'), 'utf8');
     practiceGroupPaths = getPracticeGroupPaths(practiceGroupSource);
-    console.log(`Practice groups: ${practiceGroupPaths.length} paths`);
+    console.log(`Practice groups: ${practiceGroupPaths.length} paths (sitemap-excluded, noindex — AdSense audit Part B, 19 Dec 2026)`);
   } catch (err) {
     console.warn(`WARN: could not derive practice-group paths: ${err.message}`);
   }
@@ -2756,6 +2762,7 @@ async function main() {
     console.warn(`WARN: could not derive convert pair paths: ${err.message}`);
   }
 
+  const practiceGroupPathSet = new Set(practiceGroupPaths);
   // --- Dictionary word paths (World Dictionary, 30 Nov 2026;
   // Batch 02 expansion, 1 Dec 2026; Batch 03 expansion, 1 Dec 2026;
   // Batch 04 expansion, 1 Dec 2026) ---
@@ -2996,7 +3003,7 @@ async function main() {
     // keep their noindex meta — they simply leave the sitemap, and
     // re-enter automatically when enrichment lifts them out of the
     // thin set. Noindex itself is UNCHANGED (src/lib/seo.ts).
-    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath)) {
+    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !practiceGroupPathSet.has(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath)) {
       const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
       for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
       pushSitemapUrl(sitemapEntry);

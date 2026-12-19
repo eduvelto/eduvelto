@@ -4551,6 +4551,17 @@ function isNoindexedSubjectPage(path: string): boolean {
  *  stay LIVE with their own self-canonical, carry robots
  *  'noindex, follow', and stay out of the sitemap. Unknown slugs are
  *  not real entries, so they never match here. */
+/** True for practice-drafts hubs + group pages (AdSense Low Value
+ *  audit Part B blocker 1, 19 Dec 2026): static HTML is a ~108-word
+ *  template with a loading placeholder and no questions (client/
+ *  login-loaded), and the URL itself says "drafts". Pages stay LIVE
+ *  for students with self-canonical, carry robots 'noindex, follow',
+ *  and leave the sitemap (scripts/prerender.mjs mirrors) until they
+ *  carry real public sample Q&A. */
+function isPracticeDraftPath(path: string): boolean {
+  return /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(path);
+}
+
 function isNoindexDictionaryWord(path: string): boolean {
   const m = path.match(/^\/dictionary\/([^/]+)$/);
   if (!m) return false;
@@ -6638,7 +6649,9 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // (login-gated questions, ~30-word public shell).
     // + 7 Dec 2026 (item H): a thin dictionary word page is noindexed
     // too — the sitemap builder excludes it (F1), only the meta changes.
-    ...(NOINDEX_STATIC.has(path) ||
+    ...(isPracticeDraftPath(path)
+      ? { robots: 'noindex, follow' as const }
+      : NOINDEX_STATIC.has(path) ||
     path.startsWith('/sports/match/') ||
     isNoindexedSubjectPage(path) ||
     thinPractice ||
