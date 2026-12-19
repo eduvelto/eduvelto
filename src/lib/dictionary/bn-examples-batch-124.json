@@ -91,9 +91,9 @@
     "w": "officer"
   },
   {
-    "bn": "তুমি কি মনে কর যে রাতের জন্য এখানে থাকা ঠিক হবে?",
-    "checkedAt": "2026-12-13",
-    "ex": "Do you think it's OK to stay here for the night?",
+    "bn": "আমি এখানে বসলে কি ঠিক আছে?",
+    "checkedAt": "2026-12-19",
+    "ex": "Is it ok if I sit here?",
     "status": "ai-translated",
     "w": "ok"
   },
@@ -112,9 +112,9 @@
     "w": "operator"
   },
   {
-    "bn": "আমি আপনার মতের সঙ্গে একমত নই।",
-    "checkedAt": "2026-12-13",
-    "ex": "I am not of your persuasion",
+    "bn": "আমার মতামতে, নিয়মিত অনুশীলন ইংরেজি উন্নত করে।",
+    "checkedAt": "2026-12-19",
+    "ex": "In my opinion, regular practice improves English.",
     "status": "ai-translated",
     "w": "opinion"
   },

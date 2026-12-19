@@ -1,8 +1,8 @@
 [
   {
-    "bn": "থার্মোমিটারটি ১০০ ডিগ্রিতে পৌঁছেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "The thermometer hit 100 degrees",
+    "bn": "কঠোর পরিশ্রমে সে তার লক্ষ্য অর্জন করতে পারে।",
+    "checkedAt": "2026-12-19",
+    "ex": "With hard work, he can attain his goal.",
     "status": "ai-translated",
     "w": "attain"
   },
@@ -28,9 +28,9 @@
     "w": "audience"
   },
   {
-    "bn": "ব্যবস্থাপনা ও বাজেট দপ্তর।",
-    "checkedAt": "2026-12-12",
-    "ex": "Office of Management and Budget",
+    "bn": "প্রধান শিক্ষকের স্কুলের উপর কর্তৃত্ব আছে।",
+    "checkedAt": "2026-12-19",
+    "ex": "The head teacher has authority over the school.",
     "status": "ai-translated",
     "w": "authority"
   },
@@ -56,9 +56,9 @@
     "w": "balanced"
   },
   {
-    "bn": "প্রস্তাবটির পক্ষে মাত্র ১৭টি ভোট ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "there were only 17 votes in favor of the motion",
+    "bn": "প্রতিটি ভোটার ভোটপত্রটি বাক্সে ফেলেছিলেন।",
+    "checkedAt": "2026-12-19",
+    "ex": "Each voter put the ballot into the box.",
     "status": "ai-translated",
     "w": "ballot"
   },

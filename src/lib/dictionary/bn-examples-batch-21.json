@@ -21,9 +21,9 @@
     "w": "assault"
   },
   {
-    "bn": "সে একটি কাঁথা সেলাই করেছিল",
-    "checkedAt": "2026-12-07",
-    "ex": "She pieced a quilt",
+    "bn": "শিক্ষার্থীরা প্রতিদিন সকালে স্কুলের মাঠে একত্রিত হয়।",
+    "checkedAt": "2026-12-19",
+    "ex": "Students assemble in the school field every morning.",
     "status": "ai-translated",
     "w": "assemble"
   },
@@ -56,9 +56,9 @@
     "w": "assign"
   },
   {
-    "bn": "সে ঘরের কাজে আমাকে সাহায্য করেছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "he gave me an assist with the housework",
+    "bn": "সে তার ভারী ব্যাগের জন্য সাহায্য চেয়েছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "She asked for assistance with her heavy bag.",
     "status": "ai-translated",
     "w": "assistance"
   },
@@ -154,9 +154,9 @@
     "w": "avoid"
   },
   {
-    "bn": "আমরা আমাদের আত্মীয়দের একটি সাক্ষাতের অপেক্ষায় ছিলাম।",
-    "checkedAt": "2026-12-07",
-    "ex": "We were expecting a visit from our relatives",
+    "bn": "আমরা পরীক্ষার ফলাফলের জন্য অপেক্ষা করছি।",
+    "checkedAt": "2026-12-19",
+    "ex": "We await the result of the examination.",
     "status": "ai-translated",
     "w": "await"
   },

@@ -77,16 +77,16 @@
     "w": "allocate"
   },
   {
-    "bn": "আমার আর কী বিকল্প ছিল?",
-    "checkedAt": "2026-12-07",
-    "ex": "what option did I have?",
+    "bn": "বাস দেরি করলে সাইকেল চালানো একটি ভালো বিকল্প।",
+    "checkedAt": "2026-12-19",
+    "ex": "If the bus is late, cycling is a good alternative.",
     "status": "ai-translated",
     "w": "alternative"
   },
   {
-    "bn": "আমি বিমোহিত হয়ে দাঁড়িয়ে রইলাম, গির্জাটির বিশালতা ও রাজকীয়তা দেখে।",
-    "checkedAt": "2026-12-07",
-    "ex": "I stood enthralled, astonished by the vastness and majesty of the cathedral",
+    "bn": "পুরনো মসজিদটির আকার দেখে আমরা বিস্মিত হয়েছিলাম।",
+    "checkedAt": "2026-12-19",
+    "ex": "We were amazed by the size of the old mosque.",
     "status": "ai-translated",
     "w": "amazed"
   },

@@ -6117,7 +6117,7 @@
     "w": "acceptance",
     "slug": "acceptance",
     "pos": "n",
-    "bn": "স্বীকৃতি"
+    "bn": "গ্রহণ; স্বীকৃতি"
   },
   {
     "w": "access",
@@ -6717,7 +6717,7 @@
     "w": "airline",
     "slug": "airline",
     "pos": "n",
-    "bn": "এয়ারলাইন"
+    "bn": "এয়ারলাইন; বিমান সংস্থা"
   },
   {
     "w": "alarm",
@@ -6873,7 +6873,7 @@
     "w": "amazed",
     "slug": "amazed",
     "pos": "adj",
-    "bn": "বিস্মিত"
+    "bn": "বিস্মিত; অবাক"
   },
   {
     "w": "amazing",
@@ -7053,7 +7053,7 @@
     "w": "annually",
     "slug": "annually",
     "pos": "adv",
-    "bn": "সালিয়ানা"
+    "bn": "প্রতি বছর; বার্ষিকভাবে"
   },
   {
     "w": "anonymous",
@@ -7083,7 +7083,7 @@
     "w": "anyway",
     "slug": "anyway",
     "pos": "adv",
-    "bn": "তাহলেও"
+    "bn": "যাই হোক; তবুও"
   },
   {
     "w": "anywhere",
@@ -7251,7 +7251,7 @@
     "w": "approximately",
     "slug": "approximately",
     "pos": "adv",
-    "bn": "আন্দাজ"
+    "bn": "প্রায়; আনুমানিক"
   },
   {
     "w": "arbitrary",
@@ -7305,13 +7305,13 @@
     "w": "argument",
     "slug": "argument",
     "pos": "n",
-    "bn": "তর্কবিতর্ক"
+    "bn": "তর্ক; যুক্তি"
   },
   {
     "w": "arise",
     "slug": "arise",
     "pos": "v",
-    "bn": "ওঠা"
+    "bn": "দেখা দেওয়া; ওঠা"
   },
   {
     "w": "armed",
@@ -7353,7 +7353,7 @@
     "w": "arrest",
     "slug": "arrest",
     "pos": "n",
-    "bn": "রোধ"
+    "bn": "গ্রেপ্তার"
   },
   {
     "w": "arrival",
@@ -7455,7 +7455,7 @@
     "w": "assemble",
     "slug": "assemble",
     "pos": "v",
-    "bn": "একত্রিত করা"
+    "bn": "একত্রিত করা; জোড়া লাগানো"
   },
   {
     "w": "assembly",
@@ -7515,7 +7515,7 @@
     "w": "assistance",
     "slug": "assistance",
     "pos": "n",
-    "bn": "সহায়তা"
+    "bn": "সহায়তা; সাহায্য"
   },
   {
     "w": "assistant",
@@ -7611,7 +7611,7 @@
     "w": "attain",
     "slug": "attain",
     "pos": "v",
-    "bn": "চেষ্টা করে কোনো কিছু লাভ করা"
+    "bn": "অর্জন করা; পৌঁছানো"
   },
   {
     "w": "attempt",
@@ -7719,7 +7719,7 @@
     "w": "authority",
     "slug": "authority",
     "pos": "n",
-    "bn": "প্রভুত্বের আইনসম্মত অধিকার"
+    "bn": "কর্তৃত্ব; ক্ষমতা"
   },
   {
     "w": "authorize",
@@ -7899,7 +7899,7 @@
     "w": "ballot",
     "slug": "ballot",
     "pos": "n",
-    "bn": "গোপন ভোটদানে ব্যবহৃত কাগজ"
+    "bn": "ভোটপত্র; গোপন ভোট"
   },
   {
     "w": "ban",
@@ -7911,7 +7911,7 @@
     "w": "band",
     "slug": "band",
     "pos": "n",
-    "bn": "বন্ধনী"
+    "bn": "দল; ব্যান্ড"
   },
   {
     "w": "banner",
@@ -8025,7 +8025,7 @@
     "w": "bath",
     "slug": "bath",
     "pos": "n",
-    "bn": "স্নান"
+    "bn": "স্নান; গোসল"
   },
   {
     "w": "battery",
@@ -8097,7 +8097,7 @@
     "w": "beginning",
     "slug": "beginning",
     "pos": "n",
-    "bn": "শুরু"
+    "bn": "শুরু; আরম্ভ"
   },
   {
     "w": "behalf",
@@ -8547,7 +8547,7 @@
     "w": "brand",
     "slug": "brand",
     "pos": "n",
-    "bn": "নির্দিষ্ট ব্যবসায়িক ছাপ"
+    "bn": "ব্র্যান্ড; ব্যবসায়িক ছাপ"
   },
   {
     "w": "brave",
@@ -8835,7 +8835,7 @@
     "w": "cafe",
     "slug": "cafe",
     "pos": "n",
-    "bn": "ক্যাফে"
+    "bn": "ক্যাফে; ছোট রেস্তোরাঁ"
   },
   {
     "w": "cake",
@@ -9291,7 +9291,7 @@
     "w": "characteristic",
     "slug": "characteristic",
     "pos": "n",
-    "bn": "চরিত্রগত"
+    "bn": "বৈশিষ্ট্য"
   },
   {
     "w": "characterize",
@@ -9339,7 +9339,7 @@
     "w": "chase",
     "slug": "chase",
     "pos": "n",
-    "bn": "পিছু নেওয়া"
+    "bn": "পিছু ধাওয়া"
   },
   {
     "w": "chat",
@@ -9489,7 +9489,7 @@
     "w": "circuit",
     "slug": "circuit",
     "pos": "n",
-    "bn": "সীমা"
+    "bn": "বর্তনী; চক্র"
   },
   {
     "w": "circulate",
@@ -9693,7 +9693,7 @@
     "w": "closure",
     "slug": "closure",
     "pos": "n",
-    "bn": "বন্ধ হওয়া"
+    "bn": "বন্ধ হওয়া; সমাপ্তি"
   },
   {
     "w": "clothes",
@@ -10407,7 +10407,7 @@
     "w": "confident",
     "slug": "confident",
     "pos": "adj",
-    "bn": "সুনিশ্চিত"
+    "bn": "আত্মবিশ্বাসী; নিশ্চিত"
   },
   {
     "w": "configuration",
@@ -10419,7 +10419,7 @@
     "w": "confine",
     "slug": "confine",
     "pos": "v",
-    "bn": "সংকীর্ণ স্থানে আবদ্ধ রাখা"
+    "bn": "সীমাবদ্ধ রাখা; আবদ্ধ রাখা"
   },
   {
     "w": "confirm",
@@ -10437,7 +10437,7 @@
     "w": "conflict",
     "slug": "conflict",
     "pos": "n",
-    "bn": "লড়াই"
+    "bn": "দ্বন্দ্ব; সংঘাত"
   },
   {
     "w": "confront",
@@ -10593,7 +10593,7 @@
     "w": "considerably",
     "slug": "considerably",
     "pos": "adv",
-    "bn": "প্রচুরভাবে"
+    "bn": "যথেষ্ট পরিমাণে; অনেকটা"
   },
   {
     "w": "consideration",
@@ -10677,7 +10677,7 @@
     "w": "constraint",
     "slug": "constraint",
     "pos": "n",
-    "bn": "বাধ্যবাধকতা"
+    "bn": "সীমাবদ্ধতা; বাধা"
   },
   {
     "w": "construct",
@@ -11007,7 +11007,7 @@
     "w": "cope",
     "slug": "cope",
     "pos": "v",
-    "bn": "বিশেষ অনুষ্ঠানে পরিধেয় ধর্মযাজকদের ঢিলে পোশাক"
+    "bn": "সামলানো; মোকাবিলা করা"
   },
   {
     "w": "copper",
@@ -11079,7 +11079,7 @@
     "w": "correspondence",
     "slug": "correspondence",
     "pos": "n",
-    "bn": "মিল"
+    "bn": "চিঠিপত্র; পত্রবিনিময়"
   },
   {
     "w": "correspondent",
@@ -11109,7 +11109,7 @@
     "w": "corruption",
     "slug": "corruption",
     "pos": "n",
-    "bn": "ক্ষয়"
+    "bn": "দুর্নীতি"
   },
   {
     "w": "costly",
@@ -11517,7 +11517,7 @@
     "w": "currently",
     "slug": "currently",
     "pos": "adv",
-    "bn": "সম্প্রতি"
+    "bn": "বর্তমানে"
   },
   {
     "w": "curriculum",
@@ -11805,7 +11805,7 @@
     "w": "deem",
     "slug": "deem",
     "pos": "v",
-    "bn": "বিশ্বাস করা"
+    "bn": "মনে করা; বিবেচনা করা"
   },
   {
     "w": "deeply",
@@ -11925,7 +11925,7 @@
     "w": "deliberately",
     "slug": "deliberately",
     "pos": "adv",
-    "bn": "ভেবেচিন্তে"
+    "bn": "ইচ্ছাকৃতভাবে; ভেবেচিন্তে"
   },
   {
     "w": "delicate",
@@ -11967,7 +11967,7 @@
     "w": "demand",
     "slug": "demand",
     "pos": "n",
-    "bn": "জোর করে দাবি করা"
+    "bn": "চাহিদা; দাবি"
   },
   {
     "w": "democracy",
@@ -12135,7 +12135,7 @@
     "w": "descend",
     "slug": "descend",
     "pos": "v",
-    "bn": "অবরোহণ করা"
+    "bn": "নামা; অবরোহণ করা"
   },
   {
     "w": "descent",
@@ -12315,7 +12315,7 @@
     "w": "device",
     "slug": "device",
     "pos": "n",
-    "bn": "উপায়"
+    "bn": "যন্ত্র, যন্ত্রপাতি, কৌশল"
   },
   {
     "w": "devil",
@@ -12573,7 +12573,7 @@
     "w": "disastrous",
     "slug": "disastrous",
     "pos": "adj",
-    "bn": "সর্বনাশা"
+    "bn": "বিপর্যয়কর; সর্বনাশা"
   },
   {
     "w": "disc",
@@ -12693,7 +12693,7 @@
     "w": "displace",
     "slug": "displace",
     "pos": "v",
-    "bn": "স্থানচ্যুত করা"
+    "bn": "স্থানচ্যুত করা; বাস্তুচ্যুত করা"
   },
   {
     "w": "display",
@@ -13035,7 +13035,7 @@
     "w": "dressed",
     "slug": "dressed",
     "pos": "adj",
-    "bn": "অলঙ্কৃত"
+    "bn": "পোশাক পরা; সজ্জিত"
   },
   {
     "w": "drift",
@@ -13377,7 +13377,7 @@
     "w": "electricity",
     "slug": "electricity",
     "pos": "n",
-    "bn": "বৈদ্যুতিক শক্তি"
+    "bn": "বিদ্যুৎ; বৈদ্যুতিক শক্তি"
   },
   {
     "w": "electronic",
@@ -13443,7 +13443,7 @@
     "w": "embark",
     "slug": "embark",
     "pos": "v",
-    "bn": "জাহাজে তোলা বা ওঠা"
+    "bn": "জাহাজে ওঠা; শুরু করা"
   },
   {
     "w": "embarrassed",
@@ -13473,7 +13473,7 @@
     "w": "embed",
     "slug": "embed",
     "pos": "v",
-    "bn": "দৃঢ়ভাবে নিহিত করা"
+    "bn": "গেঁথে দেওয়া; নিহিত করা"
   },
   {
     "w": "embody",
@@ -13629,7 +13629,7 @@
     "w": "endeavour",
     "slug": "endeavour",
     "pos": "n",
-    "bn": "যথাসাধ্য বা প্রবলভাবে চেষ্ঠা করা"
+    "bn": "প্রচেষ্টা; উদ্যোগ"
   },
   {
     "w": "ending",
@@ -13689,7 +13689,7 @@
     "w": "engage",
     "slug": "engage",
     "pos": "v",
-    "bn": "চুক্তিবদ্ধ করান"
+    "bn": "নিযুক্ত হওয়া; অংশ নেওয়া"
   },
   {
     "w": "engaged",
@@ -13755,7 +13755,7 @@
     "w": "enquiry",
     "slug": "enquiry",
     "pos": "n",
-    "bn": "তদন্ত"
+    "bn": "জিজ্ঞাসা; তদন্ত"
   },
   {
     "w": "enrich",
@@ -13779,7 +13779,7 @@
     "w": "ensure",
     "slug": "ensure",
     "pos": "v",
-    "bn": "নিশ্চিত বা নিরাপদ করা"
+    "bn": "নিশ্চিত করা"
   },
   {
     "w": "enterprise",
@@ -13953,7 +13953,7 @@
     "w": "error",
     "slug": "error",
     "pos": "n",
-    "bn": "ভুল করে এমন"
+    "bn": "ভুল"
   },
   {
     "w": "erupt",
@@ -14139,13 +14139,13 @@
     "w": "evoke",
     "slug": "evoke",
     "pos": "v",
-    "bn": "আহবান করিয়া আন"
+    "bn": "জাগিয়ে তোলা; মনে করিয়ে দেওয়া"
   },
   {
     "w": "evolution",
     "slug": "evolution",
     "pos": "n",
-    "bn": "পাক খোলা বা প্রকাশ করা"
+    "bn": "বিবর্তন; ক্রমবিকাশ"
   },
   {
     "w": "evolutionary",
@@ -14535,7 +14535,7 @@
     "w": "extend",
     "slug": "extend",
     "pos": "v",
-    "bn": "প্রসারিত করা"
+    "bn": "প্রসারিত করা; বাড়ানো"
   },
   {
     "w": "extension",
@@ -14751,7 +14751,7 @@
     "w": "fascinating",
     "slug": "fascinating",
     "pos": "adj",
-    "bn": "চটুল"
+    "bn": "আকর্ষণীয়; মুগ্ধকর"
   },
   {
     "w": "fashion",
@@ -14937,7 +14937,7 @@
     "w": "figure",
     "slug": "figure",
     "pos": "n",
-    "bn": "ব্যক্তিত্ব"
+    "bn": "সংখ্যা; আকৃতি"
   },
   {
     "w": "file",
@@ -14979,7 +14979,7 @@
     "w": "finding",
     "slug": "finding",
     "pos": "n",
-    "bn": "আবিষ্কার"
+    "bn": "গবেষণার ফল; আবিষ্কার"
   },
   {
     "w": "fine",
@@ -15051,7 +15051,7 @@
     "w": "fixture",
     "slug": "fixture",
     "pos": "n",
-    "bn": "কোনো জায়গায় লাগানো বা আটকানো বস্তু"
+    "bn": "স্থায়ীভাবে লাগানো বস্তু; নির্ধারিত খেলা"
   },
   {
     "w": "flag",
@@ -15309,7 +15309,7 @@
     "w": "formulate",
     "slug": "formulate",
     "pos": "v",
-    "bn": "সূত্রাকারে বা স্পষ্টভাবে ব্যক্ত করা"
+    "bn": "প্রণয়ন করা; তৈরি করা"
   },
   {
     "w": "forth",
@@ -15963,7 +15963,7 @@
     "w": "goods",
     "slug": "goods",
     "pos": "n",
-    "bn": "মাল"
+    "bn": "পণ্য; মালামাল"
   },
   {
     "w": "gorgeous",
@@ -16371,7 +16371,7 @@
     "w": "headache",
     "slug": "headache",
     "pos": "n",
-    "bn": "মাথা ব্যাথা"
+    "bn": "মাথা ব্যথা"
   },
   {
     "w": "headline",
@@ -16449,7 +16449,7 @@
     "w": "hell",
     "slug": "hell",
     "pos": "n",
-    "bn": "মৃতের আলয় বা নরক"
+    "bn": "নরক; জাহান্নাম"
   },
   {
     "w": "hello",
@@ -16905,7 +16905,7 @@
     "w": "illustration",
     "slug": "illustration",
     "pos": "n",
-    "bn": "উদাহরণ"
+    "bn": "চিত্র; উদাহরণ"
   },
   {
     "w": "image",
@@ -16917,7 +16917,7 @@
     "w": "imagery",
     "slug": "imagery",
     "pos": "n",
-    "bn": "চিত্রাবলী"
+    "bn": "চিত্রকল্প; কল্পচিত্র"
   },
   {
     "w": "imaginary",
@@ -17007,7 +17007,7 @@
     "w": "imply",
     "slug": "imply",
     "pos": "v",
-    "bn": "আভাসে"
+    "bn": "ইঙ্গিত করা; বোঝানো"
   },
   {
     "w": "import",
@@ -17061,7 +17061,7 @@
     "w": "imprisonment",
     "slug": "imprisonment",
     "pos": "n",
-    "bn": "কারাবাস"
+    "bn": "কারাবাস; কারাদণ্ড"
   },
   {
     "w": "improvement",
@@ -17385,7 +17385,7 @@
     "w": "inherent",
     "slug": "inherent",
     "pos": "adj",
-    "bn": "সহজাত"
+    "bn": "সহজাত; অন্তর্নিহিত"
   },
   {
     "w": "inherit",
@@ -17493,7 +17493,7 @@
     "w": "input",
     "slug": "input",
     "pos": "n",
-    "bn": "নিবেশ"
+    "bn": "মতামত; তথ্য দেওয়া"
   },
   {
     "w": "insect",
@@ -17703,7 +17703,7 @@
     "w": "integration",
     "slug": "integration",
     "pos": "n",
-    "bn": "ইন্টিগ্রেশন"
+    "bn": "একীভূতকরণ; সংহতি"
   },
   {
     "w": "integrity",
@@ -17853,7 +17853,7 @@
     "w": "interpret",
     "slug": "interpret",
     "pos": "v",
-    "bn": "ব্যাখ্যা করা"
+    "bn": "ব্যাখ্যা করা; অর্থ বোঝা"
   },
   {
     "w": "interpretation",
@@ -17871,7 +17871,7 @@
     "w": "interval",
     "slug": "interval",
     "pos": "n",
-    "bn": "অন্তর্বতী সময়"
+    "bn": "বিরতি; ব্যবধান"
   },
   {
     "w": "intervene",
@@ -17913,7 +17913,7 @@
     "w": "introduction",
     "slug": "introduction",
     "pos": "n",
-    "bn": "অনুপ্রবেশ"
+    "bn": "ভূমিকা; পরিচিতি"
   },
   {
     "w": "invade",
@@ -18159,7 +18159,7 @@
     "w": "judgement",
     "slug": "judgement",
     "pos": "n",
-    "bn": "রায়"
+    "bn": "রায়; বিচার"
   },
   {
     "w": "judicial",
@@ -18321,7 +18321,7 @@
     "w": "labour",
     "slug": "labour",
     "pos": "n",
-    "bn": "শারীরিক বা মানসিক প্রচেষ্টা"
+    "bn": "শ্রম; শ্রমিক"
   },
   {
     "w": "lack",
@@ -18417,7 +18417,7 @@
     "w": "latest",
     "slug": "latest",
     "pos": "adj",
-    "bn": "সর্বশেষ"
+    "bn": "সর্বশেষ; সবচেয়ে নতুন"
   },
   {
     "w": "latter",
@@ -18717,7 +18717,7 @@
     "w": "limitation",
     "slug": "limitation",
     "pos": "n",
-    "bn": "সীমিতকরণ"
+    "bn": "সীমাবদ্ধতা"
   },
   {
     "w": "limited",
@@ -18957,7 +18957,7 @@
     "w": "lost",
     "slug": "lost",
     "pos": "adj",
-    "bn": "নষ্ট"
+    "bn": "হারানো; পথভ্রষ্ট"
   },
   {
     "w": "lot",
@@ -19125,7 +19125,7 @@
     "w": "maintenance",
     "slug": "maintenance",
     "pos": "n",
-    "bn": "রক্ষণ"
+    "bn": "রক্ষণাবেক্ষণ, ভরণপোষণ"
   },
   {
     "w": "majority",
@@ -19137,7 +19137,7 @@
     "w": "make-up",
     "slug": "make-up",
     "pos": "n",
-    "bn": "নেপথ্যে"
+    "bn": "মেকআপ; প্রসাধনী"
   },
   {
     "w": "making",
@@ -19155,7 +19155,7 @@
     "w": "mall",
     "slug": "mall",
     "pos": "n",
-    "bn": "বড় কাঠের মুগুর"
+    "bn": "শপিং মল; বিপণিবিতান"
   },
   {
     "w": "manage",
@@ -19221,7 +19221,7 @@
     "w": "manufacturing",
     "slug": "manufacturing",
     "pos": "n",
-    "bn": "কারখানাজাত"
+    "bn": "উৎপাদন; কারখানায় তৈরি"
   },
   {
     "w": "manuscript",
@@ -19779,7 +19779,7 @@
     "w": "misleading",
     "slug": "misleading",
     "pos": "adj",
-    "bn": "ঠকানে"
+    "bn": "বিভ্রান্তিকর"
   },
   {
     "w": "missile",
@@ -19953,7 +19953,7 @@
     "w": "mostly",
     "slug": "mostly",
     "pos": "adv",
-    "bn": "অধিকাংশ ক্ষেত্রে"
+    "bn": "বেশিরভাগ ক্ষেত্রে; প্রধানত"
   },
   {
     "w": "motion",
@@ -20163,7 +20163,7 @@
     "w": "nearly",
     "slug": "nearly",
     "pos": "adv",
-    "bn": "প্রায়"
+    "bn": "প্রায়"
   },
   {
     "w": "neat",
@@ -20637,7 +20637,7 @@
     "w": "occupation",
     "slug": "occupation",
     "pos": "n",
-    "bn": "দখল"
+    "bn": "পেশা"
   },
   {
     "w": "occupy",
@@ -20733,7 +20733,7 @@
     "w": "ok",
     "slug": "ok",
     "pos": "adj",
-    "bn": "মঁজুরী"
+    "bn": "ঠিক আছে; চলবে"
   },
   {
     "w": "old-fashioned",
@@ -21015,7 +21015,7 @@
     "w": "outlet",
     "slug": "outlet",
     "pos": "n",
-    "bn": "নির্গমনপথ"
+    "bn": "বিক্রয়কেন্দ্র; নির্গমনপথ"
   },
   {
     "w": "outline",
@@ -21111,13 +21111,13 @@
     "w": "overwhelm",
     "slug": "overwhelm",
     "pos": "v",
-    "bn": "অভিভূত করা"
+    "bn": "অভিভূত করা; পরাস্ত করা"
   },
   {
     "w": "overwhelming",
     "slug": "overwhelming",
     "pos": "adj",
-    "bn": "অপ্রতিরোধ্য"
+    "bn": "অপ্রতিরোধ্য; প্রবল"
   },
   {
     "w": "owe",
@@ -21663,7 +21663,7 @@
     "w": "perspective",
     "slug": "perspective",
     "pos": "n",
-    "bn": "চিত্রাঙ্কান বিদ্যা"
+    "bn": "দৃষ্টিভঙ্গি"
   },
   {
     "w": "persuade",
@@ -21999,7 +21999,7 @@
     "w": "policeman",
     "slug": "policeman",
     "pos": "n",
-    "bn": "পুলিশ"
+    "bn": "পুলিশ সদস্য"
   },
   {
     "w": "policy",
@@ -22209,7 +22209,7 @@
     "w": "practise",
     "slug": "practise",
     "pos": "v",
-    "bn": "অনুশীলন"
+    "bn": "অনুশীলন করা"
   },
   {
     "w": "practitioner",
@@ -22275,7 +22275,7 @@
     "w": "precision",
     "slug": "precision",
     "pos": "n",
-    "bn": "যথাযথতা"
+    "bn": "নির্ভুলতা; যথাযথতা"
   },
   {
     "w": "predator",
@@ -22353,7 +22353,7 @@
     "w": "premise",
     "slug": "premise",
     "pos": "n",
-    "bn": "প্রতিজ্ঞা"
+    "bn": "ভিত্তি; পূর্বধারণা"
   },
   {
     "w": "premium",
@@ -22503,7 +22503,7 @@
     "w": "prevention",
     "slug": "prevention",
     "pos": "n",
-    "bn": "নিবারণ"
+    "bn": "প্রতিরোধ; নিবারণ"
   },
   {
     "w": "previous",
@@ -22791,7 +22791,7 @@
     "w": "programme",
     "slug": "programme",
     "pos": "n",
-    "bn": "ক্রমপত্র"
+    "bn": "কর্মসূচি; অনুষ্ঠান"
   },
   {
     "w": "programming",
@@ -23079,7 +23079,7 @@
     "w": "publicity",
     "slug": "publicity",
     "pos": "n",
-    "bn": "প্রচার"
+    "bn": "প্রচার; প্রচারণা"
   },
   {
     "w": "publish",
@@ -23331,7 +23331,7 @@
     "w": "railway",
     "slug": "railway",
     "pos": "n",
-    "bn": "রেলপথ"
+    "bn": "রেলপথ; রেলওয়ে"
   },
   {
     "w": "raise",
@@ -23613,7 +23613,7 @@
     "w": "recognize",
     "slug": "recognize",
     "pos": "v",
-    "bn": "চিনতে পারা"
+    "bn": "চিনতে পারা; স্বীকৃতি দেওয়া"
   },
   {
     "w": "recommend",
@@ -23739,7 +23739,7 @@
     "w": "refuge",
     "slug": "refuge",
     "pos": "n",
-    "bn": "আশ্রয়স্থল"
+    "bn": "আশ্রয়; আশ্রয়স্থল"
   },
   {
     "w": "refugee",
@@ -23799,7 +23799,7 @@
     "w": "regret",
     "slug": "regret",
     "pos": "n",
-    "bn": "অনুতপ্ত হওয়া"
+    "bn": "অনুশোচনা; আফসোস"
   },
   {
     "w": "regular",
@@ -24111,7 +24111,7 @@
     "w": "reply",
     "slug": "reply",
     "pos": "n",
-    "bn": "উত্তর"
+    "bn": "উত্তর; জবাব"
   },
   {
     "w": "report",
@@ -24303,7 +24303,7 @@
     "w": "resort",
     "slug": "resort",
     "pos": "n",
-    "bn": "অবলম্বন করা"
+    "bn": "অবকাশকেন্দ্র"
   },
   {
     "w": "resource",
@@ -24675,7 +24675,7 @@
     "w": "roughly",
     "slug": "roughly",
     "pos": "adv",
-    "bn": "মোটামুটিভাবে"
+    "bn": "মোটামুটিভাবে; প্রায়"
   },
   {
     "w": "round",
@@ -24759,7 +24759,7 @@
     "w": "runner",
     "slug": "runner",
     "pos": "n",
-    "bn": "ধাবনকারী"
+    "bn": "দৌড়বিদ; ধাবনকারী"
   },
   {
     "w": "running",
@@ -24891,7 +24891,7 @@
     "w": "satisfy",
     "slug": "satisfy",
     "pos": "v",
-    "bn": "সন্তুষ্ট"
+    "bn": "সন্তুষ্ট করা"
   },
   {
     "w": "sauce",
@@ -24975,7 +24975,7 @@
     "w": "scheme",
     "slug": "scheme",
     "pos": "n",
-    "bn": "ক্রমবিন্যাস"
+    "bn": "পরিকল্পনা; প্রকল্প"
   },
   {
     "w": "scholar",
@@ -25041,7 +25041,7 @@
     "w": "script",
     "slug": "script",
     "pos": "n",
-    "bn": "হস্তলিপি"
+    "bn": "চিত্রনাট্য; পাণ্ডুলিপি"
   },
   {
     "w": "scrutiny",
@@ -25317,7 +25317,7 @@
     "w": "settlement",
     "slug": "settlement",
     "pos": "n",
-    "bn": "নিষ্পত্তি"
+    "bn": "নিষ্পত্তি; বসতি"
   },
   {
     "w": "settler",
@@ -25419,7 +25419,7 @@
     "w": "shape",
     "slug": "shape",
     "pos": "n",
-    "bn": "সৃজন করা"
+    "bn": "আকৃতি; আকার"
   },
   {
     "w": "shaped",
@@ -25485,7 +25485,7 @@
     "w": "shelter",
     "slug": "shelter",
     "pos": "n",
-    "bn": "নিশ্চিত আশ্রয়"
+    "bn": "আশ্রয়; আশ্রয়কেন্দ্র"
   },
   {
     "w": "shift",
@@ -26247,7 +26247,7 @@
     "w": "speculate",
     "slug": "speculate",
     "pos": "v",
-    "bn": "ফটকা খেলা"
+    "bn": "অনুমান করা; জল্পনা করা"
   },
   {
     "w": "speculation",
@@ -26397,7 +26397,7 @@
     "w": "spot",
     "slug": "spot",
     "pos": "n",
-    "bn": "ক্ষুদ্র (বিশেষত গোল) দাগ"
+    "bn": "দাগ; জায়গা"
   },
   {
     "w": "spotlight",
@@ -26445,7 +26445,7 @@
     "w": "stability",
     "slug": "stability",
     "pos": "n",
-    "bn": "স্থায়িত্ব"
+    "bn": "স্থিতিশীলতা; স্থায়িত্ব"
   },
   {
     "w": "stabilize",
@@ -26481,7 +26481,7 @@
     "w": "stair",
     "slug": "stair",
     "pos": "n",
-    "bn": "সিঁড়ি"
+    "bn": "সিঁড়ির ধাপ"
   },
   {
     "w": "stake",
@@ -26925,7 +26925,7 @@
     "w": "substitute",
     "slug": "substitute",
     "pos": "n",
-    "bn": "বিকল্প"
+    "bn": "বিকল্প; প্রতিস্থাপন"
   },
   {
     "w": "substitution",
@@ -27009,7 +27009,7 @@
     "w": "sue",
     "slug": "sue",
     "pos": "v",
-    "bn": "আবেদন করা"
+    "bn": "মামলা করা"
   },
   {
     "w": "suffer",
@@ -27657,7 +27657,7 @@
     "w": "terminal",
     "slug": "terminal",
     "pos": "n",
-    "bn": "প্রান্তিক"
+    "bn": "টার্মিনাল; প্রান্ত"
   },
   {
     "w": "terminate",
@@ -27831,7 +27831,7 @@
     "w": "therapy",
     "slug": "therapy",
     "pos": "n",
-    "bn": "চিকিৎসা"
+    "bn": "চিকিৎসা; থেরাপি"
   },
   {
     "w": "thereafter",
@@ -27915,7 +27915,7 @@
     "w": "threaten",
     "slug": "threaten",
     "pos": "v",
-    "bn": "শাসান"
+    "bn": "হুমকি দেওয়া; বিপদ ডেকে আনা"
   },
   {
     "w": "threshold",
@@ -28221,7 +28221,7 @@
     "w": "tragedy",
     "slug": "tragedy",
     "pos": "n",
-    "bn": "বিয়োগান্ত নাটক"
+    "bn": "মর্মান্তিক ঘটনা; বিয়োগান্ত ঘটনা"
   },
   {
     "w": "tragic",
@@ -28569,7 +28569,7 @@
     "w": "tv",
     "slug": "tv",
     "pos": "n",
-    "bn": "দূর থেকে দেখা"
+    "bn": "টেলিভিশন"
   },
   {
     "w": "twin",
@@ -28749,7 +28749,7 @@
     "w": "unfold",
     "slug": "unfold",
     "pos": "v",
-    "bn": "বিছান"
+    "bn": "খুলে ধরা; প্রকাশ পাওয়া"
   },
   {
     "w": "unfortunate",
@@ -29091,7 +29091,7 @@
     "w": "vary",
     "slug": "vary",
     "pos": "v",
-    "bn": "বিভিন্ন করা"
+    "bn": "ভিন্ন হওয়া; পরিবর্তিত হওয়া"
   },
   {
     "w": "vast",
@@ -29775,7 +29775,7 @@
     "w": "workplace",
     "slug": "workplace",
     "pos": "n",
-    "bn": "কর্মক্ষেত্রে"
+    "bn": "কর্মক্ষেত্র"
   },
   {
     "w": "workshop",

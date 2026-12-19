@@ -91,9 +91,9 @@
     "w": "cent"
   },
   {
-    "bn": "এটি শহরের কেন্দ্রস্থলে অবস্থিত।",
-    "checkedAt": "2026-12-07",
-    "ex": "it is in the center of town",
+    "bn": "দোকানটি শহরের কেন্দ্রে অবস্থিত।",
+    "checkedAt": "2026-12-19",
+    "ex": "The shop is in the centre of the town.",
     "status": "ai-translated",
     "w": "centre"
   },
@@ -147,9 +147,9 @@
     "w": "character"
   },
   {
-    "bn": "নকশাটিতে রাস্তা এবং অন্যান্য বৈশিষ্ট্য দেখানো হয়েছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "the map showed roads and other features",
+    "bn": "সততা একজন ভালো নেতার একটি বৈশিষ্ট্য।",
+    "checkedAt": "2026-12-19",
+    "ex": "Honesty is a characteristic of a good leader.",
     "status": "ai-translated",
     "w": "characteristic"
   },

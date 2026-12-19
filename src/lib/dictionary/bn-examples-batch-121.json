@@ -112,9 +112,9 @@
     "w": "lorry"
   },
   {
-    "bn": "মেট্রো স্টেশন থেকে ওপরে উঠলেই আমি প্রায়শই দিকভ্রান্ত বোধ করি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I frequently find myself disoriented when I come up out of the subway",
+    "bn": "হারানো শিশুটিকে বাজারের কাছে পাওয়া গিয়েছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "The lost child was found near the market.",
     "status": "ai-translated",
     "w": "lost"
   },
@@ -154,9 +154,9 @@
     "w": "majority"
   },
   {
-    "bn": "পারমাণবিক চুল্লি কীভাবে কাজ করে তা বুঝতে হলে, আমাদের প্রথমে এর গঠন দেখতে হবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "To understand how a nuclear reactor works, we must first look at its makeup.",
+    "bn": "সে খুব কম মেকআপ ব্যবহার করে।",
+    "checkedAt": "2026-12-19",
+    "ex": "She wears very little make-up.",
     "status": "ai-translated",
     "w": "make-up"
   },

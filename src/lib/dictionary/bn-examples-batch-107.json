@@ -70,9 +70,9 @@
     "w": "conference"
   },
   {
-    "bn": "আমি নিশ্চিত যে সে মিথ্যা বলছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "I am positive he is lying",
+    "bn": "সাক্ষাৎকারের আগে সে আত্মবিশ্বাসী বোধ করেছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "She felt confident before the interview.",
     "status": "ai-translated",
     "w": "confident"
   },
@@ -112,9 +112,9 @@
     "w": "considerable"
   },
   {
-    "bn": "কুকুরগুলোকে নিয়ন্ত্রণে রাখা উচিত।",
-    "checkedAt": "2026-12-12",
-    "ex": "dogs should be kept under restraint",
+    "bn": "টাকাই আমাদের পরিকল্পনার প্রধান সীমাবদ্ধতা।",
+    "checkedAt": "2026-12-19",
+    "ex": "Money is the main constraint on our plan.",
     "status": "ai-translated",
     "w": "constraint"
   },

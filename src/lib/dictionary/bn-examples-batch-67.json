@@ -21,9 +21,9 @@
     "w": "salary"
   },
   {
-    "bn": "এই চাকরিটি আমার স্বপ্নের সাথে মেলে না।",
-    "checkedAt": "2026-12-11",
-    "ex": "This job doesn't match my dreams",
+    "bn": "এই উত্তরটি শিক্ষককে সন্তুষ্ট করবে।",
+    "checkedAt": "2026-12-19",
+    "ex": "This answer will satisfy the teacher.",
     "status": "ai-translated",
     "w": "satisfy"
   },

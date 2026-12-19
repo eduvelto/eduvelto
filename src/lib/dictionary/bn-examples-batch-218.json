@@ -147,9 +147,9 @@
     "w": "anywhere"
   },
   {
-    "bn": "আমি যতটা সহ্য করতে পারি, প্রায় ততটাই সহ্য করেছি।",
-    "checkedAt": "2026-12-15",
-    "ex": "I've had about all I can stand",
+    "bn": "বাসে যাত্রাটি প্রায় তিন ঘণ্টা সময় নেয়।",
+    "checkedAt": "2026-12-19",
+    "ex": "The journey takes approximately three hours by bus.",
     "status": "ai-translated",
     "w": "approximately"
   },

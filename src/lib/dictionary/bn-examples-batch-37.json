@@ -7,9 +7,9 @@
     "w": "eligible"
   },
   {
-    "bn": "আমরা হাই-টেকের জগতে প্রবেশ করলাম এবং একটি সুপারকম্পিউটার কিনলাম",
-    "checkedAt": "2026-12-08",
-    "ex": "We ventured into the world of high-tech and bought a supercomputer",
+    "bn": "যাত্রীরা সকালে বন্দরে জাহাজে উঠবেন।",
+    "checkedAt": "2026-12-19",
+    "ex": "Passengers will embark at the port in the morning.",
     "status": "ai-translated",
     "w": "embark"
   },
@@ -21,9 +21,9 @@
     "w": "embarrassing"
   },
   {
-    "bn": "সে তার প্রতিপক্ষের পিঠে হাঁটু গেঁথে দিল",
-    "checkedAt": "2026-12-08",
-    "ex": "He planted a knee in the back of his opponent",
+    "bn": "শ্রমিকেরা খুঁটিগুলো কংক্রিটে গেঁথে দেয়।",
+    "checkedAt": "2026-12-19",
+    "ex": "Workers embed the posts in concrete.",
     "status": "ai-translated",
     "w": "embed"
   },
@@ -154,9 +154,9 @@
     "w": "enforce"
   },
   {
-    "bn": "সে অনেক কার্যকলাপে যুক্ত ছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "She pursued many activities",
+    "bn": "শিক্ষার্থীরা প্রতি সপ্তাহে দলগত কাজে অংশ নেয়।",
+    "checkedAt": "2026-12-19",
+    "ex": "Students engage in group work every week.",
     "status": "ai-translated",
     "w": "engage"
   },

@@ -21,9 +21,9 @@
     "w": "annual"
   },
   {
-    "bn": "সে বছরে ১,০০,০০০ ডলার আয় করত",
-    "checkedAt": "2026-12-07",
-    "ex": "he earned $100,000 per annum",
+    "bn": "স্কুলটি প্রতি বছর শীতে তার ক্রীড়া দিবস পালন করে।",
+    "checkedAt": "2026-12-19",
+    "ex": "The school holds its sports day annually in winter.",
     "status": "ai-translated",
     "w": "annually"
   },
@@ -35,9 +35,9 @@
     "w": "anonymous"
   },
   {
-    "bn": "যাইহোক, সে এখন মারা গেছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "Anyhow, he is dead now",
+    "bn": "বৃষ্টি হচ্ছিল, তবুও আমরা বাজারে গিয়েছিলাম।",
+    "checkedAt": "2026-12-19",
+    "ex": "It was raining, but we went to the market anyway.",
     "status": "ai-translated",
     "w": "anyway"
   },
@@ -147,9 +147,9 @@
     "w": "argue"
   },
   {
-    "bn": "সেই দেশেই একটি নতুন ধর্মীয় আন্দোলনের সূত্রপাত হয়েছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "A new religious movement originated in that country",
+    "bn": "কাজ দেরিতে শুরু করলে সমস্যা দেখা দিতে পারে।",
+    "checkedAt": "2026-12-19",
+    "ex": "Problems may arise if we start the work late.",
     "status": "ai-translated",
     "w": "arise"
   },

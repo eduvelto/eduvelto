@@ -42,9 +42,9 @@
     "w": "rage"
   },
   {
-    "bn": "সে রেললাইন ধরে হেঁটেছিল।",
-    "checkedAt": "2026-12-11",
-    "ex": "he walked along the railroad track",
+    "bn": "রেলপথ আমাদের শহরকে রাজধানীর সঙ্গে যুক্ত করে।",
+    "checkedAt": "2026-12-19",
+    "ex": "The railway connects our town with the capital.",
     "status": "ai-translated",
     "w": "railway"
   },
@@ -154,9 +154,9 @@
     "w": "recognition"
   },
   {
-    "bn": "যুবরাজ সিংহাসনের প্রকৃত উত্তরাধিকারী হিসেবে স্বীকৃত হন।",
-    "checkedAt": "2026-12-11",
-    "ex": "The Crown Prince was acknowledged as the true heir to the throne",
+    "bn": "এত বছর পর আমি তাকে চিনতে পারিনি।",
+    "checkedAt": "2026-12-19",
+    "ex": "I did not recognize him after so many years.",
     "status": "ai-translated",
     "w": "recognize"
   },

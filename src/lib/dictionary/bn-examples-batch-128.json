@@ -84,9 +84,9 @@
     "w": "profile"
   },
   {
-    "bn": "আজকের ব্যায়াম ক্লাসের কর্মসূচিতে সাঁতার ও জগিং আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Our program for today’s exercise class includes swimming and jogging.",
+    "bn": "আমাদের স্কুলের কর্মসূচি সকাল নয়টায় শুরু হয়।",
+    "checkedAt": "2026-12-19",
+    "ex": "Our school programme starts at nine in the morning.",
     "status": "ai-translated",
     "w": "programme"
   },
@@ -105,9 +105,9 @@
     "w": "projection"
   },
   {
-    "bn": "তার প্রদেশটি গভীর দক্ষিণে।",
-    "checkedAt": "2026-12-13",
-    "ex": "his state is in the deep south",
+    "bn": "সে দেশের একটি উত্তরাঞ্চলীয় প্রদেশে জন্মগ্রহণ করেছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "He was born in a northern province of the country.",
     "status": "ai-translated",
     "w": "province"
   },
@@ -140,9 +140,9 @@
     "w": "publication"
   },
   {
-    "bn": "নতুন ধারণার মোড়কায়ন।",
-    "checkedAt": "2026-12-13",
-    "ex": "the packaging of new ideas",
+    "bn": "নতুন বইটি অনেক প্রচার পেয়েছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "The new book received a lot of publicity.",
     "status": "ai-translated",
     "w": "publicity"
   },

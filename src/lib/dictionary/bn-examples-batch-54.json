@@ -1,8 +1,8 @@
 [
   {
-    "bn": "এই অ্যাকাউন্টগুলো মূলত নিষ্ক্রিয়।",
-    "checkedAt": "2026-12-08",
-    "ex": "These accounts are largely inactive",
+    "bn": "শিক্ষার্থীরা বেশিরভাগই কাছের গ্রাম থেকে এসেছে।",
+    "checkedAt": "2026-12-19",
+    "ex": "The students are mostly from nearby villages.",
     "status": "ai-translated",
     "w": "mostly"
   },
@@ -119,9 +119,9 @@
     "w": "navigation"
   },
   {
-    "bn": "দৌড়ানোর কারণে আমি প্রায় ক্লান্ত হয়ে পড়লাম।",
-    "checkedAt": "2026-12-08",
-    "ex": "I was near exhausted by the run",
+    "bn": "আমরা প্রায় কাজটি শেষ করে ফেলেছি।",
+    "checkedAt": "2026-12-19",
+    "ex": "We have nearly finished the work.",
     "status": "ai-translated",
     "w": "nearly"
   },

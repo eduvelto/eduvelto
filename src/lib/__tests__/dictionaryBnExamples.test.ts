@@ -1708,25 +1708,27 @@ describe('dictionaryBnExamples (Step 3, 1 Dec 2026; batch-02, 7 Dec 2026; batch-
       expect(r.bn).toMatch(/[\u0980-\u09FF]/);
       expect(r.status).toBe('ai-translated');
     }
-    for (const r of BATCH_01_RECORDS) expect(r.checkedAt).toBe('2026-12-01');
-    for (const r of BATCH_02_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_03_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_04_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_05_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_06_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_07_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_08_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_23_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_26_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_27_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_28_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_29_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_30_RECORDS) expect(r.checkedAt).toBe('2026-12-07');
-    for (const r of BATCH_31_RECORDS) expect(r.checkedAt).toBe('2026-12-08');
-    for (const r of BATCH_32_RECORDS) expect(r.checkedAt).toBe('2026-12-08');
-    for (const r of BATCH_33_RECORDS) expect(r.checkedAt).toBe('2026-12-08');
-    for (const r of BATCH_34_RECORDS) expect(r.checkedAt).toBe('2026-12-08');
-    for (const r of BATCH_35_RECORDS) expect(r.checkedAt).toBe('2026-12-08');
+    // Records rechecked in the 19 Dec 2026 sense pass carry
+    // checkedAt 2026-12-19 instead of their batch date.
+    for (const r of BATCH_01_RECORDS) expect(['2026-12-01', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_02_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_03_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_04_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_05_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_06_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_07_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_08_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_23_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_26_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_27_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_28_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_29_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_30_RECORDS) expect(['2026-12-07', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_31_RECORDS) expect(['2026-12-08', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_32_RECORDS) expect(['2026-12-08', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_33_RECORDS) expect(['2026-12-08', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_34_RECORDS) expect(['2026-12-08', '2026-12-19']).toContain(r.checkedAt);
+    for (const r of BATCH_35_RECORDS) expect(['2026-12-08', '2026-12-19']).toContain(r.checkedAt);
   });
 
   it('returns undefined for words outside the covered 200', () => {

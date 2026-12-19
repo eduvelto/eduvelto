@@ -21,9 +21,9 @@
     "w": "deliberate"
   },
   {
-    "bn": "আমি এটি স্বেচ্ছায় করেছি।",
-    "checkedAt": "2026-12-08",
-    "ex": "I did this by choice",
+    "bn": "সে ইচ্ছাকৃতভাবে বিড়ালটির জন্য দরজা খোলা রেখেছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "He deliberately left the door open for the cat.",
     "status": "ai-translated",
     "w": "deliberately"
   },
@@ -112,9 +112,9 @@
     "w": "derive"
   },
   {
-    "bn": "তাপমাত্রা নিচে নেমে যাচ্ছে।",
-    "checkedAt": "2026-12-08",
-    "ex": "The temperature is going down",
+    "bn": "আমরা বিমানটিকে বিমানবন্দরের দিকে নামতে দেখেছিলাম।",
+    "checkedAt": "2026-12-19",
+    "ex": "We watched the plane descend towards the airport.",
     "status": "ai-translated",
     "w": "descend"
   },

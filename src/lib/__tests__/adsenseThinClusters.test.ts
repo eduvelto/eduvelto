@@ -186,6 +186,43 @@ describe('dictionary sense fixes (audit Part B blocker 3)', () => {
     expect(word.bn.trim().length).toBeGreaterThan(0);
   });
 
+
+  // Sense pass batch 2 (19 Dec 2026): the remaining ~106 core
+  // entries from the Phase 1 blocker list (plus centre/firstly/
+  // goods/labour/latest/nearly/ok/policeman/programme/vary/widely,
+  // whose examples used a US spelling or a near-stem only) aligned
+  // the same way. Short function words and irregular inflections
+  // (be/is, find/found, foot/feet, leaf/leaves, meet/met,
+  // tooth/teeth, tv/TV, spy/spies) already contain the headword
+  // in a valid form and were left unchanged.
+  it.each([
+    'acceptance', 'accusation', 'alternative', 'amazed', 'annually', 'anyway',
+    'approximately', 'argument', 'arise', 'assemble', 'assistance', 'attain',
+    'authority', 'await', 'ballot', 'beginning', 'brand', 'centre',
+    'characteristic', 'confident', 'confine', 'conflict', 'considerably', 'constraint',
+    'correspondence', 'corruption', 'culture', 'currently', 'deem', 'deliberately',
+    'descend', 'disastrous', 'displace', 'dressed', 'electricity', 'embark',
+    'embed', 'endeavour', 'engage', 'enquiry', 'ensure', 'equality',
+    'error', 'establish', 'evoke', 'evolution', 'extend', 'figure',
+    'finding', 'firstly', 'fixture', 'formulate', 'goods', 'hell',
+    'illustration', 'imagery', 'imply', 'imprisonment', 'ingredient', 'inherent',
+    'input', 'inspector', 'integration', 'interpret', 'interval', 'introduction',
+    'judgement', 'labour', 'latest', 'limitation', 'lost', 'make-up',
+    'manufacturing', 'misleading', 'mostly', 'nearly', 'ok', 'opinion',
+    'overwhelm', 'overwhelming', 'policeman', 'practise', 'precision', 'prevention',
+    'programme', 'prove', 'province', 'publicity', 'railway', 'recognize',
+    'refuge', 'regret', 'reply', 'roughly', 'satisfy', 'scheme',
+    'script', 'settlement', 'shape', 'shelter', 'speculate', 'stability',
+    'stair', 'substitute', 'sue', 'technology', 'theft', 'therapy',
+    'threaten', 'tolerate', 'tragedy', 'unfold', 'vary', 'widely',
+    'workplace',
+  ])('%s example contains the headword after sense pass batch 2', (slug) => {
+    const word = dictionaryWordBySlug(slug)!;
+    expect(word.ex.toLowerCase()).toContain(slug);
+    expect(word.def.trim().length).toBeGreaterThan(0);
+    expect(word.bn.trim().length).toBeGreaterThan(0);
+  });
+
   it('airline/cope/fare definitions match their Bangla sense', () => {
     expect(dictionaryWordBySlug('airline')!.def).not.toContain('hose');
     expect(dictionaryWordBySlug('cope')!.bn).toContain('সামলানো');

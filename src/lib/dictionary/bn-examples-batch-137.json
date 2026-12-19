@@ -1,8 +1,8 @@
 [
   {
-    "bn": "দূষণটি ফসলগুলোকে বিপন্ন করে তুলছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The pollution is endangering the crops",
+    "bn": "বন্যার পানি নিচু গ্রামগুলোর জন্য বিপদ ডেকে আনতে পারে।",
+    "checkedAt": "2026-12-19",
+    "ex": "Flood water may threaten the low villages.",
     "status": "ai-translated",
     "w": "threaten"
   },
@@ -56,9 +56,9 @@
     "w": "toilet"
   },
   {
-    "bn": "আমি তার ধারাবাহিক সমালোচনা সহ্য করতে পারি না।",
-    "checkedAt": "2026-12-13",
-    "ex": "I cannot bear his constant criticism",
+    "bn": "রাতে জোরে শব্দ আমি সহ্য করতে পারি না।",
+    "checkedAt": "2026-12-19",
+    "ex": "I cannot tolerate loud noise at night.",
     "status": "ai-translated",
     "w": "tolerate"
   },

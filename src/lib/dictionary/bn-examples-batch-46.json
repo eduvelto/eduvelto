@@ -126,9 +126,9 @@
     "w": "implication"
   },
   {
-    "bn": "পানির ঘাটতির অর্থ হলো আমাদের দীর্ঘ সময় ধরে গোসল করা বন্ধ করতে হবে।",
-    "checkedAt": "2026-12-08",
-    "ex": "The water shortage means that we have to stop taking long showers",
+    "bn": "তার নীরবতা সম্মতির ইঙ্গিত দিচ্ছিল বলে মনে হয়েছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "His silence seemed to imply agreement.",
     "status": "ai-translated",
     "w": "imply"
   },
@@ -154,9 +154,9 @@
     "w": "impression"
   },
   {
-    "bn": "মৃত্যুর আগ পর্যন্ত তাকে বন্দী করে রাখা হয়েছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "he was held in captivity until he died",
+    "bn": "আদালত তাকে পাঁচ বছরের কারাদণ্ড দিয়েছিল।",
+    "checkedAt": "2026-12-19",
+    "ex": "The court sentenced him to five years of imprisonment.",
     "status": "ai-translated",
     "w": "imprisonment"
   },

@@ -154,9 +154,9 @@
 {
 "w": "acceptance",
 "pos": "n",
-"def": "The act of accepting; a receiving of something offered, with acquiescence, approbation, or satisfaction; especially, favourable reception; approval.",
-"bn": "স্বীকৃতি",
-"ex": "its adoption by society",
+"def": "The act of accepting something offered, or of agreeing that something is true or right.",
+"bn": "গ্রহণ; স্বীকৃতি",
+"ex": "Her acceptance of the job offer made her family happy.",
 "ipa": "/ək.ˈsɛp.təns/"
 },
 {
@@ -322,9 +322,9 @@
 {
 "w": "accusation",
 "pos": "n",
-"def": "A formal charge brought against a person in a court of law.",
+"def": "A statement saying that someone has done something wrong or illegal.",
 "bn": "অভিযোগ",
-"ex": "the newspaper published charges that Jones was guilty of drunken driving",
+"ex": "He denied the accusation of stealing the money.",
 "ipa": "/ˌæk.jə.ˈzeɪ.ʃən/"
 },
 {
@@ -1128,9 +1128,9 @@
 {
 "w": "alternative",
 "pos": "n",
-"def": "One of several mutually exclusive things which can be chosen.",
+"def": "One of two or more choices that you can take instead of another.",
 "bn": "বিকল্প",
-"ex": "what option did I have?",
+"ex": "If the bus is late, cycling is a good alternative.",
 "ipa": "/ɒl.ˈtɜː(ɹ).nə.tɪv/"
 },
 {
@@ -1160,9 +1160,9 @@
 {
 "w": "amazed",
 "pos": "adj",
-"def": "filled with the emotional impact of overwhelming surprise or shock",
-"bn": "বিস্মিত",
-"ex": "I stood enthralled, astonished by the vastness and majesty of the cathedral",
+"def": "Very surprised and filled with wonder.",
+"bn": "বিস্মিত; অবাক",
+"ex": "We were amazed by the size of the old mosque.",
 "ipa": "/əˈmeɪzd/"
 },
 {
@@ -1399,9 +1399,9 @@
 {
 "w": "annually",
 "pos": "adv",
-"def": "Once every year without fail, yearly",
-"bn": "সালিয়ানা",
-"ex": "he earned $100,000 per annum",
+"def": "Happening or done once every year.",
+"bn": "প্রতি বছর; বার্ষিকভাবে",
+"ex": "The school holds its sports day annually in winter.",
 "ipa": "/ˈæn.jʊə.li/"
 },
 {
@@ -1439,9 +1439,9 @@
 {
 "w": "anyway",
 "pos": "adv",
-"def": "Used to indicate that a statement explains or supports a previous statement. See anyhow and at least.",
-"bn": "তাহলেও",
-"ex": "Anyhow, he is dead now",
+"def": "In spite of what was said before; used to add something or change the subject.",
+"bn": "যাই হোক; তবুও",
+"ex": "It was raining, but we went to the market anyway.",
 "ipa": "/ˈɛniweɪ/"
 },
 {
@@ -1662,9 +1662,9 @@
 {
 "w": "approximately",
 "pos": "adv",
-"def": "Imprecise but close to in quantity or amount.",
-"bn": "আন্দাজ",
-"ex": "I've had about all I can stand",
+"def": "Almost correct or exact, but not completely; about.",
+"bn": "প্রায়; আনুমানিক",
+"ex": "The journey takes approximately three hours by bus.",
 "ipa": "/əˈpɹɒk.sɪ.mət.li/"
 },
 {
@@ -1734,17 +1734,17 @@
 {
 "w": "argument",
 "pos": "n",
-"def": "a fact or assertion offered as evidence that something is true",
-"bn": "তর্কবিতর্ক",
-"ex": "I can't follow your line of reasoning",
+"def": "A disagreement between people, or a reason given to support an opinion.",
+"bn": "তর্ক; যুক্তি",
+"ex": "They had a long argument about the price of the land.",
 "ipa": "/ˈɑːɡjʊmənt/"
 },
 {
 "w": "arise",
 "pos": "v",
-"def": "come into existence; take on form or shape",
-"bn": "ওঠা",
-"ex": "A new religious movement originated in that country",
+"def": "To begin to happen or appear; to get up.",
+"bn": "দেখা দেওয়া; ওঠা",
+"ex": "Problems may arise if we start the work late.",
 "ipa": "/əˈɹaɪz/"
 },
 {
@@ -1934,9 +1934,9 @@
 {
 "w": "assemble",
 "pos": "v",
-"def": "create by putting components or members together",
-"bn": "একত্রিত করা",
-"ex": "She pieced a quilt",
+"def": "To bring people or parts together in one place, or to put parts together.",
+"bn": "একত্রিত করা; জোড়া লাগানো",
+"ex": "Students assemble in the school field every morning.",
 "ipa": "/əˈsɛmbl̩/"
 },
 {
@@ -2014,9 +2014,9 @@
 {
 "w": "assistance",
 "pos": "n",
-"def": "the activity of contributing to the fulfillment of a need or furtherance of an effort or purpose",
-"bn": "সহায়তা",
-"ex": "he gave me an assist with the housework",
+"def": "Help or support given to someone.",
+"bn": "সহায়তা; সাহায্য",
+"ex": "She asked for assistance with her heavy bag.",
 "ipa": "/əˈsɪs.təns/"
 },
 {
@@ -2142,9 +2142,9 @@
 {
 "w": "attain",
 "pos": "v",
-"def": "To reach or come to, by progression or motion; to arrive at (a place, time, state, etc.).",
-"bn": "চেষ্টা করে কোনো কিছু লাভ করা",
-"ex": "The thermometer hit 100 degrees",
+"def": "To succeed in reaching a goal or level after effort.",
+"bn": "অর্জন করা; পৌঁছানো",
+"ex": "With hard work, he can attain his goal.",
 "ipa": "/əˈteɪn/"
 },
 {
@@ -2286,9 +2286,9 @@
 {
 "w": "authority",
 "pos": "n",
-"def": "The power to enforce rules or give orders.",
-"bn": "প্রভুত্বের আইনসম্মত অধিকার",
-"ex": "Office of Management and Budget",
+"def": "The power or right to give orders and make decisions.",
+"bn": "কর্তৃত্ব; ক্ষমতা",
+"ex": "The head teacher has authority over the school.",
 "ipa": "/ɔːˈθɒɹəti/"
 },
 {
@@ -2358,9 +2358,9 @@
 {
 "w": "await",
 "pos": "v",
-"def": "look forward to the probable occurrence of",
+"def": "To wait for something or someone.",
 "bn": "অপেক্ষা করা",
-"ex": "We were expecting a visit from our relatives",
+"ex": "We await the result of the examination.",
 "ipa": "/əˈwɛɪt/"
 },
 {
@@ -2526,9 +2526,9 @@
 {
 "w": "ballot",
 "pos": "n",
-"def": "a document listing the alternatives that is used in voting",
-"bn": "গোপন ভোটদানে ব্যবহৃত কাগজ",
-"ex": "there were only 17 votes in favor of the motion",
+"def": "A piece of paper or a system used for voting secretly.",
+"bn": "ভোটপত্র; গোপন ভোট",
+"ex": "Each voter put the ballot into the box.",
 "ipa": "/ˈbalət/"
 },
 {
@@ -2790,9 +2790,9 @@
 {
 "w": "beginning",
 "pos": "n",
-"def": "the event consisting of the start of something",
-"bn": "শুরু",
-"ex": "Jupiter was the origin of the radiation",
+"def": "The start or first part of something.",
+"bn": "শুরু; আরম্ভ",
+"ex": "The beginning of the story is very interesting.",
 "ipa": "/bɪˈɡɪn.ɪŋ/"
 },
 {
@@ -3390,9 +3390,9 @@
 {
 "w": "brand",
 "pos": "n",
-"def": "The symbolic identity, represented by a name and/or a logo, which indicates a certain product or service to the public.",
-"bn": "নির্দিষ্ট ব্যবসায়িক ছাপ",
-"ex": "And the Lord set a mark upon Cain",
+"def": "A name or symbol that identifies a company's products.",
+"bn": "ব্র্যান্ড; ব্যবসায়িক ছাপ",
+"ex": "This brand of rice is popular in our village.",
 "ipa": "/bɹand/"
 },
 {
@@ -4245,9 +4245,9 @@
 {
 "w": "centre",
 "pos": "n",
-"def": "The point in the interior of a circle that is equidistant from all points on the circumference.",
+"def": "The middle point or part of something, or a place where an activity happens.",
 "bn": "কেন্দ্র",
-"ex": "it is in the center of town",
+"ex": "The shop is in the centre of the town.",
 "ipa": "/ˈsen.tə(ɹ)/"
 },
 {
@@ -4381,9 +4381,9 @@
 {
 "w": "characteristic",
 "pos": "n",
-"def": "A distinguishing feature of a person or thing.",
-"bn": "চরিত্রগত",
-"ex": "the map showed roads and other features",
+"def": "A quality or feature that is typical of a person or thing.",
+"bn": "বৈশিষ্ট্য",
+"ex": "Honesty is a characteristic of a good leader.",
 "ipa": "/ˌkæɹəktəˈɹɪstɪk/"
 },
 {
@@ -5868,9 +5868,9 @@
 {
 "w": "confident",
 "pos": "adj",
-"def": "having or marked by confidence or assurance",
-"bn": "সুনিশ্চিত",
-"ex": "I am positive he is lying",
+"def": "Feeling sure about your own ability or about something.",
+"bn": "আত্মবিশ্বাসী; নিশ্চিত",
+"ex": "She felt confident before the interview.",
 "ipa": "/ˈkɒn.fɪ.dənt/"
 },
 {
@@ -5884,9 +5884,9 @@
 {
 "w": "confine",
 "pos": "v",
-"def": "place limits on (extent or amount or access)",
-"bn": "সংকীর্ণ স্থানে আবদ্ধ রাখা",
-"ex": "This holds the local until the express passengers change trains",
+"def": "To keep someone or something within limits or in a small space.",
+"bn": "সীমাবদ্ধ রাখা; আবদ্ধ রাখা",
+"ex": "Please confine your answer to one page.",
 "ipa": "/ˈkɒnfaɪn/"
 },
 {
@@ -5908,9 +5908,9 @@
 {
 "w": "conflict",
 "pos": "n",
-"def": "A clash or disagreement, often violent, between two or more opposing groups or individuals.",
-"bn": "লড়াই",
-"ex": "Grant won a decisive victory in the battle of Chattanooga",
+"def": "A serious disagreement or fight between people or groups.",
+"bn": "দ্বন্দ্ব; সংঘাত",
+"ex": "The conflict between the two groups ended peacefully.",
 "ipa": "/kənˈflɪkt/"
 },
 {
@@ -6116,9 +6116,9 @@
 {
 "w": "considerably",
 "pos": "adv",
-"def": "to a great extent or degree",
-"bn": "প্রচুরভাবে",
-"ex": "I'm afraid the film was well over budget",
+"def": "By a large amount or to a great degree.",
+"bn": "যথেষ্ট পরিমাণে; অনেকটা",
+"ex": "Prices have risen considerably this year.",
 "ipa": "/kənˈsɪdəɹəbli/"
 },
 {
@@ -6228,9 +6228,9 @@
 {
 "w": "constraint",
 "pos": "n",
-"def": "the state of being physically constrained",
-"bn": "বাধ্যবাধকতা",
-"ex": "dogs should be kept under restraint",
+"def": "Something that limits what you can do.",
+"bn": "সীমাবদ্ধতা; বাধা",
+"ex": "Money is the main constraint on our plan.",
 "ipa": "/kənˈstɹeɪnt/"
 },
 {
@@ -6764,9 +6764,9 @@
 {
 "w": "correspondence",
 "pos": "n",
-"def": "Reciprocal exchange of civilities, especially conversation between persons by means of letters.",
-"bn": "মিল",
-"ex": "there was no agreement between theory and measurement",
+"def": "Letters or emails exchanged between people.",
+"bn": "চিঠিপত্র; পত্রবিনিময়",
+"ex": "Their correspondence continued for many years.",
 "ipa": "/ˌkɒɹɪˈspɒndəns/"
 },
 {
@@ -6804,9 +6804,9 @@
 {
 "w": "corruption",
 "pos": "n",
-"def": "The act of corrupting or making putrid, or state of being corrupt or putrid; decomposition or disorganization, in the process of putrefaction; putrefaction; deterioration.",
-"bn": "ক্ষয়",
-"ex": "Rome had fallen into moral putrefaction",
+"def": "Dishonest behaviour by people in power, usually for money.",
+"bn": "দুর্নীতি",
+"ex": "The government promised to fight corruption in every office.",
 "ipa": "/kəˈɹʌpʃən/"
 },
 {
@@ -7273,9 +7273,9 @@
 {
 "w": "culture",
 "pos": "n",
-"def": "The arts, customs, lifestyles, background, and habits that characterize a particular society or nation.",
+"def": "The customs, arts, beliefs and way of life of a society.",
 "bn": "সংস্কৃতি",
-"ex": "I admired the exquisite refinement of his prose",
+"ex": "Music and festivals are part of our culture.",
 "ipa": "/ˈkʌlt͡ʃə/"
 },
 {
@@ -7345,9 +7345,9 @@
 {
 "w": "currently",
 "pos": "adv",
-"def": "at this time or period; now",
-"bn": "সম্প্রতি",
-"ex": "he is presently our ambassador to the United Nations",
+"def": "At the present time; happening now.",
+"bn": "বর্তমানে",
+"ex": "He is currently studying at a university in Dhaka.",
 "ipa": "/ˈkʌɹəntli/"
 },
 {
@@ -7729,9 +7729,9 @@
 {
 "w": "deem",
 "pos": "v",
-"def": "keep in mind or convey as a conviction or view",
-"bn": "বিশ্বাস করা",
-"ex": "I hold him personally responsible",
+"def": "To consider or judge something in a particular way.",
+"bn": "মনে করা; বিবেচনা করা",
+"ex": "The court may deem the contract invalid.",
 "ipa": "/diːm/"
 },
 {
@@ -7889,9 +7889,9 @@
 {
 "w": "deliberately",
 "pos": "adv",
-"def": "with intention; in an intentional manner",
-"bn": "ভেবেচিন্তে",
-"ex": "I did this by choice",
+"def": "On purpose; in a planned way.",
+"bn": "ইচ্ছাকৃতভাবে; ভেবেচিন্তে",
+"ex": "He deliberately left the door open for the cat.",
 "ipa": "/dəˈlɪb(ə)ɹətli/"
 },
 {
@@ -8169,9 +8169,9 @@
 {
 "w": "descend",
 "pos": "v",
-"def": "To pass from a higher to a lower place; to move downwards; to come or go down in any way, for example by falling, flowing, walking, climbing etc.",
-"bn": "অবরোহণ করা",
-"ex": "The temperature is going down",
+"def": "To go down from a higher place to a lower place.",
+"bn": "নামা; অবরোহণ করা",
+"ex": "We watched the plane descend towards the airport.",
 "ipa": "/dɪˈsɛnd/"
 },
 {
@@ -8752,9 +8752,9 @@
 {
 "w": "disastrous",
 "pos": "adj",
-"def": "(of events) having extremely unfortunate or dire consequences; bringing ruin",
-"bn": "সর্বনাশা",
-"ex": "the stock market crashed on Black Friday",
+"def": "Causing great damage or failure; very bad.",
+"bn": "বিপর্যয়কর; সর্বনাশা",
+"ex": "The flood had a disastrous effect on the crops.",
 "ipa": "/dɪˈzɑːstɹəs/"
 },
 {
@@ -8912,9 +8912,9 @@
 {
 "w": "displace",
 "pos": "v",
-"def": "To supplant, or take the place of something or someone; to substitute.",
-"bn": "স্থানচ্যুত করা",
-"ex": "The boss fired his secretary today",
+"def": "To force people or things to move from their usual place.",
+"bn": "স্থানচ্যুত করা; বাস্তুচ্যুত করা",
+"ex": "The flood may displace thousands of families.",
 "ipa": "/dɪsˈpleɪs/"
 },
 {
@@ -9367,9 +9367,9 @@
 {
 "w": "dressed",
 "pos": "adj",
-"def": "dressed or clothed especially in fine attire; often used in combination",
-"bn": "অলঙ্কৃত",
-"ex": "the elegantly attired gentleman",
+"def": "Wearing clothes, especially of a particular kind.",
+"bn": "পোশাক পরা; সজ্জিত",
+"ex": "She was dressed in a blue sari for the programme.",
 "ipa": "/ˈdɹɛst/"
 },
 {
@@ -9821,9 +9821,9 @@
 {
 "w": "electricity",
 "pos": "n",
-"def": "Electric power/energy as used in homes etc., supplied by power stations or generators.",
-"bn": "বৈদ্যুতিক শক্তি",
-"ex": "The power went out around midnight",
+"def": "A form of energy that provides power for lights, machines and homes.",
+"bn": "বিদ্যুৎ; বৈদ্যুতিক শক্তি",
+"ex": "Our village got electricity ten years ago.",
 "ipa": "/ɪˌlɛkˈtɹɪsɪti/"
 },
 {
@@ -9909,9 +9909,9 @@
 {
 "w": "embark",
 "pos": "v",
-"def": "To cause to go on board a vessel or boat; to put on shipboard.",
-"bn": "জাহাজে তোলা বা ওঠা",
-"ex": "We ventured into the world of high-tech and bought a supercomputer",
+"def": "To get on a ship or plane, or to start something new.",
+"bn": "জাহাজে ওঠা; শুরু করা",
+"ex": "Passengers will embark at the port in the morning.",
 "ipa": "/ɛmˈbɑːk/"
 },
 {
@@ -9949,9 +9949,9 @@
 {
 "w": "embed",
 "pos": "v",
-"def": "fix or set securely or deeply",
-"bn": "দৃঢ়ভাবে নিহিত করা",
-"ex": "He planted a knee in the back of his opponent",
+"def": "To fix something firmly and deeply inside something else.",
+"bn": "গেঁথে দেওয়া; নিহিত করা",
+"ex": "Workers embed the posts in concrete.",
 "ipa": "/əmˈbɛd/"
 },
 {
@@ -10157,9 +10157,9 @@
 {
 "w": "endeavour",
 "pos": "n",
-"def": "a purposeful or industrious undertaking (especially one that requires effort or boldness)",
-"bn": "যথাসাধ্য বা প্রবলভাবে চেষ্ঠা করা",
-"ex": "he had doubts about the whole enterprise",
+"def": "A serious attempt or effort to do something.",
+"bn": "প্রচেষ্টা; উদ্যোগ",
+"ex": "Learning a language is a lifelong endeavour.",
 "ipa": "/ɪnˈdɛv.ə/"
 },
 {
@@ -10237,9 +10237,9 @@
 {
 "w": "engage",
 "pos": "v",
-"def": "To enter into (an activity), to participate (construed with in).",
-"bn": "চুক্তিবদ্ধ করান",
-"ex": "She pursued many activities",
+"def": "To take part in an activity, or to attract someone's interest.",
+"bn": "নিযুক্ত হওয়া; অংশ নেওয়া",
+"ex": "Students engage in group work every week.",
 "ipa": "/ɛnˈɡeɪdʒ/"
 },
 {
@@ -10325,9 +10325,9 @@
 {
 "w": "enquiry",
 "pos": "n",
-"def": "Search for truth, information or knowledge.",
-"bn": "তদন্ত",
-"ex": "their pottery deserves more research than it has received",
+"def": "A question you ask to get information, or an official investigation.",
+"bn": "জিজ্ঞাসা; তদন্ত",
+"ex": "She made an enquiry about the admission date.",
 "ipa": "/ɛnˈkwaɪ.ɹi/"
 },
 {
@@ -10356,9 +10356,9 @@
 {
 "w": "ensure",
 "pos": "v",
-"def": "To make a pledge to (someone); to promise, guarantee (someone of something); to assure.",
-"bn": "নিশ্চিত বা নিরাপদ করা",
-"ex": "He verified that the valves were closed",
+"def": "To make certain that something happens or is true.",
+"bn": "নিশ্চিত করা",
+"ex": "Please ensure that the door is locked.",
 "ipa": "/ɪnˈʃɔː/"
 },
 {
@@ -10524,9 +10524,9 @@
 {
 "w": "equality",
 "pos": "n",
-"def": "the quality of being the same in quantity or measure or value or status",
+"def": "The state of being equal in rights, status or value.",
 "bn": "সমতা",
-"ex": "on a par with the best",
+"ex": "Equality between men and women is important.",
 "ipa": "/ɪˈkwɒl.ɪ.ti/"
 },
 {
@@ -10588,9 +10588,9 @@
 {
 "w": "error",
 "pos": "n",
-"def": "A mistake; an accidental wrong action or a false statement not made deliberately.",
-"bn": "ভুল করে এমন",
-"ex": "I could understand his English in spite of his grammatical faults",
+"def": "A mistake in something you do, say or calculate.",
+"bn": "ভুল",
+"ex": "There is an error in your calculation.",
 "ipa": "/ˈɛɹə(ɹ)/"
 },
 {
@@ -10660,9 +10660,9 @@
 {
 "w": "establish",
 "pos": "v",
-"def": "To form; to found; to institute; to set up in business.",
+"def": "To start or create something that will last a long time.",
 "bn": "প্রতিষ্ঠা করা",
-"ex": "She set up a literacy program",
+"ex": "They plan to establish a library in the village.",
 "ipa": "/ɪˈstæb.lɪʃ/"
 },
 {
@@ -10836,17 +10836,17 @@
 {
 "w": "evoke",
 "pos": "v",
-"def": "To call out; to draw out or bring forth.",
-"bn": "আহবান করিয়া আন",
-"ex": "Her behavior provoked a quarrel between the couple",
+"def": "To bring a feeling, memory or image into someone's mind.",
+"bn": "জাগিয়ে তোলা; মনে করিয়ে দেওয়া",
+"ex": "The old song can evoke memories of childhood.",
 "ipa": "/ɪˈvəʊk/"
 },
 {
 "w": "evolution",
 "pos": "n",
-"def": "a process in which something passes by degrees to a different stage (especially a more advanced or mature stage)",
-"bn": "পাক খোলা বা প্রকাশ করা",
-"ex": "the development of his ideas took many years",
+"def": "The gradual development of something over a long time.",
+"bn": "বিবর্তন; ক্রমবিকাশ",
+"ex": "The evolution of mobile phones has been very fast.",
 "ipa": "/ˈɛvəluːʃ(ə)n/"
 },
 {
@@ -11364,9 +11364,9 @@
 {
 "w": "extend",
 "pos": "v",
-"def": "To possess a certain extent; to cover an amount of space.",
-"bn": "প্রসারিত করা",
-"ex": "Service runs all the way to Cranbury",
+"def": "To make something longer or larger, or to stretch out.",
+"bn": "প্রসারিত করা; বাড়ানো",
+"ex": "The school will extend the deadline by two days.",
 "ipa": "/ɛkˈstɛnd/"
 },
 {
@@ -11900,9 +11900,9 @@
 {
 "w": "figure",
 "pos": "n",
-"def": "The representation of any form, as by drawing, painting, modelling, carving, embroidering, etc.; especially, a representation of the human body.",
-"bn": "ব্যক্তিত্ব",
-"ex": "Leonardo studied the human body",
+"def": "A number, an amount, or the shape of a person's body.",
+"bn": "সংখ্যা; আকৃতি",
+"ex": "The figure shows how many students passed.",
 "ipa": "/ˈfɪɡjɚ/"
 },
 {
@@ -11955,9 +11955,9 @@
 {
 "w": "finding",
 "pos": "n",
-"def": "the act of determining the properties of something, usually by research or calculation",
-"bn": "আবিষ্কার",
-"ex": "the determination of molecular structures",
+"def": "Something that is discovered through study or research.",
+"bn": "গবেষণার ফল; আবিষ্কার",
+"ex": "The main finding of the study surprised the teachers.",
 "ipa": "/ˈfaɪndɪŋ/"
 },
 {
@@ -12011,9 +12011,9 @@
 {
 "w": "firstly",
 "pos": "adv",
-"def": "In the first place; before anything else; first.",
+"def": "Used to introduce the first point in a list.",
 "bn": "প্রথমত",
-"ex": "first we must consider the garter snake",
+"ex": "Firstly, we must finish our homework.",
 "ipa": "/ˈfɜɹstli/"
 },
 {
@@ -12051,9 +12051,9 @@
 {
 "w": "fixture",
 "pos": "n",
-"def": "Something that is fixed in place, especially a permanent appliance or other item of personal property that is considered part of a house and is sold with it; compare fitting, furnishing.",
-"bn": "কোনো জায়গায় লাগানো বা আটকানো বস্তু",
-"ex": "an habitue of the racetrack",
+"def": "Something fixed in place in a house, or a planned sports match.",
+"bn": "স্থায়ীভাবে লাগানো বস্তু; নির্ধারিত খেলা",
+"ex": "The light fixture above the table is new.",
 "ipa": "/ˈfɪkstʃə/"
 },
 {
@@ -12394,9 +12394,9 @@
 {
 "w": "formulate",
 "pos": "v",
-"def": "elaborate, as of theories and hypotheses",
-"bn": "সূত্রাকারে বা স্পষ্টভাবে ব্যক্ত করা",
-"ex": "Could you develop the ideas in your thesis",
+"def": "To develop a plan, idea or theory carefully.",
+"bn": "প্রণয়ন করা; তৈরি করা",
+"ex": "Teachers formulate questions for the examination.",
 "ipa": "/ˈfɔː(ɹ)mjʊleɪt/"
 },
 {
@@ -13266,9 +13266,9 @@
 {
 "w": "goods",
 "pos": "n",
-"def": "That which is produced, then traded, bought or sold, then finally consumed",
-"bn": "মাল",
-"ex": "The best is the enemy of the good.",
+"def": "Things that are made to be sold.",
+"bn": "পণ্য; মালামাল",
+"ex": "The shop sells goods from local farmers.",
 "ipa": "/ɡʊdz/"
 },
 {
@@ -13914,9 +13914,9 @@
 {
 "w": "hell",
 "pos": "n",
-"def": "(Christianity) the abode of Satan and the forces of evil; where sinners suffer eternal punishment",
-"bn": "মৃতের আলয় বা নরক",
-"ex": "Hurl'd headlong … To bottomless perdition, there to dwell",
+"def": "In some religions, the place where bad people are punished after death.",
+"bn": "নরক; জাহান্নাম",
+"ex": "The story describes hell as a place of fire.",
 "ipa": "/hɛl/"
 },
 {
@@ -14522,9 +14522,9 @@
 {
 "w": "illustration",
 "pos": "n",
-"def": "That which illustrates; a comparison or example intended to make clear or apprehensible, or to remove obscurity.",
-"bn": "উদাহরণ",
-"ex": "this patient provides a typical example of the syndrome",
+"def": "A picture in a book, or an example that explains something.",
+"bn": "চিত্র; উদাহরণ",
+"ex": "The illustration in the book shows a river.",
 "ipa": "/ˌɪləˈstɹeɪʃən/"
 },
 {
@@ -14538,9 +14538,9 @@
 {
 "w": "imagery",
 "pos": "n",
-"def": "the ability to form mental images of things or events",
-"bn": "চিত্রাবলী",
-"ex": "he could still hear her in his imagination",
+"def": "Words or pictures that create images in the mind.",
+"bn": "চিত্রকল্প; কল্পচিত্র",
+"ex": "The poem uses imagery of rain and rivers.",
 "ipa": "/-ədʒɹi/"
 },
 {
@@ -14658,9 +14658,9 @@
 {
 "w": "imply",
 "pos": "v",
-"def": "to have as a necessary consequence",
-"bn": "আভাসে",
-"ex": "The water shortage means that we have to stop taking long showers",
+"def": "To suggest something without saying it directly.",
+"bn": "ইঙ্গিত করা; বোঝানো",
+"ex": "His silence seemed to imply agreement.",
 "ipa": "/ɪmˈplaɪ/"
 },
 {
@@ -14730,9 +14730,9 @@
 {
 "w": "imprisonment",
 "pos": "n",
-"def": "A confinement in a place, especially a prison or a jail, as punishment for a crime.",
-"bn": "কারাবাস",
-"ex": "he was held in captivity until he died",
+"def": "The state of being kept in prison as a punishment.",
+"bn": "কারাবাস; কারাদণ্ড",
+"ex": "The court sentenced him to five years of imprisonment.",
 "ipa": "/ɪmˈpɹɪzn̩.mənt/"
 },
 {
@@ -15145,9 +15145,9 @@
 {
 "w": "ingredient",
 "pos": "n",
-"def": "a component of a mixture or compound",
+"def": "One of the things used to make a food or mixture.",
 "bn": "উপাদান",
-"ex": "jealousy was a component of his character",
+"ex": "Rice is the main ingredient of this dish.",
 "ipa": "/ɪnˈɡɹiːdi.ənt/"
 },
 {
@@ -15161,9 +15161,9 @@
 {
 "w": "inherent",
 "pos": "adj",
-"def": "existing as an essential constituent or characteristic",
-"bn": "সহজাত",
-"ex": "the Ptolemaic system with its built-in concept of periodicity",
+"def": "Existing naturally as a basic part of something.",
+"bn": "সহজাত; অন্তর্নিহিত",
+"ex": "There is an inherent risk in climbing mountains.",
 "ipa": "/ɪnˈhɛɹənt/"
 },
 {
@@ -15305,9 +15305,9 @@
 {
 "w": "input",
 "pos": "n",
-"def": "Contribution of work or information, as an opinion or advice.",
-"bn": "নিবেশ",
-"ex": "from time to time she contributed a personal comment on his account",
+"def": "Information, ideas or effort that you put into something.",
+"bn": "মতামত; তথ্য দেওয়া",
+"ex": "We need your input before making the decision.",
 "ipa": "/ˈɪnpʊt/"
 },
 {
@@ -15377,9 +15377,9 @@
 {
 "w": "inspector",
 "pos": "n",
-"def": "A police officer ranking below superintendent.",
+"def": "An official who checks that rules are followed, or a police officer of a certain rank.",
 "bn": "পরিদর্শক",
-"ex": "the examiner searched for clues",
+"ex": "The inspector visited our school last week.",
 "ipa": "/ɪnˈspɛktə/"
 },
 {
@@ -15585,9 +15585,9 @@
 {
 "w": "integration",
 "pos": "n",
-"def": "The act or process of making whole or entire.",
-"bn": "ইন্টিগ্রেশন",
-"ex": "a consolidation of two corporations",
+"def": "The process of combining things or people into one whole.",
+"bn": "একীভূতকরণ; সংহতি",
+"ex": "Integration of technology into lessons helps students.",
 "ipa": "/ɪntəˈɡɹeɪʃən/"
 },
 {
@@ -15785,9 +15785,9 @@
 {
 "w": "interpret",
 "pos": "v",
-"def": "make sense of; assign a meaning to",
-"bn": "ব্যাখ্যা করা",
-"ex": "What message do you see in this letter?",
+"def": "To explain the meaning of something, or to translate speech.",
+"bn": "ব্যাখ্যা করা; অর্থ বোঝা",
+"ex": "Students interpret the poem in different ways.",
 "ipa": "/ɪnˈtɜː.pɹɪt/"
 },
 {
@@ -15809,9 +15809,9 @@
 {
 "w": "interval",
 "pos": "n",
-"def": "a definite length of time marked off by two instants",
-"bn": "অন্তর্বতী সময়",
-"ex": "fragile items require separation and cushioning",
+"def": "A period of time between two events.",
+"bn": "বিরতি; ব্যবধান",
+"ex": "There was a short interval between the two classes.",
 "ipa": "/ˈɪntəvəl/"
 },
 {
@@ -15865,9 +15865,9 @@
 {
 "w": "introduction",
 "pos": "n",
-"def": "the act of beginning something new",
-"bn": "অনুপ্রবেশ",
-"ex": "they looked forward to the debut of their new product line",
+"def": "The first part of a book or speech, or the act of bringing something new.",
+"bn": "ভূমিকা; পরিচিতি",
+"ex": "The introduction of the book explains its purpose.",
 "ipa": "/ˌɪntɹəˈdʌkʃən/"
 },
 {
@@ -16193,9 +16193,9 @@
 {
 "w": "judgement",
 "pos": "n",
-"def": "The conclusion or result of judging; an opinion; a decision.",
-"bn": "রায়",
-"ex": "he was reluctant to make his judgment known",
+"def": "An opinion or decision reached after careful thought.",
+"bn": "রায়; বিচার",
+"ex": "In my judgement, the plan is safe.",
 "ipa": "/dʒʌdʒmənt/"
 },
 {
@@ -16409,9 +16409,9 @@
 {
 "w": "labour",
 "pos": "n",
-"def": "A political party or force aiming or claiming to represent the interests of labour.",
-"bn": "শারীরিক বা মানসিক প্রচেষ্টা",
-"ex": "there is a shortage of skilled labor in this field",
+"def": "Work, especially physical work, or the workers who do it.",
+"bn": "শ্রম; শ্রমিক",
+"ex": "Building the road required a lot of labour.",
 "ipa": "/ˈleɪ.bə/"
 },
 {
@@ -16537,9 +16537,9 @@
 {
 "w": "latest",
 "pos": "adj",
-"def": "up to the immediate present; most recent or most up-to-date",
-"bn": "সর্বশেষ",
-"ex": "It was late in the evening when we finally arrived.",
+"def": "The most recent or newest of its kind.",
+"bn": "সর্বশেষ; সবচেয়ে নতুন",
+"ex": "Have you read the latest news about the exam?",
 "ipa": "/ˈleɪt.ɪst/"
 },
 {
@@ -16936,9 +16936,9 @@
 {
 "w": "limitation",
 "pos": "n",
-"def": "An imperfection or shortcoming that limits something's use or value.",
-"bn": "সীমিতকরণ",
-"ex": "I am willing to accept certain restrictions on my movements",
+"def": "A weakness or rule that limits what something can do.",
+"bn": "সীমাবদ্ধতা",
+"ex": "Time is a limitation for every student in the exam.",
 "ipa": "/lɪmɪˈteɪʃən/"
 },
 {
@@ -17255,9 +17255,9 @@
 {
 "w": "lost",
 "pos": "adj",
-"def": "no longer in your possession or control; unable to be found or recovered",
-"bn": "নষ্ট",
-"ex": "I frequently find myself disoriented when I come up out of the subway",
+"def": "Unable to find your way, or no longer having something.",
+"bn": "হারানো; পথভ্রষ্ট",
+"ex": "The lost child was found near the market.",
 "ipa": "/lɒst/"
 },
 {
@@ -17495,9 +17495,9 @@
 {
 "w": "make-up",
 "pos": "n",
-"def": "an event that is substituted for a previously cancelled event",
-"bn": "নেপথ্যে",
-"ex": "To understand how a nuclear reactor works, we must first look at its makeup.",
+"def": "Cosmetics used on the face, or the parts that form something.",
+"bn": "মেকআপ; প্রসাধনী",
+"ex": "She wears very little make-up.",
 "ipa": "/mæɪkˈɐp/"
 },
 {
@@ -17607,9 +17607,9 @@
 {
 "w": "manufacturing",
 "pos": "n",
-"def": "the act of making something (a product) from raw materials",
-"bn": "কারখানাজাত",
-"ex": "the synthesis and fabrication of single crystals",
+"def": "The process of making products in factories.",
+"bn": "উৎপাদন; কারখানায় তৈরি",
+"ex": "Manufacturing creates jobs for many people.",
 "ipa": "/ˌmænjʊˈfækt͡ʃəɹɪŋ/"
 },
 {
@@ -18350,9 +18350,9 @@
 {
 "w": "misleading",
 "pos": "adj",
-"def": "designed to deceive or mislead either deliberately or inadvertently",
-"bn": "ঠকানে",
-"ex": "the deceptive calm in the eye of the storm",
+"def": "Giving a wrong idea or impression.",
+"bn": "বিভ্রান্তিকর",
+"ex": "The advertisement was misleading about the price.",
 "ipa": "/(ˌ)mɪsˈliːdɪŋ/"
 },
 {
@@ -18582,9 +18582,9 @@
 {
 "w": "mostly",
 "pos": "adv",
-"def": "Mainly or chiefly; for the most part; usually, generally, on the whole.",
-"bn": "অধিকাংশ ক্ষেত্রে",
-"ex": "These accounts are largely inactive",
+"def": "Mainly; in most cases or for the most part.",
+"bn": "বেশিরভাগ ক্ষেত্রে; প্রধানত",
+"ex": "The students are mostly from nearby villages.",
 "ipa": "/ˈməʊstli/"
 },
 {
@@ -18862,9 +18862,9 @@
 {
 "w": "nearly",
 "pos": "adv",
-"def": "(of actions or states) slightly short of or not quite accomplished; all but",
-"bn": "প্রায়",
-"ex": "I was near exhausted by the run",
+"def": "Almost, but not quite or not completely.",
+"bn": "প্রায়",
+"ex": "We have nearly finished the work.",
 "ipa": "/ˈniːɹli/"
 },
 {
@@ -19620,9 +19620,9 @@
 {
 "w": "ok",
 "pos": "adj",
-"def": "being satisfactory or in satisfactory condition",
-"bn": "মঁজুরী",
-"ex": "Do you think it's OK to stay here for the night?",
+"def": "Satisfactory or acceptable; all right or fine.",
+"bn": "ঠিক আছে; চলবে",
+"ex": "Is it ok if I sit here?",
 "ipa": "/ˌəʊˈkeɪ/"
 },
 {
@@ -19716,9 +19716,9 @@
 {
 "w": "opinion",
 "pos": "n",
-"def": "A subjective belief, judgment or perspective that a person has formed about a topic, issue, person or thing.",
+"def": "What a person thinks or believes about something.",
 "bn": "মতামত",
-"ex": "I am not of your persuasion",
+"ex": "In my opinion, regular practice improves English.",
 "ipa": "/əˈpɪnjən/"
 },
 {
@@ -20123,17 +20123,17 @@
 {
 "w": "overwhelm",
 "pos": "v",
-"def": "overcome, as with emotions or perceptual stimuli",
-"bn": "অভিভূত করা",
-"ex": "I was drowned in work",
+"def": "To affect someone very strongly, or to defeat completely.",
+"bn": "অভিভূত করা; পরাস্ত করা",
+"ex": "Too much homework can overwhelm a young student.",
 "ipa": "/ˌovɚˈʍɛlm/"
 },
 {
 "w": "overwhelming",
 "pos": "adj",
-"def": "so strong as to be irresistible",
-"bn": "অপ্রতিরোধ্য",
-"ex": "an overpowering need for solitude",
+"def": "Very great or strong, and difficult to deal with.",
+"bn": "অপ্রতিরোধ্য; প্রবল",
+"ex": "She felt overwhelming joy at the result.",
 "ipa": "/ˌəʊvəˈwɛlmɪŋ/"
 },
 {
@@ -21306,9 +21306,9 @@
 {
 "w": "policeman",
 "pos": "n",
-"def": "A member of a police force, especially one who is male.",
-"bn": "পুলিশ",
-"ex": "Still agitated, she watched resentfully as two traffic policemen remounted their motorcycles",
+"def": "A male member of the police force.",
+"bn": "পুলিশ সদস্য",
+"ex": "A policeman helped the children cross the road.",
 "ipa": "/pəˈliːsmən/"
 },
 {
@@ -21586,9 +21586,9 @@
 {
 "w": "practise",
 "pos": "v",
-"def": "To put into practice; to carry out; to act upon; to commit; to execute; to do.",
-"bn": "অনুশীলন",
-"ex": "We drilled French verbs every day",
+"def": "To do something regularly to improve your skill.",
+"bn": "অনুশীলন করা",
+"ex": "You should practise speaking English every day.",
 "ipa": "/ˈpɹæktɪs/"
 },
 {
@@ -21674,9 +21674,9 @@
 {
 "w": "precision",
 "pos": "n",
-"def": "the quality of being reproducible in amount or performance",
-"bn": "যথাযথতা",
-"ex": "he handled it with the preciseness of an automaton",
+"def": "The quality of being exact and accurate.",
+"bn": "নির্ভুলতা; যথাযথতা",
+"ex": "The machine cuts metal with great precision.",
 "ipa": "/pɹɪˈsɪ.ʒ(ə)n/"
 },
 {
@@ -21978,9 +21978,9 @@
 {
 "w": "prevention",
 "pos": "n",
-"def": "The act of preventing or hindering; obstruction of action, access, or approach; thwarting.",
-"bn": "নিবারণ",
-"ex": "there was no bar against leaving",
+"def": "The act of stopping something bad from happening.",
+"bn": "প্রতিরোধ; নিবারণ",
+"ex": "Hand washing helps in the prevention of disease.",
 "ipa": "/pɹɪˈvɛnʃən/"
 },
 {
@@ -22362,9 +22362,9 @@
 {
 "w": "programme",
 "pos": "n",
-"def": "an announcement of the events that will occur as part of a theatrical or sporting event",
-"bn": "ক্রমপত্র",
-"ex": "Our program for today’s exercise class includes swimming and jogging.",
+"def": "A plan of activities or events, or a show on television or radio.",
+"bn": "কর্মসূচি; অনুষ্ঠান",
+"ex": "Our school programme starts at nine in the morning.",
 "ipa": "/ˈpɹəʊɡɹæm/"
 },
 {
@@ -22650,9 +22650,9 @@
 {
 "w": "prove",
 "pos": "v",
-"def": "To ascertain or establish the genuineness or validity of; to verify.",
+"def": "To show that something is true by evidence.",
 "bn": "প্রমাণ করা",
-"ex": "The experiment demonstrated the instability of the compound",
+"ex": "The experiment will prove his idea.",
 "ipa": "/pɹuːv/"
 },
 {
@@ -22666,9 +22666,9 @@
 {
 "w": "province",
 "pos": "n",
-"def": "the territory occupied by one of the constituent administrative districts of a nation",
+"def": "A large area of a country with its own local government.",
 "bn": "প্রদেশ",
-"ex": "his state is in the deep south",
+"ex": "He was born in a northern province of the country.",
 "ipa": "/ˈpɹɒvɪns/"
 },
 {
@@ -22746,9 +22746,9 @@
 {
 "w": "publicity",
 "pos": "n",
-"def": "a message issued in behalf of some product or cause or idea or person or institution",
-"bn": "প্রচার",
-"ex": "the packaging of new ideas",
+"def": "Attention given to someone or something by newspapers, television or social media.",
+"bn": "প্রচার; প্রচারণা",
+"ex": "The new book received a lot of publicity.",
 "ipa": "/pʌbˈlɪsɪti/"
 },
 {
@@ -23082,9 +23082,9 @@
 {
 "w": "railway",
 "pos": "n",
-"def": "A transport system using rails used to move passengers or goods.",
-"bn": "রেলপথ",
-"ex": "he walked along the railroad track",
+"def": "A system of trains and tracks for carrying people and goods.",
+"bn": "রেলপথ; রেলওয়ে",
+"ex": "The railway connects our town with the capital.",
 "ipa": "/ˈɹeɪlˌweɪ/"
 },
 {
@@ -23458,9 +23458,9 @@
 {
 "w": "recognize",
 "pos": "v",
-"def": "accept (someone) to be what is claimed or accept their power and authority",
-"bn": "চিনতে পারা",
-"ex": "The Crown Prince was acknowledged as the true heir to the throne",
+"def": "To know someone or something because you have seen them before.",
+"bn": "চিনতে পারা; স্বীকৃতি দেওয়া",
+"ex": "I did not recognize him after so many years.",
 "ipa": "/ˈɹɛkənaɪz/"
 },
 {
@@ -23626,9 +23626,9 @@
 {
 "w": "refuge",
 "pos": "n",
-"def": "Something or someone turned to for safety or assistance; a recourse or resort.",
-"bn": "আশ্রয়স্থল",
-"ex": "He ran to safety",
+"def": "A safe place where someone can go for protection.",
+"bn": "আশ্রয়; আশ্রয়স্থল",
+"ex": "The school became a refuge during the flood.",
 "ipa": "/ˈɹɛfjuːdʒ/"
 },
 {
@@ -23706,9 +23706,9 @@
 {
 "w": "regret",
 "pos": "n",
-"def": "sadness associated with some wrong done or some disappointment",
-"bn": "অনুতপ্ত হওয়া",
-"ex": "he drank to drown his sorrows",
+"def": "A feeling of sadness about something you did or did not do.",
+"bn": "অনুশোচনা; আফসোস",
+"ex": "He expressed regret for his mistake.",
 "ipa": "/ɹiˈɡɹɛt/"
 },
 {
@@ -24121,9 +24121,9 @@
 {
 "w": "reply",
 "pos": "n",
-"def": "A written or spoken response; part of a conversation.",
-"bn": "উত্তর",
-"ex": "I waited several days for his answer",
+"def": "An answer to a question, letter or message.",
+"bn": "উত্তর; জবাব",
+"ex": "She sent a reply to my email yesterday.",
 "ipa": "/ɹɪˈplaɪ/"
 },
 {
@@ -24873,9 +24873,9 @@
 {
 "w": "roughly",
 "pos": "adv",
-"def": "Without precision or exactness; imprecise but close to in quantity or amount; approximately.",
-"bn": "মোটামুটিভাবে",
-"ex": "I've had about all I can stand",
+"def": "Approximately; close to a number but not exact.",
+"bn": "মোটামুটিভাবে; প্রায়",
+"ex": "The village is roughly ten kilometres from here.",
 "ipa": "/ˈɹʌf.li/"
 },
 {
@@ -25161,9 +25161,9 @@
 {
 "w": "satisfy",
 "pos": "v",
-"def": "To do enough for; to meet the needs of; to fulfill the wishes or requirements of.",
-"bn": "সন্তুষ্ট",
-"ex": "This job doesn't match my dreams",
+"def": "To please someone by giving them what they need or want.",
+"bn": "সন্তুষ্ট করা",
+"ex": "This answer will satisfy the teacher.",
 "ipa": "/ˈsætɪsfaɪ/"
 },
 {
@@ -25273,9 +25273,9 @@
 {
 "w": "scheme",
 "pos": "n",
-"def": "A systematic plan of future action.",
-"bn": "ক্রমবিন্যাস",
-"ex": "a vast system of production and distribution and consumption keep the country going",
+"def": "An official plan or system for doing something.",
+"bn": "পরিকল্পনা; প্রকল্প",
+"ex": "The government launched a scheme for poor students.",
 "ipa": "/skiːm/"
 },
 {
@@ -25361,9 +25361,9 @@
 {
 "w": "script",
 "pos": "n",
-"def": "The written document containing the dialogue and action for a drama; the text of a stage play, movie, or other performance. Especially, the final form used for the performance itself.",
-"bn": "হস্তলিপি",
-"ex": "she recognized his handwriting",
+"def": "The written words of a play, film or speech.",
+"bn": "চিত্রনাট্য; পাণ্ডুলিপি",
+"ex": "Actors read the script before the rehearsal.",
 "ipa": "/skɹɪpt/"
 },
 {
@@ -25729,9 +25729,9 @@
 {
 "w": "settlement",
 "pos": "n",
-"def": "A community of people living together, such as a hamlet, village, town, or city.",
-"bn": "নিষ্পত্তি",
-"ex": "the American colony in Paris",
+"def": "An agreement that ends a disagreement, or a place where people live.",
+"bn": "নিষ্পত্তি; বসতি",
+"ex": "Both sides accepted the settlement of the dispute.",
 "ipa": "/ˈset.l.mənt/"
 },
 {
@@ -25864,9 +25864,9 @@
 {
 "w": "shape",
 "pos": "n",
-"def": "The appearance of something in terms of its arrangement in space, especially its outline; often a basic geometric two-dimensional figure.",
-"bn": "সৃজন করা",
-"ex": "Leonardo studied the human body",
+"def": "The form or outline of something.",
+"bn": "আকৃতি; আকার",
+"ex": "The cake is in the shape of a heart.",
 "ipa": "/ʃeɪp/"
 },
 {
@@ -25952,9 +25952,9 @@
 {
 "w": "shelter",
 "pos": "n",
-"def": "a structure that provides privacy and protection from danger",
-"bn": "নিশ্চিত আশ্রয়",
-"ex": "they were huddled together for protection",
+"def": "A place that protects people from danger or bad weather.",
+"bn": "আশ্রয়; আশ্রয়কেন্দ্র",
+"ex": "Families took shelter in the school during the storm.",
 "ipa": "/ˈʃɛltə/"
 },
 {
@@ -26966,9 +26966,9 @@
 {
 "w": "speculate",
 "pos": "v",
-"def": "to believe especially on uncertain or tentative grounds",
-"bn": "ফটকা খেলা",
-"ex": "Scientists supposed that large dinosaurs lived in swamps",
+"def": "To guess or form opinions without knowing all the facts.",
+"bn": "অনুমান করা; জল্পনা করা",
+"ex": "People speculate about the result of the match.",
 "ipa": "/ˈspɛk.jʊˌleɪt/"
 },
 {
@@ -27227,9 +27227,9 @@
 {
 "w": "stability",
 "pos": "n",
-"def": "the quality or attribute of being firm and steadfast",
-"bn": "স্থায়িত্ব",
-"ex": "early mariners relied on the constancy of the trade winds",
+"def": "The quality of being steady and not changing suddenly.",
+"bn": "স্থিতিশীলতা; স্থায়িত্ব",
+"ex": "Political stability helps a country develop.",
 "ipa": "/stəˈbɪlɪti/"
 },
 {
@@ -27275,9 +27275,9 @@
 {
 "w": "stair",
 "pos": "n",
-"def": "support consisting of a place to rest the foot while ascending or descending a stairway",
-"bn": "সিঁড়ি",
-"ex": "he paused on the bottom step",
+"def": "One of the steps in a staircase.",
+"bn": "সিঁড়ির ধাপ",
+"ex": "Be careful, the last stair is broken.",
 "ipa": "/stɛə/"
 },
 {
@@ -27866,9 +27866,9 @@
 {
 "w": "substitute",
 "pos": "n",
-"def": "a person or thing that takes or can take the place of another",
-"bn": "বিকল্প",
-"ex": "the star had a stand-in for dangerous scenes",
+"def": "A person or thing that takes the place of another.",
+"bn": "বিকল্প; প্রতিস্থাপন",
+"ex": "Honey is a good substitute for sugar.",
 "ipa": "/ˈsʌbstɪtjut/"
 },
 {
@@ -27978,9 +27978,9 @@
 {
 "w": "sue",
 "pos": "v",
-"def": "To file a legal action against someone, generally a non-criminal action.",
-"bn": "আবেদন করা",
-"ex": "He was warned that the district attorney would process him",
+"def": "To take legal action against someone in a court.",
+"bn": "মামলা করা",
+"ex": "The company may sue him for the damage.",
 "ipa": "/suː/"
 },
 {
@@ -28704,9 +28704,9 @@
 {
 "w": "technology",
 "pos": "n",
-"def": "The organization of knowledge for practical purposes.",
+"def": "Machines, tools and methods developed from scientific knowledge.",
 "bn": "প্রযুক্তি",
-"ex": "he had trouble deciding which branch of engineering to study",
+"ex": "Technology has changed the way students learn.",
 "ipa": "/tɛkˈnɒlədʒi/"
 },
 {
@@ -29015,9 +29015,9 @@
 {
 "w": "theft",
 "pos": "n",
-"def": "the act of taking something from someone unlawfully",
+"def": "The crime of stealing something from another person.",
 "bn": "চুরি",
-"ex": "the thieving is awful at Kennedy International",
+"ex": "The theft of the bicycle was reported to the police.",
 "ipa": "/θɛft/"
 },
 {
@@ -29071,9 +29071,9 @@
 {
 "w": "therapy",
 "pos": "n",
-"def": "(medicine) the act of caring for someone (as by medication or remedial training etc.)",
-"bn": "চিকিৎসা",
-"ex": "the quarterback is undergoing treatment for a knee injury",
+"def": "Treatment that helps someone recover from illness or injury.",
+"bn": "চিকিৎসা; থেরাপি",
+"ex": "Physical therapy helped him walk again.",
 "ipa": "/ˈθɛɹ.ə.pi/"
 },
 {
@@ -29183,9 +29183,9 @@
 {
 "w": "threaten",
 "pos": "v",
-"def": "pose a threat to; present a danger to",
-"bn": "শাসান",
-"ex": "The pollution is endangering the crops",
+"def": "To say that you will harm someone, or to be likely to cause harm.",
+"bn": "হুমকি দেওয়া; বিপদ ডেকে আনা",
+"ex": "Flood water may threaten the low villages.",
 "ipa": "/ˈθɹɛt.n̩/"
 },
 {
@@ -29383,9 +29383,9 @@
 {
 "w": "tolerate",
 "pos": "v",
-"def": "put up with something or somebody unpleasant",
+"def": "To accept something unpleasant without complaining.",
 "bn": "সহ্য করা",
-"ex": "I cannot bear his constant criticism",
+"ex": "I cannot tolerate loud noise at night.",
 "ipa": "/ˈtɒl.ə.ɹeɪt/"
 },
 {
@@ -29591,9 +29591,9 @@
 {
 "w": "tragedy",
 "pos": "n",
-"def": "A disastrous event, especially one involving great loss of life or injury.",
-"bn": "বিয়োগান্ত নাটক",
-"ex": "the whole city was affected by the irremediable calamity",
+"def": "A very sad event, especially one involving death or suffering.",
+"bn": "মর্মান্তিক ঘটনা; বিয়োগান্ত ঘটনা",
+"ex": "The boat accident was a tragedy for the village.",
 "ipa": "/ˈtɹæd͡ʒɪdi/"
 },
 {
@@ -30294,9 +30294,9 @@
 {
 "w": "unfold",
 "pos": "v",
-"def": "develop or come to a promising stage",
-"bn": "বিছান",
-"ex": "Youth blossomed into maturity",
+"def": "To open out something that was folded, or to develop gradually.",
+"bn": "খুলে ধরা; প্রকাশ পাওয়া",
+"ex": "She began to unfold the map on the table.",
 "ipa": "/ʌnˈfəʊld/"
 },
 {
@@ -30750,9 +30750,9 @@
 {
 "w": "vary",
 "pos": "v",
-"def": "become different in some particular way, without permanently losing one's or its former characteristics or essence",
-"bn": "বিভিন্ন করা",
-"ex": "The supermarket's selection of vegetables varies according to the season",
+"def": "To be different from each other, or to change.",
+"bn": "ভিন্ন হওয়া; পরিবর্তিত হওয়া",
+"ex": "Prices vary from shop to shop.",
 "ipa": "/ˈvɛəɹi/"
 },
 {
@@ -31470,9 +31470,9 @@
 {
 "w": "widely",
 "pos": "adv",
-"def": "to or over a great extent or range; far",
+"def": "By many people, or over a large area.",
 "bn": "ব্যাপকভাবে",
-"ex": "wandered wide through many lands",
+"ex": "English is widely spoken around the world.",
 "ipa": "/ˈwaɪdli/"
 },
 {
@@ -31662,9 +31662,9 @@
 {
 "w": "workplace",
 "pos": "n",
-"def": "a place where work is done",
-"bn": "কর্মক্ষেত্রে",
-"ex": "he arrived at work early today",
+"def": "The place where a person works.",
+"bn": "কর্মক্ষেত্র",
+"ex": "Safety is important in every workplace.",
 "ipa": "/ˈwɝkˌpleɪs/"
 },
 {
