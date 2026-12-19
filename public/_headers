@@ -78,3 +78,11 @@
   Cache-Control: public, max-age=2592000
 /founder-photo-*.webp
   Cache-Control: public, max-age=2592000
+# Width-named WebP variants (19 Dec 2026, checklist P5): the name
+# carries the width, so content must never change under it — replace
+# the picture by adding a NEW width/name, never overwriting these.
+# That makes 1y + immutable safe here (unlike same-name hero files).
+/dictionary-hero-*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/logo-400.webp
+  Cache-Control: public, max-age=31536000, immutable

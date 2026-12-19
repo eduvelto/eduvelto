@@ -297,16 +297,28 @@ export default function DictionaryHubPage() {
               </p>
             )}
           </div>
-          <img
-            className="ev-dict-hero-img"
-            src="/dictionary-hero.jpg"
-            alt={t({
-              bn: 'অভিধানের বই, গ্লোব ও পেন্সিল — Eduvelto অভিধানের চিত্র',
-              en: 'Dictionary books, a globe and pencils — an illustration for the Eduvelto dictionary',
-            })}
-            loading="eager"
-            decoding="async"
-          />
+          {/* Responsive WebP (19 Dec 2026, checklist P5): the 2240px
+              481KB JPEG was eager-loaded for a ~500px column. WebP
+              variants are 21-60KB; JPEG stays the fallback src. */}
+          <picture style={{ display: 'contents' }}>
+            <source
+              type="image/webp"
+              srcSet="/dictionary-hero-640.webp 640w, /dictionary-hero-960.webp 960w, /dictionary-hero-1280.webp 1280w"
+              sizes="(max-width: 768px) 100vw, 500px"
+            />
+            <img
+              className="ev-dict-hero-img"
+              src="/dictionary-hero.jpg"
+              width={2240}
+              height={1120}
+              alt={t({
+                bn: 'অভিধানের বই, গ্লোব ও পেন্সিল — Eduvelto অভিধানের চিত্র',
+                en: 'Dictionary books, a globe and pencils — an illustration for the Eduvelto dictionary',
+              })}
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
         </section>
 
         <DictionaryTabs active="dictionary" />

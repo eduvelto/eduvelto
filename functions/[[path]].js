@@ -1423,7 +1423,13 @@ async function handleRequest(context) {
     '/bn/games/circle': '/bn/games/perfect-circle',
     '/en/games/circle': '/en/games/perfect-circle',
   };
-  const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+  // Canonical form (19 Dec 2026, checklist P2): collapse duplicate
+  // slashes and strip ALL trailing slashes, so /bn//tools/weather,
+  // /bn/tools/weather// and /bn/tools/weather/ share one cleanPath.
+  // Every redirect block below keys off cleanPath, so a variant URL
+  // still gets a SINGLE 301 straight to its final target.
+  const cleanPath =
+    path === '/' ? '/' : path.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
   // F6 (8 Dec 2026): trailing-slash duplicates — /bn/tools/weather and
   // /bn/tools/weather/ both serve 200 today. Extensionless URLs with a
   // trailing slash (except root) 301 to the clean path, query preserved.
@@ -1434,7 +1440,7 @@ async function handleRequest(context) {
   // later block would redirect the clean path itself: bare paths fall
   // through to TOOL_REDIRECTS / the bare-redirect block (which use
   // cleanPath), so they still get a SINGLE 301 to their final target.
-  if (path.length > 1 && path.endsWith('/') && !/\.[a-zA-Z0-9]+$/.test(cleanPath)) {
+  if (path !== cleanPath && cleanPath !== '/' && !/\.[a-zA-Z0-9]+$/.test(cleanPath)) {
     const firstSeg = cleanPath.split('/').filter(Boolean)[0];
     if (SUPPORTED_LANGS.has(firstSeg) && !TOOL_REDIRECTS[cleanPath]) {
       return Response.redirect(new URL(`${cleanPath}${url.search}`, url), 301);
@@ -1580,6 +1586,22 @@ async function handleRequest(context) {
       });
     }
   }
+  // Canonical-variant 301 for bare known routes (19 Dec 2026,
+  // checklist P2): /founder/, /login/, /about/, /embed/<slug>/ and
+  // double-slash forms served 200 duplicates of the clean URL — the
+  // F6 block above only covered lang-prefixed paths. Placed AFTER
+  // TOOL_REDIRECTS, short links and the bare-lang block (all keyed
+  // off the normalised cleanPath), so a variant that those blocks
+  // redirect still gets ONE 301 to the final target, never a chain.
+  // Unknown paths are untouched: /foobar/ still 404s below.
+  if (
+    path !== cleanPath &&
+    cleanPath !== '/' &&
+    !/\.[a-zA-Z0-9]+$/.test(cleanPath) &&
+    isKnownRoute(cleanPath)
+  ) {
+    return Response.redirect(new URL(`${cleanPath}${url.search}`, url), 301);
+  }
   // FIRST-VISIT DEFAULT-LANGUAGE REDIRECT (owner order 17 Dec 2026:
   // English is the default language — replaces the 28 Nov 2026
   // geo-language redirect). ONLY when ALL of these hold:
@@ -1675,10 +1697,13 @@ async function handleRequest(context) {
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  // Same canonical normalisation as handleRequest (19 Dec 2026):
+  // security-header / noindex decisions must see the clean path even
+  // for trailing/double-slash variant URLs.
   const cleanPath =
-    url.pathname.length > 1 && url.pathname.endsWith('/')
-      ? url.pathname.slice(0, -1)
-      : url.pathname;
+    url.pathname === '/'
+      ? '/'
+      : url.pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
   const response = await handleRequest(context);
   return withSecurityHeaders(response, cleanPath);
 }

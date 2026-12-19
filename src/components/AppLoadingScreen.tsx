@@ -22,11 +22,19 @@ export function AppLoadingScreen() {
         textAlign: 'center',
       }}
     >
-      <img
-        src="/logo.png"
-        alt="Eduvelto"
-        style={{ width: 200, height: 'auto', marginBottom: 16 }}
-      />
+      {/* WebP variant (19 Dec 2026, checklist P5): 400px = 2x the
+          200px display, 9.5KB vs the 146KB PNG fallback src. The
+          full-size logo.png stays the Organization/schema logo. */}
+      <picture style={{ display: 'contents' }}>
+        <source type="image/webp" srcSet="/logo-400.webp" />
+        <img
+          src="/logo.png"
+          width={200}
+          height={67}
+          alt="Eduvelto"
+          style={{ width: 200, height: 'auto', marginBottom: 16 }}
+        />
+      </picture>
       <p style={{ fontSize: 17, margin: 0 }}>{t({ bn: 'লোড হচ্ছে…', en: 'Loading…' })}</p>
     </main>
   );

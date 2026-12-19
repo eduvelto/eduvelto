@@ -525,6 +525,37 @@ describe('trailing-slash duplicates 301 to the clean path (F6, 8 Dec 2026)', () 
     expect(res.headers.get('Location')).toBe('https://eduvelto.com/bn/tools/weather?x=1');
   });
 
+  // 19 Dec 2026 (checklist P2): bare known routes and duplicate-
+  // slash forms were 200 duplicates / 2-hop chains. All must land
+  // on the final canonical URL in ONE 301.
+  it.each([
+    ['/founder/', '/founder'],
+    ['/login/', '/login'],
+    ['/about/', '/about'],
+    ['/bn//tools/weather', '/bn/tools/weather'],
+    ['/bn/tools/weather//', '/bn/tools/weather'],
+    ['/bn//', '/bn'],
+    // Bare variant whose final target is lang-prefixed: single hop,
+    // never /tools//weather -> /tools/weather -> /en/tools/weather.
+    ['/tools//weather', '/en/tools/weather'],
+    ['/tools/weather/', '/en/tools/weather'],
+  ])('variant %s 301s in one hop to %s', async (from, target) => {
+    const res = await onRequest(mockContext(`https://eduvelto.com${from}`));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(`https://eduvelto.com${target}`);
+  });
+
+  it('unknown bare variant still 404s, not 301s', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/foobar-xyz/'));
+    expect(res.status).toBe(404);
+  });
+
+  it('preserves the query string on the bare-variant redirect', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/founder/?x=1'));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://eduvelto.com/founder?x=1');
+  });
+
   it('asset paths with a trailing slash are not redirected', async () => {
     // The extension check runs on the slash-stripped path, so a real
     // asset URL is untouched by F6 (it 404s in this mock, like any

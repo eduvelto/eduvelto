@@ -124,11 +124,19 @@ export default function AboutPage() {
           background: 'var(--card)',
         }}
       >
-        <img
-          src="/founder-photo.jpg"
-          alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
-          style={{ width: 160, height: 160, objectFit: 'cover', borderRadius: '50%', border: '3px solid #D9A441' }}
-        />
+        {/* WebP variant (19 Dec 2026, checklist P5): 17KB vs 77KB JPEG. */}
+        <picture style={{ display: 'contents' }}>
+          <source type="image/webp" srcSet="/founder-photo-240.webp 240w, /founder-photo-360.webp 360w" sizes="160px" />
+          <img
+            src="/founder-photo.jpg"
+            width={160}
+            height={160}
+            alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
+            loading="lazy"
+            decoding="async"
+            style={{ width: 160, height: 160, objectFit: 'cover', borderRadius: '50%', border: '3px solid #D9A441' }}
+          />
+        </picture>
         <div style={{ flex: '1 1 320px', minWidth: 260 }}>
           <h3 style={{ margin: '0 0 4px', fontSize: 20 }}>
             Ali Hasan Mohammed Mizan

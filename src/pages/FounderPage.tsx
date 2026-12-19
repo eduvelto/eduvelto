@@ -148,18 +148,25 @@ export default function FounderPage() {
             alignItems: 'center',
           }}
         >
-          <img
-            src="/founder-photo.jpg"
-            alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
-            style={{
-              width: 180,
-              height: 180,
-              objectFit: 'cover',
-              borderRadius: '50%',
-              border: `4px solid ${STAR_GOLD}`,
-              flexShrink: 0,
-            }}
-          />
+          {/* WebP variant (19 Dec 2026, checklist P5): 360px = 2x the
+              180px display, 17KB vs the 77KB JPEG fallback src. */}
+          <picture style={{ display: 'contents' }}>
+            <source type="image/webp" srcSet="/founder-photo-240.webp 240w, /founder-photo-360.webp 360w" sizes="180px" />
+            <img
+              src="/founder-photo.jpg"
+              width={180}
+              height={180}
+              alt="Ali Hasan Mohammed Mizan, Founder & CEO, Eduvelto"
+              style={{
+                width: 180,
+                height: 180,
+                objectFit: 'cover',
+                borderRadius: '50%',
+                border: `4px solid ${STAR_GOLD}`,
+                flexShrink: 0,
+              }}
+            />
+          </picture>
           <div style={{ flex: '1 1 320px', minWidth: 260 }}>
             <h1 style={{ margin: '0 0 6px', fontSize: 30, lineHeight: 1.25, color: '#fff' }}>
               Ali Hasan Mohammed Mizan
