@@ -38,5 +38,6 @@ export function buildDictionaryWordPage(
 ): string;
 // Slice D technical batch (18 Dec 2026).
 export function isNoindexPath(cleanPath: string): boolean;
+export function isNoindexFollowPath(cleanPath: string): boolean;
 export function applyNoindexToHtml(html: string, cleanPath: string): string;
 export function withSecurityHeaders(response: Response, cleanPath: string): Promise<Response>;

@@ -1217,12 +1217,22 @@ export function isNoindexPath(cleanPath) {
   // guides, units, guidebooks and exams stay indexable. Mirrors
   // src/lib/seo.ts (isPracticeDraftPath / isNoindexThinClusterPath /
   // bookSeoData) and scripts/prerender.mjs sitemap exclusion.
+  return isNoindexFollowPath(cleanPath);
+}
+
+/** Thin-cluster paths whose robots signal is 'noindex, follow'
+ *  (meta in the prerendered head; the X-Robots-Tag must match it,
+ *  not contradict it with nofollow). */
+export function isNoindexFollowPath(cleanPath) {
+  const segs = cleanPath.split('/').filter(Boolean);
+  const rest = segs.length > 0 && SUPPORTED_LANGS.has(segs[0]) ? segs.slice(1) : segs;
   const bare = `/${rest.join('/')}`;
-  if (/^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(bare)) return true;
-  if (/^\/books\/[^/]+$/.test(bare)) return true;
-  if (/^\/learn\/practice\/[^/]+\/[^/]+$/.test(bare)) return true;
-  if (/^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(bare)) return true;
-  return false;
+  return (
+    /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(bare) ||
+    /^\/books\/[^/]+$/.test(bare) ||
+    /^\/learn\/practice\/[^/]+\/[^/]+$/.test(bare) ||
+    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(bare)
+  );
 }
 
 /** Strip crawler identity from a noindex HTML body: hreflang
@@ -1270,7 +1280,12 @@ export async function withSecurityHeaders(response, cleanPath) {
     }
   }
   const noindex = isNoindexPath(cleanPath);
-  if (noindex) headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (noindex) {
+    headers.set(
+      'X-Robots-Tag',
+      isNoindexFollowPath(cleanPath) ? 'noindex, follow' : 'noindex, nofollow',
+    );
+  }
   const isHtml = (headers.get('Content-Type') ?? '').includes('text/html');
   if (isHtml) headers.delete('Access-Control-Allow-Origin');
   if (noindex && isHtml && response.status === 200) {
