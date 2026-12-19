@@ -2084,6 +2084,30 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceNameBn: 'বাংলাদেশ সংবাদ সংস্থা (বাসস)', sourceNameEn: 'Bangladesh Sangbad Sangstha (BSS)',
     sourceUrl: 'https://www.bssnews.net/news/457974', verifiedDate: '2026-12-18',
   },
+  {
+    slug: 'ciid-recruitment-108-posts-2026',
+    categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-18',
+    headlineBn: 'কাস্টমস গোয়েন্দা ও তদন্ত অধিদপ্তরে (CIID) ১০৮ পদে নিয়োগ, আবেদন শুরু ২১ ডিসেম্বর',
+    headlineEn: 'CIID Recruitment 2026: 108 Posts, Applications Open 21 December',
+    seoTitleBn: 'CIID-তে ১০৮ পদে নিয়োগ বিজ্ঞপ্তি',
+    seoTitleEn: 'CIID Recruitment: 108 Posts',
+    summaryBn: 'শুল্ক গোয়েন্দা ও তদন্ত অধিদপ্তর (CIID) ৯টি পদে মোট ১০৮ জন নিয়োগের বিজ্ঞপ্তি দিয়েছে। সিপাহি পদে ৭০ জন ও অফিস সহায়ক পদে ১৭ জন নেওয়া হবে। অনলাইনে আবেদন ২১ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১৯ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত।',
+    summaryEn: 'The Customs Intelligence and Investigation Directorate (CIID) has invited applications for 108 posts across nine categories, including 70 sepoy and 17 office support staff posts. Online applications run from 10:00 am on 21 December 2026 to 5:00 pm on 19 January 2027.',
+    storyBn: [
+      'শুল্ক গোয়েন্দা ও তদন্ত অধিদপ্তর (CIID) ৯টি পদে মোট ১০৮ জন নিয়োগের বিজ্ঞপ্তি প্রকাশ করেছে (স্মারক নং ২/সিআইআইডি-সদর দপ্তর/প্রশাসন/৬২/নিয়োগ/২০২৬/২৪৯৫, ১৪ ডিসেম্বর ২০২৬; বিজ্ঞপ্তিটি ১৮ ডিসেম্বর সংবাদপত্রে প্রকাশিত হয়)। সিপাহি পদে সবচেয়ে বেশি ৭০ জন ও অফিস সহায়ক পদে ১৭ জন নেওয়া হবে। এ ছাড়া কম্পিউটার অপারেটর, সাঁটলিপিকার কাম কম্পিউটার অপারেটর, প্রধান সহকারী, ক্যাশিয়ার, সাঁটমুদ্রাক্ষরিক কাম কম্পিউটার অপারেটর, অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক ও গাড়িচালক পদে নিয়োগ দেওয়া হবে। পদভেদে শিক্ষাগত যোগ্যতা অষ্টম শ্রেণি থেকে স্নাতক পর্যন্ত; সিপাহি ও অফিস সহায়ক পদের জন্য মাধ্যমিক বা সমমান পাস প্রয়োজন, গাড়িচালক পদের জন্য অষ্টম শ্রেণি পাসের পাশাপাশি ড্রাইভিং লাইসেন্স ও অভিজ্ঞতা লাগবে।',
+      '১ ডিসেম্বর ২০২৬ তারিখে প্রার্থীর বয়স ১৮ থেকে ৩২ বছরের মধ্যে হতে হবে; নির্দিষ্ট কিছু পদে বিভাগীয় প্রার্থীদের জন্য বয়সসীমা ৪০ বছর পর্যন্ত শিথিলযোগ্য। আবেদন করা যাবে শুধু অনলাইনে, টেলিটক পোর্টাল ciid.teletalk.com.bd-এর মাধ্যমে — ২১ ডিসেম্বর ২০২৬ সকাল ১০টা থেকে ১৯ জানুয়ারি ২০২৭ বিকেল ৫টা পর্যন্ত। পরীক্ষার ফি সার্ভিস চার্জসহ পদভেদে ১১২ টাকা অথবা ৫৬ টাকা (ক্ষুদ্র নৃগোষ্ঠী, প্রতিবন্ধী ও তৃতীয় লিঙ্গের প্রার্থীদের জন্য ৫৬ টাকা), যা আবেদনের ৭২ ঘণ্টার মধ্যে টেলিটক প্রিপেইড মোবাইল থেকে এসএমএসের মাধ্যমে জমা দিতে হবে।',
+      'আবেদনের আগে আবেদন পোর্টাল থেকে পূর্ণ বিজ্ঞপ্তি পড়ে পদভিত্তিক যোগ্যতা, বয়স ও ফি মিলিয়ে নেওয়া উচিত। সরকারি নিয়োগে আবেদন সরাসরি অনলাইনেই হয় — চাকরি পাইয়ে দেওয়ার নামে কাউকে টাকা দেবেন না।',
+    ],
+    storyEn: [
+      'The Customs Intelligence and Investigation Directorate (CIID) has published a recruitment notice for 108 posts across nine categories (memo no. 2/CIID-HQ/Administration/62/Recruitment/2026/2495, dated 14 December 2026; the notice appeared in newspapers on 18 December). The largest intake is 70 sepoy posts, followed by 17 office support staff posts. The other categories are computer operator, stenographer-cum-computer operator, head assistant, cashier, shorthand typist-cum-computer operator, office assistant-cum-computer typist and driver. Required qualifications range from Class 8 to a bachelor’s degree depending on the post; sepoy and office support posts require secondary or equivalent completion, while driver applicants need Class 8 completion plus a driving licence and experience.',
+      'Candidates must be between 18 and 32 years old on 1 December 2026, with the age limit relaxed to 40 years for departmental candidates for specified posts. Applications must be submitted online only, through the Teletalk portal ciid.teletalk.com.bd, from 10:00 am on 21 December 2026 until 5:00 pm on 19 January 2027. The examination fee, including service charge, is Tk 112 or Tk 56 depending on the post (Tk 56 for ethnic minority, disabled and third-gender candidates), payable by SMS from a Teletalk prepaid mobile within 72 hours of applying.',
+      'Before applying, candidates should read the full circular on the application portal and check the post-wise qualification, age limit and fee. Government recruitment applications are made directly online — do not pay anyone who promises to get you selected.',
+    ],
+    uncertaintyBn: 'পদভিত্তিক শূন্য পদের পূর্ণ তালিকা ও শর্ত আবেদন পোর্টালের বিজ্ঞপ্তিতে দেওয়া আছে; আবেদনের আগে সেখান থেকে যাচাই করুন।',
+    uncertaintyEn: 'The full post-wise vacancy table and conditions are in the circular on the application portal; check them there before applying.',
+    sourceNameBn: 'শুল্ক গোয়েন্দা ও তদন্ত অধিদপ্তর (অফিসিয়াল আবেদন পোর্টাল)', sourceNameEn: 'Customs Intelligence and Investigation Directorate (official application portal)',
+    sourceUrl: 'https://ciid.teletalk.com.bd', verifiedDate: '2026-12-19',
+  },
 ];
 
 /** Every public route this tab adds (bn/en share the same path —
