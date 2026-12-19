@@ -1134,7 +1134,8 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 4,186 after batch-82 (+25) lifted 25 more words out of thin.
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
-    expect(thinSlugs.size).toBe(93);
+    // 89 after word-family batch-03 (19 Dec 2026, -4 thin).
+    expect(thinSlugs.size).toBe(89);
     expect(thinSlugs.has('color')).toBe(false);
     expect(thinSlugs.has('communist')).toBe(false);
     expect(thinSlugs.has('developed')).toBe(false);
@@ -1184,7 +1185,8 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // batch-06, batch-07, batch-08, batch-09, batch-10, batch-11, batch-12, batch-13, batch-14, batch-15, batch-16, batch-17, batch-18, batch-19, batch-20, batch-21, batch-22, batch-23, batch-24, batch-25, batch-26, batch-27, batch-28, batch-29, batch-30, batch-31, batch-32, batch-33, batch-34, batch-35, batch-36, batch-37, batch-38, batch-39, batch-40, batch-41, batch-42, batch-43, batch-44, batch-45, batch-46, batch-47, batch-48, batch-49, batch-50, batch-51, batch-52, batch-53, batch-54, batch-55, batch-56, batch-57, batch-58, batch-59, batch-60, batch-61, batch-62, batch-63, batch-64, batch-65, batch-66, batch-67, batch-68, batch-69 and batch-70 and batch-71 and batch-72 and batch-73 and batch-74 and batch-75 and batch-76 each lifted 25 words); the number grows as enrichment
     // batches lift words out of the thin set — update this (and
     // dictionary.test.ts) when it moves.
-    expect(rendered).toHaveLength(6702);
+    // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
+    expect(rendered).toHaveLength(6706);
     expect(rendered).toContain('/dictionary/abandon');
     expect(rendered).toContain('/dictionary/be');
     expect(rendered).toContain('/dictionary/color');

@@ -2,7 +2,11 @@
 // extended to batches 02–06, 7 Dec 2026, item H).
 //
 // Reads the verified overlays (word-family-batch-01.json +
-// word-family-batch-02.json). A word with no record returns
+// word-family-batch-02.json + word-family-batch-03.json). Batch 03
+// (19 Dec 2026): 4 records (atlantic, olympics, protestant,
+// trillion) checked against Wiktionary derived/related terms with a
+// second named source where available — see each record's `source`.
+// A word with no record returns
 // undefined — the page then shows the honest "not yet recorded"
 // state. Word-family forms are NEVER invented or guessed.
 // Batch 02 (7 Dec 2026): 2,087 records for batches 02–06 words,
@@ -18,6 +22,7 @@
 
 import WORD_FAMILY_BATCH_01 from './dictionary/word-family-batch-01.json';
 import WORD_FAMILY_BATCH_02 from './dictionary/word-family-batch-02.json';
+import WORD_FAMILY_BATCH_03 from './dictionary/word-family-batch-03.json';
 
 export interface WordFamilyRecord {
   w: string;
@@ -30,7 +35,11 @@ export interface WordFamilyRecord {
 
 const WORD_FAMILY_MAP: ReadonlyMap<string, WordFamilyRecord> = new Map(
   (
-    [...WORD_FAMILY_BATCH_01, ...WORD_FAMILY_BATCH_02] as unknown as WordFamilyRecord[]
+    [
+      ...WORD_FAMILY_BATCH_01,
+      ...WORD_FAMILY_BATCH_02,
+      ...WORD_FAMILY_BATCH_03,
+    ] as unknown as WordFamilyRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
 
