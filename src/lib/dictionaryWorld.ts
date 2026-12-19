@@ -482,4 +482,4 @@ export const DICTIONARY_BRAND = {
 } as const;
 
 /** Total seed entries (batch 01 + batch 02 + batch 03 + batch 04). The honest live-entry count. */
-export const DICTIONARY_SEED_COUNT = 6795;
+export const DICTIONARY_SEED_COUNT = 6865;

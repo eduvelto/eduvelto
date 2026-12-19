@@ -90,7 +90,7 @@ const KNOWN_POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'det', 'num',
 describe('dictionary data — integrity (6,795 entries)', () => {
   it('has exactly 6,795 entries', () => {
     expect(DICTIONARY_WORDS).toHaveLength(DICTIONARY_WORD_COUNT);
-    expect(DICTIONARY_WORD_COUNT).toBe(6795);
+    expect(DICTIONARY_WORD_COUNT).toBe(6865);
   });
 
   it('has no duplicate words', () => {
@@ -143,8 +143,8 @@ describe('dictionary lib — lookup and routes', () => {
 
   it('exposes 6,795 unique /dictionary/<word> routes', () => {
     const routes = dictionaryRoutes();
-    expect(routes).toHaveLength(6795);
-    expect(new Set(routes).size).toBe(6795);
+    expect(routes).toHaveLength(6865);
+    expect(new Set(routes).size).toBe(6865);
     for (const route of routes) {
       expect(route).toMatch(/^\/dictionary\/[a-z0-9]+(-[a-z0-9]+)*$/);
     }
@@ -161,7 +161,7 @@ describe('dictionary lib — lookup and routes', () => {
     // OOM-killed the Cloudflare build (deployment 8519c301). So only
     // complete words (not thin) get prerendered HTML; thin words stay
     // live + sitemapped + client-rendered with robots noindex.
-    expect(DICTIONARY_PRERENDER_LIMIT).toBe(6795);
+    expect(DICTIONARY_PRERENDER_LIMIT).toBe(6865);
     const routes = dictionaryRoutes();
     const prerendered = dictionaryPrerenderRoutes();
     // 6702 complete words at the 14 Dec 2026 thin count (93 thin of
@@ -173,7 +173,8 @@ describe('dictionary lib — lookup and routes', () => {
     // moves. The render split must match the prerender script exactly.
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
     // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
-    expect(prerendered).toHaveLength(6710);
+    // 6782 after words batch-07 (+70 new complete) + whichever/thou lift (19 Dec 2026).
+    expect(prerendered).toHaveLength(6782);
     expect(new Set(prerendered).size).toBe(prerendered.length);
     for (const route of prerendered) expect(routes).toContain(route);
     // Complete words (present >= 4 of the 6 enrichment fields, v2) are rendered.

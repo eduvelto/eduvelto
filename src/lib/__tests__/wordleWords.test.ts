@@ -40,11 +40,11 @@ describe('wordle word lists come from the dictionary', () => {
     expect(WORDS_BATCH_01.length).toBe(1000);
     expect(WORDS_BATCH_02.length).toBe(3987);
     expect(WORDLE_ANSWER_SOURCE_COUNT).toBe(1000 + 3987);
-    expect(DICTIONARY_WORDS.length).toBe(6795);
+    expect(DICTIONARY_WORDS.length).toBe(6865);
   });
 
-  it('has 871 five-letter guess words, all with a Bangla meaning + definition', () => {
-    expect(WORDLE_GUESS_WORDS.length).toBe(871);
+  it('has 874 five-letter guess words, all with a Bangla meaning + definition', () => {
+    expect(WORDLE_GUESS_WORDS.length).toBe(874);
     const seen = new Set<string>();
     for (const w of WORDLE_GUESS_WORDS) {
       expect(w.w).toMatch(/^[a-z]{5}$/);

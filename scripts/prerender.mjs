@@ -1352,7 +1352,7 @@ export function getPracticeGroupPaths(source) {
  *  client-side (Functions matcher serves the shell for any
  *  /dictionary/<word>). Keep in sync with DICTIONARY_PRERENDER_LIMIT in
  *  src/lib/dictionary.ts — the sitemap-drift test asserts the two agree. */
-export const DICTIONARY_PRERENDER_LIMIT = 6795;
+export const DICTIONARY_PRERENDER_LIMIT = 6865;
 
 /** Dictionary word-page paths (World Dictionary, 30 Nov 2026):
  *  one `/dictionary/<slug>` per entry in the word batch JSON
@@ -2746,6 +2746,7 @@ async function main() {
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-04.json'), 'utf8')),
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-05.json'), 'utf8')),
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-06.json'), 'utf8')),
+      ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-07.json'), 'utf8')),
     ];
     dictionaryWordPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     dictionaryWordEntries = wordsJson.slice(0, DICTIONARY_PRERENDER_LIMIT);

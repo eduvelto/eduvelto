@@ -1,0 +1,492 @@
+[
+ {
+  "w": "smartphone",
+  "ex": "She reads news on her smartphone every morning.",
+  "bn": "সে প্রতিদিন সকালে তার স্মার্টফোনে খবর পড়ে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "upload",
+  "ex": "Please upload your photo before submitting the form.",
+  "bn": "ফর্ম জমা দেওয়ার আগে দয়া করে আপনার ছবিটি আপলোড করুন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "screenshot",
+  "ex": "Take a screenshot of the payment receipt.",
+  "bn": "পেমেন্টের রসিদের একটি স্ক্রিনশট নিন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "notification",
+  "ex": "I got a notification about the exam result.",
+  "bn": "আমি পরীক্ষার ফলাফল সম্পর্কে একটি নোটিফিকেশন পেয়েছি।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "bluetooth",
+  "ex": "Connect the speaker to your phone by bluetooth.",
+  "bn": "ব্লুটুথের মাধ্যমে স্পিকারটি আপনার ফোনের সাথে সংযুক্ত করুন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "charger",
+  "ex": "My phone charger is not working.",
+  "bn": "আমার ফোনের চার্জার কাজ করছে না।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "cybersecurity",
+  "ex": "Banks spend a lot on cybersecurity.",
+  "bn": "ব্যাংকগুলো সাইবার নিরাপত্তায় প্রচুর অর্থ ব্যয় করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "phishing",
+  "ex": "Never click links in a phishing email.",
+  "bn": "ফিশিং ইমেলের লিঙ্কে কখনো ক্লিক করবেন না।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "malware",
+  "ex": "Antivirus software protects against malware.",
+  "bn": "অ্যান্টিভাইরাস সফটওয়্যার ম্যালওয়্যার থেকে সুরক্ষা দেয়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "antivirus",
+  "ex": "Install a good antivirus on your laptop.",
+  "bn": "আপনার ল্যাপটপে একটি ভালো অ্যান্টিভাইরাস ইনস্টল করুন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "firewall",
+  "ex": "The office firewall blocks unsafe websites.",
+  "bn": "অফিসের ফায়ারওয়াল নিরাপদ নয় এমন ওয়েবসাইটগুলো ব্লক করে দেয়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "router",
+  "ex": "Restart the router if the internet stops.",
+  "bn": "ইন্টারনেট বন্ধ হয়ে গেলে রাউটারটি রিস্টার্ট করুন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "modem",
+  "ex": "The modem lights are blinking.",
+  "bn": "মডেমের বাতিগুলো মিটমিট করে জ্বলছে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "encryption",
+  "ex": "Encryption keeps online payments safe.",
+  "bn": "এনক্রিপশন অনলাইন লেনদেন নিরাপদ রাখে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "decryption",
+  "ex": "Decryption needs the correct key.",
+  "bn": "ডিক্রিপশনের জন্য সঠিক চাবি প্রয়োজন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "spreadsheet",
+  "ex": "He made a spreadsheet of monthly expenses.",
+  "bn": "তিনি মাসিক খরচের একটি স্প্রেডশিট তৈরি করেছিলেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "internship",
+  "ex": "She did a three-month internship at a bank.",
+  "bn": "সে একটি ব্যাংকে তিন মাসের ইন্টার্নশিপ করেছে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "diploma",
+  "ex": "He earned a diploma in computer science.",
+  "bn": "সে কম্পিউটার সায়েন্সে একটি ডিপ্লোমা অর্জন করেছে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "hostel",
+  "ex": "Many students live in a hostel near the university.",
+  "bn": "অনেক শিক্ষার্থী বিশ্ববিদ্যালয়ের কাছের একটি হোস্টেলে থাকে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "canteen",
+  "ex": "We eat lunch in the college canteen.",
+  "bn": "আমরা কলেজ ক্যান্টিনে দুপুরের খাবার খাই।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "playground",
+  "ex": "Children are playing in the playground.",
+  "bn": "শিশুরা খেলার মাঠে খেলছে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "blackboard",
+  "ex": "The teacher wrote the sum on the blackboard.",
+  "bn": "শিক্ষক ব্ল্যাকবোর্ডে অংকটি লিখলেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "handwriting",
+  "ex": "Her handwriting is neat and clear.",
+  "bn": "তার হাতের লেখা পরিষ্কার ও সুন্দর।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "stipend",
+  "ex": "He receives a monthly stipend from the university.",
+  "bn": "সে বিশ্ববিদ্যালয় থেকে একটি মাসিক বৃত্তি পায়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "gratuity",
+  "ex": "After thirty years of service, he got a gratuity.",
+  "bn": "ত্রিশ বছর চাকরির পর তিনি একটি গ্র্যাচুইটি পেয়েছিলেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "provident",
+  "ex": "Employees save in a provident fund for retirement.",
+  "bn": "কর্মচারীরা অবসরের জন্য একটি প্রভিডেন্ট ফান্ডে সঞ্চয় করেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "ordinance",
+  "ex": "The government issued an ordinance on traffic rules.",
+  "bn": "সরকার ট্রাফিক নিয়ম সংক্রান্ত একটি অধ্যাদেশ জারি করেছে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "corporal",
+  "ex": "The corporal led a small group of soldiers.",
+  "bn": "করপোরাল সৈনিকদের একটি ছোট দলের নেতৃত্ব দিয়েছিলেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "brigadier",
+  "ex": "The brigadier inspected the camp.",
+  "bn": "ব্রিগেডিয়ার ক্যাম্পটি পরিদর্শন করেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "monsoon",
+  "ex": "The monsoon brings heavy rain in June and July.",
+  "bn": "মৌসুমি বায়ু জুন এবং জুলাই মাসে প্রভূত বৃষ্টিপাত নিয়ে আসে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "cyclone",
+  "ex": "A cyclone hit the coastal districts last night.",
+  "bn": "গত রাতে উপকূলীয় জেলাগুলোতে একটি ঘূর্ণিঝড় আঘাত হানে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "landslide",
+  "ex": "The landslide blocked the hill road.",
+  "bn": "ভূমিধসটি পাহাড়ের রাস্তাটি বন্ধ করে দিয়েছিল।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "estuary",
+  "ex": "Fishermen catch fish in the estuary.",
+  "bn": "জেলেরা মোহনায় মাছ ধরে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "mangrove",
+  "ex": "The Sundarbans is a famous mangrove forest.",
+  "bn": "সুন্দরবন একটি বিখ্যাত ম্যানগ্রোভ বন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "compost",
+  "ex": "Farmers use compost in their fields.",
+  "bn": "কৃষকরা তাদের ক্ষেতে কম্পোস্ট সার ব্যবহার করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "fertilizer",
+  "ex": "Too much fertilizer can harm the soil.",
+  "bn": "অতিরিক্ত সার মাটির ক্ষতি করতে পারে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "livestock",
+  "ex": "Livestock is an important source of income for farmers.",
+  "bn": "গবাদি পশু কৃষকদের আয়ের একটি গুরুত্বপূর্ণ উৎস।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "poultry",
+  "ex": "Poultry farming is common in villages.",
+  "bn": "গ্রামে হাঁস-মুরগি পালন সাধারণ একটি বিষয়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "fishery",
+  "ex": "The fishery employs many local people.",
+  "bn": "মৎস্য খামারটি অনেক স্থানীয় মানুষকে কাজ দেয়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "hatchery",
+  "ex": "The hatchery produces thousands of chicks.",
+  "bn": "হ্যাচারিটি হাজার হাজার ছানা উৎপাদন করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "sanctuary",
+  "ex": "The forest is a sanctuary for wild animals.",
+  "bn": "বনটি বন্যপ্রাণীদের জন্য একটি অভয়ারণ্য।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "salinity",
+  "ex": "Salinity in coastal soil harms rice crops.",
+  "bn": "উপকূলীয় মাটির লবণাক্ততা ধানের ক্ষতি করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "arsenic",
+  "ex": "Arsenic in drinking water is dangerous.",
+  "bn": "খাওয়ার পানিতে আর্সেনিক বিপজ্জনক।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "dengue",
+  "ex": "Dengue spreads during the rainy season.",
+  "bn": "বর্ষাকালে ডেঙ্গু ছড়ায়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "malaria",
+  "ex": "Mosquito nets help prevent malaria.",
+  "bn": "মশারি ম্যালেরিয়া রোধ করতে সাহায্য করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "tuberculosis",
+  "ex": "Tuberculosis can be cured with proper medicine.",
+  "bn": "সঠিক ওষুধের সাহায্যে যক্ষ্মা নিরাময় করা সম্ভব।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "pneumonia",
+  "ex": "The child was admitted to hospital with pneumonia.",
+  "bn": "নিউমোনিয়া নিয়ে শিশুটিকে হাসপাতালে ভর্তি করা হয়েছিল।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "hypertension",
+  "ex": "Regular exercise helps control hypertension.",
+  "bn": "নিয়মিত ব্যায়াম উচ্চ রক্তচাপ নিয়ন্ত্রণে সাহায্য করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "vaccination",
+  "ex": "Vaccination protects children from many diseases.",
+  "bn": "টিকাকরণ শিশুদের অনেক রোগ থেকে রক্ষা করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "pharmacy",
+  "ex": "Buy the medicine from a pharmacy.",
+  "bn": "ফার্মেসি থেকে ওষুধ কিনুন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "pharmacist",
+  "ex": "Ask the pharmacist how to take this medicine.",
+  "bn": "এই ওষুধটি কীভাবে খেতে হবে তা ফার্মাসিস্টকে জিজ্ঞাসা করুন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "midwife",
+  "ex": "The midwife helped the mother deliver safely.",
+  "bn": "ধাত্রীটি মাকে নিরাপদে সন্তান প্রসব করতে সাহায্য করেছিলেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "microscope",
+  "ex": "Scientists use a microscope to see bacteria.",
+  "bn": "বিজ্ঞানীরা ব্যাকটেরিয়া দেখতে মাইক্রোস্কোপ ব্যবহার করেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "astronaut",
+  "ex": "The astronaut spent six months in space.",
+  "bn": "মহাকাশচারী মহাকাশে ছয় মাস কাটিয়েছেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "eclipse",
+  "ex": "We watched the solar eclipse through special glasses.",
+  "bn": "আমরা বিশেষ চশমার সাহায্যে সূর্যগ্রহণ দেখলাম।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "constellation",
+  "ex": "Orion is a well-known constellation.",
+  "bn": "ওরিয়ন একটি সুপরিচিত নক্ষত্রমণ্ডল।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "asteroid",
+  "ex": "Scientists track asteroids near the earth.",
+  "bn": "বিজ্ঞানীরা পৃথিবীর কাছাকাছি থাকা গ্রহাণুগুলো ট্র্যাক করেন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "meteor",
+  "ex": "A meteor flashed across the night sky.",
+  "bn": "রাতের আকাশে একটি উল্কা উজ্জ্বলভাবে জ্বলে উঠল।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "comet",
+  "ex": "The comet was visible for several weeks.",
+  "bn": "ধূমকেতুটি কয়েক সপ্তাহ ধরে দেখা গিয়েছিল।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "nebula",
+  "ex": "The Orion Nebula is visible with a telescope.",
+  "bn": "ওরিয়ন নেবুলা বা নীহারিকা টেলিস্কোপ দিয়ে দেখা যায়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "neutron",
+  "ex": "A neutron has no electric charge.",
+  "bn": "একটি নিউট্রনের কোনো বৈদ্যুতিক চার্জ নেই।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "isotope",
+  "ex": "Carbon-14 is an isotope of carbon.",
+  "bn": "কার্বন-১৪ হলো কার্বনের একটি আইসোটোপ।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "resistor",
+  "ex": "The circuit needs a resistor to protect the LED.",
+  "bn": "এলইডি সুরক্ষার জন্য সার্কিটটিতে একটি রেজিস্টর প্রয়োজন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "capacitor",
+  "ex": "The capacitor stores energy for the flash.",
+  "bn": "ক্যাপাসিটরটি ফ্ল্যাশের জন্য শক্তি সঞ্চয় করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "transistor",
+  "ex": "Transistors are used in radios and computers.",
+  "bn": "রেডিও এবং কম্পিউটারে ট্রানজিস্টর ব্যবহার করা হয়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "semiconductor",
+  "ex": "Silicon is a common semiconductor.",
+  "bn": "সিলিকন একটি সাধারণ অর্ধপরিবাহী বা সেমিকন্ডাক্টর।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "diode",
+  "ex": "An LED is a type of diode.",
+  "bn": "একটি এলইড হলো এক ধরণের ডায়োড।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "antenna",
+  "ex": "The antenna receives television signals.",
+  "bn": "অ্যান্টেনাটি টেলিভিশন সিগন্যাল গ্রহণ করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "amplifier",
+  "ex": "Connect the guitar to an amplifier.",
+  "bn": "গিটারটিকে একটি অ্যাম্প্লিফায়ারের সাথে সংযুক্ত করুন।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "demodulator",
+  "ex": "The demodulator recovers the voice from the signal.",
+  "bn": "ডেমোডুলেটরটি সংকেত থেকে কণ্ঠস্বর পুনরুদ্ধার করে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-19"
+ }
+]

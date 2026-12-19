@@ -1,0 +1,562 @@
+[
+ {
+  "w": "smartphone",
+  "pos": "n",
+  "def": "A mobile phone with advanced features and computing ability, like a small computer.",
+  "bn": "স্মার্টফোন; উন্নত ফিচারসহ মোবাইল ফোন",
+  "ex": "She reads news on her smartphone every morning.",
+  "ipa": "/ˈsmɑːtfəʊn/"
+ },
+ {
+  "w": "upload",
+  "pos": "v",
+  "def": "To send data or a file from your device to a computer network or the internet.",
+  "bn": "আপলোড করা; ফাইল পাঠানো",
+  "ex": "Please upload your photo before submitting the form.",
+  "ipa": "/ˌʌpˈləʊd/"
+ },
+ {
+  "w": "screenshot",
+  "pos": "n",
+  "def": "An image taken of what is shown on a computer or phone screen.",
+  "bn": "স্ক্রিনশট; পর্দার ছবি",
+  "ex": "Take a screenshot of the payment receipt.",
+  "ipa": "/ˈskriːn.ʃɒt/"
+ },
+ {
+  "w": "notification",
+  "pos": "n",
+  "def": "A message that informs you about something, especially on a phone or computer.",
+  "bn": "বিজ্ঞপ্তি; জানানোর বার্তা",
+  "ex": "I got a notification about the exam result.",
+  "ipa": "/ˌnəʊtɪfɪˈkeɪʃn̩/"
+ },
+ {
+  "w": "bluetooth",
+  "pos": "n",
+  "def": "A wireless technology for connecting devices over a short distance.",
+  "bn": "ব্লুটুথ; স্বল্প দূরত্বের তারবিহীন সংযোগ প্রযুক্তি",
+  "ex": "Connect the speaker to your phone by bluetooth.",
+  "ipa": "/ˈbluː.tuːθ/"
+ },
+ {
+  "w": "charger",
+  "pos": "n",
+  "def": "A device used to put electricity into a battery.",
+  "bn": "চার্জার; ব্যাটারি চার্জ দেওয়ার যন্ত্র",
+  "ex": "My phone charger is not working.",
+  "ipa": "/ˈtʃɑːdʒə/"
+ },
+ {
+  "w": "cybersecurity",
+  "pos": "n",
+  "def": "Protection of computer systems and data from electronic attacks.",
+  "bn": "সাইবার নিরাপত্তা",
+  "ex": "Banks spend a lot on cybersecurity.",
+  "ipa": "/saɪbəsɪˈkjʊəɹɪtɪ/"
+ },
+ {
+  "w": "phishing",
+  "pos": "n",
+  "def": "Sending fake messages or websites to steal personal information such as passwords.",
+  "bn": "ফিশিং; ভুয়া বার্তা দিয়ে তথ্য চুরি",
+  "ex": "Never click links in a phishing email.",
+  "ipa": "/ˈfɪʃɪŋ/"
+ },
+ {
+  "w": "malware",
+  "pos": "n",
+  "def": "Software designed to harm a computer or steal information.",
+  "bn": "ম্যালওয়্যার; ক্ষতিকর সফটওয়্যার",
+  "ex": "Antivirus software protects against malware.",
+  "ipa": "/ˈmæl.wɛː/"
+ },
+ {
+  "w": "antivirus",
+  "pos": "n",
+  "def": "Software that finds and removes computer viruses.",
+  "bn": "অ্যান্টিভাইরাস; ভাইরাস দূর করার সফটওয়্যার",
+  "ex": "Install a good antivirus on your laptop.",
+  "ipa": "/ˈantɪvʌɪrəs/"
+ },
+ {
+  "w": "firewall",
+  "pos": "n",
+  "def": "A system that protects a computer network from unauthorized access.",
+  "bn": "ফায়ারওয়াল; নেটওয়ার্ক সুরক্ষা ব্যবস্থা",
+  "ex": "The office firewall blocks unsafe websites.",
+  "ipa": "/ˈfaɪə.wɔəl/"
+ },
+ {
+  "w": "router",
+  "pos": "n",
+  "def": "A device that connects computers to a network and directs data between them.",
+  "bn": "রাউটার; নেটওয়ার্ক সংযোগ যন্ত্র",
+  "ex": "Restart the router if the internet stops.",
+  "ipa": "/ˈɹuː.tə(ɹ)/"
+ },
+ {
+  "w": "modem",
+  "pos": "n",
+  "def": "A device that connects a computer to the internet through a phone or cable line.",
+  "bn": "মডেম; ইন্টারনেট সংযোগ যন্ত্র",
+  "ex": "The modem lights are blinking.",
+  "ipa": "/ˈməʊdəm/"
+ },
+ {
+  "w": "encryption",
+  "pos": "n",
+  "def": "The process of changing information into a secret code so others cannot read it.",
+  "bn": "এনক্রিপশন; তথ্য গোপন সংকেতে রূপান্তর",
+  "ex": "Encryption keeps online payments safe.",
+  "ipa": "/ɪnˈkɹɪpʃən/"
+ },
+ {
+  "w": "decryption",
+  "pos": "n",
+  "def": "The process of changing coded information back into its original form.",
+  "bn": "ডিক্রিপশন; গোপন সংকেত থেকে মূল তথ্য ফেরানো",
+  "ex": "Decryption needs the correct key.",
+  "ipa": "/dɪˈkɹɪpʃən/"
+ },
+ {
+  "w": "spreadsheet",
+  "pos": "n",
+  "def": "A computer program or file for organizing data in rows and columns.",
+  "bn": "স্প্রেডশিট; সারি ও কলামে তথ্য সাজানোর ফাইল",
+  "ex": "He made a spreadsheet of monthly expenses.",
+  "ipa": "/ˈspɹɛd.ʃiːt/"
+ },
+ {
+  "w": "internship",
+  "pos": "n",
+  "def": "A period of work experience done by a student or new graduate to learn a job.",
+  "bn": "ইন্টার্নশিপ; কাজ শেখার প্রশিক্ষণকাল",
+  "ex": "She did a three-month internship at a bank.",
+  "ipa": "/ˈɪntɜːnʃɪp/"
+ },
+ {
+  "w": "diploma",
+  "pos": "n",
+  "def": "A certificate given by an institution for completing a course of study.",
+  "bn": "ডিপ্লোমা; কোর্স শেষের সনদ",
+  "ex": "He earned a diploma in computer science.",
+  "ipa": "/dɪˈpləʊmə/"
+ },
+ {
+  "w": "hostel",
+  "pos": "n",
+  "def": "A place where students or travelers can live or stay cheaply, often sharing rooms.",
+  "bn": "হোস্টেল; ছাত্রাবাস",
+  "ex": "Many students live in a hostel near the university.",
+  "ipa": "/ˈhɑstəl/"
+ },
+ {
+  "w": "canteen",
+  "pos": "n",
+  "def": "A place in a school, office or factory where food and drink are sold.",
+  "bn": "ক্যান্টিন; খাবারের দোকান বা ঘর",
+  "ex": "We eat lunch in the college canteen.",
+  "ipa": "/kænˈtiːn/"
+ },
+ {
+  "w": "playground",
+  "pos": "n",
+  "def": "An outdoor area where children can play, often with swings and slides.",
+  "bn": "খেলার মাঠ",
+  "ex": "Children are playing in the playground.",
+  "ipa": "/ˈpleɪɡɹaʊnd/"
+ },
+ {
+  "w": "blackboard",
+  "pos": "n",
+  "def": "A large dark board in a classroom that teachers write on with chalk.",
+  "bn": "কালো বোর্ড; ব্ল্যাকবোর্ড",
+  "ex": "The teacher wrote the sum on the blackboard.",
+  "ipa": "/ˈblækbɔɹd/"
+ },
+ {
+  "w": "handwriting",
+  "pos": "n",
+  "def": "Writing done by hand with a pen or pencil.",
+  "bn": "হাতের লেখা",
+  "ex": "Her handwriting is neat and clear.",
+  "ipa": "/ˈhændɹaɪtɪŋ/"
+ },
+ {
+  "w": "stipend",
+  "pos": "n",
+  "def": "A regular fixed payment given to a student or trainee for living expenses.",
+  "bn": "বৃত্তির টাকা; ভাতা",
+  "ex": "He receives a monthly stipend from the university.",
+  "ipa": "/ˈstaɪpɛnd/"
+ },
+ {
+  "w": "gratuity",
+  "pos": "n",
+  "def": "Money paid to an employee when they retire or leave a job after long service.",
+  "bn": "গ্র্যাচুইটি; অবসরের সময় প্রাপ্য অর্থ",
+  "ex": "After thirty years of service, he got a gratuity.",
+  "ipa": "/ɡɹəˈtjuːətɪ/"
+ },
+ {
+  "w": "provident",
+  "pos": "adj",
+  "def": "Careful in preparing for the future, especially by saving money.",
+  "bn": "ভবিষ্যতের জন্য সঞ্চয়ী",
+  "ex": "Employees save in a provident fund for retirement.",
+  "ipa": "/ˈpɹɒvɪdənt/"
+ },
+ {
+  "w": "ordinance",
+  "pos": "n",
+  "def": "An official order or law made by a government or authority.",
+  "bn": "অধ্যাদেশ; সরকারি আদেশ",
+  "ex": "The government issued an ordinance on traffic rules.",
+  "ipa": "/ˈɔːdɪnəns/"
+ },
+ {
+  "w": "corporal",
+  "pos": "n",
+  "def": "A low rank in the army, above a private soldier.",
+  "bn": "কর্পোরাল; সেনাবাহিনীর একটি পদ",
+  "ex": "The corporal led a small group of soldiers.",
+  "ipa": "/ˈkɔːp(ə)ɹəl/"
+ },
+ {
+  "w": "brigadier",
+  "pos": "n",
+  "def": "A senior officer rank in the army, commanding a brigade.",
+  "bn": "ব্রিগেডিয়ার; সেনাবাহিনীর উচ্চ পদ",
+  "ex": "The brigadier inspected the camp.",
+  "ipa": "/bɹɪɡəˈdɪɚ/"
+ },
+ {
+  "w": "monsoon",
+  "pos": "n",
+  "def": "The season of heavy rain in South Asia, or the wind that brings it.",
+  "bn": "বর্ষাকাল; মৌসুমি বায়ু",
+  "ex": "The monsoon brings heavy rain in June and July.",
+  "ipa": "/mɒnˈsuːn/"
+ },
+ {
+  "w": "cyclone",
+  "pos": "n",
+  "def": "A violent storm with strong winds rotating around a low-pressure centre.",
+  "bn": "ঘূর্ণিঝড়",
+  "ex": "A cyclone hit the coastal districts last night.",
+  "ipa": "/ˈsaɪ.kloʊn/"
+ },
+ {
+  "w": "landslide",
+  "pos": "n",
+  "def": "A sudden fall of earth and rocks down a hill or mountain.",
+  "bn": "ভূমিধস",
+  "ex": "The landslide blocked the hill road.",
+  "ipa": "/ˈlæn(d).slaɪd/"
+ },
+ {
+  "w": "estuary",
+  "pos": "n",
+  "def": "The wide part of a river where it meets the sea and fresh water mixes with salt water.",
+  "bn": "মোহনা; নদীর মুখ",
+  "ex": "Fishermen catch fish in the estuary.",
+  "ipa": "/ˈɛstjʊəɹi/"
+ },
+ {
+  "w": "mangrove",
+  "pos": "n",
+  "def": "A tropical tree that grows in muddy coastal water with roots above the water.",
+  "bn": "ম্যানগ্রোভ; উপকূলীয় লবণাক্ত পানির গাছ",
+  "ex": "The Sundarbans is a famous mangrove forest.",
+  "ipa": "/ˈmæŋɡɹəʊ̯v/"
+ },
+ {
+  "w": "compost",
+  "pos": "n",
+  "def": "Decayed plant material used to make soil richer for growing plants.",
+  "bn": "জৈব সার; পচা উদ্ভিদের সার",
+  "ex": "Farmers use compost in their fields.",
+  "ipa": "/ˈkɒm.pɒst/"
+ },
+ {
+  "w": "fertilizer",
+  "pos": "n",
+  "def": "A substance added to soil to help plants grow better.",
+  "bn": "সার",
+  "ex": "Too much fertilizer can harm the soil.",
+  "ipa": "/ˈfɜːtəlaɪzə/"
+ },
+ {
+  "w": "livestock",
+  "pos": "n",
+  "def": "Farm animals such as cows, goats and sheep kept for food or work.",
+  "bn": "গবাদিপশু",
+  "ex": "Livestock is an important source of income for farmers.",
+  "ipa": "/ˈlaɪvstɒk/"
+ },
+ {
+  "w": "poultry",
+  "pos": "n",
+  "def": "Birds such as chickens and ducks kept for eggs and meat.",
+  "bn": "হাঁস-মুরগি",
+  "ex": "Poultry farming is common in villages.",
+  "ipa": "/ˈpɒltɹi/"
+ },
+ {
+  "w": "fishery",
+  "pos": "n",
+  "def": "The business or place of catching, raising and selling fish.",
+  "bn": "মৎস্য খামার; মাছের ব্যবসা",
+  "ex": "The fishery employs many local people.",
+  "ipa": "/ˈfɪʃəɹi/"
+ },
+ {
+  "w": "hatchery",
+  "pos": "n",
+  "def": "A place where eggs are hatched under controlled conditions.",
+  "bn": "হ্যাচারি; ডিম ফোটানোর খামার",
+  "ex": "The hatchery produces thousands of chicks.",
+  "ipa": "/ˈhæt͡ʃəɹi/"
+ },
+ {
+  "w": "sanctuary",
+  "pos": "n",
+  "def": "A place where people or animals are protected and safe.",
+  "bn": "অভয়ারণ্য; নিরাপদ আশ্রয়",
+  "ex": "The forest is a sanctuary for wild animals.",
+  "ipa": "/ˈsæŋktjʊəɹi/"
+ },
+ {
+  "w": "salinity",
+  "pos": "n",
+  "def": "The amount of salt in water or soil.",
+  "bn": "লবণাক্ততা",
+  "ex": "Salinity in coastal soil harms rice crops.",
+  "ipa": "/səˈlɪnɪti/"
+ },
+ {
+  "w": "arsenic",
+  "pos": "n",
+  "def": "A poisonous chemical element sometimes found in groundwater.",
+  "bn": "আর্সেনিক; বিষাক্ত রাসায়নিক উপাদান",
+  "ex": "Arsenic in drinking water is dangerous.",
+  "ipa": "/ˈɑː(ɹ).sə.nɪk/"
+ },
+ {
+  "w": "dengue",
+  "pos": "n",
+  "def": "A serious disease spread by mosquitoes, causing high fever and body pain.",
+  "bn": "ডেঙ্গু জ্বর",
+  "ex": "Dengue spreads during the rainy season.",
+  "ipa": "/ˈdɛŋ.ɡi/"
+ },
+ {
+  "w": "malaria",
+  "pos": "n",
+  "def": "A serious disease spread by mosquitoes, causing fever and chills.",
+  "bn": "ম্যালেরিয়া",
+  "ex": "Mosquito nets help prevent malaria.",
+  "ipa": "/məˈlɛəɹi.ə/"
+ },
+ {
+  "w": "tuberculosis",
+  "pos": "n",
+  "def": "An infectious disease that mainly affects the lungs and causes coughing.",
+  "bn": "যক্ষ্মা",
+  "ex": "Tuberculosis can be cured with proper medicine.",
+  "ipa": "/tjuːˌbɜːkjʊˈləʊsɪs/"
+ },
+ {
+  "w": "pneumonia",
+  "pos": "n",
+  "def": "A serious illness in which the lungs become inflamed and filled with fluid.",
+  "bn": "নিউমোনিয়া; ফুসফুসের প্রদাহ",
+  "ex": "The child was admitted to hospital with pneumonia.",
+  "ipa": "/njuˈməʊniə/"
+ },
+ {
+  "w": "hypertension",
+  "pos": "n",
+  "def": "A medical condition in which blood pressure is too high.",
+  "bn": "উচ্চ রক্তচাপ",
+  "ex": "Regular exercise helps control hypertension.",
+  "ipa": "/ˌhaɪ.pəˈtɛn.ʃən/"
+ },
+ {
+  "w": "vaccination",
+  "pos": "n",
+  "def": "Giving a vaccine to protect a person against a disease.",
+  "bn": "টিকাদান",
+  "ex": "Vaccination protects children from many diseases.",
+  "ipa": "/ˌvæk.sɪˈneɪ.ʃən/"
+ },
+ {
+  "w": "pharmacy",
+  "pos": "n",
+  "def": "A shop where medicines are prepared and sold.",
+  "bn": "ফার্মেসি; ওষুধের দোকান",
+  "ex": "Buy the medicine from a pharmacy.",
+  "ipa": "/ˈfɑːməsi/"
+ },
+ {
+  "w": "pharmacist",
+  "pos": "n",
+  "def": "A person trained to prepare and give out medicines.",
+  "bn": "ফার্মাসিস্ট; ওষুধ বিশেষজ্ঞ",
+  "ex": "Ask the pharmacist how to take this medicine.",
+  "ipa": "/ˈfɑɹməsɪst/"
+ },
+ {
+  "w": "midwife",
+  "pos": "n",
+  "def": "A person trained to help women during childbirth.",
+  "bn": "ধাত্রী; প্রসব সহায়তাকারী",
+  "ex": "The midwife helped the mother deliver safely.",
+  "ipa": "/ˈmɪd.waɪf/"
+ },
+ {
+  "w": "microscope",
+  "pos": "n",
+  "def": "An instrument used to see very small things that the eye cannot see.",
+  "bn": "অণুবীক্ষণ যন্ত্র",
+  "ex": "Scientists use a microscope to see bacteria.",
+  "ipa": "/ˈmaɪ.kɹəˌskəʊp/"
+ },
+ {
+  "w": "astronaut",
+  "pos": "n",
+  "def": "A person trained to travel and work in space.",
+  "bn": "নভোচারী",
+  "ex": "The astronaut spent six months in space.",
+  "ipa": "/ˈæstɹəˌnɔːt/"
+ },
+ {
+  "w": "eclipse",
+  "pos": "n",
+  "def": "An event when the sun or moon is hidden by another object in space.",
+  "bn": "গ্রহণ; সূর্যগ্রহণ বা চন্দ্রগ্রহণ",
+  "ex": "We watched the solar eclipse through special glasses.",
+  "ipa": "/ɪˈklɪps/"
+ },
+ {
+  "w": "constellation",
+  "pos": "n",
+  "def": "A group of stars that forms a pattern in the sky.",
+  "bn": "নক্ষত্রমণ্ডল; তারার দল",
+  "ex": "Orion is a well-known constellation.",
+  "ipa": "/ˌkɒn.stəˈleɪ.ʃən/"
+ },
+ {
+  "w": "asteroid",
+  "pos": "n",
+  "def": "A small rocky object that moves around the sun.",
+  "bn": "গ্রহাণু",
+  "ex": "Scientists track asteroids near the earth.",
+  "ipa": "/ˈæst(ə)ɹɔɪd/"
+ },
+ {
+  "w": "meteor",
+  "pos": "n",
+  "def": "A piece of rock from space that burns brightly when it enters the earth's air.",
+  "bn": "উল্কা",
+  "ex": "A meteor flashed across the night sky.",
+  "ipa": "/ˈmiːtɪ.ə/"
+ },
+ {
+  "w": "comet",
+  "pos": "n",
+  "def": "An object in space made of ice and dust that moves around the sun with a bright tail.",
+  "bn": "ধূমকেতু",
+  "ex": "The comet was visible for several weeks.",
+  "ipa": "/ˈkɒmɪt/"
+ },
+ {
+  "w": "nebula",
+  "pos": "n",
+  "def": "A huge cloud of gas and dust in space where stars are born.",
+  "bn": "নীহারিকা",
+  "ex": "The Orion Nebula is visible with a telescope.",
+  "ipa": "/ˈnɛb.jə.lə/"
+ },
+ {
+  "w": "neutron",
+  "pos": "n",
+  "def": "A very small particle in the centre of an atom with no electric charge.",
+  "bn": "নিউট্রন; পরমাণুর কণা",
+  "ex": "A neutron has no electric charge.",
+  "ipa": "/ˈn(j)uː.tɹɒn/"
+ },
+ {
+  "w": "isotope",
+  "pos": "n",
+  "def": "A form of a chemical element with the same number of protons but a different number of neutrons.",
+  "bn": "আইসোটোপ",
+  "ex": "Carbon-14 is an isotope of carbon.",
+  "ipa": "/ˈaɪ.sə.təʊp/"
+ },
+ {
+  "w": "resistor",
+  "pos": "n",
+  "def": "An electrical part that reduces the flow of current in a circuit.",
+  "bn": "রেজিস্টর; তড়িৎ প্রবাহ কমানোর যন্ত্রাংশ",
+  "ex": "The circuit needs a resistor to protect the LED.",
+  "ipa": "/ɹɪˈzɪstə/"
+ },
+ {
+  "w": "capacitor",
+  "pos": "n",
+  "def": "An electrical part that stores electric charge.",
+  "bn": "ক্যাপাসিটর; তড়িৎ আধান সঞ্চয় যন্ত্রাংশ",
+  "ex": "The capacitor stores energy for the flash.",
+  "ipa": "/kəˈpæ.sɪ.tə/"
+ },
+ {
+  "w": "transistor",
+  "pos": "n",
+  "def": "A small electronic part that controls or increases electric signals.",
+  "bn": "ট্রানজিস্টর",
+  "ex": "Transistors are used in radios and computers.",
+  "ipa": "/tɹænˈzɪs.tɚ/"
+ },
+ {
+  "w": "semiconductor",
+  "pos": "n",
+  "def": "A material that conducts electricity partly, used in electronic chips.",
+  "bn": "অর্ধপরিবাহী",
+  "ex": "Silicon is a common semiconductor.",
+  "ipa": "/ˌsɛmikənˈdʌktə/"
+ },
+ {
+  "w": "diode",
+  "pos": "n",
+  "def": "An electronic part that allows current to flow in one direction only.",
+  "bn": "ডায়োড",
+  "ex": "An LED is a type of diode.",
+  "ipa": "/ˈdaɪ.əʊd/"
+ },
+ {
+  "w": "antenna",
+  "pos": "n",
+  "def": "A metal rod or wire used to send or receive radio or television signals.",
+  "bn": "অ্যান্টেনা",
+  "ex": "The antenna receives television signals.",
+  "ipa": "/ænˈtɛn.ə/"
+ },
+ {
+  "w": "amplifier",
+  "pos": "n",
+  "def": "A device that makes sound or electrical signals stronger.",
+  "bn": "অ্যামপ্লিফায়ার; শব্দ বাড়ানোর যন্ত্র",
+  "ex": "Connect the guitar to an amplifier.",
+  "ipa": "/ˈæm.plə.faɪ.ə/"
+ },
+ {
+  "w": "demodulator",
+  "pos": "n",
+  "def": "A device that extracts the original information from a modulated signal.",
+  "bn": "ডিমডুলেটর; সংকেত থেকে মূল তথ্য বের করার যন্ত্র",
+  "ex": "The demodulator recovers the voice from the signal.",
+  "ipa": "/dɪˈmɒdʃəleɪtə(ɹ)/"
+ }
+]

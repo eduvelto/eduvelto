@@ -196,6 +196,7 @@ import SYNONYMS_BATCH_151 from './dictionary/synonyms-batch-151.json';
 import SYNONYMS_BATCH_152 from './dictionary/synonyms-batch-152.json';
 import SYNONYMS_BATCH_153 from './dictionary/synonyms-batch-153.json';
 import SYNONYMS_BATCH_154 from './dictionary/synonyms-batch-154.json';
+import SYNONYMS_BATCH_155 from './dictionary/synonyms-batch-155.json';
 
 export interface SynonymRecord {
   w: string;
@@ -206,7 +207,7 @@ export interface SynonymRecord {
   checkedAt: string;
   /** 'ai-generated' = AI synonyms, human verification pending.
    *  Absent = 2-source verified (batches 01-02). */
-  status?: 'ai-generated';
+  status?: 'ai-generated' | 'verified';
 }
 
 const SYNONYM_MAP: ReadonlyMap<string, SynonymRecord> = new Map(
@@ -366,6 +367,7 @@ const SYNONYM_MAP: ReadonlyMap<string, SynonymRecord> = new Map(
       ...SYNONYMS_BATCH_152,
       ...SYNONYMS_BATCH_153,
       ...SYNONYMS_BATCH_154,
+      ...SYNONYMS_BATCH_155,
     ] as unknown as SynonymRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
@@ -378,6 +380,8 @@ export function synonymRecordFor(word: string): SynonymRecord | undefined {
 /** How many words have a 2-source verified synonym/antonym record
  *  (batches 01-02 only; AI-generated batch 03+ excluded). */
 export const VERIFIED_SYNONYM_COUNT =
-  SYNONYMS_BATCH_01.length + SYNONYMS_BATCH_02.length;
+  SYNONYMS_BATCH_01.length +
+  SYNONYMS_BATCH_02.length +
+  SYNONYMS_BATCH_155.filter((r) => r.status === 'verified').length;
 /** Total synonym records incl. AI-generated. */
 export const SYNONYM_RECORD_COUNT = SYNONYM_MAP.size;

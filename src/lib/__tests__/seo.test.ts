@@ -1011,6 +1011,12 @@ describe('resolveRouteSeo — public routes', () => {
           'utf8',
         ),
       ),
+      ...JSON.parse(
+        readFileSync(
+          fileURLToPath(new URL('../../../src/lib/dictionary/words-batch-07.json', import.meta.url)),
+          'utf8',
+        ),
+      ),
     ];
     const practiceGroupSource = readFileSync(`${libDir}/practiceGroupSeo.ts`, 'utf8');
     // F1 (8 Dec 2026): the committed sitemap must NOT list noindexed
@@ -3279,7 +3285,8 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // olympics, protestant and trillion out of thin.
     // 85 after cefr batch-03 + word-family batch-04 (19 Dec 2026)
     // lifted a, I, its and would out of thin.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(85);
+    // 83 after whichever/thou verified synonyms (19 Dec 2026).
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(83);
   });
 });
 

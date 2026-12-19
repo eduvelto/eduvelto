@@ -137,6 +137,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-04.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-05.json'), 'utf8')),
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-06.json'), 'utf8')),
+        ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-07.json'), 'utf8')),
       ])
         .slice(0, DICTIONARY_PRERENDER_LIMIT)
         .filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length))),
@@ -1026,9 +1027,12 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
       ...JSON.parse(
         readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-06.json'), 'utf8'),
       ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-07.json'), 'utf8'),
+      ),
     ];
     const paths = getDictionaryWordPaths(wordsJson);
-    expect(paths).toHaveLength(6795);
+    expect(paths).toHaveLength(6865);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain('/dictionary/the');
     expect(paths).toContain('/dictionary/international');
@@ -1057,7 +1061,7 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
   });
 
   it('prerender cap agrees with the app constant (6,795, owner decision 7 Dec 2026)', () => {
-    expect(DICTIONARY_PRERENDER_LIMIT).toBe(6795);
+    expect(DICTIONARY_PRERENDER_LIMIT).toBe(6865);
     expect(DICTIONARY_PRERENDER_LIMIT).toBe(TS_DICTIONARY_PRERENDER_LIMIT);
   });
 
@@ -1136,7 +1140,8 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
     // 89 after word-family batch-03 (19 Dec 2026, -4 thin).
     // 85 after cefr batch-03 + word-family batch-04 (19 Dec 2026, -4 thin).
-    expect(thinSlugs.size).toBe(85);
+    // 83 after whichever/thou verified synonyms (19 Dec 2026).
+    expect(thinSlugs.size).toBe(83);
     expect(thinSlugs.has('color')).toBe(false);
     expect(thinSlugs.has('communist')).toBe(false);
     expect(thinSlugs.has('developed')).toBe(false);
@@ -1178,6 +1183,9 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
       ...JSON.parse(
         readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-06.json'), 'utf8'),
       ),
+      ...JSON.parse(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-07.json'), 'utf8'),
+      ),
     ];
     const allPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     const rendered = allPaths.filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length)));
@@ -1188,7 +1196,8 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // dictionary.test.ts) when it moves.
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
     // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
-    expect(rendered).toHaveLength(6710);
+    // 6782 after words batch-07 (+70) + whichever/thou lift (19 Dec 2026).
+    expect(rendered).toHaveLength(6782);
     expect(rendered).toContain('/dictionary/abandon');
     expect(rendered).toContain('/dictionary/be');
     expect(rendered).toContain('/dictionary/color');

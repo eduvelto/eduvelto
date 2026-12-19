@@ -317,7 +317,7 @@ describe('data model (36-field entry + verification status)', () => {
     expect(DICTIONARY_LANGUAGES).toHaveLength(11);
     const live = DICTIONARY_LANGUAGES.filter((l) => l.status === 'live').map((l) => l.code);
     expect(live).toEqual(['en', 'bn']);
-    expect(DICTIONARY_SEED_COUNT).toBe(6795);
+    expect(DICTIONARY_SEED_COUNT).toBe(6865);
   });
 
   it('the history tab does not shadow the word page for "history"', () => {
@@ -366,8 +366,8 @@ describe('status labelling — unreviewed NEVER renders "verified"', () => {
 
 describe('compact search index', () => {
   it('holds 6,795 entries with unique slugs, matching the seed', () => {
-    expect(INDEX).toHaveLength(6795);
-    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(6795);
+    expect(INDEX).toHaveLength(6865);
+    expect(new Set(INDEX.map((e) => e.slug)).size).toBe(6865);
     const seedWords = new Set(DICTIONARY_WORDS.map((e) => e.w));
     for (const entry of INDEX) {
       expect(seedWords.has(entry.w)).toBe(true);
@@ -582,9 +582,12 @@ describe('synonyms & academic starters', () => {
   it('synonym records exist only in the verified overlay', () => {
     // Merged count (batch 01 + batch 02, 7 Dec 2026, item H):
     // 427 + 1,751 = 2,178 records.
-    expect(VERIFIED_SYNONYM_COUNT).toBe(2178);
+    expect(VERIFIED_SYNONYM_COUNT).toBe(2180);
+    // +2 verified in batch 155 (whichever/thou, 19 Dec 2026).
     expect(VERIFIED_SYNONYM_COUNT).toBe(
-      (SYNONYMS_BATCH_01 as unknown[]).length + (SYNONYMS_BATCH_02 as unknown[]).length,
+      (SYNONYMS_BATCH_01 as unknown[]).length +
+        (SYNONYMS_BATCH_02 as unknown[]).length +
+        2,
     );
     // 'the' has no WordNet entry at all, so it can never gain a record.
     expect(synonymRecordFor('the')).toBeUndefined();

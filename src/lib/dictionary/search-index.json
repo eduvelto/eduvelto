@@ -40768,5 +40768,425 @@
     "slug": "zealand",
     "pos": "n",
     "bn": "জিল্যান্ড"
+  },
+  {
+    "w": "smartphone",
+    "slug": "smartphone",
+    "pos": "n",
+    "bn": "স্মার্টফোন; উন্নত ফিচারসহ মোবাইল ফোন"
+  },
+  {
+    "w": "upload",
+    "slug": "upload",
+    "pos": "v",
+    "bn": "আপলোড করা; ফাইল পাঠানো"
+  },
+  {
+    "w": "screenshot",
+    "slug": "screenshot",
+    "pos": "n",
+    "bn": "স্ক্রিনশট; পর্দার ছবি"
+  },
+  {
+    "w": "notification",
+    "slug": "notification",
+    "pos": "n",
+    "bn": "বিজ্ঞপ্তি; জানানোর বার্তা"
+  },
+  {
+    "w": "bluetooth",
+    "slug": "bluetooth",
+    "pos": "n",
+    "bn": "ব্লুটুথ; স্বল্প দূরত্বের তারবিহীন সংযোগ প্রযুক্তি"
+  },
+  {
+    "w": "charger",
+    "slug": "charger",
+    "pos": "n",
+    "bn": "চার্জার; ব্যাটারি চার্জ দেওয়ার যন্ত্র"
+  },
+  {
+    "w": "cybersecurity",
+    "slug": "cybersecurity",
+    "pos": "n",
+    "bn": "সাইবার নিরাপত্তা"
+  },
+  {
+    "w": "phishing",
+    "slug": "phishing",
+    "pos": "n",
+    "bn": "ফিশিং; ভুয়া বার্তা দিয়ে তথ্য চুরি"
+  },
+  {
+    "w": "malware",
+    "slug": "malware",
+    "pos": "n",
+    "bn": "ম্যালওয়্যার; ক্ষতিকর সফটওয়্যার"
+  },
+  {
+    "w": "antivirus",
+    "slug": "antivirus",
+    "pos": "n",
+    "bn": "অ্যান্টিভাইরাস; ভাইরাস দূর করার সফটওয়্যার"
+  },
+  {
+    "w": "firewall",
+    "slug": "firewall",
+    "pos": "n",
+    "bn": "ফায়ারওয়াল; নেটওয়ার্ক সুরক্ষা ব্যবস্থা"
+  },
+  {
+    "w": "router",
+    "slug": "router",
+    "pos": "n",
+    "bn": "রাউটার; নেটওয়ার্ক সংযোগ যন্ত্র"
+  },
+  {
+    "w": "modem",
+    "slug": "modem",
+    "pos": "n",
+    "bn": "মডেম; ইন্টারনেট সংযোগ যন্ত্র"
+  },
+  {
+    "w": "encryption",
+    "slug": "encryption",
+    "pos": "n",
+    "bn": "এনক্রিপশন; তথ্য গোপন সংকেতে রূপান্তর"
+  },
+  {
+    "w": "decryption",
+    "slug": "decryption",
+    "pos": "n",
+    "bn": "ডিক্রিপশন; গোপন সংকেত থেকে মূল তথ্য ফেরানো"
+  },
+  {
+    "w": "spreadsheet",
+    "slug": "spreadsheet",
+    "pos": "n",
+    "bn": "স্প্রেডশিট; সারি ও কলামে তথ্য সাজানোর ফাইল"
+  },
+  {
+    "w": "internship",
+    "slug": "internship",
+    "pos": "n",
+    "bn": "ইন্টার্নশিপ; কাজ শেখার প্রশিক্ষণকাল"
+  },
+  {
+    "w": "diploma",
+    "slug": "diploma",
+    "pos": "n",
+    "bn": "ডিপ্লোমা; কোর্স শেষের সনদ"
+  },
+  {
+    "w": "hostel",
+    "slug": "hostel",
+    "pos": "n",
+    "bn": "হোস্টেল; ছাত্রাবাস"
+  },
+  {
+    "w": "canteen",
+    "slug": "canteen",
+    "pos": "n",
+    "bn": "ক্যান্টিন; খাবারের দোকান বা ঘর"
+  },
+  {
+    "w": "playground",
+    "slug": "playground",
+    "pos": "n",
+    "bn": "খেলার মাঠ"
+  },
+  {
+    "w": "blackboard",
+    "slug": "blackboard",
+    "pos": "n",
+    "bn": "কালো বোর্ড; ব্ল্যাকবোর্ড"
+  },
+  {
+    "w": "handwriting",
+    "slug": "handwriting",
+    "pos": "n",
+    "bn": "হাতের লেখা"
+  },
+  {
+    "w": "stipend",
+    "slug": "stipend",
+    "pos": "n",
+    "bn": "বৃত্তির টাকা; ভাতা"
+  },
+  {
+    "w": "gratuity",
+    "slug": "gratuity",
+    "pos": "n",
+    "bn": "গ্র্যাচুইটি; অবসরের সময় প্রাপ্য অর্থ"
+  },
+  {
+    "w": "provident",
+    "slug": "provident",
+    "pos": "adj",
+    "bn": "ভবিষ্যতের জন্য সঞ্চয়ী"
+  },
+  {
+    "w": "ordinance",
+    "slug": "ordinance",
+    "pos": "n",
+    "bn": "অধ্যাদেশ; সরকারি আদেশ"
+  },
+  {
+    "w": "corporal",
+    "slug": "corporal",
+    "pos": "n",
+    "bn": "কর্পোরাল; সেনাবাহিনীর একটি পদ"
+  },
+  {
+    "w": "brigadier",
+    "slug": "brigadier",
+    "pos": "n",
+    "bn": "ব্রিগেডিয়ার; সেনাবাহিনীর উচ্চ পদ"
+  },
+  {
+    "w": "monsoon",
+    "slug": "monsoon",
+    "pos": "n",
+    "bn": "বর্ষাকাল; মৌসুমি বায়ু"
+  },
+  {
+    "w": "cyclone",
+    "slug": "cyclone",
+    "pos": "n",
+    "bn": "ঘূর্ণিঝড়"
+  },
+  {
+    "w": "landslide",
+    "slug": "landslide",
+    "pos": "n",
+    "bn": "ভূমিধস"
+  },
+  {
+    "w": "estuary",
+    "slug": "estuary",
+    "pos": "n",
+    "bn": "মোহনা; নদীর মুখ"
+  },
+  {
+    "w": "mangrove",
+    "slug": "mangrove",
+    "pos": "n",
+    "bn": "ম্যানগ্রোভ; উপকূলীয় লবণাক্ত পানির গাছ"
+  },
+  {
+    "w": "compost",
+    "slug": "compost",
+    "pos": "n",
+    "bn": "জৈব সার; পচা উদ্ভিদের সার"
+  },
+  {
+    "w": "fertilizer",
+    "slug": "fertilizer",
+    "pos": "n",
+    "bn": "সার"
+  },
+  {
+    "w": "livestock",
+    "slug": "livestock",
+    "pos": "n",
+    "bn": "গবাদিপশু"
+  },
+  {
+    "w": "poultry",
+    "slug": "poultry",
+    "pos": "n",
+    "bn": "হাঁস-মুরগি"
+  },
+  {
+    "w": "fishery",
+    "slug": "fishery",
+    "pos": "n",
+    "bn": "মৎস্য খামার; মাছের ব্যবসা"
+  },
+  {
+    "w": "hatchery",
+    "slug": "hatchery",
+    "pos": "n",
+    "bn": "হ্যাচারি; ডিম ফোটানোর খামার"
+  },
+  {
+    "w": "sanctuary",
+    "slug": "sanctuary",
+    "pos": "n",
+    "bn": "অভয়ারণ্য; নিরাপদ আশ্রয়"
+  },
+  {
+    "w": "salinity",
+    "slug": "salinity",
+    "pos": "n",
+    "bn": "লবণাক্ততা"
+  },
+  {
+    "w": "arsenic",
+    "slug": "arsenic",
+    "pos": "n",
+    "bn": "আর্সেনিক; বিষাক্ত রাসায়নিক উপাদান"
+  },
+  {
+    "w": "dengue",
+    "slug": "dengue",
+    "pos": "n",
+    "bn": "ডেঙ্গু জ্বর"
+  },
+  {
+    "w": "malaria",
+    "slug": "malaria",
+    "pos": "n",
+    "bn": "ম্যালেরিয়া"
+  },
+  {
+    "w": "tuberculosis",
+    "slug": "tuberculosis",
+    "pos": "n",
+    "bn": "যক্ষ্মা"
+  },
+  {
+    "w": "pneumonia",
+    "slug": "pneumonia",
+    "pos": "n",
+    "bn": "নিউমোনিয়া; ফুসফুসের প্রদাহ"
+  },
+  {
+    "w": "hypertension",
+    "slug": "hypertension",
+    "pos": "n",
+    "bn": "উচ্চ রক্তচাপ"
+  },
+  {
+    "w": "vaccination",
+    "slug": "vaccination",
+    "pos": "n",
+    "bn": "টিকাদান"
+  },
+  {
+    "w": "pharmacy",
+    "slug": "pharmacy",
+    "pos": "n",
+    "bn": "ফার্মেসি; ওষুধের দোকান"
+  },
+  {
+    "w": "pharmacist",
+    "slug": "pharmacist",
+    "pos": "n",
+    "bn": "ফার্মাসিস্ট; ওষুধ বিশেষজ্ঞ"
+  },
+  {
+    "w": "midwife",
+    "slug": "midwife",
+    "pos": "n",
+    "bn": "ধাত্রী; প্রসব সহায়তাকারী"
+  },
+  {
+    "w": "microscope",
+    "slug": "microscope",
+    "pos": "n",
+    "bn": "অণুবীক্ষণ যন্ত্র"
+  },
+  {
+    "w": "astronaut",
+    "slug": "astronaut",
+    "pos": "n",
+    "bn": "নভোচারী"
+  },
+  {
+    "w": "eclipse",
+    "slug": "eclipse",
+    "pos": "n",
+    "bn": "গ্রহণ; সূর্যগ্রহণ বা চন্দ্রগ্রহণ"
+  },
+  {
+    "w": "constellation",
+    "slug": "constellation",
+    "pos": "n",
+    "bn": "নক্ষত্রমণ্ডল; তারার দল"
+  },
+  {
+    "w": "asteroid",
+    "slug": "asteroid",
+    "pos": "n",
+    "bn": "গ্রহাণু"
+  },
+  {
+    "w": "meteor",
+    "slug": "meteor",
+    "pos": "n",
+    "bn": "উল্কা"
+  },
+  {
+    "w": "comet",
+    "slug": "comet",
+    "pos": "n",
+    "bn": "ধূমকেতু"
+  },
+  {
+    "w": "nebula",
+    "slug": "nebula",
+    "pos": "n",
+    "bn": "নীহারিকা"
+  },
+  {
+    "w": "neutron",
+    "slug": "neutron",
+    "pos": "n",
+    "bn": "নিউট্রন; পরমাণুর কণা"
+  },
+  {
+    "w": "isotope",
+    "slug": "isotope",
+    "pos": "n",
+    "bn": "আইসোটোপ"
+  },
+  {
+    "w": "resistor",
+    "slug": "resistor",
+    "pos": "n",
+    "bn": "রেজিস্টর; তড়িৎ প্রবাহ কমানোর যন্ত্রাংশ"
+  },
+  {
+    "w": "capacitor",
+    "slug": "capacitor",
+    "pos": "n",
+    "bn": "ক্যাপাসিটর; তড়িৎ আধান সঞ্চয় যন্ত্রাংশ"
+  },
+  {
+    "w": "transistor",
+    "slug": "transistor",
+    "pos": "n",
+    "bn": "ট্রানজিস্টর"
+  },
+  {
+    "w": "semiconductor",
+    "slug": "semiconductor",
+    "pos": "n",
+    "bn": "অর্ধপরিবাহী"
+  },
+  {
+    "w": "diode",
+    "slug": "diode",
+    "pos": "n",
+    "bn": "ডায়োড"
+  },
+  {
+    "w": "antenna",
+    "slug": "antenna",
+    "pos": "n",
+    "bn": "অ্যান্টেনা"
+  },
+  {
+    "w": "amplifier",
+    "slug": "amplifier",
+    "pos": "n",
+    "bn": "অ্যামপ্লিফায়ার; শব্দ বাড়ানোর যন্ত্র"
+  },
+  {
+    "w": "demodulator",
+    "slug": "demodulator",
+    "pos": "n",
+    "bn": "ডিমডুলেটর; সংকেত থেকে মূল তথ্য বের করার যন্ত্র"
   }
 ]

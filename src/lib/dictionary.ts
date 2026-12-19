@@ -3,7 +3,7 @@
 // Batch 04 expansion, 1 Dec 2026; Batch 05 expansion, 1 Dec 2026;
 // Batch 06 expansion, 1 Dec 2026).
 //
-// 6,795 English words as learning entries: one English definition, one
+// 6,865 English words (70 new headwords batch 07, 19 Dec 2026) as learning entries: one English definition, one
 // Bangla meaning, one example sentence, and pronunciation (IPA) when the
 // entry carries it. The data lives in ./dictionary/words-batch-01.json
 // (1,000 entries) + ./dictionary/words-batch-02.json (3,987 entries,
@@ -29,6 +29,7 @@ import WORDS_BATCH_03 from './dictionary/words-batch-03.json';
 import WORDS_BATCH_04 from './dictionary/words-batch-04.json';
 import WORDS_BATCH_05 from './dictionary/words-batch-05.json';
 import WORDS_BATCH_06 from './dictionary/words-batch-06.json';
+import WORDS_BATCH_07 from './dictionary/words-batch-07.json';
 import { THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { registerDictionaryBnLookup } from './seoCore';
 
@@ -55,10 +56,11 @@ export const DICTIONARY_WORDS: readonly DictionaryWord[] = [
   ...(WORDS_BATCH_04 as unknown as readonly DictionaryWord[]),
   ...(WORDS_BATCH_05 as unknown as readonly DictionaryWord[]),
   ...(WORDS_BATCH_06 as unknown as readonly DictionaryWord[]),
+  ...(WORDS_BATCH_07 as unknown as readonly DictionaryWord[]),
 ];
 
 /** Exact word count the data files must hold (guarded by dictionary.test.ts). */
-export const DICTIONARY_WORD_COUNT = 6795;
+export const DICTIONARY_WORD_COUNT = 6865;
 
 /** How many of the most frequent word pages are CONSIDERED for prerender
  *  + sitemap (owner decision, 7 Dec 2026 — top-rank push: cap raised
@@ -73,7 +75,7 @@ export const DICTIONARY_WORD_COUNT = 6795;
  *  live + render client-side with robots noindex (see isThinDictionaryWord
  *  in seo.ts). Keep in sync with the cap in scripts/prerender.mjs main() —
  *  the sitemap-drift test asserts the two agree. */
-export const DICTIONARY_PRERENDER_LIMIT = 6795;
+export const DICTIONARY_PRERENDER_LIMIT = 6865;
 
 /** Index/browse path (under the /:lang prefix). */
 export const DICTIONARY_INDEX_PATH = '/dictionary';

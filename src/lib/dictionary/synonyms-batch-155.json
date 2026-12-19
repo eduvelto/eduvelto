@@ -1,0 +1,804 @@
+[
+ {
+  "w": "smartphone",
+  "synonyms": [
+   "cellphone",
+   "mobile phone",
+   "mobile"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "upload",
+  "synonyms": [
+   "transfer",
+   "send",
+   "transmit"
+  ],
+  "antonyms": [
+   "download"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "screenshot",
+  "synonyms": [
+   "screen grab",
+   "screen capture"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "notification",
+  "synonyms": [
+   "alert",
+   "notice",
+   "message"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "bluetooth",
+  "synonyms": [
+   "wireless technology"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "charger",
+  "synonyms": [
+   "battery charger",
+   "power adapter"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "cybersecurity",
+  "synonyms": [
+   "computer security",
+   "information security"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "phishing",
+  "synonyms": [
+   "online scam",
+   "credential harvesting"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "malware",
+  "synonyms": [
+   "malicious software",
+   "badware"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "antivirus",
+  "synonyms": [
+   "antivirus software",
+   "virus scanner"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "firewall",
+  "synonyms": [
+   "security system"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "router",
+  "synonyms": [
+   "network router",
+   "gateway"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "modem",
+  "synonyms": [
+   "broadband modem",
+   "modulator-demodulator"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "encryption",
+  "synonyms": [
+   "encoding",
+   "cipher"
+  ],
+  "antonyms": [
+   "decryption"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "decryption",
+  "synonyms": [
+   "decoding",
+   "unscrambling"
+  ],
+  "antonyms": [
+   "encryption",
+   "encoding"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "spreadsheet",
+  "synonyms": [
+   "worksheet"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "internship",
+  "synonyms": [
+   "apprenticeship",
+   "traineeship"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "diploma",
+  "synonyms": [
+   "certificate",
+   "qualification"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "hostel",
+  "synonyms": [
+   "dormitory"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "canteen",
+  "synonyms": [
+   "cafeteria",
+   "mess"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "playground",
+  "synonyms": [
+   "play area",
+   "recreation ground",
+   "schoolyard"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "blackboard",
+  "synonyms": [
+   "chalkboard"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "handwriting",
+  "synonyms": [
+   "penmanship",
+   "script"
+  ],
+  "antonyms": [
+   "print",
+   "typing"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "stipend",
+  "synonyms": [
+   "allowance",
+   "grant"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "gratuity",
+  "synonyms": [
+   "severance pay",
+   "retirement benefit",
+   "bonus"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "provident",
+  "synonyms": [
+   "prudent",
+   "farsighted",
+   "thrifty"
+  ],
+  "antonyms": [
+   "improvident",
+   "spendthrift"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "ordinance",
+  "synonyms": [
+   "decree",
+   "law",
+   "edict"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "corporal",
+  "synonyms": [
+   "non-commissioned officer"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "brigadier",
+  "synonyms": [
+   "brigadier general"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "monsoon",
+  "synonyms": [
+   "rainy season",
+   "wet season"
+  ],
+  "antonyms": [
+   "dry season"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "cyclone",
+  "synonyms": [
+   "hurricane",
+   "typhoon",
+   "storm"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "landslide",
+  "synonyms": [
+   "landslip",
+   "slip"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "estuary",
+  "synonyms": [
+   "river mouth"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "mangrove",
+  "synonyms": [
+   "mangrove tree"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "compost",
+  "synonyms": [
+   "manure",
+   "humus",
+   "fertilizer"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "fertilizer",
+  "synonyms": [
+   "plant food",
+   "manure"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "livestock",
+  "synonyms": [
+   "farm animals",
+   "stock"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "poultry",
+  "synonyms": [
+   "fowl"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "fishery",
+  "synonyms": [
+   "fish farm",
+   "fishing industry"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "hatchery",
+  "synonyms": [
+   "breeding facility",
+   "incubator"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "sanctuary",
+  "synonyms": [
+   "refuge",
+   "haven",
+   "shelter"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "salinity",
+  "synonyms": [
+   "saltiness",
+   "saline content"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "arsenic",
+  "synonyms": [
+   "arsenic poison"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "dengue",
+  "synonyms": [
+   "breakbone fever"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "malaria",
+  "synonyms": [
+   "paludism"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "tuberculosis",
+  "synonyms": [
+   "TB",
+   "consumption"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "pneumonia",
+  "synonyms": [
+   "lung inflammation"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "hypertension",
+  "synonyms": [
+   "high blood pressure",
+   "arterial hypertension"
+  ],
+  "antonyms": [
+   "hypotension"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "vaccination",
+  "synonyms": [
+   "immunization",
+   "inoculation"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "pharmacy",
+  "synonyms": [
+   "chemist’s",
+   "apothecary",
+   "drugstore"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "pharmacist",
+  "synonyms": [
+   "chemist",
+   "apothecary",
+   "dispenser"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "midwife",
+  "synonyms": [
+   "birth attendant"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "microscope",
+  "synonyms": [
+   "magnifying instrument"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "astronaut",
+  "synonyms": [
+   "cosmonaut",
+   "spaceman",
+   "spacefarer"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "eclipse",
+  "synonyms": [
+   "occultation",
+   "obscuration"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "constellation",
+  "synonyms": [
+   "star grouping",
+   "star pattern"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "asteroid",
+  "synonyms": [
+   "minor planet",
+   "planetoid"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "meteor",
+  "synonyms": [
+   "shooting star",
+   "falling star"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "comet",
+  "synonyms": [
+   "dirty snowball"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "nebula",
+  "synonyms": [
+   "interstellar cloud",
+   "gas cloud"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "neutron",
+  "synonyms": [
+   "nucleon"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "isotope",
+  "synonyms": [
+   "isotopic form"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "resistor",
+  "synonyms": [
+   "resistance"
+  ],
+  "antonyms": [
+   "conductor"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "capacitor",
+  "synonyms": [
+   "condenser"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "transistor",
+  "synonyms": [
+   "electronic switch"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "semiconductor",
+  "synonyms": [
+   "semiconducting material"
+  ],
+  "antonyms": [
+   "conductor",
+   "insulator"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "diode",
+  "synonyms": [
+   "rectifier"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "antenna",
+  "synonyms": [
+   "aerial"
+  ],
+  "antonyms": [],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "amplifier",
+  "synonyms": [
+   "booster"
+  ],
+  "antonyms": [
+   "attenuator"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "demodulator",
+  "synonyms": [
+   "detector"
+  ],
+  "antonyms": [
+   "modulator"
+  ],
+  "status": "ai-generated",
+  "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-19 — human verification pending",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "whichever",
+  "synonyms": [
+   "whichsoever"
+  ],
+  "antonyms": [],
+  "status": "verified",
+  "source": "Wiktionary 'whichever' determiner synonyms + Merriam-Webster 'whichsoever: whichever' (archaic/formal), checked 2026-12-19",
+  "checkedAt": "2026-12-19"
+ },
+ {
+  "w": "thou",
+  "synonyms": [
+   "you"
+  ],
+  "antonyms": [],
+  "status": "verified",
+  "source": "Wiktionary 'thou' pronoun (archaic nominative singular, equivalent to modern you) + Dictionary.com 'thou', checked 2026-12-19",
+  "checkedAt": "2026-12-19"
+ }
+]
