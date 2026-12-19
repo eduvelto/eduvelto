@@ -46,8 +46,8 @@ import {
 
 describe('store prices + products', () => {
   it('BDT prices are the owner-decided figures, USD stays secondary', () => {
-    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49, p9: 90, p10: 150, p11: 90, p12: 150, p13: 150, p14: 150, p15: 150, p16: 150, p17: 150, p18: 150, p19: 150, p20: 150, p21: 150, p22: 150, p23: 150, p24: 150, p25: 150, p26: 150, p27: 150, p28: 150, p29: 150, p30: 150, p31: 150, p32: 150, p33: 150, p34: 399, p35: 150, p36: 150, p37: 150, p38: 150, p39: 150, p40: 150, p41: 150, p42: 150, p43: 150, p44: 150, p45: 150, p46: 150, p47: 150 });
-    expect(STORE_PRODUCTS).toHaveLength(43);
+    expect(STORE_BDT).toEqual({ p3: 149, p5: 79, p7: 49, p8: 49, p9: 90, p10: 150, p11: 90, p12: 150, p13: 150, p14: 150, p15: 150, p16: 150, p17: 150, p18: 150, p19: 150, p20: 150, p21: 150, p22: 150, p23: 150, p24: 150, p25: 150, p26: 150, p27: 150, p28: 150, p29: 150, p30: 150, p31: 150, p32: 150, p33: 150, p34: 399, p35: 150, p36: 150, p37: 150, p38: 150, p39: 150, p40: 150, p41: 150, p42: 150, p43: 150, p44: 150, p45: 150, p46: 150, p47: 150, p48: 150 });
+    expect(STORE_PRODUCTS).toHaveLength(44);
     for (const p of STORE_PRODUCTS) {
       // Gumroad products have a USD price + link; Eduvelto-made
       // products (Batch 1) have neither — never invented.
@@ -93,14 +93,14 @@ describe('medical note page lists the other PDFs below (owner 14 Dec 2026)', () 
     expect(src).toContain('<ProductCard');
     expect(src).toContain('onBuy={setBuyProduct}');
     // All 41 remaining products are covered by the filter above.
-    expect(STORE_PRODUCTS.filter((p) => p.id !== 'p46')).toHaveLength(42);
+    expect(STORE_PRODUCTS.filter((p) => p.id !== 'p46')).toHaveLength(43);
   });
 });
 
 describe('one landing page per product (owner 15 Dec 2026)', () => {
   it('every product has a unique slug, path and short bn/en title', () => {
-    expect(STORE_LANDING_PATHS).toHaveLength(43);
-    expect(new Set(STORE_LANDING_PATHS).size).toBe(43);
+    expect(STORE_LANDING_PATHS).toHaveLength(44);
+    expect(new Set(STORE_LANDING_PATHS).size).toBe(44);
     for (const p of STORE_PRODUCTS) {
       const meta = STORE_LANDING[p.id];
       expect(meta.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);

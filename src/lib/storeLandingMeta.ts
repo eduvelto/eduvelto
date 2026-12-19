@@ -57,6 +57,7 @@ export const STORE_LANDING: Record<StoreProductId, StoreLandingMeta> = {
   p45: { slug: 'bwdb-recruitment-note', titleBn: 'পানি উন্নয়ন বোর্ড নিয়োগ নোট', titleEn: 'BWDB Recruitment Note' },
   p46: { slug: 'medical-last-minute-note', titleBn: 'মেডিকেল শেষ মুহূর্তের নোট MBBS/BDS', titleEn: 'Medical Last-Minute Note MBBS/BDS' },
   p47: { slug: 'bbs-recruitment-note', titleBn: 'পরিসংখ্যান ব্যুরো (BBS) নিয়োগ নোট', titleEn: 'BBS Recruitment Note' },
+  p48: { slug: 'bwdb-work-assistant-note', titleBn: 'BWDB ওয়ার্ক অ্যাসিস্ট্যান্ট নোট', titleEn: 'BWDB Work Assistant Note' },
 };
 
 /** Bare landing path by product id (no language prefix). */

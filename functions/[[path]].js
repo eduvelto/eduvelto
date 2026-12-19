@@ -187,7 +187,7 @@ const STORE_SLUGS = new Set([
   'acc-constable-office-support-note', 'sadharan-bima-office-assistant-note', 'brri-scientific-officer-audit-officer-note',
   'lged-surveyor-accountant-uda-note', 'ministry-of-land-surveyor-note', 'brri-circular-02-recruitment-note',
   'prime-ministers-office-directorate-recruitment-note', 'bepza-recruitment-note', 'postal-department-central-circle-recruitment-note',
-  'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note', 'bbs-recruitment-note',
+  'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note', 'bbs-recruitment-note', 'bwdb-work-assistant-note',
 ]);
 // verified-answers/<slug> pages (App.tsx VerifiedAnswerPage routes,
 // Day 4 + Batch 01 expansion, 1 Dec 2026). MUST match

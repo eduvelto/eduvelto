@@ -628,6 +628,16 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     lineBn: 'বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) নিয়োগ প্রস্তুতি নোট (১৯৬টি পদ, আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬) — পরিসংখ্যান, তথ্য সংগ্রহ ও জরিপ, কম্পিউটার-টাইপিং ও অফিসের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
     lineEn: 'Bangladesh Bureau of Statistics (BBS) recruitment preparation note (196 posts, applications close 31 December 2026) — statistics, data collection and survey, computer typing and office fundamentals, Bangla, English, Math, General Knowledge, Science and ICT — every question with answer and explanation.',
   },
+  {
+    id: 'p48',
+    samplePath: '/samples/p48-sample.pdf',
+    nameEn: 'Bangladesh Water Development Board (BWDB) Work Assistant Recruitment Note — Questions with Answers',
+    marketPriceBdt: 500,
+    pdfPath: '/products/p48-e4f72ef6fba9096cd744.pdf',
+    pdfFilename: 'BWDB-Work-Assistant-Note.pdf',
+    lineBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) ওয়ার্ক অ্যাসিস্ট্যান্ট (কার্য সহকারী) নিয়োগ প্রস্তুতি নোট (৪৬৮টি পদ, ১৬তম গ্রেড, আবেদনের শেষ তারিখ ৪ জানুয়ারি ২০২৭) — বাঁধ, ব্যারাজ, রেগুলেটর, স্লুইস গেট ও নির্মাণকাজের নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT এবং লিখিত পরীক্ষার মডেল প্রশ্ন — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
+    lineEn: 'Bangladesh Water Development Board (BWDB) Work Assistant recruitment preparation note (468 posts, grade 16, applications close 4 January 2027) — embankments, barrages, regulators, sluice gates and construction-work notes, Bangla, English, Math, General Knowledge, Science and ICT, plus written-exam model questions — every question with answer and explanation.',
+  },
 ];
 
 export function storeProductById(id: StoreProductId): StoreProduct {

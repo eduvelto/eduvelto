@@ -220,6 +220,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/store/acc-recruitment-note-december-2026',
   '/store/bwdb-recruitment-note',
   '/store/bbs-recruitment-note',
+  '/store/bwdb-work-assistant-note',
   '/learn/bcs-english-tense',
   '/learn/bcs-english-preposition',
   '/learn/bcs-preparation-guide',
