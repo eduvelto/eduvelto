@@ -2200,6 +2200,30 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceNameBn: 'University of Bristol (অফিসিয়াল)', sourceNameEn: 'University of Bristol (official)',
     sourceUrl: 'https://www.bristol.ac.uk/international/fees-finance/scholarships/', verifiedDate: '2026-12-19',
   },
+  {
+    slug: 'sust-admission-2026-27',
+    categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-19',
+    headlineBn: 'শাহজালাল বিশ্ববিদ্যালয়ে (SUST) ভর্তি আবেদন শুরু ২০ ডিসেম্বর, পরীক্ষা ১৭–১৮ জানুয়ারি',
+    headlineEn: 'SUST Admission 2026-27: Applications Open 20 December, Tests 17–18 January',
+    seoTitleBn: 'SUST ভর্তি আবেদন ২০২৬-২৭',
+    seoTitleEn: 'SUST Admission 2026-27',
+    summaryBn: 'শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ে (SUST) ২০২৬-২৭ শিক্ষাবর্ষে স্নাতক ভর্তির অনলাইন আবেদন শুরু হবে ২০ ডিসেম্বর ২০২৬ সকাল ৮টায়, শেষ ২ জানুয়ারি ২০২৭। A ইউনিটের পরীক্ষা ১৭ জানুয়ারি ও B ইউনিটের পরীক্ষা ১৮ জানুয়ারি ২০২৭, ফি ১,২৫০ টাকা (স্থাপত্যসহ ১,৪০০ টাকা)।',
+    summaryEn: 'Online undergraduate admission applications at Shahjalal University of Science and Technology (SUST) for 2026-27 open at 8:00 am on 20 December 2026 and close on 2 January 2027. The Unit A test is on 17 January and Unit B on 18 January 2027, with a fee of Tk 1,250 (Tk 1,400 including Architecture).',
+    storyBn: [
+      'শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়ের (SUST) অফিসিয়াল ভর্তি পোর্টাল অনুযায়ী, ২০২৬-২৭ শিক্ষাবর্ষে স্নাতক ভর্তির অনলাইন আবেদন শুরু হবে রবিবার, ২০ ডিসেম্বর ২০২৬ সকাল ৮টায় এবং চলবে ২ জানুয়ারি ২০২৭ পর্যন্ত, শুধু admission.sust.edu.bd পোর্টালে। সাধারণ, মাদ্রাসা বা কারিগরি ধারায় HSC বা সমমান পাসের বছর হতে হবে ২০২৫ বা ২০২৬ এবং SSC বা সমমান ২০২৩ বা ২০২৪, উভয় ক্ষেত্রেই ন্যূনতম GPA ৩.০০।',
+      'A ইউনিটের (বিজ্ঞান ও প্রকৌশল বিভাগসমূহ) ভর্তি পরীক্ষা হবে রবিবার, ১৭ জানুয়ারি ২০২৭ দুপুর ২টা ৩০ মিনিট থেকে বিকেল ৪টা পর্যন্ত; B ইউনিটের পরীক্ষা সোমবার, ১৮ জানুয়ারি ২০২৭ একই সময়ে। আবেদন ফি প্রতি ইউনিটে ১,২৫০ টাকা; স্থাপত্য (ARC) বিভাগসহ A ইউনিটে আবেদন করলে ফি ১,৪০০ টাকা এবং মূল পরীক্ষার পর অতিরিক্ত এক ঘণ্টার অঙ্কন পরীক্ষা দিতে হবে। ঢাকায় পরীক্ষাকেন্দ্র বেছে নিলে প্রতি ইউনিটে অতিরিক্ত ৩০০ টাকা এবং GCE A-Level প্রার্থীদের প্রতি ইউনিটে অতিরিক্ত ৫০০ টাকা দিতে হবে। পরীক্ষার দিন দুপুর ২টার মধ্যে আসনে বসতে হবে।',
+      'আসন বিন্যাস ও প্রবেশপত্র পরীক্ষার ৭২ ঘণ্টা আগে থেকে ডাউনলোড করা যাবে; প্রবেশপত্র সাদা A4 অফসেট কাগজে রঙিন প্রিন্ট করে আনতে হবে। আবেদনের আগে অফিসিয়াল পোর্টালে ইউনিটভিত্তিক বিভাগের তালিকা ও যোগ্যতার শর্ত মিলিয়ে নিন।',
+    ],
+    storyEn: [
+      'According to the official admission portal of Shahjalal University of Science and Technology (SUST), online undergraduate admission applications for the 2026-27 session open at 8:00 am on Sunday, 20 December 2026 and run until 2 January 2027, exclusively at admission.sust.edu.bd. Applicants must have passed HSC or equivalent (general, madrasah or technical) in 2025 or 2026 and SSC or equivalent in 2023 or 2024, with a minimum GPA of 3.00 in each.',
+      'The Unit A test (science and engineering departments) will be held on Sunday, 17 January 2027 from 2:30 to 4:00 pm; the Unit B test is on Monday, 18 January 2027 at the same time. The application fee is Tk 1,250 per unit; applying to Unit A including Architecture (ARC) costs Tk 1,400, with an additional one-hour drawing test after the main examination. Choosing an exam centre in Dhaka adds Tk 300 per unit, and GCE A-Level applicants pay an additional Tk 500 per unit. Candidates must take their seats by 2:00 pm on the exam day.',
+      'Seat plans and admit cards will be downloadable from 72 hours before each test; the admit card must be brought as a colour printout on white A4 offset paper. Check the unit-wise department list and eligibility conditions on the official portal before applying.',
+    ],
+    uncertaintyBn: 'আবেদন শেষের নির্দিষ্ট ঘণ্টা অফিসিয়াল পোর্টালে উল্লেখ নেই; শেষ দিনের অপেক্ষা না করে আগেই আবেদন করুন।',
+    uncertaintyEn: 'No closing hour for applications is stated on the official portal; apply well before the final day.',
+    sourceNameBn: 'SUST ভর্তি পোর্টাল (অফিসিয়াল)', sourceNameEn: 'SUST admission portal (official)',
+    sourceUrl: 'https://admission.sust.edu.bd/', verifiedDate: '2026-12-19',
+  },
 ];
 
 /** Every public route this tab adds (bn/en share the same path —

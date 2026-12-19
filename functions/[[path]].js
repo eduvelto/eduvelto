@@ -387,6 +387,7 @@ const NEWS_SLUGS = new Set([
   'aalto-university-excellence-scholarship-2027',
   'university-of-helsinki-masters-scholarship-2027',
   'bristol-think-big-scholarship-2027',
+  'sust-admission-2026-27',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
