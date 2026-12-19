@@ -50,7 +50,7 @@ export interface VerifiedAnswer {
   relatedSlugs: string[];
 }
 
-export const VERIFIED_ANSWERS_HUB_PATH = '/verified-answers';
+export const VERIFIED_ANSWERS_HUB_PATH = '/answers';
 
 export function verifiedAnswerPath(slug: string): string {
   return `${VERIFIED_ANSWERS_HUB_PATH}/${slug}`;

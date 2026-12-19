@@ -80,6 +80,10 @@ export interface NewsItem {
   sourceNameBn: string;
   sourceNameEn: string;
   sourceUrl: string;
+  /** Extra official sources for composite/roundup items whose facts come
+      from several portals (19 Dec 2026 AdSense audit: 4 homepage-only
+      items). Every URL here is a portal named in the item's own story. */
+  additionalSources?: { nameBn: string; nameEn: string; url: string }[];
   /** ISO date Eduvelto last verified this item against its source. */
   verifiedDate: string;
 }
@@ -245,13 +249,13 @@ export const NEWS_ITEMS: NewsItem[] = [
     summaryEn:
       'Online applications for admission to government schools for the 2027 academic year closed on 11 December 2026. The Class 1 digital lottery is at 3:00 pm on 15 December, admit cards are available from 2:00 pm on 14 December, and written tests for Classes 2 to 9 in Dhaka take place from 17 to 19 December.',
     storyBn: [
-      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন ৩ ডিসেম্বর ২০২৬ শুরু হয়ে ১১ ডিসেম্বর শেষ হয়েছে — নতুন আবেদন আর নেওয়া হচ্ছে না। আবেদন হয়েছিল কেন্দ্রীয় জিএসএ পোর্টাল gsa.teletalk.com.bd-এর মাধ্যমে, যেখানে প্রথম থেকে নবম শ্রেণি পর্যন্ত সরকারি স্কুলের ভর্তি হয়। ২য় থেকে ৯ম শ্রেণির প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে একই পোর্টালে।',
-      'প্রথম শ্রেণির ডিজিটাল লটারি হবে ১৫ ডিসেম্বর ২০২৬ বিকেল ৩টায়, শিক্ষা মন্ত্রণালয়ের সভাকক্ষে — সরকারি ও বেসরকারি উভয় ধরনের স্কুলের জন্য। লটারি কেন্দ্রীয়ভাবে পরিচালনা করে মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (ডিএসএইচই)। ঢাকায় সরকারি স্কুলের দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা হবে ১৭ থেকে ১৯ ডিসেম্বর — গ্রুপ এ-র পরীক্ষা ১৭ ডিসেম্বর, গ্রুপ বি ১৮ ডিসেম্বর এবং গ্রুপ সি ১৯ ডিসেম্বর। ঢাকার বাইরে একই জেলা সদর বা উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা হবে — ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে স্থানীয় কমিটির ঠিক করা দিনে। দ্বিতীয় থেকে পঞ্চম শ্রেণির পরীক্ষা ৫০ নম্বরের — বাংলা ১৫, ইংরেজি ১৫ ও গণিত ২০ — সময় এক ঘণ্টা। ষষ্ঠ থেকে নবম শ্রেণির পরীক্ষা ১০০ নম্বরের — বাংলা ৩০, ইংরেজি ৩০ ও গণিত ৪০ — সময় দুই ঘণ্টা। আবেদন ফি প্রথম শ্রেণির জন্য সর্বোচ্চ ১১০ টাকা এবং দ্বিতীয় থেকে নবম শ্রেণির জন্য সর্বোচ্চ ২৫০ টাকা।',
+      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন ৩ ডিসেম্বর ২০২৬ শুরু হয়ে ১১ ডিসেম্বর শেষ হয়েছে — নতুন আবেদন আর নেওয়া হচ্ছে না। আবেদন হয়েছিল কেন্দ্রীয় জিএসএ পোর্টাল gsa.teletalk.com.bd-এর মাধ্যমে, যেখানে প্রথম থেকে নবম শ্রেণি পর্যন্ত সরকারি স্কুলের ভর্তি হয় এবং একটি আবেদনে সর্বোচ্চ পাঁচটি স্কুলের নাম দেওয়া যেত। ২য় থেকে ৯ম শ্রেণির প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে একই পোর্টালে।',
+      'প্রথম শ্রেণির ডিজিটাল লটারি হবে ১৫ ডিসেম্বর ২০২৬ বিকেল ৩টায়, শিক্ষা মন্ত্রণালয়ের সভাকক্ষে — সরকারি ও বেসরকারি উভয় ধরনের স্কুলের জন্য। লটারি কেন্দ্রীয়ভাবে পরিচালনা করে মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (ডিএসএইচই)। ঢাকা শহরের ৪৯টি সরকারি স্কুল তিনটি গ্রুপে ভাগ করা হয়েছে। ঢাকায় সরকারি স্কুলের দ্বিতীয় থেকে নবম শ্রেণির লিখিত পরীক্ষা হবে ১৭ থেকে ১৯ ডিসেম্বর — গ্রুপ এ-র পরীক্ষা ১৭ ডিসেম্বর, গ্রুপ বি ১৮ ডিসেম্বর এবং গ্রুপ সি ১৯ ডিসেম্বর। ঢাকার বাইরে একই জেলা সদর বা উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা হবে — ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে স্থানীয় কমিটির ঠিক করা দিনে। দ্বিতীয় থেকে পঞ্চম শ্রেণির পরীক্ষা ৫০ নম্বরের — বাংলা ১৫, ইংরেজি ১৫ ও গণিত ২০ — সময় এক ঘণ্টা। ষষ্ঠ থেকে নবম শ্রেণির পরীক্ষা ১০০ নম্বরের — বাংলা ৩০, ইংরেজি ৩০ ও গণিত ৪০ — সময় দুই ঘণ্টা। আবেদন ফি প্রথম শ্রেণির জন্য সর্বোচ্চ ১১০ টাকা এবং দ্বিতীয় থেকে নবম শ্রেণির জন্য সর্বোচ্চ ২৫০ টাকা। প্রতিটি স্কুল নিজের প্রশ্নপত্র তৈরি করে, আর একই উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা হওয়ায় একজন শিক্ষার্থী সেই উপজেলার একটি সরকারি স্কুলেই পরীক্ষা দিতে পারে।',
       'সরকারি স্কুলের দ্বিতীয় থেকে নবম শ্রেণির ফল ২৬ ডিসেম্বর প্রকাশিত হওয়ার কথা; অপেক্ষমাণ তালিকার ভর্তি ২৯ থেকে ৩১ ডিসেম্বর। নতুন শিক্ষাবর্ষ শুরু হবে ১ জানুয়ারি ২০২৭। ফল দেখা যাবে জিএসএ পোর্টালে আবেদনকারীর ইউজার আইডি ও পাসওয়ার্ড দিয়ে, অথবা এসএমএসে — টেলিটক নম্বর থেকে ১৬২২২-এ "GSA Result [User ID]" লিখে পাঠাতে হবে। মেধা ও অপেক্ষমাণ তালিকা ডিএসএইচই ও স্কুলের ওয়েবসাইট এবং স্কুলের নোটিশ বোর্ডেও প্রকাশ করা হয়।',
     ],
     storyEn: [
-      'Online applications for admission to government schools for the 2027 academic year opened on 3 December 2026 and closed on 11 December — no new applications are being taken. Applications were submitted through the central GSA portal at gsa.teletalk.com.bd, which covers government schools for Classes 1 to 9. Admit cards for Classes 2 to 9 are available from 2:00 pm on 14 December on the same portal.',
-      'The Class 1 digital lottery will be held on 15 December 2026 at 3:00 pm in the Ministry of Education conference room, covering both government and non-government schools. The lottery is conducted centrally by the Directorate of Secondary and Higher Education (DSHE). Written tests for government school Classes 2 to 9 in Dhaka will be held from 17 to 19 December. In Dhaka city, Group A tests are on 17 December, Group B on 18 December and Group C on 19 December; schools outside Dhaka will test on one common day per district headquarters or upazila between 17 and 26 December, fixed by the local committee. For Classes 2 to 5 the test is worth 50 marks — Bangla 15, English 15 and Mathematics 20 — in one hour. For Classes 6 to 9 it is worth 100 marks — Bangla 30, English 30 and Mathematics 40 — in two hours. The application fee is capped at Tk 110 for Class 1 and Tk 250 for Classes 2 to 9.',
+      'Online applications for admission to government schools for the 2027 academic year opened on 3 December 2026 and closed on 11 December — no new applications are being taken. Applications were submitted through the central GSA portal at gsa.teletalk.com.bd, which covers government schools for Classes 1 to 9, and each application could list up to five schools. Admit cards for Classes 2 to 9 are available from 2:00 pm on 14 December on the same portal.',
+      'The Class 1 digital lottery will be held on 15 December 2026 at 3:00 pm in the Ministry of Education conference room, covering both government and non-government schools. The lottery is conducted centrally by the Directorate of Secondary and Higher Education (DSHE). Written tests for government school Classes 2 to 9 in Dhaka will be held from 17 to 19 December. The 49 government schools in Dhaka city are divided into three groups: Group A tests on 17 December, Group B on 18 December and Group C on 19 December; schools outside Dhaka will test on one common day per district headquarters or upazila between 17 and 26 December, fixed by the local committee. For Classes 2 to 5 the test is worth 50 marks — Bangla 15, English 15 and Mathematics 20 — in one hour. For Classes 6 to 9 it is worth 100 marks — Bangla 30, English 30 and Mathematics 40 — in two hours. The application fee is capped at Tk 110 for Class 1 and Tk 250 for Classes 2 to 9. Each school sets its own question paper, and because all government schools in one upazila test on the same day, a child can sit the test at only one government school in that upazila.',
       'Results for government school Classes 2 to 9 are expected on 26 December, with waiting-list admissions from 29 to 31 December. The new academic year begins on 1 January 2027. Results can be checked on the GSA portal with the applicant\u2019s user ID and password, or by SMS: send "GSA Result [User ID]" to 16222 from a Teletalk number. Merit and waiting lists are also published on the DSHE and school websites and on school notice boards.',
     ],
     uncertaintyBn:
@@ -618,36 +622,6 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceNameEn: 'Prothom Alo',
     sourceUrl: 'https://www.prothomalo.com/amp/story/education%2Fadmission%2Fqikhwfrv9p',
     verifiedDate: '2026-12-11',
-  },
-  {
-    slug: 'government-school-admission-applications-close-lottery-2027',
-    categoryBn: 'ভর্তি',
-    categoryEn: 'Admissions',
-    date: '2026-12-10',
-    headlineBn: 'সরকারি স্কুলে ভর্তির আবেদন শেষ ১১ ডিসেম্বর, প্রথম শ্রেণির লটারি ১৫ ডিসেম্বর',
-    headlineEn: 'Government School Admission Applications Close on 11 December; Class 1 Lottery on 15 December',
-    seoTitleBn: 'সরকারি স্কুল ভর্তি: আবেদন শেষ, লটারি ১৫ ডিসেম্বর',
-    seoTitleEn: 'Govt School Admission Closes, Lottery 15 Dec',
-    summaryBn:
-      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। প্রথম শ্রেণির আসন পূরণ হবে ১৫ ডিসেম্বর বিকেল ৩টার ডিজিটাল লটারিতে, প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে, আর ঢাকার বাইরের সরকারি স্কুলগুলোতে ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা হবে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে একই দিনে।',
-    summaryEn:
-      'Online applications for admission to government schools for the 2027 academic year closed on 11 December 2026. Class 1 seats will be filled through the digital lottery at 3:00 pm on 15 December, admit cards are available from 2:00 pm on 14 December, and government schools outside Dhaka will hold their Class 2 to 9 admission tests on one common day between 17 and 26 December.',
-    storyBn: [
-      '২০২৭ শিক্ষাবর্ষে সরকারি স্কুলে ভর্তির অনলাইন আবেদন শেষ হয়েছে ১১ ডিসেম্বর ২০২৬। আবেদন চলেছিল ৩ ডিসেম্বর থেকে gsa.teletalk.com.bd পোর্টালে, আর একটি আবেদনে সর্বোচ্চ পাঁচটি স্কুল বেছে নেওয়া গেছে। প্রথম শ্রেণির আসন পূরণ হবে মঙ্গলবার, ১৫ ডিসেম্বর বিকেল ৩টায় অনুষ্ঠেয় ডিজিটাল লটারির মাধ্যমে; ২য় থেকে ৯ম শ্রেণিতে ভর্তি হবে লিখিত পরীক্ষার মাধ্যমে, যার প্রবেশপত্র পাওয়া যাচ্ছে ১৪ ডিসেম্বর দুপুর ২টা থেকে।',
-      'মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (মাউশি) ৬ ডিসেম্বরের এক চিঠিতে ঢাকার বাইরের সরকারি স্কুলগুলোর পরীক্ষার সময়সূচি বদলেছে। নতুন নিয়ম অনুযায়ী, ঢাকা মহানগরীর বাইরের সরকারি মাধ্যমিক স্কুলগুলোকে ১৭ থেকে ২৬ ডিসেম্বরের মধ্যে যেকোনো একদিন ২য় থেকে ৯ম শ্রেণির ভর্তি পরীক্ষা নিতে হবে — তবে একই জেলা সদর বা একই উপজেলার সব সরকারি স্কুলে পরীক্ষা হবে একই দিনে। আগে স্কুলগুলো নিজেদের সুবিধামতো আলাদা দিন বেছে নিতে পারত; সেই সুযোগ আর থাকছে না।',
-      'ঢাকা মহানগরীর ৪৯টি সরকারি স্কুলকে তিনটি গ্রুপে ভাগ করা হয়েছে: গ্রুপ এ-র পরীক্ষা বৃহস্পতিবার, ১৭ ডিসেম্বর; গ্রুপ বি-র পরীক্ষা শুক্রবার, ১৮ ডিসেম্বর; আর গ্রুপ সি-র পরীক্ষা শনিবার, ১৯ ডিসেম্বর। ২য় থেকে ৫ম শ্রেণির পরীক্ষা হবে ৫০ নম্বরের এক ঘণ্টার — বাংলা ১৫, ইংরেজি ১৫ ও গণিত ২০। ৬ষ্ঠ থেকে ৯ম শ্রেণির পরীক্ষা হবে ১০০ নম্বরের — বাংলা ৩০, ইংরেজি ৩০ ও গণিত ৪০। প্রতিটি স্কুল নিজেই প্রশ্নপত্র তৈরি করবে।',
-      'নতুন নিয়মের ব্যবহারিক অর্থ হলো, একই উপজেলার সব সরকারি স্কুলে একই দিনে পরীক্ষা হওয়ায় একটি শিশু ওই উপজেলার মাত্র একটি সরকারি স্কুলেই পরীক্ষা দিতে পারবে — তাই আবেদনের শেষ দিনের আগেই স্কুল বাছাইয়ে সতর্ক থাকতে হবে। ঢাকার বাইরের অভিভাবকদের স্কুলের নোটিশ বোর্ড ও স্থানীয় শিক্ষা অফিসের দিকে নজর রাখতে বলা হয়েছে, কারণ জেলা সদর ও উপজেলাভিত্তিক চূড়ান্ত তারিখ স্থানীয় ভর্তি কমিটি ঠিক করবে।',
-    ],
-    storyEn: [
-      'Online applications for admission to government schools for the 2027 academic year closed on 11 December 2026. Applications were open from 3 December on the gsa.teletalk.com.bd portal, and each application could list up to five schools. Class 1 seats will be filled through the digital lottery at 3:00 pm on Tuesday, 15 December, while admission to Classes 2 to 9 will be through a written test, with admit cards available from 2:00 pm on 14 December.',
-      'The Directorate of Secondary and Higher Education (DSHE) changed the test schedule for government schools outside the capital in a letter dated 6 December. Under the new rule, government secondary schools outside Dhaka city must hold their Class 2 to 9 admission tests on one day between 17 and 26 December — but all government schools in the same district headquarters or the same upazila must test on the same day. Schools could previously pick different days to suit themselves; that option is now gone.',
-      'The 49 government schools in Dhaka city have been divided into three groups: Group A tests on Thursday, 17 December; Group B on Friday, 18 December; and Group C on Saturday, 19 December. Classes 2 to 5 will sit a 50-mark, one-hour test — Bangla 15, English 15 and Mathematics 20. Classes 6 to 9 will sit a 100-mark test — Bangla 30, English 30 and Mathematics 40. Each school will set its own question paper.',
-      'The practical effect of the new rule is that, with all government schools in one upazila testing on the same day, a child can sit the test at only one government school in that upazila — so school choices must be made carefully before the application deadline. Parents outside Dhaka have been asked to watch school notice boards and the local education office, as local admission committees will fix the exact date for each district headquarters and upazila.',
-    ],
-    sourceNameBn: 'প্রথম আলো',
-    sourceNameEn: 'Prothom Alo',
-    sourceUrl: 'https://en.prothomalo.com/youth/education/pfl5674wyn',
-    verifiedDate: '2026-12-15',
   },
   {
     slug: 'ntrca-teacher-circular-target-31-december-2026',
@@ -1130,7 +1104,17 @@ export const NEWS_ITEMS: NewsItem[] = [
       'The Bangladesh Water Development Board is recruiting 879 people at jobs.bwdb.gov.bd until 4:00 pm on 4 January 2027. Bangladesh Bank assistant director applications for 150 posts are open at erecruitment.bb.org.bd until 27 December. Chattogram Port applications for 393 posts closed on 8 December — any list showing 13 December is incorrect. Bangladesh Army soldier applications are open at sainik.teletalk.com.bd until 5:00 pm on 31 January 2027. The Department of Livestock Services outsourcing notice for 221 posts accepts postal applications until 23 December — these are temporary contract posts, not permanent. In every case, check the full circular on the organisation\u2019s official website before applying, and confirm your district is eligible for district-restricted posts.',
     ],
     sourceNameBn: 'অলজবস বাই টেলিটক', sourceNameEn: 'Alljobs by Teletalk',
-    sourceUrl: 'https://alljobs.teletalk.com.bd', verifiedDate: '2026-12-13',
+    sourceUrl: 'https://alljobs.teletalk.com.bd', verifiedDate: '2026-12-19',
+    additionalSources: [
+      { nameBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তর (অফিসিয়াল পোর্টাল)', nameEn: 'Directorate under the PMO (official portal)', url: 'https://ndr.teletalk.com.bd/' },
+      { nameBn: 'বেপজা (অফিসিয়াল পোর্টাল)', nameEn: 'BEPZA (official portal)', url: 'https://bepza.teletalk.com.bd/' },
+      { nameBn: 'সিভিল সার্জন কার্যালয়, সিলেট (অফিসিয়াল পোর্টাল)', nameEn: 'Civil Surgeon Office, Sylhet (official portal)', url: 'https://cssylhet.teletalk.com.bd/' },
+      { nameBn: 'পোস্টমাস্টার জেনারেল, কেন্দ্রীয় সার্কেল (অফিসিয়াল পোর্টাল)', nameEn: 'Postmaster General, Central Circle (official portal)', url: 'https://pmgcc.teletalk.com.bd/' },
+      { nameBn: 'স্বাস্থ্য প্রকৌশল অধিদপ্তর (অফিসিয়াল পোর্টাল)', nameEn: 'Health Engineering Department (official portal)', url: 'https://hed.teletalk.com.bd/' },
+      { nameBn: 'দুর্নীতি দমন কমিশন (অফিসিয়াল পোর্টাল)', nameEn: 'Anti-Corruption Commission (official portal)', url: 'https://acc.teletalk.com.bd/' },
+      { nameBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ড (অফিসিয়াল পোর্টাল)', nameEn: 'Bangladesh Water Development Board (official portal)', url: 'https://jobs.bwdb.gov.bd/' },
+      { nameBn: 'বাংলাদেশ ব্যাংক (অফিসিয়াল পোর্টাল)', nameEn: 'Bangladesh Bank (official portal)', url: 'https://erecruitment.bb.org.bd/' },
+    ],
   },
   {
     slug: 'epfl-excellence-fellowship-deadline-15-december-2026',
@@ -1634,7 +1618,11 @@ export const NEWS_ITEMS: NewsItem[] = [
     uncertaintyBn: 'কৃষি গুচ্ছের পোর্টালে শেষ দিনের নির্দিষ্ট শেষ সময় এই যাচাইয়ে দেখা যায়নি; আজকের মধ্যেই আবেদন ও ফি সম্পন্ন করুন এবং প্রতিটি পোর্টালের নোটিশ দেখে নিন।',
     uncertaintyEn: 'No exact closing hour for the agriculture cluster portal could be seen in this check; complete the form and fee today and read each portal’s notices.',
     sourceNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি পোর্টাল (অফিসিয়াল)', sourceNameEn: 'Jahangirnagar University Admission Portal (official)',
-    sourceUrl: 'https://admission.juniv.edu/', verifiedDate: '2026-12-15',
+    sourceUrl: 'https://admission.juniv.edu/', verifiedDate: '2026-12-19',
+    additionalSources: [
+      { nameBn: 'কৃষি গুচ্ছ ভর্তি পোর্টাল (অফিসিয়াল)', nameEn: 'Agriculture cluster admission portal (official)', url: 'https://acas.edu.bd/' },
+      { nameBn: 'জিএসটি গুচ্ছ ভর্তি পোর্টাল (অফিসিয়াল)', nameEn: 'GST cluster admission portal (official)', url: 'https://gstadmission.ac.bd/' },
+    ],
   },
   {
     slug: 'queens-university-belfast-qs-ranking-174-2026',
@@ -1733,22 +1721,6 @@ export const NEWS_ITEMS: NewsItem[] = [
     sourceUrl: 'https://students.bd/en/job/biwta-job-circular-2026-apply-online', verifiedDate: '2026-12-16',
   },
   {
-    slug: 'sadharan-bima-recruitment-199-posts-2026',
-    categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-09',
-    headlineBn: 'সাধারণ বীমা করপোরেশনে ১৯৯ পদে নিয়োগ: শেষ ৫ জানুয়ারি',
-    headlineEn: 'Sadharan Bima Corporation Recruitment for 199 Posts: Deadline 5 January',
-    seoTitleBn: 'সাধারণ বীমায় ১৯৯ পদে নিয়োগ: শেষ ৫ জানুয়ারি',
-    seoTitleEn: 'Sadharan Bima 199 Posts: Deadline 5 January',
-    summaryBn: 'সাধারণ বীমা করপোরেশনে অফিস সহায়ক কাম কম্পিউটার মুদ্রাক্ষরিক ১২২, ড্রাইভার ১২ ও এমএলএসএস ৬৫ — মোট ১৯৯ পদে আবেদন চলছে। শেষ তারিখ ৫ জানুয়ারি ২০২৭ বিকেল ৫টা, আবেদন sbc.teletalk.com.bd-এ।',
-    summaryEn: 'Applications are open for 199 posts at Sadharan Bima Corporation — 122 office assistant-cum-computer typists, 12 drivers and 65 MLSS. Apply at sbc.teletalk.com.bd by 5:00 pm on 5 January 2027.',
-    storyBn: ['সাধারণ বীমা করপোরেশন তিনটি ক্যাটাগরিতে মোট ১৯৯টি পদে নিয়োগ বিজ্ঞপ্তি দিয়েছে — অফিস সহায়ক কাম কম্পিউটার মুদ্রাক্ষরিক ১২২টি (গ্রেড-১৬), ড্রাইভার ১২টি (গ্রেড-১৬) এবং এমএলএসএস ৬৫টি (গ্রেড-২০)। অনলাইন আবেদন শুরু হয়েছে ১৫ ডিসেম্বর ২০২৬ সকাল ১০টায় এবং শেষ হবে ৫ জানুয়ারি ২০২৭ বিকেল ৫টায়, sbc.teletalk.com.bd পোর্টালে।', 'মুদ্রাক্ষরিক পদে এইচএসসি ও টাইপিং দক্ষতা, ড্রাইভার পদে অষ্টম শ্রেণি পাসসহ ড্রাইভিং লাইসেন্স ও অভিজ্ঞতা এবং এমএলএসএস পদে অষ্টম শ্রেণি পাস চাওয়া হয়েছে। আবেদন ফি ১১২ টাকা, অনগ্রসর শ্রেণির জন্য ৫৬ টাকা। আবেদনের আগে করপোরেশনের অফিসিয়াল ওয়েবসাইট sbc.gov.bd থেকে পূর্ণ বিজ্ঞপ্তি যাচাই করুন।'],
-    storyEn: ['Sadharan Bima Corporation has advertised 199 posts in three categories: 122 office assistant-cum-computer typists (Grade 16), 12 drivers (Grade 16) and 65 MLSS (Grade 20). Online applications opened at 10:00 am on 15 December 2026 and close at 5:00 pm on 5 January 2027 through sbc.teletalk.com.bd.', 'Typist posts require HSC with typing skills, driver posts require Class 8 with a driving licence and experience, and MLSS posts require Class 8. The fee is Tk 112, or Tk 56 for underprivileged candidates. Verify the full circular at sbc.gov.bd before applying.'],
-    uncertaintyBn: 'পদভেদে শর্তের চূড়ান্ত তথ্য অফিসিয়াল বিজ্ঞপ্তিতে দেখুন।',
-    uncertaintyEn: 'Final post-wise conditions are in the official circular.',
-    sourceNameBn: 'স্টুডেন্টস বিডি', sourceNameEn: 'Students BD',
-    sourceUrl: 'https://students.bd/en/job/sadharan-bima-corporation-job-circular-2026-apply-online-sbc-teletalk', verifiedDate: '2026-12-16',
-  },
-  {
     slug: '50th-bcs-final-result-2026',
     categoryBn: 'চাকরি', categoryEn: 'Jobs', date: '2026-12-15',
     headlineBn: '৫০তম বিসিএসের চূড়ান্ত ফল: ক্যাডার পদে সুপারিশ পেলেন ১,৪৩৪ জন',
@@ -1778,7 +1750,10 @@ export const NEWS_ITEMS: NewsItem[] = [
     uncertaintyBn: 'পরীক্ষার দিনের নির্দেশনা অফিসিয়াল পোর্টালের সর্বশেষ নোটিশ অনুযায়ী হবে; যাত্রার আগে আবার যাচাই করুন।',
     uncertaintyEn: 'Exam-day instructions follow the latest official portal notices; re-check before travelling.',
     sourceNameBn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি পোর্টাল (অফিসিয়াল)', sourceNameEn: 'Dhaka University Admission Portal (official)',
-    sourceUrl: 'https://duadmission.bd/', verifiedDate: '2026-12-16',
+    sourceUrl: 'https://duadmission.bd/', verifiedDate: '2026-12-19',
+    additionalSources: [
+      { nameBn: 'চিকিৎসা শিক্ষা অধিদপ্তর DGME (অফিসিয়াল পোর্টাল)', nameEn: 'Directorate General of Medical Education, DGME (official portal)', url: 'https://dgme.teletalk.com.bd/' },
+    ],
   },
   {
     slug: 'tampere-university-masters-applications-2027',
@@ -1954,7 +1929,13 @@ export const NEWS_ITEMS: NewsItem[] = [
     uncertaintyBn: 'GSB-র মোট পদসংখ্যা নিয়ে সূত্রে মতভেদ থাকায় সংখ্যা দেওয়া হয়নি; বাংলাদেশ ব্যাংকের পোর্টাল এই যাচাইয়ে সরাসরি খোলা যায়নি — অফিসিয়াল পোর্টালে মিলিয়ে নিন।',
     uncertaintyEn: 'GSB’s total post count differs between sources, so no count is given; the Bangladesh Bank portal could not be opened in this check — confirm on the official portal.',
     sourceNameBn: 'Alljobs টেলিটক (অফিসিয়াল)', sourceNameEn: 'Alljobs Teletalk (official)',
-    sourceUrl: 'https://alljobs.teletalk.com.bd', verifiedDate: '2026-12-17',
+    sourceUrl: 'https://alljobs.teletalk.com.bd', verifiedDate: '2026-12-19',
+    additionalSources: [
+      { nameBn: 'জুলাই গণঅভ্যুত্থান অধিদপ্তর (অফিসিয়াল পোর্টাল)', nameEn: 'July Uprising Directorate (official portal)', url: 'https://djmu.teletalk.com.bd/' },
+      { nameBn: 'ইস্টার্ন রিফাইনারি পিএলসি (অফিসিয়াল পোর্টাল)', nameEn: 'Eastern Refinery PLC (official portal)', url: 'https://erlb.teletalk.com.bd/' },
+      { nameBn: 'বাংলাদেশ ব্যাংক (অফিসিয়াল পোর্টাল)', nameEn: 'Bangladesh Bank (official portal)', url: 'https://erecruitment.bb.org.bd/' },
+      { nameBn: 'বাংলাদেশ ভূতাত্ত্বিক জরিপ অধিদপ্তর (অফিসিয়াল পোর্টাল)', nameEn: 'Geological Survey of Bangladesh (official portal)', url: 'https://gsb.teletalk.com.bd/' },
+    ],
   },
   {
     slug: 'sciences-po-emile-boutmy-scholarship-2027',

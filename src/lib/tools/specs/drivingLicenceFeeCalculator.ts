@@ -50,8 +50,8 @@ export const drivingLicenceFeeCalculatorSpec: GeneratedToolSpec = {
     'ড্রাইভিং লাইসেন্স ফি ক্যালকুলেটর', 'বিআরটিএ লাইসেন্স ফি', 'লার্নার লাইসেন্স ফি',
   ],
   sourceNote: {
-    bn: 'ফি: বিআরটিএর অফিসিয়াল পেজ অনুযায়ী (brta.gov.bd, হালনাগাদ ৩০ জুন ২০২৬; ১৮ ডিসেম্বর ২০২৬ যাচাই) — লার্নার ও নতুন লাইসেন্সের মোটে ৬০ টাকা ডাক খরচ ধরা আছে। নবায়নের মোটেও ৬০ টাকা ধরা; আবেদনের সময় BSP-তে দেখানো অঙ্কই চূড়ান্ত।',
-    en: 'Fees: official BRTA page (brta.gov.bd, updated 30 June 2026; checked 18 December 2026) — learner and new-licence totals include the ৳60 postal charge. Renewal totals also include ৳60; the amount shown on BSP when you apply is final.',
+    bn: 'ফি: বিআরটিএর অফিসিয়াল পেজ অনুযায়ী (brta.gov.bd, হালনাগাদ ৩০ জুন ২০২৬; ১৮ ডিসেম্বর ২০২৬ যাচাই) — লার্নার ও নতুন লাইসেন্সের মোটে ৬০ টাকা ডাক খরচ ধরা আছে। নবায়নের অঙ্ক প্রতিবেদিত মোট — সরকারি মূল ফি ও ডাক খরচ আলাদা করে নিশ্চিত তথ্য নেই, তাই আলাদা করে দেখানো হয়নি; আবেদনের সময় BSP-তে দেখানো অঙ্কই চূড়ান্ত।',
+    en: 'Fees: official BRTA page (brta.gov.bd, updated 30 June 2026; checked 18 December 2026) — learner and new-licence totals include the ৳60 postal charge. Renewal figures are reported totals — the government base fee and postal charge are not separately confirmed, so no split is shown; the amount shown on BSP when you apply is final.',
   },
   fields: [
     {

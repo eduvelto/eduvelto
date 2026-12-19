@@ -45,7 +45,7 @@ export default function AboutPage() {
   return (
     <PageShell titleBn="Eduvelto সম্পর্কে" titleEn="About Eduvelto">
       <p style={{ fontSize: 17, lineHeight: 1.7 }}>
-        <strong>Eduvelto</strong> — {t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}.
+        <strong>Eduvelto</strong> — {t({ bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান', en: 'Learn Without Limits, Grow Beyond Horizons' })}.
       </p>
       <p style={{ lineHeight: 1.7 }}>
         {t({

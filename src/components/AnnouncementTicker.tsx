@@ -188,8 +188,8 @@ export const ANNOUNCEMENT_TICKER_ITEMS: AnnouncementTickerItem[] = [
   {
     id: 'opportunities',
     kind: 'feature',
-    bn: 'যাচাইকৃত সুযোগ — চাকরি, স্কলারশিপ, ইন্টার্নশিপ',
-    en: 'Verified opportunities — jobs, scholarships, internships',
+    bn: 'সুযোগসমূহ — চাকরি, স্কলারশিপ, ইন্টার্নশিপ',
+    en: 'Opportunities — jobs, scholarships, internships',
     href: '/opportunities',
   },
   {

@@ -14,7 +14,7 @@ describe('retired slogan', () => {
     const offline = read('../../../public/offline.html');
     expect(offline).not.toContain('শেখো, এগিয়ে যাও, স্বপ্ন গড়ো');
     expect(offline).not.toContain('Learn, Grow, Achieve');
-    expect(offline).toContain('Smart Tools &amp; Learning Hub for Everyone');
+    expect(offline).toContain('Learn Without Limits, Grow Beyond Horizons');
   });
 
   it('README carries no browser-processing claim or stale public counts', () => {

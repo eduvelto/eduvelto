@@ -14,7 +14,7 @@ import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
   it('has 58 stories with unique slugs and resolves every route', () => {
-    expect(NEWS_ITEMS.length).toBe(92);
+    expect(NEWS_ITEMS.length).toBe(90); // 92 − 2 duplicates consolidated 19 Dec 2026
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(NEWS_ROUTES).toContain('/news');
@@ -132,6 +132,31 @@ describe('Eduvelto News data', () => {
     const entry = readFileSync(resolve(__dirname, '../../entry-server.tsx'), 'utf8');
     expect(entry).toContain("import('./pages/QuestionMakerLandingPage')");
     const prerender = readFileSync(resolve(__dirname, '../../../scripts/prerender.mjs'), 'utf8');
-    expect(prerender).toContain('admissions|question-maker');
+    expect(prerender).toContain("'/question-maker'");
+  });
+
+  // 19 Dec 2026 AdSense audit: composite/roundup items whose primary
+  // source is a portal homepage must also list the other official
+  // portals their facts come from, so no item rests on a bare homepage.
+  it('homepage-only composite items carry additional official sources', () => {
+    const homepageOnly = NEWS_ITEMS.filter((n) => {
+      const u = new URL(n.sourceUrl);
+      return u.pathname === '/' || u.pathname === '';
+    });
+    expect(homepageOnly.map((n) => n.slug).sort()).toEqual([
+      'bangladesh-admission-deadlines-15-december-2026',
+      'current-government-circulars-december-2026',
+      'government-circulars-mid-december-2026-roundup',
+      'medical-du-admission-tests-17-19-december-2026',
+    ]);
+    for (const n of homepageOnly) {
+      expect(n.additionalSources?.length ?? 0, n.slug).toBeGreaterThan(0);
+      for (const s of n.additionalSources ?? []) {
+        expect(s.url.startsWith('https://'), s.url).toBe(true);
+        expect(s.nameBn.length).toBeGreaterThan(0);
+        expect(s.nameEn.length).toBeGreaterThan(0);
+        expect(s.url).not.toBe(n.sourceUrl);
+      }
+    }
   });
 });

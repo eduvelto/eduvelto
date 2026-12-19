@@ -125,6 +125,14 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
 
   it('non-phased pages advertise bn/en only, x-default -> en', () => {
     expect([...langsForBarePath('/jobs/bcs')]).toEqual(['bn', 'en']);
+    // 19 Dec 2026: dictionary entries bn-only (en entry noindex);
+    // hub + tabs keep bn/en.
+    expect([...langsForBarePath('/dictionary/ability')]).toEqual(['bn']);
+    expect(hreflangUrlsForPage('/dictionary/ability', 'bn').xDefault).toBe(
+      'https://eduvelto.com/bn/dictionary/ability',
+    );
+    expect([...langsForBarePath('/dictionary')]).toEqual(['bn', 'en']);
+    expect([...langsForBarePath('/dictionary/translator')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/library')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/guides/bcs-bangla-preparation')]).toEqual(['bn', 'en']);
     // A non-top-20 tool is bn/en even though the tools hub is phased.

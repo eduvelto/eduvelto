@@ -27,7 +27,7 @@ export default function OfflinePage() {
           Eduvelto
         </p>
         <p style={{ margin: '0 0 24px', fontSize: 15, color: 'var(--muted)' }}>
-          {t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}
+          {t({ bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান', en: 'Learn Without Limits, Grow Beyond Horizons' })}
         </p>
         <h1 style={{ fontSize: 22, margin: '0 0 12px' }}>
           {t({ bn: 'আপনি অফলাইনে আছেন', en: "You're offline" })}

@@ -19,7 +19,7 @@ import {
   noteStyle, resultStyle, Tile, tileGridStyle,
 } from './toolShared';
 
-const EXAMPLE_EN = 'Eduvelto — Smart Tools & Learning Hub for Everyone\n\nWrite your notes, assignment or letter here. This tool turns plain text into a clean PDF. Bangla lines are drawn as pictures, so they look right but cannot be selected; English lines stay real text.';
+const EXAMPLE_EN = 'Eduvelto — Learn Without Limits, Grow Beyond Horizons\n\nWrite your notes, assignment or letter here. This tool turns plain text into a clean PDF. Bangla lines are drawn as pictures, so they look right but cannot be selected; English lines stay real text.';
 
 export function TextToPdfTool() {
   const { t, lang } = useLanguage();

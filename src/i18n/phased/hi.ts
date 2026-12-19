@@ -104,7 +104,7 @@ const table: Record<string, string> = {
     "Life Services": "जीवन सेवाएँ",
     "265 free tools": "२६५ मुफ़्त टूल्स",
     // Homepage / core pages
-    "Smart Tools & Learning Hub for Everyone": "सभी के लिए स्मार्ट टूल्स और लर्निंग हब",
+    "Learn Without Limits, Grow Beyond Horizons": "Learn Without Limits, Grow Beyond Horizons",
     "Eduvelto — one platform, endless possibilities!": "Eduvelto — एक मंच, अनंत संभावनाएँ!",
     "Make learning easy, preparation smart, success certain.": "सीखना आसान, तैयारी स्मार्ट, सफलता निश्चित बनाएँ।",
     "Free Online Tools": "मुफ़्त ऑनलाइन टूल्स",

@@ -529,8 +529,8 @@ export default function DictionaryHubPage() {
           <h2>{t({ bn: 'এই অভিধান সম্পর্কে', en: 'About this dictionary' })}</h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
             {t({
-              bn: `এখানে সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ। কিছু ভুক্তি যাচাইকৃত; বাকিগুলোর মানুষের যাচাই চলছে।`,
-              en: `The most common English words are here — each with its Bangla meaning, definition, example and pronunciation. Some entries are verified; the rest are being human-verified.`,
+              bn: `এখানে সবচেয়ে সাধারণ ইংরেজি শব্দ আছে — প্রতিটির বাংলা অর্থ, সংজ্ঞা, উদাহরণ ও উচ্চারণ।`,
+              en: `The most common English words are here — each with its Bangla meaning, definition, example and pronunciation.`,
             })}
           </p>
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>

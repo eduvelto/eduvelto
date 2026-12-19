@@ -113,7 +113,7 @@ export const ORGANIZATION_JSON_LD = {
   alternateName: 'এডুভেল্টো',
   url: SITE_URL,
   logo: LOGO_URL,
-  slogan: 'Smart Tools & Learning Hub for Everyone',
+  slogan: 'Learn Without Limits, Grow Beyond Horizons',
   description:
     'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
@@ -401,13 +401,13 @@ type RouteSeoEntry = {
 
 const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/': {
-    title: 'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব',
+    title: 'Eduvelto — সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান',
     description:
-      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। PDF ও ছবির টুল, ডিকশনারি, BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি এক জায়গায়।',
+      'Eduvelto — সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান। PDF ও ছবির টুল, ডিকশনারি, BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি এক জায়গায়।',
     crumb: 'হোম',
-    titleEn: 'Eduvelto — Smart Tools & Learning Hub for Everyone',
+    titleEn: 'Eduvelto — Learn Without Limits, Grow Beyond Horizons',
     descriptionEn:
-      'Eduvelto — Smart Tools & Learning Hub for Everyone. Free PDF and image tools, dictionary, and BCS, Bank, NTRCA and admission preparation.',
+      'Eduvelto — Learn Without Limits, Grow Beyond Horizons. Free PDF and image tools, dictionary, and BCS, Bank, NTRCA and admission preparation.',
     crumbEn: 'Home',
   },
   '/why-eduvelto': {
@@ -4582,12 +4582,18 @@ export function isNoindexThinClusterPath(path: string): boolean {
   );
 }
 
-function isNoindexDictionaryWord(path: string): boolean {
+function isNoindexDictionaryWord(path: string, lang: SupportedLang): boolean {
   const m = path.match(/^\/dictionary\/([^/]+)$/);
   if (!m) return false;
   const slug = m[1].toLowerCase();
   const isRealWord = COMPLETE_DICTIONARY_WORDS.has(slug) || THIN_DICTIONARY_WORDS.has(slug);
-  return isRealWord && !INDEXABLE_DICTIONARY_WORDS.has(slug);
+  if (!isRealWord) return false;
+  // Owner decision 19 Dec 2026: every English dictionary ENTRY is
+  // noindex, follow (bn/en near-identical twin); canonical en->bn
+  // rejected. The en hub/tab pages are not word entries and keep
+  // their own indexability. Mirrors functions/[[path]].js.
+  if (lang === 'en') return true;
+  return !INDEXABLE_DICTIONARY_WORDS.has(slug);
 }
 
 /** Explicit breadcrumb trails for routes whose URL segments are
@@ -4985,20 +4991,20 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // Dynamic from the static answer list — a new verified answer gets
     // SEO automatically, no entry per answer. An unknown slug resolves
     // to null (not a page — it must never look indexable).
-    if (path === '/verified-answers') {
+    if (path === '/answers') {
       entry = {
-        title: 'যাচাইকৃত উত্তর — অফিসিয়াল উৎসসহ সঠিক উত্তর | Eduvelto',
+        title: 'প্রশ্নোত্তর — অফিসিয়াল উৎসসহ উত্তর | Eduvelto',
         description:
-          'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর যাচাইকৃত উত্তর। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক ও যাচাইয়ের তারিখ। Eduvelto।',
-        crumb: 'যাচাইকৃত উত্তর',
-        titleEn: 'Verified Answers — Correct Answers with Official Sources | Eduvelto',
+          'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর উত্তর এক জায়গায়। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক। Eduvelto।',
+        crumb: 'প্রশ্নোত্তর',
+        titleEn: 'Question Answers — Answers with Official Sources | Eduvelto',
         descriptionEn:
-          'Verified answers to the questions that are hard to find answers for. Every answer carries its official source link and verification date. Eduvelto.',
-        crumbEn: 'Verified Answers',
+          'Answers to the questions that are hard to find answers for. Every answer carries its official source link. Eduvelto.',
+        crumbEn: 'Question Answers',
       };
-      crumbs = lang === 'bn' ? ['যাচাইকৃত উত্তর'] : ['Verified Answers'];
+      crumbs = lang === 'bn' ? ['প্রশ্নোত্তর'] : ['Question Answers'];
     } else {
-      const vaMatch = path.match(/^\/verified-answers\/([^/]+)$/);
+      const vaMatch = path.match(/^\/answers\/([^/]+)$/);
       if (vaMatch) {
         // Slim lookup (6 Dec 2026, performance split): seo.ts needs
         // only the question, first answer paragraph, source and date —
@@ -5007,16 +5013,16 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         if (ans) {
           entry = {
             title: `${ans.questionBn} | Eduvelto`,
-            description: `${ans.answerBn[0]} উৎস: ${ans.sourceNameBn}। যাচাই: ${ans.verifiedDate}।`,
+            description: `${ans.answerBn[0]} উৎস: ${ans.sourceNameBn}।`,
             crumb: ans.questionBn,
             titleEn: `${ans.questionEn} | Eduvelto`,
-            descriptionEn: `${ans.answerEn[0]} Source: ${ans.sourceNameEn}. Verified: ${ans.verifiedDate}.`,
+            descriptionEn: `${ans.answerEn[0]} Source: ${ans.sourceNameEn}.`,
             crumbEn: ans.questionEn,
           };
           crumbs =
             lang === 'bn'
-              ? ['যাচাইকৃত উত্তর', ans.categoryBn]
-              : ['Verified Answers', ans.categoryEn];
+              ? ['প্রশ্নোত্তর', ans.categoryBn]
+              : ['Question Answers', ans.categoryEn];
         }
       }
     }
@@ -5785,7 +5791,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     }
     }
   }
-  const vaSlugMatch = path.match(/^\/verified-answers\/([^/]+)$/);
+  const vaSlugMatch = path.match(/^\/answers\/([^/]+)$/);
   if (vaSlugMatch) {
     // FAQPage (12 Dec 2026, owner SEO order): the page's own real
     // question + answer text (slim first paragraphs, exactly as
@@ -6677,7 +6683,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     thinPractice ||
     !isIndexableLocale(path, lang)
       ? { robots: 'noindex, nofollow' as const }
-      : isNoindexDictionaryWord(path)
+      : isNoindexDictionaryWord(path, lang)
         ? { robots: 'noindex, follow' as const }
         : {}),
     jsonLd,

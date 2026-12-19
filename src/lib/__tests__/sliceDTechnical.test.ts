@@ -242,16 +242,21 @@ describe('hreflang on noindex pages', () => {
     });
   });
 
-  it('dictionary: thin word has no hreflang, complete word keeps bn/en/x-default', () => {
+  it('dictionary: en entry always noindex (19 Dec owner decision), bn core bn-only hreflang', () => {
     const shell = '<html lang="bn"><head><!--DICT_HEAD--></head><body><!--DICT_BODY--></body></html>';
     const thin = buildDictionaryWordPage(shell, 'en', 'xyz', ['xyz', '', 'def', 'অর্থ', '', '', 1]);
     expect(thin).toContain('name="robots" content="noindex, follow"');
     expect(thin).toContain('rel="canonical" href="https://eduvelto.com/en/dictionary/xyz"');
     expect(thin).not.toContain('hreflang=');
     const full = buildDictionaryWordPage(shell, 'en', 'time', ['time', 'noun', 'def', 'সময়', '', '', 0]);
-    expect(full).toContain('hreflang="bn"');
-    expect(full).toContain('hreflang="x-default"');
-    expect(full).not.toContain('name="robots"');
+    expect(full).toContain('name="robots" content="noindex, follow"');
+    expect(full).toContain('rel="canonical" href="https://eduvelto.com/en/dictionary/time"');
+    expect(full).not.toContain('hreflang=');
+    const bnCore = buildDictionaryWordPage(shell, 'bn', 'time', ['time', 'noun', 'def', 'সময়', '', '', 0]);
+    expect(bnCore).not.toContain('name="robots"');
+    expect(bnCore).toContain('hreflang="bn" href="https://eduvelto.com/bn/dictionary/time"');
+    expect(bnCore).toContain('hreflang="x-default" href="https://eduvelto.com/bn/dictionary/time"');
+    expect(bnCore).not.toContain('hreflang="en"');
   });
 
   it('dictionary: static body carries related-word links, thin words skipped (19 Dec)', () => {

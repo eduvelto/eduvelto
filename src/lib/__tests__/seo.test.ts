@@ -691,14 +691,14 @@ describe('resolveRouteSeo — public routes', () => {
     // Owner headline (30 Nov 2026) prepended; "প্রাথমিক শিক্ষক"
     // and "ডিজিটাল লাইব্রেরি" dropped to stay within 160 chars
     // (157 chars).
-    expect(seo!.title).toBe('Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব');
+    expect(seo!.title).toBe('Eduvelto — সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান');
     // SEO Phase 4 (13 Dec 2026): dictionary + free tools named in
     // the description (top-traffic sections were missing); owner
     // headline kept; 156 chars. Phase 3.2 (18 Dec 2026): the
     // generic "free online tools" became the concrete top-intent
     // "PDF ও ছবির টুল" (122 chars); title/tagline unchanged.
     expect(seo!.description).toBe(
-      'Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব। PDF ও ছবির টুল, ডিকশনারি, BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি এক জায়গায়।',
+      'Eduvelto — সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান। PDF ও ছবির টুল, ডিকশনারি, BCS, ব্যাংক, NTRCA ও ভর্তি প্রস্তুতি এক জায়গায়।',
     );
     expect(seo!.title).not.toContain('সেরা');
     expect(seo!.description).not.toContain('সেরা');
@@ -1113,7 +1113,7 @@ describe('resolveRouteSeo — public routes', () => {
     expect(article.image).toEqual(['https://eduvelto.com/og-image.jpg']);
     expect(article.datePublished).toBe('2026-12-02');
     expect(String(article.citation)).toMatch(/^https:\/\//);
-    const va = resolveRouteSeo('/verified-answers/bcs-preliminary-pattern')!;
+    const va = resolveRouteSeo('/answers/bcs-preliminary-pattern')!;
     const faq = (va.jsonLd as Array<Record<string, any>>).find((o) => o['@type'] === 'FAQPage')!;
     expect(faq).toBeTruthy();
     expect(faq.mainEntity).toHaveLength(1);
@@ -1134,6 +1134,14 @@ describe('resolveRouteSeo — public routes', () => {
     expect(resolveRouteSeo('/dictionary/the')!.canonical).toContain('/dictionary/the');
     expect(resolveRouteSeo('/dictionary/smartphone')!.robots).toBe('noindex, follow');
     expect(resolveRouteSeo('/dictionary/ability')!.robots).toBeUndefined();
+    // Owner decision 19 Dec 2026: EVERY en dictionary entry noindex,
+    // follow (core included); en hub stays indexable.
+    expect(resolveRouteSeo('/en/dictionary/ability', 'en')!.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/en/dictionary/ability', 'en')!.canonical).toBe(
+      'https://eduvelto.com/en/dictionary/ability',
+    );
+    expect(resolveRouteSeo('/en/dictionary/the', 'en')!.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/en/dictionary', 'en')!.robots).toBeUndefined();
     expect(typesOf('/dictionary/ability')).toContain('DefinedTerm');
     expect(typesOf('/dictionary/abandonment-xyz')).not.toContain('DefinedTerm');
   });
@@ -1308,7 +1316,7 @@ describe('resolveRouteSeo — public routes', () => {
     expect((org['areaServed'] as Record<string, unknown>)['name']).toBe('Bangladesh');
     // Brand tagline (owner brief, 17 Dec 2026) replaces the retired
     // "Learn • Grow • Achieve" slogan in the Organization JSON-LD.
-    expect(org['slogan']).toBe('Smart Tools & Learning Hub for Everyone');
+    expect(org['slogan']).toBe('Learn Without Limits, Grow Beyond Horizons');
     const flat = JSON.stringify(ORGANIZATION_JSON_LD);
     expect(flat).not.toContain('2005');
     expect(flat).not.toContain('birthDate');
@@ -2408,7 +2416,7 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 
   it('resolveFallbackSeo returns the English home title with noindex', () => {
     const fb = resolveFallbackSeo('/jobs/primary', 'en')!;
-    expect(fb.title).toBe("Eduvelto — Smart Tools & Learning Hub for Everyone");
+    expect(fb.title).toBe("Eduvelto — Learn Without Limits, Grow Beyond Horizons");
     expect(fb.title).not.toMatch(BN);
     expect(fb.canonical).toBeUndefined();
     expect(fb.robots).toBe('noindex, nofollow');
@@ -2435,11 +2443,11 @@ describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
 
   it('home titles match the approved tagline (18 Dec 2026)', () => {
     const en = resolveRouteSeo('/', 'en')!;
-    expect(en.title).toBe("Eduvelto — Smart Tools & Learning Hub for Everyone");
+    expect(en.title).toBe("Eduvelto — Learn Without Limits, Grow Beyond Horizons");
     expect(en.title).not.toMatch(/best/i);
     expect(en.description).not.toMatch(/best/i);
     const bn = resolveRouteSeo('/')!;
-    expect(bn.title).toBe('Eduvelto — সবার জন্য স্মার্ট টুলস ও শেখার হাব');
+    expect(bn.title).toBe('Eduvelto — সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান');
   });
 
   it('/why-eduvelto English title drops "Best" — its Bangla counterpart has no superlative', () => {
@@ -3101,14 +3109,11 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     }
   });
 
-  it('a non-thin word page stays indexable', () => {
-    // 'be' has IPA + synonyms + CEFR + Bangla example + word family
-    // (4–5 fields) — it is not thin.
-    for (const path of ['/bn/dictionary/be', '/en/dictionary/be']) {
-      const seo = resolveRouteSeo(path);
-      expect(seo, `no SEO for ${path}`).not.toBeNull();
-      expect(seo!.robots, path).toBeUndefined();
-    }
+  it('a core word page stays indexable in bn; en entry noindex (19 Dec 2026)', () => {
+    // 'be' is core. Owner decision 19 Dec 2026: every English
+    // dictionary entry is noindex, follow; bn core stays indexable.
+    expect(resolveRouteSeo('/bn/dictionary/be')!.robots).toBeUndefined();
+    expect(resolveRouteSeo('/en/dictionary/be')!.robots).toBe('noindex, follow');
   });
 
   it('non-core word pages leave the sitemap, core stay (owner cut 19 Dec 2026)', () => {
@@ -3119,6 +3124,11 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/abandon</loc>');
     expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/aah</loc>');
     expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/be</loc>');
+    // 19 Dec 2026: no en dictionary entry URL anywhere in the sitemap
+    // (neither loc nor hreflang alternate); hub en alternate stays.
+    expect(xml).not.toContain('https://eduvelto.com/en/dictionary/be');
+    expect(xml).not.toContain('https://eduvelto.com/en/dictionary/ability');
+    expect(xml).toContain('hreflang="en" href="https://eduvelto.com/en/dictionary"');
   });
 
   it('the generated thin set matches a fresh recomputation from the data (drift guard)', () => {

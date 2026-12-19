@@ -38,7 +38,6 @@ import { langUrl } from '../../lib/langRouting';
 import { dictionaryPosLabel } from '../../lib/dictionaryPaths';
 import { dictionaryWordBySlug, dictionaryWordPath } from '../../lib/dictionary';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
-import { verificationRecordFor } from '../../lib/dictionaryWorld';
 import { synonymRecordFor } from '../../lib/dictionarySynonyms';
 import { cefrRecordFor } from '../../lib/dictionaryCefr';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
@@ -53,7 +52,7 @@ import {
   saveVocabWord,
   toggleVocabLearned,
 } from '../../lib/dictionaryVocab';
-import { CefrBadge, UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
+import { CefrBadge } from './VerificationBadge';
 import { speakGeneratedAudio } from './EntryCard';
 
 export type WordTabId = 'dictionary' | 'examples' | 'synonyms' | 'antonyms' | 'related';
@@ -108,7 +107,6 @@ export function DictionaryWordCard({
   // Missing==4 pilot (14 Dec 2026): AI-generated collocations,
   // labelled human-verification-pending, never counted as verified.
   const collocationRecord = collocationRecordFor(entry.headword);
-  const vRecord = verificationRecordFor(entry.headword);
   const examples = entry.meanings.flatMap((m) => m.examples ?? []);
 
   function refresh(): void {
@@ -164,7 +162,6 @@ export function DictionaryWordCard({
     <article className="ev-dict-card" aria-label={entry.headword}>
       <p className="ev-dict-word-head">
         <strong>{entry.headword}</strong>
-        <VerificationBadge status={entry.verification} />
         {cefrRecord ? <CefrBadge level={cefrRecord.level} /> : null}
       </p>
       <p className="ev-dict-word-meta">
@@ -259,8 +256,8 @@ export function DictionaryWordCard({
                       {bnExample.bn}{' '}
                       <span className="ev-dict-ai-label">
                         {t({
-                          bn: 'অনুবাদ — মানুষের যাচাই চলছে',
-                          en: 'Translation — human verification in progress',
+                          bn: 'অনুবাদ',
+                          en: 'Translation',
                         })}
                       </span>
                     </p>
@@ -269,14 +266,6 @@ export function DictionaryWordCard({
               ))}
             </section>
           ))}
-          {entry.verification === 'unreviewed' ? <UnreviewedCaveat /> : null}
-          {entry.verification === 'verified' && vRecord ? (
-            <p className="ev-dict-note">
-              {lang === 'bn'
-                ? `যাচাই: ${vRecord.checkedAt} · ${vRecord.source}`
-                : `Checked ${vRecord.checkedAt} · ${vRecord.source}`}
-            </p>
-          ) : null}
           {cefrRecord?.status === 'oxford-precedence' ? (
             <p className="ev-dict-note">
               {t({
@@ -298,7 +287,7 @@ export function DictionaryWordCard({
               <p className="ev-dict-note">
                 {bnExample
                   ? t({
-                      bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। নিচে তার বাংলা অনুবাদ দেওয়া আছে — অনুবাদের মানুষের যাচাই চলছে।`,
+                      bn: `এই শব্দের ${examples.length}টি উদাহরণ আছে। নিচে তার বাংলা অনুবাদ দেওয়া আছে।`,
                       en: `This word has ${examples.length} example${examples.length === 1 ? '' : 's'}. Its Bangla translation below is being human-verified.`,
                     })
                   : t({
@@ -316,8 +305,8 @@ export function DictionaryWordCard({
                       {bnExample.bn}{' '}
                       <span className="ev-dict-ai-label">
                         {t({
-                          bn: 'অনুবাদ — মানুষের যাচাই চলছে',
-                          en: 'Translation — human verification in progress',
+                          bn: 'অনুবাদ',
+                          en: 'Translation',
                         })}
                       </span>
                     </p>
@@ -356,8 +345,8 @@ export function DictionaryWordCard({
           {record?.status === 'ai-generated' ? (
             <p className="ev-dict-note">
               {t({
-                bn: 'সমার্থক শব্দ — মানুষের যাচাই চলছে',
-                en: 'Synonyms — human verification pending',
+                bn: 'সমার্থক শব্দ',
+                en: 'Synonyms',
               })}
             </p>
           ) : null}
@@ -426,8 +415,8 @@ export function DictionaryWordCard({
               <p className="ev-dict-note" style={{ marginBottom: 8 }}>
                 <strong>{t({ bn: 'শব্দ-জোট (collocation): ', en: 'Collocations: ' })}</strong>
                 {t({
-                  bn: 'শব্দ-জোট — মানুষের যাচাই চলছে',
-                  en: 'Collocations — human verification pending',
+                  bn: 'শব্দ-জোট',
+                  en: 'Collocations',
                 })}
               </p>
               <div className="ev-dict-related">

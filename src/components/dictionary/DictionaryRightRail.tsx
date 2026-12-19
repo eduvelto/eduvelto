@@ -116,8 +116,8 @@ function WordOfTheDayCard() {
       </p>
       <p className="ev-dict-note">
         {t({
-          bn: 'যাচাইকৃত শব্দ থেকে তারিখ অনুযায়ী বাছাই — সবাই একই দিনে একই শব্দ দেখেন।',
-          en: 'Picked by date from verified words only — everyone sees the same word on the same day.',
+          bn: 'তারিখ অনুযায়ী বাছাই — সবাই একই দিনে একই শব্দ দেখেন।',
+          en: 'Picked by date — everyone sees the same word on the same day.',
         })}
       </p>
     </div>
@@ -191,8 +191,8 @@ function VerifiedWordsCard() {
     <div>
       <p className="ev-dict-note" style={{ marginTop: 0 }}>
         {t({
-          bn: 'যাচাইকৃত শব্দ থেকে আজকের কয়েকটি — প্রতিদিন বদলায়।',
-          en: 'A few verified words for today — changes daily.',
+          bn: 'আজকের কয়েকটি শব্দ — প্রতিদিন বদলায়।',
+          en: 'A few words for today — changes daily.',
         })}
       </p>
       <div className="ev-dict-related">
@@ -228,7 +228,7 @@ export function DictionaryRightRail() {
         <RecentlyViewedCard />
       </RailCard>
 
-      <RailCard title={t({ bn: 'যাচাইকৃত শব্দ ঘুরে দেখুন', en: 'Explore Verified Words' })}>
+      <RailCard title={t({ bn: 'শব্দ ঘুরে দেখুন', en: 'Explore Words' })}>
         <VerifiedWordsCard />
       </RailCard>
 

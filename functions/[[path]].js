@@ -189,7 +189,7 @@ const STORE_SLUGS = new Set([
   'prime-ministers-office-directorate-recruitment-note', 'bepza-recruitment-note', 'postal-department-central-circle-recruitment-note',
   'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note', 'bbs-recruitment-note', 'bwdb-work-assistant-note',
 ]);
-// verified-answers/<slug> pages (App.tsx VerifiedAnswerPage routes,
+// answers/<slug> pages (renamed from verified-answers 19 Dec 2026) (App.tsx VerifiedAnswerPage routes,
 // Day 4 + Batch 01 expansion, 1 Dec 2026). MUST match
 // src/lib/verifiedAnswers.ts slugs — the parity test in
 // verifiedAnswers.test.ts asserts this.
@@ -314,7 +314,6 @@ const NEWS_SLUGS = new Set([
   'commonwealth-shared-scholarships-deadline-8-december', 'ssc-2027-routine-14-march',
   'du-science-unit-test-12-december-2026',
   'gst-cluster-application-dates-changed-2026',
-  'government-school-admission-applications-close-lottery-2027',
   'ntrca-teacher-circular-target-31-december-2026',
   'primary-teacher-vacancies-promotions-2026',
   'biam-foundation-teacher-recruitment-2026',
@@ -361,7 +360,6 @@ const NEWS_SLUGS = new Set([
   'chinese-government-scholarship-2027-bangladesh',
   'global-ugrad-exchange-2027-bangladesh',
   'biwta-recruitment-138-posts-2026',
-  'sadharan-bima-recruitment-199-posts-2026',
   '50th-bcs-final-result-2026',
   'medical-du-admission-tests-17-19-december-2026',
   'tampere-university-masters-applications-2027',
@@ -769,7 +767,7 @@ function isKnownLangPrefixed(rest) {
     case 'store':
       // Hub (1) + one landing page per known product slug (2).
       return rest.length === 1 || (rest.length === 2 && STORE_SLUGS.has(b));
-    case 'verified-answers':
+    case 'answers':
       // Day 4 (1 Dec 2026): hub (1) + one page per known slug (2).
       // Unknown slugs render the not-found card, so they must 404.
       return rest.length === 1 || (rest.length === 2 && VERIFIED_ANSWERS_SLUGS.has(b));
@@ -901,7 +899,7 @@ const DICT_ORG_JSON_LD = {
   '@context': 'https://schema.org', '@type': 'Organization',
   '@id': 'https://eduvelto.com#organization', name: 'Eduvelto',
   alternateName: 'এডুভেল্টো', url: 'https://eduvelto.com',
-  logo: 'https://eduvelto.com/logo.png', slogan: 'Smart Tools & Learning Hub for Everyone',
+  logo: 'https://eduvelto.com/logo.png', slogan: 'Learn Without Limits, Grow Beyond Horizons',
   description: 'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
   foundingLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'BD', addressLocality: "Cox's Bazar" } },
@@ -954,6 +952,11 @@ const DICT_POS_LABELS = {
 export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) {
   const [word, pos, def, bn, example, ipa, thinFlag, enrichment] = entry;
   const thin = thinFlag === 1;
+  // Owner decision 19 Dec 2026: EVERY English dictionary entry is
+  // noindex, follow (near-identical bn/en twin = Low Value risk);
+  // canonical en->bn was explicitly rejected. Pages stay live for
+  // users with their own self-canonical; the bn core stays indexable.
+  const noindex = thin || lang === 'en';
   const bnSense = (bn.split(/[;,]/)[0] || '').trim().replace(/[।.]+$/, '').trim() || null;
   const canonical = `https://eduvelto.com/${lang}/dictionary/${slug}`;
   let title;
@@ -1009,16 +1012,17 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
   const head = [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
-    thin ? '<meta name="robots" content="noindex, follow" />' : '',
+    noindex ? '<meta name="robots" content="noindex, follow" />' : '',
     `<link rel="canonical" href="${canonical}" />`,
-    // Slice D (18 Dec 2026): a noindexed (thin) word page carries no
-    // hreflang — the indexable twin does not list it back.
-    ...(thin
+    // Slice D (18 Dec 2026): a noindexed word page carries no
+    // hreflang. Since the 19 Dec 2026 en-entry noindex decision the
+    // indexable bn core advertises ONLY itself (bn + x-default -> bn):
+    // listing the noindexed en twin would be a conflicting signal.
+    ...(noindex
       ? []
       : [
           `<link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
-          `<link rel="alternate" hreflang="en" href="https://eduvelto.com/en/dictionary/${slug}" />`,
-          `<link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/dictionary/${slug}" />`,
+          `<link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/${slug}" />`,
         ]),
     '<meta property="og:type" content="website" />',
     '<meta property="og:site_name" content="Eduvelto" />',
@@ -1581,6 +1585,27 @@ async function handleRequest(context) {
   // still gets a SINGLE 301 straight to its final target.
   const cleanPath =
     path === '/' ? '/' : path.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+  // Owner decisions 19 Dec 2026: pattern 301s (single hop, keyed off
+  // cleanPath so trailing-slash/double-slash variants land directly).
+  // (a) Verified Answers hub renamed to Question Answers (/answers);
+  // (b) duplicate news pairs consolidated to one canonical story.
+  const vaOld = cleanPath.match(/^(?:\/(bn|en))?\/verified-answers(\/[^/]+)?$/);
+  if (vaOld) {
+    const lang = vaOld[1] ?? defaultLang;
+    return Response.redirect(new URL(`/${lang}/answers${vaOld[2] ?? ''}${url.search}`, url), 301);
+  }
+  const NEWS_DUP_REDIRECTS = {
+    'government-school-admission-applications-close-lottery-2027': 'government-school-admission-2027',
+    'sadharan-bima-recruitment-199-posts-2026': 'sadharan-bima-corporation-recruitment-2026',
+  };
+  const newsDup = cleanPath.match(/^(?:\/(bn|en))?\/news\/([^/]+)$/);
+  if (newsDup && NEWS_DUP_REDIRECTS[newsDup[2]]) {
+    const lang = newsDup[1] ?? defaultLang;
+    return Response.redirect(
+      new URL(`/${lang}/news/${NEWS_DUP_REDIRECTS[newsDup[2]]}${url.search}`, url),
+      301,
+    );
+  }
   // F6 (8 Dec 2026): trailing-slash duplicates — /bn/tools/weather and
   // /bn/tools/weather/ both serve 200 today. Extensionless URLs with a
   // trailing slash (except root) 301 to the clean path, query preserved.
@@ -1645,7 +1670,7 @@ async function handleRequest(context) {
   // Academy routes — level-1/2, grammar, certificate, speak hub, level
   // exams/lessons — are TOOL_REDIRECTS, which run before this block;
   // only the live Speak shapes redirect bare here), smartboard max 2,
-  // verified-answers hub + known slugs only, guides/<slug> only for
+  // answers hub + known slugs only, guides/<slug> only for
   // slugs in GUIDE_SLUGS.
   const BARE_LANG_REDIRECTS = new Set([
     'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
@@ -1677,7 +1702,7 @@ async function handleRequest(context) {
     admission: '/admissions',
     privacy: '/privacy-policy',
   };
-  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'verified-answers', 'news', 'sports', 'games', 'services', 'store', 'convert']);
+  const BARE_PREFIX_REDIRECTS = new Set(['dictionary', 'english-course', 'smartboard', 'answers', 'news', 'sports', 'games', 'services', 'store', 'convert']);
   const bareSegs = cleanPath.split('/').filter(Boolean);
   if (bareSegs.length > 0 && !SUPPORTED_LANGS.has(bareSegs[0])) {
     const [bareFirst, bareSecond] = bareSegs;
@@ -1703,7 +1728,7 @@ async function handleRequest(context) {
             (['unit', 'lesson', 'guidebook', 'exam'].includes(bareSegs[2]) ||
               (bareSegs[2] === 'games' && SPEAK_GAME_SLUGS.has(bareSegs[3]))));
         if (englishOk) bareTarget = `/${defaultLang}${cleanPath}`;
-      } else if (bareFirst === 'verified-answers') {
+      } else if (bareFirst === 'answers') {
         // Day 4 (1 Dec 2026): hub + known answer slugs only.
         if (bareSegs.length === 1 || (bareSegs.length === 2 && VERIFIED_ANSWERS_SLUGS.has(bareSecond))) {
           bareTarget = `/${defaultLang}${cleanPath}`;
@@ -1855,10 +1880,13 @@ async function handleRequest(context) {
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=(), serial=()',
           'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
-          // Non-core word: noindex, follow header too, matching its
-          // robots meta (entry[6] is the noindex flag — owner cut
-          // 19 Dec 2026; page stays live, self-canonical).
-          ...(entry[6] === 1 ? { 'X-Robots-Tag': 'noindex, follow' } : {}),
+          // Noindex, follow header too, matching the robots meta:
+          // non-core words (entry[6] flag, owner cut 19 Dec 2026)
+          // and EVERY English entry (owner decision 19 Dec 2026).
+          // Pages stay live with their own self-canonical.
+          ...(entry[6] === 1 || dictMatch[1] === 'en'
+            ? { 'X-Robots-Tag': 'noindex, follow' }
+            : {}),
         },
       });
     } catch {

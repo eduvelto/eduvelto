@@ -36,7 +36,7 @@ const LIMITS: readonly { id: string; bn: string; en: string; limit: number | nul
   { id: 'meta', bn: 'মেটা বিবরণ (~১৫৫)', en: 'Meta description (~155)', limit: 155 },
 ];
 
-const EXAMPLE = 'আমি বাংলা ভালোবাসি। Eduvelto is a free learning platform for Bangladesh — Smart Tools & Learning Hub for Everyone.';
+const EXAMPLE = 'আমি বাংলা ভালোবাসি। Eduvelto is a free learning platform for Bangladesh — Learn Without Limits, Grow Beyond Horizons.';
 
 export function CharacterCounterTool() {
   const { t, lang } = useLanguage();

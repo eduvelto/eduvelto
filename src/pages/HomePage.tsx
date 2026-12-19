@@ -419,21 +419,21 @@ const PILLARS = [
     statEn: `Free Watermarked · ৳${QPG_CLEAN_PRICE_BDT} Clean`,
   },
   {
-    id: 'verified-answers',
-    to: '/verified-answers',
+    id: 'answers',
+    to: '/answers',
     tint: 'ev-rd-hub-blue',
     icon: <CheckIcon />,
-    titleBn: 'যাচাইকৃত উত্তর',
-    titleEn: 'Verified Answers',
-    descBn: 'কঠিন প্রশ্নের যাচাইকৃত উত্তর — অফিসিয়াল উৎসসহ।',
-    descEn: 'Verified answers to hard questions — with official sources.',
+    titleBn: 'প্রশ্নোত্তর',
+    titleEn: 'Question Answers',
+    descBn: 'কঠিন প্রশ্নের উত্তর — অফিসিয়াল উৎসসহ।',
+    descEn: 'Answers to hard questions — with official sources.',
     statBn: `অফিসিয়াল উৎস · যাচাইয়ের তারিখসহ`,
     statEn: `Official sources · with verification dates`,
   },
 ];
 
 // Global pillars (owner brief, 17 Dec 2026): the brand tagline
-// "Smart Tools & Learning Hub for Everyone" stands on three
+// "Learn Without Limits, Grow Beyond Horizons" stands on three
 // pillars — Utility Tools, Study & Focus Hub, Brain Games. This
 // compact trio sits below the Explore row and points at the live
 // destinations (/tools hub, the Focus Workspace tool, /games hub).
@@ -1261,7 +1261,7 @@ export default function HomePage() {
             {/* Brand tagline (owner brief, 17 Dec 2026) as the hero
                 subheading, under the owner's headline. */}
             <span className="ev-hero3-tagline">
-              {t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}
+              {t({ bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান', en: 'Learn Without Limits, Grow Beyond Horizons' })}
             </span>
             {/* Direct answer (12 Dec 2026): one factual sentence
                 saying what Eduvelto is — the hero previously never

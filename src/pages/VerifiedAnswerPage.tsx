@@ -22,11 +22,11 @@ export default function VerifiedAnswerPage({ slug }: { slug: string }) {
     return (
       <PageShell titleBn="পাতা পাওয়া যায়নি" titleEn="Page not found">
         <EmptyState
-          bn="এই ঠিকানায় কোনো যাচাইকৃত উত্তর নেই।"
-          en="There is no verified answer at this address."
+          bn="এই ঠিকানায় কোনো উত্তর নেই।"
+          en="There is no answer at this address."
         />
         <LinkButton to={VERIFIED_ANSWERS_HUB_PATH} variant="primary">
-          {lang === 'bn' ? 'সব যাচাইকৃত উত্তর' : 'All verified answers'}
+          {lang === 'bn' ? 'সব প্রশ্নোত্তর' : 'All question answers'}
         </LinkButton>
       </PageShell>
     );
@@ -42,7 +42,7 @@ export default function VerifiedAnswerPage({ slug }: { slug: string }) {
     <PageShell titleBn={data.questionBn} titleEn={data.questionEn}>
       <Breadcrumb
         items={[
-          { label: lang === 'bn' ? 'যাচাইকৃত উত্তর' : 'Verified Answers', to: VERIFIED_ANSWERS_HUB_PATH },
+          { label: lang === 'bn' ? 'প্রশ্নোত্তর' : 'Question Answers', to: VERIFIED_ANSWERS_HUB_PATH },
           { label: lang === 'bn' ? data.categoryBn : data.categoryEn },
         ]}
       />
@@ -116,8 +116,8 @@ export default function VerifiedAnswerPage({ slug }: { slug: string }) {
         </p>
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: 'var(--muted)' }}>
           {lang === 'bn'
-            ? `এই উত্তরটি অফিসিয়াল উৎসের সঙ্গে মিলিয়ে যাচাই করা হয়েছে — যাচাইয়ের তারিখ: ${data.verifiedDate}। উৎসের তথ্য বদলালে এই উত্তরও হালনাগাদ করা হবে।`
-            : `This answer was checked against the official source — verified on: ${data.verifiedDate}. If the source changes, this answer will be updated too.`}
+            ? 'উৎসের তথ্য বদলালে এই উত্তরও হালনাগাদ করা হবে। কোনো ভুল দেখলে সাপোর্টে জানান।'
+            : 'If the source changes, this answer will be updated too. If you spot an error, please tell us via support.'}
         </p>
       </div>
       {related.length > 0 ? (

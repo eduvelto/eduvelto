@@ -169,7 +169,7 @@ export default function Footer() {
           <Link to="/study">{t({ bn: 'পড়াশোনা', en: 'Study' })}</Link>
           <Link to="/learn">{t({ bn: 'পাঠ ও গাইড', en: 'Lessons & Guides' })}</Link>
           <Link to="/guides">{t({ bn: 'স্টাডি গাইড', en: 'Study Guides' })}</Link>
-          <Link to="/verified-answers">{t({ bn: 'যাচাইকৃত উত্তর', en: 'Verified Answers' })}</Link>
+          <Link to="/answers">{t({ bn: 'প্রশ্নোত্তর', en: 'Question Answers' })}</Link>
           <Link to="/news">{t({ bn: 'শিক্ষা সংবাদ', en: 'Education News' })}</Link>
           <Link to="/store">{t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</Link>
           <Link to="/games">{t({ bn: 'গেমস', en: 'Games' })}</Link>

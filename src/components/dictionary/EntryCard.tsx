@@ -20,7 +20,6 @@ import { dictionaryPosLabel } from '../../lib/dictionaryPaths';
 import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
 import { wordFamilyRecordFor } from '../../lib/dictionaryWordFamily';
-import { UnreviewedCaveat, VerificationBadge } from './VerificationBadge';
 import { dictButtonGhostStyle, dictButtonPrimaryStyle, dictCardStyle } from './dictionaryStyles';
 import { loadLocalVocabStore, saveLocalVocabStore, saveVocabWord } from '../../lib/dictionaryVocab';
 
@@ -84,7 +83,6 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
     <article style={dictCardStyle}>
       <p style={{ margin: '0 0 6px', display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
         <strong style={{ fontSize: largeText ? 28 : 24 }}>{entry.headword}</strong>
-        <VerificationBadge status={entry.verification} />
       </p>
       <p style={{ fontSize: 15, color: 'var(--muted)', margin: '0 0 10px' }}>
         {entry.partOfSpeech ? `${dictionaryPosLabel(entry.partOfSpeech, lang)} · ` : ''}
@@ -157,8 +155,8 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
                   {bnExample.bn}{' '}
                   <span style={{ fontSize: 12, color: 'var(--muted)' }}>
                     {t({
-                      bn: 'অনুবাদ — মানুষের যাচাই চলছে',
-                      en: 'Translation — human verification in progress',
+                      bn: 'অনুবাদ',
+                      en: 'Translation',
                     })}
                   </span>
                 </p>
@@ -217,12 +215,8 @@ export function EntryCard({ entry }: { entry: WorldDictionaryEntry }) {
           {entry.sources
             .map((s) => `${s.name}${s.attribution ? ` — ${s.attribution}` : ''}`)
             .join(' · ')}
-          {entry.verifiedAt
-            ? ` (${t({ bn: 'যাচাই: ', en: 'verified: ' })}${entry.verifiedAt})`
-            : ''}
         </p>
       ) : null}
-      {entry.verification === 'unreviewed' ? <UnreviewedCaveat /> : null}
       <p style={{ fontSize: 14, marginTop: 14 }}>
         <Link to={langUrl(`/dictionary/${entry.slug}`, lang)}>
           {t({ bn: 'শব্দের নিজের পাতা →', en: 'Open the word page →' })}

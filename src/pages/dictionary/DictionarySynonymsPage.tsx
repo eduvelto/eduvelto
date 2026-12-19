@@ -70,7 +70,7 @@ export default function DictionarySynonymsPage() {
       <DictionaryTabs active="synonyms" />
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: `শুরুর সংস্করণ — যাচাই করা সমার্থক/বিপরীত শব্দ আছে কিছু শব্দের; কিছু শব্দের সমার্থক AI-তৈরি, মানুষের যাচাই চলছে বলে চিহ্নিত। বাকিগুলোর জন্য “এখনো রেকর্ড করা হয়নি” দেখানো হয়।`,
+          bn: `শুরুর সংস্করণ — কিছু শব্দের সমার্থক/বিপরীত শব্দ রেকর্ড করা আছে। বাকিগুলোর জন্য “এখনো রেকর্ড করা হয়নি” দেখানো হয়।`,
           en: `Starter version — verified synonyms/antonyms exist for some words; some synonyms are AI-generated and labelled human-verification-pending. Other words show “not yet recorded”.`,
         })}
       </p>

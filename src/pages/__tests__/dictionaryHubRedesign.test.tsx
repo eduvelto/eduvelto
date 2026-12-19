@@ -114,7 +114,8 @@ describe('dictionary hub redesign (30 Nov 2026)', () => {
     expect(html).toContain('আজকের শব্দ');
     expect(html).toContain('আমার শব্দভাণ্ডার');
     expect(html).toContain('সম্প্রতি দেখা শব্দ');
-    expect(html).toContain('যাচাইকৃত শব্দ ঘুরে দেখুন');
+    expect(html).toContain('শব্দ ঘুরে দেখুন');
+    expect(html).not.toContain('যাচাইকৃত');
   });
 
   it('shows the CEFR filter with no counts and no fake saved count or popularity claims (bn)', async () => {

@@ -44,7 +44,7 @@ describe('homepage pillar cards', () => {
       'useful-tools',
       'library',
       'question-maker',
-      'verified-answers',
+      'answers',
     ]);
   });
 
@@ -58,7 +58,7 @@ describe('homepage pillar cards', () => {
       ['useful-tools', '/tools', 'Boost productivity with powerful online tools.'],
       ['library', '/library', 'NCTB books, lessons and exams — for every class.'],
       ['question-maker', '/question-paper-generator', 'Build chapter-wise question papers — in simple steps.'],
-      ['verified-answers', '/verified-answers', 'Verified answers to hard questions — with official sources.'],
+      ['answers', '/answers', 'Answers to hard questions — with official sources.'],
     ];
     for (const [id, to, descEn] of expected) {
       const entry = pillars.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
@@ -247,7 +247,7 @@ describe('homepage pillar cards', () => {
     expect(PAGE_SRC).toContain('<h2>{t({ bn: p.titleBn, en: p.titleEn })}</h2>');
     expect(PAGE_SRC).not.toContain('<h3>{p.titleEn}</h3>');
     const pillars = pillarsBlock();
-    for (const titleBn of ['ভাষা একাডেমি', 'ওয়ার্ল্ড ডিকশনারি', 'প্রশ্নপত্র তৈরি', 'যাচাইকৃত উত্তর']) {
+    for (const titleBn of ['ভাষা একাডেমি', 'ওয়ার্ল্ড ডিকশনারি', 'প্রশ্নপত্র তৈরি', 'প্রশ্নোত্তর']) {
       expect(pillars).toContain(titleBn);
     }
   });
@@ -330,8 +330,8 @@ describe('global homepage pillars + tagline (owner brief, 17 Dec 2026)', () => {
   }
 
   it('brand tagline is the hero subheading, headline/search/pills kept', () => {
-    expect(PAGE_SRC).toContain("en: 'Smart Tools & Learning Hub for Everyone'");
-    expect(PAGE_SRC).toContain("bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব'");
+    expect(PAGE_SRC).toContain("en: 'Learn Without Limits, Grow Beyond Horizons'");
+    expect(PAGE_SRC).toContain("bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান'");
     expect(PAGE_SRC).toContain('className="ev-hero3-tagline"');
     // Owner headline, search and popular pills are untouched.
     expect(PAGE_SRC).toContain("en: 'Learn Without Limits,'");

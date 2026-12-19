@@ -67,35 +67,18 @@ async function renderWordPage(word: string, lang: 'bn' | 'en'): Promise<string> 
   );
 }
 
-describe('dictionary word page shows its verification status (30 Nov 2026)', () => {
-  it('apple (unreviewed) shows the verification-in-progress badge in Bangla, never "যাচাইকৃত"', async () => {
+describe('dictionary word page has no verification badge/label (owner decision 19 Dec 2026)', () => {
+  it('apple shows no verification badge or label in Bangla', async () => {
     const html = await renderWordPage('apple', 'bn');
     expect(html).toContain('apple');
-    expect(html).toContain('মানুষের যাচাই চলছে');
     expect(html).not.toContain('যাচাইকৃত');
+    expect(html).not.toContain('মানুষের যাচাই চলছে');
   });
 
-  it('apple (unreviewed) shows the verification-in-progress badge in English, never "Verified"', async () => {
-    const html = await renderWordPage('apple', 'en');
-    expect(html).toContain('Human verification in progress');
-    expect(html).not.toContain('Verified');
-  });
-
-  it('the (verified, batch 01) shows the verified badge + check source in Bangla', async () => {
-    const html = await renderWordPage('the', 'bn');
-    expect(html).toContain('যাচাইকৃত');
-    // Anchored badge text (Step 3; label reword, 1 Dec 2026): the
-    // "অনুবাদ — মানুষের যাচাই চলছে" pill on the example translation
-    // legitimately contains the same words, so only the badge's own
-    // span ('>…</span>') proves the badge is absent.
-    expect(html).not.toContain('>মানুষের যাচাই চলছে</span>');
-    expect(html).toContain('Wiktionary');
-    expect(html).toContain('2026-11-30');
-  });
-
-  it('the (verified, batch 01) shows the verified badge in English', async () => {
+  it('the shows no verification badge or label in English', async () => {
     const html = await renderWordPage('the', 'en');
-    expect(html).toContain('Verified');
+    expect(html).not.toContain('Verified');
     expect(html).not.toContain('Unreviewed');
+    expect(html).not.toContain('Human verification');
   });
 });

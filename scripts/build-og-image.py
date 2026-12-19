@@ -38,7 +38,7 @@ x0 = (W - (lw + 28 + ww)) / 2
 img.paste(logo, (round(x0), 92), logo)
 draw.text((x0 + lw + 28, 138), word, font=f_word, fill=WHITE)
 
-tagline = "Smart Tools & Learning Hub for Everyone"
+tagline = "Learn Without Limits, Grow Beyond Horizons"
 f_tag = ImageFont.truetype(LATIN_FONT, 40)
 tw = draw.textlength(tagline, font=f_tag)
 draw.text(((W - tw) / 2, 400), tagline, font=f_tag, fill=WHITE)

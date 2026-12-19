@@ -141,6 +141,13 @@ describe('dictionary static enrichment (audit Part B blocker 3)', () => {
     const en = buildDictionaryWordPage(shell, 'en', 'childhood', entry);
     expect(en).toContain('Synonyms');
     expect(en).toContain('Bangla translation');
+    // 19 Dec 2026 owner decision: en entries noindex, follow, live,
+    // self-canonical, no hreflang; bn core indexable bn-only hreflang.
+    expect(en).toContain('name="robots" content="noindex, follow"');
+    expect(en).toContain('rel="canonical" href="https://eduvelto.com/en/dictionary/childhood"');
+    expect(en).not.toContain('hreflang=');
+    expect(bn).toContain('hreflang="x-default" href="https://eduvelto.com/bn/dictionary/childhood"');
+    expect(bn).not.toContain('hreflang="en"');
   });
 });
 

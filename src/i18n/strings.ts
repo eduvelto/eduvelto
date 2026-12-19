@@ -25,7 +25,7 @@ export function bnEn(lang: Lang): 'bn' | 'en' {
 
 export const strings = {
   appName: { bn: 'Eduvelto', en: 'Eduvelto' },
-  tagline: { bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' },
+  tagline: { bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান', en: 'Learn Without Limits, Grow Beyond Horizons' },
   nav: {
     home: { bn: 'হোম', en: 'Home' },
     directory: { bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },

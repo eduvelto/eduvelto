@@ -108,8 +108,15 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/english-course/speak/games/speed-quiz', '/en/english-course/speak/games/speed-quiz'],
     ['/english-course/speak/games/adventure-path', '/en/english-course/speak/games/adventure-path'],
     // Day 4 (1 Dec 2026): Verified Answers Hub + known answer slugs.
-    ['/verified-answers', '/en/verified-answers'],
-    ['/verified-answers/bcs-preliminary-pattern', '/en/verified-answers/bcs-preliminary-pattern'],
+    ['/answers', '/en/answers'],
+    // 19 Dec 2026 owner decision: old Verified Answers URLs 301 to /answers.
+    ['/verified-answers', '/en/answers'],
+    ['/bn/verified-answers', '/bn/answers'],
+    ['/en/verified-answers/bcs-preliminary-pattern', '/en/answers/bcs-preliminary-pattern'],
+    // Duplicate news pairs consolidated (19 Dec 2026).
+    ['/bn/news/government-school-admission-applications-close-lottery-2027', '/bn/news/government-school-admission-2027'],
+    ['/en/news/sadharan-bima-recruitment-199-posts-2026', '/en/news/sadharan-bima-corporation-recruitment-2026'],
+    ['/answers/bcs-preliminary-pattern', '/en/answers/bcs-preliminary-pattern'],
     // Eduvelto News (2 Dec 2026): hub + known story slugs.
     ['/news', '/en/news'],
     ['/news/hsc-supplementary-exams-begin-2026', '/en/news/hsc-supplementary-exams-begin-2026'],
@@ -206,8 +213,8 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     '/english-course/speak/unit',
     '/english-course/speak/lesson',
     '/english-course/speak/guidebook',
-    '/verified-answers/no-such-answer',
-    '/verified-answers/a/b',
+    '/answers/no-such-answer',
+    '/answers/a/b',
     '/news/no-such-story',
     '/news/a/b',
     '/services/no-such-service',
@@ -282,11 +289,11 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
   });
 
   it('isKnownRoute covers the Day-4 Verified Answers routes', () => {
-    expect(isKnownRoute('/bn/verified-answers')).toBe(true);
-    expect(isKnownRoute('/bn/verified-answers/bcs-preliminary-pattern')).toBe(true);
-    expect(isKnownRoute('/bn/verified-answers/hsc-gpa-calculation')).toBe(true);
-    expect(isKnownRoute('/bn/verified-answers/no-such-answer')).toBe(false);
-    expect(isKnownRoute('/bn/verified-answers/a/b')).toBe(false);
+    expect(isKnownRoute('/bn/answers')).toBe(true);
+    expect(isKnownRoute('/bn/answers/bcs-preliminary-pattern')).toBe(true);
+    expect(isKnownRoute('/bn/answers/hsc-gpa-calculation')).toBe(true);
+    expect(isKnownRoute('/bn/answers/no-such-answer')).toBe(false);
+    expect(isKnownRoute('/bn/answers/a/b')).toBe(false);
   });
 
   it('isKnownRoute covers the Eduvelto News routes (2 Dec 2026)', () => {
@@ -476,7 +483,7 @@ describe('short links /s/<code> 301 to the static map (mission, 8 Dec 2026)', ()
   const SHORT_MAP: Record<string, string> = {
     about: '/en/about',
     admission: '/en/admissions',
-    answers: '/en/verified-answers',
+    answers: '/en/answers',
     cert: '/en/tools/testimonial-certificate-maker',
     contact: '/en/contact',
     dict: '/en/dictionary',
@@ -637,7 +644,7 @@ describe('dictionary word pages served by the Function (15 Dec 2026, 20k file li
     } as any;
   }
 
-  it('en complete word: 200, query-matching title, canonical, hreflang, DefinedTerm, visible meaning', async () => {
+  it('en complete word: 200, title, self-canonical, noindex follow, no hreflang (19 Dec owner decision)', async () => {
     __resetDictionaryCacheForTests();
     const res = await onRequest(dictContext('https://eduvelto.com/en/dictionary/infection'));
     expect(res.status).toBe(200);
@@ -645,10 +652,10 @@ describe('dictionary word pages served by the Function (15 Dec 2026, 20k file li
     expect(html).toContain('<html lang="en"');
     expect(html).toContain('<title>infection Meaning in Bengali (সংক্রমণ) | Eduvelto</title>');
     expect(html).toContain('<link rel="canonical" href="https://eduvelto.com/en/dictionary/infection" />');
-    expect(html).toContain('hreflang="x-default" href="https://eduvelto.com/en/dictionary/infection"');
+    expect(html).not.toContain('hreflang=');
+    expect(html).toContain('name="robots" content="noindex, follow"');
     expect(html).toContain('"@type":"DefinedTerm"');
     expect(html).toContain('Bengali meaning: সংক্রমণ; সংক্রামণ');
-    expect(html).not.toContain('noindex');
     expect(html).not.toContain('DICT_HEAD');
   });
 

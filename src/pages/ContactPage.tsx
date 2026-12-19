@@ -85,6 +85,30 @@ export default function ContactPage() {
         })}
       </p>
 
+      <h2 style={{ fontSize: 19, margin: '24px 0 8px' }}>
+        {t({ bn: 'ভুল বা সংশোধনের কথা জানানোর আগে', en: 'Before reporting an error or correction' })}
+      </h2>
+      <p style={{ lineHeight: 1.7 }}>
+        {t({
+          bn: 'কোনো পাঠ, প্রশ্ন বা খবরে ভুল মনে হলে বার্তায় সেই পেজের লিংকটি দিন এবং কোন অংশটি ভুল তা নির্দিষ্ট করে লিখুন — তাহলে যাচাই করে দ্রুত সংশোধন করা যায়। Eduvelto কীভাবে বিষয়বস্তু যাচাই করে তা জানতে ',
+          en: 'If a lesson, question or news item looks wrong, include the link to that page in your message and say exactly which part is wrong — that makes it possible to check and correct it quickly. To see how Eduvelto checks its content, read the ',
+        })}
+        <Link to="/content-accuracy">{t({ bn: 'বিষয়বস্তুর নির্ভুলতা নীতি', en: 'Content Accuracy Policy' })}</Link>
+        {t({ bn: ' ও ', en: ' and the ' })}
+        <Link to="/editorial-policy">{t({ bn: 'সম্পাদকীয় নীতি', en: 'Editorial Policy' })}</Link>
+        {t({ bn: ' পড়ুন। সাধারণ প্রশ্নের উত্তর ', en: '. Answers to common questions are on the ' })}
+        <Link to="/faq">{t({ bn: 'সাধারণ প্রশ্নোত্তর পেজে', en: 'FAQ page' })}</Link>
+        {t({ bn: ' পাওয়া যাবে; সেখানে উত্তর না পেলে এই পেজ থেকে বার্তা পাঠান।', en: '; if you do not find your answer there, send a message from this page.' })}
+      </p>
+      <p style={{ lineHeight: 1.7 }}>
+        {t({
+          bn: 'স্টোর থেকে কেনা PDF ডাউনলোডে সমস্যা হলে অর্ডারের তথ্যসহ উপরের ইমেইলে লিখুন। আপনার ব্যক্তিগত তথ্য কীভাবে ব্যবহার হয় তা ',
+          en: 'If a PDF bought from the store will not download, write to the email above with your order details. How your personal information is used is explained in the ',
+        })}
+        <Link to="/privacy-policy">{t({ bn: 'গোপনীয়তা নীতিতে', en: 'Privacy Policy' })}</Link>
+        {t({ bn: ' ব্যাখ্যা করা আছে।', en: '.' })}
+      </p>
+
       <h2 style={{ fontSize: 19, margin: '24px 0 8px' }}>{t({ bn: 'বার্তা পাঠান', en: 'Send a message' })}</h2>
       {!user ? (
         <p>

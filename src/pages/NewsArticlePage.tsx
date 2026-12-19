@@ -135,6 +135,19 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
             {viewLang === 'bn' ? data.sourceNameBn : data.sourceNameEn}
           </a>
         </p>
+        {data.additionalSources && data.additionalSources.length > 0 ? (
+          <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.8 }}>
+            <strong>{viewLang === 'bn' ? 'আরও অফিসিয়াল সূত্র: ' : 'More official sources: '}</strong>
+            {data.additionalSources.map((s, i) => (
+              <span key={s.url}>
+                {i > 0 ? ' · ' : ''}
+                <a href={s.url} target="_blank" rel="noreferrer">
+                  {viewLang === 'bn' ? s.nameBn : s.nameEn}
+                </a>
+              </span>
+            ))}
+          </p>
+        ) : null}
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: 'var(--muted)' }}>
           {viewLang === 'bn'
             ? `এই খবরটি Eduvelto-র নিজের লেখা — উৎসের সঙ্গে মিলিয়ে যাচাই করা হয়েছে, যাচাইয়ের তারিখ: ${data.verifiedDate}। উৎসের তথ্য বদলালে এই খবরও হালনাগাদ করা হবে।`

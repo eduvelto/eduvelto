@@ -18,7 +18,7 @@ describe('Verified Answers Hub data', () => {
   it('has unique slugs and resolves every route', () => {
     const slugs = VERIFIED_ANSWERS.map((a) => a.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    expect(VERIFIED_ANSWERS_ROUTES).toContain('/verified-answers');
+    expect(VERIFIED_ANSWERS_ROUTES).toContain('/answers');
     for (const a of VERIFIED_ANSWERS) {
       expect(VERIFIED_ANSWERS_ROUTES).toContain(verifiedAnswerPath(a.slug));
       expect(verifiedAnswerBySlug(a.slug)).toBe(a);
@@ -52,12 +52,12 @@ describe('Verified Answers Hub data', () => {
   });
 
   it('every answer route is known to the Pages Function matcher (parity)', () => {
-    expect(isKnownRoute('/bn/verified-answers')).toBe(true);
+    expect(isKnownRoute('/bn/answers')).toBe(true);
     for (const a of VERIFIED_ANSWERS) {
       expect(isKnownRoute(`/bn${verifiedAnswerPath(a.slug)}`)).toBe(true);
       expect(isKnownRoute(`/en${verifiedAnswerPath(a.slug)}`)).toBe(true);
     }
-    expect(isKnownRoute('/bn/verified-answers/no-such-answer')).toBe(false);
+    expect(isKnownRoute('/bn/answers/no-such-answer')).toBe(false);
   });
 
   it('details labels and values are present in both languages', () => {

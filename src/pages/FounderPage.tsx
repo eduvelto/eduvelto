@@ -55,7 +55,7 @@ export const ORGANIZATION_JSON_LD = {
   alternateName: 'এডুভেল্টো',
   url: 'https://eduvelto.com',
   logo: 'https://eduvelto.com/logo.png',
-  slogan: 'Smart Tools & Learning Hub for Everyone',
+  slogan: 'Learn Without Limits, Grow Beyond Horizons',
   description:
     'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
@@ -176,7 +176,7 @@ export default function FounderPage() {
               Founder &amp; CEO, Eduvelto
             </p>
             <p style={{ margin: '0 0 4px', fontSize: 16, lineHeight: 1.6 }}>
-              {t({ bn: 'সবার জন্য স্মার্ট টুলস ও শেখার হাব', en: 'Smart Tools & Learning Hub for Everyone' })}.
+              {t({ bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান', en: 'Learn Without Limits, Grow Beyond Horizons' })}.
             </p>
             <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#dbe4f5' }}>
               {t({
@@ -279,7 +279,7 @@ export default function FounderPage() {
         )}
 
         {/* Eduvelto showcase — three-way status, owner decision 21 Nov 07:24 (5) */}
-        <h2 style={sectionH2}>{t({ bn: 'Eduvelto — কী আছে, কী পরিকল্পিত', en: 'What Eduvelto offers' })}</h2>
+        <h2 style={sectionH2}>{t({ bn: 'Eduvelto — কী আছে', en: 'What Eduvelto offers' })}</h2>
         <p style={bodyP}>
           {t({
             bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি বিনামূল্যের ডিজিটাল শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা, ডিজিটাল লাইব্রেরি ও পড়ার পরিকল্পনা — শ্রেণি ৯ থেকে এইচএসসি পর্যন্ত, মাদ্রাসা ও কারিগরি ধারাসহ। শিক্ষার্থী, শিক্ষক ও অভিভাবকদের জন্য সম্পূর্ণ বিনামূল্যে: কোনো রেজিস্ট্রেশন ফি নেই, কোনো যাচাই ফি নেই, কখনোই না।',
@@ -316,37 +316,14 @@ export default function FounderPage() {
             <StatusChip label={t({ bn: 'উপলব্ধ এখন — সব কনটেন্ট পর্যালোচনাধীন', en: 'Available now — all content under review' })} kind="review" />
           </li>
         </ul>
-        <h3 style={{ fontSize: 16, margin: '20px 0 8px', color: 'var(--heading)' }}>          {t({ bn: 'পরিকল্পিত', en: 'Planned' })}
-        </h3>
-        <ul style={{ lineHeight: 2, paddingLeft: 20, margin: '0 0 12px' }}>
-          <li>
-            {t({ bn: 'পড়ার রুটিন', en: 'Study routine' })} <StatusChip label={t({ bn: 'পরিকল্পিত — তৈরি হয়নি', en: 'Planned — not built yet' })} kind="planned" />
-          </li>
-          <li>
-            {t({ bn: 'AI শিক্ষক', en: 'AI Teacher' })}{' '}
-            <StatusChip label={t({ bn: 'পরিকল্পিত — শুধু ডেমো, আসল AI নয়', en: 'Planned — demo only, not live AI' })} kind="planned" />
-          </li>
-          <li>
-            {t({ bn: 'নেটিভ অ্যান্ড্রয়েড ও iOS অ্যাপ', en: 'Native Android and iOS apps' })}{' '}
-            <StatusChip label={t({ bn: 'পরিকল্পিত — ০% তৈরি, আজ শুধু PWA', en: 'Planned — 0% built, PWA only today' })} kind="planned" />
-          </li>
-          <li>
-            {t({ bn: 'ব্যক্তিগত মেসেজিং ও শিক্ষামূলক কমিউনিটি', en: 'Private messaging and educational communities' })}{' '}
-            <StatusChip label={t({ bn: 'পরিকল্পিত — নিরাপত্তা পর্যালোচনার পর', en: 'Planned — after safety review' })} kind="planned" />
-          </li>
-          <li>
-            {t({ bn: 'ভিডিও পাঠ / শর্টস', en: 'Video lessons / Shorts' })}{' '}
-            <StatusChip label={t({ bn: 'পরিকল্পিত — শ্রেণিবিন্যাস অনুমোদিত, তৈরি হয়নি', en: 'Planned — classification approved, not built' })} kind="planned" />
-          </li>
-        </ul>
 
         {/* Vision & mission */}
         <h2 style={sectionH2}>{t({ bn: 'ভিশন ও মিশন', en: 'Vision & mission' })}</h2>
         <p style={bodyP}>
           <strong>{t({ bn: 'ভিশন:', en: 'Vision:' })}</strong>{' '}
           {t({
-            bn: 'বাংলাদেশের প্রত্যেক শিক্ষার্থীর জন্য বিনামূল্যে, সহজলভ্য, মানসম্মত শিক্ষা — সবার জন্য স্মার্ট টুলস ও শেখার হাব।',
-            en: 'free, accessible, quality education for every student in Bangladesh — Smart Tools & Learning Hub for Everyone.',
+            bn: 'বাংলাদেশের প্রত্যেক শিক্ষার্থীর জন্য বিনামূল্যে, সহজলভ্য, মানসম্মত শিক্ষা — সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান।',
+            en: 'free, accessible, quality education for every student in Bangladesh — Learn Without Limits, Grow Beyond Horizons.',
           })}
         </p>
         <p style={bodyP}>
@@ -354,13 +331,6 @@ export default function FounderPage() {
           {t({
             bn: 'শেখার উপকরণ — বই, পাঠ, প্রশ্নব্যাংক, পরীক্ষা, ফলাফল ও অগ্রগতি পর্যবেক্ষণ — শ্রেণি ৯ থেকে এইচএসসি পর্যন্ত, বাংলায় ও ইংরেজিতে, সবার জন্য উপলব্ধ করা।',
             en: 'make learning resources — books, lessons, question banks, exams, results and progress tracking — available to everyone, in Bangla and English, from Class 9 to HSC.',
-          })}
-        </p>
-        <p style={bodyP}>
-          <strong>{t({ bn: 'দীর্ঘমেয়াদি:', en: 'Long-term:' })}</strong>{' '}
-          {t({
-            bn: 'প্রথমে ওয়েবসাইট শেষ করা, তারপর একই প্রিমিয়াম পরিচয়ে অ্যান্ড্রয়েড ও iOS অ্যাপ; আসল AI শিক্ষক (আগে খরচ হিসাব, শুধু অনুমোদন পেলে); শিক্ষার্থী, শিক্ষক ও অভিভাবক ড্যাশবোর্ড; স্কুল অ্যাকাউন্ট; এবং শিক্ষামূলক কমিউনিটি — শুধু তখনই, যখন নিরাপত্তা, বয়স সুরক্ষা ও মডারেশন প্রস্তুত।',
-            en: 'finish the website first, then Android and iOS apps with the same premium identity; a real AI Teacher (costed first, only with approval); student, teacher and guardian dashboards; school accounts; and educational communities — only when safety, age protection and moderation are ready.',
           })}
         </p>
 

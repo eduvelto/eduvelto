@@ -96,7 +96,7 @@ export interface QpgPaperDomOptions {
   /** Continuation page (page 2+): compact header, no instructions,
    *  section heading or reading passage — those live on page 1. */
   continuation?: boolean;
-  /** Footer line ("Eduvelto — Smart Tools & Learning Hub for Everyone").
+  /** Footer line ("Eduvelto — Learn Without Limits, Grow Beyond Horizons").
    *  Default true; pagination shows it on the last page only. */
   showFooter?: boolean;
   /** Page numbers (comparison fixes, 26 Nov 2026 — eProshnoBank has
@@ -528,7 +528,7 @@ export function buildPaperDom(paper: QpgPaper, opts: QpgPaperDomOptions): HTMLEl
 
   if (opts.showFooter !== false) {
     root.appendChild(
-      el('div', `Created with Eduvelto.com${setup.setCode ? ` • ${labels.set} ${setup.setCode}` : ''} — Eduvelto, Smart Tools & Learning Hub for Everyone`, {
+      el('div', `Created with Eduvelto.com${setup.setCode ? ` • ${labels.set} ${setup.setCode}` : ''} — Eduvelto, Learn Without Limits, Grow Beyond Horizons`, {
         fontSize: '11px', color: '#777777', textAlign: 'center', marginTop: '14px',
       }, 'qpg-paper-footer'),
     );

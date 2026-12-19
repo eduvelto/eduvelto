@@ -10,7 +10,7 @@ import { useMemo, useState } from 'react';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
-import { Card, Chip } from '../components/ui';
+import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { VERIFIED_ANSWERS, verifiedAnswerPath } from '../lib/verifiedAnswers';
 
@@ -27,12 +27,12 @@ export default function VerifiedAnswersHubPage() {
   }, [query]);
   const categories = [...new Set(filtered.map((a) => (lang === 'bn' ? a.categoryBn : a.categoryEn)))];
   return (
-    <PageShell titleBn="যাচাইকৃত উত্তর" titleEn="Verified Answers" wide maxWidth={960}>
-      <Breadcrumb items={[{ label: lang === 'bn' ? 'যাচাইকৃত উত্তর' : 'Verified Answers' }]} />
+    <PageShell titleBn="প্রশ্নোত্তর" titleEn="Question Answers" wide maxWidth={960}>
+      <Breadcrumb items={[{ label: lang === 'bn' ? 'প্রশ্নোত্তর' : 'Question Answers' }]} />
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', fontSize: 15, lineHeight: 1.7 }}>
         {lang === 'bn'
-          ? 'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর যাচাইকৃত উত্তর। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক ও যাচাইয়ের তারিখ। যাচাই হয়নি এমন উত্তর এখানে নেই।'
-          : 'Verified answers to the questions that are hard to find answers for. Every answer carries its official source link and verification date. No unverified answer is published here.'}
+          ? 'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর উত্তর এক জায়গায়। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক, যাতে নিজে মিলিয়ে দেখতে পারেন।'
+          : 'Answers to the questions that are hard to find answers for, in one place. Every answer carries its official source link so you can check it yourself.'}
       </p>
       <input
         type="search"
@@ -57,7 +57,6 @@ export default function VerifiedAnswersHubPage() {
                   <span style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
                     <Link to={verifiedAnswerPath(a.slug)}>{lang === 'bn' ? a.questionBn : a.questionEn}</Link>
                   </span>
-                  <Chip tone="gold">{lang === 'bn' ? 'যাচাইকৃত ✓' : 'Verified ✓'}</Chip>
                 </div>
                 <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                   {lang === 'bn' ? a.answerBn[0] : a.answerEn[0]}
@@ -67,8 +66,6 @@ export default function VerifiedAnswersHubPage() {
                   <a href={a.sourceUrl} target="_blank" rel="noreferrer">
                     {lang === 'bn' ? a.sourceNameBn : a.sourceNameEn}
                   </a>
-                  {' · '}
-                  {lang === 'bn' ? `যাচাই: ${a.verifiedDate}` : `Verified: ${a.verifiedDate}`}
                 </p>
               </Card>
             ))}

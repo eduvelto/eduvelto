@@ -176,9 +176,34 @@ export const BANGLA_ONLY_BARE_PATHS: readonly string[] = [
   '/omr-evaluator',
 ];
 
+/** Dictionary tab/hub paths (not word entries) — keep bn/en
+ *  hreflang; word entries are bn-only since the 19 Dec 2026 owner
+ *  decision noindexing every English dictionary entry. Mirrors
+ *  DICTIONARY_TABS in functions/[[path]].js. */
+const DICTIONARY_TAB_BARE_PATHS: readonly string[] = [
+  '/dictionary/translator',
+  '/dictionary/pronunciation',
+  '/dictionary/explorer',
+  '/dictionary/synonyms',
+  '/dictionary/idioms',
+  '/dictionary/academic-dictionary',
+  '/dictionary/my-vocabulary',
+  '/dictionary/my-history',
+  '/dictionary/word-of-the-day',
+  '/dictionary/voice-search',
+  '/dictionary/specialized-dictionaries',
+  '/dictionary/submit-word',
+];
+
 export function langsForBarePath(barePath: string): readonly SupportedLang[] {
   const clean = barePath.replace(/\/+$/, '') || '/';
   if (BANGLA_ONLY_BARE_PATHS.includes(clean)) return ['bn'] as const;
+  if (
+    /^\/dictionary\/[^/]+$/.test(clean) &&
+    !DICTIONARY_TAB_BARE_PATHS.includes(clean)
+  ) {
+    return ['bn'] as const;
+  }
   if (clean === '/privacy-policy' || clean === '/tools') return ['bn', 'en', 'es'] as const;
   return ['bn', 'en'] as const;
 }
@@ -317,7 +342,7 @@ export const LEGACY_PUBLIC_SEGMENTS: readonly string[] = [
   // Phase 1 links fix (15 Dec 2026): these sections only exist under
   // /:lang, but bare links to them 404ed (faq/accessibility/
   // copyright-policy) or bounced to /bn losing the language.
-  'dictionary', 'english-course', 'verified-answers', 'store', 'news',
+  'dictionary', 'english-course', 'answers', 'store', 'news',
   'games', 'faq', 'accessibility', 'copyright-policy', 'convert',
   'services', 'sports', 'sheet-builder', 'smartboard', 'contribute',
   'my-orders',
