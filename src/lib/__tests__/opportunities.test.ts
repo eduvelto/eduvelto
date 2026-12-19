@@ -307,13 +307,15 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(36);
+    expect(OPPORTUNITY_SEED).toHaveLength(40);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(36);
+    expect(rendered).toHaveLength(40);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
+      'aalto-excellence-scholarship-2027',
       'adb-japan-scholarship',
       'au-emerging-global-leader-2027',
       'bpsc-non-cadre-2026',
+      'bristol-think-big-2027',
       'cern-openlab-summer-2027',
       'chinese-government-scholarship-2027',
       'commonwealth-shared-2027',
@@ -325,6 +327,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'geneva-academy-llm-mas-scholarship-2027',
       'global-ugrad-2027',
       'google-skillshop',
+      'helsinki-masters-scholarship-2027',
       'itm-antwerp-dgd-scholarship-2027',
       'jj-wbgsp-2027',
       'kaggle-learn',
@@ -333,6 +336,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'ku-leuven-inspiring-outstanding-2027',
       'manchester-presidents-doctoral-2027',
       'mopga-fellowship-2027',
+      'nl-scholarship-2027',
       'ntu-taiwan-admissions-september-2027',
       'oxford-clarendon-2027',
       'queen-elizabeth-commonwealth-2027',
