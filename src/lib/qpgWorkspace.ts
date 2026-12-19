@@ -363,7 +363,10 @@ export function buildTeacherCustomQuestion(args: {
       }
     }
     const right = pairs.map((_, i) => pairs[(i + bestOffset) % pairs.length].right);
-    const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ', 'ট', 'ঠ', 'ড', 'ঢ', 'ণ', 'ত', 'থ', 'দ', 'ধ', 'ন'];
+    // Full Bangla consonant order: with only 20 letters, pair 21+
+    // fell back to the row number ("21. বাম — 21. ডান"), which
+    // reads as a second question number, not a column label.
+    const letters = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ', 'ছ', 'জ', 'ঝ', 'ঞ', 'ট', 'ঠ', 'ড', 'ঢ', 'ণ', 'ত', 'থ', 'দ', 'ধ', 'ন', 'প', 'ফ', 'ব', 'ভ', 'ম', 'য', 'র', 'ল', 'শ', 'ষ', 'স', 'হ', 'ড়', 'ঢ়', 'য়'];
     const lines = pairs.map(
       (p, i) => `${i + 1}. ${p.left} — ${letters[i] ?? i + 1}. ${right[i]}`,
     );
