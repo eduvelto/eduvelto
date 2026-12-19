@@ -186,6 +186,43 @@ registerDictionaryBnLookupForSeo();
 
 /** Neighbour entries in data-file order, for the prev/next links on
  *  a word page. Either side may be undefined (first/last word). */
+/** True when a word is in the thin set (noindex, out of sitemap).
+ *  Internal-link builders must skip thin words so link equity and
+ *  crawl attention go to indexable complete pages (19 Dec 2026:
+ *  every t-word's related list linked thin "the"). */
+export function isThinDictionaryWord(word: string): boolean {
+  return THIN_DICTIONARY_WORDS.has(word.trim().toLowerCase());
+}
+
+/** Related-word links for a word page: prev/next neighbours first,
+ *  then same-initial words in index (frequency) order, capped at
+ *  `limit`. Thin (noindex) words are never linked here; the word
+ *  itself and duplicates are skipped. Prev/next NAVIGATION buttons
+ *  stay unfiltered (alphabetical browsing for users) — only this
+ *  related list is filtered. */
+export function dictionaryRelatedWords(
+  entry: { w: string },
+  index: readonly { w: string; bn: string }[],
+  limit = 8,
+): { w: string; bn: string }[] {
+  const out: { w: string; bn: string }[] = [];
+  const push = (w: string, bn: string) => {
+    if (out.length >= limit) return;
+    if (w === entry.w || isThinDictionaryWord(w)) return;
+    if (out.some((o) => o.w === w)) return;
+    out.push({ w, bn });
+  };
+  const { prev, next } = dictionaryNeighbours(entry.w);
+  if (prev) push(prev.w, prev.bn);
+  if (next) push(next.w, next.bn);
+  const letter = entry.w.charAt(0).toLowerCase();
+  for (const e of index) {
+    if (out.length >= limit) break;
+    if (e.w.charAt(0).toLowerCase() === letter) push(e.w, e.bn);
+  }
+  return out;
+}
+
 export function dictionaryNeighbours(word: string): {
   prev: DictionaryWord | undefined;
   next: DictionaryWord | undefined;

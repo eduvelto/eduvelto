@@ -26,6 +26,7 @@ import { langUrl } from '../lib/langRouting';
 import { worldEntryFromSeed } from '../lib/dictionaryWorld';
 import {
   dictionaryNeighbours,
+  dictionaryRelatedWords,
   dictionaryWordBySlug,
   dictionaryWordPath,
   type DictionaryWord,
@@ -43,19 +44,10 @@ function WordBody({ entry }: { entry: DictionaryWord }) {
   const { prev, next } = dictionaryNeighbours(entry.w);
   const worldEntry = useMemo(() => worldEntryFromSeed(entry), [entry]);
 
-  const related: RelatedWord[] = useMemo(() => {
-    const out: RelatedWord[] = [];
-    if (prev) out.push({ w: prev.w, bn: prev.bn });
-    if (next) out.push({ w: next.w, bn: next.bn });
-    const letter = entry.w.charAt(0).toLowerCase();
-    for (const e of INDEX) {
-      if (out.length >= 8) break;
-      if (e.w.charAt(0).toLowerCase() === letter && e.w !== entry.w && !out.some((o) => o.w === e.w)) {
-        out.push({ w: e.w, bn: e.bn });
-      }
-    }
-    return out;
-  }, [entry, prev, next]);
+  const related: RelatedWord[] = useMemo(
+    () => dictionaryRelatedWords(entry, INDEX),
+    [entry],
+  );
 
   return (
     <div className="ev-dict">
