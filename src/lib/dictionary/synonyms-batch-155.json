@@ -675,7 +675,7 @@
  {
   "w": "neutron",
   "synonyms": [
-   "nucleon"
+   "neutral particle"
   ],
   "antonyms": [],
   "status": "ai-generated",
@@ -695,7 +695,7 @@
  {
   "w": "resistor",
   "synonyms": [
-   "resistance"
+   "resistive component"
   ],
   "antonyms": [
    "conductor"

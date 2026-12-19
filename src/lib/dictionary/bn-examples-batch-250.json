@@ -84,9 +84,9 @@
     "w": "whether"
   },
   {
-    "bn": "হায়! তুমি কোন বোতামটি টিপে এটা ঘটালে?!",
+    "bn": "পছন্দমতো একটি বই বেছে নাও।",
     "checkedAt": "2026-12-19",
-    "ex": "Good heavens! Whichever button did you press to make that happen?!",
+    "ex": "Choose whichever book you like.",
     "status": "ai-translated",
     "w": "whichever"
   },

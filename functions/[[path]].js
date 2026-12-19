@@ -917,7 +917,33 @@ const DICT_WEBSITE_JSON_LD = {
   inLanguage: ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'],
   publisher: { '@id': 'https://eduvelto.com#organization' },
 };
-export function buildDictionaryWordPage(shell, lang, slug, entry) {
+// Related-word links for the static word-page body (19 Dec 2026):
+// crawlers previously saw no word-to-word internal links — related
+// words rendered client-side only. Mirrors the client rule in
+// src/lib/dictionary.ts dictionaryRelatedWords: prev/next neighbours
+// in data order first, then same-initial words in data (frequency)
+// order, capped at 8, thin (noindex, entry[6] === 1) words never
+// linked, self and duplicates skipped.
+export function dictionaryRelatedSlugs(data, slug, limit = 8) {
+  const slugs = Object.keys(data);
+  const idx = slugs.indexOf(slug);
+  if (idx === -1) return [];
+  const out = [];
+  const push = (s) => {
+    if (!s || out.length >= limit || s === slug || out.includes(s)) return;
+    if (!data[s] || data[s][6] === 1) return;
+    out.push(s);
+  };
+  push(slugs[idx - 1]);
+  push(slugs[idx + 1]);
+  const letter = slug.charAt(0).toLowerCase();
+  for (const s of slugs) {
+    if (out.length >= limit) break;
+    if (s.charAt(0).toLowerCase() === letter) push(s);
+  }
+  return out;
+}
+export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) {
   const [word, pos, def, bn, example, ipa, thinFlag] = entry;
   const thin = thinFlag === 1;
   const bnSense = (bn.split(/[;,]/)[0] || '').trim().replace(/[।.]+$/, '').trim() || null;
@@ -1009,6 +1035,14 @@ export function buildDictionaryWordPage(shell, lang, slug, entry) {
     pos || ipa ? `<p>${escapeHtml([pos, ipa].filter(Boolean).join(' · '))}</p>` : '',
     def ? `<p>${escapeHtml(def)}</p>` : '',
     example ? `<p>${lang === 'bn' ? 'উদাহরণ' : 'Example'}: ${escapeHtml(example)}</p>` : '',
+    related.length
+      ? `<nav aria-label="${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}"><h2>${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}</h2><ul>${related
+          .map((r) => {
+            const sense = (String(r.bn || '').split(/[;,]/)[0] || '').trim();
+            return `<li><a href="/${lang}/dictionary/${r.slug}">${escapeHtml(r.word)}</a>${sense ? ` — ${escapeHtml(sense)}` : ''}</li>`;
+          })
+          .join('')}</ul></nav>`
+      : '',
     `<p><a href="/${lang}/dictionary">${lang === 'bn' ? 'Eduvelto অভিধান' : 'Eduvelto Dictionary'}</a></p>`,
     '</main>',
   ].filter(Boolean).join('\n');
@@ -1669,7 +1703,12 @@ async function handleRequest(context) {
         // Unknown dictionary word: clean not-found shell, 404.
         return notFoundResponse(context, url);
       }
-      return new Response(buildDictionaryWordPage(shell, dictMatch[1], dictMatch[2], entry), {
+      const related = dictionaryRelatedSlugs(data, dictMatch[2]).map((s) => ({
+        slug: s,
+        word: data[s][0],
+        bn: data[s][3],
+      }));
+      return new Response(buildDictionaryWordPage(shell, dictMatch[1], dictMatch[2], entry, related), {
         status: 200,
         headers: {
           'Content-Type': 'text/html; charset=utf-8',

@@ -29,7 +29,7 @@
  },
  {
   "w": "bluetooth",
-  "ex": "Connect the speaker to your phone by bluetooth.",
+  "ex": "Connect the speaker to your phone by Bluetooth.",
   "bn": "ব্লুটুথের মাধ্যমে স্পিকারটি আপনার ফোনের সাথে সংযুক্ত করুন।",
   "status": "ai-translated",
   "checkedAt": "2026-12-19"
@@ -393,7 +393,7 @@
  },
  {
   "w": "asteroid",
-  "ex": "Scientists track asteroids near the earth.",
+  "ex": "Scientists track asteroids near the Earth.",
   "bn": "বিজ্ঞানীরা পৃথিবীর কাছাকাছি থাকা গ্রহাণুগুলো ট্র্যাক করেন।",
   "status": "ai-translated",
   "checkedAt": "2026-12-19"

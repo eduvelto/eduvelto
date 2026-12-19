@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyNoindexToHtml,
   buildDictionaryWordPage,
+  dictionaryRelatedSlugs,
   isNoindexPath,
   onRequest,
   withSecurityHeaders,
@@ -207,6 +208,31 @@ describe('hreflang on noindex pages', () => {
     expect(full).toContain('hreflang="bn"');
     expect(full).toContain('hreflang="x-default"');
     expect(full).not.toContain('name="robots"');
+  });
+
+  it('dictionary: static body carries related-word links, thin words skipped (19 Dec)', () => {
+    const data: Record<string, [string, string, string, string, string, string, number]> = {
+      the: ['the', 'det', 'def', 'টি', '', '', 1],
+      table: ['table', 'noun', 'def', 'টেবিল; আসবাব', '', '', 0],
+      time: ['time', 'noun', 'def', 'সময়', '', '', 0],
+      take: ['take', 'verb', 'def', 'নেওয়া', '', '', 0],
+      apple: ['apple', 'noun', 'def', 'আপেল', '', '', 0],
+    };
+    // Neighbours first (table, take), then same-initial in data order;
+    // thin "the" never linked, self never linked.
+    expect(dictionaryRelatedSlugs(data, 'time')).toEqual(['table', 'take']);
+    expect(dictionaryRelatedSlugs(data, 'unknown')).toEqual([]);
+    const shell = '<html lang="bn"><head><!--DICT_HEAD--></head><body><!--DICT_BODY--></body></html>';
+    const related = dictionaryRelatedSlugs(data, 'time').map((s) => ({
+      slug: s, word: data[s][0], bn: data[s][3],
+    }));
+    const page = buildDictionaryWordPage(shell, 'bn', 'time', data.time, related);
+    expect(page).toContain('href="/bn/dictionary/table"');
+    expect(page).toContain('href="/bn/dictionary/take"');
+    expect(page).not.toContain('href="/bn/dictionary/the"');
+    expect(page).not.toContain('href="/bn/dictionary/time"');
+    // No related list -> no empty nav (back-compat for thin/edge pages).
+    expect(buildDictionaryWordPage(shell, 'bn', 'time', data.time)).not.toContain('<nav');
   });
 });
 
