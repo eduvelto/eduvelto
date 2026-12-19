@@ -54,7 +54,7 @@ describe('header nav menus', () => {
     }
   });
 
-  it('dictionary section items, coming ones flagged soon', () => {
+  it('dictionary section items are all real pages (no coming-soon items)', () => {
     const menus = menusBlock();
     const entry = menus.match(/id: 'learn',([\s\S]*?)\n  \},\n  \{/);
     expect(entry, 'dictionary menu not found').not.toBeNull();
@@ -62,14 +62,8 @@ describe('header nav menus', () => {
     for (const label of [
       "en: 'English to Bangla'",
       "en: 'Bangla to English'",
-      "en: 'English to English'",
       "en: 'Academic Dictionary'",
-      "en: 'Business Dictionary'",
-      "en: 'Medical Dictionary'",
-      "en: 'Science Dictionary'",
-      "en: 'Technology Dictionary'",
       "en: 'Idioms & Phrases'",
-      "en: 'Phrasal Verbs'",
       "en: 'Synonyms & Antonyms'",
       "en: 'Word Explorer'",
       "en: 'My Vocabulary'",
@@ -77,11 +71,11 @@ describe('header nav menus', () => {
     ]) {
       expect(text).toContain(label);
     }
-    // The six categories with no real content yet point at the honest
-    // status page, flagged soon — never at an empty or fake list.
+    // 19 Dec 2026 (AdSense P0): no "Coming soon" dictionary items in
+    // primary nav — unfinished categories return only as real pages.
     const soonCount = (text.match(/soon: true/g) ?? []).length;
-    expect(soonCount).toBe(6);
-    expect(text).toContain("to: '/dictionary/specialized-dictionaries'");
+    expect(soonCount).toBe(0);
+    expect(text).not.toContain("to: '/dictionary/specialized-dictionaries'");
     expect(text).toContain("bn: 'ডিকশনারি'");
     expect(text).toContain("en: 'Dictionary'");
   });

@@ -1181,10 +1181,11 @@ export const LINK_REWRITE_SEGMENTS = [
  *  uses createRoot, so the markers are not needed for hydration;
  *  the visible fallback element after the template stays. */
 export function stripSuspenseDiagnosticTemplates(html) {
-  return html.replace(
-    /<template data-msg="The server did not finish this Suspense boundary:[\s\S]*?<\/template>/g,
-    '',
-  );
+  // Any React diagnostic template carrying data-stck (Suspense
+  // fallback OR a render error such as "window is not defined",
+  // 19 Dec 2026) leaks build-machine stack paths — strip them all;
+  // the visible fallback element after the template stays.
+  return html.replace(/<template data-msg="[^"]*" data-stck="[\s\S]*?<\/template>/g, '');
 }
 
 export function escapeHtml(value) {
@@ -2656,23 +2657,23 @@ async function main() {
     console.warn(`WARN: could not derive Academic practice paths: ${err.message}`);
   }
 
-  // F1 (8 Dec 2026): thin practice chapters (< 3 questions, same rule
-  // as THIN_PRACTICE_MIN_QUESTIONS in src/lib/seo.ts:4377) leave the
-  // sitemap. questionCount lives only in publicAcademicChaptersSlim.ts.
+  // F1 (8 Dec 2026) + AdSense P0 (19 Dec 2026): ALL learn-practice
+  // CHAPTER pages leave the sitemap (mirrors the noindex in
+  // src/lib/seo.ts). The questions are login-gated, so the public
+  // static HTML is a ~30-word title + login wall — hundreds of
+  // near-identical thin pages. Hub + subject listing pages stay.
   // Path shape mirrors getAcademicPracticePaths, including its class
   // mirrors (class-9 -> class-10, class-11 -> class-12).
   const thinPracticePaths = new Set();
   try {
     const slimSource = readFileSync(join(root, 'src/lib/publicAcademicChaptersSlim.ts'), 'utf8');
     for (const m of slimSource.matchAll(/id:\s*'([^']+)',\s*classId:\s*'([^']+)',\s*subjectId:\s*'([^']+)'[\s\S]*?questionCount:\s*(\d+)/g)) {
-      const [, chapterId, classId, subjectId, count] = m;
-      if (Number(count) < 3) {
-        thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
-        if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
-        if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
-      }
+      const [, chapterId, classId, subjectId] = m;
+      thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
+      if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
+      if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
     }
-    console.log(`Thin practice chapters (sitemap-excluded): ${thinPracticePaths.size} paths`);
+    console.log(`Practice chapter pages (sitemap-excluded, noindex): ${thinPracticePaths.size} paths`);
   } catch (err) {
     console.warn(`WARN: could not derive thin practice paths: ${err.message}`);
   }
@@ -2824,10 +2825,27 @@ async function main() {
       // fully first time, so this rarely fires after page one.
       // question-maker joined 18 Dec 2026 (Phase 3 SEO): it
       // prerendered shell-only with no H1 in the static HTML.
-      if (!html.includes('<h1') && /\/(tools|learn|guides|news|opportunities|store|dictionary|jobs|admissions|question-maker|convert|faq|holidays)(\/|$)/.test(url)) {
-        await new Promise((r) => setTimeout(r, 10));
+      // AdSense P0 (19 Dec 2026): retry EVERY shell-only render, not
+      // just the old section allowlist — the first page of each lazy
+      // template (trust, class, games, life, services, english-course,
+      // verified-answers, books…) prerendered as an 8-word shell
+      // while later pages of the same template rendered fully once
+      // the chunk resolved. A few short ticks let the lazy import
+      // settle; pages that legitimately have no H1 (loading states)
+      // simply keep their longest render.
+      let unchangedRetries = 0;
+      for (let attempt = 0; attempt < 40 && !html.includes('<h1'); attempt += 1) {
+        await new Promise((r) => setTimeout(r, 25));
         const retry = render(url, initialData);
-        if (retry.html.length > html.length) ({ html, helmet } = retry);
+        // Accept a retry that gained the real H1 even when it is
+        // SHORTER than the shell: the Suspense diagnostic template +
+        // fallback can make the shell longer than the real page
+        // (measured 19 Dec 2026: /bn/contact shell 18,694 chars vs
+        // real 17,393 — the old length-only rule kept the shell).
+        if (retry.html.includes('<h1') || retry.html.length > html.length) {
+          ({ html, helmet } = retry);
+          unchangedRetries = 0;
+        } else if ((unchangedRetries += 1) >= 12) break;
       }
       appHtml = stripSuspenseDiagnosticTemplates(html);
       if (helmet) {
@@ -2939,7 +2957,7 @@ async function main() {
     // Bangla canonical either way, so the <loc> count does not change.
     // F1 (8 Dec 2026): a noindexed page must not be submitted in the
     // sitemap. Thin dictionary words (isThinDictionaryPath, computed
-    // above) and thin practice chapters (< 3 questions) stay live and
+    // above) and practice chapter pages (19 Dec 2026) stay live and
     // keep their noindex meta — they simply leave the sitemap, and
     // re-enter automatically when enrichment lifts them out of the
     // thin set. Noindex itself is UNCHANGED (src/lib/seo.ts).

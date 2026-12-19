@@ -37,6 +37,9 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 function isStandalone(): boolean {
+  // SSR/prerender guard (19 Dec 2026): no window on the server —
+  // the static HTML renders the not-installed state.
+  if (typeof window === 'undefined') return false;
   return (
     window.matchMedia('(display-mode: standalone)').matches ||
     (window.navigator as Navigator & { standalone?: boolean }).standalone === true
@@ -44,6 +47,7 @@ function isStandalone(): boolean {
 }
 
 function isIOS(): boolean {
+  if (typeof window === 'undefined') return false;
   const ua = window.navigator.userAgent;
   return /iPad|iPhone|iPod/.test(ua) || (/Mac/.test(ua) && window.navigator.maxTouchPoints > 1);
 }

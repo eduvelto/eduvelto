@@ -26,8 +26,13 @@ export default function BookPage() {
   // Sections audit (24 Nov 2026): return here after sign-in.
   const back = loginState(location.pathname + location.search);
   const { bookId } = useParams<{ bookId: string }>();
-  const [book, setBook] = useState<Book | null>(null);
-  const [chapters, setChapters] = useState<Chapter[] | null>(null);
+  const [initialBook] = useState(() => (bookId ? takeBookInitialData(bookId) : null));
+  // AdSense P0 (19 Dec 2026): initialise from the payload so the
+  // prerendered static HTML (and the first client paint) shows the
+  // real book instead of the loading shell; load() below is
+  // unchanged and still refreshes signed-in chapter lists.
+  const [book, setBook] = useState<Book | null>(() => initialBook?.book ?? null);
+  const [chapters, setChapters] = useState<Chapter[] | null>(() => initialBook?.chapters ?? null);
   const [error, setError] = useState('');
   // __INITIAL_DATA__ (Phase 2b): captured ONCE at first render, like
   // the hubs do — the reader is consume-once, so a later effect
@@ -36,13 +41,16 @@ export default function BookPage() {
   // an error. The payload's chapters are the PUBLIC preview list, so
   // no auth decision is needed to take it; the signed-in full-list
   // fetch still happens in load() below.
-  const [initialBook] = useState(() => (bookId ? takeBookInitialData(bookId) : null));
 
   function load() {
     if (!bookId || authLoading) return;
     setError('');
-    setBook(null);
-    setChapters(null);
+    // Keep the payload-initialised book on screen (19 Dec 2026);
+    // only a payload-less load starts from the loading state.
+    if (!initialBook) {
+      setBook(null);
+      setChapters(null);
+    }
     // __INITIAL_DATA__ first (Phase 2b): a prerendered book page
     // carries the book + its public preview chapters — zero
     // Firestore reads. Signed-in users still fetch the FULL chapter

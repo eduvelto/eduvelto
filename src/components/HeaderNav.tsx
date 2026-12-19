@@ -388,21 +388,17 @@ const MENUS: Menu[] = [
       },
       {
         // Dictionary items decluttered 13 Dec 2026: one entry per real
-        // page; categories with no real content yet link to the honest
-        // status page with a "শীঘ্রই আসছে" chip.
+        // page. 19 Dec 2026 (AdSense P0): the six "Coming soon"
+        // specialized-dictionary items were removed from the menu —
+        // unfinished categories are not advertised in primary nav;
+        // each returns only when it is a real page.
         bn: 'ডিকশনারি',
         en: 'Dictionary',
         items: [
           { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
           { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
-          { to: '/dictionary/specialized-dictionaries', bn: 'ইংরেজি থেকে ইংরেজি', en: 'English to English', soon: true },
           { to: '/dictionary/academic-dictionary', bn: 'একাডেমিক অভিধান', en: 'Academic Dictionary' },
-          { to: '/dictionary/specialized-dictionaries', bn: 'ব্যবসায়িক অভিধান', en: 'Business Dictionary', soon: true },
-          { to: '/dictionary/specialized-dictionaries', bn: 'চিকিৎসা অভিধান', en: 'Medical Dictionary', soon: true },
-          { to: '/dictionary/specialized-dictionaries', bn: 'বিজ্ঞান অভিধান', en: 'Science Dictionary', soon: true },
-          { to: '/dictionary/specialized-dictionaries', bn: 'প্রযুক্তি অভিধান', en: 'Technology Dictionary', soon: true },
           { to: '/dictionary/idioms', bn: 'বাগধারা ও বাক্যাংশ', en: 'Idioms & Phrases' },
-          { to: '/dictionary/specialized-dictionaries', bn: 'ফ্রেজাল ভার্ব', en: 'Phrasal Verbs', soon: true },
           { to: '/dictionary/synonyms', bn: 'সমার্থক ও বিপরীত শব্দ', en: 'Synonyms & Antonyms' },
           { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer' },
           { to: '/dictionary/my-vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' },

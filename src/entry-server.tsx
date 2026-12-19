@@ -118,6 +118,32 @@ export const ssrReady: Promise<unknown> = Promise.all([
   // PageSpeed phase 2 (17 Dec 2026): homepage below-fold/tab
   // widgets went lazy on the client; preload them here so the
   // prerendered homepage keeps their full static HTML.
+  // AdSense P0 (19 Dec 2026): trust pages + learn/books/opportunity
+  // templates prerendered as empty shells (8 words in <main>) because
+  // their lazy chunks were never resolved before renderToString.
+  // Preload them like the tool/guide templates above so the static
+  // HTML carries the real body a crawler/reviewer sees first.
+  import('./pages/AboutPage'),
+  import('./pages/ContactPage'),
+  import('./pages/SupportPage'),
+  import('./pages/FounderPage'),
+  import('./pages/PrivacyPage'),
+  import('./pages/TermsPage'),
+  import('./pages/EditorialPolicyPage'),
+  import('./pages/ContentAccuracyPage'),
+  import('./pages/CertificatePolicyPage'),
+  import('./pages/DisclaimerPage'),
+  import('./pages/CopyrightPolicyPage'),
+  import('./pages/AccessibilityPage'),
+  import('./pages/WhyEduveltoPage'),
+  import('./pages/OpportunityGuidePage'),
+  import('./pages/StudyHubPage'),
+  import('./pages/LearnHubPage'),
+  import('./pages/LibraryPage'),
+  import('./pages/BookPage'),
+  import('./pages/ClassIndexPage'),
+  import('./pages/ClassDashboardPage'),
+  import('./pages/AcademicPracticePage'),
   import('./components/JobCards'),
   import('./components/DailyQuizWidget'),
   import('./components/HomeQuestionMakerPanel'),

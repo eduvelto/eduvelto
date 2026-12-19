@@ -102,18 +102,17 @@ describe('PRERENDER_STATIC_PATHS', () => {
       .map((f) => readFileSync(join(process.cwd(), 'src', 'lib', f), 'utf8'))
       .join('\n');
     // F1 (8 Dec 2026): the sitemap must NOT list noindexed pages.
-    // Thin practice chapters (< 3 questions, derived from
+    // Practice chapter pages (all of them, 19 Dec 2026; derived from
     // publicAcademicChaptersSlim.ts the same way prerender.mjs does)
     // and thin dictionary words leave the expected set.
     const thinPracticePaths = new Set<string>();
     const slimSource = readFileSync(join(process.cwd(), 'src', 'lib', 'publicAcademicChaptersSlim.ts'), 'utf8');
     for (const m of slimSource.matchAll(/id:\s*'([^']+)',\s*classId:\s*'([^']+)',\s*subjectId:\s*'([^']+)'[\s\S]*?questionCount:\s*(\d+)/g)) {
-      const [, chapterId, classId, subjectId, count] = m;
-      if (Number(count) < 3) {
-        thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
-        if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
-        if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
-      }
+      const [, chapterId, classId, subjectId] = m;
+      // 19 Dec 2026 (AdSense P0): every chapter page is excluded.
+      thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
+      if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
+      if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
     }
     const thinSlugs = getThinDictionarySlugs(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionaryThinWords.ts'), 'utf8'));
     const prerendered = new Set([
@@ -412,7 +411,11 @@ describe('jobs/admissions hub prerender templates (17 Dec 2026)', () => {
       expect(entryServer, `${page} missing from ssrReady preloads`).toContain(`import('./pages/${page}')`);
     }
     const prerender = readFileSync(join(process.cwd(), 'scripts', 'prerender.mjs'), 'utf8');
-    expect(prerender).toContain('dictionary|jobs|admissions');
+    // 19 Dec 2026 (AdSense P0): the shell-retry covers EVERY url
+    // (the old section allowlist left trust/class/games/life shells),
+    // and a retry that gains the H1 is accepted even when shorter.
+    expect(prerender).toContain("retry.html.includes('<h1')");
+    expect(prerender).not.toContain('dictionary|jobs|admissions');
     expect(PRERENDER_STATIC_PATHS).toContain('/jobs');
     expect(PRERENDER_STATIC_PATHS).toContain('/admissions');
   });
@@ -1306,6 +1309,16 @@ describe('stripSuspenseDiagnosticTemplates (18 Dec 2026)', () => {
     expect(out).not.toContain('data-stck');
     expect(out).not.toContain('did not finish this Suspense');
     expect(out).toContain('লোড হচ্ছে…');
+  });
+
+  it('also removes render-error diagnostic templates (window is not defined)', () => {
+    const html =
+      '<div><template data-msg="window is not defined" ' +
+      'data-stck="\n    at InstallPage (file:///home/x/dist-ssr/assets/InstallPage-y.js:1:1)"></template>' +
+      '<p>Install</p></div>';
+    const out = stripSuspenseDiagnosticTemplates(html);
+    expect(out).not.toContain('data-stck');
+    expect(out).toContain('<p>Install</p>');
   });
 
   it('leaves ordinary templates and markup untouched', () => {

@@ -2,9 +2,10 @@
 //
 // A real page (route /editorial-policy, linked from the footer and
 // /about). How Eduvelto content is written, sourced and reviewed —
-// including the "draft awaiting teacher review" practice. Fully
-// bilingual (24 Nov 2026 language system): headings + bodies in
-// Bangla and English. Last updated 24 November 2026.
+// Truthful-review rewrite 19 Dec 2026 (AdSense P0): the old text
+// claimed every lesson/question was teacher-reviewed before
+// publishing, which does not match the live draft/practice banks.
+// Fully bilingual. Last updated 19 December 2026.
 // Contact: ahmmizan23@gmail.com.
 
 import { PageShell } from '../components/PageShell';
@@ -39,8 +40,8 @@ export default function EditorialPolicyPage() {
     <PageShell titleBn="সম্পাদকীয় নীতি" titleEn="Editorial Policy — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬। এই নীতিতে লেখা আছে Eduvelto-র বিষয়বস্তু কীভাবে তৈরি হয়, কে তা যাচাই করে এবং ভুল পেলে কী করা হয়।',
-          en: 'Last updated: 24 November 2026. This policy explains how Eduvelto’s content is created, who reviews it, and what happens when a mistake is found.',
+          bn: 'সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬। এই নীতিতে লেখা আছে Eduvelto-র বিষয়বস্তু কীভাবে তৈরি হয়, কে তা যাচাই করে এবং ভুল পেলে কী করা হয়।',
+          en: 'Last updated: 19 December 2026. This policy explains how Eduvelto’s content is created, who reviews it, and what happens when a mistake is found.',
         })}
       </p>
 
@@ -63,20 +64,20 @@ export default function EditorialPolicyPage() {
       </Section>
 
       <Section
-        bn="২. প্রকাশের আগে যাচাই"
-        en="2. Review before publishing"
+        bn="২. যাচাই প্রক্রিয়া"
+        en="2. How review works"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>Before any lesson or question is published, a teacher reviews it — checking whether the information is correct, the language is clear, and the question’s answer is right.</li>
-            <li>No educational content is published without review.</li>
-            <li>Content still under review is marked “under review” — see the content accuracy policy for details.</li>
+            <li>Teacher review is an ongoing process on Eduvelto, not a completed gate: lessons, questions and explanations are checked against textbooks and official sources in batches, and corrections are applied as review proceeds.</li>
+            <li>Some practice material is published before its full teacher review is complete, so that students can practise with it. Such material must be treated as practice/draft content — check anything important against your textbook or the relevant official source.</li>
+            <li>Eduvelto does not claim that every published item has been teacher-verified, and it does not put a verification label on individual questions. Where a page states a source and date, that is the basis the information was checked against.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>কোনো পাঠ বা প্রশ্ন প্রকাশের আগে তা শিক্ষক যাচাই (teacher review) করে দেখেন — তথ্য সঠিক কি না, ভাষা স্পষ্ট কি না, প্রশ্নের উত্তর সঠিক কি না।</li>
-          <li>যাচাই ছাড়া কোনো শিক্ষামূলক বিষয়বস্তু প্রকাশ করা হয় না।</li>
-          <li>যাচাই চলমান এমন বিষয়বস্তুতে &ldquo;যাচাইাধীন&rdquo; লেখা থাকে — বিস্তারিত: বিষয়বস্তুর নির্ভুলতা নীতি।</li>
+          <li>Eduvelto-তে শিক্ষক যাচাই (teacher review) একটি চলমান প্রক্রিয়া, সম্পন্ন হয়ে যাওয়া কোনো ধাপ নয়: পাঠ, প্রশ্ন ও ব্যাখ্যা ধাপে ধাপে পাঠ্যবই ও অফিসিয়াল উৎসের সঙ্গে মিলিয়ে দেখা হয় এবং যাচাই এগোনোর সঙ্গে সঙ্গে সংশোধন করা হয়।</li>
+          <li>কিছু অনুশীলনী বিষয়বস্তু পুরো শিক্ষক যাচাই শেষ হওয়ার আগেই প্রকাশ করা হয়, যাতে শিক্ষার্থীরা তা দিয়ে অনুশীলন করতে পারে। এমন বিষয়বস্তুকে অনুশীলন/খসড়া হিসেবে ধরুন — গুরুত্বপূর্ণ কিছু হলে নিজের পাঠ্যবই বা সংশ্লিষ্ট অফিসিয়াল উৎস থেকে মিলিয়ে নিন।</li>
+          <li>Eduvelto দাবি করে না যে প্রকাশিত প্রতিটি বিষয় শিক্ষক-যাচাইকৃত, এবং প্রতিটি প্রশ্নে আলাদা যাচাইয়ের লেবেলও দেওয়া হয় না। কোনো পাতায় উৎস ও তারিখ দেওয়া থাকলে, সেই ভিত্তিতেই তথ্যটি মিলিয়ে দেখা হয়েছে।</li>
         </ul>
       </Section>
 
@@ -85,14 +86,14 @@ export default function EditorialPolicyPage() {
         en="3. The role of AI"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>No AI-generated writing is published without human review, and AI writing is never presented as human-reviewed writing.</li>
-            <li>AI may only be used as a draft or an aid — final responsibility rests with people.</li>
+            <li>AI may assist with drafting, translation and practice material. AI-assisted material is never presented as teacher-verified writing.</li>
+            <li>Human review of AI-assisted material is ongoing in batches (see section 2); until an item’s review is complete, treat it as practice/draft content and check important points against a textbook or official source. Final responsibility for what Eduvelto publishes rests with its founder.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>AI দিয়ে তৈরি কোনো লেখা মানুষের যাচাই ছাড়া প্রকাশ করা হয় না, এবং AI-এর লেখাকে মানুষের যাচাইকৃত লেখা বলে দেখানো হয় না।</li>
-          <li>AI শুধু খসড়া বা সহায়ক হিসেবে ব্যবহার হতে পারে — চূড়ান্ত দায়িত্ব মানুষের।</li>
+          <li>খসড়া লেখা, অনুবাদ ও অনুশীলনী বিষয়বস্তু তৈরিতে AI সহায়ক হিসেবে ব্যবহার হতে পারে। AI-সহায়তায় তৈরি বিষয়বস্তুকে কখনো শিক্ষক-যাচাইকৃত লেখা বলে দেখানো হয় না।</li>
+          <li>AI-সহায়তায় তৈরি বিষয়বস্তুর মানুষের যাচাই ধাপে ধাপে চলছে (দেখুন ২ নম্বর অংশ); কোনো বিষয়ের যাচাই শেষ না হওয়া পর্যন্ত সেটিকে অনুশীলন/খসড়া হিসেবে ধরুন এবং গুরুত্বপূর্ণ বিষয় পাঠ্যবই বা অফিসিয়াল উৎস থেকে মিলিয়ে নিন। Eduvelto যা প্রকাশ করে তার চূড়ান্ত দায়িত্ব প্রতিষ্ঠাতার।</li>
         </ul>
       </Section>
 

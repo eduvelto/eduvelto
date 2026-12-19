@@ -5248,10 +5248,16 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         } else {
           const ch = chapters.find((c) => c.id === chapterId);
           if (!ch) return null;
-          // Thin chapter: fewer than THIN_PRACTICE_MIN_QUESTIONS
-          // questions — live for students, noindex until it grows
-          // or is consolidated (see the rule above).
-          if (ch.questionCount < THIN_PRACTICE_MIN_QUESTIONS) thinPractice = true;
+          // AdSense P0 (19 Dec 2026): EVERY chapter practice page is
+          // noindexed + sitemap-excluded. The questions themselves
+          // are login-gated studying content, so the public static
+          // HTML can only carry the chapter title + login wall
+          // (~30 words, measured 19 Dec) — hundreds of near-identical
+          // thin pages in the sitemap. The hub and subject pages
+          // (real chapter listings) stay indexable; chapter pages
+          // stay live for students. Supersedes the <3-questions
+          // thin rule (THIN_PRACTICE_MIN_QUESTIONS, kept for history).
+          thinPractice = true;
           entry = {
             title: `${ch.name} — অনুশীলন | Eduvelto`,
             description: `${classBn} ${subjBn} — ${ch.name}। উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা। সম্পূর্ণ বিনামূল্যে। Eduvelto।`,
@@ -6619,8 +6625,9 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // Noindex (23 Nov 2026, AdSense Part 1): thin/empty pages stay
     // live but must not be indexed. Absent = indexable.
     // + 5 Dec 2026 (locale-noindex build): a URL whose language the
-    // page is not written in, and a practice chapter with fewer than
-    // THIN_PRACTICE_MIN_QUESTIONS questions, are noindexed too.
+    // page is not written in is noindexed too. + 19 Dec 2026
+    // (AdSense P0): every learn-practice CHAPTER page is noindexed
+    // (login-gated questions, ~30-word public shell).
     // + 7 Dec 2026 (item H): a thin dictionary word page is noindexed
     // too — the sitemap builder excludes it (F1), only the meta changes.
     ...(NOINDEX_STATIC.has(path) ||

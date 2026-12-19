@@ -29,15 +29,26 @@ import {
   type Opportunity,
 } from '../lib/opportunities';
 import { loadPublishedOpportunity } from '../lib/opportunitiesData';
+import { seedOpportunities } from '../lib/opportunitySeed';
 
 export default function OpportunityDetailPage() {
   const { t, lang } = useLanguage();
   const { oppId } = useParams<{ oppId: string }>();
-  const [item, setItem] = useState<Opportunity | null | undefined>(undefined);
+  // AdSense P0 (19 Dec 2026): initialise synchronously from the
+  // verified seed (the same fallback loadPublishedOpportunity uses
+  // when Firestore has no doc) so the prerendered static HTML
+  // carries the real listing instead of a 2-word loading shell.
+  // The effect below still runs and a Firestore doc, when present,
+  // replaces the seed row exactly as before.
+  const [item, setItem] = useState<Opportunity | null | undefined>(() =>
+    oppId ? (seedOpportunities().find((o) => o.docId === oppId) ?? undefined) : undefined,
+  );
 
   useEffect(() => {
     let alive = true;
-    setItem(undefined);
+    // Keep any seed-initialised listing on screen while Firestore
+    // loads; only an unknown id starts from the loading state.
+    setItem((prev) => (prev && prev.docId === oppId ? prev : undefined));
     if (!oppId) {
       setItem(null);
       return;

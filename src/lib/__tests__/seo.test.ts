@@ -1021,7 +1021,7 @@ describe('resolveRouteSeo — public routes', () => {
     const practiceGroupSource = readFileSync(`${libDir}/practiceGroupSeo.ts`, 'utf8');
     // F1 (8 Dec 2026): the committed sitemap must NOT list noindexed
     // pages. Filter thin dictionary words (same set prerender.mjs
-    // uses) and thin practice chapters (< 3 questions, derived from
+    // uses) and practice chapter pages (all of them, 19 Dec 2026; derived from
     // publicAcademicChaptersSlim.ts the same way prerender.mjs does,
     // including the class-9 -> class-10 and class-11 -> class-12
     // mirrors) out of the expected list.
@@ -1029,12 +1029,11 @@ describe('resolveRouteSeo — public routes', () => {
     const thinPracticePaths = new Set<string>();
     const slimSource = readFileSync(`${libDir}/publicAcademicChaptersSlim.ts`, 'utf8');
     for (const m of slimSource.matchAll(/id:\s*'([^']+)',\s*classId:\s*'([^']+)',\s*subjectId:\s*'([^']+)'[\s\S]*?questionCount:\s*(\d+)/g)) {
-      const [, chapterId, classId, subjectId, count] = m;
-      if (Number(count) < 3) {
-        thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
-        if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
-        if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
-      }
+      const [, chapterId, classId, subjectId] = m;
+      // 19 Dec 2026 (AdSense P0): every chapter page is excluded.
+      thinPracticePaths.add(`/learn/practice/${classId}/${subjectId}/${chapterId}`);
+      if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
+      if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
     }
     // F5 (8 Dec 2026): convert pair pages join the sitemap now that
     // they have real SEO — derived from lifeConverters.ts the same
@@ -3038,7 +3037,7 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
     }
   });
 
-  it('thin practice chapters (<3 questions) are noindexed; a full chapter stays indexable', () => {
+  it('every practice chapter page is noindexed (login-gated shell); hub/subject stay indexable', () => {
     expect(THIN_PRACTICE_MIN_QUESTIONS).toBe(3);
     // acad-class-9-eng-1st-topic-18 holds exactly 2 questions.
     const thin = resolveRouteSeo(
@@ -3046,11 +3045,12 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
     )!;
     expect(thin.robots).toBe('noindex, nofollow');
     expect(thin.title).toContain('Reading — Sports');
-    // Same class/subject, 6 questions — indexable.
+    // 19 Dec 2026 (AdSense P0): even a full chapter (6 questions) is
+    // noindexed — its public static HTML is only title + login wall.
     const full = resolveRouteSeo(
       '/bn/learn/practice/class-9/english-1st/acad-class-9-eng-1st-topic-2',
     )!;
-    expect(full.robots).toBeUndefined();
+    expect(full.robots).toBe('noindex, nofollow');
     // The subject hub (lists all chapters) stays indexable.
     expect(resolveRouteSeo('/bn/learn/practice/class-9/english-1st')!.robots).toBeUndefined();
   });

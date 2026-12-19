@@ -4,7 +4,8 @@
 // /about). How accurate Eduvelto's information is, what "verified"
 // means, and where to check important dates and fees. Fully bilingual
 // (24 Nov 2026 language system): headings + bodies in Bangla and
-// English. Last updated 24 November 2026.
+// Truthful-review rewrite 19 Dec 2026 (AdSense P0), matching the
+// editorial policy. Last updated 19 December 2026.
 // Contact: ahmmizan23@gmail.com.
 
 import { PageShell } from '../components/PageShell';
@@ -39,8 +40,8 @@ export default function ContentAccuracyPage() {
     <PageShell titleBn="বিষয়বস্তুর নির্ভুলতা নীতি" titleEn="Content Accuracy Policy — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬। Eduvelto সঠিক তথ্য দেওয়ার চেষ্টা করে। এই নীতিতে লেখা আছে আমরা নির্ভুলতা কীভাবে ধরে রাখি এবং আমাদের সীমা কোথায়।',
-          en: 'Last updated: 24 November 2026. Eduvelto tries to give accurate information. This policy explains how we maintain accuracy and where our limits are.',
+          bn: 'সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬। Eduvelto সঠিক তথ্য দেওয়ার চেষ্টা করে। এই নীতিতে লেখা আছে আমরা নির্ভুলতা কীভাবে ধরে রাখি এবং আমাদের সীমা কোথায়।',
+          en: 'Last updated: 19 December 2026. Eduvelto tries to give accurate information. This policy explains how we maintain accuracy and where our limits are.',
         })}
       </p>
 
@@ -49,30 +50,30 @@ export default function ContentAccuracyPage() {
         en="1. Accuracy standard"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>Before any information is published, it is checked against an official source — an official circular, a textbook, or a publication of the relevant authority.</li>
-            <li>If information cannot be verified, it is not published — or it is published marked “under review”.</li>
+            <li>Factual information such as circulars, exam patterns, dates and fees is checked against an official source — an official circular, a textbook, or a publication of the relevant authority — and the source is stated where the page gives one.</li>
+            <li>Checking of lessons and practice questions is an ongoing, batch-by-batch process. Some practice material is published before its full check is complete; treat it as practice/draft content and verify anything important against your textbook or the official source.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>কোনো তথ্য প্রকাশের আগে তা অফিসিয়াল উৎসের সঙ্গে মিলিয়ে দেখা হয় — অফিসিয়াল বিজ্ঞপ্তি, পাঠ্যবই বা সংশ্লিষ্ট কর্তৃপক্ষের প্রকাশনা।</li>
-          <li>তথ্য যাচাই না হলে তা প্রকাশ করা হয় না, অথবা &ldquo;যাচাইাধীন&rdquo; লেখা দিয়ে প্রকাশ করা হয়।</li>
+          <li>বিজ্ঞপ্তি, পরীক্ষার ধরন, তারিখ ও ফির মতো তথ্যভিত্তিক বিষয় অফিসিয়াল উৎসের সঙ্গে মিলিয়ে দেখা হয় — অফিসিয়াল বিজ্ঞপ্তি, পাঠ্যবই বা সংশ্লিষ্ট কর্তৃপক্ষের প্রকাশনা — এবং পাতায় উৎস দেওয়া থাকলে সেটিই সেই ভিত্তি।</li>
+          <li>পাঠ ও অনুশীলন প্রশ্নের যাচাই ধাপে ধাপে চলমান একটি প্রক্রিয়া। কিছু অনুশীলনী বিষয়বস্তু পুরো যাচাই শেষ হওয়ার আগেই প্রকাশ করা হয়; সেগুলোকে অনুশীলন/খসড়া হিসেবে ধরুন এবং গুরুত্বপূর্ণ কিছু হলে পাঠ্যবই বা অফিসিয়াল উৎস থেকে যাচাই করুন।</li>
         </ul>
       </Section>
 
       <Section
-        bn="২. “যাচাইকৃত” মানে কী"
+        bn="২. যাচাইয়ের লেবেল সম্পর্কে"
         en='2. What "verified" means'
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>The word “verified” is used only when the information has actually been checked against an official source.</li>
-            <li>Unverified information is never labelled “verified”.</li>
+            <li>Eduvelto does not put a “verified” label on individual questions, and does not claim that all published material has completed teacher review.</li>
+            <li>Where a page does state that information was checked against a named official source, that check has actually been done. The absence of such a statement means the item’s review may still be in progress.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>&ldquo;যাচাইকৃত&rdquo; লেখা শুধু তখনই ব্যবহার করা হয়, যখন তথ্যটি আসলেই অফিসিয়াল উৎসের সঙ্গে মিলিয়ে যাচাই করা হয়েছে।</li>
-          <li>যাচাই না করা তথ্যে &ldquo;যাচাইকৃত&rdquo; লেখা হয় না।</li>
+          <li>Eduvelto প্রতিটি প্রশ্নে আলাদা &ldquo;যাচাইকৃত&rdquo; লেবেল দেয় না, এবং প্রকাশিত সব বিষয়বস্তুর শিক্ষক যাচাই শেষ হয়েছে এমন দাবিও করে না।</li>
+          <li>কোনো পাতায় নির্দিষ্ট অফিসিয়াল উৎসের সঙ্গে মিলিয়ে দেখার কথা বলা থাকলে, সেই যাচাই আসলেই করা হয়েছে। এমন কথা না থাকলে বুঝতে হবে ওই বিষয়ের যাচাই এখনো চলমান থাকতে পারে।</li>
         </ul>
       </Section>
 
@@ -97,14 +98,12 @@ export default function ContentAccuracyPage() {
         en="4. Outdated information"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>When outdated or expired information is found, it is updated, or marked on the page as “outdated information — update in progress”.</li>
-            <li>The update date is shown on the page.</li>
+            <li>When outdated or expired information is found, it is updated or corrected; where a page carries a date, that date shows when the information was last checked or updated.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>পুরনো বা মেয়াদোত্তীর্ণ তথ্য পেলে তা হালনাগাদ করা হয়, অথবা পাতায় &ldquo;পুরনো তথ্য — হালনাগাদ চলছে&rdquo; বলে চিহ্নিত করা হয়।</li>
-          <li>হালনাগাদের তারিখ পাতায় দেখানো হয়।</li>
+          <li>পুরনো বা মেয়াদোত্তীর্ণ তথ্য পেলে তা হালনাগাদ বা সংশোধন করা হয়; পাতায় তারিখ দেওয়া থাকলে তা থেকে বোঝা যায় তথ্যটি সর্বশেষ কবে যাচাই বা হালনাগাদ করা হয়েছে।</li>
         </ul>
       </Section>
 
