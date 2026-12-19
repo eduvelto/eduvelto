@@ -31429,10 +31429,10 @@
 },
 {
 "w": "whether",
-"pos": "pron",
-"def": "Which of two",
-"bn": "কিনা; দুটির মধ্যে কোনটি",
-"ex": "\"Whether is better, the gift or the donor? / Come to me,\" / Quoth the pine tree, \"I am the giver of honor.\"",
+"pos": "conj",
+"def": "used to introduce a choice or doubt between two possibilities, or to ask if something is true",
+"bn": "কিনা (দুটি সম্ভাবনার মধ্যে কোনটি, তা বোঝাতে)",
+"ex": "I do not know whether he will come or not.",
 "ipa": "/ˈwɛðə(ɹ)/"
 },
 {
