@@ -1001,7 +1001,7 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
   const head = [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
-    thin ? '<meta name="robots" content="noindex" />' : '',
+    thin ? '<meta name="robots" content="noindex, follow" />' : '',
     `<link rel="canonical" href="${canonical}" />`,
     // Slice D (18 Dec 2026): a noindexed (thin) word page carries no
     // hreflang — the indexable twin does not list it back.
@@ -1717,9 +1717,10 @@ async function handleRequest(context) {
           'Referrer-Policy': 'strict-origin-when-cross-origin',
           'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=(), serial=()',
           'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
-          // Thin word: noindex header too, matching its robots meta
-          // (entry[6] is the thin flag — see buildDictionaryWordPage).
-          ...(entry[6] === 1 ? { 'X-Robots-Tag': 'noindex' } : {}),
+          // Non-core word: noindex, follow header too, matching its
+          // robots meta (entry[6] is the noindex flag — owner cut
+          // 19 Dec 2026; page stays live, self-canonical).
+          ...(entry[6] === 1 ? { 'X-Robots-Tag': 'noindex, follow' } : {}),
         },
       });
     } catch {

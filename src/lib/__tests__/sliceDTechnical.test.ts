@@ -202,7 +202,8 @@ describe('hreflang on noindex pages', () => {
   it('dictionary: thin word has no hreflang, complete word keeps bn/en/x-default', () => {
     const shell = '<html lang="bn"><head><!--DICT_HEAD--></head><body><!--DICT_BODY--></body></html>';
     const thin = buildDictionaryWordPage(shell, 'en', 'xyz', ['xyz', '', 'def', 'অর্থ', '', '', 1]);
-    expect(thin).toContain('name="robots" content="noindex"');
+    expect(thin).toContain('name="robots" content="noindex, follow"');
+    expect(thin).toContain('rel="canonical" href="https://eduvelto.com/en/dictionary/xyz"');
     expect(thin).not.toContain('hreflang=');
     const full = buildDictionaryWordPage(shell, 'en', 'time', ['time', 'noun', 'def', 'সময়', '', '', 0]);
     expect(full).toContain('hreflang="bn"');

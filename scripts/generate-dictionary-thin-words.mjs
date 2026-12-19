@@ -8,9 +8,16 @@
 // never counted as verified — same status as AI synonyms.
 //
 // A thin word page stays LIVE for users but is EXCLUDED from the
-// sitemap and not prerendered, and carries robots 'noindex, nofollow'
-// (see isThinDictionaryWord() in src/lib/seo.ts) until enrichment
-// lifts it out of this set.
+// sitemap and not prerendered, and carries robots 'noindex, follow'
+// until enrichment lifts it out of this set.
+//
+// INDEXATION CUT (owner, 19 Dec 2026, AdSense Low Value Content):
+// only a strong CORE set stays indexable + in the sitemap. Core =
+// complete AND CEFR level AND Bangla example AND synonyms AND IPA
+// AND definition >= 6 words AND example >= 4 words AND a definition
+// no other entry shares. Every other word (thin + weak/incomplete)
+// stays LIVE with its own self-canonical, robots 'noindex, follow',
+// and leaves the sitemap until enrichment lifts it into the core.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write
@@ -218,6 +225,13 @@ export function computeThinWords() {
 
   const thin = [];
   const complete = [];
+  const indexable = [];
+  const defCounts = new Map();
+  for (const w of words) {
+    const d = String(w.def ?? '').trim().toLowerCase();
+    defCounts.set(d, (defCounts.get(d) ?? 0) + 1);
+  }
+  const wordCount = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean).length;
   const byMissing = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
   for (const w of words) {
     let present = 0;
@@ -233,13 +247,25 @@ export function computeThinWords() {
     // Slugs are lowercase (dictionarySlug) — store lowercase keys.
     if (present <= 3) thin.push(w.w.toLowerCase());
     else complete.push(w.w.toLowerCase());
+    if (
+      present >= 4 &&
+      cefr.has(key) &&
+      bnEx.has(key) &&
+      syn.has(key) &&
+      typeof w.ipa === 'string' && w.ipa.trim() !== '' &&
+      wordCount(w.def) >= 6 &&
+      wordCount(w.ex) >= 4 &&
+      defCounts.get(String(w.def ?? '').trim().toLowerCase()) === 1
+    ) indexable.push(w.w.toLowerCase());
   }
   thin.sort();
   complete.sort();
+  indexable.sort();
   return {
     words: words.length,
     thin,
     complete,
+    indexable,
     byMissing,
     coverage: {
       ipa: words.filter((w) => typeof w.ipa === 'string' && w.ipa.trim() !== '').length,
@@ -280,6 +306,7 @@ function render(result) {
       c.collocations +
       '.',
     '// By missing-count: ' + JSON.stringify(result.byMissing) + '.',
+    '// Indexable core (19 Dec 2026 cut): ' + result.indexable.length + ' words; all other words noindex, follow + out of sitemap, pages stay live.',
   ];
   return (
     headerLines.join('\n') +
@@ -296,7 +323,18 @@ function render(result) {
     ' *  so only real, indexable word pages emit it (12 Dec 2026 SEO order). */\n' +
     'export const COMPLETE_DICTIONARY_WORDS: ReadonlySet<string> = new Set([\n' +
     result.complete.map((w) => '  ' + JSON.stringify(w) + ',').join('\n') +
-    '\n]);\n'
+    '\n]);\n\n' +
+    '/** Strong core words that stay indexable + in the sitemap (owner cut, 19 Dec 2026:\n' +
+    ' *  complete + CEFR + Bangla example + synonyms + IPA + definition >= 6 words +\n' +
+    ' *  example >= 4 words + unique definition). Every other word page stays live\n' +
+    ' *  with its own self-canonical and robots noindex, follow. */\n' +
+    'export const INDEXABLE_DICTIONARY_WORDS: ReadonlySet<string> = new Set([\n' +
+    result.indexable.map((w) => '  ' + JSON.stringify(w) + ',').join('\n') +
+    '\n]);\n\n' +
+    '/** How many dictionary words are in the indexable core. */\n' +
+    'export const INDEXABLE_DICTIONARY_WORD_COUNT = ' +
+    result.indexable.length +
+    ';\n'
   );
 }
 

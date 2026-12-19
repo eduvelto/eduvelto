@@ -30,7 +30,7 @@ import WORDS_BATCH_04 from './dictionary/words-batch-04.json';
 import WORDS_BATCH_05 from './dictionary/words-batch-05.json';
 import WORDS_BATCH_06 from './dictionary/words-batch-06.json';
 import WORDS_BATCH_07 from './dictionary/words-batch-07.json';
-import { THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
+import { INDEXABLE_DICTIONARY_WORDS, THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { registerDictionaryBnLookup } from './seoCore';
 
 export interface DictionaryWord {
@@ -150,10 +150,10 @@ export function dictionaryRoutes(): string[] {
  *  as batches land — dictionary.test.ts guards the current split;
  *  no enrichment is ever invented to lift a word out of thin. */
 export function dictionaryPrerenderRoutes(): string[] {
-  const thinSlugs = new Set([...THIN_DICTIONARY_WORDS].map((w) => dictionarySlug(w)));
+  const coreSlugs = new Set([...INDEXABLE_DICTIONARY_WORDS].map((w) => dictionarySlug(w)));
   return dictionaryRoutes()
     .slice(0, DICTIONARY_PRERENDER_LIMIT)
-    .filter((route) => !thinSlugs.has(route.slice('/dictionary/'.length)));
+    .filter((route) => coreSlugs.has(route.slice('/dictionary/'.length)));
 }
 
 /** First Bangla sense of a meaning string, for SEO titles
@@ -196,6 +196,12 @@ export function isThinDictionaryWord(word: string): boolean {
   return THIN_DICTIONARY_WORDS.has(word.trim().toLowerCase());
 }
 
+/** True when a word is in the strong indexable core (owner cut,
+ *  19 Dec 2026). Related-link builders link core words only. */
+export function isIndexableDictionaryWord(word: string): boolean {
+  return INDEXABLE_DICTIONARY_WORDS.has(word.trim().toLowerCase());
+}
+
 /** Related-word links for a word page: prev/next neighbours first,
  *  then same-initial words in index (frequency) order, capped at
  *  `limit`. Thin (noindex) words are never linked here; the word
@@ -210,7 +216,7 @@ export function dictionaryRelatedWords(
   const out: { w: string; bn: string }[] = [];
   const push = (w: string, bn: string) => {
     if (out.length >= limit) return;
-    if (w === entry.w || isThinDictionaryWord(w)) return;
+    if (w === entry.w || !isIndexableDictionaryWord(w)) return;
     if (out.some((o) => o.w === w)) return;
     out.push({ w, bn });
   };

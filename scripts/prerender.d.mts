@@ -85,6 +85,7 @@ export function getToolPaths(source: string): string[];
 export function getPracticeGroupPaths(source: string): string[];
 export function getDictionaryWordPaths(wordsJson: unknown): string[];
 export function getThinDictionarySlugs(thinWordsSource: string): Set<string>;
+export function getIndexableDictionarySlugs(thinWordsSource: string): Set<string>;
 export function getConvertPairPaths(source: string): string[];
 export function isPhasedPath(barePath: string): boolean;
 export function langsForPath(barePath: string): string[];

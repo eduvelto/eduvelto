@@ -91,7 +91,7 @@ import {
   getConvertPairPaths,
   getDictionaryWordPaths,
   getPracticeGroupPaths,
-  getThinDictionarySlugs,
+  getIndexableDictionarySlugs,
   getToolPaths,
   indexableLangsForPath,
   langsForPath,
@@ -1025,7 +1025,7 @@ describe('resolveRouteSeo — public routes', () => {
     // publicAcademicChaptersSlim.ts the same way prerender.mjs does,
     // including the class-9 -> class-10 and class-11 -> class-12
     // mirrors) out of the expected list.
-    const thinSlugs = getThinDictionarySlugs(readFileSync(`${libDir}/dictionaryThinWords.ts`, 'utf8'));
+    const coreSlugs = getIndexableDictionarySlugs(readFileSync(`${libDir}/dictionaryThinWords.ts`, 'utf8'));
     const thinPracticePaths = new Set<string>();
     const slimSource = readFileSync(`${libDir}/publicAcademicChaptersSlim.ts`, 'utf8');
     for (const m of slimSource.matchAll(/id:\s*'([^']+)',\s*classId:\s*'([^']+)',\s*subjectId:\s*'([^']+)'[\s\S]*?questionCount:\s*(\d+)/g)) {
@@ -1046,7 +1046,7 @@ describe('resolveRouteSeo — public routes', () => {
         ...getToolPaths(toolsSource),
         ...getDictionaryWordPaths(wordsJson)
           .slice(0, DICTIONARY_PRERENDER_LIMIT)
-          .filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length))),
+          .filter((p) => coreSlugs.has(p.slice('/dictionary/'.length))),
         // Question SEO Phase B (4 Dec 2026): one sitemap loc per
         // practice group, derived from the committed table the same
         // way prerender.mjs derives them.
@@ -1131,6 +1131,13 @@ describe('resolveRouteSeo — public routes', () => {
     // DefinedTerm only on complete word pages — never thin/unknown.
     const typesOf = (p: string) =>
       (resolveRouteSeo(p)!.jsonLd as Array<Record<string, unknown>>).map((o) => o['@type']);
+    // Owner indexation cut (19 Dec 2026): non-core words (thin 'the',
+    // weak 'smartphone') stay live, own self-canonical, noindex, follow;
+    // core 'ability' stays indexable.
+    expect(resolveRouteSeo('/dictionary/the')!.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/dictionary/the')!.canonical).toContain('/dictionary/the');
+    expect(resolveRouteSeo('/dictionary/smartphone')!.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/dictionary/ability')!.robots).toBeUndefined();
     expect(typesOf('/dictionary/ability')).toContain('DefinedTerm');
     expect(typesOf('/dictionary/abandonment-xyz')).not.toContain('DefinedTerm');
   });
@@ -1935,7 +1942,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(36);
+    expect(published.length).toBe(40); // +4 scholarships 19 Dec 2026
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(
@@ -3089,7 +3096,7 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     for (const path of ['/bn/dictionary/aah', '/en/dictionary/aah']) {
       const seo = resolveRouteSeo(path);
       expect(seo, `no SEO for ${path}`).not.toBeNull();
-      expect(seo!.robots, path).toBe('noindex, nofollow');
+      expect(seo!.robots, path).toBe('noindex, follow'); // owner cut 19 Dec 2026
     }
   });
 
@@ -3103,12 +3110,13 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     }
   });
 
-  it('thin word pages stay in the sitemap (noindex only removes the meta, never the URL)', () => {
+  it('non-core word pages leave the sitemap, core stay (owner cut 19 Dec 2026)', () => {
     const xml = readFileSync(
       fileURLToPath(new URL('../../../public/sitemap.xml', import.meta.url)),
       'utf8',
     );
-    expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/abandon</loc>');
+    expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/abandon</loc>');
+    expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/aah</loc>');
     expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/be</loc>');
   });
 

@@ -1422,6 +1422,31 @@ export function getThinDictionarySlugs(thinWordsSource) {
   return slugs;
 }
 
+/** Indexable-core dictionary slugs (owner cut, 19 Dec 2026): parse the
+ *  INDEXABLE_DICTIONARY_WORDS Set block from the generated source.
+ *  Only these word pages stay in the sitemap; every other word page
+ *  stays live, self-canonical, robots noindex, follow (Function flag
+ *  in dictionary-words.json + seo.ts mirror). */
+export function getIndexableDictionarySlugs(thinWordsSource) {
+  const marker = thinWordsSource.indexOf('INDEXABLE_DICTIONARY_WORDS');
+  const start = marker === -1 ? -1 : thinWordsSource.indexOf('new Set([', marker);
+  const end = start === -1 ? -1 : thinWordsSource.indexOf(']);', start);
+  if (start === -1 || end === -1) throw new Error('dictionaryThinWords.ts: could not find the INDEXABLE_DICTIONARY_WORDS Set block.');
+  const block = thinWordsSource.slice(start, end);
+  const slugs = new Set();
+  for (const m of block.matchAll(/"([^"]+)"/g)) {
+    const slug = String(m[1])
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    if (slug) slugs.add(slug);
+  }
+  return slugs;
+}
+
 /** Converter pair URLs (28 Nov 2026, owner safety rule 4;
  *  prerendered since Phase 3.1, 18 Dec 2026): one dynamic
  *  client-side route (/convert/:pair) renders every registry
@@ -2425,7 +2450,7 @@ export function dictionarySlugOf(word) {
     .replace(/^-|-$/g, '');
 }
 
-export function buildDictionaryWordsData(words, thinSlugs) {
+export function buildDictionaryWordsData(words, noindexSlugs) {
   const data = {};
   for (const entry of words) {
     const slug = dictionarySlugOf(entry.w);
@@ -2437,7 +2462,9 @@ export function buildDictionaryWordsData(words, thinSlugs) {
       String(entry.bn ?? ''),
       String(entry.ex ?? ''),
       String(entry.ipa ?? ''),
-      thinSlugs.has(slug) ? 1 : 0,
+      // entry[6] = noindex flag: 1 for every non-core word (thin +
+      // weak/incomplete, owner cut 19 Dec 2026), 0 for core words.
+      noindexSlugs.has(slug) ? 1 : 0,
     ];
   }
   return data;
@@ -2743,6 +2770,7 @@ async function main() {
   let dictionaryWordPaths = [];
   let dictionaryWordEntries = [];
   let thinDictionarySlugs = new Set();
+  let noindexDictionarySlugs = new Set();
   try {
     const wordsJson = [
       ...JSON.parse(readFileSync(join(root, 'src/lib/dictionary/words-batch-01.json'), 'utf8')),
@@ -2756,9 +2784,15 @@ async function main() {
     dictionaryWordPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
     dictionaryWordEntries = wordsJson.slice(0, DICTIONARY_PRERENDER_LIMIT);
     console.log(`Dictionary words: ${dictionaryWordPaths.length} paths (prerender cap ${DICTIONARY_PRERENDER_LIMIT} of ${wordsJson.length} words)`);
-    thinDictionarySlugs = getThinDictionarySlugs(readFileSync(join(root, 'src/lib/dictionaryThinWords.ts'), 'utf8'));
-    const completeCount = dictionaryWordPaths.filter((p) => !thinDictionarySlugs.has(p.slice('/dictionary/'.length))).length;
-    console.log(`Dictionary: ${completeCount} complete word pages in sitemap (Function-served, 15 Dec 2026), ${dictionaryWordPaths.length - completeCount} thin word pages not in sitemap (noindex)`);
+    const thinWordsSource = readFileSync(join(root, 'src/lib/dictionaryThinWords.ts'), 'utf8');
+    thinDictionarySlugs = getThinDictionarySlugs(thinWordsSource);
+    const indexableSlugs = getIndexableDictionarySlugs(thinWordsSource);
+    noindexDictionarySlugs = new Set(
+      dictionaryWordPaths
+        .map((p) => p.slice('/dictionary/'.length))
+        .filter((slug) => !indexableSlugs.has(slug)),
+    );
+    console.log(`Dictionary: ${indexableSlugs.size} core word pages in sitemap (owner cut 19 Dec 2026), ${noindexDictionarySlugs.size} non-core word pages live + noindex, follow + out of sitemap (${thinDictionarySlugs.size} of them thin)`);
   } catch (err) {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
@@ -2926,7 +2960,7 @@ async function main() {
     // they leave the sitemap (F1, 8 Dec 2026 — a noindexed page must
     // not be submitted).
     const isThinDictionaryPath =
-      barePath.startsWith('/dictionary/') && thinDictionarySlugs.has(barePath.slice('/dictionary/'.length));
+      barePath.startsWith('/dictionary/') && noindexDictionarySlugs.has(barePath.slice('/dictionary/'.length));
     // 15 Dec 2026: NO dictionary word page is rendered to a file —
     // the Pages Function serves them from dictionary-words.json
     // (20,000-file deployment limit, see buildDictionaryWordsData).
@@ -3042,7 +3076,7 @@ async function main() {
   // One JSON + one shell replace ~12k prerendered word files; the
   // Pages Function injects head/body per word. Written in full by
   // every slice run, like the sitemap.
-  const dictionaryData = buildDictionaryWordsData(dictionaryWordEntries, thinDictionarySlugs);
+  const dictionaryData = buildDictionaryWordsData(dictionaryWordEntries, noindexDictionarySlugs);
   writeFile(distDir, 'dictionary-words.json', `${JSON.stringify(dictionaryData)}\n`);
   writeFile(distDir, 'dictionary-shell.html', buildDictionaryShell(template));
   // Clean not-found shell (Phase 3.1): written in full by every

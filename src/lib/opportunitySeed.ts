@@ -836,8 +836,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'nl-scholarship-2027', type: 'scholarship',
-    titleBn: 'NL Scholarship ২০২৭-২৮ — নেদারল্যান্ডস, প্রথম বছরে ৫,০০০ ইউরো',
-    titleEn: 'NL Scholarship 2027-28 — Netherlands, €5,000 first year',
+    titleBn: 'NL Scholarship ২০২৭-২৮ — নেদারল্যান্ডস',
+    titleEn: 'NL Scholarship 2027-28 — Netherlands',
     organizationBn: 'Study in NL / অংশগ্রহণকারী ডাচ প্রতিষ্ঠান', organizationEn: 'Study in NL / participating Dutch institutions',
     countryBn: 'নেদারল্যান্ডস', countryEn: 'Netherlands',
     eligibilityBn: 'EEA-এর বাইরের নাগরিক (বাংলাদেশিসহ), আগে নেদারল্যান্ডসে পড়াশোনা নয়, অংশগ্রহণকারী প্রতিষ্ঠানে পূর্ণকালীন স্নাতক/স্নাতকোত্তর প্রোগ্রামে আবেদন।',
@@ -853,8 +853,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'aalto-excellence-scholarship-2027', type: 'scholarship',
-    titleBn: 'Aalto University Excellence Scholarship ২০২৭ — ফিনল্যান্ড, পূর্ণ টিউশন মওকুফ',
-    titleEn: 'Aalto University Excellence Scholarship 2027 — Finland, full tuition waiver',
+    titleBn: 'Aalto Excellence Scholarship ২০২৭ — ফিনল্যান্ড',
+    titleEn: 'Aalto Excellence Scholarship 2027 — Finland',
     organizationBn: 'Aalto University, ফিনল্যান্ড', organizationEn: 'Aalto University, Finland',
     countryBn: 'ফিনল্যান্ড', countryEn: 'Finland',
     eligibilityBn: 'EU/EEA-এর বাইরের টিউশন-ফি-প্রদানকারী শিক্ষার্থী (বাংলাদেশিসহ); ভর্তির আবেদনের মধ্যেই বৃত্তির বিবেচনা চাইতে হয়।',
@@ -870,8 +870,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'helsinki-masters-scholarship-2027', type: 'scholarship',
-    titleBn: 'University of Helsinki স্নাতকোত্তর বৃত্তি ২০২৭ — ৫০%/১০০% টিউশন মওকুফ',
-    titleEn: 'University of Helsinki Master’s Scholarship 2027 — 50%/100% tuition waiver',
+    titleBn: 'Helsinki স্নাতকোত্তর বৃত্তি ২০২৭',
+    titleEn: 'Helsinki Master’s Scholarship 2027',
     organizationBn: 'University of Helsinki, ফিনল্যান্ড', organizationEn: 'University of Helsinki, Finland',
     countryBn: 'ফিনল্যান্ড', countryEn: 'Finland',
     eligibilityBn: 'EU/EEA-এর বাইরের টিউশন-ফি-প্রদানকারী শিক্ষার্থী (বাংলাদেশিসহ); বৃত্তি মাত্র একটি প্রোগ্রামের জন্য।',
@@ -887,8 +887,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'bristol-think-big-2027', type: 'scholarship',
-    titleBn: 'University of Bristol Think Big বৃত্তি ২০২৭ — যুক্তরাজ্য',
-    titleEn: 'University of Bristol Think Big Scholarship 2027 — UK',
+    titleBn: 'Bristol Think Big বৃত্তি ২০২৭',
+    titleEn: 'Bristol Think Big Scholarship 2027',
     organizationBn: 'University of Bristol, যুক্তরাজ্য', organizationEn: 'University of Bristol, UK',
     countryBn: 'যুক্তরাজ্য', countryEn: 'United Kingdom',
     eligibilityBn: 'বিদেশি ফি-হারের শিক্ষার্থী (বাংলাদেশিসহ), যোগ্য স্নাতক/স্নাতকোত্তর taught প্রোগ্রামে আবেদন করা থাকতে হবে।',

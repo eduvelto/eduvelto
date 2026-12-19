@@ -38,6 +38,7 @@ import {
   getConvertPairPaths,
   getDictionaryWordPaths,
   getThinDictionarySlugs,
+  getIndexableDictionarySlugs,
   getGuidePaths,
   getGuideSlugs,
   getPracticeGroupPaths,
@@ -114,7 +115,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
       if (classId === 'class-9') thinPracticePaths.add(`/learn/practice/class-10/${subjectId}/${chapterId}`);
       if (classId === 'class-11') thinPracticePaths.add(`/learn/practice/class-12/${subjectId}/${chapterId}`);
     }
-    const thinSlugs = getThinDictionarySlugs(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionaryThinWords.ts'), 'utf8'));
+    const coreSlugs = getIndexableDictionarySlugs(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionaryThinWords.ts'), 'utf8'));
     const prerendered = new Set([
       ...PRERENDER_STATIC_PATHS,
       ...getAcademicPracticePaths(academicSource).filter((p) => !thinPracticePaths.has(p)),
@@ -139,7 +140,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
         ...JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionary', 'words-batch-07.json'), 'utf8')),
       ])
         .slice(0, DICTIONARY_PRERENDER_LIMIT)
-        .filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length))),
+        .filter((p) => coreSlugs.has(p.slice('/dictionary/'.length))),
       // F5 (8 Dec 2026): convert pair pages join the sitemap now that
       // they have real SEO — sitemap-only, never prerendered.
       ...getConvertPairPaths(readFileSync(join(process.cwd(), 'src', 'lib', 'lifeConverters.ts'), 'utf8')),
@@ -1076,6 +1077,7 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // split below must match dictionaryPrerenderRoutes() exactly.
     const thinSource = readFileSync(join(process.cwd(), 'src', 'lib', 'dictionaryThinWords.ts'), 'utf8');
     const thinSlugs = getThinDictionarySlugs(thinSource);
+    const coreSlugs = getIndexableDictionarySlugs(thinSource);
     // The header's by-missing counts ("0".."5") are NOT words — the
     // parser reads only the Set block.
     // 5,086 after the 8 Dec 2026 ranking-push Bangla-examples
@@ -1191,7 +1193,7 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
       ),
     ];
     const allPaths = getDictionaryWordPaths(wordsJson).slice(0, DICTIONARY_PRERENDER_LIMIT);
-    const rendered = allPaths.filter((p) => !thinSlugs.has(p.slice('/dictionary/'.length)));
+    const rendered = allPaths.filter((p) => coreSlugs.has(p.slice('/dictionary/'.length)));
     // 6702 complete words at the 14 Dec 2026 thin count (93 thin after
     // the ranking-push Bangla-examples batch-03, batch-04, batch-05,
     // batch-06, batch-07, batch-08, batch-09, batch-10, batch-11, batch-12, batch-13, batch-14, batch-15, batch-16, batch-17, batch-18, batch-19, batch-20, batch-21, batch-22, batch-23, batch-24, batch-25, batch-26, batch-27, batch-28, batch-29, batch-30, batch-31, batch-32, batch-33, batch-34, batch-35, batch-36, batch-37, batch-38, batch-39, batch-40, batch-41, batch-42, batch-43, batch-44, batch-45, batch-46, batch-47, batch-48, batch-49, batch-50, batch-51, batch-52, batch-53, batch-54, batch-55, batch-56, batch-57, batch-58, batch-59, batch-60, batch-61, batch-62, batch-63, batch-64, batch-65, batch-66, batch-67, batch-68, batch-69 and batch-70 and batch-71 and batch-72 and batch-73 and batch-74 and batch-75 and batch-76 each lifted 25 words); the number grows as enrichment
@@ -1200,22 +1202,22 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
     // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
     // 6782 after words batch-07 (+70) + whichever/thou lift (19 Dec 2026).
-    expect(rendered).toHaveLength(6782);
-    expect(rendered).toContain('/dictionary/abandon');
+    expect(rendered).toHaveLength(1810); // owner indexation cut 19 Dec 2026: strong core only
+    expect(rendered).not.toContain('/dictionary/abandon'); // non-core: live + noindex, follow
     expect(rendered).toContain('/dictionary/be');
-    expect(rendered).toContain('/dictionary/color');
-    expect(rendered).toContain('/dictionary/communist');
-    expect(rendered).toContain('/dictionary/developed');
-    expect(rendered).toContain('/dictionary/fatigue');
-    expect(rendered).toContain('/dictionary/gastric');
-    expect(rendered).toContain('/dictionary/increasing');
-    expect(rendered).toContain('/dictionary/locker');
-    expect(rendered).toContain('/dictionary/nuisance');
-    expect(rendered).toContain('/dictionary/privately');
-    expect(rendered).toContain('/dictionary/rightly');
-    expect(rendered).toContain('/dictionary/sometime');
-    expect(rendered).toContain('/dictionary/teen');
-    expect(rendered).toContain('/dictionary/upward');
+    expect(rendered).not.toContain('/dictionary/color'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/communist'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/developed'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/fatigue'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/gastric'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/increasing'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/locker'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/nuisance'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/privately'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/rightly'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/sometime'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/teen'); // non-core: live + noindex, follow
+    expect(rendered).not.toContain('/dictionary/upward'); // non-core: live + noindex, follow
     expect(rendered).not.toContain('/dictionary/aah');
     expect(rendered).toContain('/dictionary/book');
   });

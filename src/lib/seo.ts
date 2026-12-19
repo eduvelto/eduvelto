@@ -56,7 +56,7 @@ import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
 import { toolCategoryHubBySlug, toolCategoryHubForCategory } from './toolCategoryHubs';
 import { CATEGORY_LABELS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
-import { COMPLETE_DICTIONARY_WORDS, THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
+import { COMPLETE_DICTIONARY_WORDS, INDEXABLE_DICTIONARY_WORDS, THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
@@ -4546,9 +4546,17 @@ function isNoindexedSubjectPage(path: string): boolean {
  *  robots noindex, and stay out of the sitemap until enrichment
  *  lifts the word out of the set. Unknown slugs are not in the set,
  *  so this never noindexes a word that is not a real dictionary entry. */
-function isThinDictionaryWord(path: string): boolean {
+/** True for a real dictionary word page OUTSIDE the strong core set
+ *  (owner indexation cut, 19 Dec 2026): thin + weak/incomplete words
+ *  stay LIVE with their own self-canonical, carry robots
+ *  'noindex, follow', and stay out of the sitemap. Unknown slugs are
+ *  not real entries, so they never match here. */
+function isNoindexDictionaryWord(path: string): boolean {
   const m = path.match(/^\/dictionary\/([^/]+)$/);
-  return !!m && THIN_DICTIONARY_WORDS.has(m[1].toLowerCase());
+  if (!m) return false;
+  const slug = m[1].toLowerCase();
+  const isRealWord = COMPLETE_DICTIONARY_WORDS.has(slug) || THIN_DICTIONARY_WORDS.has(slug);
+  return isRealWord && !INDEXABLE_DICTIONARY_WORDS.has(slug);
 }
 
 /** Explicit breadcrumb trails for routes whose URL segments are
@@ -5631,7 +5639,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     });
   }
   const dictSlugMatch = path.match(/^\/dictionary\/([^/]+)$/);
-  if (dictSlugMatch && COMPLETE_DICTIONARY_WORDS.has(dictSlugMatch[1].toLowerCase())) {
+  if (dictSlugMatch && INDEXABLE_DICTIONARY_WORDS.has(dictSlugMatch[1].toLowerCase())) {
     // DefinedTerm (12 Dec 2026, owner SEO order): complete, indexable
     // word pages only — the generated complete set gates it, so a
     // thin or unknown slug never emits schema. Description is the
@@ -6634,10 +6642,11 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     path.startsWith('/sports/match/') ||
     isNoindexedSubjectPage(path) ||
     thinPractice ||
-    isThinDictionaryWord(path) ||
     !isIndexableLocale(path, lang)
       ? { robots: 'noindex, nofollow' as const }
-      : {}),
+      : isNoindexDictionaryWord(path)
+        ? { robots: 'noindex, follow' as const }
+        : {}),
     jsonLd,
   };
 }
