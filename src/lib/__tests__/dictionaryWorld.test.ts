@@ -27,6 +27,7 @@ import SYNONYMS_BATCH_01 from '../dictionary/synonyms-batch-01.json';
 import SYNONYMS_BATCH_02 from '../dictionary/synonyms-batch-02.json';
 import CEFR_BATCH_01 from '../dictionary/cefr-batch-01.json';
 import CEFR_BATCH_02 from '../dictionary/cefr-batch-02.json';
+import CEFR_BATCH_03 from '../dictionary/cefr-batch-03.json';
 import {
   CEFR_LEVELS,
   CEFR_LEVEL_COUNTS,
@@ -686,9 +687,10 @@ describe('CEFR levels (Step 2)', () => {
     // only when two lists agree, or by Oxford precedence on conflict.
     // 929 of 1,000 words carry a level; 71 honestly stay blank.
     // Merged totals (batch 01 + batch 02, 7 Dec 2026, item H):
-    // 929 + 3,079 = 4,008 records.
-    expect(CEFR_RECORD_COUNT).toBe(4008);
-    expect(CEFR_LEVEL_COUNTS).toEqual({ A1: 816, A2: 722, B1: 624, B2: 1087, C1: 759, C2: 0 });
+    // 929 + 3,079 = 4,008 records; + batch 03 (19 Dec 2026, 5 A1
+    // records) = 4,013 records, A1 816 -> 821.
+    expect(CEFR_RECORD_COUNT).toBe(4013);
+    expect(CEFR_LEVEL_COUNTS).toEqual({ A1: 821, A2: 722, B1: 624, B2: 1087, C1: 759, C2: 0 });
     const batch = CEFR_BATCH_01 as unknown as CefrRecord[];
     expect(batch.length).toBe(929);
     expect(batch.filter((r) => r.status === 'verified').length).toBe(671);
@@ -748,6 +750,24 @@ describe('CEFR levels (Step 2)', () => {
     expect(cefrRecordFor('mango')).toBeUndefined();
   });
 
+  it('batch 03 overlay (19 Dec 2026): 5 A1 records, Oxford 3000 + CEFR-J agree', () => {
+    const batch = CEFR_BATCH_03 as unknown as CefrRecord[];
+    expect(batch.length).toBe(5);
+    expect(batch.map((r) => r.w).sort()).toEqual(['I', 'a', 'its', 'the', 'would']);
+    const seed = new Set(DICTIONARY_WORDS.map((e) => e.w));
+    for (const record of batch) {
+      // Seed casing: record w "I" matches seed "I".
+      expect(seed.has(record.w)).toBe(true);
+      expect(record.level).toBe('A1');
+      expect(record.status).toBe('verified');
+      expect(record.sources.oxford).toBe('A1');
+      expect(record.sources.cefrj).toBe('A1');
+      expect(record.checkedAt).toBe('2026-12-19');
+      expect(cefrRecordFor(record.w)?.level).toBe('A1');
+    }
+    expect(cefrRecordFor('the')).toMatchObject({ level: 'A1', status: 'verified' });
+  });
+
   it('spot-checks: verified, precedence, and blank words', () => {
     // Two lists agree.
     expect(cefrRecordFor('time')).toMatchObject({ level: 'A1', status: 'verified' });
@@ -761,7 +781,7 @@ describe('CEFR levels (Step 2)', () => {
     expect(cefrRecordFor('plane')?.note).toContain('octanove');
     // Blank: only one list covers the word's own part of speech,
     // or no list has that part of speech at all — never guessed.
-    expect(cefrRecordFor('the')).toBeUndefined();
+    // ('the' earned A1 in batch 03, 19 Dec 2026 — see below.)
     expect(cefrRecordFor('can')).toBeUndefined();
     expect(cefrRecordFor('last')).toBeUndefined();
     expect(cefrRecordFor('mango')).toBeUndefined();

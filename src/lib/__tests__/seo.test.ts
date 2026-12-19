@@ -3277,7 +3277,9 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
     // 89 after word-family batch-03 (19 Dec 2026) lifted atlantic,
     // olympics, protestant and trillion out of thin.
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(89);
+    // 85 after cefr batch-03 + word-family batch-04 (19 Dec 2026)
+    // lifted a, I, its and would out of thin.
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(85);
   });
 });
 

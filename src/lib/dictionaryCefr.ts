@@ -1,7 +1,10 @@
 // Eduvelto — CEFR levels lookup (Dictionary Gaps Step 2, 1 Dec 2026;
 // extended to batches 02–06, 7 Dec 2026, item H).
 //
-// Reads the verified overlays (cefr-batch-01.json + cefr-batch-02.json).
+// Reads the verified overlays (cefr-batch-01.json + cefr-batch-02.json
+// + cefr-batch-03.json). Batch 03 (19 Dec 2026): 5 A1 records
+// (a, I, its, the, would) — Oxford 3000 and CEFR-J Wordlist 1.5
+// agree, POS-matched; same 2-source rule as batches 01–02.
 // A word with no record has NO CEFR level — the page shows no badge
 // and no level, never a guessed or AI-invented one.
 // Batch 02 (7 Dec 2026): 3,079 records for batches 02–06 words, same
@@ -31,6 +34,7 @@
 
 import CEFR_BATCH_01 from './dictionary/cefr-batch-01.json';
 import CEFR_BATCH_02 from './dictionary/cefr-batch-02.json';
+import CEFR_BATCH_03 from './dictionary/cefr-batch-03.json';
 
 export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
@@ -51,7 +55,7 @@ export interface CefrRecord {
 
 const CEFR_MAP: ReadonlyMap<string, CefrRecord> = new Map(
   (
-    [...CEFR_BATCH_01, ...CEFR_BATCH_02] as unknown as CefrRecord[]
+    [...CEFR_BATCH_01, ...CEFR_BATCH_02, ...CEFR_BATCH_03] as unknown as CefrRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
 

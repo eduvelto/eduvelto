@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import WORD_FAMILY_BATCH_01 from '../dictionary/word-family-batch-01.json';
 import WORD_FAMILY_BATCH_02 from '../dictionary/word-family-batch-02.json';
 import WORD_FAMILY_BATCH_03 from '../dictionary/word-family-batch-03.json';
+import WORD_FAMILY_BATCH_04 from '../dictionary/word-family-batch-04.json';
 import {
   VERIFIED_WORD_FAMILY_COUNT,
   wordFamilyRecordFor,
@@ -23,9 +24,9 @@ const SINGLE = /^[a-z][a-z\-]*$/;
 
 describe('dictionaryWordFamily (Step 4, 1 Dec 2026)', () => {
   it('covers 26 verified words with 34 verified forms', () => {
-    // Merged count (batch 01 + batch 02 + batch 03):
-    // 26 + 2,087 + 4 = 2,117 records (batch 03, 19 Dec 2026).
-    expect(VERIFIED_WORD_FAMILY_COUNT).toBe(2117);
+    // Merged count (batch 01 + batch 02 + batch 03 + batch 04):
+    // 26 + 2,087 + 4 + 8 = 2,125 records (batch 04, 19 Dec 2026).
+    expect(VERIFIED_WORD_FAMILY_COUNT).toBe(2125);
     expect(RECORDS).toHaveLength(26);
     const words = RECORDS.map((r) => r.w.toLowerCase());
     expect(new Set(words).size).toBe(26);
@@ -166,5 +167,40 @@ describe('dictionaryWordFamily — batch 03 (19 Dec 2026)', () => {
     expect(wordFamilyRecordFor('olympics')?.forms).toEqual(['olympic', 'olympian']);
     expect(wordFamilyRecordFor('protestant')?.forms).toEqual(['protestantism']);
     expect(wordFamilyRecordFor('trillion')?.forms).toEqual(['trillionth', 'trillionaire']);
+  });
+});
+
+describe('dictionaryWordFamily — batch 04 (19 Dec 2026)', () => {
+  const RECORDS_04 = WORD_FAMILY_BATCH_04 as unknown as WordFamilyRecord[];
+
+  it('covers 8 thin words with 16 verified related forms', () => {
+    expect(RECORDS_04).toHaveLength(8);
+    expect(RECORDS_04.map((r) => r.w).sort()).toEqual([
+      'I',
+      'a',
+      'its',
+      'these',
+      'those',
+      'thou',
+      'whichever',
+      'would',
+    ]);
+    const pairs = RECORDS_04.reduce((n, r) => n + r.forms.length, 0);
+    expect(pairs).toBe(16);
+    for (const r of RECORDS_04) {
+      expect(r.source.length).toBeGreaterThan(0);
+      expect(r.checkedAt).toBe('2026-12-19');
+      for (const f of r.forms) {
+        expect(SINGLE.test(f)).toBe(true);
+        expect(f).not.toBe(r.w.toLowerCase());
+      }
+    }
+  });
+
+  it('spot-checks the verified related forms', () => {
+    expect(wordFamilyRecordFor('a')?.forms).toEqual(['an']);
+    expect(wordFamilyRecordFor('I')?.forms).toEqual(['me', 'my', 'mine', 'myself']);
+    expect(wordFamilyRecordFor('its')?.forms).toEqual(['itself']);
+    expect(wordFamilyRecordFor('would')?.forms).toEqual(['will']);
   });
 });

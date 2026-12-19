@@ -1135,7 +1135,8 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 4,161 after batch-83 (+25) lifted 25 more words out of thin.
     // 4,136 after batch-84 (+25, pool transition) lifted 25 more.
     // 89 after word-family batch-03 (19 Dec 2026, -4 thin).
-    expect(thinSlugs.size).toBe(89);
+    // 85 after cefr batch-03 + word-family batch-04 (19 Dec 2026, -4 thin).
+    expect(thinSlugs.size).toBe(85);
     expect(thinSlugs.has('color')).toBe(false);
     expect(thinSlugs.has('communist')).toBe(false);
     expect(thinSlugs.has('developed')).toBe(false);
@@ -1186,7 +1187,8 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // batches lift words out of the thin set — update this (and
     // dictionary.test.ts) when it moves.
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
-    expect(rendered).toHaveLength(6706);
+    // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
+    expect(rendered).toHaveLength(6710);
     expect(rendered).toContain('/dictionary/abandon');
     expect(rendered).toContain('/dictionary/be');
     expect(rendered).toContain('/dictionary/color');

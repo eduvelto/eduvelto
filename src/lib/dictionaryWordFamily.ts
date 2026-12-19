@@ -2,7 +2,11 @@
 // extended to batches 02–06, 7 Dec 2026, item H).
 //
 // Reads the verified overlays (word-family-batch-01.json +
-// word-family-batch-02.json + word-family-batch-03.json). Batch 03
+// word-family-batch-02.json + word-family-batch-03.json +
+// word-family-batch-04.json). Batch 04 (19 Dec 2026): 8 related/
+// paradigm-form records (a, I, its, these, those, thou, whichever,
+// would), each with its named source — see each record's `source`.
+// Batch 03
 // (19 Dec 2026): 4 records (atlantic, olympics, protestant,
 // trillion) checked against Wiktionary derived/related terms with a
 // second named source where available — see each record's `source`.
@@ -23,6 +27,7 @@
 import WORD_FAMILY_BATCH_01 from './dictionary/word-family-batch-01.json';
 import WORD_FAMILY_BATCH_02 from './dictionary/word-family-batch-02.json';
 import WORD_FAMILY_BATCH_03 from './dictionary/word-family-batch-03.json';
+import WORD_FAMILY_BATCH_04 from './dictionary/word-family-batch-04.json';
 
 export interface WordFamilyRecord {
   w: string;
@@ -39,6 +44,7 @@ const WORD_FAMILY_MAP: ReadonlyMap<string, WordFamilyRecord> = new Map(
       ...WORD_FAMILY_BATCH_01,
       ...WORD_FAMILY_BATCH_02,
       ...WORD_FAMILY_BATCH_03,
+      ...WORD_FAMILY_BATCH_04,
     ] as unknown as WordFamilyRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );

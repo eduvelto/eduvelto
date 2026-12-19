@@ -172,7 +172,8 @@ describe('dictionary lib — lookup and routes', () => {
     // out of the thin set — update this (and prerender.test.ts) when it
     // moves. The render split must match the prerender script exactly.
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
-    expect(prerendered).toHaveLength(6706);
+    // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
+    expect(prerendered).toHaveLength(6710);
     expect(new Set(prerendered).size).toBe(prerendered.length);
     for (const route of prerendered) expect(routes).toContain(route);
     // Complete words (present >= 4 of the 6 enrichment fields, v2) are rendered.
