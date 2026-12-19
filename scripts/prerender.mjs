@@ -1120,6 +1120,20 @@ export const SITEMAP_EXCLUDE_PATHS = new Set([
   '/jobs/practice-drafts',
   '/admissions/practice-drafts',
 ]);
+/** Thin interactive clusters excluded from the sitemap 19 Dec 2026
+ *  (AdSense Low Value final audit, Part B blockers 2/4): learn
+ *  practice subject hubs, english-course lessons/placement/game
+ *  detail, and book detail pages carry robots 'noindex, follow'
+ *  (src/lib/seo.ts isNoindexThinClusterPath + bookSeoData) and a
+ *  noindexed page must not be submitted. Pages stay live; hubs,
+ *  guides, units, guidebooks and exams stay in the sitemap. */
+export function isSitemapExcludedThinPath(barePath) {
+  return (
+    /^\/learn\/practice\/[^/]+\/[^/]+$/.test(barePath) ||
+    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(barePath) ||
+    /^\/books\/[^/]+$/.test(barePath)
+  );
+}
 export function indexableLangsForPath(barePath) {
   const langs = ['bn'];
   if (!SITEMAP_BANGLA_ONLY_PATHS.has(barePath)) langs.push('en');
@@ -1906,10 +1920,10 @@ export function buildBookHead(book, lang) {
   return [
     `<title>${e(title)}</title>`,
     `<meta name="description" content="${e(description)}" />`,
+    // Noindex, follow + self-canonical, no hreflang (AdSense audit
+    // Part B blocker 2, 19 Dec 2026; mirrors bookSeoData robots).
+    `<meta name="robots" content="noindex, follow" />`,
     `<link rel="canonical" href="${canonical}" />`,
-    `<link rel="alternate" hreflang="bn" href="${canonicalUrl(path, 'bn')}" />`,
-    `<link rel="alternate" hreflang="en" href="${canonicalUrl(path, 'en')}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${canonicalUrl(path, 'en')}" />`,
     `<meta property="og:title" content="${e(title)}" />`,
     `<meta property="og:description" content="${e(description)}" />`,
     `<meta property="og:type" content="website" />`,
@@ -2457,11 +2471,12 @@ export function dictionarySlugOf(word) {
     .replace(/^-|-$/g, '');
 }
 
-export function buildDictionaryWordsData(words, noindexSlugs) {
+export function buildDictionaryWordsData(words, noindexSlugs, enrichment = null) {
   const data = {};
   for (const entry of words) {
     const slug = dictionarySlugOf(entry.w);
     if (!slug || data[slug]) continue;
+    const noindex = noindexSlugs.has(slug);
     data[slug] = [
       String(entry.w ?? ''),
       String(entry.pos ?? ''),
@@ -2471,10 +2486,76 @@ export function buildDictionaryWordsData(words, noindexSlugs) {
       String(entry.ipa ?? ''),
       // entry[6] = noindex flag: 1 for every non-core word (thin +
       // weak/incomplete, owner cut 19 Dec 2026), 0 for core words.
-      noindexSlugs.has(slug) ? 1 : 0,
+      noindex ? 1 : 0,
+      // entry[7] = static enrichment for CORE words only (AdSense
+      // audit Part B blocker 3, 19 Dec 2026): the CEFR level,
+      // synonyms/antonyms, Bangla example translation, word family
+      // and collocations that already exist in the dictionary data
+      // files rendered only after JS, so crawlers saw a ~58-word
+      // template. The Function now renders them into the static
+      // body. Shape: [cefr, [[syn, bnSense], ...], [[ant, bnSense],
+      // ...], bnExample, [familyForm, ...], [collocation, ...]].
+      // Null for non-core words (noindex tail; keeps the JSON lean).
+      !noindex && enrichment ? (enrichment.get(slug) ?? null) : null,
     ];
   }
   return data;
+}
+
+/** Load dictionary enrichment records (synonyms, Bangla examples,
+ *  CEFR, word family, collocations) from the batch JSONs under
+ *  src/lib/dictionary/ and build the per-slug enrichment tuples
+ *  buildDictionaryWordsData embeds for core words. First record
+ *  per word wins (same rule as the client loaders). Synonym /
+ *  antonym Bangla senses come from the seed entries themselves -
+ *  nothing is invented; a synonym with no seed entry carries an
+ *  empty sense. */
+export function buildDictionaryEnrichment(root, words) {
+  const dictDir = join(root, 'src/lib/dictionary');
+  const load = (prefix) => {
+    const map = new Map();
+    for (const file of readdirSync(dictDir).filter((f) => f.startsWith(`${prefix}-batch-`) && f.endsWith('.json')).sort()) {
+      for (const row of JSON.parse(readFileSync(join(dictDir, file), 'utf8'))) {
+        const key = String(row?.w ?? '').toLowerCase();
+        if (key && !map.has(key)) map.set(key, row);
+      }
+    }
+    return map;
+  };
+  const syn = load('synonyms');
+  const bnEx = load('bn-examples');
+  const cefr = load('cefr');
+  const fam = load('word-family');
+  const col = load('collocations');
+  const bnSenseOf = new Map();
+  for (const entry of words) {
+    const sense = (String(entry.bn ?? '').split(/[;,]/)[0] || '').trim();
+    if (sense) bnSenseOf.set(String(entry.w ?? '').toLowerCase(), sense);
+  }
+  const withSense = (list) =>
+    (Array.isArray(list) ? list : [])
+      .map((w) => String(w).trim())
+      .filter(Boolean)
+      .slice(0, 6)
+      .map((w) => [w, bnSenseOf.get(w.toLowerCase()) ?? '']);
+  const enrichment = new Map();
+  for (const entry of words) {
+    const key = String(entry.w ?? '').toLowerCase();
+    const slug = dictionarySlugOf(entry.w);
+    if (!slug || enrichment.has(slug)) continue;
+    const tuple = [
+      typeof cefr.get(key)?.level === 'string' ? cefr.get(key).level : '',
+      withSense(syn.get(key)?.synonyms),
+      withSense(syn.get(key)?.antonyms),
+      typeof bnEx.get(key)?.bn === 'string' ? bnEx.get(key).bn : '',
+      (Array.isArray(fam.get(key)?.forms) ? fam.get(key).forms : []).map(String).slice(0, 6),
+      (Array.isArray(col.get(key)?.collocations) ? col.get(key).collocations : []).map(String).slice(0, 6),
+    ];
+    if (tuple[0] || tuple[1].length || tuple[2].length || tuple[3] || tuple[4].length || tuple[5].length) {
+      enrichment.set(slug, tuple);
+    }
+  }
+  return enrichment;
 }
 
 /** The dictionary shell: the pristine vite template with its static
@@ -3003,7 +3084,7 @@ async function main() {
     // keep their noindex meta — they simply leave the sitemap, and
     // re-enter automatically when enrichment lifts them out of the
     // thin set. Noindex itself is UNCHANGED (src/lib/seo.ts).
-    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !practiceGroupPathSet.has(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath)) {
+    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !practiceGroupPathSet.has(barePath) && !isSitemapExcludedThinPath(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath)) {
       const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
       for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
       pushSitemapUrl(sitemapEntry);
@@ -3031,11 +3112,11 @@ async function main() {
         rendered += 1;
       }
     }
-    sitemapUrls.push({
-      loc: canonicalUrl(`/books/${book.id}`, 'bn'),
-      bn: canonicalUrl(`/books/${book.id}`, 'bn'),
-      en: canonicalUrl(`/books/${book.id}`, 'en'),
-    });
+    // Book detail pages are noindex, follow + out of the sitemap
+    // (AdSense audit Part B blocker 2, 19 Dec 2026) - they stay
+    // live and prerendered above; only the submission stops.
+    // The /books hub entry comes from the static-pages loop. (No
+    // sitemapUrls.push here on purpose; see isSitemapExcludedThinPath.)
   }
 
   // --- NO dist/404.html (P0-1, 27 Nov 2026): a top-level 404.html
@@ -3084,7 +3165,8 @@ async function main() {
   // One JSON + one shell replace ~12k prerendered word files; the
   // Pages Function injects head/body per word. Written in full by
   // every slice run, like the sitemap.
-  const dictionaryData = buildDictionaryWordsData(dictionaryWordEntries, noindexDictionarySlugs);
+  const dictionaryEnrichment = buildDictionaryEnrichment(root, dictionaryWordEntries);
+  const dictionaryData = buildDictionaryWordsData(dictionaryWordEntries, noindexDictionarySlugs, dictionaryEnrichment);
   writeFile(distDir, 'dictionary-words.json', `${JSON.stringify(dictionaryData)}\n`);
   writeFile(distDir, 'dictionary-shell.html', buildDictionaryShell(template));
   // Clean not-found shell (Phase 3.1): written in full by every

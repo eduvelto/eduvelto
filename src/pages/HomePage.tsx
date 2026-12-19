@@ -1763,14 +1763,15 @@ export default function HomePage() {
               })}
             </p>
             <div className="ev-home-lib-classes">
-              {levelCounts.map((level) => (
-                <Link key={level.slug} to={`/class/${level.slug}`} className={`ev-home-lib-class${level.count === 0 ? ' ev-home-lib-class-empty' : ''}`}>
-                  <strong>{t({ bn: level.bn, en: level.en })}</strong>
-                  {level.count === 0 ? (
-                    <span>{t({ bn: 'প্রস্তুত হচ্ছে', en: 'Coming soon' })}</span>
-                  ) : null}
-                </Link>
-              ))}
+              {/* Empty class levels are hidden, not shown as
+                  "coming soon" (AdSense final audit 19 Dec 2026). */}
+              {levelCounts
+                .filter((level) => level.count > 0)
+                .map((level) => (
+                  <Link key={level.slug} to={`/class/${level.slug}`} className="ev-home-lib-class">
+                    <strong>{t({ bn: level.bn, en: level.en })}</strong>
+                  </Link>
+                ))}
             </div>
           </section>
         ) : null}

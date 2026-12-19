@@ -8410,7 +8410,7 @@
 "w": "device",
 "pos": "n",
 "def": "Any piece of equipment made for a particular purpose, especially a mechanical or electrical one.",
-"bn": "উপায়",
+"bn": "যন্ত্র, যন্ত্রপাতি, কৌশল",
 "ex": "There are a number of household devices in a kitchen such as a dishwasher, a garbage disposal, or an electric can opener.",
 "ipa": "/dəˈvaɪs/"
 },
@@ -10045,9 +10045,9 @@
 {
 "w": "empire",
 "pos": "n",
-"def": "an eating apple that somewhat resembles a McIntosh; used as both an eating and a cooking apple",
+"def": "A large group of countries or states ruled by one person or one government.",
 "bn": "সাম্রাজ্য",
-"ex": "The Empire of Vietnam was a short-lived client state of Japan governing Vietnam between March 11 and August 23, 1945.",
+"ex": "The Roman Empire ruled many countries for centuries.",
 "ipa": "/ˈɛmpaɪ.ə/"
 },
 {
@@ -13540,7 +13540,7 @@
 "pos": "n",
 "def": "The act or process of guiding.",
 "bn": "পথপ্রদর্শন",
-"ex": "a new council was installed under the direction of the king",
+"ex": "Parents give children guidance about right and wrong.",
 "ipa": "/ˈɡaɪdəns/"
 },
 {
@@ -15777,9 +15777,9 @@
 {
 "w": "internal",
 "pos": "adj",
-"def": "happening or arising or located within some limits or especially surface",
+"def": "Inside a person, place, or organization; not coming from outside.",
 "bn": "অভ্যন্তরীণ",
-"ex": "Beethoven's manuscript looks like a bloody record of a tremendous inner battle",
+"ex": "The company held an internal meeting to discuss the plan.",
 "ipa": "/ɪnˈtɝnəl/"
 },
 {
@@ -17480,8 +17480,8 @@
 "w": "maintenance",
 "pos": "n",
 "def": "activity involved in maintaining something in good working order",
-"bn": "রক্ষণ",
-"ex": "he wrote the manual on car care",
+"bn": "রক্ষণাবেক্ষণ, ভরণপোষণ",
+"ex": "Regular maintenance keeps a car safe and reliable.",
 "ipa": "/ˈmeɪnt(ə)nəns/"
 },
 {

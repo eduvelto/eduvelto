@@ -46,6 +46,7 @@ import {
   indexableLangsForPath,
   insertInitialDataScript,
   isPhasedPath,
+  isSitemapExcludedThinPath,
   langsForPath,
   normalizeBooksFixture,
   normalizeChaptersFixture,
@@ -151,8 +152,18 @@ describe('PRERENDER_STATIC_PATHS', () => {
     // excluded from the sitemap (SITEMAP_EXCLUDE_PATHS, 12 Dec 2026:
     // /dictionary/my-vocabulary + /dictionary/my-history) — the
     // derived expected set must subtract them, and they must stay out.
+    // AdSense final audit 19 Dec 2026: practice-drafts detail
+    // pages, learn practice subject hubs, english-course
+    // lessons/placement/games and book detail pages are noindex
+    // and leave the sitemap (pages stay live) — subtract them.
+    const practiceGroupPaths = new Set(getPracticeGroupPaths(practiceGroupSource));
     const expected = new Set(
-      [...prerendered, ...bookPaths].filter((p) => !SITEMAP_EXCLUDE_PATHS.has(p)),
+      [...prerendered, ...bookPaths].filter(
+        (p) =>
+          !SITEMAP_EXCLUDE_PATHS.has(p) &&
+          !practiceGroupPaths.has(p) &&
+          !isSitemapExcludedThinPath(p),
+      ),
     );
     expect(sitemapPaths.length).toBe(expected.size);
     for (const excluded of SITEMAP_EXCLUDE_PATHS) {
@@ -250,9 +261,11 @@ describe('buildBookHead agrees with bookSeoData', () => {
       expect(head).toContain(`<title>${expected.title}</title>`);
       expect(head).toContain(`content="${expected.description}"`);
       expect(head).toContain(`rel="canonical" href="${expected.canonical}"`);
-      expect(head).toContain('hreflang="bn" href="https://eduvelto.com/bn/books/c8-agriculture"');
-      expect(head).toContain('hreflang="en" href="https://eduvelto.com/en/books/c8-agriculture"');
-      expect(head).toContain('hreflang="x-default" href="https://eduvelto.com/en/books/c8-agriculture"');
+      // Book detail pages are noindex, follow with no hreflang
+      // (AdSense audit Part B blocker 2, 19 Dec 2026).
+      expect(expected.robots).toBe('noindex, follow');
+      expect(head).toContain('name="robots" content="noindex, follow"');
+      expect(head).not.toContain('hreflang=');
       expect(head).toContain('"@type":"Book"');
       expect(head).toContain('"isAccessibleForFree":true');
       expect(head).toContain('কৃষিশিক্ষা');
@@ -431,7 +444,7 @@ describe('dictionary Function-serving data + shell (15 Dec 2026, 20k file limit)
       ],
       new Set(['ice-cream']),
     );
-    expect(data.infection).toEqual(['infection', 'n', 'spread of disease', 'সংক্রমণ', 'It spread.', '/x/', 0]);
+    expect(data.infection).toEqual(['infection', 'n', 'spread of disease', 'সংক্রমণ', 'It spread.', '/x/', 0, null]);
     expect(data['ice-cream'][6]).toBe(1);
   });
 

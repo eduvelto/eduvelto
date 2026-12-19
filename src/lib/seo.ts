@@ -4562,6 +4562,26 @@ function isPracticeDraftPath(path: string): boolean {
   return /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(path);
 }
 
+/** True for thin interactive clusters noindexed 19 Dec 2026
+ *  (AdSense Low Value final audit, Part B blocker 4): learn
+ *  practice SUBJECT hubs (chapter list + login prompt, 108-184
+ *  main words; chapter pages already noindexed in P0, the
+ *  practice hub + guides stay indexable) and english-course
+ *  lessons / placement / game detail pages (interactive value
+ *  invisible in static HTML, 39-91 words; course hub, units,
+ *  guidebooks and exams stay indexable). Pages stay LIVE for
+ *  students with their own self-canonical, carry robots
+ *  'noindex, follow', and leave the sitemap until they carry
+ *  real unique static body. Mirrors: scripts/prerender.mjs
+ *  isSitemapExcludedThinPath() and functions/[[path]].js
+ *  isNoindexPath(). Book detail pages: bookSeoData() below. */
+export function isNoindexThinClusterPath(path: string): boolean {
+  return (
+    /^\/learn\/practice\/[^/]+\/[^/]+$/.test(path) ||
+    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(path)
+  );
+}
+
 function isNoindexDictionaryWord(path: string): boolean {
   const m = path.match(/^\/dictionary\/([^/]+)$/);
   if (!m) return false;
@@ -6649,7 +6669,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // (login-gated questions, ~30-word public shell).
     // + 7 Dec 2026 (item H): a thin dictionary word page is noindexed
     // too — the sitemap builder excludes it (F1), only the meta changes.
-    ...(isPracticeDraftPath(path)
+    ...(isPracticeDraftPath(path) || isNoindexThinClusterPath(path)
       ? { robots: 'noindex, follow' as const }
       : NOINDEX_STATIC.has(path) ||
     path.startsWith('/sports/match/') ||
@@ -6731,7 +6751,14 @@ export type BookSeoDoc = {
 export function bookSeoData(
   book: BookSeoDoc,
   lang: SupportedLang = 'bn',
-): { title: string; description: string; canonical: string; path: string; jsonLd: unknown[] } {
+): {
+  title: string;
+  description: string;
+  canonical: string;
+  path: string;
+  robots: string;
+  jsonLd: unknown[];
+} {
   const path = `/books/${book.id}`;
   const title = `${book.title} | Eduvelto`;
   const parts: string[] = [];
@@ -6774,7 +6801,15 @@ export function bookSeoData(
       isPartOf: { '@id': 'https://eduvelto.com#website' },
     },
   ];
-  return { title, description, canonical, path, jsonLd };
+  // AdSense final audit 19 Dec 2026 (Part B blocker 2): book
+  // detail pages are login previews - median 148 main words,
+  // 73.6% boilerplate, unique content is title + code. They stay
+  // LIVE with their own self-canonical but carry noindex and
+  // leave the sitemap until each carries a real unique body
+  // (chapter list / syllabus topics / sample content). The
+  // books/library hub stays indexable. Mirrors: buildBookHead()
+  // in scripts/prerender.mjs + isNoindexPath() in the Function.
+  return { title, description, canonical, path, robots: 'noindex, follow', jsonLd };
 }
 
 // ---------------------------------------------------------------------------

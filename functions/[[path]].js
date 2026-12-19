@@ -944,8 +944,15 @@ export function dictionaryRelatedSlugs(data, slug, limit = 8) {
   }
   return out;
 }
+const DICT_POS_LABELS = {
+  n: ['বিশেষ্য', 'noun'], v: ['ক্রিয়া', 'verb'], adj: ['বিশেষণ', 'adjective'],
+  adv: ['ক্রিয়া বিশেষণ', 'adverb'], pron: ['সর্বনাম', 'pronoun'],
+  prep: ['অব্যয়', 'preposition'], det: ['নির্দেশক', 'determiner'],
+  num: ['সংখ্যা', 'number'], conj: ['সংযোজক', 'conjunction'],
+  aux: ['সহায়ক ক্রিয়া', 'auxiliary verb'], interj: ['বিস্ময়বোধক', 'interjection'],
+};
 export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) {
-  const [word, pos, def, bn, example, ipa, thinFlag] = entry;
+  const [word, pos, def, bn, example, ipa, thinFlag, enrichment] = entry;
   const thin = thinFlag === 1;
   const bnSense = (bn.split(/[;,]/)[0] || '').trim().replace(/[।.]+$/, '').trim() || null;
   const canonical = `https://eduvelto.com/${lang}/dictionary/${slug}`;
@@ -1029,13 +1036,57 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
     '<meta name="twitter:image" content="https://eduvelto.com/og-image.jpg" />',
     ...jsonLd.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`),
   ].filter(Boolean).join('\n    ');
+  // Static enrichment (AdSense audit Part B blocker 3, 19 Dec
+  // 2026): core words carry entry[7] = [cefr, synonyms, antonyms,
+  // bnExample, wordFamily, collocations] from the existing data
+  // files (scripts/prerender.mjs buildDictionaryEnrichment). It
+  // renders into the raw HTML so crawlers see the same depth the
+  // JS page shows - no filler, only recorded data.
+  const [cefr, synonyms, antonyms, bnExample, wordFamily, collocations] =
+    Array.isArray(enrichment) ? enrichment : ['', [], [], '', [], []];
+  const posLabel = DICT_POS_LABELS[pos] ? DICT_POS_LABELS[pos][lang === 'bn' ? 0 : 1] : pos;
+  const wordList = (pairs) =>
+    `<ul>${pairs
+      .map(([w, sense]) => {
+        const wSlug = String(w).toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+        const label = wSlug
+          ? `<a href="/${lang}/dictionary/${wSlug}">${escapeHtml(w)}</a>`
+          : escapeHtml(w);
+        return `<li>${label}${sense ? ` — ${escapeHtml(sense)}` : ''}</li>`;
+      })
+      .join('')}</ul>`;
   const body = [
     '<main>',
     `<h1>${escapeHtml(word)}${lang === 'bn' ? ' — বাংলা অর্থ' : ' Meaning in Bengali'}</h1>`,
     bn ? `<p>${lang === 'bn' ? 'বাংলা অর্থ' : 'Bengali meaning'}: ${escapeHtml(bn)}</p>` : '',
-    pos || ipa ? `<p>${escapeHtml([pos, ipa].filter(Boolean).join(' · '))}</p>` : '',
-    def ? `<p>${escapeHtml(def)}</p>` : '',
-    example ? `<p>${lang === 'bn' ? 'উদাহরণ' : 'Example'}: ${escapeHtml(example)}</p>` : '',
+    posLabel || ipa || cefr
+      ? `<p>${escapeHtml(
+          [
+            posLabel,
+            ipa ? `${lang === 'bn' ? 'উচ্চারণ' : 'Pronunciation'}: ${ipa}` : '',
+            cefr ? `CEFR ${cefr}` : '',
+          ]
+            .filter(Boolean)
+            .join(' · '),
+        )}</p>`
+      : '',
+    def ? `<h2>${lang === 'bn' ? 'সংজ্ঞা' : 'Definition'}</h2><p>${escapeHtml(def)}</p>` : '',
+    example ? `<h2>${lang === 'bn' ? 'উদাহরণ বাক্য' : 'Example sentence'}</h2><p>${escapeHtml(example)}</p>` : '',
+    bnExample ? `<p>${lang === 'bn' ? 'বাংলা অনুবাদ' : 'Bangla translation'}: ${escapeHtml(bnExample)}</p>` : '',
+    synonyms?.length
+      ? `<h2>${lang === 'bn' ? 'সমার্থক শব্দ' : 'Synonyms'}</h2>${wordList(synonyms)}`
+      : '',
+    antonyms?.length
+      ? `<h2>${lang === 'bn' ? 'বিপরীত শব্দ' : 'Antonyms'}</h2>${wordList(antonyms)}`
+      : '',
+    wordFamily?.length
+      ? `<h2>${lang === 'bn' ? 'শব্দ পরিবার' : 'Word family'}</h2><p>${wordFamily.map((w) => escapeHtml(w)).join(', ')}</p>`
+      : '',
+    collocations?.length
+      ? `<h2>${lang === 'bn' ? 'সাধারণ ব্যবহার' : 'Common collocations'}</h2><ul>${collocations
+          .map((c) => `<li>${escapeHtml(c)}</li>`)
+          .join('')}</ul>`
+      : '',
     related.length
       ? `<nav aria-label="${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}"><h2>${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}</h2><ul>${related
           .map((r) => {
@@ -1157,6 +1208,20 @@ export function isNoindexPath(cleanPath) {
   if (NOINDEX_FIRST_SEGMENTS.has(rest[0])) return true;
   // Login-gated dashboards inside public sections.
   if ((rest[0] === 'jobs' || rest[0] === 'admissions') && rest[1] === 'dashboard') return true;
+  // Thin clusters noindexed 19 Dec 2026 (AdSense Low Value final
+  // audit, Part B blockers 1/2/4): practice-drafts hubs + detail,
+  // book detail pages, learn practice subject hubs, english-course
+  // lessons/placement/game detail. The prerendered head already
+  // carries robots noindex, follow + self-canonical; this adds the
+  // matching X-Robots-Tag and strips hreflang at the edge. Hubs,
+  // guides, units, guidebooks and exams stay indexable. Mirrors
+  // src/lib/seo.ts (isPracticeDraftPath / isNoindexThinClusterPath /
+  // bookSeoData) and scripts/prerender.mjs sitemap exclusion.
+  const bare = `/${rest.join('/')}`;
+  if (/^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(bare)) return true;
+  if (/^\/books\/[^/]+$/.test(bare)) return true;
+  if (/^\/learn\/practice\/[^/]+\/[^/]+$/.test(bare)) return true;
+  if (/^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(bare)) return true;
   return false;
 }
 

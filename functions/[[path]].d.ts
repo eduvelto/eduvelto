@@ -12,11 +12,28 @@ export function dictionaryRelatedSlugs(
   slug: string,
   limit?: number,
 ): string[];
+export type DictionaryEnrichmentTuple = [
+  string,
+  Array<[string, string]>,
+  Array<[string, string]>,
+  string,
+  string[],
+  string[],
+];
 export function buildDictionaryWordPage(
   shell: string,
   lang: string,
   slug: string,
-  entry: [string, string, string, string, string, string, number],
+  entry: [
+    string,
+    string,
+    string,
+    string,
+    string,
+    string,
+    number,
+    (DictionaryEnrichmentTuple | null)?,
+  ],
   related?: { slug: string; word: string; bn: string }[],
 ): string;
 // Slice D technical batch (18 Dec 2026).

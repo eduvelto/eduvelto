@@ -11,6 +11,7 @@ export const PHASED_BARE_PATHS: string[];
 export const DEFAULT_PROJECT_ID: string;
 export const PRERENDER_STATIC_PATHS: string[];
 export const SITEMAP_EXCLUDE_PATHS: Set<string>;
+export function isSitemapExcludedThinPath(barePath: string): boolean;
 export const DICTIONARY_PRERENDER_LIMIT: number;
 export const LINK_REWRITE_SEGMENTS: string[];
 
@@ -148,10 +149,26 @@ export function buildSitemapXml(urls: Array<{ loc: string; bn: string; en: strin
 export function buildRobotsTxt(): string;
 export function stripShellSeo(headInner: string): string;
 export function buildHubLinksHtml(barePath: string, lang: string): string | undefined;
+export type DictionaryEnrichment = [
+  string,
+  Array<[string, string]>,
+  Array<[string, string]>,
+  string,
+  string[],
+  string[],
+];
 export function buildDictionaryWordsData(
   words: Array<{ w: string; pos?: string; def?: string; bn?: string; ex?: string; ipa?: string }>,
   thinSlugs: Set<string>,
-): Record<string, [string, string, string, string, string, string, number]>;
+  enrichment?: Map<string, DictionaryEnrichment> | null,
+): Record<
+  string,
+  [string, string, string, string, string, string, number, DictionaryEnrichment | null]
+>;
+export function buildDictionaryEnrichment(
+  root: string,
+  words: Array<{ w: string; bn?: string }>,
+): Map<string, DictionaryEnrichment>;
 export function buildDictionaryShell(template: string): string;
 
 export function buildNotFoundShell(template: string): string;

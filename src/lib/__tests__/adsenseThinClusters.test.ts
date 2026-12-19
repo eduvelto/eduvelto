@@ -1,0 +1,164 @@
+// AdSense Low Value final audit batch (19 Dec 2026, Part B
+// blockers 2/3/4): thin interactive clusters stay live but carry
+// noindex, follow + self-canonical and leave the sitemap; book
+// detail pages likewise; dictionary core pages render their
+// existing enrichment (CEFR/synonyms/Bangla example/family/
+// collocations) into the static body; empire/device/guidance/
+// internal/maintenance senses are consistent.
+import { describe, expect, it } from 'vitest';
+import { buildDictionaryWordPage, isNoindexPath } from '../../../functions/[[path]].js';
+import {
+  buildBookHead,
+  buildDictionaryEnrichment,
+  buildDictionaryWordsData,
+  isSitemapExcludedThinPath,
+} from '../../../scripts/prerender.mjs';
+import { bookSeoData, isNoindexThinClusterPath, resolveRouteSeo } from '../seo';
+import { dictionaryWordBySlug } from '../dictionary';
+
+const THIN_PATHS = [
+  '/learn/practice/class-6/bangla',
+  '/learn/practice/class-9/biology',
+  '/english-course/speak/lesson/greetings-1',
+  '/english-course/speak/placement',
+  '/english-course/speak/games/spelling',
+];
+const KEPT_PATHS = [
+  '/learn/practice',
+  '/english-course',
+  '/english-course/speak/unit/greetings',
+  '/english-course/speak/guidebook/greetings',
+  '/english-course/speak/exam/greetings',
+  '/english-course/speak/games',
+  '/books',
+];
+
+describe('thin clusters noindex (audit Part B blocker 4)', () => {
+  it.each(THIN_PATHS)('%s is a noindex thin cluster path', (path) => {
+    expect(isNoindexThinClusterPath(path)).toBe(true);
+    expect(isSitemapExcludedThinPath(path)).toBe(true);
+    expect(isNoindexPath(`/bn${path}`)).toBe(true);
+    expect(isNoindexPath(`/en${path}`)).toBe(true);
+  });
+
+  it.each(KEPT_PATHS)('%s stays indexable + in the sitemap', (path) => {
+    expect(isNoindexThinClusterPath(path)).toBe(false);
+    expect(isSitemapExcludedThinPath(path)).toBe(false);
+    expect(isNoindexPath(`/bn${path}`)).toBe(false);
+  });
+
+  it('resolveRouteSeo carries noindex, follow + self-canonical in bn + en', () => {
+    for (const path of THIN_PATHS) {
+      for (const lang of ['bn', 'en'] as const) {
+        const seo = resolveRouteSeo(path, lang);
+        expect(seo, `${path} ${lang}`).not.toBeNull();
+        expect(seo!.robots).toBe('noindex, follow');
+        expect(seo!.canonical).toBe(`https://eduvelto.com/${lang}${path}`);
+      }
+    }
+    for (const path of KEPT_PATHS) {
+      const seo = resolveRouteSeo(path, 'bn');
+      expect(seo, path).not.toBeNull();
+      expect(seo!.robots).toBeUndefined();
+    }
+  });
+});
+
+describe('book detail noindex (audit Part B blocker 2)', () => {
+  const book = { id: 'c8-bangla', title: 'Bangla', subject: 'Bangla', classLevel: 'Class 8' };
+
+  it('bookSeoData carries noindex, follow + self-canonical', () => {
+    for (const lang of ['bn', 'en'] as const) {
+      const seo = bookSeoData(book, lang);
+      expect(seo.robots).toBe('noindex, follow');
+      expect(seo.canonical).toBe(`https://eduvelto.com/${lang}/books/c8-bangla`);
+    }
+  });
+
+  it('prerendered book head carries robots meta and no hreflang', () => {
+    const head = buildBookHead(book, 'bn');
+    expect(head).toContain('name="robots" content="noindex, follow"');
+    expect(head).toContain('rel="canonical" href="https://eduvelto.com/bn/books/c8-bangla"');
+    expect(head).not.toContain('hreflang=');
+  });
+
+  it('book detail is sitemap-excluded + edge-noindex; hub is not', () => {
+    expect(isSitemapExcludedThinPath('/books/c8-bangla')).toBe(true);
+    expect(isSitemapExcludedThinPath('/books')).toBe(false);
+    expect(isNoindexPath('/bn/books/c8-bangla')).toBe(true);
+    expect(isNoindexPath('/bn/books')).toBe(false);
+    expect(isNoindexPath('/bn/jobs/practice-drafts/job-bcs-english')).toBe(true);
+    expect(isNoindexPath('/bn/jobs/practice-drafts')).toBe(true);
+  });
+});
+
+describe('dictionary static enrichment (audit Part B blocker 3)', () => {
+  it('enrichment loads from the real data files for a core word', () => {
+    const words = [{ w: 'childhood', bn: 'শৈশব' }, { w: 'empire', bn: 'সাম্রাজ্য' }];
+    const enrichment = buildDictionaryEnrichment(process.cwd(), words);
+    const childhood = enrichment.get('childhood');
+    expect(childhood).toBeDefined();
+    expect(childhood![0]).toBe('B1'); // CEFR
+    expect(childhood![1].map(([w]) => w)).toContain('youth'); // synonyms
+    expect(childhood![3]).toContain('শৈশব'); // Bangla example translation
+  });
+
+  it('only core words carry enrichment in dictionary-words data', () => {
+    const enrichment = new Map([
+      ['time', ['A1', [['period', 'সময়কাল']], [], 'সময়', [], []] as never],
+      ['xyz', ['A1', [], [], '', [], []] as never],
+    ]);
+    const data = buildDictionaryWordsData(
+      [
+        { w: 'time', pos: 'n', def: 'def', bn: 'সময়', ex: 'Time flies.', ipa: '/t/' },
+        { w: 'xyz', pos: 'n', def: 'def', bn: 'অর্থ', ex: '', ipa: '' },
+      ],
+      new Set(['xyz']),
+      enrichment,
+    );
+    expect(data.time[7]).not.toBeNull();
+    expect(data.xyz[7]).toBeNull();
+  });
+
+  it('Function body renders CEFR, synonyms, Bangla example in raw HTML', () => {
+    const shell = '<html lang="bn"><head><!--DICT_HEAD--></head><body><!--DICT_BODY--></body></html>';
+    const entry: Parameters<typeof buildDictionaryWordPage>[3] = [
+      'childhood', 'n', 'The state of being a child.', 'শৈশব',
+      'She had a happy childhood.', '/ˈtʃaɪldhʊd/', 0,
+      ['B1', [['youth', 'যৌবন']], [], 'তার শৈশবটি বেশ সুখের ছিল।', [], []],
+    ];
+    const bn = buildDictionaryWordPage(shell, 'bn', 'childhood', entry);
+    expect(bn).toContain('CEFR B1');
+    expect(bn).toContain('সমার্থক শব্দ');
+    expect(bn).toContain('href="/bn/dictionary/youth"');
+    expect(bn).toContain('তার শৈশবটি বেশ সুখের ছিল।');
+    expect(bn).toContain('বিশেষ্য');
+    expect(bn).not.toContain('name="robots"');
+    const en = buildDictionaryWordPage(shell, 'en', 'childhood', entry);
+    expect(en).toContain('Synonyms');
+    expect(en).toContain('Bangla translation');
+  });
+});
+
+describe('dictionary sense fixes (audit Part B blocker 3)', () => {
+  it('empire definition matches the সাম্রাজ্য sense, not the apple sense', () => {
+    const empire = dictionaryWordBySlug('empire')!;
+    expect(empire.def).not.toContain('apple');
+    expect(empire.def.toLowerCase()).toContain('countries');
+    expect(empire.ex.toLowerCase()).toContain('empire');
+  });
+
+  it('device Bangla meaning is the equipment sense', () => {
+    const device = dictionaryWordBySlug('device')!;
+    expect(device.bn).toContain('যন্ত্র');
+    expect(device.bn).not.toContain('উপা');
+  });
+
+  it.each(['guidance', 'internal', 'maintenance'])(
+    '%s example sentence contains the headword',
+    (slug) => {
+      const word = dictionaryWordBySlug(slug)!;
+      expect(word.ex.toLowerCase()).toContain(slug);
+    },
+  );
+});

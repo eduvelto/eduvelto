@@ -90,12 +90,11 @@ import {
   getAcademicPracticePaths,
   getConvertPairPaths,
   getDictionaryWordPaths,
-  getPracticeGroupPaths,
   getIndexableDictionarySlugs,
   getToolPaths,
   indexableLangsForPath,
+  isSitemapExcludedThinPath,
   langsForPath,
-  normalizeBooksFixture,
 } from '../../../scripts/prerender.mjs';
 import {
   resolveRouteSeo,
@@ -961,14 +960,6 @@ describe('resolveRouteSeo — public routes', () => {
         f !== 'publicAcademicChaptersSlim.ts',
     );
     const academicSource = academicFiles.map((f) => readFileSync(`${libDir}/${f}`, 'utf8')).join('\n');
-    const { books } = normalizeBooksFixture(
-      JSON.parse(
-        readFileSync(
-          fileURLToPath(new URL('../../../scripts/fixtures/books.json', import.meta.url)),
-          'utf8',
-        ),
-      ),
-    );
     // World Dictionary (30 Nov 2026; Batch 02 + Batch 03, 1 Dec 2026):
     // ALL 6,795 word pages (prerender cap, owner decision
     // 7 Dec 2026) are derived from the word batch JSONs the same way
@@ -1018,7 +1009,6 @@ describe('resolveRouteSeo — public routes', () => {
         ),
       ),
     ];
-    const practiceGroupSource = readFileSync(`${libDir}/practiceGroupSeo.ts`, 'utf8');
     // F1 (8 Dec 2026): the committed sitemap must NOT list noindexed
     // pages. Filter thin dictionary words (same set prerender.mjs
     // uses) and practice chapter pages (all of them, 19 Dec 2026; derived from
@@ -1047,18 +1037,24 @@ describe('resolveRouteSeo — public routes', () => {
         ...getDictionaryWordPaths(wordsJson)
           .slice(0, DICTIONARY_PRERENDER_LIMIT)
           .filter((p) => coreSlugs.has(p.slice('/dictionary/'.length))),
-        // Question SEO Phase B (4 Dec 2026): one sitemap loc per
-        // practice group, derived from the committed table the same
-        // way prerender.mjs derives them.
-        ...getPracticeGroupPaths(practiceGroupSource),
-        ...books.map((b) => `/books/${b.id}`),
+        // Practice-group detail pages and book detail pages left
+        // the sitemap 19 Dec 2026 (AdSense audit Part B blockers
+        // 1/2: noindex, follow, pages stay live) — not expected.
         ...convertPairPaths,
       ]),
     ]
       // Personal dictionary pages are noindex + sitemap-excluded
-      // (12 Dec 2026 audit; prerender SITEMAP_EXCLUDE_PATHS).
+      // (12 Dec 2026 audit; prerender SITEMAP_EXCLUDE_PATHS), as
+      // are practice-drafts hubs and the thin clusters (learn
+      // practice subject hubs, english lessons/placement/games —
+      // AdSense audit Part B, 19 Dec 2026).
       .filter(
-        (p) => p !== '/dictionary/my-vocabulary' && p !== '/dictionary/my-history',
+        (p) =>
+          p !== '/dictionary/my-vocabulary' &&
+          p !== '/dictionary/my-history' &&
+          p !== '/jobs/practice-drafts' &&
+          p !== '/admissions/practice-drafts' &&
+          !isSitemapExcludedThinPath(p),
       )
       .map((p) => canonicalUrl(p, 'bn'));
     expect(locs.sort()).toEqual(expected.sort());
@@ -3044,7 +3040,7 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
     }
   });
 
-  it('every practice chapter page is noindexed (login-gated shell); hub/subject stay indexable', () => {
+  it('every practice chapter page is noindexed (login-gated shell); subject hub noindexed too (audit Part B), practice hub indexable', () => {
     expect(THIN_PRACTICE_MIN_QUESTIONS).toBe(3);
     // acad-class-9-eng-1st-topic-18 holds exactly 2 questions.
     const thin = resolveRouteSeo(
@@ -3058,8 +3054,13 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
       '/bn/learn/practice/class-9/english-1st/acad-class-9-eng-1st-topic-2',
     )!;
     expect(full.robots).toBe('noindex, nofollow');
-    // The subject hub (lists all chapters) stays indexable.
-    expect(resolveRouteSeo('/bn/learn/practice/class-9/english-1st')!.robots).toBeUndefined();
+    // The subject hub is a chapter list + login prompt (108-184
+    // main words) — noindexed 19 Dec 2026 (AdSense audit Part B
+    // blocker 4); the practice hub itself stays indexable.
+    expect(resolveRouteSeo('/bn/learn/practice/class-9/english-1st')!.robots).toBe(
+      'noindex, follow',
+    );
+    expect(resolveRouteSeo('/bn/learn/practice')!.robots).toBeUndefined();
   });
 
   it('isIndexableLocale agrees with the prerender sitemap alternates on every sampled path', () => {
