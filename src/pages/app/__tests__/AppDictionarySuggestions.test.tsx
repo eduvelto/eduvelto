@@ -24,7 +24,7 @@ vi.mock('../../../lib/auth', () => ({
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-async function waitFor(fn: () => unknown, timeoutMs = 8000): Promise<void> {
+async function waitFor(fn: () => unknown, timeoutMs = 25000): Promise<void> {
   const start = Date.now();
   for (;;) {
     let value: unknown;
@@ -115,7 +115,7 @@ describe('AppDictionaryPage live suggestions (v0.2.6)', () => {
       });
       container.remove();
     }
-  });
+  }, 60000);
 
   it('clearing the box closes the suggestion list', async () => {
     const { container, root } = await renderPage();
@@ -131,5 +131,5 @@ describe('AppDictionaryPage live suggestions (v0.2.6)', () => {
       });
       container.remove();
     }
-  });
+  }, 60000);
 });

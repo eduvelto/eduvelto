@@ -155,4 +155,9 @@ describe('captionMaker', () => {
     expect(activeCue(cues, 5)?.id).toBe(2);
     expect(activeCue([...cues].reverse(), 5)?.id).toBe(2);
   });
+
+  it('assignTimings never exceeds a tiny duration (tools-checklist v7)', () => {
+    const cues = assignTimings(['এক', 'দুই', 'তিন', 'চার', 'পাঁচ'], 0.05);
+    for (const c of cues) { expect(c.end).toBeLessThanOrEqual(0.051); expect(c.end).toBeGreaterThan(c.start); }
+  });
 });
