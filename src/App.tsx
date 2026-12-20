@@ -422,6 +422,26 @@ function RouteLoadingFallback() {
       </main>
     );
   }
+  // Slow-3G UX (20 Dec 2026): section hubs (news first) get a
+  // skeleton that mirrors the real card layout instead of a blank
+  // brand block, so the prerender->React handover never reads as a
+  // broken/empty page while the route chunk downloads.
+  const isNews =
+    typeof window !== 'undefined' && /\/(bn|en)\/news\/?$/.test(window.location.pathname);
+  if (isNews) {
+    return (
+      <main aria-busy="true" aria-label="Eduvelto News" style={{ maxWidth: 960, margin: '0 auto', padding: '24px 16px' }}>
+        <div style={{ fontSize: 24, fontWeight: 800, marginBottom: 16 }}>Eduvelto News</div>
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} style={{ border: '1px solid var(--border, #e5e0d0)', borderRadius: 12, padding: 16, marginBottom: 12 }}>
+            <div style={{ height: 18, width: '72%', borderRadius: 6, background: 'var(--muted, #ccc)', opacity: 0.35, marginBottom: 10 }} />
+            <div style={{ height: 13, width: '94%', borderRadius: 6, background: 'var(--muted, #ccc)', opacity: 0.25, marginBottom: 6 }} />
+            <div style={{ height: 13, width: '58%', borderRadius: 6, background: 'var(--muted, #ccc)', opacity: 0.25 }} />
+          </div>
+        ))}
+      </main>
+    );
+  }
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 16px', textAlign: 'center' }}>
       <div style={{ fontSize: 24, fontWeight: 800 }}>Eduvelto</div>

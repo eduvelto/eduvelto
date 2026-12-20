@@ -202,6 +202,56 @@ if (typeof window !== 'undefined') {
 // __INITIAL_DATA__ benefit (zero reads, instant content after JS
 // loads) is delivered without hydration, and the prerendered
 // summary stays visible before JS loads.
+
+// React-wipe hold (20 Dec 2026): createRoot discards prerendered #root
+// before the lazy route chunk arrives (Slow-3G news: ~14s shell).
+// hydrateRoot is not viable (see below: prerender summary/loading
+// states mismatch the client tree). Instead, on news routes keep a
+// visual clone of the prerendered content on top until React has
+// rendered real content, then remove it. Clone is aria-hidden +
+// inert so AT/keyboard see only the live tree; links become live
+// when the real tree replaces it. Hard timeout shows Retry instead
+// of holding stale content forever.
+function holdPrerenderUntilReactReady(): void {
+  if (typeof document === 'undefined') return;
+  if (!/^\/(bn|en)\/news(\/|$)/.test(window.location.pathname)) return;
+  const rootEl = document.getElementById('root');
+  if (!rootEl || (rootEl.innerText || '').length < 3000) return;
+  const hold = rootEl.cloneNode(true) as HTMLElement;
+  hold.id = 'ev-prerender-hold';
+  hold.setAttribute('aria-hidden', 'true');
+  hold.setAttribute('inert', '');
+  hold.style.cssText =
+    'position:fixed;inset:0;overflow:auto;z-index:9990;background:' +
+    (getComputedStyle(document.body).backgroundColor || '#fff');
+  document.body.appendChild(hold);
+  const started = Date.now();
+  const timer = window.setInterval(() => {
+    const ready =
+      (rootEl.innerText || '').length > 3000 &&
+      !!rootEl.querySelector('a[href*="/news/"]');
+    if (ready) {
+      window.clearInterval(timer);
+      hold.remove();
+    } else if (Date.now() - started > 30000) {
+      window.clearInterval(timer);
+      const bar = document.createElement('div');
+      bar.setAttribute('role', 'alert');
+      bar.style.cssText =
+        'position:fixed;left:16px;right:16px;bottom:16px;z-index:9991;padding:12px 16px;border-radius:12px;background:#0a3d2c;color:#fff;font-size:15px';
+      bar.textContent = 'লোড হতে দেরি হচ্ছে। ';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'আবার চেষ্টা করুন';
+      btn.style.cssText = 'min-height:44px;padding:8px 16px;cursor:pointer';
+      btn.onclick = () => window.location.reload();
+      bar.appendChild(btn);
+      document.body.appendChild(bar);
+    }
+  }, 250);
+}
+holdPrerenderUntilReactReady();
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     {/* ErrorBoundary (P0-3, 27 Nov 2026): outermost, so a crash in any

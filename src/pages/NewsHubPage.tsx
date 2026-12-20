@@ -9,6 +9,7 @@
 // machine-translated-then-checked. Route: /news under /:lang.
 // No displayed counts (owner no-numbers rule, 1 Dec 2026).
 
+import { useState } from 'react';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
@@ -24,9 +25,14 @@ function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
   }).format(new Date(`${iso}T00:00:00`));
 }
 
+const PAGE_SIZE = 15;
+
 export default function NewsHubPage() {
   const { lang } = useLanguage();
   const items = newsSorted();
+  // Slow-3G (20 Dec 2026): render the first page of cards only;
+  // the rest mount on demand instead of ~95 cards at once.
+  const [visible, setVisible] = useState(PAGE_SIZE);
   return (
     <PageShell titleBn="Eduvelto News" titleEn="Eduvelto News" wide maxWidth={960}>
       <Breadcrumb items={[{ label: lang === 'bn' ? 'Eduvelto News' : 'Eduvelto News' }]} />
@@ -41,7 +47,7 @@ export default function NewsHubPage() {
         </p>
       ) : null}
       <div style={{ display: 'grid', gap: 12 }}>
-        {items.map((n) => (
+        {items.slice(0, visible).map((n) => (
           <Card key={n.slug}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 8 }}>
               <span style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
@@ -65,6 +71,23 @@ export default function NewsHubPage() {
           </Card>
         ))}
       </div>
+      {items.length === 0 ? (
+        <p style={{ fontSize: 15, lineHeight: 1.7, marginTop: 20 }}>
+          {lang === 'bn' ? 'এই মুহূর্তে কোনো খবর নেই। পরে আবার দেখুন।' : 'No stories right now. Please check back later.'}{' '}
+          <button type="button" onClick={() => window.location.reload()} style={{ minHeight: 44, padding: '8px 16px', cursor: 'pointer' }}>
+            {lang === 'bn' ? 'আবার চেষ্টা করুন' : 'Retry'}
+          </button>
+        </p>
+      ) : null}
+      {visible < items.length ? (
+        <button
+          type="button"
+          onClick={() => setVisible((v) => v + PAGE_SIZE)}
+          style={{ minHeight: 44, marginTop: 16, padding: '10px 20px', cursor: 'pointer' }}
+        >
+          {lang === 'bn' ? 'আরও খবর দেখুন' : 'Show more stories'}
+        </button>
+      ) : null}
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 20 }}>
         {lang === 'bn'
           ? 'কোনো খবরে ভুল দেখলে বা নতুন খবরের পরামর্শ থাকলে '
