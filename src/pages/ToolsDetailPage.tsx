@@ -51,6 +51,7 @@ import { hasGeneratedTool } from '../lib/tools/specs/loaders';
 import { ToolPageHeader, ToolPageSections, ToolGuideCards, toolDisplayName, toolStepsKind } from './tools/toolPageShell';
 import { TOOL_COMPONENTS } from './tools/toolComponents';
 import { recordRecentTool } from '../lib/recentTools';
+import { isUnpublishedToolSlug } from '../lib/riskyTools';
 // Re-exported so existing importers (embed.test.tsx) keep working;
 // EmbedToolPage imports the registry from ./tools/toolComponents.
 export { TOOL_COMPONENTS };
@@ -124,7 +125,11 @@ export default function ToolsDetailPage() {
   // real tools are recorded — an unknown slug (404 branch below)
   // must not evict a real tool from the capped recent list.
   useEffect(() => {
-    if (slug && toolBySlug(resolveToolSlug(slug))) {
+    if (
+      slug &&
+      toolBySlug(resolveToolSlug(slug)) &&
+      !isUnpublishedToolSlug(resolveToolSlug(slug))
+    ) {
       recordRecentTool(resolveToolSlug(slug));
     }
   }, [slug]);
@@ -208,6 +213,17 @@ export default function ToolsDetailPage() {
         </LinkButton>
       </PageShell>
     );
+  }
+
+  // Unpublished health tools (owner decision 20 Dec 2026):
+  // medicine-dosage / lab-test-result / blood-alcohol stay in the
+  // registry but are unpublished until safe wording/sources
+  // exist. The Cloudflare Function 302s their URLs to the
+  // category hub; this is the same redirect for client-side
+  // navigation that never reaches the Function. After all hooks,
+  // like the alias redirect above.
+  if (isUnpublishedToolSlug(meta.slug)) {
+    return <Navigate to={langUrl(toolCategoryHubPath(meta.category), lang)} replace />;
   }
 
   // Aliased slugs render their existing page directly — no wrapping

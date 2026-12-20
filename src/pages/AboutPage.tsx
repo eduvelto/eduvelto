@@ -11,8 +11,8 @@
 // shown, factual date only, no age; birthplace NOT shown (not approved);
 // phone number NOT shown on the founder profile (email only); no
 // LinkedIn (not created); no team section (no real members to list);
-// Available vs Coming-soon is stated explicitly (AI Teacher + Routine
-// are coming soon, not live). Contact page itself is unchanged.
+// Planned-feature lines removed 20 Dec 2026 (AdSense trust draft):
+// About describes only what exists today.
 
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
@@ -99,6 +99,14 @@ export default function AboutPage() {
         <li>{t({ bn: 'পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে — কোনো ফি বা সাবস্ক্রিপশন নেই। ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)।', en: 'Lessons, exams and the library are completely free — no fees, no subscription. Digital question-bank PDFs in the store can be bought separately (৳49–৳150).' })}</li>
       </ul>
 
+      <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'Eduvelto কীভাবে তৈরি ও পরিচালিত হয়', en: 'How Eduvelto is made and maintained' })}</h2>
+      <p style={{ lineHeight: 1.7, margin: 0 }}>
+        {t({
+          bn: 'Eduvelto প্রতিষ্ঠা ও পরিচালনা করেন Ali Hasan Mohammed Mizan। পাঠ, প্রশ্ন ও নির্দেশিকা অফিসিয়াল সিলেবাস ও সরকারি বিজ্ঞপ্তির সঙ্গে মিলিয়ে তৈরি করা হয়; সিলেবাস বা বিজ্ঞপ্তি বদলালে সংশ্লিষ্ট পাতা হালনাগাদ করা হয়। কোনো ভুল চোখে পড়লে যোগাযোগ পাতা থেকে পেজের লিংকসহ জানালে তা যাচাই করে সংশোধন করা হয়। চাকরি ও ভর্তির ক্ষেত্রে সরকারি বিজ্ঞপ্তিই চূড়ান্ত — Eduvelto শুধু প্রস্তুতিতে সাহায্য করে, কোনো ফলাফলের গ্যারান্টি দেয় না।',
+          en: 'Eduvelto is founded and run by Ali Hasan Mohammed Mizan. Lessons, questions and guides are prepared against the official syllabus and government circulars; when a syllabus or circular changes, the affected pages are updated. If you spot an error, report it from the Contact page with the page link and it will be checked and corrected. For jobs and admissions, the official circular is final — Eduvelto only helps with preparation and guarantees no result.',
+        })}
+      </p>
+
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
         {t({ bn: 'আমাদের নীতি: ', en: 'Our policies: ' })}
         <Link to="/editorial-policy">{t({ bn: 'সম্পাদকীয় নীতি', en: 'Editorial policy' })}</Link>
@@ -158,8 +166,8 @@ export default function AboutPage() {
               এসএসসি এবং ২০২২ সালে বিজ্ঞান বিভাগ থেকে কক্সবাজার সিটি কলেজ থেকে এইচএসসি সম্পন্ন
               করেন। পড়ালেখার পাশাপাশি তিনি বাবার ব্যবসা দেখাশোনা করেন। তাঁর বিশ্বাস — মানসম্মত
               শিক্ষা বাংলাদেশের প্রত্যেক শিক্ষার্থীর জন্য বিনামূল্যে পৌঁছে দেওয়া উচিত, বাংলায় ও
-              ইংরেজিতে। সেই লক্ষ্যেই তিনি Eduvelto গড়েছেন — পাঠ, পরীক্ষা, ডিজিটাল লাইব্রেরি ও
-              স্মার্ট পড়ার পরিকল্পনা এক জায়গায়, ভবিষ্যতে ব্যক্তিগত AI শিক্ষকসহ, যাতে দেশের
+              ইংরেজিতে। সেই লক্ষ্যেই তিনি Eduvelto গড়েছেন — পাঠ, পরীক্ষা ও ডিজিটাল লাইব্রেরি
+              এক জায়গায় এনেছেন, যাতে দেশের
               যেকোনো প্রান্তের শিক্ষার্থী শিখতে, এগিয়ে যেতে ও স্বপ্ন গড়তে পারে।
             </p>
           ) : (
@@ -170,9 +178,8 @@ export default function AboutPage() {
               2020 and his HSC in Science in 2022 at Cox&apos;s Bazar City College. Alongside his
               studies, he helps look after his father&apos;s business. He founded Eduvelto with a
               simple belief: quality education should be free and within reach of every student in
-              Bangladesh — in Bangla and in English. Eduvelto brings together lessons, exams, a
-              digital library and smart study planning — with a personal AI teacher planned for the
-              future — so that a student anywhere in the country can learn, grow and achieve,
+              Bangladesh — in Bangla and in English. Eduvelto brings together lessons, exams and a
+              digital library in one place — so that a student anywhere in the country can learn, grow and achieve,
               without cost standing in the way.
             </p>
           )}

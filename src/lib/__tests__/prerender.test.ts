@@ -1007,9 +1007,12 @@ describe('getToolPaths — 100-tools project (26 Nov 2026)', () => {
     // jpg-to-pdf, were removed 28 Nov 2026: 267 -> 265.)
     const source = readFileSync(join(process.cwd(), 'src', 'lib', 'toolsMeta.ts'), 'utf8');
     const paths = getToolPaths(source);
-    expect(paths).toHaveLength(TOOLS_META.length + 1);
+    // 20 Dec 2026 Stage A: 3 unpublished health tools excluded from prerender.
+    expect(paths).toHaveLength(TOOLS_META.length + 1 - 3);
     expect(paths[0]).toBe('/tools');
-    expect(paths).toContain('/tools/lab-test-result-checker');
+    expect(paths).not.toContain('/tools/lab-test-result-checker');
+    expect(paths).not.toContain('/tools/medicine-dosage-calculator');
+    expect(paths).not.toContain('/tools/blood-alcohol-calculator');
     expect(new Set(paths).size).toBe(paths.length);
     for (const slug of [
       'pdf-merger',

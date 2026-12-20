@@ -211,7 +211,7 @@ export default function AiAssistantPage() {
       <h2 style={{ marginTop: 28 }}>{t({ bn: 'এখনই ব্যবহারের টুল', en: 'Tools you can use right now' })}</h2>
       <p style={{ color: 'var(--muted, #5b6472)' }}>
         {t({
-          bn: 'এগুলো AI নয় — আপনার ডিভাইসেই হিসাব ও ছক সাজায়। লগইন লাগে না।',
+          bn: 'এগুলো AI নয় — হিসাব ও ছক সাজিয়ে দেয়। লগইন লাগে না।',
           en: 'These are not AI — they calculate and arrange things for you. No login needed.',
         })}
       </p>

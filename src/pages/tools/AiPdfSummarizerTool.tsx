@@ -248,6 +248,12 @@ export function AiPdfSummarizerTool() {
 
 
       />
+      <p style={noteStyle} role="note">
+        {t({
+          bn: 'দ্রষ্টব্য: আপনি যে লেখা দেবেন তা তৃতীয় পক্ষের AI সেবা Google Gemini-তে পাঠানো হয় (Eduvelto-র নিজস্ব প্রক্সি হয়ে)। ব্যক্তিগত বা সংবেদনশীল তথ্য লিখবেন না।',
+          en: 'Note: the text you enter is sent to the third-party AI service Google Gemini (through Eduvelto\'s own proxy). Do not enter personal or sensitive information.',
+        })}
+      </p>
       <AiLimitLine remaining={remaining} />
       {quotaHit || remaining === 0 ? <AiQuotaNotice /> : null}
       {!connected ? (
@@ -330,12 +336,12 @@ export function AiPdfSummarizerTool() {
             <p style={noteStyle}>
               {rewardedAdAvailable
                 ? t({
-                  bn: 'সারাংশ ডাউনলোড করতে ৩০ সেকেন্ডের বিজ্ঞাপনটি দেখুন — বিজ্ঞাপন শেষ হলে ডাউনলোড শুরু হবে।',
-                  en: 'Watch the 30-second ad to download the summary — the download starts when the ad finishes.',
+                  bn: 'সারাংশ সরাসরি ডাউনলোড করুন।',
+                  en: 'Download the summary directly.',
                 })
                 : t({
-                  bn: 'বিজ্ঞাপন এখনো চালু হয়নি (AdSense review-এ আছে), তাই ডাউনলোড এখন বিনামূল্যে হচ্ছে — কোনো ভুয়া টাইমার নেই।',
-                  en: 'Ads are not live yet (AdSense is in review), so the download is free for now — no fake timer.',
+                  bn: 'সারাংশ সরাসরি ডাউনলোড করুন — কোনো বিজ্ঞাপন বা টাইমার নেই।',
+                  en: 'Download the summary directly — no ad or timer.',
                 })}
             </p>
           </div>

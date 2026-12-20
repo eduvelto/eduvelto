@@ -102,6 +102,7 @@ export function simulatePixel(r: number, g: number, b: number, type: BlindnessTy
     const v = linearToSrgb255(y);
     return [v, v, v];
   }
+  if (!Object.prototype.hasOwnProperty.call(MATRICES, type)) throw new Error(`unknown blindness type: ${type}`);
   const m = MATRICES[type];
   const outR = m[0][0] * lr + m[0][1] * lg + m[0][2] * lb;
   const outG = m[1][0] * lr + m[1][1] * lg + m[1][2] * lb;

@@ -386,6 +386,11 @@ const NEWS_SLUGS = new Set([
   'university-of-helsinki-masters-scholarship-2027',
   'bristol-think-big-scholarship-2027',
   'sust-admission-2026-27',
+  'minnesota-global-excellence-scholarship-2027',
+  'paris-cite-smarts-up-scholarship-2027',
+  'ubc-international-entrance-scholarships-2027',
+  'unesco-education-internship-pool-2026',
+  'bangladesh-bank-assistant-director-research-2026',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
@@ -1182,6 +1187,40 @@ export async function notFoundResponse(context, url) {
 // first (AdSense/Firebase origins break easily).
 // ---------------------------------------------------------------------------
 const PHASED_NOINDEX_LANGS = new Set(['hi', 'ar', 'pt', 'fr', 'id']);
+// Risky tools (owner decision 20 Dec 2026, AdSense Step 1 section
+// M) — plain-JS mirror of src/lib/riskyTools.ts (parity asserted
+// in src/lib/__tests__/riskyToolsNoindex.test.ts). All 13 are
+// noindex, follow at the edge (X-Robots-Tag + meta + hreflang
+// strip via applyNoindexToHtml), out of the sitemap, delinked
+// from menu/home/footer/tools hub. The last 3 are unpublished:
+// handleRequest 302s them to the health category hub until safe
+// wording/sources exist.
+export const RISKY_TOOL_SLUGS = [
+  'daily-horoscope',
+  'love-compatibility-calculator',
+  'friendship-calculator',
+  'numerology-calculator',
+  'lucky-number-calculator',
+  'destiny-number-calculator',
+  'chinese-zodiac-calculator',
+  'zalgo-text-generator',
+  'invisible-character-generator',
+  'ai-text-humanizer',
+  'medicine-dosage-calculator',
+  'lab-test-result-checker',
+  'blood-alcohol-calculator',
+];
+export const UNPUBLISHED_TOOL_SLUGS = [
+  'medicine-dosage-calculator',
+  'lab-test-result-checker',
+  'blood-alcohol-calculator',
+];
+const RISKY_TOOL_SLUG_SET = new Set(RISKY_TOOL_SLUGS);
+const UNPUBLISHED_TOOL_SLUG_SET = new Set(UNPUBLISHED_TOOL_SLUGS);
+// Measured <150-unique-word non-dictionary pages (mirror of
+// src/lib/riskyTools.ts). Step 1 audit 20 Dec 2026 found none
+// (non-dictionary 0/61 sampled, local dist 0/1,502), so empty.
+export const UNDER_150_WORD_NOINDEX_PATHS = [];
 // es is indexable only where the body is genuinely Spanish — mirror
 // isIndexableLocale (src/lib/seo.ts) / indexableLangsForPath
 // (scripts/prerender.mjs).
@@ -1241,14 +1280,23 @@ export function isNoindexFollowPath(cleanPath) {
   const segs = cleanPath.split('/').filter(Boolean);
   const rest = segs.length > 0 && SUPPORTED_LANGS.has(segs[0]) ? segs.slice(1) : segs;
   const bare = `/${rest.join('/')}`;
+  const toolMatch = bare.match(/^\/tools\/([^/]+)$/);
   return (
+    // Risky tools + measured <150-word pages (20 Dec 2026): same
+    // 'noindex, follow' signal as the prerendered robots meta.
+    (toolMatch !== null && RISKY_TOOL_SLUG_SET.has(toolMatch[1])) ||
+    UNDER_150_WORD_NOINDEX_PATHS.includes(bare) ||
     /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(bare) ||
     // Book detail + login-gated chapter reader (chapter added
     // 19 Dec 2026 Phase 1: chapter URLs served the 200 home shell
     // with home canonical and no robots signal at the edge).
     /^\/books\/[^/]+(\/chapters\/[^/]+)?$/.test(bare) ||
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(bare) ||
-    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(bare)
+    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(bare) ||
+    // Composite news noindexed 20 Dec 2026 (AdSense Low Value):
+    // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.
+    bare === '/news/government-circulars-mid-december-2026-roundup' ||
+    bare === '/news/bangladesh-admission-deadlines-15-december-2026'
   );
 }
 
@@ -1585,6 +1633,23 @@ async function handleRequest(context) {
   // still gets a SINGLE 301 straight to its final target.
   const cleanPath =
     path === '/' ? '/' : path.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+  // Unpublished health tools (owner decision 20 Dec 2026):
+  // medicine-dosage / lab-test-result / blood-alcohol are
+  // unpublished until safe wording/sources exist. Temporary 302
+  // (not 301 — they may return) to the health category hub, in
+  // the visitor's language, single hop from bare / lang-prefixed
+  // / trailing-slash / double-slash forms (cleanPath). Query is
+  // dropped: tool inputs must not carry into the hub URL.
+  const unpublishedTool = cleanPath.match(
+    /^(?:\/(bn|en|hi|ar|es|pt|fr|id))?\/tools\/([^/]+)$/,
+  );
+  if (unpublishedTool && UNPUBLISHED_TOOL_SLUG_SET.has(unpublishedTool[2])) {
+    const lang = unpublishedTool[1] ?? defaultLang;
+    return Response.redirect(
+      new URL(`/${lang}/tools/health-calculators`, url),
+      302,
+    );
+  }
   // Owner decisions 19 Dec 2026: pattern 301s (single hop, keyed off
   // cleanPath so trailing-slash/double-slash variants land directly).
   // (a) Verified Answers hub renamed to Question Answers (/answers);

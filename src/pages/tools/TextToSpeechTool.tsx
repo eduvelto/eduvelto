@@ -243,8 +243,8 @@ export function TextToSpeechTool() {
         </h2>
         <p style={heroDescStyle}>
           {t({
-            bn: 'লেখা টাইপ করুন, ভয়েস বেছে নিন, শুনুন। — কিছুই ইন্টারনেটে পাঠানো হয় না।',
-            en: 'Type text, pick a voice, and listen. — nothing is sent to the internet.',
+            bn: 'লেখা টাইপ করুন, ভয়েস বেছে নিন, শুনুন। কোন ভয়েস পাওয়া যাবে তা আপনার ব্রাউজার ও ডিভাইসের ওপর নির্ভর করে।',
+            en: 'Type text, pick a voice, and listen. Available voices depend on your browser and device.',
           })}
         </p>
       </div>
@@ -393,8 +393,8 @@ export function TextToSpeechTool() {
           </p>
           <p style={noteStyle}>
             {t({
-              bn: 'আপনার ব্রাউজারের ভয়েস দিয়ে শোনানো হচ্ছে — কোনো সার্ভারে পাঠানো হচ্ছে না।',
-              en: 'Spoken with your browser voice — nothing is sent to any server.',
+              bn: 'আপনার বেছে নেওয়া ভয়েস দিয়ে শোনানো হচ্ছে।',
+              en: 'Speaking with the voice you selected.',
             })}
           </p>
         </div>

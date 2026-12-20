@@ -60,6 +60,12 @@ export default function ContactPage() {
           en: 'Get in touch with Eduvelto — questions, suggestions or problems.',
         })}
       </p>
+      <p style={{ lineHeight: 1.7 }}>
+        {t({
+          bn: 'Eduvelto পরিচালনা করেন প্রতিষ্ঠাতা ও CEO Ali Hasan Mohammed Mizan। যোগাযোগের সবচেয়ে নির্ভরযোগ্য মাধ্যম নিচের অফিসিয়াল ইমেইল।',
+          en: 'Eduvelto is run by its Founder & CEO, Ali Hasan Mohammed Mizan. The most reliable way to reach us is the official email below.',
+        })}
+      </p>
       <p style={{ lineHeight: 1.8 }}>
         {t({ bn: 'অফিসিয়াল ইমেইল', en: 'Official email' })}:{' '}
         <a href="mailto:ahmmizan23@gmail.com">ahmmizan23@gmail.com</a>

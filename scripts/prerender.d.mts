@@ -12,6 +12,10 @@ export const DEFAULT_PROJECT_ID: string;
 export const PRERENDER_STATIC_PATHS: string[];
 export const SITEMAP_EXCLUDE_PATHS: Set<string>;
 export function isSitemapExcludedThinPath(barePath: string): boolean;
+export const RISKY_TOOL_SLUGS: string[];
+export const UNPUBLISHED_TOOL_SLUGS: string[];
+export const UNDER_150_WORD_NOINDEX_PATHS: string[];
+export const PRERENDER_EXCLUDED_TOOL_SLUGS: Set<string>;
 export const DICTIONARY_PRERENDER_LIMIT: number;
 export const LINK_REWRITE_SEGMENTS: string[];
 

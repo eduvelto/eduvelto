@@ -21,6 +21,7 @@ import {
 import { faqPageJsonLd } from '../lib/toolSeo';
 import { SITE_URL, langUrl } from '../lib/langRouting';
 import { toolDisplayName } from './tools/toolPageShell';
+import { isRiskyToolSlug } from '../lib/riskyTools';
 
 function matchesQuery(tool: ToolMeta, rawQuery: string): boolean {
   const q = rawQuery.trim().toLowerCase().replace(/-/g, ' ');
@@ -44,12 +45,17 @@ export default function ToolCategoryHubPage({ hubSlug }: { hubSlug: string }) {
   const hub = toolCategoryHubBySlug(hubSlug);
   const [query, setQuery] = useState('');
 
+  // Risky tools (owner decision 20 Dec 2026) are delinked from
+  // category hubs too — all-tools list, category search and the
+  // "which tool for which job" task cards below.
   const tools = useMemo(
     () =>
       hub
         ? TOOLS_META.filter(
             (tool) =>
-              hub.categories.includes(tool.category) && matchesQuery(tool, query),
+              hub.categories.includes(tool.category) &&
+              !isRiskyToolSlug(tool.slug) &&
+              matchesQuery(tool, query),
           )
         : [],
     [hub, query],
@@ -104,6 +110,7 @@ export default function ToolCategoryHubPage({ hubSlug }: { hubSlug: string }) {
           }}
         >
           {hub.tasks.map((task) => {
+            if (isRiskyToolSlug(task.slug)) return null;
             const tool = toolBySlug(task.slug);
             if (!tool) return null;
             return (

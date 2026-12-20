@@ -74,7 +74,7 @@ export const busFareCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const route = String(inputs.routeType);
     const km = num(inputs.distanceKm);
-    const entry = BUS_RATES[route];
+    const entry = Object.prototype.hasOwnProperty.call(BUS_RATES, route) ? BUS_RATES[route] : undefined;
     if (!entry || !Number.isFinite(km)) {
       return {
         ok: false,

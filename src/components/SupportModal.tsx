@@ -71,8 +71,8 @@ export function SupportModal({ open, onClose }: { open: boolean; onClose: () => 
         </div>
         <p style={{ margin: '10px 0 14px', lineHeight: 1.7 }}>
           {t({
-            bn: 'Eduvelto সম্পূর্ণ বিনামূল্যে — আপনার স্বেচ্ছা সহায়তা ফ্রি শিক্ষা চালিয়ে যেতে সাহায্য করে।',
-            en: 'Eduvelto is completely free — your voluntary support helps keep free education going.',
+            bn: 'Eduvelto-র মূল শিক্ষা সেবা বিনামূল্যে — আপনার স্বেচ্ছা সহায়তা ফ্রি শিক্ষা চালিয়ে যেতে সাহায্য করে।',
+            en: 'Eduvelto core learning is free — your voluntary support helps keep free education going.',
           })}
         </p>
         <DonationMethods compact />

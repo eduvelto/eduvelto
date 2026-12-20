@@ -108,9 +108,11 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
     expect(html).toContain('সব প্রশ্নপত্রে ৭০% ছাড়ে');
     expect(html).toContain('মাসে ৩টা ফ্রি প্রশ্নপত্র');
     expect(html).toContain('OMR চেক সম্পূর্ণ ফ্রি');
-    expect(html).toContain('href="/pricing"');
-    expect(html).toContain('href="/question-maker"');
-    expect(html).toContain('href="/omr-evaluator"');
+    // Rendered hrefs carry the language prefix (20 Dec 2026
+    // language-less-link fix); the item data stays bare.
+    expect(html).toContain('href="/bn/pricing"');
+    expect(html).toContain('href="/bn/question-maker"');
+    expect(html).toContain('href="/bn/omr-evaluator"');
     // English mode: the same offer, still with no competitor named.
     const htmlEn = await renderTicker('en');
     expect(htmlEn).toContain('70% off all question papers');
@@ -124,9 +126,12 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
     // 30 A-tools landed 27 Nov 2026; PDF to Word joined 27 Nov 2026;
     // Math 25 + Text 24 + Converters 21 + Finance/Health 15 + Main 10 batches landed 27 Nov 2026; 28 Nov 2026: the 2 owner-approved
     // duplicate tools (pdf-page-extractor, jpg-to-pdf) were removed, 267 -> 265; 28 Nov 2026 global batch: 6 browser + 4 AI tools, 265 -> 275; extra-tools batch: 7 tools, 275 -> 282; six-tools batch: 6 tools, 282 -> 288, 2 Dec 2026; tools batch 24: 24 tools, 288 -> 312, 2 Dec 2026)
-    // = 12 core features + every live tool in TOOLS_META.
+    // = 12 core features + every live tool in TOOLS_META, minus
+    // the 13 risky tools delinked 20 Dec 2026 (owner decision,
+    // AdSense Step 1 section M — src/lib/riskyTools.ts).
     const { TOOLS_META: tickerToolsMeta } = await import('../../lib/toolsMeta');
-    expect(features.length).toBe(12 + tickerToolsMeta.length);
+    const { RISKY_TOOL_SLUGS } = await import('../../lib/riskyTools');
+    expect(features.length).toBe(12 + tickerToolsMeta.length - RISKY_TOOL_SLUGS.length);
     // The 12 core features (first 12, in rotation order).
     const core = features.slice(0, 12);
     expect(core.map((f) => f.id)).toEqual([
@@ -146,7 +151,7 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
     const html = await renderTicker('bn');
     for (const f of features) {
       expect(html).toContain(esc(f.bn));
-      expect(html).toContain(`href="${f.href}"`);
+      expect(html).toContain(`href="${f.href === '/#daily-quiz' ? '/bn#daily-quiz' : `/bn${f.href}`}"`);
     }
     // English mode: the same features in English.
     const htmlEn = await renderTicker('en');
@@ -161,29 +166,35 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
     expect(htmlEn).not.toContain('170 books');
   });
 
-  it('rotates all live tools, one item each — including the Lab Test Checker (owner lifted the MBBS-review gate 27 Nov 12:13)', async () => {
+  it('rotates all live tools, one item each — except the 13 risky tools delinked 20 Dec 2026', async () => {
     const { TICKER_TOOL_ITEMS } = await import('../AnnouncementTicker');
     // Every tool item links to its real /tools/<slug> page.
     const { TOOLS_META } = await import('../../lib/toolsMeta');
-    const liveSlugs = TOOLS_META.map((t) => t.slug);
-    expect(TICKER_TOOL_ITEMS.length).toBe(TOOLS_META.length);
-    expect(liveSlugs.length).toBe(TOOLS_META.length);
+    const { RISKY_TOOL_SLUGS } = await import('../../lib/riskyTools');
+    const liveSlugs = TOOLS_META.map((t) => t.slug).filter(
+      (s) => !RISKY_TOOL_SLUGS.includes(s),
+    );
+    expect(TICKER_TOOL_ITEMS.length).toBe(liveSlugs.length);
     expect(TICKER_TOOL_ITEMS.map((t) => t.href)).toEqual(
       liveSlugs.map((s) => `/tools/${s}`),
     );
     expect(TICKER_TOOL_ITEMS.map((t) => t.id)).toEqual(
       liveSlugs.map((s) => `tool-${s}`),
     );
-    // The Lab Test Checker joined the banner at the 27 Nov deploy
-    // (owner lifted the MBBS-review gate 12:13) — it must appear.
+    // The Lab Test Checker joined the banner at the 27 Nov deploy,
+    // but the owner decision of 20 Dec 2026 unpublishes it (with
+    // medicine-dosage + blood-alcohol) and delinks all 13 risky
+    // tools from the home ticker — none may appear.
     const html = await renderTicker('bn');
-    expect(html).toContain('lab-test-result-checker');
-    expect(html).toContain('ল্যাব টেস্ট রেজাল্ট চেকার');
+    for (const slug of RISKY_TOOL_SLUGS) {
+      expect(html, slug).not.toContain(`/tools/${slug}`);
+    }
+    expect(html).not.toContain('ল্যাব টেস্ট রেজাল্ট চেকার');
     // Spot-check tool items render in both languages.
     expect(html).toContain('পিডিএফ মার্জার');
-    expect(html).toContain('href="/tools/pdf-merger"');
+    expect(html).toContain('href="/bn/tools/pdf-merger"');
     expect(html).toContain('যাকাত ক্যালকুলেটর');
-    expect(html).toContain('href="/tools/zakat-calculator"');
+    expect(html).toContain('href="/bn/tools/zakat-calculator"');
     const htmlEn = await renderTicker('en');
     expect(htmlEn).toContain('PDF Merger');
     expect(htmlEn).toContain('Zakat Calculator');
@@ -227,7 +238,7 @@ describe('AnnouncementTicker mockup-4 design (owner 30 Nov 21:46)', () => {
     expect(html).toContain('Eduvelto Spotlight');
     expect(html).toContain('ev-ticker-label');
     expect(html).toContain('Explore Eduvelto →');
-    expect(html).toContain('href="/tools"');
+    expect(html).toContain('href="/bn/tools"');
     expect(html).toContain('ev-ticker-explore');
     expect(html).toContain('ev-ticker-viewport');
   });

@@ -1555,6 +1555,11 @@ export default function App() {
         <Route path="news/university-of-helsinki-masters-scholarship-2027" element={<NewsArticlePage slug="university-of-helsinki-masters-scholarship-2027" />} />
         <Route path="news/bristol-think-big-scholarship-2027" element={<NewsArticlePage slug="bristol-think-big-scholarship-2027" />} />
         <Route path="news/sust-admission-2026-27" element={<NewsArticlePage slug="sust-admission-2026-27" />} />
+        <Route path="news/minnesota-global-excellence-scholarship-2027" element={<NewsArticlePage slug="minnesota-global-excellence-scholarship-2027" />} />
+        <Route path="news/paris-cite-smarts-up-scholarship-2027" element={<NewsArticlePage slug="paris-cite-smarts-up-scholarship-2027" />} />
+        <Route path="news/ubc-international-entrance-scholarships-2027" element={<NewsArticlePage slug="ubc-international-entrance-scholarships-2027" />} />
+        <Route path="news/unesco-education-internship-pool-2026" element={<NewsArticlePage slug="unesco-education-internship-pool-2026" />} />
+        <Route path="news/bangladesh-bank-assistant-director-research-2026" element={<NewsArticlePage slug="bangladesh-bank-assistant-director-research-2026" />} />
         {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
             one explicit route per guide (see src/lib/services.ts). */}
         <Route path="services" element={<ServicesHubPage />} />

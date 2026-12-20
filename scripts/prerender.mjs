@@ -944,6 +944,11 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/university-of-helsinki-masters-scholarship-2027',
   '/news/bristol-think-big-scholarship-2027',
   '/news/sust-admission-2026-27',
+  '/news/minnesota-global-excellence-scholarship-2027',
+  '/news/paris-cite-smarts-up-scholarship-2027',
+  '/news/ubc-international-entrance-scholarships-2027',
+  '/news/unesco-education-internship-pool-2026',
+  '/news/bangladesh-bank-assistant-director-research-2026',
   // Eduvelto Sports (2 Dec 2026): live-score hub only. Match pages
   // are dynamic (TheSportsDB event ids) — not prerendered, the SPA
   // renders them client-side; the Pages Function matcher knows them.
@@ -1118,19 +1123,63 @@ export const SITEMAP_EXCLUDE_PATHS = new Set([
   // practiceGroupPathSet in the sitemap loop below. Pages stay live.
   '/jobs/practice-drafts',
   '/admissions/practice-drafts',
+  // Composite news noindexed 20 Dec 2026 (AdSense Low Value):
+  // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.
+  '/news/government-circulars-mid-december-2026-roundup',
+  '/news/bangladesh-admission-deadlines-15-december-2026',
 ]);
+/** Risky tools (owner decision 20 Dec 2026, AdSense Step 1
+ *  section M) — plain-JS mirror of src/lib/riskyTools.ts (parity
+ *  asserted in src/lib/__tests__/riskyToolsNoindex.test.ts). The
+ *  13 stay in the registry, noindex, follow + self-canonical, no
+ *  hreflang, delinked from menu/home/footer/tools hub, and out
+ *  of the sitemap. The last 3 are unpublished (see
+ *  PRERENDER_EXCLUDED_TOOL_SLUGS below). */
+export const RISKY_TOOL_SLUGS = [
+  'daily-horoscope',
+  'love-compatibility-calculator',
+  'friendship-calculator',
+  'numerology-calculator',
+  'lucky-number-calculator',
+  'destiny-number-calculator',
+  'chinese-zodiac-calculator',
+  'zalgo-text-generator',
+  'invisible-character-generator',
+  'ai-text-humanizer',
+  'medicine-dosage-calculator',
+  'lab-test-result-checker',
+  'blood-alcohol-calculator',
+];
+export const UNPUBLISHED_TOOL_SLUGS = [
+  'medicine-dosage-calculator',
+  'lab-test-result-checker',
+  'blood-alcohol-calculator',
+];
+const RISKY_TOOL_SLUG_SET = new Set(RISKY_TOOL_SLUGS);
+/** Measured <150-unique-word non-dictionary pages (mirror of
+ *  UNDER_150_WORD_NOINDEX_PATHS in src/lib/riskyTools.ts). Step 1
+ *  audit 20 Dec 2026: non-dictionary 0/61 sampled and local dist
+ *  0/1,502 below 150 raw words, so this list is evidence-based
+ *  EMPTY; known thin classes are excluded by the patterns below. */
+export const UNDER_150_WORD_NOINDEX_PATHS = [];
+
 /** Thin interactive clusters excluded from the sitemap 19 Dec 2026
  *  (AdSense Low Value final audit, Part B blockers 2/4): learn
  *  practice subject hubs, english-course lessons/placement/game
  *  detail, and book detail pages carry robots 'noindex, follow'
  *  (src/lib/seo.ts isNoindexThinClusterPath + bookSeoData) and a
  *  noindexed page must not be submitted. Pages stay live; hubs,
- *  guides, units, guidebooks and exams stay in the sitemap. */
+ *  guides, units, guidebooks and exams stay in the sitemap.
+ *  + 20 Dec 2026: the 13 risky tools and any measured
+ *  <150-word page join the exclusion (same robots signal). */
 export function isSitemapExcludedThinPath(barePath) {
+  const toolMatch = barePath.match(/^\/tools\/([^/]+)$/);
   return (
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(barePath) ||
     /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(barePath) ||
-    /^\/books\/[^/]+$/.test(barePath)
+    /^\/books\/[^/]+$/.test(barePath) ||
+    (toolMatch !== null && RISKY_TOOL_SLUG_SET.has(toolMatch[1])) ||
+    UNDER_150_WORD_NOINDEX_PATHS.includes(barePath)
   );
 }
 const SITEMAP_DICTIONARY_TAB_PATHS = new Set([
@@ -1326,8 +1375,16 @@ export function getAcademicPracticePaths(source) {
  *    ("doctor reviews ar dorkar nai") and ordered everything live,
  *    so the exclusion is removed at this deploy. Ranges were verified
  *    against ADA / Mayo / MedlinePlus / NHLBI / StatPearls and the 5
- *    disagreements are surfaced in-tool with doctor-to-confirm notes. */
-export const PRERENDER_EXCLUDED_TOOL_SLUGS = new Set([]);
+ *    disagreements are surfaced in-tool with doctor-to-confirm notes.
+ *  - 20 Dec 2026 (owner decision, AdSense Step 1 section M): the
+ *    3 unpublished health tools (medicine-dosage, lab-test-result,
+ *    blood-alcohol) are excluded again until safe wording/sources
+ *    exist — no prerendered HTML, no sitemap entry; the Function
+ *    302s their URLs to /{lang}/tools/health-calculators. The
+ *    other 10 risky tools still prerender (live, noindex, follow,
+ *    self-canonical, no hreflang) but leave the sitemap via
+ *    isSitemapExcludedThinPath. */
+export const PRERENDER_EXCLUDED_TOOL_SLUGS = new Set(UNPUBLISHED_TOOL_SLUGS);
 
 /** Tool paths from the toolsMeta.ts source text (100-tools project,
  *  26 Nov 2026). Extracts every `slug: '...'` in TOOLS_META in file
@@ -2088,7 +2145,7 @@ const HUB_LINKS = {
       ['/jobs/bcs', 'বিসিএস প্রস্তুতি'],
       ['/jobs/practice-drafts', 'অনুশীলন প্রশ্ন'],
       ['/jobs/bank', 'ব্যাংক চাকরি প্রস্তুতি'],
-      ['/answers', 'যাচাইকৃত উত্তর'],
+      ['/answers', 'প্রশ্নোত্তর'],
       ['/news', 'শিক্ষার খবর'],
       ['/admissions', 'ভর্তি প্রস্তুতি'],
       ['/question-maker', 'প্রশ্নপত্র তৈরি'],
@@ -2098,7 +2155,7 @@ const HUB_LINKS = {
       ['/jobs/bcs', 'BCS Preparation'],
       ['/jobs/practice-drafts', 'Practice Questions'],
       ['/jobs/bank', 'Bank Job Preparation'],
-      ['/answers', 'Verified Answers'],
+      ['/answers', 'Question Answers'],
       ['/news', 'Education News'],
       ['/admissions', 'Admission Preparation'],
       ['/question-maker', 'Question Maker'],
@@ -2132,7 +2189,7 @@ const HUB_LINKS = {
       ['/admissions', 'ভর্তি প্রস্তুতি'],
       ['/jobs', 'চাকরি প্রস্তুতি'],
       ['/jobs/bcs', 'বিসিএস প্রস্তুতি'],
-      ['/answers', 'যাচাইকৃত উত্তর'],
+      ['/answers', 'প্রশ্নোত্তর'],
       ['/library', 'ডিজিটাল লাইব্রেরি'],
       ['/dictionary', 'ইংরেজি–বাংলা অভিধান'],
       ['/tools', 'ফ্রি টুলস'],
@@ -2141,7 +2198,7 @@ const HUB_LINKS = {
       ['/admissions', 'Admission Preparation'],
       ['/jobs', 'Job Preparation'],
       ['/jobs/bcs', 'BCS Preparation'],
-      ['/answers', 'Verified Answers'],
+      ['/answers', 'Question Answers'],
       ['/library', 'Digital Library'],
       ['/dictionary', 'English–Bangla Dictionary'],
       ['/tools', 'Free Tools'],

@@ -4415,7 +4415,7 @@
 {
 "w": "maxwell",
 "pos": "n",
-"def": "A unit of magnetic flux that produces one abvolt per turn per second.",
+"def": "The CGS unit of magnetic flux, equal to 10^-8 weber: the flux of a one-gauss field through one square centimetre.",
 "bn": "ম্যাক্সওয়েল",
 "ex": "A maxwell is a unit of magnetic flux."
 },

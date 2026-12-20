@@ -41,3 +41,7 @@ export function isNoindexPath(cleanPath: string): boolean;
 export function isNoindexFollowPath(cleanPath: string): boolean;
 export function applyNoindexToHtml(html: string, cleanPath: string): string;
 export function withSecurityHeaders(response: Response, cleanPath: string): Promise<Response>;
+
+export const RISKY_TOOL_SLUGS: string[];
+export const UNPUBLISHED_TOOL_SLUGS: string[];
+export const UNDER_150_WORD_NOINDEX_PATHS: string[];

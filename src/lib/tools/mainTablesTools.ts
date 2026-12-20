@@ -123,7 +123,7 @@ export function decodeHtmlEntities(text: string): string {
         Number.isFinite(code) && code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff);
       return valid ? String.fromCodePoint(code) : '\uFFFD';
     }
-    return NAMED_DECODE[body] ?? match;
+    return Object.prototype.hasOwnProperty.call(NAMED_DECODE, body) ? NAMED_DECODE[body] : match;
   });
 }
 

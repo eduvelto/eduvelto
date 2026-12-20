@@ -1,7 +1,7 @@
 // Eduvelto — "Support Eduvelto" page (Phase 3, 25 Nov 2026,
 // feature/ssg-bilingual-support).
 //
-// The site is 100% FREE — this page explains that and invites
+// Core learning is free — this page explains that and invites
 // VOLUNTARY support. Donors send money via bKash / Nagad to the
 // owner's number; the TrxID form + Supporters Wall arrive with
 // Commit 2 (donations collection + rules). No donor phone number
@@ -25,8 +25,8 @@ export default function SupportPage() {
     <PageShell titleBn="Eduvelto-কে সহায়তা করুন" titleEn="Support Eduvelto">
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'Eduvelto সম্পূর্ণ বিনামূল্যে — পড়া, পরীক্ষা, লাইব্রেরি — সবকিছুই ফ্রি, আজও এবং ভবিষ্যতেও। সহায়তা সম্পূর্ণ স্বেচ্ছামূলক: আপনি না দিলেও সবকিছু আগের মতোই ফ্রি থাকবে।',
-          en: 'Eduvelto is completely free — lessons, exams, the library — everything is free, today and in the future. Support is entirely voluntary: everything stays free whether you give or not.',
+          bn: 'Eduvelto-র মূল সেবা — পড়া, পরীক্ষা, লাইব্রেরি, অভিধান ও টুল — বিনামূল্যে। শুধু ডিজিটাল স্টোরের PDF ও প্রশ্নপত্রের Pro সুবিধা পেইড। সহায়তা সম্পূর্ণ স্বেচ্ছামূলক: সহায়তা না করলেও মূল সেবা ফ্রি থাকবে।',
+          en: 'Eduvelto core services — lessons, exams, the library, the dictionary and the tools — are free. Only the digital store PDFs and question-paper Pro features are paid. Support is entirely voluntary: core services stay free whether you give or not.',
         })}
       </p>
       <p style={{ lineHeight: 1.8 }}>

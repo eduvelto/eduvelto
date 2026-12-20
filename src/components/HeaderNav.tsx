@@ -321,7 +321,7 @@ function TopBar() {
 function BellLink() {
   const { t } = useLanguage();
   return (
-    <Link to="/opportunities" className="ev-header-icon-btn ev-header-bell" aria-label={t({ bn: 'সর্বশেষ আপডেট', en: 'Latest updates' })}>
+    <Link to="/opportunities" className="ev-header-icon-btn ev-header-bell" aria-label={t({ bn: 'সর্বশেষ আপডেট', en: 'Latest updates' })} title={t({ bn: 'সর্বশেষ আপডেট', en: 'Latest updates' })}>
       <BellIcon />
     </Link>
   );
@@ -526,7 +526,7 @@ const MENUS: Menu[] = [
  * Log out, or Log in) — on desktop those live on the profile page.
  */
 function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
-  const { t, tTab } = useLanguage();
+  const { t, tTab, lang } = useLanguage();
   const { user, profile, loading, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -537,7 +537,10 @@ function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
   function runHeaderSearch(e: React.FormEvent) {
     e.preventDefault();
     const q = query.trim();
-    navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+    // Language-less-link fix (20 Dec 2026): navigate() bypasses
+    // LangLink, so prefix explicitly — bare /search bounced through
+    // the legacy redirect and could drop the visitor's language.
+    navigate(q ? `${langUrl('/search', lang)}?q=${encodeURIComponent(q)}` : langUrl('/search', lang));
   }
 
   return (

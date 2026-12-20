@@ -133,13 +133,13 @@ describe('PdfToWordTool rendered HTML', () => {
     expect(html).toContain('value="Times New Roman" selected');
   });
 
-  it('says conversion is free and the download is free while ads cannot load', async () => {
+  it('says conversion is free and the file downloads directly', async () => {
     const html = await renderTool();
-    expect(html).toContain('রূপান্তর সম্পূর্ণ বিনামূল্যে');
-    expect(html).toContain('AdSense এখনো review-এ আছে');
+    expect(html).toContain('রূপান্তর বিনামূল্যে');
+    expect(html).not.toContain('AdSense');
     const htmlEn = await renderTool('en');
-    expect(htmlEn).toContain('Conversion is completely free');
-    expect(htmlEn).toContain('AdSense is still in review');
+    expect(htmlEn).toContain('Conversion is free');
+    expect(htmlEn).not.toContain('AdSense');
   });
 });
 
@@ -208,12 +208,12 @@ describe('PdfToWordResult (download flow)', () => {
     expect(html).toContain('ফ্রি ডাউনলোড');
     expect(html).not.toMatch(/<button[^>]*disabled[^>]*>ফ্রি ডাউনলোড/);
     // …the 30s-ad unlock is present but disabled, with honest copy…
-    expect(html).toContain('আনলক করুন (৩০ সেকেন্ডের বিজ্ঞাপন দেখুন)');
+    expect(html).toContain('আনলক করুন');
     expect(html).toMatch(/<button[^>]*disabled[^>]*>আনলক করুন/);
-    expect(html).toContain('AdSense review-এ আছে');
+    expect(html).toContain('আনলক এখনো চালু হয়নি');
     // …and the note says the download is free for now, no fake timer.
-    expect(html).toContain('বিজ্ঞাপন এখনো চালু হয়নি');
-    expect(html).toContain('কোনো ভুয়া টাইমার নেই');
+    expect(html).toContain('ফ্রি ডাউনলোড বোতামে');
+    expect(html).not.toContain('বিজ্ঞাপন');
   });
 
   it('no-fill path: same download flow in English', async () => {
@@ -233,9 +233,9 @@ describe('PdfToWordResult (download flow)', () => {
     expect(html).toContain('Word file created');
     expect(html).toContain('Free Download');
     expect(html).not.toMatch(/<button[^>]*disabled[^>]*>Free Download/);
-    expect(html).toContain('Unlock (Watch 30s Ad)');
-    expect(html).toMatch(/<button[^>]*disabled[^>]*>Unlock \(Watch 30s Ad\)/);
-    expect(html).toContain('AdSense is under review');
-    expect(html).toContain('no fake timer');
+    expect(html).toContain('Unlock');
+    expect(html).toMatch(/<button[^>]*disabled[^>]*>Unlock</);
+    expect(html).toContain('Unlock is not available yet');
+    expect(html).not.toContain('AdSense');
   });
 });

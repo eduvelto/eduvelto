@@ -67,7 +67,7 @@ export function decodeHtmlEntity(body: string): string {
     }
     return `&${body};`;
   }
-  return NAMED_ENTITIES[body] ?? `&${body};`;
+  return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, body) ? NAMED_ENTITIES[body] : `&${body};`;
 }
 
 export function stripHtmlTags(html: string, options?: StripHtmlOptions): string {

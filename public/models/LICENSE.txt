@@ -1,3 +1,2 @@
 U2-Netp (u2netp.onnx) — Apache License 2.0, https://github.com/xuebinqin/U-2-Net
 MODNet (modnet.onnx) — Apache License 2.0, https://github.com/ZHKKKe/MODNet
-Both models run locally in the browser; photos are never uploaded.

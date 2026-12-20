@@ -1,7 +1,7 @@
 // Eduvelto — "Support Eduvelto" donations (Phase 3, 25 Nov 2026,
 // feature/ssg-bilingual-support).
 //
-// The site is 100% free and support is VOLUNTARY. Donors send money
+// Core learning is free; support is VOLUNTARY. Donors send money
 // through a payment method and (from Commit 2) record Name + Amount
 // + TrxID in the `donations` collection; the public Supporters Wall
 // shows name + amount only.

@@ -19,8 +19,8 @@ export const FAQ_CONTENT: readonly FaqContentItem[] = [
   {
     qBn: 'Eduvelto কি সম্পূর্ণ বিনামূল্যে?',
     qEn: 'Is Eduvelto completely free?',
-    aBn: 'মূল প্ল্যাটফর্ম — পাঠ, পরীক্ষা, লাইব্রেরি, অভিধান, টুল — সম্পূর্ণ বিনামূল্যে, চিরদিনের জন্য। শুধু ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কিনতে হয়, আর প্রশ্নপত্র বানানোর Pro সুবিধা (পরিষ্কার PDF, DOCX) পেইড।',
-    aEn: "The core platform — lessons, exams, library, dictionary, tools — is completely free, forever. Only the digital store's question-bank PDFs are bought separately, and the question-paper Pro features (clean PDF, DOCX) are paid.",
+    aBn: 'মূল প্ল্যাটফর্ম — পাঠ, পরীক্ষা, লাইব্রেরি, অভিধান, টুল — বিনামূল্যে। শুধু ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কিনতে হয়, আর প্রশ্নপত্র বানানোর Pro সুবিধা (পরিষ্কার PDF, DOCX) পেইড।',
+    aEn: "The core platform — lessons, exams, library, dictionary, tools — is free. Only the digital store's question-bank PDFs are bought separately, and the question-paper Pro features (clean PDF, DOCX) are paid.",
   },
   {
     qBn: 'অ্যাকাউন্ট ছাড়া কি ব্যবহার করা যায়?',

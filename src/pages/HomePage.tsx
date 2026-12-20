@@ -513,7 +513,7 @@ const QPG_STEPS: { bn: string; en: string }[] = [
 const WHY_EDUVELTO: { icon: string; bn: string; en: string; descBn: string; descEn: string }[] = [
   { icon: '📖', bn: 'আসল ডেটা', en: 'Real Data', descBn: 'যা আছে, তা-ই দেখানো হয় — ভুয়া সংখ্যা নয়।', descEn: 'What exists is what you see — no invented numbers.' },
   { icon: '🚫', bn: 'ভুয়া কনটেন্ট নয়', en: 'No Fake Content', descBn: 'ভুয়া প্রশ্ন, ভুয়া পরীক্ষা, ভুয়া পরিসংখ্যান — কিছুই নয়।', descEn: 'No fake questions, exams or statistics.' },
-  { icon: '🆓', bn: 'সম্পূর্ণ ফ্রি', en: 'Completely Free', descBn: 'শেখা ও অনুশীলন ফ্রি — বেশিরভাগ টুলে সাইন-আপও লাগে না।', descEn: 'Learning and practice are free — most tools need no sign-up.' },
+  { icon: '🆓', bn: 'শেখা ফ্রি', en: 'Free Learning', descBn: 'শেখা ও অনুশীলন ফ্রি — বেশিরভাগ টুলে সাইন-আপও লাগে না। স্টোরের PDF আলাদা করে কিনতে হয়।', descEn: 'Learning and practice are free — most tools need no sign-up. Store PDFs are bought separately.' },
   { icon: '🪜', bn: 'ধাপে ধাপে শেখা', en: 'Structured Learning', descBn: 'সহজ থেকে কঠিন — পরিষ্কার ধাপে সাজানো পাঠ।', descEn: 'Clear steps from basics to advanced.' },
   { icon: '🎯', bn: 'পরীক্ষাকেন্দ্রিক অনুশীলন', en: 'Exam-Focused Practice', descBn: 'বাস্তব পরীক্ষার ধরন অনুযায়ী অনুশীলন।', descEn: 'Practice built around real exam patterns.' },
   { icon: '📱', bn: 'মোবাইল-বান্ধব', en: 'Mobile Friendly', descBn: 'যেকোনো ফোনে, যেকোনো জায়গা থেকে শিখুন।', descEn: 'Learn from any phone, anywhere.' },

@@ -580,7 +580,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `কোন ছবির ফরম্যাট চলে?`, a: `JPG, PNG ও WebP চলে। অন্য ফরম্যাটের ছবি JPEG-এ বদলে নেওয়া হয়, তাই বেশিরভাগ ছবিই কাজ করবে।` },
         { q: `এক ছবির সর্বোচ্চ আকার কত?`, a: `প্রতিটি ছবি ১০ MB-এর মধ্যে হতে হবে। এর বেশি হলে ছোট করে নিন, তারপর বাছুন।` },
-        { q: `৫টির বেশি ছবি হলে কী হয়?`, a: `৫টির বেশি ছবি হলে ডাউনলোড বিনামূল্যে পেতে একটি ছোট বিজ্ঞাপন দেখতে হয় — তারপর ডাউনলোড বোতামটি কাজ করে।` },
+        { q: `৫টির বেশি ছবি হলে কী হয়?`, a: `৫টির বেশি ছবি হলেও একইভাবে PDF তৈরি হয় — প্রতিটি ছবি একটি পাতা হয়, তারপর তৈরি ফাইলটি ডাউনলোড করুন।` },
       ],
     },
     en:     {
@@ -597,7 +597,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Which image formats work?`, a: `JPG, PNG and WebP work. Other formats are converted to JPEG first, so most images will work.` },
         { q: `What is the maximum size of one image?`, a: `Each image must be within 10 MB. If one is bigger, shrink it first, then choose it.` },
-        { q: `What if I add more than 5 images?`, a: `With more than 5 images, the free download asks you to watch a short ad first — then the download button works.` },
+        { q: `What if I add more than 5 images?`, a: `More than 5 images work the same way — each image becomes one page, then download the finished PDF.` },
       ],
     },
   },
@@ -728,7 +728,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `আমার Word-এ বাছা ফন্ট না থাকলে কী হবে?`, a: `ফাইলে ফন্টের নাম লেখা থাকে; আপনার Word-এ সেই ফন্ট না থাকলে Word নিজে থেকে অন্য একটি ফন্টে দেখাবে। লেখা হারাবে না, শুধু চেহারা বদলাবে।` },
         { q: `স্ক্যান করা পিডিএফ কি রূপান্তর করা যায়?`, a: `না, স্ক্যান করা বা ছবির পিডিএফে পড়ার মতো লেখা থাকে না, তাই রূপান্তর করা যায় না। এমন ফাইল বাছলে পরিষ্কার সতর্কবার্তা দেখানো হয়, খালি ফাইল দেওয়া হয় না।` },
-        { q: `ডাউনলোড করতে কি বিজ্ঞাপন দেখতে হবে?`, a: `রূপান্তর সম্পূর্ণ বিনামূল্যে। ডাউনলোডের আগে ৩০ সেকেন্ডের একটি বিজ্ঞাপন দেখাতে হয়। তবে AdSense এখনো review-এ আছে বলে এখন বিজ্ঞাপন আসে না, তাই ডাউনলোড এখন বিনামূল্যে হচ্ছে। ডাউনলোডের আগের প্রিভিউতে “Eduvelto” ওয়াটারমার্ক থাকে, আর ডাউনলোড করা ফাইলে কোনো ওয়াটারমার্ক থাকে না।` },
+        { q: `ডাউনলোড করতে কি টাকা লাগে?`, a: `না, রূপান্তর ও ডাউনলোড বিনামূল্যে। ডাউনলোডের আগের প্রিভিউতে “Eduvelto” ওয়াটারমার্ক থাকে, আর ডাউনলোড করা ফাইলে কোনো ওয়াটারমার্ক থাকে না।` },
       ],
     },
     en:     {
@@ -745,7 +745,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `What if my Word does not have the font I picked?`, a: `The font name is stored in the file; if your Word does not have that font, Word will show another font instead. No text is lost, only the look changes.` },
         { q: `Can I convert a scanned PDF?`, a: `No, a scanned or image PDF has no readable text, so it cannot be converted. Choosing such a file shows a clear warning instead of an empty file.` },
-        { q: `Do I have to watch an ad to download?`, a: `Conversion is completely free. A 30-second ad plays before the download. But AdSense is still in review, so no ad can load yet and the download is free for now. The preview before download carries an “Eduvelto” watermark; the downloaded file has no watermark.` },
+        { q: `Does downloading cost anything?`, a: `No, conversion and download are free. The preview before download carries an “Eduvelto” watermark; the downloaded file has no watermark.` },
       ],
     },
   },

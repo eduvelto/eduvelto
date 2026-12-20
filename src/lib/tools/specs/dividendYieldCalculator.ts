@@ -5,6 +5,13 @@
 // dividend income is shown too. A yield moves when the price moves —
 // a falling price lifts the yield even if the payout never changes.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   // Lakh grouping (en-IN); tiny non-zero values keep 6 decimals so
@@ -60,9 +67,9 @@ export const dividendYieldCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { dividend: 2, price: 50, shares: 100 }, headline: '4%' },
   compute: (inputs) => {
-    const dividend = Number(inputs.dividend);
-    const price = Number(inputs.price);
-    const shares = Number(inputs.shares);
+    const dividend = num(inputs.dividend);
+    const price = num(inputs.price);
+    const shares = num(inputs.shares);
     if (!Number.isFinite(dividend) || !Number.isFinite(price) || !Number.isFinite(shares) || dividend < 0 || dividend > 1e9 || shares < 0 || shares > 1e12 || !Number.isInteger(shares)) {
       return {
         ok: false,

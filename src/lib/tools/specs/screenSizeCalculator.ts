@@ -65,7 +65,7 @@ export const screenSizeCalculatorSpec: GeneratedToolSpec = {
         ? inputs.diagonal
         : (parseLocalizedNumber(String(inputs.diagonal ?? '')) ?? Number.NaN);
     const aspect = String(inputs.aspect ?? '16:9');
-    const ratio = RATIOS[aspect];
+    const ratio = Object.prototype.hasOwnProperty.call(RATIOS, aspect) ? RATIOS[aspect] : undefined;
     if (!Number.isFinite(diagonal) || diagonal < 1 || diagonal > 120) {
       return {
         ok: false,

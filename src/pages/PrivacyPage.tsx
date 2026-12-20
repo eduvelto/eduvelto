@@ -8,8 +8,9 @@
 // a free education platform for Bangladesh. It states what is collected (account +
 // learning progress), that student data is NEVER sold, the child-safety
 // and guardian rules, and that ads are non-personalised only.
-// Contact: ahmmizan23@gmail.com. Last updated 5 December 2026
-// (payment passages: core platform free, store PDFs paid ৳49–৳150).
+// Contact: ahmmizan23@gmail.com. Last updated 20 December 2026
+// (AI/translation third-party disclosure + EEA/UK consent status;
+// payment passages unchanged: core platform free, store PDFs paid ৳49–৳150).
 // NOTE: ads are NOT active on the site yet — the AdSense verification
 // script loads (index.html), but no ad unit renders until activation is
 // separately approved (Launch step 6). This policy already covers how ads
@@ -40,11 +41,11 @@ export default function PrivacyPage() {
     <PageShell titleBn="গোপনীয়তা নীতি" titleEn="Privacy Policy — Eduvelto" titleEs="Política de privacidad — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {lang === 'es' ? (
-          'Última actualización: 5 de diciembre de 2026. Eduvelto es una plataforma educativa para estudiantes de Bangladesh — las lecciones, los exámenes y la biblioteca son completamente gratuitos; los PDF de bancos de preguntas de la tienda se pueden comprar por separado (৳49–৳150). Esta política explica qué datos recopilamos, por qué los recopilamos y cómo se protege su información.'
+          'Última actualización: 20 de diciembre de 2026. Eduvelto es una plataforma educativa para estudiantes de Bangladesh — las lecciones, los exámenes y la biblioteca son completamente gratuitos; los PDF de bancos de preguntas de la tienda se pueden comprar por separado (৳49–৳150). Esta política explica qué datos recopilamos, por qué los recopilamos y cómo se protege su información.'
         ) : (
           t({
-            bn: 'সর্বশেষ হালনাগাদ: ৫ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
-            en: 'Last updated: 5 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). This policy explains what data we collect, why we collect it, and how your data stays protected.',
+            bn: 'সর্বশেষ হালনাগাদ: ২০ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
+            en: 'Last updated: 20 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). This policy explains what data we collect, why we collect it, and how your data stays protected.',
           })
         )}
       </p>
@@ -289,8 +290,8 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <em>
-                দ্রষ্টব্য: সাইটে এখনো বিজ্ঞাপন চালু হয়নি — Google AdSense-এর যাচাইকরণ কোড
-                আছে, কিন্তু কোনো বিজ্ঞাপন দেখানো হয় না। বিজ্ঞাপন চালু হলেও এই নীতিই
+                দ্রষ্টব্য: সাইটে এখনো বিজ্ঞাপন চালু হয়নি — শুধু Google AdSense-এর যাচাইকরণ কোড
+                ও ads.txt ফাইল আছে, কোনো বিজ্ঞাপন দেখানো হয় না, আর পার্সোনালাইজড বিজ্ঞাপন বন্ধ রাখা আছে। বিজ্ঞাপন চালু হলেও এই নীতিই
                 প্রযোজ্য থাকবে।
               </em>
             </p>
@@ -327,8 +328,8 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <em>
-                Nota: los anuncios aún no han comenzado en el sitio: el código de verificación
-                de Google AdSense está presente, pero no se muestra ningún anuncio. Cuando
+                Nota: los anuncios aún no han comenzado en el sitio: solo están presentes el código de verificación
+                de Google AdSense y el archivo ads.txt, no se muestra ningún anuncio, y la publicidad personalizada está desactivada. Cuando
                 comiencen los anuncios, se aplicará esta misma política.
               </em>
             </p>
@@ -361,8 +362,8 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <em>
-                Note: ads have not started on the site yet — the Google AdSense verification
-                code is present, but no ad is shown. When ads start, this same policy will
+                Note: ads have not started on the site yet — only the Google AdSense verification
+                code and the ads.txt file are present, no ad is shown, and personalised ads are switched off. When ads start, this same policy will
                 apply.
               </em>
             </p>
@@ -370,7 +371,114 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৬. তথ্যের নিরাপত্তা" en="6. Data security" es="6. Seguridad de los datos">
+      <Section bn="৬. AI ও অনুবাদ টুল — তৃতীয় পক্ষের সেবা" en="6. AI and translation tools — third-party services" es="6. Herramientas de IA y traducción — servicios de terceros">
+        {lang === 'bn' ? (
+          <>
+            <p style={{ margin: 0 }}>
+              Eduvelto-র চারটি AI টুল — AI PDF Summarizer, AI Math Solver, AI Grammar Checker
+              ও AI Resume Tailor — <strong>Google Gemini</strong> ব্যবহার করে। আপনি টুলে যে লেখা
+              দেন (PDF থেকে বের করা লেখার অংশ, গণিতের সমস্যা, ব্যাকরণ যাচাইয়ের লেখা, কিংবা
+              চাকরির বিজ্ঞাপন ও আপনার দেওয়া বিবরণ) তা Eduvelto-র নিজস্ব Cloudflare Worker
+              (eduvelto-ai-proxy) হয়ে Google Gemini-তে পাঠানো হয়, আর উত্তরটি ফিরে আসে।
+              তাই <strong>ব্যক্তিগত বা সংবেদনশীল তথ্য — ফোন নম্বর, ঠিকানা, পাসওয়ার্ড,
+              পরিচয়পত্রের নম্বর — এই টুলগুলোতে লিখবেন না।</strong>
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>আমাদের দিকে সংরক্ষণ:</strong> Worker-এর কোডে আপনার লেখা বা AI-এর উত্তর
+              লগ করা হয় না এবং কোনো ডাটাবেসে রাখা হয় না। শুধু অপব্যবহার ঠেকাতে মেমরিতে
+              সাময়িক হার-সীমা (rate limit) গণনা, একই প্রশ্নের উত্তরের সর্বোচ্চ ১০ মিনিটের
+              মেমরি-ক্যাশ, আর মোট সংখ্যার হিসাব থাকে। আপনার নিজের ডিভাইসে ব্রাউজারের লোকাল
+              স্টোরেজে দৈনিক AI ব্যবহারের গণনা ও আপনার সাম্প্রতিক প্রশ্ন-উত্তরের ক্যাশ থাকতে
+              পারে — তা আপনার ডিভাইসেই থাকে। <strong>Google-এর দিকে:</strong> পাঠানো লেখা
+              Google কতদিন রাখে বা কীভাবে ব্যবহার করে, তা Google-এর নিজস্ব শর্ত অনুযায়ী হয় —
+              এ বিষয়ে আমরা নির্দিষ্ট কোনো সময়সীমা দাবি করি না, কারণ তা আমাদের নিয়ন্ত্রণে নেই।
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>অনুবাদ টুল:</strong> আপনি যে বাক্য অনুবাদ করতে দেন তা প্রথমে{' '}
+              <strong>MyMemory</strong> অনুবাদ সেবায় পাঠানো হয়; সেটি উত্তর না দিলে{' '}
+              <strong>Google Translate</strong>-এ পাঠানো হতে পারে। এই সেবাগুলো পাঠানো লেখা
+              কতদিন রাখে, তাও তাদের নিজস্ব শর্ত অনুযায়ী — আমরা নির্দিষ্ট সময়সীমা দাবি করি না।
+              ব্যক্তিগত বা সংবেদনশীল লেখা অনুবাদ টুলেও দেবেন না।
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              AI ও অনুবাদের ফলাফল ভুল হতে পারে — গুরুত্বপূর্ণ কাজে নিজে যাচাই করুন। অপব্যবহার
+              ঠেকাতে AI টুলে দৈনিক ব্যবহারের সীমা থাকে।
+            </p>
+          </>
+        ) : lang === 'es' ? (
+          <>
+            <p style={{ margin: 0 }}>
+              Las cuatro herramientas de IA de Eduvelto — AI PDF Summarizer, AI Math Solver,
+              AI Grammar Checker y AI Resume Tailor — usan <strong>Google Gemini</strong>. El
+              texto que usted introduce (texto extraído de un PDF, un problema de matemáticas,
+              texto para corregir, o una oferta de empleo y los datos que usted aporta) se envía
+              a Google Gemini a través de nuestro propio Cloudflare Worker (eduvelto-ai-proxy),
+              y la respuesta vuelve a usted. Por eso,{' '}
+              <strong>no escriba información personal ni sensible — número de teléfono,
+              dirección, contraseñas ni números de identificación — en estas herramientas.</strong>
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>De nuestro lado:</strong> el código del Worker no registra su texto ni las
+              respuestas de la IA, y no los guarda en ninguna base de datos. Solo mantiene en
+              memoria límites temporales de uso, una caché en memoria de hasta 10 minutos para
+              respuestas a preguntas idénticas, y contadores totales. En su propio dispositivo,
+              el almacenamiento local del navegador puede guardar el recuento diario de uso de IA
+              y una caché de sus preguntas y respuestas recientes — eso permanece en su
+              dispositivo. <strong>Del lado de Google:</strong> cuánto tiempo conserva Google el
+              texto enviado y cómo lo usa se rige por las condiciones de Google — no afirmamos
+              ningún plazo concreto, porque no está bajo nuestro control.
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>Herramienta de traducción:</strong> la frase que usted traduce se envía
+              primero al servicio de traducción <strong>MyMemory</strong>; si no responde, puede
+              enviarse a <strong>Google Translate</strong>. Cuánto tiempo conservan esos servicios
+              el texto también se rige por sus propias condiciones — no afirmamos ningún plazo
+              concreto. No introduzca texto personal ni sensible en la herramienta de traducción.
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              Los resultados de la IA y de la traducción pueden ser incorrectos — verifíquelos
+              usted mismo para trabajos importantes. Las herramientas de IA tienen un límite de
+              uso diario para prevenir abusos.
+            </p>
+          </>
+        ) : (
+          <>
+            <p style={{ margin: 0 }}>
+              Eduvelto&apos;s four AI tools — AI PDF Summarizer, AI Math Solver, AI Grammar
+              Checker and AI Resume Tailor — use <strong>Google Gemini</strong>. The text you
+              enter in a tool (text extracted from a PDF, a maths problem, text to be checked,
+              or a job description and the details you provide) is sent to Google Gemini through
+              Eduvelto&apos;s own Cloudflare Worker (eduvelto-ai-proxy), and the answer comes
+              back to you. So <strong>do not enter personal or sensitive information — phone
+              numbers, addresses, passwords, or identity-document numbers — in these tools.</strong>
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>On our side:</strong> the Worker code does not log your text or the
+              AI&apos;s answers, and does not store them in any database. It only keeps, in
+              memory, temporary rate-limit counts, a memory cache of answers to identical
+              questions for up to 10 minutes, and aggregate totals. On your own device, the
+              browser&apos;s local storage may hold your daily AI usage count and a cache of your
+              recent questions and answers — that stays on your device.{' '}
+              <strong>On Google&apos;s side:</strong> how long Google keeps the text sent to it,
+              and how it uses it, is governed by Google&apos;s own terms — we do not claim any
+              specific retention period, because it is not under our control.
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              <strong>Translation tool:</strong> the sentence you translate is sent first to the{' '}
+              <strong>MyMemory</strong> translation service; if it does not answer, it may be
+              sent to <strong>Google Translate</strong>. How long those services keep the text is
+              likewise governed by their own terms — we do not claim any specific retention
+              period. Do not enter personal or sensitive text in the translation tool either.
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              AI and translation results can be wrong — check them yourself for important work.
+              The AI tools have a daily usage limit to prevent misuse.
+            </p>
+          </>
+        )}
+      </Section>
+
+      <Section bn="৭. তথ্যের নিরাপত্তা" en="7. Data security" es="7. Seguridad de los datos">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             আপনার তথ্য Firebase-এর নিরাপত্তা নিয়ম (Security Rules) ও ভূমিকা-ভিত্তিক অ্যাক্সেস
@@ -396,7 +504,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৭. কুকি" en="7. Cookies" es="7. Cookies">
+      <Section bn="৮. কুকি" en="8. Cookies" es="8. Cookies">
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
@@ -506,6 +614,41 @@ export default function PrivacyPage() {
           </>
         )}
         <p style={{ margin: '10px 0 0' }}>
+          {lang === 'bn' ? (
+            <>
+              <strong>কুকি ব্যানার ও EEA/UK সম্মতি:</strong> সাইটে প্রথমবার এলে একটি কুকি
+              ব্যানার দেখা যায়; &ldquo;গ্রহণ করুন&rdquo; চাপলে আপনার পছন্দ ব্রাউজারে সংরক্ষিত
+              থাকে। সত্যি কথা হলো — এই ব্যানারটি এখনো Google AdSense-এর যাচাইকরণ কোড লোড হওয়া
+              আটকায় না, এবং সাইটে এখনো Google-সার্টিফাইড কোনো consent management platform
+              (CMP) বা EEA/UK-র জন্য Google-এর সম্মতি-বার্তা চালু নেই। বিজ্ঞাপন এখনো চালু
+              হয়নি; EEA/UK দর্শকদের বিজ্ঞাপন দেখানোর আগে প্রয়োজনীয় সম্মতি-ব্যবস্থা চালু
+              করতে হবে — ততদিন এই সীমাবদ্ধতাটি এখানে স্পষ্টভাবে জানিয়ে রাখা হলো।
+            </>
+          ) : lang === 'es' ? (
+            <>
+              <strong>Banner de cookies y consentimiento EEA/Reino Unido:</strong> en su primera
+              visita aparece un banner de cookies; al pulsar &ldquo;Aceptar&rdquo;, su elección se
+              guarda en el navegador. Para ser claros: este banner todavía no impide que se cargue
+              el código de verificación de Google AdSense, y el sitio aún no tiene una plataforma
+              de gestión del consentimiento (CMP) certificada por Google ni el mensaje de
+              consentimiento de Google para el EEA/Reino Unido. Los anuncios aún no han comenzado;
+              antes de mostrar anuncios a visitantes del EEA/Reino Unido habrá que activar el
+              mecanismo de consentimiento necesario — hasta entonces, esta limitación queda
+              indicada aquí con claridad.
+            </>
+          ) : (
+            <>
+              <strong>Cookie banner and EEA/UK consent:</strong> on your first visit a cookie
+              banner appears; pressing &ldquo;Accept&rdquo; saves your choice in the browser. To
+              be clear: this banner does not yet stop the Google AdSense verification code from
+              loading, and the site does not yet have a Google-certified consent management
+              platform (CMP) or Google&apos;s EEA/UK consent message in place. Ads have not
+              started yet; before ads are shown to EEA/UK visitors, the required consent
+              mechanism must be put in place — until then, this limitation is stated here openly.
+            </>
+          )}
+        </p>
+        <p style={{ margin: '10px 0 0' }}>
           <em>
             {lang === 'es' ? (
               <>
@@ -545,7 +688,7 @@ export default function PrivacyPage() {
         </p>
       </Section>
 
-      <Section bn="৮. আপনার অধিকার" en="8. Your rights" es="8. Sus derechos">
+      <Section bn="৯. আপনার অধিকার" en="9. Your rights" es="9. Sus derechos">
         {lang === 'bn' ? (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>আপনার তথ্য দেখতে, ঠিক করতে বা মুছতে চাইলে আমাদের লিখুন।</li>
@@ -576,7 +719,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="৯. নীতির পরিবর্তন" en="9. Changes to this policy" es="9. Cambios en esta política">
+      <Section bn="১০. নীতির পরিবর্তন" en="10. Changes to this policy" es="10. Cambios en esta política">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             এই নীতি বদলালে নতুন সংস্করণ এখানেই প্রকাশ করা হবে, তারিখসহ। বড় কোনো পরিবর্তন হলে
@@ -595,7 +738,7 @@ export default function PrivacyPage() {
         )}
       </Section>
 
-      <Section bn="১০. যোগাযোগ" en="10. Contact" es="10. Contacto">
+      <Section bn="১১. যোগাযোগ" en="11. Contact" es="11. Contacto">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             গোপনীয়তা নিয়ে কোনো প্রশ্ন থাকলে লিখুন: <strong>ahmmizan23@gmail.com</strong>

@@ -31,7 +31,6 @@ import {
   dictionarySlug,
   dictionaryWordBySlug,
 } from '../dictionary';
-import { verificationStatusFor } from '../dictionaryWorld';
 
 vi.mock('../../lib/auth', () => ({
   useAuth: () => ({ user: null, profile: null, saveProfile: vi.fn(() => Promise.resolve()) }),
@@ -367,7 +366,6 @@ const SAMPLE_WORDS = ['the', 'book', 'water', 'is', 'are', 'teacher'] as const;
 describe('dictionary word page — first paint (both languages)', () => {
   it.each(SAMPLE_WORDS)('renders "%s" with meaning, definition and example', async (word) => {
     const entry = dictionaryWordBySlug(word)!;
-    const verified = verificationStatusFor(word) === 'verified';
     for (const lang of ['bn', 'en'] as const) {
       const html = await renderAt(
         lang,
@@ -383,31 +381,16 @@ describe('dictionary word page — first paint (both languages)', () => {
         expect(html, `${word} (${lang}) pronunciation`).toContain(entry.ipa);
       }
       expect(html, `${word} (${lang}) index link`).toContain(`href="/${lang}/dictionary"`);
-      if (verified) {
-        // A verified word MUST show its verified badge — and never the
-        // unreviewed badge. NOTE (Step 3, 1 Dec 2026; label reword,
-        // 1 Dec 2026): the check is the anchored badge text
-        // ('>…</span>'), not the bare substring — a verified word's
-        // page legitimately shows the "অনুবাদ — মানুষের যাচাই চলছে"
-        // pill on its AI-authored example translation, which contains
-        // the same words but is a different claim.
-        expect(html, `${word} (${lang}) verified badge`).toContain(lang === 'bn' ? 'যাচাইকৃত' : 'Verified');
-        expect(html, `${word} (${lang}) must not show unreviewed`).not.toContain(
-          lang === 'bn' ? '>মানুষের যাচাই চলছে</span>' : '>Human verification in progress</span>',
-        );
-      } else {
-        // An unreviewed word shows the verification-in-progress
-        // badge and must NEVER show the verified badge. NOTE: the
-        // caveat line says human verification is in progress, so the
-        // English check is the capitalised badge text 'Verified', not
-        // the lowercase substring.
-        expect(html, `${word} (${lang}) unreviewed badge`).toContain(
-          lang === 'bn' ? 'মানুষের যাচাই চলছে' : 'Human verification in progress',
-        );
-        expect(html, `${word} (${lang}) must never claim verified`).not.toContain(
-          lang === 'bn' ? 'যাচাইকৃত' : 'Verified',
-        );
-      }
+      // Owner decision 19 Dec 2026 (O1): no public verification-status
+      // label on dictionary pages at all — neither a verified badge
+      // nor a verification-in-progress badge, whatever the internal
+      // verificationStatusFor() value is.
+      expect(html, `${word} (${lang}) no verified badge`).not.toContain(
+        lang === 'bn' ? '>যাচাইকৃত</span>' : '>Verified</span>',
+      );
+      expect(html, `${word} (${lang}) no unreviewed badge`).not.toContain(
+        lang === 'bn' ? '>মানুষের যাচাই চলছে</span>' : '>Human verification in progress</span>',
+      );
     }
   });
 

@@ -116,6 +116,12 @@ export function parseStudentRows(text: string): StudentRow[] {
     };
     let split = parts.length;
     while (split > 0 && isMark(parts[split - 1])) split -= 1;
+    // A purely numeric token before the trailing marks (e.g. a typo'd
+    // mark 105 in "Rahim, 105, 70") is not part of a name — reject the
+    // line instead of silently swallowing it into the name.
+    if (parts.slice(0, split).some((p) => /^-?\d+(\.\d+)?$/.test(normalizeBanglaDigits(p.replace(/:$/, ''))))) {
+      throw new Error(`Could not read this line: "${line}" — use "name, marks, marks…" with each mark 0-100`);
+    }
     const name = parts.slice(0, split).join(' ').replace(/:$/, '').trim();
     const marks = parts.slice(split).map((t) => Number(normalizeBanglaDigits(t)));
     if (name !== '' && marks.length > 0) {

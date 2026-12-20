@@ -108,8 +108,8 @@ export default function WhyEduveltoPage() {
           </strong>
           <br />
           {t({
-            bn: 'হ্যাঁ। Eduvelto ১০০% বিনামূল্যে — পড়াশোনা, পরীক্ষা ও লাইব্রেরির জন্য কোনো রেজিস্ট্রেশন বা যাচাই ফি নেই, কখনোই থাকবে না।',
-            en: 'Yes. Eduvelto is 100% free — there is no registration or verification fee for studying, exams or the library, now or ever.',
+            bn: 'মূল প্ল্যাটফর্ম — পড়াশোনা, পরীক্ষা, লাইব্রেরি, অভিধান ও টুল — বিনামূল্যে, আর এগুলোর জন্য কোনো রেজিস্ট্রেশন বা যাচাই ফি নেই। শুধু ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কিনতে হয়, আর প্রশ্নপত্র বানানোর Pro সুবিধা পেইড।',
+            en: 'The core platform — studying, exams, the library, the dictionary and the tools — is free, with no registration or verification fee. Only the digital store question-bank PDFs are bought separately, and the question-paper Pro features are paid.',
           })}
         </p>
         <p>

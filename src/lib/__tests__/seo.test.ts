@@ -1054,6 +1054,8 @@ describe('resolveRouteSeo — public routes', () => {
           p !== '/dictionary/my-history' &&
           p !== '/jobs/practice-drafts' &&
           p !== '/admissions/practice-drafts' &&
+          p !== '/news/government-circulars-mid-december-2026-roundup' &&
+          p !== '/news/bangladesh-admission-deadlines-15-december-2026' &&
           !isSitemapExcludedThinPath(p),
       )
       .map((p) => canonicalUrl(p, 'bn'));
@@ -1946,7 +1948,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(40); // +4 scholarships 19 Dec 2026
+    expect(published.length).toBe(45); // +5 opportunities 20 Dec 2026
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(

@@ -48,6 +48,8 @@
 // derived from toolsMeta at runtime so a new tool appears here
 // automatically. The Lab Test Checker joined the ticker at the
 // 27 Nov deploy (owner lifted the MBBS-review gate 12:13).
+// EXCEPTION (owner decision 20 Dec 2026): the 13 risky tools
+// (src/lib/riskyTools.ts) are delinked here and noindexed.
 //
 // LOOP TIMING — the loop is 840s per copy. Owner 11 Dec 2026:
 // "scroll banner ta r akto slow koro, besi speed hoiye gache"
@@ -65,6 +67,8 @@
 import type { Lang } from '../i18n/strings';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TOOLS_META } from '../lib/toolsMeta';
+import { isRiskyToolSlug } from '../lib/riskyTools';
+import { langAwareTo } from './LangLink';
 
 /** Ayat — Arabic ONLY (owner 25 Nov 18:01). Verbatim from the owner
  * (25 Nov 2026 10:03); never retype, never pick another ayat. The
@@ -79,14 +83,17 @@ export type AnnouncementTickerItem =
 
 /** All LIVE tools, one ticker item each (owner 27 Nov 2026).
  *  Derived from toolsMeta at runtime — a new tool appears here
- *  automatically, and a title change flows through. All live tools
- *  are included (Lab Test Checker joined at the 27 Nov deploy —
- *  owner lifted the MBBS-review gate 12:13). Item text is the
- *  tool's own bn/en title; href is its real /tools/<slug> page. */
+ *  automatically, and a title change flows through. EXCEPTION
+ *  (owner decision 20 Dec 2026, AdSense Step 1 section M): the 13
+ *  risky tools in src/lib/riskyTools.ts are delinked from the
+ *  home ticker (and menu/footer/tools hub/sitemaps) and
+ *  noindexed; the 3 unpublished health tools redirect to the
+ *  health category hub. Item text is the tool's own bn/en title;
+ *  href is its real /tools/<slug> page. */
 export const TICKER_TOOL_ITEMS: Extract<
   AnnouncementTickerItem,
   { kind: 'feature' }
->[] = TOOLS_META.map((t) => ({
+>[] = TOOLS_META.filter((t) => !isRiskyToolSlug(t.slug)).map((t) => ({
   id: `tool-${t.slug}`,
   kind: 'feature',
   bn: t.titleBn,
@@ -259,7 +266,11 @@ function TickerItem({
   return (
     <a
       className={`ev-ticker-item ev-ticker-item-${item.kind}`}
-      href={item.href}
+      // Language-less-link fix (20 Dec 2026): raw anchors bypass
+      // LangLink; bare hrefs relied on the prerender rewrite and,
+      // after React mount, bounced through the legacy redirect
+      // (extra hop, language from cookie/default). Prefix at render.
+      href={langAwareTo(item.href, lang) as string}
       tabIndex={duplicate ? -1 : undefined}
     >
       {badge}
@@ -310,7 +321,7 @@ export default function AnnouncementTicker() {
           ))}
         </div>
       </div>
-      <a href="/tools" className="ev-ticker-explore">
+      <a href={langAwareTo('/tools', lang) as string} className="ev-ticker-explore">
         Explore Eduvelto →
       </a>
     </section>

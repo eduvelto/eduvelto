@@ -1,6 +1,6 @@
 # Eduvelto
 
-> Eduvelto is a free online education platform for students in Bangladesh — books and lessons, exam and admission preparation, an English–Bangla dictionary, education news, and free online tools (PDF, image, calculators) that run in the browser.
+> Eduvelto is a free online education platform for students in Bangladesh — books and lessons, exam and admission preparation, an English–Bangla dictionary, education news, and free online tools (PDF, image, calculators).
 
 ## Main sections
 
@@ -13,7 +13,7 @@
 - [Question Maker](https://eduvelto.com/bn/question-maker): build exam question papers
 - [Free Online Tools](https://eduvelto.com/bn/tools): PDF, image, calculator and everyday tools
 - [Education News](https://eduvelto.com/bn/news): education news with sources and dates
-- [Verified Answers](https://eduvelto.com/bn/verified-answers): answers with official sources
+- [Question Answers](https://eduvelto.com/bn/answers): answers to common questions with sources
 
 ## About
 
@@ -24,6 +24,6 @@
 
 ## Notes
 
-- Core learning content is free. A digital store sells question-bank PDFs separately.
-- Tool computation happens in the visitor's browser; uploaded files are not sent to a server for the browser tools.
+- Core learning content is free. A digital store sells question-bank PDFs separately, and question-paper Pro features are paid.
+- Some tools use an online service (for example translation, AI, weather and currency tools); each such tool states this on its own page.
 - Sitemap: https://eduvelto.com/sitemap.xml

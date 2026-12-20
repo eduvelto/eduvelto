@@ -13,7 +13,8 @@ import {
   buildDictionaryWordsData,
   isSitemapExcludedThinPath,
 } from '../../../scripts/prerender.mjs';
-import { bookSeoData, isNoindexThinClusterPath, resolveRouteSeo } from '../seo';
+import { bookSeoData, isNoindexThinClusterPath, NOINDEX_COMPOSITE_NEWS_PATHS, resolveRouteSeo } from '../seo';
+import { SITEMAP_EXCLUDE_PATHS } from '../../../scripts/prerender.mjs';
 import { dictionaryWordBySlug } from '../dictionary';
 
 const THIN_PATHS = [
@@ -235,5 +236,26 @@ describe('dictionary sense fixes (audit Part B blocker 3)', () => {
     expect(dictionaryWordBySlug('cope')!.bn).toContain('সামলানো');
     expect(dictionaryWordBySlug('fare')!.def.toLowerCase()).toContain('travel');
     expect(dictionaryWordBySlug('mall')!.bn).toContain('শপিং মল');
+  });
+});
+
+describe('composite news noindex (20 Dec 2026, AdSense Low Value)', () => {
+  it.each([...NOINDEX_COMPOSITE_NEWS_PATHS])('%s noindex + sitemap-excluded + edge mirror', (path) => {
+    expect(isNoindexThinClusterPath(path)).toBe(true);
+    expect(SITEMAP_EXCLUDE_PATHS.has(path)).toBe(true);
+    expect(isNoindexPath(`/bn${path}`)).toBe(true);
+    expect(isNoindexPath(`/en${path}`)).toBe(true);
+    for (const lang of ['bn', 'en'] as const) {
+      const seo = resolveRouteSeo(path, lang);
+      expect(seo!.robots).toBe('noindex, follow');
+      expect(seo!.canonical).toBe(`https://eduvelto.com/${lang}${path}`);
+    }
+  });
+  it('verified composite news stays indexable', () => {
+    for (const path of ['/news/current-government-circulars-december-2026', '/news/medical-du-admission-tests-17-19-december-2026']) {
+      expect(isNoindexThinClusterPath(path)).toBe(false);
+      expect(SITEMAP_EXCLUDE_PATHS.has(path)).toBe(false);
+      expect(isNoindexPath(`/bn${path}`)).toBe(false);
+    }
   });
 });

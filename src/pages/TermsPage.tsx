@@ -6,7 +6,8 @@
 // Mirrors PrivacyPage's tone + structure (PageShell + Card + Section,
 // bilingual Bangla + English throughout — 24 Nov 2026 language system).
 // Contact: ahmmizan23@gmail.com. Dated 23 November 2026; payment
-// passages updated 5 December 2026.
+// passages updated 5 December 2026; AI/translation + advertising
+// passages added 20 December 2026 (draft for owner legal review).
 //
 // APPROVED by the owner 23 Nov 2026 06:57 ("onomoti dilam"), after a
 // full parent check of the text for mistakes (none found). The visible
@@ -57,8 +58,8 @@ export default function TermsPage() {
     <PageShell titleBn="শর্তাবলী" titleEn="Terms & Conditions — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ৫ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
-          en: 'Last updated: 5 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). These terms explain the rules of using Eduvelto, your responsibilities, and what we can and cannot provide.',
+          bn: 'সর্বশেষ হালনাগাদ: ২০ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
+          en: 'Last updated: 20 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). These terms explain the rules of using Eduvelto, your responsibilities, and what we can and cannot provide.',
         })}
       </p>
 
@@ -213,7 +214,54 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৬. মেধাস্বত্ব" en="6. Intellectual property">
+      <Section bn="৬. AI ও অনুবাদ টুল এবং বিজ্ঞাপন" en="6. AI and translation tools, and advertising">
+        {lang === 'bn' ? (
+          <>
+            <p style={{ margin: 0 }}>
+              AI PDF Summarizer, AI Math Solver, AI Grammar Checker ও AI Resume Tailor টুলে
+              আপনি যে লেখা দেন তা তৃতীয় পক্ষের AI সেবা <strong>Google Gemini</strong>-তে
+              পাঠানো হয় (Eduvelto-র নিজস্ব Cloudflare Worker হয়ে)। অনুবাদ টুলের লেখা{' '}
+              <strong>MyMemory</strong>-তে, প্রয়োজনে <strong>Google Translate</strong>-এ
+              পাঠানো হয়। বিস্তারিত গোপনীয়তা নীতিতে আছে। ব্যক্তিগত বা সংবেদনশীল তথ্য —
+              ফোন নম্বর, ঠিকানা, পাসওয়ার্ড — এসব টুলে লিখবেন না।
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              AI ও অনুবাদের ফলাফল ভুল বা অসম্পূর্ণ হতে পারে — পরীক্ষা, আবেদন বা গুরুত্বপূর্ণ
+              কাজে ব্যবহারের আগে নিজে যাচাই করুন। এসব টুল সবসময় পাওয়া যাবে এমন গ্যারান্টি
+              নেই, আর অপব্যবহার ঠেকাতে দৈনিক ব্যবহারের সীমা প্রযোজ্য হতে পারে।
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              বিজ্ঞাপন: সাইটে এখনো বিজ্ঞাপন চালু হয়নি — শুধু Google AdSense-এর যাচাইকরণ কোড
+              ও ads.txt ফাইল আছে। বিজ্ঞাপন চালু হলে শুধু নন-পার্সোনালাইজড বিজ্ঞাপন দেখানো হবে;
+              পরীক্ষা চলাকালীন কোনো বিজ্ঞাপন দেখানো হবে না।
+            </p>
+          </>
+        ) : (
+          <>
+            <p style={{ margin: 0 }}>
+              In the AI PDF Summarizer, AI Math Solver, AI Grammar Checker and AI Resume Tailor
+              tools, the text you enter is sent to the third-party AI service{' '}
+              <strong>Google Gemini</strong> (through Eduvelto&apos;s own Cloudflare Worker).
+              Text in the translation tool is sent to <strong>MyMemory</strong>, and if needed
+              to <strong>Google Translate</strong>. Details are in the Privacy Policy. Do not
+              enter personal or sensitive information — phone numbers, addresses, passwords —
+              in these tools.
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              AI and translation results can be wrong or incomplete — check them yourself before
+              using them in exams, applications or important work. These tools are not guaranteed
+              to be available at all times, and a daily usage limit may apply to prevent misuse.
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
+              Advertising: ads have not started on the site yet — only the Google AdSense
+              verification code and the ads.txt file are present. When ads start, only
+              non-personalised ads will be shown; no ads will be shown during exams.
+            </p>
+          </>
+        )}
+      </Section>
+
+      <Section bn="৭. মেধাস্বত্ব" en="7. Intellectual property">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             Eduvelto-র পাঠ ও প্রশ্ন শেখার জন্য বিনামূল্যে ব্যবহার করা যায়। এগুলো বিক্রি করা,
@@ -229,7 +277,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৭. গোপনীয়তা" en="7. Privacy">
+      <Section bn="৮. গোপনীয়তা" en="8. Privacy">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             আপনার অ্যাকাউন্টের তথ্য (নাম, ইমেইল, শ্রেণি/বর্ষ) ও শেখার তথ্য (পাঠ, পরীক্ষা,
@@ -251,7 +299,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৮. শর্তাবলীর পরিবর্তন" en="8. Changes to these terms">
+      <Section bn="৯. শর্তাবলীর পরিবর্তন" en="9. Changes to these terms">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             এই শর্তাবলী বদলালে নতুন সংস্করণ তারিখসহ এখানেই প্রকাশ করা হবে। বড় কোনো পরিবর্তন
@@ -265,7 +313,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৯. দায় ও বিরোধ" en="9. Liability & disputes">
+      <Section bn="১০. দায় ও বিরোধ" en="10. Liability & disputes">
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
@@ -297,7 +345,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="১০. যোগাযোগ" en="10. Contact">
+      <Section bn="১১. যোগাযোগ" en="11. Contact">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             শর্তাবলী নিয়ে কোনো প্রশ্ন থাকলে লিখুন: <strong>ahmmizan23@gmail.com</strong>

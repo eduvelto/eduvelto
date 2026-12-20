@@ -351,19 +351,19 @@ export function convertCooking(
   ingredient = 'water',
 ): number | null {
   if (!isValidValue(value) || value < 0) return null;
-  const info = COOKING_DENSITIES[ingredient];
+  const info = Object.prototype.hasOwnProperty.call(COOKING_DENSITIES, ingredient) ? COOKING_DENSITIES[ingredient] : undefined;
   // An unknown ingredient must not silently use water's density —
   // that would present a wrong gram weight as if it were right.
   if (info === undefined && (from === 'gram' || to === 'gram')) return null;
   const density = info?.density ?? 1;
   const toMl = (v: number, unit: string): number | null => {
     if (unit === 'gram') return v / density;
-    const f = COOKING_VOLUME_TABLE[unit];
+    const f = Object.prototype.hasOwnProperty.call(COOKING_VOLUME_TABLE, unit) ? COOKING_VOLUME_TABLE[unit] : undefined;
     return f === undefined ? null : v * f;
   };
   const fromMl = (ml: number, unit: string): number | null => {
     if (unit === 'gram') return ml * density;
-    const f = COOKING_VOLUME_TABLE[unit];
+    const f = Object.prototype.hasOwnProperty.call(COOKING_VOLUME_TABLE, unit) ? COOKING_VOLUME_TABLE[unit] : undefined;
     return f === undefined ? null : ml / f;
   };
   const ml = toMl(value, from);
@@ -466,6 +466,7 @@ export function clothingSizeRow(
   from: ClothingSystem,
   gender: ShoeGender,
 ): ClothingSizeRow | null {
+  if (!['label', 'us', 'uk', 'eu'].includes(from)) return null;
   const table = gender === 'men' ? CLOTHING_SIZE_MEN : CLOTHING_SIZE_WOMEN;
   const needle = size.trim().toUpperCase();
   return table.find((r) => r[from].toUpperCase() === needle) ?? null;

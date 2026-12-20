@@ -51,6 +51,7 @@ export function TranslateTool() {
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="অনুবাদ (ইংরেজি ↔ বাংলা)" titleEn="Translate (English ↔ Bangla)" descBn="বাক্য ইংরেজি থেকে বাংলায় বা বাংলা থেকে ইংরেজিতে অনুবাদ করুন।" descEn="Translate sentences between English and Bangla." chipBn="MyMemory — ফ্রি, কোনো চাবি লাগে না" chipEn="MyMemory — free, no key needed" />
+      <p style={noteStyle} role="note">{t({ bn: 'দ্রষ্টব্য: আপনি যে বাক্য অনুবাদ করবেন তা তৃতীয় পক্ষের অনুবাদ সেবা MyMemory-তে পাঠানো হয়; সেটি উত্তর না দিলে Google Translate-এ পাঠানো হতে পারে। ব্যক্তিগত বা সংবেদনশীল লেখা দেবেন না।', en: 'Note: the sentence you translate is sent to the third-party translation service MyMemory; if it does not answer, it may be sent to Google Translate. Do not enter personal or sensitive text.' })}</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" style={dir === 'en|bn' ? primaryButtonStyle : buttonStyle} onClick={() => { setDir('en|bn'); if (input === 'শিক্ষা জাতির মেরুদণ্ড।') setInput('Education is the backbone of a nation.'); setOutput(null); setMatch(null); setError(null); }}>{t({ bn: 'ইংরেজি → বাংলা', en: 'English → Bangla' })}</button>
         <button type="button" style={dir === 'bn|en' ? primaryButtonStyle : buttonStyle} onClick={() => { setDir('bn|en'); if (input === 'Education is the backbone of a nation.') setInput('শিক্ষা জাতির মেরুদণ্ড।'); setOutput(null); setMatch(null); setError(null); }}>{t({ bn: 'বাংলা → ইংরেজি', en: 'Bangla → English' })}</button>
@@ -75,7 +76,7 @@ export function TranslateTool() {
           <ButtonRow><CopyButton text={output} labelBn="অনুবাদ কপি করুন" labelEn="Copy translation" /></ButtonRow>
         </div>
       ) : null}
-      <p style={noteStyle}>{t({ bn: 'MyMemory কমিউনিটির অনুবাদ ব্যবহার করে, তাই মান সবসময় একরকম হয় না — গুরুত্বপূর্ণ লেখায় নিজে যাচাই করুন। একটি সেবার সীমা শেষ হলে অন্য সেবা দিয়ে অনুবাদ হয়। একক শব্দের অর্থের জন্য অভিধান টুল ব্যবহার করুন।', en: 'MyMemory uses community translations, so quality varies — check important text yourself. If one service reaches its limit, another is used automatically. For single words, use the Dictionary tool.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'MyMemory কমিউনিটির অনুবাদ ব্যবহার করে, তাই মান সবসময় একরকম হয় না — গুরুত্বপূর্ণ লেখায় নিজে যাচাই করুন। MyMemory-র সীমা শেষ হলে Google Translate দিয়ে অনুবাদ হয়। একক শব্দের অর্থের জন্য অভিধান টুল ব্যবহার করুন।', en: 'MyMemory uses community translations, so quality varies — check important text yourself. If MyMemory reaches its limit, Google Translate is used automatically. For single words, use the Dictionary tool.' })}</p>
     </section>
   );
 }

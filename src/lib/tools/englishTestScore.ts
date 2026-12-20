@@ -57,6 +57,7 @@ export function convertEnglishTestScore(
   from: EnglishTestId,
   score: number,
 ): EnglishTestRow {
+  if (!Object.prototype.hasOwnProperty.call(RANGES, from)) throw new Error(`unknown English test: ${from}`);
   const [min, max] = RANGES[from];
   if (!Number.isFinite(score) || score < min || score > max) {
     throw new Error(`${from} score out of range`);

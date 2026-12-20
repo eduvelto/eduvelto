@@ -228,8 +228,8 @@ function Hub() {
       </h2>
       <YouTubeEmbed
         videoId="IBBZHVYxvOg"
-        titleBn="BCS English প্র্যাকটিস — ৩৫টা আসল প্রশ্ন, ১০০% ফ্রি!"
-        titleEn="BCS English practice — 35 real questions, 100% free!"
+        titleBn="BCS English প্র্যাকটিস — উত্তর ও ব্যাখ্যাসহ অনুশীলন প্রশ্ন"
+        titleEn="BCS English practice questions with answers and explanations"
         vertical
       />
 

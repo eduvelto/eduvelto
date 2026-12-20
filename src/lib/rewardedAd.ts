@@ -41,7 +41,7 @@ export function useRewardedAd(): RewardedAdState {
 
 export const REWARDED_AD_COPY = {
   freeDownload: { bn: 'ফ্রি ডাউনলোড', en: 'Free Download' },
-  unlock: { bn: 'আনলক করুন (৩০ সেকেন্ডের বিজ্ঞাপন দেখুন)', en: 'Unlock (Watch 30s Ad)' },
+  unlock: { bn: 'আনলক করুন', en: 'Unlock' },
   /**
    * 15-second variant for lighter outputs (image downloads, small
    * text/data exports — ads rollout, 27 Nov 2026). Durations are
@@ -50,10 +50,10 @@ export const REWARDED_AD_COPY = {
    * Rewarded Ad API enforces the real duration later. The intended
    * duration per place is recorded in fast-program/ads-rollout-audit.md.
    */
-  unlock15: { bn: 'আনলক করুন (১৫ সেকেন্ডের বিজ্ঞাপন দেখুন)', en: 'Unlock (Watch 15s Ad)' },
+  unlock15: { bn: 'আনলক করুন', en: 'Unlock' },
   comingSoon: {
-    bn: 'AdSense review-এ আছে — approve হলে চালু হবে',
-    en: 'AdSense is under review — unlock will be available after approval',
+    bn: 'আনলক এখনো চালু হয়নি — ফ্রি ডাউনলোড ব্যবহার করুন',
+    en: 'Unlock is not available yet — use Free Download',
   },
 } as const;
 

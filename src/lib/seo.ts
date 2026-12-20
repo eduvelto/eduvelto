@@ -74,6 +74,9 @@ import { routeSeoForLang, toolMetaForLang, TOOL_DESC_SUFFIX, TOOLS_CRUMB } from 
 import { isPhasedLang } from '../i18n/phasedStrings';
 import { bnEn } from '../i18n/strings';
 import { toolWebApplicationJsonLd } from './toolSeo';
+import { isRiskyToolPath, isRiskyToolSlug, isUnder150WordNoindexPath } from './riskyTools';
+
+export { RISKY_TOOL_SLUGS, UNPUBLISHED_TOOL_SLUGS, UNDER_150_WORD_NOINDEX_PATHS } from './riskyTools';
 import { FAQ_CONTENT, faqPageJsonLdFor } from './faqContent';
 import { HOLIDAYS_FAQ } from './holidays2026';
 import { LOGO_URL, OG_IMAGE_URL, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_LOCALE_FOR_LANG, dictionaryBnForSlug, ogLocaleForLang, type SeoData } from './seoCore';
@@ -417,7 +420,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'কেন Eduvelto',
     titleEn: 'Why Eduvelto — Bangladesh\'s Free Education Platform',
     descriptionEn:
-      'Why Eduvelto aims to be Bangladesh\'s trusted free education platform — BCS, Bank, NTRCA preparation, MCQ exams and a digital library, 100% free.',
+      'Why Eduvelto aims to be Bangladesh\'s trusted free education platform — BCS, Bank, NTRCA preparation, MCQ exams and a digital library — core learning is free.',
     crumbEn: 'Why Eduvelto',
   },
   '/jobs': {
@@ -998,7 +1001,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'সহায়তা করুন',
     titleEn: 'Support Eduvelto — Eduvelto',
     descriptionEn:
-      'Eduvelto is completely free — support it voluntarily. Send via bKash/Nagad and record your name with the TrxID. Your support keeps free education going.',
+      'Eduvelto core learning is free — support it voluntarily. Send via bKash/Nagad and record your name with the TrxID. Your support keeps free education going.',
     crumbEn: 'Support',
   },
   // 7-day sprint, Day 6 (26 Nov 2026): /suggestions is a real page
@@ -1076,7 +1079,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'শর্তাবলী',
     titleEn: 'Terms — Eduvelto',
     descriptionEn:
-      'Eduvelto\'s terms — the rules for using the completely free education platform: accounts, login and privacy.',
+      'Eduvelto\'s terms — the rules for using the Eduvelto education platform: accounts, login and privacy.',
     crumbEn: 'Terms',
   },
   // Trust pages (24 Nov 2026, brand-SEO wave 1, F-08): the four
@@ -1686,11 +1689,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/omr-evaluator': {
     title: 'OMR মূল্যায়ন — MCQ উত্তরপত্রের ফল | Eduvelto',
     description:
-      'ব্রাউজারেই OMR মূল্যায়ন — সম্পূর্ণ ফ্রি, সবার জন্য। ১০–১০০টি MCQ, নেগেটিভ মার্কিং, সঙ্গে সঙ্গে স্কোর। মোবাইল ক্যামেরা স্ক্যান Phase 2-এ আসবে। Eduvelto।',
+      'OMR মূল্যায়ন — সবার জন্য ফ্রি। ১০–১০০টি MCQ, নেগেটিভ মার্কিং, সঙ্গে সঙ্গে স্কোর। মোবাইল ক্যামেরা স্ক্যান Phase 2-এ আসবে। Eduvelto।',
     crumb: 'OMR মূল্যায়ন',
     titleEn: 'OMR Evaluator — Score MCQ Answer Sheets | Eduvelto',
     descriptionEn:
-      'Browser-based OMR evaluation — completely free for everyone. 10–100 MCQs, negative marking, instant score. Mobile camera scanning comes in Phase 2. Eduvelto.',
+      'OMR evaluation — free for everyone. 10–100 MCQs, negative marking, instant score. Mobile camera scanning comes in Phase 2. Eduvelto.',
     crumbEn: 'OMR Evaluator',
   },
   // Custom paper service (owner 25 Nov 10:50): human-made paper, ৳49.
@@ -4575,10 +4578,23 @@ function isPracticeDraftPath(path: string): boolean {
  *  real unique static body. Mirrors: scripts/prerender.mjs
  *  isSitemapExcludedThinPath() and functions/[[path]].js
  *  isNoindexPath(). Book detail pages: bookSeoData() below. */
+export const NOINDEX_COMPOSITE_NEWS_PATHS = new Set([
+  // Composite news noindexed 20 Dec 2026 (AdSense Low Value):
+  // roundup 9 claims 0 corroborated; admission-deadlines JU claim
+  // contradicted by verified extension. Pages stay LIVE for readers
+  // with self-canonical, robots 'noindex, follow', out of sitemap
+  // until every claim is verified against an official source.
+  // Mirrors scripts/prerender.mjs SITEMAP_EXCLUDE_PATHS and
+  // functions/[[path]].js isNoindexFollowPath.
+  '/news/government-circulars-mid-december-2026-roundup',
+  '/news/bangladesh-admission-deadlines-15-december-2026',
+]);
+
 export function isNoindexThinClusterPath(path: string): boolean {
   return (
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(path) ||
-    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(path)
+    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(path) ||
+    NOINDEX_COMPOSITE_NEWS_PATHS.has(path)
   );
 }
 
@@ -5660,7 +5676,11 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       isPartOf: { '@id': 'https://eduvelto.com#website' },
       mainEntity: {
         '@type': 'ItemList',
+        // Risky tools (20 Dec 2026 owner decision) are delinked
+        // from the visible task cards, so they leave the ItemList
+        // too — schema must describe visible content only.
         itemListElement: categoryHub.tasks
+          .filter((task) => !isRiskyToolSlug(task.slug))
           .map((task, i) => {
             const taskTool = toolBySlug(task.slug);
             if (!taskTool) return null;
@@ -6675,7 +6695,18 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // (login-gated questions, ~30-word public shell).
     // + 7 Dec 2026 (item H): a thin dictionary word page is noindexed
     // too — the sitemap builder excludes it (F1), only the meta changes.
-    ...(isPracticeDraftPath(path) || isNoindexThinClusterPath(path)
+    // + 20 Dec 2026 (owner decision, AdSense Step 1 section M):
+    // the 13 risky tools (src/lib/riskyTools.ts) and any measured
+    // <150-unique-word non-dictionary page are noindex, follow,
+    // self-canonical, no hreflang (SeoHead/useSeo suppress
+    // hreflang on noindex), out of the sitemap (prerender mirror)
+    // and delinked from menu/home/footer/tools hub. The 3
+    // unpublished health tools redirect at the edge; this meta is
+    // the belt-and-braces signal if the SPA is reached directly.
+    ...(isPracticeDraftPath(path) ||
+    isNoindexThinClusterPath(path) ||
+    isRiskyToolPath(path) ||
+    isUnder150WordNoindexPath(path)
       ? { robots: 'noindex, follow' as const }
       : NOINDEX_STATIC.has(path) ||
     path.startsWith('/sports/match/') ||

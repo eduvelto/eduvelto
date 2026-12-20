@@ -97,6 +97,12 @@ export function AiMathSolverTool() {
         chipBn="ধাপে ধাপে সমাধান • শুধু লেখা — ছবি নয়"
         chipEn="Step-by-step solution • Text only — no photos"
       />
+      <p style={noteStyle} role="note">
+        {t({
+          bn: 'দ্রষ্টব্য: আপনি যে লেখা দেবেন তা তৃতীয় পক্ষের AI সেবা Google Gemini-তে পাঠানো হয় (Eduvelto-র নিজস্ব প্রক্সি হয়ে)। ব্যক্তিগত বা সংবেদনশীল তথ্য লিখবেন না।',
+          en: 'Note: the text you enter is sent to the third-party AI service Google Gemini (through Eduvelto\'s own proxy). Do not enter personal or sensitive information.',
+        })}
+      </p>
       {/* Permanent warning: always visible, never dismissible. */}
       <p style={warningStyle} role="note">
         {t({

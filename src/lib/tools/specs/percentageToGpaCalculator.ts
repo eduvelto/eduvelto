@@ -4,6 +4,13 @@
 // GPA (4.00 scale) = percentage ÷ 25. An approximation — institutions
 // use different conversion tables.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -47,7 +54,7 @@ export const percentageToGpaCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { percentage: 85 }, headline: '4.25' },
   compute: (inputs) => {
-    const percentage = Number(inputs.percentage);
+    const percentage = num(inputs.percentage);
     if (!Number.isFinite(percentage)) {
       return {
         ok: false,

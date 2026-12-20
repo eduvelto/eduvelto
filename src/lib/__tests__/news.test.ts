@@ -14,7 +14,7 @@ import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
   it('has 58 stories with unique slugs and resolves every route', () => {
-    expect(NEWS_ITEMS.length).toBe(90); // 92 − 2 duplicates consolidated 19 Dec 2026
+    expect(NEWS_ITEMS.length).toBe(95); // 90 + 5 daily-update stories 20 Dec 2026 (NOT DEPLOYED, local package)
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(NEWS_ROUTES).toContain('/news');

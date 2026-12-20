@@ -79,8 +79,8 @@ export const paperSizeConverterSpec: GeneratedToolSpec = {
     const size = sizeKey ? SIZES[sizeKey] : undefined;
     const unitRaw = String(inputs.unit ?? 'cm').trim().toLowerCase();
     const unit = unitRaw === 'in' || unitRaw === 'inches' ? 'inch' : unitRaw;
-    const divisor = UNIT_DIVISOR[unit];
-    const symbol = UNIT_SYMBOL[unit];
+    const divisor = Object.prototype.hasOwnProperty.call(UNIT_DIVISOR, unit) ? UNIT_DIVISOR[unit] : undefined;
+    const symbol = Object.prototype.hasOwnProperty.call(UNIT_SYMBOL, unit) ? UNIT_SYMBOL[unit] : undefined;
     if (!size || !divisor || !symbol) {
       return {
         ok: false,

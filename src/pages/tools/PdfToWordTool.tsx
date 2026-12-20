@@ -35,7 +35,6 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import AdSlot from '../../components/AdSlot';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { useRewardedAd } from '../../lib/rewardedAd';
 import {
   BANGLA_FONTS, DEFAULT_BANGLA_FONT, DEFAULT_ENGLISH_FONT, ENGLISH_FONTS,
   PDF_TO_WORD_MAX_MB, PDF_TO_WORD_MAX_PAGES, PDF_TO_WORD_MIN_TEXT_CHARS,
@@ -53,7 +52,6 @@ import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 
 export function PdfToWordTool() {
   const { t } = useLanguage();
-  const { available: rewardedAdAvailable } = useRewardedAd();
   const [file, setFile] = useState<File | null>(null);
   const [extracted, setExtracted] = useState<ExtractedPdfText | null>(null);
   const [banglaFont, setBanglaFont] = useState<BanglaFont>(DEFAULT_BANGLA_FONT);
@@ -235,15 +233,10 @@ export function PdfToWordTool() {
         })}
       </p>
       <p style={noteStyle}>
-        {rewardedAdAvailable
-          ? t({
-            bn: 'রূপান্তর সম্পূর্ণ বিনামূল্যে। ডাউনলোডের আগে ৩০ সেকেন্ডের একটি বিজ্ঞাপন দেখাতে হয়।',
-            en: 'Conversion is completely free. A 30-second ad plays before the download.',
-          })
-          : t({
-            bn: 'রূপান্তর সম্পূর্ণ বিনামূল্যে। ডাউনলোডের আগে একটি ছোট বিজ্ঞাপন দেখাতে হয় — তবে AdSense এখনো review-এ আছে বলে বিজ্ঞাপন আসছে না, তাই ডাউনলোড এখন বিনামূল্যে হচ্ছে।',
-            en: 'Conversion is completely free. A short ad plays before the download — but AdSense is still in review so no ad can load yet, and the download is free for now.',
-          })}
+        {t({
+          bn: 'রূপান্তর বিনামূল্যে। তৈরি Word ফাইলটি সরাসরি ডাউনলোড করা যায়।',
+          en: 'Conversion is free. The finished Word file downloads directly.',
+        })}
       </p>
       {extracted ? (
         <div style={{ marginTop: 14 }}>
@@ -328,7 +321,6 @@ export function PdfToWordResult({
   onDownload: () => void;
 }) {
   const { t, lang } = useLanguage();
-  const { available: rewardedAdAvailable } = useRewardedAd();
   const previewLines = extracted.pages.flatMap((p) => p.lines);
   return (
     <div style={resultStyle} role="status">
@@ -356,15 +348,10 @@ export function PdfToWordResult({
       <div style={{ marginTop: 14 }}>
         <RewardedAdButton lang={lang} onFreeDownload={onDownload} />
         <p style={noteStyle}>
-          {rewardedAdAvailable
-            ? t({
-              bn: 'ডাউনলোড করতে ৩০ সেকেন্ডের বিজ্ঞাপনটি দেখুন — বিজ্ঞাপন শেষ হলে ডাউনলোড শুরু হবে।',
-              en: 'Watch the 30-second ad to download — the download starts when the ad finishes.',
-            })
-            : t({
-              bn: 'বিজ্ঞাপন এখনো চালু হয়নি (AdSense review-এ আছে), তাই ডাউনলোড এখন বিনামূল্যে হচ্ছে — কোনো ভুয়া টাইমার নেই।',
-              en: 'Ads are not live yet (AdSense is in review), so the download is free for now — no fake timer.',
-            })}
+          {t({
+            bn: 'ফ্রি ডাউনলোড বোতামে তৈরি Word ফাইলটি নামবে।',
+            en: 'Use Free Download to save the finished Word file.',
+          })}
         </p>
       </div>
     </div>

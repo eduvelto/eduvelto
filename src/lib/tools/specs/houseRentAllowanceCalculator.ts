@@ -73,7 +73,7 @@ export const houseRentAllowanceCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const basic = num(inputs.basicPay);
     const area = String(inputs.area);
-    const rate = HRA_RATES[area];
+    const rate = Object.prototype.hasOwnProperty.call(HRA_RATES, area) ? HRA_RATES[area] : undefined;
     if (!Number.isFinite(basic) || rate === undefined) {
       return {
         ok: false,

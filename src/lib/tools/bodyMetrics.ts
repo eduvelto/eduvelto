@@ -184,7 +184,7 @@ export interface TdeeResult {
  */
 export function calculateTdee(input: TdeeInput): TdeeResult {
   const bmr = calculateBmr(input);
-  const factor = ACTIVITY_FACTORS[input.activity];
+  const factor = Object.prototype.hasOwnProperty.call(ACTIVITY_FACTORS, input.activity) ? ACTIVITY_FACTORS[input.activity] : undefined;
   if (factor === undefined) {
     throw new Error(`activity must be a known level, got ${input.activity}`);
   }
@@ -224,7 +224,7 @@ export interface MacroResult {
 export function calculateMacros(tdeeKcal: number, goal: MacroGoal): MacroResult {
   requirePositive(tdeeKcal, 'tdeeKcal');
   if (tdeeKcal > 20000) throw new Error(`tdeeKcal must be at most 20000, got ${tdeeKcal}`);
-  const split = MACRO_SPLITS[goal];
+  const split = Object.prototype.hasOwnProperty.call(MACRO_SPLITS, goal) ? MACRO_SPLITS[goal] : undefined;
   if (split === undefined) {
     throw new Error(`goal must be 'maintain', 'lose' or 'gain', got ${goal}`);
   }

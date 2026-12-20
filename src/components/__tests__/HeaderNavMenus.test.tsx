@@ -123,7 +123,7 @@ describe('header nav menus', () => {
     // gold Register button.
     expect(NAV_SRC).toContain('className="ev-header-search"');
     expect(NAV_SRC).toContain("placeholder={t({ bn: 'কিছু খুঁজুন...', en: 'Search...' })}");
-    expect(NAV_SRC).toContain("navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search')");
+    expect(NAV_SRC).toContain("langUrl('/search', lang)"); // language-prefixed search target (20 Dec 2026)
     expect(NAV_SRC).toContain('className="ev-header-icon-btn ev-header-bell"');
     expect(NAV_SRC).toContain('to="/opportunities"');
     expect(NAV_SRC).toContain('className="ev-header-avatar"');
