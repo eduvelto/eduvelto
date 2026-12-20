@@ -11,6 +11,7 @@ import {
   splitLines,
   type DocPdfColumn,
 } from './businessDocs';
+import { normalizeBanglaDigits } from './banglaDigits';
 
 export interface PackingItem {
   sku: string;
@@ -66,7 +67,9 @@ export function parsePackingLines(text: string): PackingItem[] {
     if (description === '') {
       throw new Error(`Line ${i + 1}: the description is empty.`);
     }
-    const quantity = qtyText === '' ? 1 : Number(qtyText);
+    // Bangla digits accepted in the quantity ("খাতা | ২" = 2), like
+    // the other free-text line parsers (gradeEngine student rows).
+    const quantity = qtyText === '' ? 1 : Number(normalizeBanglaDigits(qtyText));
     if (!Number.isFinite(quantity) || quantity <= 0) {
       throw new Error(`Line ${i + 1}: quantity must be a number above 0, got "${qtyText}".`);
     }

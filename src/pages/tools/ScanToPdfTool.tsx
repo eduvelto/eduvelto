@@ -18,6 +18,7 @@ import { ToolHero, ButtonRow, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { recordAppScan } from '../../lib/appRecentFiles';
 import { saveLibraryFile, saveScannedDocument } from '../../lib/appDocumentLibrary';
 import type { ImageDataLike } from '../../lib/tools/pdfRender';
@@ -1612,7 +1613,7 @@ export function ScanToPdfTool({
     setDone(null);
     setResultBlob(null);
     try {
-      const margin = Number(marginMm);
+      const margin = parseLocalizedNumber(marginMm) ?? NaN;
       const inputs: PdfImageInput[] = [];
       for (let i = 0; i < pages.length; i += 1) {
         const page = pages[i];
@@ -2634,7 +2635,7 @@ export function ScanToPdfTool({
               <option value="original">{t({ bn: 'আসল আকারে', en: 'Original size' })}</option>
             </select>
             <p style={optionGroupTitleStyle}>{t({ bn: 'মার্জিন (মিমি)', en: 'Margin (mm)' })}</p>
-            <input id="scan-pdf-margin" style={inputStyle} type="number" min="0" max="50" value={marginMm} onChange={(e) => setMarginMm(e.target.value)} disabled={pageSize === 'same'} />
+            <input id="scan-pdf-margin" style={inputStyle} type="text" inputMode="decimal" value={marginMm} onChange={(e) => setMarginMm(e.target.value)} disabled={pageSize === 'same'} />
             <p style={optionGroupTitleStyle}>{t({ bn: 'খোঁজা যায় এমন PDF', en: 'Searchable PDF' })}</p>
             <label style={optionRowStyle}>
               <input

@@ -4,6 +4,13 @@
 // for substantially increased risk of metabolic complications: men >= 0.90,
 // women >= 0.85. Information only, not medical advice.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -59,8 +66,8 @@ export const waistToHipRatioCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { waistCm: 85, hipCm: 100, sex: 'male' }, headline: '0.850' },
   compute: (inputs) => {
-    const waist = Number(inputs.waistCm);
-    const hip = Number(inputs.hipCm);
+    const waist = num(inputs.waistCm);
+    const hip = num(inputs.hipCm);
     const sex = String(inputs.sex ?? '');
     if (sex !== 'male' && sex !== 'female') {
       return {

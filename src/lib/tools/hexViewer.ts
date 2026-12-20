@@ -7,6 +7,8 @@
 // by moving the start position. Read-only: it never changes the
 // file. Pure, no DOM, unit-testable in Node.
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export const HEX_VIEW_BYTES = 64 * 1024;
 export const HEX_VIEW_LINE_BYTES = 16;
 
@@ -71,7 +73,7 @@ export function hexDump(
  * 0x-prefixed hex. Returns null when the text is not a number.
  */
 export function parseStartOffset(text: string): number | null {
-  const trimmed = text.trim();
+  const trimmed = normalizeBanglaDigits(text.trim());
   if (trimmed.length === 0) return 0;
   if (/^0x[0-9a-fA-F]+$/.test(trimmed)) {
     const value = Number.parseInt(trimmed, 16);

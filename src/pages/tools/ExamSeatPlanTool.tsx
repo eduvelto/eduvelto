@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { findDuplicateNames, generateSeatPlan, parseStudentNames } from '../../lib/tools/examSeatPlan';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   CopyBtn, LoadExampleBtn, PdfBanglaNote, Tiles, ToolSection, errorStyle,
   gridStyle, inputStyle, labelStyle, noteStyle, resultStyle,
@@ -24,8 +25,8 @@ export function ExamSeatPlanTool() {
 
   const outcome = useMemo(() => {
     if (text.trim() === '') return { kind: 'empty' as const };
-    const r = Number(rows);
-    const c = Number(cols);
+    const r = parseLocalizedNumber(rows) ?? NaN;
+    const c = parseLocalizedNumber(cols) ?? NaN;
     if (!Number.isInteger(r) || r < 1 || r > 30 || !Number.isInteger(c) || c < 1 || c > 20) {
       return { kind: 'bad-grid' as const };
     }
@@ -87,9 +88,9 @@ export function ExamSeatPlanTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="seat-rows">{t({ bn: 'সারি', en: 'Rows' })}</label>
-          <input id="seat-rows" style={inputStyle} type="number" min="1" max="30" value={rows} onChange={(e) => { setRows(e.target.value); setDownloaded(false); }} />
+          <input id="seat-rows" style={inputStyle} type="text" inputMode="numeric" value={rows} onChange={(e) => { setRows(e.target.value); setDownloaded(false); }} />
           <label style={{ ...labelStyle, marginTop: 12 }} htmlFor="seat-cols">{t({ bn: 'কলাম', en: 'Columns' })}</label>
-          <input id="seat-cols" style={inputStyle} type="number" min="1" max="20" value={cols} onChange={(e) => { setCols(e.target.value); setDownloaded(false); }} />
+          <input id="seat-cols" style={inputStyle} type="text" inputMode="numeric" value={cols} onChange={(e) => { setCols(e.target.value); setDownloaded(false); }} />
         </div>
       </div>
       <div style={{ marginTop: 12 }}><LoadExampleBtn onLoad={() => { setText(EXAMPLE_NAMES); setDownloaded(false); }} /></div>

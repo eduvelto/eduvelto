@@ -14,6 +14,7 @@ import { PdfBatchLayout, ToolStepHeader, infoSectionStyle, infoTitleStyle, infoT
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildCreditNotePdfBytes, calculateCreditNote } from '../../lib/tools/creditNoteGenerator';
 import { CURRENCIES, currencyByCode, formatMoney, formatShortDate, todayIso } from '../../lib/tools/businessDocs';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -62,7 +63,9 @@ export function CreditNoteGeneratorTool() {
       customerName,
       customerLines,
       itemsText,
-      taxPercent: Number(taxPercent),
+      // Bangla digits (১৫) parse like Latin; blank stays 0 as before
+      // (Batch 57: type=number sanitised ১৫ to "" -> tax silently 0).
+      taxPercent: parseLocalizedNumber(taxPercent) ?? 0,
       currencyCode,
       docNumber,
       date: formatShortDate(date),
@@ -169,7 +172,7 @@ export function CreditNoteGeneratorTool() {
               ))}
             </select>
             <label style={optionLabelStyle} htmlFor="tax-percent">{t({ bn: 'কর (%) — মূল ইনভয়েসের মতোই দিন', en: 'Tax (%) — same as the original invoice' })}</label>
-            <input id="tax-percent" type="number" min="0" max="100" step="0.5" style={inputStyle} value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
+            <input id="tax-percent" type="text" inputMode="decimal" style={inputStyle} value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
             <label style={optionLabelStyle} htmlFor="reason">{t({ bn: 'কারণ', en: 'Reason' })}</label>
             <textarea id="reason" style={textareaStyle} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Returned — damaged in delivery." />
           </fieldset>

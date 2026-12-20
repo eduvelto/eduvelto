@@ -11,6 +11,7 @@ import { formatBytes, loadImageFromFile, type LengthUnit } from '../../lib/tools
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import { computeUnitsDimensions, RESIZE_UNITS_PRESETS, type ResizeUnitsPresetName } from '../../lib/tools/resizeImageUnits';
 import { resizeImage } from '../../lib/tools/imageResizer';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const PRESETS: { name: ResizeUnitsPresetName; bn: string; en: string }[] = [
   { name: 'photo35x45cm', bn: 'ছবি ৩.৫×৪.৫ সেমি', en: 'Photo 3.5×4.5 cm' },
@@ -68,19 +69,19 @@ export function ResizeImageUnitsTool() {
 
   async function handleResize(): Promise<void> {
     if (!file) return;
-    const dpiNum = dpi === 'custom' ? Number(customDpi) : Number(dpi);
+    const dpiNum = dpi === 'custom' ? (parseLocalizedNumber(customDpi) ?? NaN) : Number(dpi);
     if (!Number.isFinite(dpiNum) || dpiNum <= 0) {
       setError('bad-dpi');
       return;
     }
-    const q = Number(quality);
+    const q = parseLocalizedNumber(quality) ?? NaN;
     if (!Number.isFinite(q) || q <= 0 || q > 1) {
       setError('bad-quality');
       return;
     }
     let dims: { width: number; height: number };
     try {
-      dims = computeUnitsDimensions(Number(width), Number(height), unit, dpiNum);
+      dims = computeUnitsDimensions(parseLocalizedNumber(width) ?? NaN, parseLocalizedNumber(height) ?? NaN, unit, dpiNum);
     } catch {
       setError('bad-size');
       return;
@@ -128,11 +129,11 @@ export function ResizeImageUnitsTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="units-width">{t({ bn: 'প্রস্থ', en: 'Width' })}</label>
-          <input id="units-width" style={inputStyle} type="number" min="0" step="any" value={width} onChange={(e) => setWidth(e.target.value)} />
+          <input id="units-width" style={inputStyle} type="text" inputMode="decimal" value={width} onChange={(e) => setWidth(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="units-height">{t({ bn: 'উচ্চতা', en: 'Height' })}</label>
-          <input id="units-height" style={inputStyle} type="number" min="0" step="any" value={height} onChange={(e) => setHeight(e.target.value)} />
+          <input id="units-height" style={inputStyle} type="text" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="units-unit">{t({ bn: 'একক', en: 'Unit' })}</label>
@@ -156,7 +157,7 @@ export function ResizeImageUnitsTool() {
         {dpi === 'custom' ? (
           <div>
             <label style={labelStyle} htmlFor="units-custom-dpi">{t({ bn: 'নিজের DPI', en: 'Custom DPI' })}</label>
-            <input id="units-custom-dpi" style={inputStyle} type="number" min="1" value={customDpi} onChange={(e) => setCustomDpi(e.target.value)} />
+            <input id="units-custom-dpi" style={inputStyle} type="text" inputMode="numeric" value={customDpi} onChange={(e) => setCustomDpi(e.target.value)} />
           </div>
         ) : null}
         <div>
@@ -169,7 +170,7 @@ export function ResizeImageUnitsTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="units-quality">{t({ bn: 'কোয়ালিটি (০–১)', en: 'Quality (0–1)' })}</label>
-          <input id="units-quality" style={inputStyle} type="number" min="0.1" max="1" step="0.05" value={quality} onChange={(e) => setQuality(e.target.value)} />
+          <input id="units-quality" style={inputStyle} type="text" inputMode="decimal" value={quality} onChange={(e) => setQuality(e.target.value)} />
         </div>
       </div>
       <p style={noteStyle}>{t({ bn: 'উদাহরণ: ৩.৫×৪.৫ সেমি @৩০০ DPI মানে ৪১৩×৫৩১ পিক্সেল।', en: 'Example: 3.5×4.5 cm at 300 DPI means 413×531 pixels.' })}</p>

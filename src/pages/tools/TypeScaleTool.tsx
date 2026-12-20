@@ -10,6 +10,7 @@ import { CopyButton, ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildTypeScale, typeScaleToCss, typeScaleToCsv, TYPE_RATIOS } from '../../lib/tools/typeScale';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -109,11 +110,12 @@ export function TypeScaleTool() {
             <label style={optionLabelStyle} htmlFor="typescale-base">{t({ bn: 'বেজ সাইজ (px)', en: 'Base size (px)' })}</label>
             <input
               id="typescale-base"
-              type="number"
+              type="text"
+              inputMode="decimal"
               min={1}
               step={1}
               value={basePx}
-              onChange={(e) => { setBasePx(Number(e.target.value)); setError(null); setDone(null); }}
+              onChange={(e) => { setBasePx(parseLocalizedNumber(e.target.value) ?? NaN); setError(null); setDone(null); }}
               style={inputStyle}
             />
             <p style={noteStyle}>{t({ bn: 'সাধারণত বডি লেখার সাইজ, যেমন 16px।', en: 'Usually your body text size, such as 16px.' })}</p>
@@ -126,11 +128,12 @@ export function TypeScaleTool() {
             <label style={optionLabelStyle} htmlFor="typescale-root">{t({ bn: 'রুট ফন্ট সাইজ (px)', en: 'Root font size (px)' })}</label>
             <input
               id="typescale-root"
-              type="number"
+              type="text"
+              inputMode="decimal"
               min={1}
               step={1}
               value={rootPx}
-              onChange={(e) => { setRootPx(Number(e.target.value)); setError(null); setDone(null); }}
+              onChange={(e) => { setRootPx(parseLocalizedNumber(e.target.value) ?? NaN); setError(null); setDone(null); }}
               style={inputStyle}
             />
             <label style={optionLabelStyle} htmlFor="typescale-output">{t({ bn: 'আউটপুট', en: 'Output' })}</label>

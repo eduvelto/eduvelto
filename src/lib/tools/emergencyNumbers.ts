@@ -20,6 +20,8 @@
  * Pure functions only: no network, no storage, no DOM.
  */
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export type EmergencyCategory = 'emergency' | 'hospital' | 'police' | 'fire';
 
 export interface EmergencyEntry {
@@ -123,7 +125,8 @@ export function filterEmergencyNumbers(
   query: string,
   category: EmergencyCategory | 'all',
 ): EmergencyEntry[] {
-  const q = query.trim().toLowerCase();
+  // Bangla-digit search (৯৯৯) must find the 999 entries.
+  const q = normalizeBanglaDigits(query.trim().toLowerCase());
   return entries.filter((entry) => {
     if (category !== 'all' && entry.category !== category) return false;
     if (q === '') return true;

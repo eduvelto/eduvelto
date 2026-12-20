@@ -13,6 +13,13 @@
 // 30 the difference is 0.11 L (41.49 vs 41.38). The note on the page
 // says so plainly.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -79,9 +86,9 @@ export const bodyWaterCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { sex: 'male', age: 30, height: 170, weight: 70 }, headline: '41.49 L' },
   compute: (inputs) => {
     const sex = String(inputs.sex ?? '');
-    const age = Number(inputs.age);
-    const height = Number(inputs.height);
-    const weight = Number(inputs.weight);
+    const age = num(inputs.age);
+    const height = num(inputs.height);
+    const weight = num(inputs.weight);
     if (sex !== 'male' && sex !== 'female') {
       return {
         ok: false,

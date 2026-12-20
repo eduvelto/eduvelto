@@ -6,13 +6,14 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { matrixAdd, matrixSubtract, matrixMultiply, matrixDeterminant, matrixInverse, type Matrix } from '../../lib/tools/mathTools';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: 8 };
 
 function parseMatrix(text: string, size: 2 | 3): Matrix | null {
-  const nums = text.split(/[\s,;]+/).filter((p) => p.length > 0).map(Number);
+  const nums = normalizeBanglaDigits(text).split(/[\s,;]+/).filter((p) => p.length > 0).map(Number);
   if (nums.length !== size * size || nums.some((v) => !Number.isFinite(v))) return null;
   const m: Matrix = [];
   for (let i = 0; i < size; i++) m.push(nums.slice(i * size, (i + 1) * size));

@@ -11,6 +11,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Tiles, ToolSection, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle, errorStyle } from './eduToolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { clampSignaturePage, signaturePlacement, type SignaturePosition } from '../../lib/tools/signatureMaker';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const POSITIONS: SignaturePosition[] = ['bottom-right', 'bottom-left', 'bottom-center'];
 
@@ -226,8 +227,8 @@ export function SignatureMakerTool() {
             <div style={{ ...gridStyle, marginTop: 10 }}>
               <div>
                 <label style={labelStyle} htmlFor="sig-page">{t({ bn: 'কোন পাতায় বসবে', en: 'Page to sign' })}</label>
-                <input id="sig-page" style={inputStyle} type="number" min="1" max={pageCount} value={page}
-                  onChange={(e) => { setPage(Number(e.target.value) || 1); invalidateSigned(); }}
+                <input id="sig-page" style={inputStyle} type="text" inputMode="numeric" value={page}
+                  onChange={(e) => { setPage(parseLocalizedNumber(e.target.value) ?? 1); invalidateSigned(); }}
                   onBlur={() => setPage((p) => clampSignaturePage(p, pageCount))} />
               </div>
               <div>

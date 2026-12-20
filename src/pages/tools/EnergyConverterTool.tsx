@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle } from './toolUi';
 import { convertEnergy, ENERGY_UNITS, formatConverted } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,10 +21,10 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+// Bangla digits + thousand separators accepted (a number input would
+// silently reject Bangla digits in the browser).
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 export function EnergyConverterTool() {
@@ -52,7 +53,7 @@ export function EnergyConverterTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="energy-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>
-          <input id="energy-converter-value" style={shortInputStyle} type="number" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
+          <input id="energy-converter-value" style={shortInputStyle} type="text" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="energy-converter-from">{t({ bn: 'থেকে', en: 'From' })}</label>

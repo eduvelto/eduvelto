@@ -1,5 +1,6 @@
 // Eduvelto — Full forms / abbreviations directory (27 Nov 2026).
 // Every full form below is the standard, correct expansion.
+import { normalizeBanglaDigits } from './banglaDigits';
 
 export type FullFormCategory = 'education' | 'technology' | 'government' | 'medical' | 'finance' | 'general';
 
@@ -135,7 +136,7 @@ export const FULL_FORM_CATEGORIES: Array<{ id: FullFormCategory | 'all'; labelBn
 ];
 
 export function searchFullForms(query: string, category: FullFormCategory | 'all'): FullFormItem[] {
-  const q = query.trim().toLowerCase();
+  const q = normalizeBanglaDigits(query.trim()).toLowerCase();
   return FULL_FORMS.filter((item) => {
     if (category !== 'all' && item.category !== category) return false;
     if (!q) return true;

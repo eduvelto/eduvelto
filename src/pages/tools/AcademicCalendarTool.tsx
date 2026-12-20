@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { countAcademicEvents, sortAcademicEvents, type AcademicEvent, type AcademicEventType } from '../../lib/tools/academicCalendar';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import {
   CopyBtn, PdfBanglaNote, Tiles, ToolSection, errorStyle, gridStyle,
   inputStyle, labelStyle, noteStyle, resultStyle,
@@ -77,7 +78,7 @@ export function AcademicCalendarTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="cal-year">{t({ bn: 'শিক্ষাবর্ষ', en: 'Academic year' })}</label>
-          <input id="cal-year" style={inputStyle} type="number" min="2000" max="2100" value={year} onChange={(e) => setYear(e.target.value)} />
+          <input id="cal-year" style={inputStyle} type="text" inputMode="numeric" value={year} onChange={(e) => setYear(normalizeBanglaDigits(e.target.value))} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cal-date">{t({ bn: 'তারিখ', en: 'Date' })}</label>

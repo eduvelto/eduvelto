@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { calculateDogAge, type DogSize } from '../../lib/tools/financeHealthTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,10 +21,10 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+// Bangla digits + thousand separators accepted (a number input would
+// silently reject Bangla digits in the browser).
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 export function DogAgeCalculatorTool() {
@@ -41,7 +42,7 @@ export function DogAgeCalculatorTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="dog-age">{t({ bn: 'কুকুরের বয়স (বছর)', en: "Dog's age (years)" })}</label>
-          <input id="dog-age" style={shortInputStyle} type="number" min="0" max="30" step="0.5" inputMode="decimal" value={age} onChange={(e) => setAge(e.target.value)} placeholder="5" />
+          <input id="dog-age" style={shortInputStyle} type="text" inputMode="decimal" value={age} onChange={(e) => setAge(e.target.value)} placeholder="5" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="dog-size">{t({ bn: 'আকার', en: 'Size' })}</label>

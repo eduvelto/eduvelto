@@ -10,6 +10,7 @@ import { CopyButton, ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildClamp, clampSizeAt, type ClampResult } from '../../lib/tools/cssClamp';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -59,10 +60,11 @@ export function CssClampTool() {
         <label style={optionLabelStyle} htmlFor={id}>{t({ bn: labelBn, en: labelEn })}</label>
         <input
           id={id}
-          type="number"
-          min={min}
+          type="text"
+          inputMode="decimal"
+          data-min={min}
           value={value}
-          onChange={(e) => { setValue(Number(e.target.value)); setError(null); setDone(null); }}
+          onChange={(e) => { setValue(parseLocalizedNumber(e.target.value) ?? 0); setError(null); setDone(null); }}
           style={inputStyle}
         />
       </div>

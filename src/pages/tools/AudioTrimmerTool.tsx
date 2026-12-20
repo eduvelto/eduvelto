@@ -221,10 +221,7 @@ export function AudioTrimmerTool() {
                 <input
                   id="audio-trim-fade-in"
                   style={inputStyle}
-                  type="number"
-                  min="0"
-                  max="30"
-                  step="0.05"
+                  type="text"
                   inputMode="decimal"
                   value={fadeIn}
                   disabled={duration === null}
@@ -238,10 +235,7 @@ export function AudioTrimmerTool() {
                 <input
                   id="audio-trim-fade-out"
                   style={inputStyle}
-                  type="number"
-                  min="0"
-                  max="30"
-                  step="0.05"
+                  type="text"
                   inputMode="decimal"
                   value={fadeOut}
                   disabled={duration === null}

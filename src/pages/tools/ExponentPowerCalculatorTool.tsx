@@ -5,15 +5,16 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { powerOf } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 };
 
+// Bangla digits + thousand separators accepted (a number input would
+// silently reject Bangla digits in the browser).
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 export function ExponentPowerCalculatorTool() {
@@ -32,11 +33,11 @@ export function ExponentPowerCalculatorTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="pow-base">{t({ bn: 'ভিত্তি (x)', en: 'Base (x)' })}</label>
-          <input id="pow-base" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={base} onChange={(e) => setBase(e.target.value)} placeholder="2" />
+          <input id="pow-base" style={shortInputStyle} type="text" inputMode="decimal" value={base} onChange={(e) => setBase(e.target.value)} placeholder="2" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="pow-exp">{t({ bn: 'ঘাত (n)', en: 'Exponent (n)' })}</label>
-          <input id="pow-exp" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={exp} onChange={(e) => setExp(e.target.value)} placeholder="10" />
+          <input id="pow-exp" style={shortInputStyle} type="text" inputMode="decimal" value={exp} onChange={(e) => setExp(e.target.value)} placeholder="10" />
         </div>
       </div>
       {result ? (

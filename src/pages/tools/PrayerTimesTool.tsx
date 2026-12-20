@@ -9,6 +9,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { calculatePrayerTimes, type PrayerTimesResult } from '../../lib/tools/prayerTimes';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -78,10 +79,10 @@ function todayLocal(): string {
   return `${y}-${m}-${day}`;
 }
 
+// Bangla digits accepted (a number input would silently reject
+// Bangla digits in the browser).
 function parseNum(raw: string): number | null {
-  if (raw.trim() === '') return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(raw);
 }
 
 const PRAYER_ROWS: { key: keyof PrayerTimesResult; bn: string; en: string }[] = [
@@ -154,10 +155,7 @@ export function PrayerTimesTool() {
           <input
             id="prayer-lat"
             style={inputStyle}
-            type="number"
-            min="-90"
-            max="90"
-            step="0.0001"
+            type="text"
             inputMode="decimal"
             value={latitude}
             onChange={(e) => setLatitude(e.target.value)}
@@ -171,10 +169,7 @@ export function PrayerTimesTool() {
           <input
             id="prayer-lon"
             style={inputStyle}
-            type="number"
-            min="-180"
-            max="180"
-            step="0.0001"
+            type="text"
             inputMode="decimal"
             value={longitude}
             onChange={(e) => setLongitude(e.target.value)}
@@ -188,10 +183,7 @@ export function PrayerTimesTool() {
           <input
             id="prayer-tz"
             style={inputStyle}
-            type="number"
-            min="-12"
-            max="14"
-            step="0.5"
+            type="text"
             inputMode="decimal"
             value={utcOffset}
             onChange={(e) => setUtcOffset(e.target.value)}

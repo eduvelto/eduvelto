@@ -13,6 +13,7 @@ import { PdfBatchLayout, ToolStepHeader, infoSectionStyle, infoTitleStyle, infoT
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { buildQuotePdfBytes, calculateQuote, type QuoteKind } from '../../lib/tools/quoteGenerator';
 import { CURRENCIES, currencyByCode, formatMoney, formatShortDate, isoPlusDays, todayIso } from '../../lib/tools/businessDocs';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -64,8 +65,8 @@ export function QuoteGeneratorTool() {
       clientName,
       clientLines,
       itemsText,
-      discountPercent: Number(discountPercent),
-      taxPercent: Number(taxPercent),
+      discountPercent: parseLocalizedNumber(discountPercent) ?? NaN,
+      taxPercent: parseLocalizedNumber(taxPercent) ?? NaN,
       currencyCode,
       docNumber,
       date: formatShortDate(date),
@@ -184,9 +185,9 @@ export function QuoteGeneratorTool() {
               ))}
             </select>
             <label style={optionLabelStyle} htmlFor="discount-percent">{t({ bn: 'ছাড় (%)', en: 'Discount (%)' })}</label>
-            <input id="discount-percent" type="number" min="0" max="100" step="0.5" style={inputStyle} value={discountPercent} onChange={(e) => setDiscountPercent(e.target.value)} />
+            <input id="discount-percent" type="text" inputMode="decimal" style={inputStyle} value={discountPercent} onChange={(e) => setDiscountPercent(e.target.value)} />
             <label style={optionLabelStyle} htmlFor="tax-percent">{t({ bn: 'কর (%)', en: 'Tax (%)' })}</label>
-            <input id="tax-percent" type="number" min="0" max="100" step="0.5" style={inputStyle} value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
+            <input id="tax-percent" type="text" inputMode="decimal" style={inputStyle} value={taxPercent} onChange={(e) => setTaxPercent(e.target.value)} />
             <label style={optionLabelStyle} htmlFor="terms">{t({ bn: 'শর্ত (ঐচ্ছিক)', en: 'Terms (optional)' })}</label>
             <textarea id="terms" style={textareaStyle} value={terms} onChange={(e) => setTerms(e.target.value)} placeholder="Half in advance, the rest on delivery." />
           </fieldset>

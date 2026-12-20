@@ -4,6 +4,13 @@
 // height + 20 cm hem allowance (10 cm top + 10 cm bottom).
 // User-entered figures only.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -60,9 +67,9 @@ export const curtainSizeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { width: 120, fullness: '2', drop: 240 }, headline: '240 cm' },
   compute: (inputs) => {
-    const width = Number(inputs.width);
-    const fullness = Number(inputs.fullness);
-    const drop = Number(inputs.drop);
+    const width = num(inputs.width);
+    const fullness = num(inputs.fullness);
+    const drop = num(inputs.drop);
     if (!Number.isFinite(width) || !Number.isFinite(fullness) || !Number.isFinite(drop)) {
       return {
         ok: false,

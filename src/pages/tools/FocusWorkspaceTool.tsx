@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Tiles, ToolSection, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import { formatHMS } from '../../lib/tools/timerEngine';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import {
   FOCUS_NOTES_STORAGE_KEY,
   FOCUS_PRESETS,
@@ -325,13 +326,13 @@ export function FocusWorkspaceTool() {
       <div style={gridStyle}>
         <div>
           <label style={labelStyle} htmlFor="fw-focus">{t({ bn: 'মনোযোগ (মিনিট)', en: 'Focus (minutes)' })}</label>
-          <input id="fw-focus" style={inputStyle} type="number" min="1" max="180" value={focusMin}
-            onChange={(e) => { setFocusMin(e.target.value); if (!running && phase === 'focus') setRemaining((Number(e.target.value) || 25) * 60); }} />
+          <input id="fw-focus" style={inputStyle} type="text" inputMode="numeric" value={focusMin}
+            onChange={(e) => { const v = normalizeBanglaDigits(e.target.value); setFocusMin(v); if (!running && phase === 'focus') setRemaining((Number(v) || 25) * 60); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="fw-break">{t({ bn: 'বিরতি (মিনিট)', en: 'Break (minutes)' })}</label>
-          <input id="fw-break" style={inputStyle} type="number" min="1" max="60" value={breakMin}
-            onChange={(e) => { setBreakMin(e.target.value); if (!running && phase === 'break') setRemaining((Number(e.target.value) || 5) * 60); }} />
+          <input id="fw-break" style={inputStyle} type="text" inputMode="numeric" value={breakMin}
+            onChange={(e) => { const v = normalizeBanglaDigits(e.target.value); setBreakMin(v); if (!running && phase === 'break') setRemaining((Number(v) || 5) * 60); }} />
         </div>
       </div>
       <div style={resultStyle} role="status">

@@ -6,6 +6,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle, activeButtonStyle } from './toolUi';
 import { simplifyAspectRatio, findMissingDimension, formatConverted } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -21,11 +22,9 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+// Text inputs + parseLocalizedNumber so Bangla digits (০-৯) work —
+// <input type="number"> silently rejects them in browsers.
+const parseNum = parseLocalizedNumber;
 
 export function AspectRatioCalculatorTool() {
   const { t } = useLanguage();
@@ -52,11 +51,11 @@ export function AspectRatioCalculatorTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="ar-width">{t({ bn: 'প্রস্থ (পিক্সেল)', en: 'Width (pixels)' })}</label>
-          <input id="ar-width" style={shortInputStyle} type="number" min="1" inputMode="numeric" value={width} onChange={(e) => setWidth(e.target.value)} placeholder="1920" />
+          <input id="ar-width" style={shortInputStyle} type="text" inputMode="numeric" value={width} onChange={(e) => setWidth(e.target.value)} placeholder="1920" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="ar-height">{t({ bn: 'উচ্চতা (পিক্সেল)', en: 'Height (pixels)' })}</label>
-          <input id="ar-height" style={shortInputStyle} type="number" min="1" inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="1080" />
+          <input id="ar-height" style={shortInputStyle} type="text" inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="1080" />
         </div>
       </div>
       <ButtonRow>
@@ -88,15 +87,15 @@ export function AspectRatioCalculatorTool() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
           <div>
             <label style={labelStyle} htmlFor="ar-known">{t({ bn: knownIsWidth ? 'জানা প্রস্থ (পিক্সেল)' : 'জানা উচ্চতা (পিক্সেল)', en: knownIsWidth ? 'Known width (pixels)' : 'Known height (pixels)' })}</label>
-            <input id="ar-known" style={shortInputStyle} type="number" min="1" inputMode="numeric" value={known} onChange={(e) => setKnown(e.target.value)} placeholder="1280" />
+            <input id="ar-known" style={shortInputStyle} type="text" inputMode="numeric" value={known} onChange={(e) => setKnown(e.target.value)} placeholder="1280" />
           </div>
           <div>
             <label style={labelStyle} htmlFor="ar-ratiow">{t({ bn: 'রেশিও — প্রস্থ', en: 'Ratio — width' })}</label>
-            <input id="ar-ratiow" style={shortInputStyle} type="number" min="1" inputMode="numeric" value={ratioW} onChange={(e) => setRatioW(e.target.value)} placeholder="16" />
+            <input id="ar-ratiow" style={shortInputStyle} type="text" inputMode="numeric" value={ratioW} onChange={(e) => setRatioW(e.target.value)} placeholder="16" />
           </div>
           <div>
             <label style={labelStyle} htmlFor="ar-ratioh">{t({ bn: 'রেশিও — উচ্চতা', en: 'Ratio — height' })}</label>
-            <input id="ar-ratioh" style={shortInputStyle} type="number" min="1" inputMode="numeric" value={ratioH} onChange={(e) => setRatioH(e.target.value)} placeholder="9" />
+            <input id="ar-ratioh" style={shortInputStyle} type="text" inputMode="numeric" value={ratioH} onChange={(e) => setRatioH(e.target.value)} placeholder="9" />
           </div>
         </div>
         {missing !== null ? (

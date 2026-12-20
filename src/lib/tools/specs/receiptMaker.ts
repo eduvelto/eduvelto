@@ -4,7 +4,7 @@
 // All figures are user-entered, so no external source applies.
 import type { GeneratedToolSpec } from './types';
 
-import { parseLocalizedNumber } from '../banglaDigits';
+import { normalizeBanglaDigits, parseLocalizedNumber } from '../banglaDigits';
 
 /** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0 (depth21A). */
 function num(value: unknown): number {
@@ -117,7 +117,7 @@ export const receiptMakerSpec: GeneratedToolSpec = {
     }
     const rawDate = inputs.receiptDate;
     const date = typeof rawDate === 'string'
-      ? rawDate.trim() || '—'
+      ? normalizeBanglaDigits(rawDate.trim()) || '—'
       : rawDate === undefined || rawDate === null ? '—' : '';
     if (date !== '—' && !isValidDate(date)) {
       return {

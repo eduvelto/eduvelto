@@ -11,6 +11,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { calculateTimeUse, type TimeUseSegment } from '../../lib/tools/timeUse';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   inputStyle,
   labelStyle,
@@ -212,13 +213,14 @@ export function TimeUseCalculatorTool() {
               />
               <input
                 style={inputStyle}
-                type="number"
+                type="text"
+                inputMode="decimal"
                 aria-label={t({ bn: field.labelBn, en: field.labelEn })}
                 min={field.min}
                 max={field.max}
                 step={field.step}
                 value={display}
-                onChange={(e) => setField(field, Number(e.target.value))}
+                onChange={(e) => setField(field, parseLocalizedNumber(e.target.value) ?? 0)}
               />
             </div>
           );

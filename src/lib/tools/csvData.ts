@@ -5,6 +5,8 @@
 // Used by csv-viewer, csv-remove-duplicates, csv-column-extractor,
 // csv-to-sql, csv-to-markdown-table and csv-to-pdf.
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export interface CsvTable {
   headers: string[];
   rows: string[][];
@@ -196,7 +198,9 @@ function isValidDate(value: string): boolean {
 
 /** A column earns a type only when every filled cell fits it (source rule). */
 export function inferColumnType(values: string[]): ColumnKind {
-  const filled = values.map((v) => v.trim()).filter((v) => v !== '');
+  // Bangla digits (২৫) are numbers too — normalise before typing,
+  // the same way csv-to-markdown-table already aligns them.
+  const filled = values.map((v) => normalizeBanglaDigits(v.trim())).filter((v) => v !== '');
   if (filled.length === 0) return 'text';
   // Leading-zero values (01712345678, 007) are codes/phone numbers,
   // not integers — typing them as numbers would drop the zero.

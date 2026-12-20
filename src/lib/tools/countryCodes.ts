@@ -3,6 +3,8 @@
 // standard ITU list are included — a country whose code was uncertain
 // was left out rather than guessed (see the note in the UI).
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export interface CountryCode {
   nameEn: string;
   code: string; // e.g. '+880'
@@ -213,7 +215,8 @@ const RAW: Array<[string, string]> = [
 export const COUNTRY_CODES: CountryCode[] = RAW.map(([nameEn, code]) => ({ nameEn, code }));
 
 export function findCountryCodes(query: string): CountryCode[] {
-  const q = query.trim().toLowerCase();
+  // Bangla-digit search (৮৮০) must find +880 like Latin 880 (Batch 57).
+  const q = normalizeBanglaDigits(query).trim().toLowerCase();
   if (!q) return COUNTRY_CODES;
   return COUNTRY_CODES.filter(
     (c) => c.nameEn.toLowerCase().includes(q) || c.code.replace('+', '').startsWith(q.replace('+', '')),

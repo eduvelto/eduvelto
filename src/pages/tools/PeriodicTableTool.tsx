@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, cardStyle, noteStyle, labelStyle, shortInputStyle } from './toolUi';
 import { PERIODIC_TABLE, type ElementCategory, type ElementInfo } from '../../lib/tools/periodicTable';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 
 const CATEGORY_COLORS: Record<ElementCategory, string> = {
   alkali: '#f28b82',
@@ -50,7 +51,8 @@ export function PeriodicTableTool() {
   const { t, lang } = useLanguage();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<ElementInfo>(PERIODIC_TABLE[5]); // Carbon
-  const q = query.trim().toLowerCase();
+  // Bangla-digit atomic numbers (২৬) match too.
+  const q = normalizeBanglaDigits(query.trim()).toLowerCase();
   const matches = useMemo(() => {
     if (!q) return null;
     return PERIODIC_TABLE.filter(

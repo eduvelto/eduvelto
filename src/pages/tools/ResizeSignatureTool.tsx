@@ -13,6 +13,7 @@ import { realImageDeps } from '../../lib/tools/imageConvert';
 import { getSignaturePresetDims, renderSignatureExactBox, signatureDimsFromMm, type SignaturePresetName } from '../../lib/tools/resizeSignature';
 import { resizeImage } from '../../lib/tools/imageResizer';
 import { encodeUnderTarget, parseMaxKbInput } from '../../lib/tools/targetSize';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const PRESETS: { name: SignaturePresetName; bn: string; en: string }[] = [
   { name: 'sixCmTwoCm', bn: '৬ সেমি × ২ সেমি @৩০০ DPI (৭০৯×২৩৬)', en: '6cm × 2cm @300 DPI (709×236)' },
@@ -82,7 +83,7 @@ export function ResizeSignatureTool() {
     let target: { width: number; height: number };
     try {
       target = useCustom
-        ? signatureDimsFromMm(Number(customW), Number(customH), dpiNum)
+        ? signatureDimsFromMm(parseLocalizedNumber(customW) ?? NaN, parseLocalizedNumber(customH) ?? NaN, dpiNum)
         : getSignaturePresetDims(preset);
     } catch {
       setError('bad-size');
@@ -167,11 +168,11 @@ export function ResizeSignatureTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-w">{t({ bn: 'প্রস্থ (মিমি)', en: 'Width (mm)' })}</label>
-          <input id="sig-w" style={inputStyle} type="number" min="1" disabled={!useCustom} value={customW} onChange={(e) => { invalidateResult(); setCustomW(e.target.value); }} />
+          <input id="sig-w" style={inputStyle} type="text" inputMode="decimal" disabled={!useCustom} value={customW} onChange={(e) => { invalidateResult(); setCustomW(e.target.value); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-h">{t({ bn: 'উচ্চতা (মিমি)', en: 'Height (mm)' })}</label>
-          <input id="sig-h" style={inputStyle} type="number" min="1" disabled={!useCustom} value={customH} onChange={(e) => { invalidateResult(); setCustomH(e.target.value); }} />
+          <input id="sig-h" style={inputStyle} type="text" inputMode="decimal" disabled={!useCustom} value={customH} onChange={(e) => { invalidateResult(); setCustomH(e.target.value); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-dpi">{t({ bn: 'DPI', en: 'DPI' })}</label>

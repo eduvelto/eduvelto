@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle } from './toolUi';
 import { convertTime, TIME_UNITS, formatConverted } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -21,9 +22,8 @@ const errorStyle: CSSProperties = {
 };
 
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits (০-৯) accepted; type="number" would reject them.
+  return parseLocalizedNumber(s);
 }
 
 export function TimeConverterTool() {
@@ -52,7 +52,7 @@ export function TimeConverterTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="time-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>
-          <input id="time-converter-value" style={shortInputStyle} type="number" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
+          <input id="time-converter-value" style={shortInputStyle} type="text" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="1" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="time-converter-from">{t({ bn: 'থেকে', en: 'From' })}</label>

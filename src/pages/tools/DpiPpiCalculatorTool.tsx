@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { calculatePpi, aspectRatioString, formatConverted } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,10 +21,10 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+// Bangla digits + thousand separators accepted (a number input would
+// silently reject Bangla digits in the browser).
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 export function DpiPpiCalculatorTool() {
@@ -44,15 +45,15 @@ export function DpiPpiCalculatorTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="ppi-width">{t({ bn: 'প্রস্থ (পিক্সেল)', en: 'Width (pixels)' })}</label>
-          <input id="ppi-width" style={shortInputStyle} type="number" min="1" inputMode="numeric" value={width} onChange={(e) => setWidth(e.target.value)} placeholder="1920" />
+          <input id="ppi-width" style={shortInputStyle} type="text" inputMode="numeric" value={width} onChange={(e) => setWidth(e.target.value)} placeholder="1920" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="ppi-height">{t({ bn: 'উচ্চতা (পিক্সেল)', en: 'Height (pixels)' })}</label>
-          <input id="ppi-height" style={shortInputStyle} type="number" min="1" inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="1080" />
+          <input id="ppi-height" style={shortInputStyle} type="text" inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="1080" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="ppi-diagonal">{t({ bn: 'ডায়াগোনাল সাইজ (ইঞ্চি)', en: 'Diagonal size (inches)' })}</label>
-          <input id="ppi-diagonal" style={shortInputStyle} type="number" min="0.1" step="0.1" inputMode="decimal" value={diagonal} onChange={(e) => setDiagonal(e.target.value)} placeholder="24" />
+          <input id="ppi-diagonal" style={shortInputStyle} type="text" inputMode="decimal" value={diagonal} onChange={(e) => setDiagonal(e.target.value)} placeholder="24" />
         </div>
       </div>
       <ButtonRow>

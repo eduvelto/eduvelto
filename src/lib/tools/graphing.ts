@@ -16,6 +16,8 @@
 // multiplication is supported: 2x, 2(x+1), (x+1)(x-1), 2sin(x).
 // Anything outside the grammar throws an Error with a plain message.
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export type FnOfX = (x: number) => number;
 
 type Token =
@@ -251,7 +253,7 @@ class Parser {
 
 /** Parse f(x) source into a function. Throws an Error on bad input. */
 export function parseFunction(src: string): FnOfX {
-  return new Parser(insertImplicitMultiplication(tokenize(src))).parse();
+  return new Parser(insertImplicitMultiplication(tokenize(normalizeBanglaDigits(src)))).parse();
 }
 
 /** Table of values for a parsed function: x from `from` to `to` in `step`s. */

@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle } from './toolUi';
 import { convertAngle, ANGLE_UNITS, formatConverted } from '../../lib/tools/converterTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,11 +21,9 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
-function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
+// Text input + parseLocalizedNumber so Bangla digits (০-৯) work —
+// <input type="number"> silently rejects them in browsers.
+const parseNum = parseLocalizedNumber;
 
 export function AngleConverterTool() {
   const { t } = useLanguage();
@@ -52,7 +51,7 @@ export function AngleConverterTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="angle-converter-value">{t({ bn: 'মান', en: 'Value' })}</label>
-          <input id="angle-converter-value" style={shortInputStyle} type="number" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="180" />
+          <input id="angle-converter-value" style={shortInputStyle} type="text" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} placeholder="180" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="angle-converter-from">{t({ bn: 'থেকে', en: 'From' })}</label>

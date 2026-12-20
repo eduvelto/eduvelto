@@ -5,6 +5,13 @@
 // shifts back by N. A cipher for fun and learning — not for real
 // security, since anyone can try all 25 shifts.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -71,7 +78,7 @@ export const caesarCipherEncoderSpec: GeneratedToolSpec = {
   example: { inputs: { text: 'Hello', shift: 3, mode: 'encode' }, headline: 'Khoor' },
   compute: (inputs) => {
     const text = String(inputs.text ?? '');
-    const shift = Number(inputs.shift);
+    const shift = num(inputs.shift);
     const mode = String(inputs.mode ?? 'encode');
     if (text.trim().length === 0 || (mode !== 'encode' && mode !== 'decode')) {
       return {

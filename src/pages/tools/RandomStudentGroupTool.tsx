@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { makeRandomGroups, parseGroupNames } from '../../lib/tools/randomGroups';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, formulaStyle,
   gridStyle, inputStyle, labelStyle, resultStyle,
@@ -18,7 +19,7 @@ export function RandomStudentGroupTool() {
 
   const result = useMemo(() => {
     if (text.trim() === '') return null;
-    try { return makeRandomGroups(parseGroupNames(text), Number(size), seed); } catch { return null; }
+    try { return makeRandomGroups(parseGroupNames(text), parseLocalizedNumber(size) ?? NaN, seed); } catch { return null; }
   }, [text, size, seed]);
 
   const copyText = result
@@ -37,7 +38,7 @@ export function RandomStudentGroupTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="groups-size">{t({ bn: 'প্রতি দলে কতজন (২–২০)', en: 'Students per group (2–20)' })}</label>
-          <input id="groups-size" style={inputStyle} type="number" min="2" max="20" value={size} onChange={(e) => setSize(e.target.value)} />
+          <input id="groups-size" style={inputStyle} type="text" inputMode="numeric" value={size} onChange={(e) => setSize(e.target.value)} />
         </div>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>

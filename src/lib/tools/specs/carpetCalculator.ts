@@ -5,6 +5,13 @@
 // full room width, so a room wider than the roll needs extra drops.
 // User-entered figures only.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -60,9 +67,9 @@ export const carpetCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { length: 4, width: 3, rollWidth: 4 }, headline: '12 m²' },
   compute: (inputs) => {
-    const length = Number(inputs.length);
-    const width = Number(inputs.width);
-    const rollWidth = Number(inputs.rollWidth);
+    const length = num(inputs.length);
+    const width = num(inputs.width);
+    const rollWidth = num(inputs.rollWidth);
     if (!Number.isFinite(length) || !Number.isFinite(width) || !Number.isFinite(rollWidth)) {
       return {
         ok: false,

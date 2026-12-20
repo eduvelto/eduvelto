@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { calculateDownPayment } from '../../lib/tools/financeHealthTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -20,10 +21,10 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+// Bangla digits + thousand separators accepted (a number input would
+// silently reject Bangla digits in the browser).
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
@@ -51,19 +52,19 @@ export function DownPaymentCalculatorTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="dp-price">{t({ bn: 'মোট দাম (টাকা)', en: 'Total price (taka)' })}</label>
-          <input id="dp-price" style={shortInputStyle} type="number" min="0" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="1000000" />
+          <input id="dp-price" style={shortInputStyle} type="text" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="1000000" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="dp-percent">{t({ bn: 'ডাউন পেমেন্ট (%)', en: 'Down payment (%)' })}</label>
-          <input id="dp-percent" style={shortInputStyle} type="number" min="0" max="100" step="0.1" inputMode="decimal" value={percent} onChange={(e) => setPercent(e.target.value)} placeholder="20" />
+          <input id="dp-percent" style={shortInputStyle} type="text" inputMode="decimal" value={percent} onChange={(e) => setPercent(e.target.value)} placeholder="20" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="dp-rate">{t({ bn: 'বার্ষিক সুদের হার (%) — কিস্তির জন্য', en: 'Annual interest rate (%) — for EMI preview' })}</label>
-          <input id="dp-rate" style={shortInputStyle} type="number" min="0" step="0.1" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="12" />
+          <input id="dp-rate" style={shortInputStyle} type="text" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} placeholder="12" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="dp-years">{t({ bn: 'মেয়াদ (বছর) — কিস্তির জন্য', en: 'Term (years) — for EMI preview' })}</label>
-          <input id="dp-years" style={shortInputStyle} type="number" min="0" step="0.5" inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)} placeholder="5" />
+          <input id="dp-years" style={shortInputStyle} type="text" inputMode="decimal" value={years} onChange={(e) => setYears(e.target.value)} placeholder="5" />
         </div>
       </div>
       {result ? (

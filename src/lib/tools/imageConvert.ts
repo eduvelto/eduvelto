@@ -12,6 +12,7 @@
  */
 
 import type { ImageDomDeps, MinimalCanvas } from './imageCompressor';
+import { normalizeBanglaDigits } from './banglaDigits';
 
 export type { ImageDomDeps, MinimalCanvas };
 
@@ -409,7 +410,7 @@ export function rgbToHex(r: number, g: number, b: number): string {
 
 /** "#rrggbb" (or "#rgb") -> {r,g,b}. Pure. */
 export function hexToRgb(hex: string): { r: number; g: number; b: number } {
-  const clean = hex.trim().replace(/^#/, '');
+  const clean = normalizeBanglaDigits(hex.trim()).replace(/^#/, '');
   if (!/^[0-9a-fA-F]{3}$/.test(clean) && !/^[0-9a-fA-F]{6}$/.test(clean)) {
     throw new Error(`Not a valid hex colour: "${hex}" (use #rrggbb)`);
   }

@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {ToolHero, Tiles, CopyButton, ButtonRow, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { randomInts } from '../../lib/tools/passwordRandom';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -21,10 +22,10 @@ const errorStyle: CSSProperties = {
   fontSize: 14,
 };
 
+// Bangla digits + thousand separators accepted (a number input would
+// silently reject Bangla digits in the browser).
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  return parseLocalizedNumber(s);
 }
 
 
@@ -75,15 +76,15 @@ export function RandomNumberTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="rn-min">{t({ bn: 'সর্বনিম্ন', en: 'Minimum' })}</label>
-          <input id="rn-min" style={inputStyle} type="number" step={1} inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value)} placeholder="1" />
+          <input id="rn-min" style={inputStyle} type="text" inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value)} placeholder="1" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="rn-max">{t({ bn: 'সর্বোচ্চ', en: 'Maximum' })}</label>
-          <input id="rn-max" style={inputStyle} type="number" step={1} inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value)} placeholder="100" />
+          <input id="rn-max" style={inputStyle} type="text" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value)} placeholder="100" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="rn-count">{t({ bn: 'কয়টি (১–১০০)', en: 'How many (1–100)' })}</label>
-          <input id="rn-count" style={inputStyle} type="number" min={1} max={100} inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} placeholder="1" />
+          <input id="rn-count" style={inputStyle} type="text" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} placeholder="1" />
         </div>
       </div>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 12 }}>

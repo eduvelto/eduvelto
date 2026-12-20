@@ -6,6 +6,7 @@
 // to the CREATE TABLE if the table needs it.
 
 import { inferColumnType, parseCsv, type CsvTable } from './csvData';
+import { normalizeBanglaDigits } from './banglaDigits';
 
 export type SqlDialect = 'postgres' | 'sqlite' | 'mysql' | 'sqlserver';
 
@@ -28,7 +29,7 @@ function quoteIdentifier(name: string, dialect: SqlDialect): string {
 }
 
 function sqlType(kind: string, values: string[], dialect: SqlDialect): string {
-  const filled = values.map((v) => v.trim()).filter((v) => v !== '');
+  const filled = values.map((v) => normalizeBanglaDigits(v.trim())).filter((v) => v !== '');
   if (kind === 'integer') {
     const big = filled.some((v) => {
       const n = Number(v);
@@ -72,8 +73,10 @@ function escapeText(value: string, dialect: SqlDialect): string {
 function sqlLiteral(value: string, kind: string, dialect: SqlDialect): string {
   if (value.trim() === '') return 'NULL';
   if (kind === 'integer' || kind === 'number') {
-    const n = Number(value.trim());
-    return Number.isNaN(n) ? `'${escapeText(value.trim(), dialect)}'` : value.trim();
+    // Bangla-digit numbers (২৫) are emitted as plain SQL numbers (25).
+    const normalized = normalizeBanglaDigits(value.trim());
+    const n = Number(normalized);
+    return Number.isNaN(n) ? `'${escapeText(value.trim(), dialect)}'` : normalized;
   }
   if (kind === 'boolean') {
     const lower = value.trim().toLowerCase();

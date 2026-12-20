@@ -18,6 +18,7 @@
 // to the recent, real new moon fixes the example and every date
 // near Dec 2026; the mean-lunation error stays bounded either way.
 import type { GeneratedToolSpec } from './types';
+import { normalizeBanglaDigits } from '../banglaDigits';
 
 function fmt(n: number): string {
   // Tiny non-zero values keep enough decimals so they never display
@@ -86,7 +87,7 @@ export const moonPhaseCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { date: '2026-12-02' }, headline: 'Waning Crescent' },
   compute: (inputs) => {
-    const raw = typeof inputs.date === 'string' ? inputs.date : '';
+    const raw = typeof inputs.date === 'string' ? normalizeBanglaDigits(inputs.date.trim()) : '';
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
     if (!match) {
       return {
