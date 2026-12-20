@@ -699,6 +699,7 @@ Tools are free to use; the site is supported by ads — nothing is paywalled.
 
 - [ভিডিও কম্প্রেসর (Video Compressor)](https://eduvelto.com/bn/tools/video-compressor)
 - [ভিডিও ট্রিমার (Video Trimmer)](https://eduvelto.com/bn/tools/video-trimmer)
+- [ক্যাপশন মেকার (Caption Maker)](https://eduvelto.com/bn/tools/caption-maker)
 - [ভিডিও ফরম্যাট কনভার্টর (Video Format Converter)](https://eduvelto.com/bn/tools/video-format-converter)
 - [ভিডিও থেকে অডিও কনভার্টার (Video to Audio Converter)](https://eduvelto.com/bn/tools/video-to-audio-converter)
 - [মিউজিক প্লেয়ার (Music Player)](https://eduvelto.com/bn/tools/music-player)

@@ -1130,6 +1130,7 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   // Video & Music (5)
   'video-compressor': 'filmCompress',
   'video-trimmer': 'scissors',
+  'caption-maker': 'quote',
   'video-format-converter': 'filmConvert',
   'video-to-audio-converter': 'filmMusic',
   'music-player': 'musicNote',

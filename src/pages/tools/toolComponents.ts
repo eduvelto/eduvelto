@@ -58,6 +58,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'background-remover': lazy(() => import('./BackgroundRemoverTool').then((m) => ({ default: m.BackgroundRemoverTool }))),
   'video-compressor': lazy(() => import('./VideoCompressorTool').then((m) => ({ default: m.VideoCompressorTool }))),
   'video-trimmer': lazy(() => import('./VideoTrimmerTool').then((m) => ({ default: m.VideoTrimmerTool }))),
+  'caption-maker': lazy(() => import('./CaptionMakerTool').then((m) => ({ default: m.CaptionMakerTool }))),
   'video-format-converter': lazy(() => import('./VideoFormatConverterTool').then((m) => ({ default: m.VideoFormatConverterTool }))),
   'video-to-audio-converter': lazy(() => import('./VideoToAudioTool').then((m) => ({ default: m.VideoToAudioTool }))),
   'music-player': lazy(() => import('./MusicPlayerTool').then((m) => ({ default: m.MusicPlayerTool }))),

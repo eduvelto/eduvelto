@@ -2448,6 +2448,17 @@ export const TOOLS_META: ToolMeta[] = [
     relatedSlugs: ['video-compressor', 'video-format-converter', 'video-to-audio-converter'],
   },
   {
+    slug: 'caption-maker',
+    category: 'video',
+    titleBn: 'ক্যাপশন মেকার',
+    titleEn: 'Caption Maker',
+    descriptionBn: 'ভিডিওতে বাংলা/English ক্যাপশন বানান, শব্দ ধরে সময় ঠিক করুন, SRT/VTT/ASS বা ক্যাপশনসহ ভিডিও export করুন।',
+    descriptionEn: 'Create Bangla/English captions for your video, adjust word timing, and export SRT/VTT/ASS or a captioned video.',
+    crumbBn: 'ক্যাপশন মেকার',
+    crumbEn: 'Caption Maker',
+    relatedSlugs: ['speech-to-text', 'video-trimmer', 'text-to-speech'],
+  },
+  {
     slug: 'video-format-converter',
     category: 'video',
     titleBn: 'ভিডিও ফরম্যাট কনভার্টর',
