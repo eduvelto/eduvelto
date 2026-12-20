@@ -1,8 +1,8 @@
 [
   {
-    "bn": "কুকুরটি একটি হাড় খাচ্ছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "The dog eats a bone.",
+    "bn": "সে তার পায়ের একটি হাড় ভেঙেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He broke a bone in his leg.",
     "status": "ai-translated",
     "w": "bone"
   },
@@ -119,9 +119,9 @@
     "w": "jump"
   },
   {
-    "bn": "মোড়ে বাঁ দিকে ঘুরুন।",
-    "checkedAt": "2026-12-07",
-    "ex": "Turn left at the corner.",
+    "bn": "আমার বাম হাতে ব্যথা।",
+    "checkedAt": "2026-12-20",
+    "ex": "My left hand hurts.",
     "status": "ai-translated",
     "w": "left"
   },

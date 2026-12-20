@@ -21,9 +21,9 @@
     "w": "fierce"
   },
   {
-    "bn": "সংখ্যাটি দেখায় কতজন শিক্ষার্থী পাস করেছে।",
-    "checkedAt": "2026-12-19",
-    "ex": "The figure shows how many students passed.",
+    "bn": "গত মাসে বিক্রির পরিমাণ বেড়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The sales figure rose last month.",
     "status": "ai-translated",
     "w": "figure"
   },
@@ -56,9 +56,9 @@
     "w": "firefighter"
   },
   {
-    "bn": "বাণিজ্যিক আতশবাজি প্রদর্শনী সাধারণত নৌকা বা অন্যান্য জলযান থেকে ছোড়া হয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "Commercial firework displays are commonly launched from boats or other vessels",
+    "bn": "আমরা রাতে আতশবাজি দেখেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We watched the fireworks at night.",
     "status": "ai-translated",
     "w": "firework"
   },
@@ -84,16 +84,16 @@
     "w": "fixture"
   },
   {
-    "bn": "ফ্রান্সের পতাকায় তিনটি উল্লম্ব ডোরা রয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The flag of France has three vertical stripes",
+    "bn": "ফ্রান্সের পতাকায় তিনটি উল্লম্ব ডোরা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The flag of France has three vertical stripes.",
     "status": "ai-translated",
     "w": "flag"
   },
   {
-    "bn": "ওই ফুলদানিটিতে একটি ত্রুটি আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "That vase has a flaw.",
+    "bn": "এই পরিকল্পনায় একটি গুরুতর ত্রুটি আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "This plan has a serious flaw.",
     "status": "ai-translated",
     "w": "flaw"
   },
@@ -119,9 +119,9 @@
     "w": "folk"
   },
   {
-    "bn": "ওয়েস্ট ফর্ক হোয়াইট রিভার এবং ইস্ট ফর্ক হোয়াইট রিভার একত্রিত হয়ে ইন্ডিয়ানার হোয়াইট রিভার গঠন করেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "West Fork White River and East Fork White River join together to form the White River of Indiana.",
+    "bn": "নুডলস খেতে একটি কাঁটাচামচ ব্যবহার করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Use a fork to eat the noodles.",
     "status": "ai-translated",
     "w": "fork"
   },
@@ -133,30 +133,30 @@
     "w": "formulate"
   },
   {
-    "bn": "তার ইনস্টিটিউটের প্রতিষ্ঠা অনেক অসুবিধার মধ্য দিয়ে হয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The foundation of his institute has been wrought with difficulty.",
+    "bn": "ফাউন্ডেশনটি দরিদ্র শিক্ষার্থীদের বৃত্তি দেয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "The foundation gives scholarships to poor students.",
     "status": "ai-translated",
     "w": "foundation"
   },
   {
-    "bn": "বইটি একটি প্রতারণা।",
-    "checkedAt": "2026-12-13",
-    "ex": "that book is a fraud",
+    "bn": "প্রতারণার জন্য তাকে গ্রেপ্তার করা হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He was arrested for fraud.",
     "status": "ai-translated",
     "w": "fraud"
   },
   {
-    "bn": "ফ্রিজটি নাস্তাগুলোকে রক্ষা করছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The fridge protecting the snacks",
+    "bn": "দুধ ফ্রিজে রাখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Put the milk in the fridge.",
     "status": "ai-translated",
     "w": "fridge"
   },
   {
-    "bn": "আমরা বন্ধুত্বে নিবিড়ভাবে আবদ্ধ।",
-    "checkedAt": "2026-12-13",
-    "ex": "We are closely knit in friendship",
+    "bn": "তাদের বন্ধুত্ব বিদ্যালয়ে শুরু হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Their friendship began at school.",
     "status": "ai-translated",
     "w": "friendship"
   },

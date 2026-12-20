@@ -7,9 +7,9 @@
     "w": "join"
   },
   {
-    "bn": "বিশ্ববিদ্যালয়ের জীববিজ্ঞান বিভাগ অর্ধ ডজন একাডেমিক জার্নালের গ্রাহক।",
-    "checkedAt": "2026-12-08",
-    "ex": "The university's biology department subscribes to half a dozen academic journals.",
+    "bn": "সে প্রতিরাতে তার দিনলিপিতে লেখে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He writes in his journal every night.",
     "status": "ai-translated",
     "w": "journal"
   },
@@ -49,9 +49,9 @@
     "w": "kill"
   },
   {
-    "bn": "যুক্তির শান্ত রাজ্য।",
-    "checkedAt": "2026-12-08",
-    "ex": "the untroubled kingdom of reason",
+    "bn": "রাজ্যটি একজন জ্ঞানী রাজা দ্বারা শাসিত হতো।",
+    "checkedAt": "2026-12-20",
+    "ex": "The kingdom was ruled by a wise king.",
     "status": "ai-translated",
     "w": "kingdom"
   },
@@ -63,23 +63,23 @@
     "w": "kiss"
   },
   {
-    "bn": "ল্যাবে কাজ করার সময় আমার মিশ্রণটি পড়ে গিয়েছিল, তাই আমাকে আবার শুরু করতে হয়েছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "I dropped my mixture while doing my lab, so I had to start over.",
+    "bn": "আমরা বিজ্ঞান গবেষণাগারে পরীক্ষা-নিরীক্ষা করি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We do experiments in the science lab.",
     "status": "ai-translated",
     "w": "lab"
   },
   {
-    "bn": "যদিও লেবেলে এই পোস্টারটির দাম তিন পাউন্ড লেখা ছিল, আমি এটি দুই পাউন্ডেই পেয়েছি।",
-    "checkedAt": "2026-12-08",
-    "ex": "Although the label priced this poster at three pounds, I got it for two.",
+    "bn": "বোতলের লেবেলে দাম দেওয়া আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The label on the bottle gives the price.",
     "status": "ai-translated",
     "w": "label"
   },
   {
-    "bn": "সন্ত্রাস দমনে মার্কিন সেনা ব্যবহারের বিষয়টি অধ্যয়ন করার একটি পরীক্ষাগার হলো পাকিস্তান।",
-    "checkedAt": "2026-12-08",
-    "ex": "Pakistan is a laboratory for studying the use of American troops to combat terrorism",
+    "bn": "বিজ্ঞানীরা একটি গবেষণাগারে কাজ করেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "Scientists work in a laboratory.",
     "status": "ai-translated",
     "w": "laboratory"
   },
@@ -98,9 +98,9 @@
     "w": "lack"
   },
   {
-    "bn": "সে কর্মজীবনের সিঁড়িতে উপরে উঠেছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "he climbed the career ladder",
+    "bn": "ছাদ মেরামত করতে সে মই বেয়ে উঠেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He climbed the ladder to fix the roof.",
     "status": "ai-translated",
     "w": "ladder"
   },
@@ -112,9 +112,9 @@
     "w": "landscape"
   },
   {
-    "bn": "এই অ্যাকাউন্টগুলোর বেশিরভাগই নিষ্ক্রিয়।",
-    "checkedAt": "2026-12-08",
-    "ex": "These accounts are largely inactive",
+    "bn": "পরিকল্পনাটি মূলত সফল হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The plan was largely successful.",
     "status": "ai-translated",
     "w": "largely"
   },
@@ -133,9 +133,9 @@
     "w": "layer"
   },
   {
-    "bn": "আপনি যদি সত্যিই সত্য জানতে চান তবে ইঙ্গিতপূর্ণ প্রশ্ন এড়িয়ে চলুন।",
-    "checkedAt": "2026-12-08",
-    "ex": "Avoid leading questions if you really want the truth.",
+    "bn": "তিনি বাংলাদেশের একজন শীর্ষস্থানীয় বিজ্ঞানী।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is a leading scientist in Bangladesh.",
     "status": "ai-translated",
     "w": "leading"
   },
@@ -154,9 +154,9 @@
     "w": "lean"
   },
   {
-    "bn": "বিভাগীয় প্রধান একজন অত্যন্ত জ্ঞানী পণ্ডিতও ছিলেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "The department head was also a scholar of great learning.",
+    "bn": "অনলাইন শিক্ষা শিক্ষার্থীদের বাড়িতে পড়তে সাহায্য করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Online learning helps students study at home.",
     "status": "ai-translated",
     "w": "learning"
   },
@@ -168,9 +168,9 @@
     "w": "lecture"
   },
   {
-    "bn": "জন ম্যুইর পরিবেশের প্রতি শ্রদ্ধার এক চিরস্থায়ী চেতনা তাঁর উত্তরাধিকার হিসেবে রেখে গেলেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "John Muir left as his legacy an enduring spirit of respect for the environment.",
+    "bn": "তিনি ভালো বিদ্যালয়ের একটি উত্তরাধিকার রেখে গেছেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He left a legacy of good schools.",
     "status": "ai-translated",
     "w": "legacy"
   }

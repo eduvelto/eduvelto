@@ -56,9 +56,9 @@
     "w": "disorder"
   },
   {
-    "bn": "ট্র্যাপিজ শিল্পী একটি চমৎকার শারীরিক কসরত প্রদর্শন করলেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "The trapeze artist put on an amazing acrobatic display.",
+    "bn": "হলে চিত্রকর্মের একটি প্রদর্শনী আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There is a display of paintings in the hall.",
     "status": "ai-translated",
     "w": "display"
   },
@@ -70,9 +70,9 @@
     "w": "dispose"
   },
   {
-    "bn": "তার স্ত্রীর সাথে তার একটি বিরোধ ছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "he had a dispute with his wife",
+    "bn": "তার প্রতিবেশীর সঙ্গে তার একটি বিরোধ ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He had a dispute with his neighbour.",
     "status": "ai-translated",
     "w": "dispute"
   },
@@ -126,9 +126,9 @@
     "w": "distract"
   },
   {
-    "bn": "সাউথ অক্সফোর্ডশায়ার ডিস্ট্রিক্ট কাউন্সিল",
-    "checkedAt": "2026-12-08",
-    "ex": "South Oxfordshire District Council",
+    "bn": "ঢাকা একটি বড় জেলা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Dhaka is a large district.",
     "status": "ai-translated",
     "w": "district"
   },

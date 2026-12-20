@@ -1,8 +1,8 @@
 [
   {
-    "bn": "আমি এটি এতটাই চেয়েছিলাম যে এর জন্য কঠোর পরিশ্রম করতে রাজি ছিলাম।",
-    "checkedAt": "2026-12-15",
-    "ex": "I wanted it badly enough to work hard for it",
+    "bn": "দুর্ঘটনায় সে গুরুতরভাবে আহত হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He was badly injured in the accident.",
     "status": "ai-translated",
     "w": "badly"
   },
@@ -21,9 +21,9 @@
     "w": "beautifully"
   },
   {
-    "bn": "আমি রেস্তোরাঁয় যেতে চাই না; তা ছাড়া, আমাদের সামর্থ্যও নেই।",
-    "checkedAt": "2026-12-15",
-    "ex": "I don't want to go to a restaurant; besides, we can't afford it",
+    "bn": "আমি যেতে চাই না; তাছাড়া, আমাদের সামর্থ্যও নেই।",
+    "checkedAt": "2026-12-20",
+    "ex": "I don't want to go; besides, we can't afford it.",
     "status": "ai-translated",
     "w": "besides"
   },
@@ -35,9 +35,9 @@
     "w": "bitterly"
   },
   {
-    "bn": "সে আইনটি বিস্তৃত অর্থে ব্যাখ্যা করে।",
-    "checkedAt": "2026-12-15",
-    "ex": "he interprets the law broadly",
+    "bn": "মোটামুটিভাবে বলতে গেলে, পরিকল্পনাটি ভালো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Broadly speaking, the plan is good.",
     "status": "ai-translated",
     "w": "broadly"
   },

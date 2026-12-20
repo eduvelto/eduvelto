@@ -105,9 +105,9 @@
     "w": "police"
   },
   {
-    "bn": "আমরা ভাতের সাথে আলু খাই।",
-    "checkedAt": "2026-12-12",
-    "ex": "We eat potato with rice.",
+    "bn": "আমরা ভাতের সঙ্গে আলু খাই।",
+    "checkedAt": "2026-12-20",
+    "ex": "We eat potatoes with rice.",
     "status": "ai-translated",
     "w": "potato"
   },

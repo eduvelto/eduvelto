@@ -98,9 +98,9 @@
     "w": "honor"
   },
   {
-    "bn": "আমরা উপস্থিত সবার কাছে খোঁজখবর নিলাম।",
-    "checkedAt": "2026-12-12",
-    "ex": "we made inquiries of all those who were present",
+    "bn": "পুলিশ বিষয়টি তদন্ত করেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The police made an inquiry into the matter.",
     "status": "ai-translated",
     "w": "inquiry"
   },
@@ -154,9 +154,9 @@
     "w": "worst"
   },
   {
-    "bn": "একটি ভালো কবিতার সঠিক পাঠক এটি পড়ার সাথে সাথেই বুঝতে পারেন যে তিনি একটি অমর আঘাত পেয়েছেন—যা তিনি কখনো ভুলতে পারবেন না।",
-    "checkedAt": "2026-12-12",
-    "ex": "The right reader of a good poem can tell the moment it strikes him that he has taken an immortal wound — that he will never get over it",
+    "bn": "তার বাহুতে একটি ক্ষত আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He has a wound on his arm.",
     "status": "ai-translated",
     "w": "wound"
   },

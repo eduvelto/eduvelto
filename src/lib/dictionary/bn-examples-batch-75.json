@@ -49,9 +49,9 @@
     "w": "treaty"
   },
   {
-    "bn": "বেথোভেনের নবম সিমফনিটি একটি অসাধারণ সঙ্গীতের সৃষ্টি।",
-    "checkedAt": "2026-12-12",
-    "ex": "Van Beethoven's ninth symphony is a tremendous piece of music.",
+    "bn": "সে অসাধারণ প্রচেষ্টা করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She made a tremendous effort.",
     "status": "ai-translated",
     "w": "tremendous"
   },
@@ -70,9 +70,9 @@
     "w": "trigger"
   },
   {
-    "bn": "আমি রকেটের ও মেয়োনিজের সাথে কাঁকড়ার কেক, রোজমেরি আলু এবং মাখন দেওয়া পালং শাকের সাথে তাওয়াতে ভাজা ভেড়ার মাংস, এবং তারপর তিনটি ডেজার্ট রান্না করছি।",
-    "checkedAt": "2026-12-12",
-    "ex": "I'm cooking crab cakes with arugula and mayonnaise, griddled lamb with rosemary potatoes and buttered spinach, then a trio of desserts",
+    "bn": "তারা তিন ধরনের মিষ্টান্ন পরিবেশন করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "They served a trio of desserts.",
     "status": "ai-translated",
     "w": "trio"
   },
@@ -126,9 +126,9 @@
     "w": "type"
   },
   {
-    "bn": "টম স্বভাবসুলভভাবেই শত্রুভাবাপন্ন ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "Tom was typically hostile",
+    "bn": "সে সাধারণত নয়টায় পৌঁছায়।",
+    "checkedAt": "2026-12-20",
+    "ex": "He typically arrives at nine.",
     "status": "ai-translated",
     "w": "typically"
   },
@@ -140,23 +140,23 @@
     "w": "ultimate"
   },
   {
-    "bn": "তুমি কি নিজের চরকায় তেল দিতে পারো না, নাকি অন্য কিছু?",
-    "checkedAt": "2026-12-12",
-    "ex": "Are you unable to mind your own business or something?",
+    "bn": "সে সভায় উপস্থিত হতে পারেনি।",
+    "checkedAt": "2026-12-20",
+    "ex": "She was unable to attend the meeting.",
     "status": "ai-translated",
     "w": "unable"
   },
   {
-    "bn": "ফলাফলের অনিশ্চয়তা।",
-    "checkedAt": "2026-12-12",
-    "ex": "the uncertainty of the outcome",
+    "bn": "ফলাফলের অনিশ্চয়তা সবাইকে উদ্বিগ্ন করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The uncertainty of the outcome worried everyone.",
     "status": "ai-translated",
     "w": "uncertainty"
   },
   {
-    "bn": "তিনি একাকী শিক্ষার্থীদের অভিভাবকের মতো আচরণ করতেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "he played uncle to lonely students",
+    "bn": "আমার চাচা ঢাকায় থাকেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "My uncle lives in Dhaka.",
     "status": "ai-translated",
     "w": "uncle"
   },
@@ -168,9 +168,9 @@
     "w": "undertake"
   },
   {
-    "bn": "খামচাও না আর কামড়াও না, আমার ছোট ভালুক, তোমার শীঘ্রই বড় অন্তর্বাস লাগবে।",
-    "checkedAt": "2026-12-12",
-    "ex": "Don't scratch and bite, my little bear, you'll soon need bigger underwear",
+    "bn": "সে তার ব্যাগে পরিষ্কার অন্তর্বাস গুছিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He packed clean underwear in his bag.",
     "status": "ai-translated",
     "w": "underwear"
   }

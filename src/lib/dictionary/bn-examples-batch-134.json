@@ -1,8 +1,8 @@
 [
   {
-    "bn": "বব ডিলান বেশ কয়েক সপ্তাহ ধরে শীর্ষ স্থানটি দখল করে রেখেছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Bob Dylan occupied the top slot for several weeks",
+    "bn": "সাক্ষাৎকারের জন্য একটি সময় বুক করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Book a slot for the interview.",
     "status": "ai-translated",
     "w": "slot"
   },
@@ -21,9 +21,9 @@
     "w": "soar"
   },
   {
-    "bn": "উৎসর্গীকৃত ফুটবল ভক্তরা বিগত বছরগুলোতে ইংল্যান্ডের স্কাই স্পোর্টস নিউজ চ্যানেলের সাথে পরিচিত হয়ে থাকতে পারেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Diehard soccer fans likely have become familiar with England’s Sky Sports News channel over the years",
+    "bn": "আমরা বিদ্যালয়ের পর ফুটবল খেলি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We play soccer after school.",
     "status": "ai-translated",
     "w": "soccer"
   },
@@ -35,9 +35,9 @@
     "w": "sock"
   },
   {
-    "bn": "সফটওয়্যারের বাজার সম্প্রসারিত হবে বলে আশা করা হচ্ছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "the market for software is expected to expand",
+    "bn": "এই সফ্টওয়্যার শিক্ষার্থীদের ইংরেজি শিখতে সাহায্য করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "This software helps students learn English.",
     "status": "ai-translated",
     "w": "software"
   },
@@ -49,9 +49,9 @@
     "w": "solar"
   },
   {
-    "bn": "তিনি পারক্সাইড এবং জলের একটি দ্রবণ ব্যবহার করেছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "he used a solution of peroxide and water",
+    "bn": "আমরা সমস্যাটির একটি সমাধান পেয়েছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We found a solution to the problem.",
     "status": "ai-translated",
     "w": "solution"
   },
@@ -70,16 +70,16 @@
     "w": "soup"
   },
   {
-    "bn": "অণুর একটি প্রজাতি।",
-    "checkedAt": "2026-12-13",
-    "ex": "a species of molecule",
+    "bn": "এই প্রজাতির পাখি নদীর কাছে থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "This species of bird lives near rivers.",
     "status": "ai-translated",
     "w": "species"
   },
   {
-    "bn": "তারা মূত্র পরীক্ষার জন্য একটি নমুনা সংগ্রহ করেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "they collected a urine specimen for urinalysis",
+    "bn": "জাদুঘরে উদ্ভিদটির একটি বিরল নমুনা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The museum has a rare specimen of the plant.",
     "status": "ai-translated",
     "w": "specimen"
   },
@@ -91,30 +91,30 @@
     "w": "speculate"
   },
   {
-    "bn": "নির্বাচনের ফলাফল নিয়ে জল্পনা-কল্পনা।",
-    "checkedAt": "2026-12-13",
-    "ex": "speculations about the outcome of the election",
+    "bn": "ফলাফল সম্পর্কে অনেক জল্পনা ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "There was much speculation about the result.",
     "status": "ai-translated",
     "w": "speculation"
   },
   {
-    "bn": "কারণ বানানের ব্যবহারিক প্রয়োগ লেখার মধ্যেই আসে।",
-    "checkedAt": "2026-12-13",
-    "ex": "For the practical use of spelling comes in writing",
+    "bn": "এই শব্দের বানান পরীক্ষা করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Check the spelling of this word.",
     "status": "ai-translated",
     "w": "spelling"
   },
   {
-    "bn": "মসৃণ মেঝেযুক্ত স্টুডিওতে বা লোকেশনে শ্যুট করার জন্য মাকড়সাটি অত্যন্ত উপযোগী যেখানে ট্রাইপডের পা পিছলে যাওয়ার প্রবণতা থাকে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The spider is very useful for shooting in the studio or on locations with smooth floors where tripod legs tend to slide",
+    "bn": "একটি মাকড়সা কোণে জাল তৈরি করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A spider made a web in the corner.",
     "status": "ai-translated",
     "w": "spider"
   },
   {
-    "bn": "সে দুই চামচ চিনি দিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "he added two spoons of sugar",
+    "bn": "চামচ দিয়ে স্যুপ খাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Eat the soup with a spoon.",
     "status": "ai-translated",
     "w": "spoon"
   },
@@ -140,16 +140,16 @@
     "w": "stair"
   },
   {
-    "bn": "এই মাঠের ঠিক সীমানা চিহ্নিত করতে এর চার কোণাতেই আমাদের সার্ভেয়ারদের কাঠের খুঁটি রয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "We have surveyor's stakes at all four corners of this field, to mark exactly its borders.",
+    "bn": "কোম্পানিতে তার অংশীদারিত্ব আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She has a stake in the company.",
     "status": "ai-translated",
     "w": "stake"
   },
   {
-    "bn": "তার বিবৃতি অনুযায়ী, সে ওই দিন লন্ডনে ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "according to his statement he was in London on that day",
+    "bn": "বিদ্যালয়টি ছুটি সম্পর্কে একটি বিবৃতি দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The school made a statement about the holiday.",
     "status": "ai-translated",
     "w": "statement"
   },
@@ -168,9 +168,9 @@
     "w": "storage"
   },
   {
-    "bn": "আমি একসাথে বেশ কয়েকটি সুরের মূর্ছনা শুনতে পাচ্ছিলাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "I could hear several melodic strands simultaneously",
+    "bn": "তার চুলের একটি গোছা মুখের ওপর পড়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A strand of her hair fell over her face.",
     "status": "ai-translated",
     "w": "strand"
   }

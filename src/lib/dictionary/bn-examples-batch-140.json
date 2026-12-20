@@ -1,15 +1,15 @@
 [
   {
-    "bn": "আমি তোমার লেখা পড়তে পারছি না।",
-    "checkedAt": "2026-12-13",
-    "ex": "I can't read your writing.",
+    "bn": "লেখা একটি গুরুত্বপূর্ণ দক্ষতা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Writing is an important skill.",
     "status": "ai-translated",
     "w": "writing"
   },
   {
-    "bn": "আমি বেশ ভালোই জাপানি বলতে পারি, কিন্তু লিখিত জাপানি সম্পর্কে আমার বিন্দুমাত্র ধারণাও নেই।",
-    "checkedAt": "2026-12-13",
-    "ex": "I can speak Japanese fairly well, but I have no understanding whatsoever of written Japanese.",
+    "bn": "অনুগ্রহ করে একটি লিখিত উত্তর দাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please give a written answer.",
     "status": "ai-translated",
     "w": "written"
   },

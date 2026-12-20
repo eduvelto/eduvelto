@@ -42,16 +42,16 @@
     "w": "short-term"
   },
   {
-    "bn": "গদ্যের চেয়ে পদ্যে সাধারণত ধারণাগুলো আরও সংক্ষেপে প্রকাশ করা হয়।",
-    "checkedAt": "2026-12-15",
-    "ex": "Ideas are generally expressed more shortly in verse than in prose",
+    "bn": "ট্রেনটি শীঘ্রই পৌঁছবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The train will arrive shortly.",
     "status": "ai-translated",
     "w": "shortly"
   },
   {
-    "bn": "এই নতুন কাটছাঁটের কারণে আমাদের বাজেট উল্লেখযোগ্যভাবে প্রভাবিত হবে।",
-    "checkedAt": "2026-12-15",
-    "ex": "our budget will be significantly affected by these new cuts",
+    "bn": "দাম উল্লেখযোগ্যভাবে বেড়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Prices have risen significantly.",
     "status": "ai-translated",
     "w": "significantly"
   },
@@ -70,9 +70,9 @@
     "w": "simultaneously"
   },
   {
-    "bn": "তার ওজন তার স্ত্রীর চেয়ে সামান্য কম ছিল, যদিও স্ত্রী তার চেয়ে এক ফুট খাটো ছিলেন।",
-    "checkedAt": "2026-12-15",
-    "ex": "He weighed slightly less than his wife who was a foot shorter.",
+    "bn": "দাম সামান্য বেড়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The price rose slightly.",
     "status": "ai-translated",
     "w": "slightly"
   },

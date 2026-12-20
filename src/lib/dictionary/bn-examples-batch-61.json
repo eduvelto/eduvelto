@@ -147,9 +147,9 @@
     "w": "prominent"
   },
   {
-    "bn": "আমাকে নিজেই নিজের পদোন্নতি দিতে হবে!",
-    "checkedAt": "2026-12-11",
-    "ex": "I'll have to give myself a promotion!",
+    "bn": "গত মাসে সে পদোন্নতি পেয়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She got a promotion last month.",
     "status": "ai-translated",
     "w": "promotion"
   },
@@ -161,9 +161,9 @@
     "w": "pronounce"
   },
   {
-    "bn": "তুমি যা বলছ তার পক্ষে যদি কোনো প্রমাণ থাকে, তবে তা পেশ করার এখনই সময়।",
-    "checkedAt": "2026-12-11",
-    "ex": "if you have any proof for what you say, now is the time to produce it",
+    "bn": "সে সেখানে ছিল তার প্রমাণ আমাদের দরকার।",
+    "checkedAt": "2026-12-20",
+    "ex": "We need proof that he was there.",
     "status": "ai-translated",
     "w": "proof"
   },

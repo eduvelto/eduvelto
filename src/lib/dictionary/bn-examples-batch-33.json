@@ -1,8 +1,8 @@
 [
   {
-    "bn": "ইনস্ট্যান্ট রিপ্লে অনেক বেশি বিলম্ব ঘটিয়েছে।",
-    "checkedAt": "2026-12-08",
-    "ex": "instant replay caused too long a delay",
+    "bn": "বিমানবন্দরে দীর্ঘ বিলম্ব হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "There was a long delay at the airport.",
     "status": "ai-translated",
     "w": "delay"
   },
@@ -49,9 +49,9 @@
     "w": "democracy"
   },
   {
-    "bn": "মাউন্ট ভার্নন একটি শক্তিশালী গণতান্ত্রিক দলীয় সংগঠন দ্বারা পরিচালিত হয়।",
-    "checkedAt": "2026-12-08",
-    "ex": "Mount Vernon is run by a strong democratic party organization.",
+    "bn": "বাংলাদেশ একটি গণতান্ত্রিক দেশ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Bangladesh is a democratic country.",
     "status": "ai-translated",
     "w": "democratic"
   },

@@ -7,9 +7,9 @@
     "w": "incentive"
   },
   {
-    "bn": "১৯৭০ সালে সবচেয়ে ধনী ১ শতাংশ মানুষ দেশের আয়ের ৯ শতাংশ অর্জন করেছিল; এখন সেই শীর্ষ অংশটি প্রায় ২৫ শতাংশ অর্জন করে।",
-    "checkedAt": "2026-12-08",
-    "ex": "In 1970 the richest 1 percent made 9 percent of the nation’s income; now that top slice makes closer to 25 percent",
+    "bn": "তার মাসিক আয় পঞ্চাশ হাজার টাকা।",
+    "checkedAt": "2026-12-20",
+    "ex": "His monthly income is fifty thousand taka.",
     "status": "ai-translated",
     "w": "income"
   },
@@ -126,9 +126,9 @@
     "w": "inform"
   },
   {
-    "bn": "গণিতের সাথে এই সংযোগটি পর্যবেক্ষণ করার একটি উপায় হলো প্রতিটি প্রকারকে এর কার্ডিনালিটির সাথে ম্যাপ করা, যা সেই প্রকারের বাসিন্দাদের একটি গণনা।",
-    "checkedAt": "2026-12-08",
-    "ex": "One way to observe this connection with mathematics is by mapping each type to its cardinality, a count of the inhabitants of that type",
+    "bn": "তিনি ঢাকার একজন বাসিন্দা।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is an inhabitant of Dhaka.",
     "status": "ai-translated",
     "w": "inhabitant"
   },

@@ -21,23 +21,23 @@
     "w": "newly"
   },
   {
-    "bn": "আপনার মতো একজন ভালো মানুষ এই ধরনের জায়গায় কী করছে?",
-    "checkedAt": "2026-12-10",
-    "ex": "What is a nice person like you doing in a place like this?",
+    "bn": "সে খুব ভালো মানুষ।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is a very nice person.",
     "status": "ai-translated",
     "w": "nice"
   },
   {
-    "bn": "পরিচয় চুরির পর সবকিছু ঠিক করা ফোন কল ও চিঠিপত্রের এক দুঃস্বপ্ন হয়ে দাঁড়াতে পারে।",
-    "checkedAt": "2026-12-10",
-    "ex": "Cleaning up after identity theft can be a nightmare of phone calls and letters.",
+    "bn": "গত রাতে আমি একটি দুঃস্বপ্ন দেখেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I had a nightmare last night.",
     "status": "ai-translated",
     "w": "nightmare"
   },
   {
-    "bn": "সে জানত যে ময়লা ফেলার দিন, যেদিন ময়লা সংগ্রহকারীরা প্রচুর হট্টগোল করে।",
-    "checkedAt": "2026-12-10",
-    "ex": "He knew that it was trash day, when the garbage collectors made all the noise.",
+    "bn": "রাস্তার শব্দ আমাকে জাগিয়ে রেখেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The noise from the street kept me awake.",
     "status": "ai-translated",
     "w": "noise"
   },
@@ -77,9 +77,9 @@
     "w": "normally"
   },
   {
-    "bn": "মিনেসোটা মার্কিন যুক্তরাষ্ট্রের উত্তরে অবস্থিত।",
-    "checkedAt": "2026-12-10",
-    "ex": "Minnesota is in the north of the USA.",
+    "bn": "শীতে বাংলাদেশের উত্তরাঞ্চল ঠান্ডা থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The north of Bangladesh is cooler in winter.",
     "status": "ai-translated",
     "w": "north"
   },
@@ -154,9 +154,9 @@
     "w": "objection"
   },
   {
-    "bn": "এক্স সহায়তা সেবা প্রদানের তার বাধ্যবাধকতা উপ-চুক্তি করার অধিকারী হবে।",
-    "checkedAt": "2026-12-10",
-    "ex": "X shall be entitled to subcontract its obligation to provide the Support Services. <>",
+    "bn": "আমাদের বাবা-মাকে সাহায্য করার দায়িত্ব আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "We have an obligation to help our parents.",
     "status": "ai-translated",
     "w": "obligation"
   },

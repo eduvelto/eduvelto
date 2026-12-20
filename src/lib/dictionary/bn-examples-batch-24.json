@@ -28,9 +28,9 @@
     "w": "broken"
   },
   {
-    "bn": "এই পেইন্টিংয়ের বাদামি ও সবুজ রঙগুলো এতে বনের মতো চমৎকার একটি ভাব এনে দিয়েছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "The browns and greens in this painting give it a nice woodsy feel.",
+    "bn": "সে বাদামি জুতা পরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She wears brown shoes.",
     "status": "ai-translated",
     "w": "brown"
   },
@@ -56,9 +56,9 @@
     "w": "bureaucracy"
   },
   {
-    "bn": "তাঁর দাফনের সময় তাঁর পুরো পরিবার উপস্থিত ছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "His whole family was present at his burial",
+    "bn": "তার দাফনে তার পুরো পরিবার উপস্থিত ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "His whole family was present at his burial.",
     "status": "ai-translated",
     "w": "burial"
   },
@@ -84,9 +84,9 @@
     "w": "butter"
   },
   {
-    "bn": "গত রাতে আমি সিনেমাটি দেখার চেষ্টা করেছিলাম কিন্তু আমার ক্যাবল সংযোগ বিচ্ছিন্ন ছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "I tried to watch the movie last night but my cable was out.",
+    "bn": "বৈদ্যুতিক তারটি ছেঁড়া।",
+    "checkedAt": "2026-12-20",
+    "ex": "The electric cable is broken.",
     "status": "ai-translated",
     "w": "cable"
   },
@@ -140,9 +140,9 @@
     "w": "capitalism"
   },
   {
-    "bn": "প্রেমিকের হৃদয় জয় করা",
-    "checkedAt": "2026-12-07",
-    "ex": "the capture of a lover's heart",
+    "bn": "পুলিশ চোরটিকে ধরে ফেলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The police captured the thief.",
     "status": "ai-translated",
     "w": "capture"
   },
@@ -161,9 +161,9 @@
     "w": "career"
   },
   {
-    "bn": "ফুলের গালিচা",
-    "checkedAt": "2026-12-07",
-    "ex": "a carpet of flowers",
+    "bn": "মেঝেতে একটি লাল গালিচা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There is a red carpet on the floor.",
     "status": "ai-translated",
     "w": "carpet"
   },

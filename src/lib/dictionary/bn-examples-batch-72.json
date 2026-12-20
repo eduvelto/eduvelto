@@ -63,9 +63,9 @@
     "w": "supply"
   },
   {
-    "bn": "তাদের সব সমর্থক খেলা দেখতে এসেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "all their supporters came out for the game",
+    "bn": "তাদের সব সমর্থক খেলার জন্য বেরিয়ে এসেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "All their supporters came out for the game.",
     "status": "ai-translated",
     "w": "supporter"
   },
@@ -84,9 +84,9 @@
     "w": "surface"
   },
   {
-    "bn": "সার্জন অপারেশন করতে অস্বীকার করেছিলেন কারণ রোগীটি ছিলেন তার নিজের ছেলে।",
-    "checkedAt": "2026-12-12",
-    "ex": "The surgeon refused to operate because the patient was her son.",
+    "bn": "শল্যচিকিৎসক রোগীর অস্ত্রোপচার করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The surgeon operated on the patient.",
     "status": "ai-translated",
     "w": "surgeon"
   },
@@ -133,9 +133,9 @@
     "w": "swear"
   },
   {
-    "bn": "আমরা কি চুপচাপ সরে পড়তে পারি। তাতে কি আরও ভালো হতো না? আমার বলার মতো কিছু নেই। আর তুমি পরে আছো তোমার শরতের সোয়েটার।",
-    "checkedAt": "2026-12-12",
-    "ex": "We could slip away / Wouldn't that be better? / Me with nothing to say / And you in your autumn sweater",
+    "bn": "সে একটি উষ্ণ সোয়েটার পরেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She wore a warm sweater.",
     "status": "ai-translated",
     "w": "sweater"
   },

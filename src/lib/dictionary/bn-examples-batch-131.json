@@ -1,8 +1,8 @@
 [
   {
-    "bn": "অবসরপ্রাপ্ত কর্মীরা তাদের পেনশনের কারণে একটি বড় খরচ।",
-    "checkedAt": "2026-12-13",
-    "ex": "The retired workers are a major expense due to their pensions.",
+    "bn": "আমার দাদা অবসরপ্রাপ্ত।",
+    "checkedAt": "2026-12-20",
+    "ex": "My grandfather is retired.",
     "status": "ai-translated",
     "w": "retired"
   },
@@ -14,9 +14,9 @@
     "w": "revenge"
   },
   {
-    "bn": "যুক্তরাজ্যে দ্য এক্স ফ্যাক্টরের সপ্তম সিরিজে অনুমান করা হয় যে ফোন ভোট থেকে ৫৪ লাখ পাউন্ডের বেশি রাজস্ব এসেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "In the seventh series of The X Factor in the UK, it's estimated the phone votes brought in more than £5.4 million in revenue",
+    "bn": "কোম্পানিটি এই বছর বেশি আয় করেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The company earned more revenue this year.",
     "status": "ai-translated",
     "w": "revenue"
   },
@@ -28,9 +28,9 @@
     "w": "revision"
   },
   {
-    "bn": "ব্যবসা-বাণিজ্যের পুনরুজ্জীবন।",
-    "checkedAt": "2026-12-13",
-    "ex": "the revival of trade",
+    "bn": "বাণিজ্যের পুনরুজ্জীবন ঘটেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There has been a revival of trade.",
     "status": "ai-translated",
     "w": "revival"
   },
@@ -49,9 +49,9 @@
     "w": "ritual"
   },
   {
-    "bn": "আমাদের বাড়িতে একটি রোবট আছে যা ঘরের মেঝে পরিষ্কার করে।",
-    "checkedAt": "2026-12-13",
-    "ex": "We have a robot in the house that does the vacuuming",
+    "bn": "আমাদের বাড়িতে একটি রোবট আছে যা ভ্যাকুয়াম করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "We have a robot in the house that does the vacuuming.",
     "status": "ai-translated",
     "w": "robot"
   },
@@ -70,30 +70,30 @@
     "w": "romantic"
   },
   {
-    "bn": "রুটটি এত বেশি ব্যবহৃত হয়েছিল যে সেখানে খাঁজ তৈরি হয়ে গিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The route was used so much that it formed a rut.",
+    "bn": "বাসটি প্রতিদিন একই পথ অনুসরণ করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The bus follows the same route every day.",
     "status": "ai-translated",
     "w": "route"
   },
   {
-    "bn": "কনি ১২ বছর বয়সেই সম্পূর্ণ রোবটের মতো এবং আবেগহীন হয়ে পড়েছিল; তার পুরো জীবনটাই একটি বড় রুটিন হয়ে দাঁড়িয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Connie was completely robotic and emotionless by age 12; her entire life had become one big routine.",
+    "bn": "আমার সকালের রুটিন ছয়টায় শুরু হয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "My morning routine starts at six.",
     "status": "ai-translated",
     "w": "routine"
   },
   {
-    "bn": "আমি ভোরে নৌকা বাইতে গিয়েছিলাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "I went for an early-morning row.",
+    "bn": "চেয়ারগুলো একটি সারিতে সাজানো ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The chairs were arranged in a row.",
     "status": "ai-translated",
     "w": "row"
   },
   {
-    "bn": "জোনস রাবার প্লেটে পা রেখে হোম প্লেটের দিকে বল ছোঁড়ে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Jones toes the rubber and then fires to the plate.",
+    "bn": "টায়ার রাবার দিয়ে তৈরি।",
+    "checkedAt": "2026-12-20",
+    "ex": "Tyres are made of rubber.",
     "status": "ai-translated",
     "w": "rubber"
   },
@@ -126,16 +126,16 @@
     "w": "sailor"
   },
   {
-    "bn": "যুক্তির খাতিরে।",
-    "checkedAt": "2026-12-13",
-    "ex": "For the sake of argument",
+    "bn": "তর্কের খাতিরে ধরে নিই সে সঠিক।",
+    "checkedAt": "2026-12-20",
+    "ex": "For the sake of argument, let us suppose he is right.",
     "status": "ai-translated",
     "w": "sake"
   },
   {
-    "bn": "স্যান্ডউইচগুলোতে মাংস, পনির, সালাদ এবং একটি অনুষঙ্গ ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "sandwiches comprising a meat, a cheese, a salad, and a condiment",
+    "bn": "আমি দুপুরের খাবারে একটি সালাদ খেয়েছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I ate a salad for lunch.",
     "status": "ai-translated",
     "w": "salad"
   },

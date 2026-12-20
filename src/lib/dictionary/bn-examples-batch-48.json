@@ -84,9 +84,9 @@
     "w": "instantly"
   },
   {
-    "bn": "ফেলিক্স তার বদলে একজন সরীসৃপবিদ হয়ে উঠেছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "Felix became a herpetologist instead",
+    "bn": "সে বিদ্যালয়ে যায়নি; বরং বাড়িতে ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He did not go to school; he stayed home instead.",
     "status": "ai-translated",
     "w": "instead"
   },
@@ -119,9 +119,9 @@
     "w": "instrument"
   },
   {
-    "bn": "সমস্যাটি নিয়ে চিন্তা করার মতো পর্যাপ্ত সময় নেই।",
-    "checkedAt": "2026-12-08",
-    "ex": "Insufficient time is available to reflect on the problem",
+    "bn": "সমস্যাটি নিয়ে ভাবার জন্য পর্যাপ্ত সময় নেই।",
+    "checkedAt": "2026-12-20",
+    "ex": "Insufficient time is available to reflect on the problem.",
     "status": "ai-translated",
     "w": "insufficient"
   },
@@ -147,16 +147,16 @@
     "w": "intellectual"
   },
   {
-    "bn": "তাদের রাডার কভারেজ সম্পর্কে তথ্য সংগ্রহ করতে আমরা বিমান পাঠিয়েছিলাম।",
-    "checkedAt": "2026-12-08",
-    "ex": "we sent out planes to gather intelligence on their radar coverage",
+    "bn": "তার বুদ্ধি তাকে দ্রুত সমস্যাটি সমাধান করতে সাহায্য করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Her intelligence helped her solve the problem quickly.",
     "status": "ai-translated",
     "w": "intelligence"
   },
   {
-    "bn": "নতুন গাড়িটির জন্য প্রকৌশলীর একটি অত্যন্ত বুদ্ধিদীপ্ত ডিজাইনের প্রস্তাব ছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "The engineer had a very intelligent design proposal for the new car.",
+    "bn": "সে একজন বুদ্ধিমান শিক্ষার্থী।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is an intelligent student.",
     "status": "ai-translated",
     "w": "intelligent"
   },

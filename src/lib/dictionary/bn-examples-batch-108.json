@@ -21,16 +21,16 @@
     "w": "convinced"
   },
   {
-    "bn": "প্রশ্নটি করেছিলেন আর্নি নামের এক ব্যক্তি, যিনি সাউথ সাইডে থাকেন এবং বিশ্বাস করেন যে তিনি দেশের সেরা রিবস রাঁধুনি।",
-    "checkedAt": "2026-12-12",
-    "ex": "The question was asked by a guy named Ernie, who lives on the South Side and believes he is the greatest cooker of ribs in the land",
+    "bn": "ভাত কুকারে দাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Put the rice in the cooker.",
     "status": "ai-translated",
     "w": "cooker"
   },
   {
-    "bn": "রান্না একটি দুর্দান্ত শিল্প হতে পারে।",
-    "checkedAt": "2026-12-12",
-    "ex": "cooking can be a great art",
+    "bn": "রান্না একটি মহান শিল্প হতে পারে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Cooking can be a great art.",
     "status": "ai-translated",
     "w": "cooking"
   },
@@ -49,23 +49,23 @@
     "w": "cope"
   },
   {
-    "bn": "মা রান্নাঘরে তামার পাত্রে পানি গরম করে টিনের বাথটবে ঢেলে দিতেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "Mum would heat the water in a copper in the kitchen and transfer it to the tin bath",
+    "bn": "বৈদ্যুতিক তারে তামা ব্যবহৃত হয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Copper is used in electrical wires.",
     "status": "ai-translated",
     "w": "copper"
   },
   {
-    "bn": "কপিরাইট ট্রেডমার্ক থেকে একটি আলাদা আইনি ক্ষেত্র।",
-    "checkedAt": "2026-12-12",
-    "ex": "Copyright is a separate legal area from trademarks.",
+    "bn": "লেখক বইটির কপিরাইটের মালিক।",
+    "checkedAt": "2026-12-20",
+    "ex": "The author owns the copyright to the book.",
     "status": "ai-translated",
     "w": "copyright"
   },
   {
-    "bn": "সেভেন্থ স্ট্রিটেরটি একটি কর্পোরেট ফ্র্যাঞ্চাইজি।",
-    "checkedAt": "2026-12-12",
-    "ex": "The one on Seventh Street is a corporate franchise.",
+    "bn": "সে কর্পোরেট অফিসে কাজ করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She works in the corporate office.",
     "status": "ai-translated",
     "w": "corporate"
   },
@@ -119,9 +119,9 @@
     "w": "corruption"
   },
   {
-    "bn": "নৃত্যশিল্পী হাইল্যান্ড পোশাক পরেছিলেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "The dancer was wearing Highland costume.",
+    "bn": "নৃত্যশিল্পী একটি ঐতিহ্যবাহী পোশাক পরেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The dancer wore a traditional costume.",
     "status": "ai-translated",
     "w": "costume"
   },
@@ -140,9 +140,9 @@
     "w": "council"
   },
   {
-    "bn": "সে ছক্কায় ছয় ফেলল, তাই তার ঘুঁটিটি ছয় ঘর এগিয়ে দিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "He rolled a six on the dice, so moved his counter forward six spaces.",
+    "bn": "অনুগ্রহ করে কাউন্টারে অর্থ পরিশোধ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please pay at the counter.",
     "status": "ai-translated",
     "w": "counter"
   },
@@ -154,23 +154,23 @@
     "w": "countryside"
   },
   {
-    "bn": "সে আসতে পারবে না; গুরুতর হামলার অভিযোগে সে কাউন্টিতে আছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "He can't come; he's up in the county for agg assault.",
+    "bn": "সে একটি গ্রামীণ জেলায় থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She lives in a rural county.",
     "status": "ai-translated",
     "w": "county"
   },
   {
-    "bn": "সব স্তরের মানুষের প্রতি তার সৌজন্য, দয়া ও ভদ্রতার জন্য সে সবসময় পরিচিত ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "He was always known for his grace, kindness, and courtesy to people of every rank.",
+    "bn": "তিনি তার অতিথিদের প্রতি দারুণ সৌজন্য দেখিয়েছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He showed great courtesy to his guests.",
     "status": "ai-translated",
     "w": "courtesy"
   },
   {
-    "bn": "ওই এঁটেল মাটিতে ঘাস বসানোর আগে দুই ইঞ্চি পুরু উর্বর মাটির আস্তরণ দরকার।",
-    "checkedAt": "2026-12-12",
-    "ex": "Before laying sod on that clay, the ground needs two inches of coverage with topsoil.",
+    "bn": "চ্যানেলটি খেলাটির সরাসরি সম্প্রচার দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The channel gave live coverage of the match.",
     "status": "ai-translated",
     "w": "coverage"
   }

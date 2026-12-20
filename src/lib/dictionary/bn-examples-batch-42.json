@@ -7,9 +7,9 @@
     "w": "formation"
   },
   {
-    "bn": "একজন সাবেক রাষ্ট্রপতি; সাবেক পূর্ব জার্মানি",
-    "checkedAt": "2026-12-08",
-    "ex": "A former president;  the former East Germany",
+    "bn": "তিনি একজন সাবেক রাষ্ট্রপতি।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a former president.",
     "status": "ai-translated",
     "w": "former"
   },
@@ -21,9 +21,9 @@
     "w": "formula"
   },
   {
-    "bn": "বসন্তে গাছগুলো পাতা বের করে।",
-    "checkedAt": "2026-12-08",
-    "ex": "The plants in spring put forth leaves.",
+    "bn": "সে বাড়ি থেকে বেরিয়ে এল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He stepped forth from the house.",
     "status": "ai-translated",
     "w": "forth"
   },
@@ -161,9 +161,9 @@
     "w": "furniture"
   },
   {
-    "bn": "সে দক্ষতার সাথে অনুষ্ঠানটির দায়িত্ব নেয় এবং উপরন্তু, এটি পরিষ্কার করার জন্য সে পরে অনেক দেরি পর্যন্ত ছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "He skillfully took charge of the event, and furthermore, he stayed late after it to clean up.",
+    "bn": "বাড়িটি ছোট; তাছাড়া, এটি বিদ্যালয় থেকে দূরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The house is small; furthermore, it is far from the school.",
     "status": "ai-translated",
     "w": "furthermore"
   },

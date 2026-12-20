@@ -56,9 +56,9 @@
     "w": "factor"
   },
   {
-    "bn": "তিনি লক্ষ করতে ব্যর্থ হয়েছিলেন যে তাঁর সন্তান আর তার দোলনায় ছিল না",
-    "checkedAt": "2026-12-08",
-    "ex": "She failed to notice that her child was no longer in his crib",
+    "bn": "সে পরীক্ষায় অকৃতকার্য হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He failed the exam.",
     "status": "ai-translated",
     "w": "fail"
   },

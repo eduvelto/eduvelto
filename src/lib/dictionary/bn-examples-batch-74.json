@@ -77,9 +77,9 @@
     "w": "toll"
   },
   {
-    "bn": "তাঁর জোরালো বক্তব্য বাকি সন্ধ্যার জন্য একটি উৎসাহব্যঞ্জক আবহ তৈরি করেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "Her rousing speech gave an upbeat tone to the rest of the evening.",
+    "bn": "সে সদয় সুরে কথা বলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She spoke in a kind tone.",
     "status": "ai-translated",
     "w": "tone"
   },
@@ -119,9 +119,9 @@
     "w": "tourist"
   },
   {
-    "bn": "সে টুর্নামেন্টের প্রথম রাউন্ডেই বাদ পড়েছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "She went out in the first round of the tournament",
+    "bn": "সে প্রতিযোগিতার প্রথম রাউন্ডে বাদ পড়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She went out in the first round of the tournament.",
     "status": "ai-translated",
     "w": "tournament"
   },

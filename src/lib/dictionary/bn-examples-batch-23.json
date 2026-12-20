@@ -105,9 +105,9 @@
     "w": "boast"
   },
   {
-    "bn": "পুরো গ্রীষ্মকাল জুড়েই নাটকটির টিকিট বুকিং হয়ে গিয়েছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "the play had bookings throughout the summer",
+    "bn": "আমি অনলাইনে একটি হোটেল বুকিং করেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I made a hotel booking online.",
     "status": "ai-translated",
     "w": "booking"
   },
@@ -119,9 +119,9 @@
     "w": "boost"
   },
   {
-    "bn": "তিনবার বুট করতে হয়েছে, তবে শেষ পর্যন্ত আমি অ্যাপটি ইনস্টল করতে পেরেছি।",
-    "checkedAt": "2026-12-07",
-    "ex": "It took three boots, but I finally got the application installed.",
+    "bn": "সে শীতে ভারী বুট পরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He wears heavy boots in winter.",
     "status": "ai-translated",
     "w": "boot"
   },
@@ -140,9 +140,9 @@
     "w": "boundary"
   },
   {
-    "bn": "তিনি ঘরে প্রবেশ করে বিনীতভাবে মাথা নিচু করে অভিবাদন জানালেন।",
-    "checkedAt": "2026-12-07",
-    "ex": "He made a polite bow as he entered the room.",
+    "bn": "সে ধনুক দিয়ে একটি তির ছুড়ল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He shot an arrow with a bow.",
     "status": "ai-translated",
     "w": "bow"
   },
@@ -161,9 +161,9 @@
     "w": "brave"
   },
   {
-    "bn": "গর্ভকালীন সময়ে তানিয়ার স্তন উল্লেখযোগ্যভাবে বৃদ্ধি পেয়েছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "Tanya's breasts grew remarkably during pregnancy.",
+    "bn": "মা শিশুটিকে তার বুকে ধরে রেখেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The mother held the baby to her breast.",
     "status": "ai-translated",
     "w": "breast"
   },

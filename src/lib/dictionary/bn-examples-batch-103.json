@@ -28,9 +28,9 @@
     "w": "bent"
   },
   {
-    "bn": "তারা বিলটির উপর একটি জনশুনানি করেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "they held a public hearing on the bill",
+    "bn": "অনুগ্রহ করে বিদ্যুৎ বিল পরিশোধ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please pay the electricity bill.",
     "status": "ai-translated",
     "w": "bill"
   },
@@ -49,9 +49,9 @@
     "w": "biography"
   },
   {
-    "bn": "ভাইরাসের জীববিজ্ঞান।",
-    "checkedAt": "2026-12-12",
-    "ex": "the biology of viruses",
+    "bn": "জীববিজ্ঞান হলো জীবন্ত জিনিসের অধ্যয়ন।",
+    "checkedAt": "2026-12-20",
+    "ex": "Biology is the study of living things.",
     "status": "ai-translated",
     "w": "biology"
   },
@@ -70,9 +70,9 @@
     "w": "bit"
   },
   {
-    "bn": "উল্লাসপ্রিয় তরুণ যুবকেরা তাদের প্রেমের রোমাঞ্চকর অভিযানের বড়াই করত।",
-    "checkedAt": "2026-12-12",
-    "ex": "gay young blades bragged of their amorous adventures",
+    "bn": "ছুরিটির ফলা ধারালো।",
+    "checkedAt": "2026-12-20",
+    "ex": "The blade of the knife is sharp.",
     "status": "ai-translated",
     "w": "blade"
   },
@@ -98,16 +98,16 @@
     "w": "blessing"
   },
   {
-    "bn": "এই ব্লগটি মূলত আমার ব্যক্তিগত সাইটে পোস্ট করা হয়েছিল, কিন্তু বেশি মানুষের কাছে পৌঁছানোর জন্য ফোরামে আবার প্রকাশ করা হয়েছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "This blog was originally posted on my personal site but is reproduced on the forums for greater visibility.",
+    "bn": "সে শিক্ষা সম্পর্কে একটি ব্লগ লেখে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She writes a blog about education.",
     "status": "ai-translated",
     "w": "blog"
   },
   {
-    "bn": "আজ দুপুরে আমাদের বেশ ভালোই বাতাস বইছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "We're having a bit of a blow this afternoon.",
+    "bn": "বাতাস উত্তর দিক থেকে বয়ে যায়।",
+    "checkedAt": "2026-12-20",
+    "ex": "The wind blows from the north.",
     "status": "ai-translated",
     "w": "blow"
   },
@@ -154,9 +154,9 @@
     "w": "bottle"
   },
   {
-    "bn": "আইনটি পরিবর্তিত হলে, পেট অবশেষে তার দীর্ঘদিনের প্রেমিক জিমকে বিয়ে করতে পেরেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "When the law changed, Pet could finally marry his long-time boyfriend Jim",
+    "bn": "তার প্রেমিক বিশ্ববিদ্যালয়ে পড়ে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Her boyfriend studies at university.",
     "status": "ai-translated",
     "w": "boyfriend"
   },
@@ -168,9 +168,9 @@
     "w": "brand"
   },
   {
-    "bn": "এত চাপের পর তিনি মানসিকভাবে ভেঙে পড়েন এবং হাল ছেড়ে দেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "After so much stress, he suffered a breakdown and simply gave up.",
+    "bn": "গাড়িটি রাস্তায় বিকল হয়ে গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The car had a breakdown on the road.",
     "status": "ai-translated",
     "w": "breakdown"
   }

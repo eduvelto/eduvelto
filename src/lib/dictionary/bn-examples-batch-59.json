@@ -7,9 +7,9 @@
     "w": "pick"
   },
   {
-    "bn": "আমার কিছুক্ষণের জন্য বিশ্রাম নেওয়া দরকার।",
-    "checkedAt": "2026-12-11",
-    "ex": "I need to rest for a piece",
+    "bn": "সে এক টুকরো কেক খেয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She ate a piece of cake.",
     "status": "ai-translated",
     "w": "piece"
   },
@@ -21,23 +21,23 @@
     "w": "pile"
   },
   {
-    "bn": "কলেজে যাওয়ার সময় জেন জন্মনিয়ন্ত্রণ বড়ি খাওয়া শুরু করেছিল।",
-    "checkedAt": "2026-12-11",
-    "ex": "Jane went on the pill when she left for college.",
+    "bn": "প্রতিটি খাবারের পর একটি করে বড়ি খাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Take one pill after each meal.",
     "status": "ai-translated",
     "w": "pill"
   },
   {
-    "bn": "পুরো শহরে কর্মসূচিটি চালুর আগে আমরা আপনাদের প্রতিষ্ঠানে একটি পরীক্ষামূলক প্রকল্প চালাতে চাই।",
-    "checkedAt": "2026-12-11",
-    "ex": "We would like to run a pilot in your facility before rolling out the program citywide.",
+    "bn": "পাইলট বিমানটি নিরাপদে অবতরণ করিয়েছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The pilot landed the plane safely.",
     "status": "ai-translated",
     "w": "pilot"
   },
   {
-    "bn": "শত্রুর দিকে গ্রেনেড ছুড়ে মারার আগে পিনটি টেনে বের করো।",
-    "checkedAt": "2026-12-11",
-    "ex": "Pull the pin out of the grenade before throwing it at the enemy.",
+    "bn": "কাগজগুলো একটি পিন দিয়ে একসঙ্গে আটকাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Fasten the papers together with a pin.",
     "status": "ai-translated",
     "w": "pin"
   },
@@ -140,9 +140,9 @@
     "w": "politics"
   },
   {
-    "bn": "নতুন ম্যানেজার নির্বাচনের জন্য সীমিত সংখ্যক প্রার্থী রয়েছে।",
-    "checkedAt": "2026-12-11",
-    "ex": "There is a limited pool of candidates from which to choose the new manager.",
+    "bn": "শিশুরা পুকুরে সাঁতার কাটছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The children are swimming in the pool.",
     "status": "ai-translated",
     "w": "pool"
   },
@@ -154,9 +154,9 @@
     "w": "pop"
   },
   {
-    "bn": "রাজনীতিবিদরা সাধারণত তাঁদের জনপ্রিয়তার জন্য খুব একটা পরিচিত নন।",
-    "checkedAt": "2026-12-11",
-    "ex": "Politicians are rarely known for their popularity.",
+    "bn": "গায়কের জনপ্রিয়তা দ্রুত বাড়ছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The singer's popularity is growing fast.",
     "status": "ai-translated",
     "w": "popularity"
   },
@@ -168,9 +168,9 @@
     "w": "population"
   },
   {
-    "bn": "আমি পাণ্ডুলিপিটির একটি অংশ পড়েছি।",
-    "checkedAt": "2026-12-11",
-    "ex": "I read a portion of the manuscript",
+    "bn": "সে অল্প পরিমাণ ভাত খেয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She ate a small portion of rice.",
     "status": "ai-translated",
     "w": "portion"
   }

@@ -70,9 +70,9 @@
     "w": "critical"
   },
   {
-    "bn": "আমি হোটেলের ঘরের ছেঁড়া কার্পেটটির দিকে সমালোচকের দৃষ্টিতে তাকালাম।",
-    "checkedAt": "2026-12-08",
-    "ex": "I looked critically at the frayed carpet of the hotel room.",
+    "bn": "সে প্রতিবেদনটির দিকে সমালোচনামূলকভাবে তাকাল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She looked critically at the report.",
     "status": "ai-translated",
     "w": "critically"
   },
@@ -91,9 +91,9 @@
     "w": "cross"
   },
   {
-    "bn": "যেখানে শিশুরা খেলছিল, সেই সোফার নিচে খেলনার একটা স্তূপ ঠাসা ছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "There was a crowd of toys pushed beneath the couch where the children were playing.",
+    "bn": "মাঠে একটি বড় ভিড় জড়ো হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A large crowd gathered in the field.",
     "status": "ai-translated",
     "w": "crowd"
   },

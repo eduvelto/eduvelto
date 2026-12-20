@@ -7,16 +7,16 @@
     "w": "legislation"
   },
   {
-    "bn": "যদিও দেশের আইন তৈরিতে হাউস অব লর্ডস অত্যন্ত প্রভাবশালী, তবুও তারা আসলে কোনো আইন প্রণয়নকারী সংস্থা নয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "Although enormously influential in shaping the laws of the land, The House of Lords are not actually a legislative body.",
+    "bn": "সংসদ বাংলাদেশের আইন প্রণয়নকারী সংস্থা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Parliament is Bangladesh's legislative body.",
     "status": "ai-translated",
     "w": "legislative"
   },
   {
-    "bn": "রাজ্যের আইনসভা একটি নতুন শিক্ষা বিল পাস করেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The state legislature passed a new education bill",
+    "bn": "আইনসভা একটি নতুন শিক্ষা বিল পাস করেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The legislature passed a new education bill.",
     "status": "ai-translated",
     "w": "legislature"
   },
@@ -35,9 +35,9 @@
     "w": "lifelong"
   },
   {
-    "bn": "নব্যপ্রস্তর যুগের বিপ্লব (প্রায় ৮০০০-৩০০০ খ্রিস্টপূর্বাব্দ) মানুষের যাযাবর জীবনযাত্রা থেকে কৃষিনির্ভর জীবনযাত্রায় স্থানান্তরের মাধ্যমে চিহ্নিত হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The Neolithic Revolution (about 8000-3000 B.C.E.) was characterized by people moving from nomadic lifestyles to agricultural lifestyles",
+    "bn": "নিয়মিত ব্যায়াম একটি স্বাস্থ্যকর জীবনধারার অংশ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Regular exercise is part of a healthy lifestyle.",
     "status": "ai-translated",
     "w": "lifestyle"
   },
@@ -56,9 +56,9 @@
     "w": "lighting"
   },
   {
-    "bn": "ধনুকের ওপরের অংশটি।",
-    "checkedAt": "2026-12-13",
-    "ex": "the upper limb of the bow",
+    "bn": "দুর্ঘটনায় সে একটি অঙ্গে আঘাত পেয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He injured a limb in the accident.",
     "status": "ai-translated",
     "w": "limb"
   },
@@ -84,30 +84,30 @@
     "w": "litre"
   },
   {
-    "bn": "লাইব্রেরি থেকে নেওয়া সব ধার, বই হোক বা অডিও সামগ্রী, দুই সপ্তাহের মধ্যে ফেরত দিতে হবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "All loans from the library, whether books or audio material, must be returned within two weeks.",
+    "bn": "গাড়ি কিনতে সে একটি ব্যাংক ঋণ নিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He took a bank loan to buy a car.",
     "status": "ai-translated",
     "w": "loan"
   },
   {
-    "bn": "আমাদের দৃষ্টিশক্তি দিয়ে আমরা বস্তুর অবস্থান নির্ণয় করতে পারি।",
-    "checkedAt": "2026-12-13",
-    "ex": "Our sense of sight enables us to locate objects in space",
+    "bn": "পুলিশ নিখোঁজ শিশুটির সন্ধান পেয়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The police located the missing child.",
     "status": "ai-translated",
     "w": "locate"
   },
   {
-    "bn": "এই ত্রৈমাসিকে আমরা কতটি নতুন লোগো চূড়ান্ত করেছি?",
-    "checkedAt": "2026-12-13",
-    "ex": "How many new logos did we close this quarter?",
+    "bn": "দোকানের সাইনবোর্ডে কোম্পানির লোগো আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The company logo is on the shop sign.",
     "status": "ai-translated",
     "w": "logo"
   },
   {
-    "bn": "সাইকেলচালকটিকে একটি লরি চাপা দিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The cyclist was run down by a lorry",
+    "bn": "সাইকেল আরোহীকে একটি লরি চাপা দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The cyclist was run down by a lorry.",
     "status": "ai-translated",
     "w": "lorry"
   },
@@ -119,23 +119,23 @@
     "w": "lost"
   },
   {
-    "bn": "নির্বাচনটি তাদের কাছে কেবল ভাগ্যের খেলা ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the election was just a lottery to them",
+    "bn": "সে লটারিতে একটি পুরস্কার জিতেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He won a prize in the lottery.",
     "status": "ai-translated",
     "w": "lottery"
   },
   {
-    "bn": "আগেকার মতো দীর্ঘ সময় ধরে র‍্যালি খেলার মতো ফুসফুসের ক্ষমতা তার নেই।",
-    "checkedAt": "2026-12-13",
-    "ex": "He hasn't the lungs to play long rallies like he use to.",
+    "bn": "ধূমপান ফুসফুসের ক্ষতি করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Smoking damages the lungs.",
     "status": "ai-translated",
     "w": "lung"
   },
   {
-    "bn": "আতশবাজিগুলো সেই সুন্দর গ্রীষ্মের রাতে এক জাদুকরী পরিবেশ তৈরি করেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The fireworks created a magical atmosphere in that beautiful summer night.",
+    "bn": "সেই সুন্দর গ্রীষ্মের রাতে আতশবাজি একটি জাদুকরী পরিবেশ তৈরি করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The fireworks created a magical atmosphere on that beautiful summer night.",
     "status": "ai-translated",
     "w": "magical"
   },

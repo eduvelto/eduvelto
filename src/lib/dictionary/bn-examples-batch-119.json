@@ -35,9 +35,9 @@
     "w": "integration"
   },
   {
-    "bn": "সহকর্মীদের সঙ্গে তার আরও মেলামেশা করা উচিত।",
-    "checkedAt": "2026-12-13",
-    "ex": "He should interact more with his colleagues",
+    "bn": "তার সহকর্মীদের সঙ্গে আরও যোগাযোগ করা উচিত।",
+    "checkedAt": "2026-12-20",
+    "ex": "He should interact more with his colleagues.",
     "status": "ai-translated",
     "w": "interact"
   },
@@ -63,9 +63,9 @@
     "w": "introduction"
   },
   {
-    "bn": "জেলা আইনজীবীর কার্যালয় সম্ভাব্য অনিয়মের প্রতিবেদনগুলো তদন্ত করেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The district attorney's office investigated reports of possible irregularities",
+    "bn": "পুলিশ দুর্ঘটনাটি তদন্ত করেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The police investigated the accident.",
     "status": "ai-translated",
     "w": "investigate"
   },
@@ -91,9 +91,9 @@
     "w": "investor"
   },
   {
-    "bn": "আমি অদৃশ্য হয়ে গেলাম যাতে আমার সাবেক প্রেমিকা আমাকে তাৎক্ষণিক বার্তা পাঠাতে না পারে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I went invisible so that my ex-girlfriend wouldn't send me instant messages.",
+    "bn": "গ্যাসটি অদৃশ্য, কিন্তু এর তীব্র গন্ধ আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The gas is invisible, but it has a strong smell.",
     "status": "ai-translated",
     "w": "invisible"
   },
@@ -105,9 +105,9 @@
     "w": "involve"
   },
   {
-    "bn": "আমি এতে জড়াতে চাই না।",
-    "checkedAt": "2026-12-13",
-    "ex": "I don't want to get involved",
+    "bn": "আমি তর্কে জড়াতে চাই না।",
+    "checkedAt": "2026-12-20",
+    "ex": "I do not want to get involved in the argument.",
     "status": "ai-translated",
     "w": "involved"
   },
@@ -147,9 +147,9 @@
     "w": "jeans"
   },
   {
-    "bn": "এই রডটি প্ল্যাটফর্মের সাথে সংযোগস্থলে স্বাধীনভাবে দুলতে পারে।",
-    "checkedAt": "2026-12-13",
-    "ex": "This rod is free to swing at the joint with the platform.",
+    "bn": "হাঁটু পায়ের একটি সন্ধি।",
+    "checkedAt": "2026-12-20",
+    "ex": "The knee is a joint in the leg.",
     "status": "ai-translated",
     "w": "joint"
   },

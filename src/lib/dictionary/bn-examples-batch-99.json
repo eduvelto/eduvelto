@@ -1,15 +1,15 @@
 [
   {
-    "bn": "নার্সটি বৃদ্ধ মহিলাটির সঙ্গে সব জায়গায় যেতেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "The nurse accompanied the old lady everywhere",
+    "bn": "নার্সটি বৃদ্ধা মহিলার সঙ্গে সর্বত্র গিয়েছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The nurse accompanied the old lady everywhere.",
     "status": "ai-translated",
     "w": "accompany"
   },
   {
-    "bn": "ম্যানেজার দলের দায়িত্ব নিজের কাঁধে নেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "The manager takes accountability for the team.",
+    "bn": "জবাবদিহি মানে নেতাদের তাদের সিদ্ধান্ত ব্যাখ্যা করতে হয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Accountability means leaders must explain their decisions.",
     "status": "ai-translated",
     "w": "accountability"
   },
@@ -21,16 +21,16 @@
     "w": "accusation"
   },
   {
-    "bn": "আমার নতুন বাড়িটি আমার খুব পছন্দ—সেখানে প্রচুর জায়গা আছে!",
-    "checkedAt": "2026-12-12",
-    "ex": "I like my new house - there’s acres of space!",
+    "bn": "কৃষকটির পাঁচ একর জমি আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The farmer owns five acres of land.",
     "status": "ai-translated",
     "w": "acre"
   },
   {
-    "bn": "পিট এলাকাটি কর্মচাঞ্চল্যে মুখরিত ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "Pit row was abuzz with activity.",
+    "bn": "শারীরিক কার্যকলাপ শরীর সুস্থ রাখে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Physical activity keeps the body healthy.",
     "status": "ai-translated",
     "w": "activity"
   },
@@ -42,9 +42,9 @@
     "w": "actress"
   },
   {
-    "bn": "রোমান আইন অনুযায়ী, আসক্তিই ছিল দাসপ্রথার যৌক্তিকতা।",
-    "checkedAt": "2026-12-12",
-    "ex": "under Roman law, addiction was the justification for slavery",
+    "bn": "ধূমপান আসক্তির দিকে নিয়ে যেতে পারে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Smoking can lead to addiction.",
     "status": "ai-translated",
     "w": "addiction"
   },
@@ -56,16 +56,16 @@
     "w": "additional"
   },
   {
-    "bn": "তার যথেষ্ট প্রশিক্ষণ ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "she had adequate training",
+    "bn": "কাজটি শেষ করার জন্য তার যথেষ্ট সময় ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She had adequate time to finish the work.",
     "status": "ai-translated",
     "w": "adequate"
   },
   {
-    "bn": "তোমাকে নিয়মগুলো মেনে চলতে হবে।",
-    "checkedAt": "2026-12-12",
-    "ex": "You must adhere to the rules",
+    "bn": "তোমাকে বিদ্যালয়ের নিয়ম মেনে চলতে হবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "You must adhere to the school rules.",
     "status": "ai-translated",
     "w": "adhere"
   },

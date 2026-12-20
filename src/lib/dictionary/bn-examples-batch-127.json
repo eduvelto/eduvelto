@@ -1,29 +1,29 @@
 [
   {
-    "bn": "এই বিষয়ে কেবল আসল রাজনীতিকরাই আগ্রহী।",
-    "checkedAt": "2026-12-13",
-    "ex": "Only real politicians are interested in this issue.",
+    "bn": "রাজনীতিবিদ গ্রামে ভোটারদের সঙ্গে কথা বলেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The politician spoke to voters in the village.",
     "status": "ai-translated",
     "w": "politician"
   },
   {
-    "bn": "গাড়ি, শিল্পকারখানা ইত্যাদি থাকার কারণে গ্রামের তুলনায় শহরে দূষণের মাত্রা প্রায় সবসময়ই বেশি থাকে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Pollution levels are almost always higher in cities rather than the countryside, what with the cars, industry and so on",
+    "bn": "বড় শহরগুলোতে বায়ুদূষণ একটি গুরুতর সমস্যা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Air pollution is a serious problem in big cities.",
     "status": "ai-translated",
     "w": "pollution"
   },
   {
-    "bn": "লেখক তার সর্বশেষ বইটিতে নিউইয়র্কের শহুরে জীবনের একটি চমৎকার চিত্র তুলে ধরেছেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "The author painted a good portrait of urban life in New York in his latest book.",
+    "bn": "হলে প্রতিষ্ঠাতার একটি প্রতিকৃতি ঝুলছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "A portrait of the founder hangs in the hall.",
     "status": "ai-translated",
     "w": "portrait"
   },
   {
-    "bn": "শুধু ওই কাজটি করার সুযোগ পাওয়ার জন্য আমি আমার পার্থিব সব সম্পত্তি আনন্দের সাথেই দিয়ে দিতাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "I would gladly give all of my worldly possessions just to be able to do that.",
+    "bn": "এই বইটি আমার সবচেয়ে মূল্যবান সম্পদ।",
+    "checkedAt": "2026-12-20",
+    "ex": "This book is my most valuable possession.",
     "status": "ai-translated",
     "w": "possession"
   },
@@ -35,9 +35,9 @@
     "w": "poster"
   },
   {
-    "bn": "গ্রেপ্তার হওয়ার পর তার ভবিষ্যৎ সম্পূর্ণ নষ্ট হয়ে গেল।",
-    "checkedAt": "2026-12-13",
-    "ex": "After his arrest, his prospects went to pot.",
+    "bn": "সে একটি বড় পাত্রে ভাত রান্না করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She cooked rice in a large pot.",
     "status": "ai-translated",
     "w": "pot"
   },
@@ -56,9 +56,9 @@
     "w": "pour"
   },
   {
-    "bn": "দারিদ্র্যের সাথে প্রায়ই রোগব্যাধি লেগেই থাকে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Disease often goes with poverty",
+    "bn": "রোগ প্রায়ই দারিদ্র্যের সঙ্গে আসে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Disease often goes with poverty.",
     "status": "ai-translated",
     "w": "poverty"
   },
@@ -77,9 +77,9 @@
     "w": "practitioner"
   },
   {
-    "bn": "নিজের কাজের প্রশংসা পেলে সে সবসময় খুশি হতো।",
-    "checkedAt": "2026-12-13",
-    "ex": "he always appreciated praise for his work",
+    "bn": "তার কাজের প্রশংসা সে সবসময় পছন্দ করত।",
+    "checkedAt": "2026-12-20",
+    "ex": "He always appreciated praise for his work.",
     "status": "ai-translated",
     "w": "praise"
   },
@@ -91,9 +91,9 @@
     "w": "precision"
   },
   {
-    "bn": "সতেজ স্বাদের ওয়াইনের প্রতি তার বিশেষ ঝোঁক রয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "He has a preference for crisp wines.",
+    "bn": "কফির চেয়ে চায়ের প্রতি তার পছন্দ বেশি।",
+    "checkedAt": "2026-12-20",
+    "ex": "She has a preference for tea over coffee.",
     "status": "ai-translated",
     "w": "preference"
   },
@@ -112,16 +112,16 @@
     "w": "prescribe"
   },
   {
-    "bn": "ভ্রূণের অস্বাভাবিক অবস্থানের কারণে অনেক সময় সিজারিয়ান অস্ত্রোপচার করতে হয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "Cesarean sections are sometimes the result of abnormal presentations",
+    "bn": "সে তার বিদ্যালয় সম্পর্কে একটি উপস্থাপনা দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She gave a presentation about her school.",
     "status": "ai-translated",
     "w": "presentation"
   },
   {
-    "bn": "প্রকৃতির নিয়মে প্রতিটি অনুভূতিহীন জিনিসও নিজেকে রক্ষা করতে চায়, ধ্বংস এড়িয়ে চলে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Every seneseless thing by nature's light'Doth preservation seek, destruction shun",
+    "bn": "পুরনো ভবন সংরক্ষণ গুরুত্বপূর্ণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Preservation of old buildings is important.",
     "status": "ai-translated",
     "w": "preservation"
   },
@@ -140,37 +140,37 @@
     "w": "prevention"
   },
   {
-    "bn": "তিনি মানুষের মধ্যে রাজপুত্রের মতো।",
-    "checkedAt": "2026-12-13",
-    "ex": "He is a prince among men.",
+    "bn": "রাজকুমার রাজার সঙ্গে বিদ্যালয় পরিদর্শন করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The prince visited the school with the king.",
     "status": "ai-translated",
     "w": "prince"
   },
   {
-    "bn": "প্রিন্সেস গ্রেস ছিলেন মোনাকোর প্রিন্সেস।",
-    "checkedAt": "2026-12-13",
-    "ex": "Princess Grace was the Princess of Monaco.",
+    "bn": "রাজকুমারী ভিড়ের দিকে হাত নাড়লেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The princess waved to the crowd.",
     "status": "ai-translated",
     "w": "princess"
   },
   {
-    "bn": "যুক্তি দেখানোর জন্য আমাদের কিছু নীতির প্রয়োজন।",
-    "checkedAt": "2026-12-13",
-    "ex": "We need some sort of principles to reason from.",
+    "bn": "সততা জীবনের একটি গুরুত্বপূর্ণ নীতি।",
+    "checkedAt": "2026-12-20",
+    "ex": "Honesty is an important principle in life.",
     "status": "ai-translated",
     "w": "principle"
   },
   {
-    "bn": "আমি এটি ছাপা আকারে দেখতে চাই।",
-    "checkedAt": "2026-12-13",
-    "ex": "I want to see it in print",
+    "bn": "আমি এটি ছাপার অক্ষরে দেখতে চাই।",
+    "checkedAt": "2026-12-20",
+    "ex": "I want to see it in print.",
     "status": "ai-translated",
     "w": "print"
   },
   {
-    "bn": "এই চাবিগুলো অন্য চাবিগুলোর সঙ্গে ব্যবহার করে অপারেটর দূরবর্তী স্টেশনের গ্রহণকারী প্রিন্টারের ওপর পূর্ণ নিয়ন্ত্রণ রাখতে পারে।",
-    "checkedAt": "2026-12-13",
-    "ex": "By the use of these keys in conjunction with the other keys, the operator has perfect control over the receiving printer at the distant station",
+    "bn": "প্রিন্টারে কাগজ নেই।",
+    "checkedAt": "2026-12-20",
+    "ex": "The printer is out of paper.",
     "status": "ai-translated",
     "w": "printer"
   }

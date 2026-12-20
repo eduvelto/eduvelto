@@ -28,30 +28,30 @@
     "w": "timing"
   },
   {
-    "bn": "জালিয়াতি বা মিথ্যার জাল।",
-    "checkedAt": "2026-12-13",
-    "ex": "a tissue of forgeries, or of lies",
+    "bn": "পেশি কলা শরীরকে নড়তে সাহায্য করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Muscle tissue helps the body move.",
     "status": "ai-translated",
     "w": "tissue"
   },
   {
-    "bn": "আমার কখনোই সিনেমার নাম মনে থাকে না।",
-    "checkedAt": "2026-12-13",
-    "ex": "I can never remember movie titles",
+    "bn": "আমি এই চলচ্চিত্রের নাম কখনো মনে রাখতে পারি না।",
+    "checkedAt": "2026-12-20",
+    "ex": "I can never remember the title of this movie.",
     "status": "ai-translated",
     "w": "title"
   },
   {
-    "bn": "কানেকটিকাট উপত্যকার তামাক সিগার মোড়ানোর জন্য ব্যবহার করা হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Tobaccos from the Connecticut Valley were used for wrapping cigars.",
+    "bn": "তামাক ধূমপান স্বাস্থ্যের ক্ষতি করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Smoking tobacco harms health.",
     "status": "ai-translated",
     "w": "tobacco"
   },
   {
-    "bn": "আমার টয়লেটটি উপচে উঠেছে। এখন পুরো বাথরুম প্লাবিত।",
-    "checkedAt": "2026-12-13",
-    "ex": "My toilet backed up. Now the bathroom's flooded.",
+    "bn": "শৌচাগারটি ওপরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The toilet is upstairs.",
     "status": "ai-translated",
     "w": "toilet"
   },
@@ -63,23 +63,23 @@
     "w": "tolerate"
   },
   {
-    "bn": "আমার করার মতো প্রচুর কাজ আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I've got tons of work to do.",
+    "bn": "ট্রাকটির ওজন দুই টন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The truck weighs two tons.",
     "status": "ai-translated",
     "w": "ton"
   },
   {
-    "bn": "দয়া করে আমাকে ওই যন্ত্রটা দেবেন কি? ইঞ্জিন নিয়ে ঘাঁটাঘাঁটি শুরু করার মতো সঠিক যন্ত্র আমার কাছে নেই।",
-    "checkedAt": "2026-12-13",
-    "ex": "Hand me that tool, would you?   I don't have the right tools to start fiddling around with the engine.",
+    "bn": "ওই যন্ত্রটি আমাকে দেবে কি?",
+    "checkedAt": "2026-12-20",
+    "ex": "Hand me that tool, would you?",
     "status": "ai-translated",
     "w": "tool"
   },
   {
-    "bn": "পিচ্ছিল মেঝেটি মোছার জন্য তার একটি তোয়ালে দরকার ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "He needed a towel for wiping the slippery floor",
+    "bn": "তোয়ালে দিয়ে তোমার হাত শুকাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Dry your hands with a towel.",
     "status": "ai-translated",
     "w": "towel"
   },
@@ -126,37 +126,37 @@
     "w": "trait"
   },
   {
-    "bn": "সে জিজ্ঞাসাবাদটির একটি লিখিত রূপ পড়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "he read a transcript of the interrogation",
+    "bn": "তিনি জিজ্ঞাসাবাদের একটি অনুলিপি পড়েছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He read a transcript of the interrogation.",
     "status": "ai-translated",
     "w": "transcript"
   },
   {
-    "bn": "২০১৩ সালের ১৯ জুন প্রায় ১৭:১৫ মিনিটে বিউফোর্ট রোড, বার্কেনহেড-এ একটি সাদা ট্রানজিট গাড়ি ওভারটেক করে বামে মোড় নেয় এবং প্রায় আমার সামনের চাকাটিতে ধাক্কা দিচ্ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Beufort road, Birkenhead, about 17.15 June 19 2013, white transit overtakes and swerves left into junction almost taking my front wheel.",
+    "bn": "গণপরিবহন গাড়ি চালানোর চেয়ে সস্তা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Public transit is cheaper than driving.",
     "status": "ai-translated",
     "w": "transit"
   },
   {
-    "bn": "এটি ছিল জেমিয়ার ছাড়া আমার প্রথম বড়দিন এবং তার রূপান্তরের এক বছর পূর্তি।",
-    "checkedAt": "2026-12-13",
-    "ex": "This was my first Christmas without Gemmia and the one-year anniversary of her transition",
+    "bn": "নতুন ব্যবস্থায় রূপান্তর এক মাস সময় নিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The transition to the new system took a month.",
     "status": "ai-translated",
     "w": "transition"
   },
   {
-    "bn": "একটি ছবি হলো দ্বিমাত্রিক তলে কোনো দৃশ্যের রূপান্তর বা অনুবাদ।",
-    "checkedAt": "2026-12-13",
-    "ex": "a photograph is a translation of a scene onto a two-dimensional surface",
+    "bn": "কবিতাটির এই অনুবাদ খুব স্পষ্ট।",
+    "checkedAt": "2026-12-20",
+    "ex": "This translation of the poem is very clear.",
     "status": "ai-translated",
     "w": "translation"
   },
   {
-    "bn": "রোগটির সংক্রমণ।",
-    "checkedAt": "2026-12-13",
-    "ex": "the transmission of the disease",
+    "bn": "রোগটির সংক্রমণ দ্রুত ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The transmission of the disease was rapid.",
     "status": "ai-translated",
     "w": "transmission"
   },

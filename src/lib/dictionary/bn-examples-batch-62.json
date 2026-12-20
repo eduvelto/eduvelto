@@ -1,8 +1,8 @@
 [
   {
-    "bn": "সঠিকভাবে বলতে গেলে, সমস্ত প্রকৃত কাজই ধর্ম।",
-    "checkedAt": "2026-12-11",
-    "ex": "Properly speaking, all true work is religion.",
+    "bn": "অনুগ্রহ করে দরজাটি ঠিকমতো বন্ধ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please close the door properly.",
     "status": "ai-translated",
     "w": "properly"
   },
@@ -14,16 +14,16 @@
     "w": "property"
   },
   {
-    "bn": "একটি বিশাল আকৃতির ভবন।",
-    "checkedAt": "2026-12-11",
-    "ex": "a building of vast proportions",
+    "bn": "শিক্ষার্থীদের একটি বড় অংশ পরীক্ষায় উত্তীর্ণ হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A large proportion of students passed the exam.",
     "status": "ai-translated",
     "w": "proportion"
   },
   {
-    "bn": "তারা তার প্রস্তাব শুনল।",
-    "checkedAt": "2026-12-11",
-    "ex": "they listened to her proposal",
+    "bn": "তার প্রস্তাব কমিটি গ্রহণ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "His proposal was accepted by the committee.",
     "status": "ai-translated",
     "w": "proposal"
   },
@@ -49,9 +49,9 @@
     "w": "prospect"
   },
   {
-    "bn": "সম্ভাব্য শিক্ষার্থীরা হলেন তারাই, যারা ইতিমধ্যে বিশ্ববিদ্যালয়ে আবেদন করেছেন কিন্তু এখনও ভর্তি হননি।",
-    "checkedAt": "2026-12-11",
-    "ex": "Prospective students are those who have already applied to the university, but have yet to be admitted.",
+    "bn": "সম্ভাব্য শিক্ষার্থীরা শনিবারে ক্যাম্পাস পরিদর্শন করতে পারে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Prospective students can visit the campus on Saturday.",
     "status": "ai-translated",
     "w": "prospective"
   },
@@ -70,9 +70,9 @@
     "w": "protective"
   },
   {
-    "bn": "আমি সিভুর স্কুলের কাজের জন্য গর্বিত।",
-    "checkedAt": "2026-12-11",
-    "ex": "I am proud of Sivu’s schoolwork.",
+    "bn": "আমি আমার শিক্ষার্থীদের নিয়ে গর্বিত।",
+    "checkedAt": "2026-12-20",
+    "ex": "I am proud of my students.",
     "status": "ai-translated",
     "w": "proud"
   },

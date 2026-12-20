@@ -35,9 +35,9 @@
     "w": "assert"
   },
   {
-    "bn": "তোমার জোরালো দাবি আছে!",
-    "checkedAt": "2026-12-07",
-    "ex": "You're a man of strong assertions!",
+    "bn": "তার দাবির পক্ষে কোনো প্রমাণ ছিল না।",
+    "checkedAt": "2026-12-20",
+    "ex": "His assertion was not supported by evidence.",
     "status": "ai-translated",
     "w": "assertion"
   },
@@ -84,9 +84,9 @@
     "w": "athlete"
   },
   {
-    "bn": "সে নিয়মিত ক্লাসে উপস্থিত হয়।",
-    "checkedAt": "2026-12-07",
-    "ex": "She attends class regularly",
+    "bn": "সে নিয়মিত ক্লাসে উপস্থিত থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She attends class regularly.",
     "status": "ai-translated",
     "w": "attend"
   },
@@ -98,9 +98,9 @@
     "w": "attitude"
   },
   {
-    "bn": "পৃথিবীর অভিকর্ষের আকর্ষণের কারণেই চাঁদ তার কক্ষপথে ধরে থাকে।",
-    "checkedAt": "2026-12-07",
-    "ex": "The Moon is held in its orbit by the attraction of the Earth's gravity.",
+    "bn": "কক্সবাজার একটি জনপ্রিয় পর্যটন আকর্ষণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Cox's Bazar is a popular tourist attraction.",
     "status": "ai-translated",
     "w": "attraction"
   },
@@ -161,16 +161,16 @@
     "w": "await"
   },
   {
-    "bn": "আমি ধীরে ধীরে ঘুম থেকে সম্পূর্ণ সজাগ অবস্থায় এলাম।",
-    "checkedAt": "2026-12-07",
-    "ex": "I gradually passed from sleep to full awareness.",
+    "bn": "ডেঙ্গু প্রতিরোধ সম্পর্কে আমাদের সচেতনতা দরকার।",
+    "checkedAt": "2026-12-20",
+    "ex": "We need awareness about dengue prevention.",
     "status": "ai-translated",
     "w": "awareness"
   },
   {
-    "bn": "গোলরক্ষক আহত হলে, আমাদের বিকল্প একজন আছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "If the goalkeeper is injured, we have a backup.",
+    "bn": "তোমার ফাইলগুলোর একটি ব্যাকআপ কপি রেখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Keep a backup copy of your files.",
     "status": "ai-translated",
     "w": "backup"
   }

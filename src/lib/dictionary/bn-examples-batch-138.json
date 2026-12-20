@@ -1,8 +1,8 @@
 [
   {
-    "bn": "জলদস্যুরা ওয়েস্ট ইন্ডিজের একটি ছোট দ্বীপে তাদের ধনসম্পদ লুকিয়ে রেখেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the pirates hid their treasure on a small island in the West Indies",
+    "bn": "জলদস্যুরা একটি ছোট দ্বীপে তাদের ধন লুকিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The pirates hid their treasure on a small island.",
     "status": "ai-translated",
     "w": "treasure"
   },
@@ -14,16 +14,16 @@
     "w": "trial"
   },
   {
-    "bn": "শর্টহর্ন গবাদিপশুর ডাচেস গোষ্ঠী।",
-    "checkedAt": "2026-12-13",
-    "ex": "the Duchess tribe of shorthorns",
+    "bn": "উপজাতিটি নদীর কাছে থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The tribe lives near the river.",
     "status": "ai-translated",
     "w": "tribe"
   },
   {
-    "bn": "একদল শিশু।",
-    "checkedAt": "2026-12-13",
-    "ex": "a troop of children",
+    "bn": "একদল শিশু হলে ঢুকেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A troop of children walked into the hall.",
     "status": "ai-translated",
     "w": "troop"
   },
@@ -49,23 +49,23 @@
     "w": "trousers"
   },
   {
-    "bn": "টিউশন এবং থাকা-খাওয়ার খরচ ২৫,০০০ ডলারের বেশি ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "tuition and room and board were more than $25,000",
+    "bn": "কলেজে শিক্ষার খরচ বেশি।",
+    "checkedAt": "2026-12-20",
+    "ex": "Tuition at the college is expensive.",
     "status": "ai-translated",
     "w": "tuition"
   },
   {
-    "bn": "সুড়ঙ্গটি ওই মোড়ের যানজট কমিয়ে দিয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "the tunnel reduced congestion at that intersection",
+    "bn": "সুড়ঙ্গটি ওই মোড়ে যানজট কমিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The tunnel reduced congestion at that intersection.",
     "status": "ai-translated",
     "w": "tunnel"
   },
   {
     "bn": "কেটি জেসিকার যমজ।",
-    "checkedAt": "2026-12-13",
-    "ex": "Katie is Jessica's twin",
+    "checkedAt": "2026-12-20",
+    "ex": "Katie is Jessica's twin.",
     "status": "ai-translated",
     "w": "twin"
   },
@@ -84,16 +84,16 @@
     "w": "undergo"
   },
   {
-    "bn": "এই ইউনিয়নকে ঈশ্বর আশীর্বাদ করুন।",
-    "checkedAt": "2026-12-13",
-    "ex": "God bless this union",
+    "bn": "শ্রমিকরা একটি ইউনিয়নে যোগ দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The workers joined a union.",
     "status": "ai-translated",
     "w": "union"
   },
   {
-    "bn": "একটি ঐক্যবদ্ধ মোর্চা উপস্থাপন করেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "presented a united front",
+    "bn": "তারা একটি ঐক্যবদ্ধ অবস্থান উপস্থাপন করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "They presented a united front.",
     "status": "ai-translated",
     "w": "united"
   },
@@ -112,9 +112,9 @@
     "w": "university"
   },
   {
-    "bn": "আমি সবেমাত্র বেকারত্বের পরিসংখ্যানের আপডেটটি শুনেছি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I just heard the update on the unemployment figures",
+    "bn": "বেকারত্বের পরিসংখ্যানের হালনাগাদ আমি এইমাত্র শুনেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I just heard the update on the unemployment figures.",
     "status": "ai-translated",
     "w": "update"
   },
@@ -140,16 +140,16 @@
     "w": "van"
   },
   {
-    "bn": "রাজনীতি নিয়ে এই আলোচনার জন্য মেটালওয়ার্কিং ফোরাম উপযুক্ত স্থান নয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "The metalworking forum is not the venue for this discussion about politics",
+    "bn": "বিয়ের স্থানটি নদীর কাছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The wedding venue is near the river.",
     "status": "ai-translated",
     "w": "venue"
   },
   {
-    "bn": "সে সন্দেহভাজনের একটি ভালো মৌখিক বর্ণনা দিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "He gave a good verbal description of the suspect",
+    "bn": "তিনি সন্দেহভাজনের একটি মৌখিক বর্ণনা দিয়েছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He gave a verbal description of the suspect.",
     "status": "ai-translated",
     "w": "verbal"
   },
@@ -161,16 +161,16 @@
     "w": "verdict"
   },
   {
-    "bn": "মানুষের শরীরে রক্ত ও লসিকা নালী এবং উদ্ভিদের মধ্যে জাইলেম ও ফ্লোয়েম নালী পাওয়া যায়।",
-    "checkedAt": "2026-12-13",
-    "ex": "Blood and lymph vessels are found in humans; xylem and phloem vessels are found in plants.",
+    "bn": "জাহাজটি উপসাগর পেরিয়ে গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The vessel sailed across the bay.",
     "status": "ai-translated",
     "w": "vessel"
   },
   {
-    "bn": "অভিজ্ঞ সৈনিকেরা নতুন নিয়োগপ্রাপ্তদের দেখে হাসল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the veterans laughed at the new recruits",
+    "bn": "অভিজ্ঞ সৈন্যরা নতুন নিয়োগপ্রাপ্তদের দেখে হেসেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The veterans laughed at the new recruits.",
     "status": "ai-translated",
     "w": "veteran"
   }

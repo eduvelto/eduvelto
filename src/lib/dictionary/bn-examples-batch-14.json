@@ -49,9 +49,9 @@
     "w": "hundred"
   },
   {
-    "bn": "দয়া করে ভেতরে আসুন, বৃষ্টি হচ্ছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "Please come inside, it is raining.",
+    "bn": "অনুগ্রহ করে এখন বাড়ির ভিতরে এসো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please come inside the house now.",
     "status": "ai-translated",
     "w": "inside"
   },

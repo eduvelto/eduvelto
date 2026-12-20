@@ -21,9 +21,9 @@
     "w": "reduce"
   },
   {
-    "bn": "ডাকাতি ৫% হ্রাস পেয়েছে।",
-    "checkedAt": "2026-12-11",
-    "ex": "A 5% reduction in robberies",
+    "bn": "ডাকাতিতে ৫% হ্রাস ঘটেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "There was a 5% reduction in robberies.",
     "status": "ai-translated",
     "w": "reduction"
   },

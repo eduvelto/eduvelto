@@ -7,16 +7,16 @@
     "w": "frozen"
   },
   {
-    "bn": "তার অনবরত অভিযোগগুলোই ছিল তার হতাশার মূল কারণ।",
-    "checkedAt": "2026-12-13",
-    "ex": "her constant complaints were the main source of his frustration",
+    "bn": "তার ক্রমাগত অভিযোগ ছিল তার হতাশার প্রধান উৎস।",
+    "checkedAt": "2026-12-20",
+    "ex": "Her constant complaints were the main source of his frustration.",
     "status": "ai-translated",
     "w": "frustration"
   },
   {
-    "bn": "তার বইগুলো বিপ্লবের জ্বালানি হিসেবে কাজ করেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "His books were fuel for the revolution.",
+    "bn": "গাড়ি চলতে জ্বালানি দরকার।",
+    "checkedAt": "2026-12-20",
+    "ex": "Cars need fuel to run.",
     "status": "ai-translated",
     "w": "fuel"
   },
@@ -28,16 +28,16 @@
     "w": "fulfil"
   },
   {
-    "bn": "বরমার কাজ হলো গর্ত করা।",
-    "checkedAt": "2026-12-13",
-    "ex": "the function of an auger is to bore holes",
+    "bn": "হৃৎপিণ্ডের কাজ হলো রক্ত পাম্প করা।",
+    "checkedAt": "2026-12-20",
+    "ex": "The function of the heart is to pump blood.",
     "status": "ai-translated",
     "w": "function"
   },
   {
-    "bn": "তিনি তাঁর জ্ঞানের বিশাল ভাণ্ডার কাজে লাগিয়েছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "He drew on his immense fund of knowledge.",
+    "bn": "বিদ্যালয়টির দরিদ্র শিক্ষার্থীদের জন্য একটি তহবিল আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The school has a fund for poor students.",
     "status": "ai-translated",
     "w": "fund"
   },
@@ -49,23 +49,23 @@
     "w": "gallery"
   },
   {
-    "bn": "আরেকটু সামনে ডানে ছিল একটি বড় গ্যারেজ, যেখানে মোটরবাসগুলো ইয়ার্ডের অর্ধেক ভেতরে এবং অর্ধেক বাইরে দাঁড়িয়ে ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "A little further on, to the right, was a large garage, where the charabancs stood, half in and half out of the yard",
+    "bn": "সে তার গাড়ি গ্যারেজে রাখে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He keeps his car in the garage.",
     "status": "ai-translated",
     "w": "garage"
   },
   {
-    "bn": "বোকা লোকটির টাই গিয়ারট্রেইনে আটকে গিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the fool got his tie caught in the geartrain",
+    "bn": "মেশিনের গিয়ারগুলো একসঙ্গে ঘোরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The gears of the machine turn together.",
     "status": "ai-translated",
     "w": "gear"
   },
   {
-    "bn": "মোৎসার্ট একজন শিশু প্রতিভা ছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Mozart was a child genius",
+    "bn": "মোজার্ট ছিলেন একজন শিশু প্রতিভা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Mozart was a child genius.",
     "status": "ai-translated",
     "w": "genius"
   },
@@ -105,23 +105,23 @@
     "w": "glove"
   },
   {
-    "bn": "আমার সারাজীবনের লক্ষ্য হলো একটি হলিউডের সিনেমায় সুযোগ পাওয়া।",
-    "checkedAt": "2026-12-13",
-    "ex": "My lifelong goal is to get into a Hollywood movie.",
+    "bn": "আমার লক্ষ্য হলো পরীক্ষায় উত্তীর্ণ হওয়া।",
+    "checkedAt": "2026-12-20",
+    "ex": "My goal is to pass the exam.",
     "status": "ai-translated",
     "w": "goal"
   },
   {
-    "bn": "ইসলামে ঈশ্বরের সবচেয়ে বেশি ব্যবহৃত নামটি হলো আল্লাহ।",
-    "checkedAt": "2026-12-13",
-    "ex": "The most frequently used name for the Islamic god is Allah.",
+    "bn": "অনেক মানুষ প্রতিদিন ঈশ্বরের কাছে প্রার্থনা করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Many people pray to God every day.",
     "status": "ai-translated",
     "w": "god"
   },
   {
-    "bn": "সে একটি সোনালী রঙের মুকুট পরেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "She wore a golden crown.",
+    "bn": "সূর্যাস্তে আকাশ সোনালি হয়ে উঠেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The sky turned golden at sunset.",
     "status": "ai-translated",
     "w": "golden"
   },
@@ -147,9 +147,9 @@
     "w": "gorgeous"
   },
   {
-    "bn": "রাজ্যের গভর্নর।",
-    "checkedAt": "2026-12-13",
-    "ex": "the governor of the state",
+    "bn": "গভর্নর বন্যাকবলিত এলাকা পরিদর্শন করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The governor visited the flood-affected area.",
     "status": "ai-translated",
     "w": "governor"
   },

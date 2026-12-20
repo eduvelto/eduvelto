@@ -133,9 +133,9 @@
     "w": "political"
   },
   {
-    "bn": "এটি একটি বেসরকারি স্কুল।",
-    "checkedAt": "2026-12-07",
-    "ex": "This is a private school.",
+    "bn": "এটি একটি ব্যক্তিগত কথোপকথন।",
+    "checkedAt": "2026-12-20",
+    "ex": "This is a private conversation.",
     "status": "ai-translated",
     "w": "private"
   },

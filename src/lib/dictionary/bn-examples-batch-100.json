@@ -14,9 +14,9 @@
     "w": "admire"
   },
   {
-    "bn": "একটি চীনা কন্যাসন্তানকে দত্তক নেওয়ার জন্য দিয়ে দেওয়া হয়েছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "A Chinese baby girl was given away for adoption.",
+    "bn": "দম্পতিটি একটি শিশুকন্যাকে দত্তক নেওয়ার কাজ সম্পন্ন করল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The couple completed the adoption of a baby girl.",
     "status": "ai-translated",
     "w": "adoption"
   },
@@ -35,9 +35,9 @@
     "w": "affect"
   },
   {
-    "bn": "আমি এই মানুষটির সঙ্গে দুই ঘণ্টা কাটাতে পারি না।",
-    "checkedAt": "2026-12-12",
-    "ex": "I can't afford to spend two hours with this person",
+    "bn": "আমরা একটি নতুন গাড়ি কেনার সামর্থ্য রাখি না।",
+    "checkedAt": "2026-12-20",
+    "ex": "We cannot afford a new car.",
     "status": "ai-translated",
     "w": "afford"
   },
@@ -49,9 +49,9 @@
     "w": "affordable"
   },
   {
-    "bn": "বাড়ির কাজের এজেন্ডা, যাকে ছাত্র পরিকল্পনাকারীও বলা হয়, এমন একটি নোটবুক যা সন্তানের প্রতিদিনের হোমওয়ার্কের হিসাব রাখতে সাহায্য করে।",
-    "checkedAt": "2026-12-12",
-    "ex": "A homework agenda, sometimes called a student planner, is a notebook often used to help your child keep track of daily homework assignments",
+    "bn": "আলোচ্যসূচির প্রথম বিষয় হলো বাজেট।",
+    "checkedAt": "2026-12-20",
+    "ex": "The first item on the agenda is the budget.",
     "status": "ai-translated",
     "w": "agenda"
   },
@@ -84,16 +84,16 @@
     "w": "album"
   },
   {
-    "bn": "মদ তাকে ধ্বংস করে দিয়েছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "alcohol (or drink) ruined him",
+    "bn": "অ্যালকোহল স্বাস্থ্যের জন্য ক্ষতিকর।",
+    "checkedAt": "2026-12-20",
+    "ex": "Alcohol is harmful to health.",
     "status": "ai-translated",
     "w": "alcohol"
   },
   {
-    "bn": "গাড়িটিকে কার্বের সাথে সোজা করুন।",
-    "checkedAt": "2026-12-12",
-    "ex": "align the car with the curb",
+    "bn": "লেখাটি বাম দিকে সারিবদ্ধ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Align the text to the left.",
     "status": "ai-translated",
     "w": "align"
   },
@@ -105,9 +105,9 @@
     "w": "alignment"
   },
   {
-    "bn": "তিনি তার সঙ্গীর বিরুদ্ধে তার কাজকে হেয় করার আশায় বেশ কয়েকটি অভিযোগ উত্থাপন করেছিলেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "She put forth several allegations regarding her partner in hopes of discrediting his actions.",
+    "bn": "তার বিরুদ্ধে অভিযোগটি প্রমাণিত হয়নি।",
+    "checkedAt": "2026-12-20",
+    "ex": "The allegation against him was not proved.",
     "status": "ai-translated",
     "w": "allegation"
   },
@@ -161,9 +161,9 @@
     "w": "amusing"
   },
   {
-    "bn": "গত সন্ধ্যায় আমার বিশ্লেষকের সঙ্গে একটি কঠিন সেশন ছিল এবং সামান্যতম বিষয়েও আমার মেজাজ হারিয়ে যাওয়ার উপক্রম হয়।",
-    "checkedAt": "2026-12-12",
-    "ex": "“I had a difficult session with my analyst last evening and the slightest thing is apt to set me off.”",
+    "bn": "বিশ্লেষকটি বাজারের প্রতিবেদন অধ্যয়ন করলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The analyst studied the market report.",
     "status": "ai-translated",
     "w": "analyst"
   },

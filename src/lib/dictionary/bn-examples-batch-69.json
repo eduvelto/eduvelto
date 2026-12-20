@@ -63,9 +63,9 @@
     "w": "slight"
   },
   {
-    "bn": "এই রেখাটির ঢাল হলো ০.৫।",
-    "checkedAt": "2026-12-12",
-    "ex": "The slope of this line is 0.5",
+    "bn": "পাহাড়টির ঢাল খাড়া।",
+    "checkedAt": "2026-12-20",
+    "ex": "The slope of the hill is steep.",
     "status": "ai-translated",
     "w": "slope"
   },
@@ -119,9 +119,9 @@
     "w": "solve"
   },
   {
-    "bn": "কেন জানি এটি ন্যায্য বলে মনে হচ্ছে না।",
-    "checkedAt": "2026-12-12",
-    "ex": "It doesn't seem fair somehow",
+    "bn": "কোনোভাবে আমরা সময়মতো কাজটি শেষ করেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "Somehow, we finished the work on time.",
     "status": "ai-translated",
     "w": "somehow"
   },
@@ -147,9 +147,9 @@
     "w": "source"
   },
   {
-    "bn": "জার্মানি ডেনমার্কের দক্ষিণে অবস্থিত।",
-    "checkedAt": "2026-12-12",
-    "ex": "Germany is south of Denmark",
+    "bn": "জার্মানি ডেনমার্কের দক্ষিণে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Germany is south of Denmark.",
     "status": "ai-translated",
     "w": "south"
   },

@@ -1,8 +1,8 @@
 [
   {
-    "bn": "তিনি তাঁর ইমেইল বার্তার অগ্রাধিকার উচ্চ স্তরে নির্ধারণ করেছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "He set his e-mail message's priority to high.",
+    "bn": "শিক্ষা আমাদের প্রথম অগ্রাধিকার।",
+    "checkedAt": "2026-12-20",
+    "ex": "Education is our first priority.",
     "status": "ai-translated",
     "w": "priority"
   },
@@ -14,9 +14,9 @@
     "w": "prison"
   },
   {
-    "bn": "অন্য দুইজন বন্দি তার সঙ্গে একই কক্ষে ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Two other prisoners were staying in the same cell as him",
+    "bn": "পাঁচ বছর পর বন্দিকে মুক্তি দেওয়া হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The prisoner was released after five years.",
     "status": "ai-translated",
     "w": "prisoner"
   },
@@ -28,9 +28,9 @@
     "w": "privacy"
   },
   {
-    "bn": "এখানের সমস্ত প্রথম বর্ষের অধ্যাপকদের প্রতি টার্মে চারটি করে কোর্স পড়াতে হয়, অথচ আপনি মাত্র একটি পড়াচ্ছেন! কিসের জোরে আপনি এমন একটা বিশেষ সুবিধা পেয়েছেন?",
-    "checkedAt": "2026-12-13",
-    "ex": "All first-year professors here must teach four courses a term, yet you're only teaching one! What entitled you to such a privilege?",
+    "bn": "শিক্ষা একটি অধিকার হওয়া উচিত, বিশেষ সুবিধা নয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Education should be a right, not a privilege.",
     "status": "ai-translated",
     "w": "privilege"
   },
@@ -42,37 +42,37 @@
     "w": "probe"
   },
   {
-    "bn": "তাকে রাজা ঘোষণা করা হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "He was proclaimed King",
+    "bn": "রাষ্ট্রপতি একটি জাতীয় ছুটি ঘোষণা করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The president proclaimed a national holiday.",
     "status": "ai-translated",
     "w": "proclaim"
   },
   {
-    "bn": "মেইন আলুর শীর্ষ উৎপাদক।",
-    "checkedAt": "2026-12-13",
-    "ex": "Maine is a leading producer of potatoes",
+    "bn": "এই কারখানাটি পোশাকের একটি শীর্ষস্থানীয় উৎপাদক।",
+    "checkedAt": "2026-12-20",
+    "ex": "This factory is a leading producer of clothes.",
     "status": "ai-translated",
     "w": "producer"
   },
   {
-    "bn": "শেক্সপিয়রের কবিতা সৃষ্টির পরিমাণ ছিল বিশাল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Shakespeare's production of poetry was enormous",
+    "bn": "এই বছর ধানের উৎপাদন বেড়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Production of rice has increased this year.",
     "status": "ai-translated",
     "w": "production"
   },
   {
-    "bn": "আমার বাবা পেশায় একজন ব্যারিস্টার ছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "My father was a barrister by profession.",
+    "bn": "শিক্ষকতা একটি মহৎ পেশা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Teaching is a noble profession.",
     "status": "ai-translated",
     "w": "profession"
   },
   {
-    "bn": "বারে এক ভদ্রমহিলা আমার সঙ্গে প্রেমের ভান করছিলেন, কিন্তু পরে জানা গেল তিনি একজন পেশাদার।",
-    "checkedAt": "2026-12-13",
-    "ex": "There was this nice lady who flirted with me at the bar, but it turned out that she was a professional",
+    "bn": "তিনি অর্থায়নে একজন পেশাদার।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a professional in finance.",
     "status": "ai-translated",
     "w": "professional"
   },
@@ -91,9 +91,9 @@
     "w": "programme"
   },
   {
-    "bn": "ডিভিআরগুলোকে আবার বিভ্রান্ত করতে নেটওয়ার্কটি তাদের অনুষ্ঠানসূচি বদলেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The network changed its programming to mess with DVRs again.",
+    "bn": "সে বিদ্যালয়ে প্রোগ্রামিং শিখছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is learning programming at school.",
     "status": "ai-translated",
     "w": "programming"
   },
@@ -154,23 +154,23 @@
     "w": "pump"
   },
   {
-    "bn": "দুষ্টু শিশুদের তাদের শিক্ষকরা শাস্তি দিয়েছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "The naughty children were given a punishment by their teachers",
+    "bn": "তার শাস্তি ছিল শ্রেণিকক্ষ পরিষ্কার করা।",
+    "checkedAt": "2026-12-20",
+    "ex": "His punishment was to clean the classroom.",
     "status": "ai-translated",
     "w": "punishment"
   },
   {
-    "bn": "সে রাজবংশে জন্মেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "he was born to the purple",
+    "bn": "বেগুনি তার প্রিয় রং।",
+    "checkedAt": "2026-12-20",
+    "ex": "Purple is her favourite colour.",
     "status": "ai-translated",
     "w": "purple"
   },
   {
-    "bn": "সে বাড়ি থেকে বেরিয়ে কোথায় গেল, তা এক রহস্য।",
-    "checkedAt": "2026-12-13",
-    "ex": "Where he went after he left the house is a puzzle.",
+    "bn": "এই শব্দছক ধাঁধাটি কঠিন।",
+    "checkedAt": "2026-12-20",
+    "ex": "This crossword puzzle is difficult.",
     "status": "ai-translated",
     "w": "puzzle"
   }

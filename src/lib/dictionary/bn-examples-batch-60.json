@@ -21,9 +21,9 @@
     "w": "possibly"
   },
   {
-    "bn": "চলো পরীক্ষাটি পেছানো যাক।",
-    "checkedAt": "2026-12-11",
-    "ex": "let's postpone the exam",
+    "bn": "চলো পরীক্ষাটি স্থগিত করি।",
+    "checkedAt": "2026-12-20",
+    "ex": "Let's postpone the exam.",
     "status": "ai-translated",
     "w": "postpone"
   },
@@ -56,9 +56,9 @@
     "w": "preach"
   },
   {
-    "bn": "পাথরের হাতিয়ার ব্রোঞ্জের হাতিয়ারের আগের যুগের।",
-    "checkedAt": "2026-12-11",
-    "ex": "Stone tools precede bronze tools",
+    "bn": "পাথরের হাতিয়ার ব্রোঞ্জের হাতিয়ারের আগে এসেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Stone tools precede bronze tools.",
     "status": "ai-translated",
     "w": "precede"
   },
@@ -77,9 +77,9 @@
     "w": "precisely"
   },
   {
-    "bn": "বাষ্পীয় ইঞ্জিন ছিল ডিজেল ও বৈদ্যুতিক লোকোমোটিভের পূর্বসূরি।",
-    "checkedAt": "2026-12-11",
-    "ex": "The steam engine was the predecessor of diesel and electric locomotives",
+    "bn": "বাষ্পীয় ইঞ্জিন ছিল ডিজেল ও বৈদ্যুতিক লোকোমোটিভের পূর্বসূরি।",
+    "checkedAt": "2026-12-20",
+    "ex": "The steam engine was the predecessor of diesel and electric locomotives.",
     "status": "ai-translated",
     "w": "predecessor"
   },
@@ -133,9 +133,9 @@
     "w": "preserve"
   },
   {
-    "bn": "অ্যান্ড্রু জ্যাকসন তাঁর সময়ের প্রচলিত নিয়মের বাইরে রাষ্ট্রপতির ক্ষমতা প্রসারিত করেছিলেন।",
-    "checkedAt": "2026-12-11",
-    "ex": "Andrew Jackson expanded the power of the presidency beyond what was customary before his time",
+    "bn": "সে শেষ নির্বাচনে রাষ্ট্রপতি পদ জিতেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She won the presidency in the last election.",
     "status": "ai-translated",
     "w": "presidency"
   },

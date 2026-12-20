@@ -42,9 +42,9 @@
     "w": "strange"
   },
   {
-    "bn": "ভদ্রলোক আমার কাছে অপরিচিত। শিশুদের অপরিচিতদের সাথে কথা না বলার শিক্ষা দেওয়া হয়।",
-    "checkedAt": "2026-12-12",
-    "ex": "That gentleman is a stranger to me.  Children are taught not to talk to strangers.",
+    "bn": "অপরিচিতদের সঙ্গে কথা বলো না।",
+    "checkedAt": "2026-12-20",
+    "ex": "Do not talk to strangers.",
     "status": "ai-translated",
     "w": "stranger"
   },
@@ -84,16 +84,16 @@
     "w": "strive"
   },
   {
-    "bn": "নিক্লাউস তিন স্ট্রোকের ব্যবধানে জয়লাভ করেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "Nicklaus won by three strokes",
+    "bn": "সে বিড়ালটিকে আলতো করে আদর করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She gave the cat a gentle stroke.",
     "status": "ai-translated",
     "w": "stroke"
   },
   {
-    "bn": "তৃতীয় দৌড়ে, রিনোনড ব্লেজ দারুণভাবে শেষ করে জয় তুলে নেয় এবং ষোল ডলার পে-আউট দেয়।",
-    "checkedAt": "2026-12-12",
-    "ex": "In the third race, Renowned Blaze finished strongly to win, paying sixteen dollars.",
+    "bn": "আমি কঠোর পরিশ্রমে দৃঢ়ভাবে বিশ্বাস করি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I strongly believe in hard work.",
     "status": "ai-translated",
     "w": "strongly"
   },

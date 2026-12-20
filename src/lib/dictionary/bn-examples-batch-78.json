@@ -84,9 +84,9 @@
     "w": "web"
   },
   {
-    "bn": "আমরা দেশের পশ্চিমাঞ্চলে বসবাস করতাম।",
-    "checkedAt": "2026-12-12",
-    "ex": "We used to live in the west of the country",
+    "bn": "আমরা দেশের পশ্চিমে থাকতাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We used to live in the west of the country.",
     "status": "ai-translated",
     "w": "west"
   },
@@ -119,9 +119,9 @@
     "w": "whip"
   },
   {
-    "bn": "এমন এক প্রাণী যে পুরোপুরি ঝগড়া-বিবাদ আর মদ্যপানে আসক্ত।",
-    "checkedAt": "2026-12-12",
-    "ex": "A creature wholly given to brawls and wine.",
+    "bn": "ঘরটি সম্পূর্ণ খালি ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The room was wholly empty.",
     "status": "ai-translated",
     "w": "wholly"
   },
@@ -154,9 +154,9 @@
     "w": "wine"
   },
   {
-    "bn": "টম এনিয়াগ্রামে ৪ নম্বর, তার ৩ নম্বর উইং আছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "Tom's a 4 on the Enneagram, with a 3 wing.",
+    "bn": "পাখিটি তার ডানায় আঘাত পেয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The bird hurt its wing.",
     "status": "ai-translated",
     "w": "wing"
   },
@@ -168,9 +168,9 @@
     "w": "wipe"
   },
   {
-    "bn": "আমার আক্কেল দাঁত (উইজডম টুথ) ফেলে দেওয়া হচ্ছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "HAVING MY WISDOMS REMOVED",
+    "bn": "তার প্রজ্ঞা পরিবারকে সাহায্য করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Her wisdom helped the family.",
     "status": "ai-translated",
     "w": "wisdom"
   }

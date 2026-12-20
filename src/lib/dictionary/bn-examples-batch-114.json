@@ -14,9 +14,9 @@
     "w": "exciting"
   },
   {
-    "bn": "তিনি ডেমোক্রেটিক মাইনওয়ার্কার্স ইউনিয়নের কার্যনির্বাহী পরিষদে ছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "She was on the executive of the Union of Democratic Mineworkers",
+    "bn": "সে কোম্পানির একজন জ্যেষ্ঠ নির্বাহী।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is a senior executive in the company.",
     "status": "ai-translated",
     "w": "executive"
   },
@@ -42,9 +42,9 @@
     "w": "expire"
   },
   {
-    "bn": "নথিপত্রহীন অভিবাসীরা শোষণের শিকার হওয়ার ঝুঁকিতে থাকে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Undocumented migrants are vulnerable to exploitation",
+    "bn": "অনথিভুক্ত অভিবাসীরা শোষণের শিকার হওয়ার ঝুঁকিতে থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Undocumented migrants are vulnerable to exploitation.",
     "status": "ai-translated",
     "w": "exploitation"
   },
@@ -63,9 +63,9 @@
     "w": "explosive"
   },
   {
-    "bn": "বিশেষ সংখ্যা, বিশেষ সংখ্যা! এ সম্পর্কে সব পড়ুন!",
-    "checkedAt": "2026-12-13",
-    "ex": "Extra, extra! Read all about it!",
+    "bn": "অতিথিদের জন্য আমাদের অতিরিক্ত চেয়ার দরকার।",
+    "checkedAt": "2026-12-20",
+    "ex": "We need extra chairs for the guests.",
     "status": "ai-translated",
     "w": "extra"
   },
@@ -84,16 +84,16 @@
     "w": "fabric"
   },
   {
-    "bn": "বেহালা বাদনে তার যে নৈপুণ্য তা তুলনাহীন।",
-    "checkedAt": "2026-12-13",
-    "ex": "The facility she shows in playing the violin is unrivalled.",
+    "bn": "হাসপাতালটিতে আধুনিক সুযোগ-সুবিধা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The hospital has modern facilities.",
     "status": "ai-translated",
     "w": "facility"
   },
   {
-    "bn": "প্রকৃত উপদলগুলোকে স্বার্থ, নীতি ও অনুরাগের ভিত্তিতে ভাগ করা যায়।",
-    "checkedAt": "2026-12-13",
-    "ex": "Real factions may be divided into those from interest, from principle, and from affection",
+    "bn": "দলের একটি উপদল পরিকল্পনাটির বিরোধিতা করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A faction within the party opposed the plan.",
     "status": "ai-translated",
     "w": "faction"
   },
@@ -147,9 +147,9 @@
     "w": "favour"
   },
   {
-    "bn": "সে ফেভারিট, সম্ভবত সে-ই নির্বাচিত হবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "She's the favourite, she'll probably be elected.",
+    "bn": "এই গানটি আমার প্রিয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "This song is my favourite.",
     "status": "ai-translated",
     "w": "favourite"
   },
@@ -161,16 +161,16 @@
     "w": "feat"
   },
   {
-    "bn": "তার মুখাবয়বে আনন্দের একটি অভিব্যক্তি ফুটে উঠল।",
-    "checkedAt": "2026-12-13",
-    "ex": "an expression of pleasure crossed his features",
+    "bn": "ফোনটিতে অনেক দরকারি বৈশিষ্ট্য আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The phone has many useful features.",
     "status": "ai-translated",
     "w": "feature"
   },
   {
-    "bn": "কোনো লুকানো ফি নেই; স্টিকারের দাম ১ ডলার কিন্তু অতিরিক্ত সব ফি মিলে দাম তিন অঙ্কে পৌঁছে যায়; এটার দাম মাত্র ৪.৯৯ এবং কোনো ফি নেই।",
-    "checkedAt": "2026-12-13",
-    "ex": "no hidden fees; &nbsp the sticker price is $1 but all the extra fees push the price into triple digits; it costs just 4.99 and there are no fees",
+    "bn": "কোর্সের ফি ৫০০ টাকা।",
+    "checkedAt": "2026-12-20",
+    "ex": "The course fee is 500 taka.",
     "status": "ai-translated",
     "w": "fee"
   }

@@ -7,9 +7,9 @@
     "w": "deem"
   },
   {
-    "bn": "সেই আইনের দ্বারা তার প্রাপ্য আরেকটি সুরক্ষার ব্যবস্থা ছিল, যথা একজন রক্ষক; কিন্তু তার কেউ ছিল না।",
-    "checkedAt": "2026-12-13",
-    "ex": "There was another protection to which she was intitled by that law, namely, a defender; but she had none",
+    "bn": "তিনি মানবাধিকারের একজন শক্তিশালী রক্ষক।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a strong defender of human rights.",
     "status": "ai-translated",
     "w": "defender"
   },
@@ -28,16 +28,16 @@
     "w": "define"
   },
   {
-    "bn": "তার হাসির প্রতিভা বর্ণনার অতীত।",
-    "checkedAt": "2026-12-13",
-    "ex": "Her comic genius is beyond definition.",
+    "bn": "এই শব্দের সংজ্ঞা খুঁজে দেখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Look up the definition of this word.",
     "status": "ai-translated",
     "w": "definition"
   },
   {
-    "bn": "বর্ণবাদ-যুগের দক্ষিণ আফ্রিকার প্রতিনিধি সভাটির কোনো বাস্তব ভোটাধিকার ছিল না।",
-    "checkedAt": "2026-12-13",
-    "ex": "The house of delegates in apartheid-era South Africa lacked any real voting power",
+    "bn": "প্রতিটি দেশ সভায় একজন প্রতিনিধি পাঠিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Each country sent a delegate to the meeting.",
     "status": "ai-translated",
     "w": "delegate"
   },
@@ -49,9 +49,9 @@
     "w": "delicious"
   },
   {
-    "bn": "তাকে দেখে তার আনন্দ সবার কাছে স্পষ্ট ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "his delight to see her was obvious to all",
+    "bn": "বন্ধুকে দেখে তার আনন্দ স্পষ্ট ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Her delight at seeing her friend was obvious.",
     "status": "ai-translated",
     "w": "delight"
   },
@@ -112,9 +112,9 @@
     "w": "deputy"
   },
   {
-    "bn": "তাকে সন্ত্রাসী বোমা হামলার প্রধান পরিকল্পনাকারী বলে বিশ্বাস করা হয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "he is believed to be the principal designer of the terrorist bombing attack",
+    "bn": "সে একজন ফ্যাশন ডিজাইনার।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is a fashion designer.",
     "status": "ai-translated",
     "w": "designer"
   },
@@ -147,16 +147,16 @@
     "w": "detailed"
   },
   {
-    "bn": "তিনি পাঁচ বছর ওই এজেন্সিতে গোয়েন্দা হিসেবে কাজ করেছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "He worked as a detective with the agency for five years",
+    "bn": "তিনি পাঁচ বছর সংস্থাটিতে গোয়েন্দা হিসেবে কাজ করেছেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He worked as a detective with the agency for five years.",
     "status": "ai-translated",
     "w": "detective"
   },
   {
-    "bn": "রান্নাঘরে ডিশওয়াশার, গারবেজ ডিসপোজাল বা ইলেকট্রিক ক্যান ওপেনারের মতো বেশ কিছু গৃহস্থালি যন্ত্রপাতি রয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "There are a number of household devices in a kitchen such as a dishwasher, a garbage disposal, or an electric can opener.",
+    "bn": "ফোন একটি দরকারি যন্ত্র।",
+    "checkedAt": "2026-12-20",
+    "ex": "A phone is a useful device.",
     "status": "ai-translated",
     "w": "device"
   },

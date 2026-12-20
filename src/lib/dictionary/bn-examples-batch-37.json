@@ -14,9 +14,9 @@
     "w": "embark"
   },
   {
-    "bn": "আলোচনায় অস্বস্তিকর (বা বিব্রতকর কিংবা কঠিন) মুহূর্তসমূহ",
-    "checkedAt": "2026-12-08",
-    "ex": "awkward (or embarrassing or difficult) moments in the discussion",
+    "bn": "এটি একটি বিব্রতকর ভুল ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "It was an embarrassing mistake.",
     "status": "ai-translated",
     "w": "embarrassing"
   },
@@ -91,16 +91,16 @@
     "w": "employer"
   },
   {
-    "bn": "পার্সোনেল ডিরেক্টর পুরো নিয়োগ প্রক্রিয়াটি পরিচালনা করেছিলেন",
-    "checkedAt": "2026-12-08",
-    "ex": "The personnel director handled the whole employment procedure",
+    "bn": "এলাকায় কর্মসংস্থান বাড়ছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Employment in the area is increasing.",
     "status": "ai-translated",
     "w": "employment"
   },
   {
-    "bn": "এই দক্ষতাটি আপনাকে ওয়াল স্ট্রিটে একটি চাকরি খুঁজে পেতে সক্ষম করবে",
-    "checkedAt": "2026-12-08",
-    "ex": "This skill will enable you to find a job on Wall Street",
+    "bn": "এই দক্ষতা তোমাকে একটি ভালো চাকরি খুঁজে পেতে সক্ষম করবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "This skill will enable you to find a good job.",
     "status": "ai-translated",
     "w": "enable"
   },
@@ -119,9 +119,9 @@
     "w": "encounter"
   },
   {
-    "bn": "যেসব শব্দের শেষে ‘-ইজম’ আছে, সেগুলো আমার পছন্দ নয়।",
-    "checkedAt": "2026-12-08",
-    "ex": "I don't like words that have ‘-ism’ as an ending",
+    "bn": "চলচ্চিত্রটির একটি সুখী সমাপ্তি আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The film has a happy ending.",
     "status": "ai-translated",
     "w": "ending"
   },

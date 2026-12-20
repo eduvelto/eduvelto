@@ -35,9 +35,9 @@
     "w": "compete"
   },
   {
-    "bn": "ঐ প্রশ্নটি এই আদালতের এখতিয়ারের বাইরে এবং উচ্চতর আদালতে নিয়ে যেতে হবে।",
-    "checkedAt": "2026-12-07",
-    "ex": "That question is out with the competence of this court and must be taken to a higher court.",
+    "bn": "সে তার কাজে দারুণ দক্ষতা দেখিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She showed great competence in her work.",
     "status": "ai-translated",
     "w": "competence"
   },
@@ -77,9 +77,9 @@
     "w": "complain"
   },
   {
-    "bn": "খুব বেশি কাছে এসো না; আমার এই বাজে রোগটি হয়েছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "Don't come too close; I've got this nasty complaint.",
+    "bn": "সে শব্দ সম্পর্কে একটি অভিযোগ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She made a complaint about the noise.",
     "status": "ai-translated",
     "w": "complaint"
   },
@@ -112,9 +112,9 @@
     "w": "component"
   },
   {
-    "bn": "একটি গম্ভীর শিল্পকর্মে সুসামঞ্জস্যপূর্ণ বিন্যাস অপরিহার্য।",
-    "checkedAt": "2026-12-07",
-    "ex": "harmonious composition is essential in a serious work of art",
+    "bn": "সে তার গ্রাম সম্পর্কে একটি রচনা লিখেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She wrote a composition about her village.",
     "status": "ai-translated",
     "w": "composition"
   },
@@ -154,16 +154,16 @@
     "w": "concentration"
   },
   {
-    "bn": "ডিজাইনে একটি নতুন ধারণা",
-    "checkedAt": "2026-12-07",
-    "ex": "a new concept in design",
+    "bn": "এটি নকশায় একটি নতুন ধারণা।",
+    "checkedAt": "2026-12-20",
+    "ex": "This is a new concept in design.",
     "status": "ai-translated",
     "w": "concept"
   },
   {
     "bn": "সে কম ভাগ্যবানদের জন্য গভীর উদ্বেগ অনুভব করেছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "She felt strong concern for those less fortunate",
+    "checkedAt": "2026-12-20",
+    "ex": "She felt strong concern for those less fortunate.",
     "status": "ai-translated",
     "w": "concern"
   },

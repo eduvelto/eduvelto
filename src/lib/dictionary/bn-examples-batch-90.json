@@ -105,16 +105,16 @@
     "w": "mouth"
   },
   {
-    "bn": "আমি নাক দিয়ে ফুলের ঘ্রাণ নিচ্ছি।",
-    "checkedAt": "2026-12-12",
-    "ex": "I smell the flower with my nose.",
+    "bn": "আমার নাক বন্ধ, তাই আমি কিছু শুঁকতে পারছি না।",
+    "checkedAt": "2026-12-20",
+    "ex": "My nose is blocked, so I cannot smell anything.",
     "status": "ai-translated",
     "w": "nose"
   },
   {
-    "bn": "শূকরটি খামারে থাকে।",
-    "checkedAt": "2026-12-12",
-    "ex": "The pig lives in the farm.",
+    "bn": "শূকরটি একটি খামারে থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The pig lives on a farm.",
     "status": "ai-translated",
     "w": "pig"
   },

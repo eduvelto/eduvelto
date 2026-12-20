@@ -1,8 +1,8 @@
 [
   {
-    "bn": "একটি প্রযুক্তিগত সমাজে কাঠামোগত বেকারত্ব।",
-    "checkedAt": "2026-12-13",
-    "ex": "structural unemployment in a technological society",
+    "bn": "ভবনটির কাঠামোগত ক্ষতি হয়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The building has structural damage.",
     "status": "ai-translated",
     "w": "structural"
   },
@@ -35,16 +35,16 @@
     "w": "subsidy"
   },
   {
-    "bn": "ঢাকার একটি উপকণ্ঠ।",
-    "checkedAt": "2026-12-13",
-    "ex": "a suburb of Dhaka",
+    "bn": "তারা ঢাকার একটি শহরতলিতে থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "They live in a suburb of Dhaka.",
     "status": "ai-translated",
     "w": "suburb"
   },
   {
-    "bn": "কোমল পানীয় বিক্রির কয়েকটি স্টলের একটি সারি।",
-    "checkedAt": "2026-12-13",
-    "ex": "a succession of stalls offering soft drinks",
+    "bn": "একটির পর একটি বাস বিদ্যালয়ের পাশ দিয়ে গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A succession of buses passed the school.",
     "status": "ai-translated",
     "w": "succession"
   },
@@ -84,9 +84,9 @@
     "w": "supermarket"
   },
   {
-    "bn": "১৯৯৯ সালে সিটিব্যাংক (ব্যাংকিং) এবং ট্রাভেলার্সের (বীমা) মধ্যকার একত্রীকরণ মেগাফিন্যান্সের জন্য একটি মডেল তৈরি করেছিল এবং সুপারভাইজারদের জন্য নতুন চ্যালেঞ্জগুলো নিশ্চিত করেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The 1999 merger between Citibank (banking) and Travelers (insurance) created the model for megafinance and confirmed new challenges for supervisors",
+    "bn": "তত্ত্বাবধায়ক আমাদের কাজ পরীক্ষা করেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The supervisor checks our work.",
     "status": "ai-translated",
     "w": "supervisor"
   },
@@ -105,9 +105,9 @@
     "w": "surge"
   },
   {
-    "bn": "তার ছাত্রীর বুদ্ধিমত্তায় সে অবাক হয়ে গিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "surprised by her student's ingenuity",
+    "bn": "তার শিক্ষার্থীর উদ্ভাবনী ক্ষমতা দেখে আমি অবাক হয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "I was surprised by her student's ingenuity.",
     "status": "ai-translated",
     "w": "surprised"
   },
@@ -154,23 +154,23 @@
     "w": "swimming"
   },
   {
-    "bn": "সে তার তরোয়াল বের করে লোকটির পেটে ঢুকিয়ে দিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "He took out his sword and stabbed the man in the stomach",
+    "bn": "নাইট একটি তলোয়ার বহন করত।",
+    "checkedAt": "2026-12-20",
+    "ex": "The knight carried a sword.",
     "status": "ai-translated",
     "w": "sword"
   },
   {
-    "bn": "সিমপ্যাথেটিক স্নায়ুসংস্থানের সঙ্গে এপিনেফ্রিন জড়িত।",
-    "checkedAt": "2026-12-13",
-    "ex": "Sympathetic innervation involves epinephrine.",
+    "bn": "সে তার সমস্যার প্রতি সহানুভূতিশীল ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She was sympathetic to his problems.",
     "status": "ai-translated",
     "w": "sympathetic"
   },
   {
-    "bn": "ডাউন সিনড্রোম; অর্জিত ইমিউন ডেফিসিয়েন্সি সিনড্রোম; অস্থির পা সিনড্রোম; নির্যাতিত স্ত্রী সিনড্রোম।",
-    "checkedAt": "2026-12-13",
-    "ex": "Down syndrome; acquired immune deficiency syndrome; restless-leg syndrome; battered-wife syndrome",
+    "bn": "ডাউন সিনড্রোম একটি জিনগত অবস্থা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Down syndrome is a genetic condition.",
     "status": "ai-translated",
     "w": "syndrome"
   }

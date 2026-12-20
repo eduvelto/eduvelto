@@ -1,8 +1,8 @@
 [
   {
-    "bn": "পূর্ণসংখ্যার সেট যোগের সাপেক্ষে বদ্ধ: যেকোনো দুটি পূর্ণসংখ্যার যোগফলও একটি পূর্ণসংখ্যা।",
-    "checkedAt": "2026-12-07",
-    "ex": "The set of integers is closed under addition: \\forall x,y\\in\\mathbb{Z}\\,x+y\\in\\mathbb{Z}.",
+    "bn": "দোকানটি আজ বন্ধ।",
+    "checkedAt": "2026-12-20",
+    "ex": "The shop is closed today.",
     "status": "ai-translated",
     "w": "closed"
   },

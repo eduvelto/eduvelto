@@ -21,9 +21,9 @@
     "w": "economically"
   },
   {
-    "bn": "এগুলো এমন বাস্তব সমস্যা যা যৌক্তিক আলোচনার মাধ্যমে সবচেয়ে কার্যকরভাবে মোকাবিলা করা যেতে পারে।",
-    "checkedAt": "2026-12-15",
-    "ex": "these are real problems that can be dealt with most effectively by rational discussion",
+    "bn": "এগুলো বাস্তব সমস্যা, যুক্তিসংগত আলোচনার মাধ্যমে সবচেয়ে কার্যকরভাবে মোকাবিলা করা যায়।",
+    "checkedAt": "2026-12-20",
+    "ex": "These are real problems that can be dealt with most effectively by rational discussion.",
     "status": "ai-translated",
     "w": "effectively"
   },
@@ -84,9 +84,9 @@
     "w": "ever"
   },
   {
-    "bn": "আপনি সর্বত্র ফাস্ট ফুডের দোকান খুঁজে পাবেন।",
-    "checkedAt": "2026-12-15",
-    "ex": "You find fast food stores everywhere",
+    "bn": "তুমি সর্বত্র ফাস্ট-ফুডের দোকান পাবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "You find fast-food stores everywhere.",
     "status": "ai-translated",
     "w": "everywhere"
   },

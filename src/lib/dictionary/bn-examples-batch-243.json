@@ -77,9 +77,9 @@
     "w": "least"
   },
   {
-    "bn": "দুটি উত্তরের কোনোটিই সঠিক নয়।",
-    "checkedAt": "2026-12-15",
-    "ex": "Neither answer is right.",
+    "bn": "উত্তর দুটির কোনোটিই সঠিক নয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Neither of the answers is right.",
     "status": "ai-translated",
     "w": "neither"
   },

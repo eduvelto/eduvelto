@@ -1,8 +1,8 @@
 [
   {
-    "bn": "আমার বাবার স্ট্রোক হওয়ার পর, তিনি যখনই কথা বলার চেষ্টা করতেন, মনে হতো যেন তিনি আবোলতাবোল বকছেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "After my father had a stroke, every time he tried to talk, it sounded like nonsense.",
+    "bn": "আমার সঙ্গে বাজে কথা বলা বন্ধ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Stop talking nonsense to me.",
     "status": "ai-translated",
     "w": "nonsense"
   },
@@ -35,16 +35,16 @@
     "w": "nuclear"
   },
   {
-    "bn": "সে তার পর্যবেক্ষণগুলো মেয়রকে জানিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "he reported his observations to the mayor",
+    "bn": "সে ক্লাস সম্পর্কে একটি আকর্ষণীয় পর্যবেক্ষণ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She made an interesting observation about the class.",
     "status": "ai-translated",
     "w": "observation"
   },
   {
-    "bn": "বেশিরভাগ নিরপেক্ষ পর্যবেক্ষক একমত হয়েছেন যে সামপ্রাস ভালো সার্ভিস করতে পারেননি।",
-    "checkedAt": "2026-12-13",
-    "ex": "Most impartial observers agreed that Sampras had not served well.",
+    "bn": "নির্বাচন কমিশনের একজন পর্যবেক্ষক কেন্দ্রটি পরিদর্শন করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "An observer from the election commission visited the centre.",
     "status": "ai-translated",
     "w": "observer"
   },
@@ -56,9 +56,9 @@
     "w": "obstacle"
   },
   {
-    "bn": "এই পর্যায়ে সে নিজের পর্যবেক্ষণ তুলে ধরার সুযোগটি লুফে নিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "At this point, she seized the occasion to make her own observation.",
+    "bn": "এই উপলক্ষে আমরা আমাদের শিক্ষকদের ধন্যবাদ জানাই।",
+    "checkedAt": "2026-12-20",
+    "ex": "On this occasion, we thank our teachers.",
     "status": "ai-translated",
     "w": "occasion"
   },
@@ -84,9 +84,9 @@
     "w": "offender"
   },
   {
-    "bn": "একজন কর্মকর্তা তার অধীনস্থদের জীবনের জন্য দায়ী।",
-    "checkedAt": "2026-12-13",
-    "ex": "an officer is responsible for the lives of his men",
+    "bn": "পুলিশ কর্মকর্তা দর্শনার্থীদের সাহায্য করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The police officer helped the visitors.",
     "status": "ai-translated",
     "w": "officer"
   },
@@ -105,9 +105,9 @@
     "w": "online"
   },
   {
-    "bn": "‘বিল কী কিনতে চায় বলে সে বলেছিল?’ বাক্যে ‘কী’ একটি অপারেটর, যা একটি ধ্বনিগতভাবে শূন্য চলককে যুক্ত করে।",
-    "checkedAt": "2026-12-13",
-    "ex": "In the sentence \"What did Bill say he wants to buy?\", \"what\" is an operator, binding a phonetically empty variable.",
+    "bn": "মেশিন চালক আটটায় কাজ শুরু করেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The machine operator starts work at eight.",
     "status": "ai-translated",
     "w": "operator"
   },
@@ -126,16 +126,16 @@
     "w": "opponent"
   },
   {
-    "bn": "ঊনবিংশ শতাব্দীর ধাঁচের নৃত্যশালায় অর্কেস্ট্রা নৃত্যশিল্পীদের জন্য সংগীত পরিবেশন করে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The orchestra plays music for the dancers to dance to in the 19th century-styled dance hall",
+    "bn": "অর্কেস্ট্রা নৃত্যশিল্পীদের জন্য সংগীত বাজিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The orchestra played music for the dancers.",
     "status": "ai-translated",
     "w": "orchestra"
   },
   {
-    "bn": "জনশুমারি ব্যুরো বাণিজ্য বিভাগের একটি অঙ্গ।",
-    "checkedAt": "2026-12-13",
-    "ex": "The Census Bureau is an organ of the Commerce Department",
+    "bn": "হৃৎপিণ্ড একটি অত্যাবশ্যক অঙ্গ।",
+    "checkedAt": "2026-12-20",
+    "ex": "The heart is a vital organ.",
     "status": "ai-translated",
     "w": "organ"
   },
@@ -154,9 +154,9 @@
     "w": "organized"
   },
   {
-    "bn": "তিনি মিটিংয়ের আয়োজক ছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "she was the organizer of the meeting",
+    "bn": "সে সভাটির আয়োজক ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She was the organizer of the meeting.",
     "status": "ai-translated",
     "w": "organizer"
   },

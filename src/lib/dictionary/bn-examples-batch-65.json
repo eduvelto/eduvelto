@@ -77,9 +77,9 @@
     "w": "resist"
   },
   {
-    "bn": "তিনি অনেক নাগরিকের কাছ থেকে ব্যাপক বিরোধিতার মুখোমুখি হয়েছিলেন।",
-    "checkedAt": "2026-12-11",
-    "ex": "he encountered a general feeling of resistance from many citizens",
+    "bn": "নাগরিকরা নতুন আইনের বিরুদ্ধে প্রতিরোধ দেখিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Citizens showed resistance to the new law.",
     "status": "ai-translated",
     "w": "resistance"
   },
@@ -134,8 +134,8 @@
   },
   {
     "bn": "এই মাটি পানি ধরে রাখে।",
-    "checkedAt": "2026-12-11",
-    "ex": "This soil retains water",
+    "checkedAt": "2026-12-20",
+    "ex": "This soil retains water.",
     "status": "ai-translated",
     "w": "retain"
   },
@@ -147,16 +147,16 @@
     "w": "retirement"
   },
   {
-    "bn": "ফরাসি সৈন্যদের বিশৃঙ্খল পশ্চাদপসরণ।",
-    "checkedAt": "2026-12-11",
-    "ex": "the disorderly retreat of French troops",
+    "bn": "সৈন্যরা তাদের পিছু হটা শুরু করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The troops began their retreat.",
     "status": "ai-translated",
     "w": "retreat"
   },
   {
-    "bn": "অপরাধীদের পরিচয় প্রকাশ সাধারণ মানুষের জন্য স্বস্তিদায়ক ছিল।",
-    "checkedAt": "2026-12-11",
-    "ex": "The revelation of the culprits' identities was cathartic for the populace",
+    "bn": "প্রকাশটি সবাইকে অবাক করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The revelation surprised everyone.",
     "status": "ai-translated",
     "w": "revelation"
   },

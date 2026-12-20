@@ -1,8 +1,8 @@
 [
   {
-    "bn": "প্রাচীন ভবনটি খুব পুরানো।",
-    "checkedAt": "2026-12-12",
-    "ex": "The ancient building is very old.",
+    "bn": "আমরা একটি প্রাচীন মন্দির পরিদর্শন করেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We visited an ancient temple.",
     "status": "ai-translated",
     "w": "ancient"
   },
@@ -56,9 +56,9 @@
     "w": "false"
   },
   {
-    "bn": "ফেব্রুয়ারি মাসে ২৮ দিন হয়।",
-    "checkedAt": "2026-12-12",
-    "ex": "February has 28 days.",
+    "bn": "ফেব্রুয়ারিতে সাধারণত ২৮ দিন থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "February usually has 28 days.",
     "status": "ai-translated",
     "w": "february"
   },
@@ -119,9 +119,9 @@
     "w": "national"
   },
   {
-    "bn": "নভেম্বর ঠাণ্ডা ও সুন্দর।",
-    "checkedAt": "2026-12-12",
-    "ex": "November is cool and nice.",
+    "bn": "আমার জন্মদিন নভেম্বরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "My birthday is in November.",
     "status": "ai-translated",
     "w": "november"
   },

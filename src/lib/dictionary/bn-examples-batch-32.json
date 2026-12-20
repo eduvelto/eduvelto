@@ -35,9 +35,9 @@
     "w": "cycle"
   },
   {
-    "bn": "বাঁধের নির্দিষ্ট করা স্থানেই কেবল নৌকা চালানো যেতে পারে।",
-    "checkedAt": "2026-12-08",
-    "ex": "Boats may only be used at places set aside for boating on the dam.",
+    "bn": "বাঁধটি নদীর পানি আটকে রাখে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The dam holds back the river water.",
     "status": "ai-translated",
     "w": "dam"
   },
@@ -91,9 +91,9 @@
     "w": "decision"
   },
   {
-    "bn": "গোলাগুলি শুরু হওয়ার সাথে সাথে আমরা মাটিতে শুয়ে পড়লাম।",
-    "checkedAt": "2026-12-08",
-    "ex": "We hit the deck as bullets began to fly.",
+    "bn": "আমরা জাহাজের ডেকে দাঁড়িয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We stood on the deck of the ship.",
     "status": "ai-translated",
     "w": "deck"
   },
@@ -133,16 +133,16 @@
     "w": "decrease"
   },
   {
-    "bn": "আমি কথা ও কাজে আমার প্রতিশ্রুতি রক্ষা করেছি।",
-    "checkedAt": "2026-12-08",
-    "ex": "I have fulfilled my promise in word and in deed.",
+    "bn": "অন্যদের সাহায্য করা একটি ভালো কাজ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Helping others is a good deed.",
     "status": "ai-translated",
     "w": "deed"
   },
   {
-    "bn": "তারা গভীরভাবে ক্ষতিটি অনুভব করেছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "They felt the loss deeply",
+    "bn": "তারা ক্ষতিটি গভীরভাবে অনুভব করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "They felt the loss deeply.",
     "status": "ai-translated",
     "w": "deeply"
   },

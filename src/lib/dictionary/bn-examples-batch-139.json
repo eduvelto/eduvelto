@@ -14,9 +14,9 @@
     "w": "viewer"
   },
   {
-    "bn": "আমাদের রুশদের দৃষ্টিভঙ্গি থেকে এই সমস্যাটি বিবেচনা করা উচিত।",
-    "checkedAt": "2026-12-13",
-    "ex": "we should consider this problem from the viewpoint of the Russians",
+    "bn": "আমাদের এই সমস্যাটি ভিন্ন দৃষ্টিভঙ্গি থেকে বিবেচনা করা উচিত।",
+    "checkedAt": "2026-12-20",
+    "ex": "We should consider this problem from a different viewpoint.",
     "status": "ai-translated",
     "w": "viewpoint"
   },
@@ -28,16 +28,16 @@
     "w": "villager"
   },
   {
-    "bn": "আসলে যুদ্ধক্ষেত্রে পরাজয় হলেও, জনমতের ওপর এর প্রভাবের কারণে টেট উত্তর ভিয়েতনামের জন্য কার্যত জয় ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "In fact a defeat on the battlefield, Tet was a virtual victory for the North, owing to its effect on public opinion.",
+    "bn": "আমরা একটি ভার্চুয়াল ক্লাসে উপস্থিত ছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We attended a virtual class.",
     "status": "ai-translated",
     "w": "virtual"
   },
   {
-    "bn": "আমি ছয় মাসের একটি ট্যুরিস্ট ভিসায় এসেছি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I came on a six-month tourist visa",
+    "bn": "আমি ছয় মাসের পর্যটন ভিসায় এসেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I came on a six-month tourist visa.",
     "status": "ai-translated",
     "w": "visa"
   },
@@ -49,9 +49,9 @@
     "w": "visual"
   },
   {
-    "bn": "প্রাকৃতিক সংরক্ষিত এলাকার স্বেচ্ছাসেবকরা এর রক্ষণাবেক্ষণে সহায়তার জন্য প্রতি রবিবার বাদে অন্য রবিবারে একত্রিত হন।",
-    "checkedAt": "2026-12-13",
-    "ex": "The volunteers at the nature reserve meet up ever other Sunday to help its upkeep",
+    "bn": "প্রকৃতি সংরক্ষণ এলাকার স্বেচ্ছাসেবীরা প্রতি অন্য রবিবারে মিলিত হয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "The volunteers at the nature reserve meet every other Sunday.",
     "status": "ai-translated",
     "w": "volunteer"
   },
@@ -63,23 +63,23 @@
     "w": "weakness"
   },
   {
-    "bn": "সে তার টুপিতে শোকের প্রতীক হিসেবে একটি কালো কাপড় পরেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "He wore a weed on his hat.",
+    "bn": "আমরা বাগান থেকে আগাছা তুলেছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We pulled the weeds from the garden.",
     "status": "ai-translated",
     "w": "weed"
   },
   {
-    "bn": "সে সরকারি ভাতার ওপর নির্ভর করে বেঁচে আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "she lives on welfare",
+    "bn": "শিশু কল্যাণ অত্যন্ত গুরুত্বপূর্ণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Child welfare is very important.",
     "status": "ai-translated",
     "w": "welfare"
   },
   {
-    "bn": "তারা গম ভাঙানো ও রুটি তৈরি করে হাত পাকানোর উদ্দেশ্যে এক বস্তা গম এবং এক বস্তা রাই কিনল।",
-    "checkedAt": "2026-12-13",
-    "ex": "They bought a sack of wheat and a sack of rye with the intent to try their hand at milling and baking",
+    "bn": "কৃষকরা এই মাঠে গম চাষ করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Farmers grow wheat in this field.",
     "status": "ai-translated",
     "w": "wheat"
   },
@@ -91,23 +91,23 @@
     "w": "widespread"
   },
   {
-    "bn": "আমার খালা শরৎকালে ফুটবল-বিধবা এবং শীত ও বসন্তের শুরুতে বাস্কেটবল-বিধবা।",
-    "checkedAt": "2026-12-13",
-    "ex": "My aunt is a football widow in the fall and a basketball widow in the winter and early spring",
+    "bn": "গত বছর সে বিধবা হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She became a widow last year.",
     "status": "ai-translated",
     "w": "widow"
   },
   {
-    "bn": "রাসায়নিক পদার্থগুলো সমস্ত বন্যপ্রাণী মেরে ফেলতে পারত।",
-    "checkedAt": "2026-12-13",
-    "ex": "chemicals could kill all the wildlife",
+    "bn": "রাসায়নিক পদার্থ সব বন্যপ্রাণীকে মেরে ফেলতে পারে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Chemicals could kill all the wildlife.",
     "status": "ai-translated",
     "w": "wildlife"
   },
   {
-    "bn": "ভিয়েতনাম থেকে ফরাসি সেনা প্রত্যাহার।",
-    "checkedAt": "2026-12-13",
-    "ex": "the withdrawal of French troops from Vietnam",
+    "bn": "গতকাল সৈন্য প্রত্যাহার শুরু হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The withdrawal of troops began yesterday.",
     "status": "ai-translated",
     "w": "withdrawal"
   },
@@ -133,9 +133,9 @@
     "w": "worldwide"
   },
   {
-    "bn": "পালানোর চেষ্টা করো না, ছোট্ট পোকা!",
-    "checkedAt": "2026-12-13",
-    "ex": "Don't try to run away, you little worm!",
+    "bn": "মাটিতে একটি কেঁচো আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "A worm is in the soil.",
     "status": "ai-translated",
     "w": "worm"
   },
@@ -147,9 +147,9 @@
     "w": "worried"
   },
   {
-    "bn": "আজ আমার আরও খারাপ লাগছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I feel worse today",
+    "bn": "আজ আমি আরও খারাপ বোধ করছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I feel worse today.",
     "status": "ai-translated",
     "w": "worse"
   },
@@ -168,9 +168,9 @@
     "w": "worthwhile"
   },
   {
-    "bn": "কবজির এক ঝটকায় সে তার সতীর্থের দিকে ফ্রিসবিটি ছুড়ে দিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "With a flick of the wrist, he threw the frisbee to a team-mate",
+    "bn": "কব্জির এক ঝাঁকুনিতে সে বলটি ছুড়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "With a flick of the wrist, he threw the ball.",
     "status": "ai-translated",
     "w": "wrist"
   }

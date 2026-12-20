@@ -21,9 +21,9 @@
     "w": "child"
   },
   {
-    "bn": "আমি প্রতিদিন সকালে ভোরে ঘুম থেকে উঠি।",
-    "checkedAt": "2026-12-07",
-    "ex": "I get up early every morning.",
+    "bn": "আমরা একটি ভোরের ট্রেন ধরেছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We took an early train.",
     "status": "ai-translated",
     "w": "early"
   },
@@ -49,9 +49,9 @@
     "w": "help"
   },
   {
-    "bn": "আমি স্কুল শেষে বাড়ি যাই।",
-    "checkedAt": "2026-12-07",
-    "ex": "I go home after school.",
+    "bn": "এটি আমার বাড়ি।",
+    "checkedAt": "2026-12-20",
+    "ex": "This is my home.",
     "status": "ai-translated",
     "w": "home"
   },

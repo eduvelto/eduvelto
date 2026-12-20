@@ -21,9 +21,9 @@
     "w": "quest"
   },
   {
-    "bn": "ছাদটি মেরামত করা লাভজনক হবে কিনা তা সিদ্ধান্ত নেওয়ার আগে চলুন এটার একটা প্রাক্কলন বা খরচের হিসাব নিয়ে নিই।",
-    "checkedAt": "2026-12-11",
-    "ex": "Let's get a quotation for repairing the roof before we decide whether it's worth doing.",
+    "bn": "বইটি একটি বিখ্যাত কবিতার উদ্ধৃতি দিয়ে শুরু হয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "The book begins with a quotation from a famous poem.",
     "status": "ai-translated",
     "w": "quotation"
   },
@@ -56,9 +56,9 @@
     "w": "raise"
   },
   {
-    "bn": "নবম ইনিংসে সে একটি সিঙ্গেল মেরে আক্রমণ শুরুর সূচনা করেছিল।",
-    "checkedAt": "2026-12-11",
-    "ex": "he singled to start a rally in the 9th inning",
+    "bn": "হাজার হাজার মানুষ সমাবেশে উপস্থিত হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Thousands of people attended the rally.",
     "status": "ai-translated",
     "w": "rally"
   },
@@ -98,9 +98,9 @@
     "w": "reader"
   },
   {
-    "bn": "পরিস্থিতির একটি বাস্তবসম্মত মূল্যায়ন।",
-    "checkedAt": "2026-12-11",
-    "ex": "A realistic appraisal of the situation.",
+    "bn": "কিছু বিলম্ব আশা করা বাস্তবসম্মত।",
+    "checkedAt": "2026-12-20",
+    "ex": "It is realistic to expect some delay.",
     "status": "ai-translated",
     "w": "realistic"
   },

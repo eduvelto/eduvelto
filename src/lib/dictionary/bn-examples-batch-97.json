@@ -14,9 +14,9 @@
     "w": "amount"
   },
   {
-    "bn": "গড় নম্বরগুলো ভালো।",
-    "checkedAt": "2026-12-12",
-    "ex": "The average marks are good.",
+    "bn": "গ্রীষ্মে ঢাকার গড় তাপমাত্রা বেশি থাকে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The average temperature in Dhaka is high in summer.",
     "status": "ai-translated",
     "w": "average"
   },

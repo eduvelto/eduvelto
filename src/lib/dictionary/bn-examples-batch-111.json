@@ -7,9 +7,9 @@
     "w": "dictator"
   },
   {
-    "bn": "আপনি যদি কোনো শব্দের অর্থ জানতে চান, তবে তা অভিধানে খুঁজে দেখুন।",
-    "checkedAt": "2026-12-13",
-    "ex": "If you want to know the meaning of a word, look it up in the dictionary",
+    "bn": "কোনো শব্দের অর্থ জানতে চাইলে অভিধানে খুঁজে দেখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "If you want to know the meaning of a word, look it up in the dictionary.",
     "status": "ai-translated",
     "w": "dictionary"
   },
@@ -21,23 +21,23 @@
     "w": "difficulty"
   },
   {
-    "bn": "প্রতারণা করা তার মর্যাদার হানিকর ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "it was beneath his dignity to cheat",
+    "bn": "তিনি সবার সঙ্গে মর্যাদার সঙ্গে আচরণ করতেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He treated everyone with dignity.",
     "status": "ai-translated",
     "w": "dignity"
   },
   {
-    "bn": "হতাশাজনক পরিস্থিতিতে একটি কঠিন উভয়সংকট! কুখ্যাতি নিয়ে কাজ করা, নাকি স্থান ত্যাগ করা।",
-    "checkedAt": "2026-12-13",
-    "ex": "A strong dilemma in a desperate case! / To act with infamy, or quit the place",
+    "bn": "সে একটি দ্বিধার মুখোমুখি হয়েছিল: থাকবে নাকি চলে যাবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She faced a dilemma: stay or leave.",
     "status": "ai-translated",
     "w": "dilemma"
   },
   {
-    "bn": "ফ্রান্সিস গুরি ডব্লিউআইপিও-র পরিচালক।",
-    "checkedAt": "2026-12-13",
-    "ex": "Francis Gurry is director of WIPO",
+    "bn": "তিনি বিদ্যালয়ের পরিচালক।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is the director of the school.",
     "status": "ai-translated",
     "w": "director"
   },
@@ -63,9 +63,9 @@
     "w": "disc"
   },
   {
-    "bn": "কোন বিষয়ে তার ডক্টরেট ডিগ্রি রয়েছে?",
-    "checkedAt": "2026-12-13",
-    "ex": "in what discipline is his doctorate?",
+    "bn": "সফল হতে শিক্ষার্থীদের শৃঙ্খলা দরকার।",
+    "checkedAt": "2026-12-20",
+    "ex": "Students need discipline to succeed.",
     "status": "ai-translated",
     "w": "discipline"
   },
@@ -84,44 +84,44 @@
     "w": "displace"
   },
   {
-    "bn": "তার হাতে থাকা সমস্ত সম্পদ ব্যবহার করেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "used all the resources at his disposal",
+    "bn": "বর্জ্যের নিরাপদ নিষ্পত্তি গুরুত্বপূর্ণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Safe disposal of waste is important.",
     "status": "ai-translated",
     "w": "disposal"
   },
   {
-    "bn": "আমার ছোট রকের ম্যাগাজিনটির বিতরণ প্রায় ৩,০০০।",
-    "checkedAt": "2026-12-13",
-    "ex": "The distribution of my little rock magazine is about 3,000.",
+    "bn": "খাদ্য বিতরণ সকালে শুরু হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The distribution of food began in the morning.",
     "status": "ai-translated",
     "w": "distribution"
   },
   {
-    "bn": "এটি একটি দুঃখজনক সত্য যে এখন ৪৩% বিবাহ বিচ্ছেদপ্রাপ্ত।",
-    "checkedAt": "2026-12-13",
-    "ex": "It is a sad fact that 43% of marriages are now divorced.",
+    "bn": "তিনি বিবাহবিচ্ছেদপ্রাপ্ত এবং একা থাকেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is divorced and lives alone.",
     "status": "ai-translated",
     "w": "divorced"
   },
   {
-    "bn": "বন্যপ্রাণী সম্পর্কে একটি প্রামাণ্যচিত্র।",
-    "checkedAt": "2026-12-13",
-    "ex": "a documentary about wildlife",
+    "bn": "আমরা বন্যপ্রাণী সম্পর্কে একটি তথ্যচিত্র দেখেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We watched a documentary about wildlife.",
     "status": "ai-translated",
     "w": "documentary"
   },
   {
-    "bn": "মার্কিন যুক্তরাষ্ট্রে ডলার কয়েন কখনো জনপ্রিয় হয়নি।",
-    "checkedAt": "2026-12-13",
-    "ex": "the dollar coin has never been popular in the United States",
+    "bn": "এর দাম দশ ডলার।",
+    "checkedAt": "2026-12-20",
+    "ex": "It costs ten dollars.",
     "status": "ai-translated",
     "w": "dollar"
   },
   {
-    "bn": "আমি ভূমিকম্পের ক্ষতিগ্রস্তদের জন্য রেড ক্রসে রক্তদান করেছি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I donated blood to the Red Cross for the victims of the earthquake",
+    "bn": "ভূমিকম্পে ক্ষতিগ্রস্তদের জন্য আমি রেড ক্রসকে রক্ত দান করেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I donated blood to the Red Cross for the victims of the earthquake.",
     "status": "ai-translated",
     "w": "donate"
   },
@@ -133,9 +133,9 @@
     "w": "dot"
   },
   {
-    "bn": "এই কোডটিকে জাভাস্ক্রিপ্টে কীভাবে রূপান্তর করতে হয় সে বিষয়ে আমার সন্দেহ আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I have doubts about how to convert this code to JavaScript.",
+    "bn": "এই উত্তর সম্পর্কে আমার সন্দেহ আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "I have a doubt about this answer.",
     "status": "ai-translated",
     "w": "doubt"
   },
@@ -154,9 +154,9 @@
     "w": "dramatic"
   },
   {
-    "bn": "প্রবাদ: একজন কর্মকর্তা তার কার্যালয়ে যতটা মহৎ, একটি কুয়ো জল উত্তোলনে ততটাই সমৃদ্ধ।",
-    "checkedAt": "2026-12-13",
-    "ex": "Proverb: An official is great in his office as a well is rich in drawings of water.",
+    "bn": "সে একটি বাড়ির ছবি এঁকেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She made a drawing of a house.",
     "status": "ai-translated",
     "w": "drawing"
   },
@@ -168,9 +168,9 @@
     "w": "drown"
   },
   {
-    "bn": "রেশনিং অন্তত এই সময়ের মেয়াদ পর্যন্ত চলবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Rationing will last at least for the duration.",
+    "bn": "কোর্সটির মেয়াদ ছয় মাস।",
+    "checkedAt": "2026-12-20",
+    "ex": "The duration of the course is six months.",
     "status": "ai-translated",
     "w": "duration"
   }

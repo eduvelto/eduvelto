@@ -14,9 +14,9 @@
     "w": "creation"
   },
   {
-    "bn": "কেনেথ ই. আইভারসন ছিলেন এপিএলের স্রষ্টা।",
-    "checkedAt": "2026-12-13",
-    "ex": "Kenneth E. Iverson was the creator of APL.",
+    "bn": "সে এই ভিডিও সিরিজের স্রষ্টা।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is the creator of this video series.",
     "status": "ai-translated",
     "w": "creator"
   },
@@ -28,9 +28,9 @@
     "w": "crime"
   },
   {
-    "bn": "সংকটের পর হয় রোগী মারা যায় অথবা সুস্থ হয়ে ওঠে।",
-    "checkedAt": "2026-12-13",
-    "ex": "after the crisis the patient either dies or gets better",
+    "bn": "দেশটি একটি অর্থনৈতিক সংকটের মুখোমুখি।",
+    "checkedAt": "2026-12-20",
+    "ex": "The country is facing an economic crisis.",
     "status": "ai-translated",
     "w": "crisis"
   },
@@ -49,9 +49,9 @@
     "w": "crowded"
   },
   {
-    "bn": "জাহাজডুবি থেকে উদ্ধার করা সম্পদ স্বয়ংক্রিয়ভাবে রাজশক্তির সম্পত্তিতে পরিণত হয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "Treasure recovered from shipwrecks automatically becomes property of the Crown.",
+    "bn": "রানি একটি সোনার মুকুট পরেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The queen wore a gold crown.",
     "status": "ai-translated",
     "w": "crown"
   },
@@ -70,16 +70,16 @@
     "w": "cupboard"
   },
   {
-    "bn": "তিনি তার মাথা কামাতে এত সময় নিয়েছিলেন যে আমরা পর্দা ওঠার ৪৫ মিনিট পরে পৌঁছেছিলাম এবং আমাদের দেরিতে প্রবেশ করতে দেওয়া হয়নি।",
-    "checkedAt": "2026-12-13",
-    "ex": "He took so long to shave his head that we arrived 45 minutes after curtain and were denied late entry.",
+    "bn": "অনুগ্রহ করে পর্দাটি বন্ধ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please close the curtain.",
     "status": "ai-translated",
     "w": "curtain"
   },
   {
-    "bn": "আমি বহু বছর ধরে এই দর্জির দোকান থেকে সেবা নিচ্ছি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I have given this tailor my custom for many years",
+    "bn": "অতিথিদের উষ্ণভাবে অভ্যর্থনা জানানো একটি রীতি।",
+    "checkedAt": "2026-12-20",
+    "ex": "It is a custom to greet guests warmly.",
     "status": "ai-translated",
     "w": "custom"
   },
@@ -91,9 +91,9 @@
     "w": "customer"
   },
   {
-    "bn": "আশা করি, কোনো উপকার না পেলেও কৃতজ্ঞতা স্বীকার না করা খুব বেশি সংশয়বাদী রূঢ়তা নয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "I hope it is no very cynical asperity not to confess obligations where no benefit has been received",
+    "bn": "সে রাজনীতি সম্পর্কে সন্দেহপ্রবণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is cynical about politics.",
     "status": "ai-translated",
     "w": "cynical"
   },
@@ -112,9 +112,9 @@
     "w": "damage"
   },
   {
-    "bn": "বিদেশি অতিথিদের রুচি মেটানোর জন্য মনমার্ত্রেজুড়ে নতুন ধরনের নৃত্য ছড়িয়ে পড়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "New dancings pervaded the length and breadth of Montmartre in order to suit the taste of foreign patrons",
+    "bn": "নাচ একটি ভালো ব্যায়াম।",
+    "checkedAt": "2026-12-20",
+    "ex": "Dancing is good exercise.",
     "status": "ai-translated",
     "w": "dancing"
   },
@@ -126,37 +126,37 @@
     "w": "data"
   },
   {
-    "bn": "আমার ব্যক্তিগত অর্গানাইজারে আমার সব পরিচিতজনের একটি ডাটাবেস আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I have a database of all my contacts in my personal organizer.",
+    "bn": "বিদ্যালয়টি শিক্ষার্থীদের তথ্য একটি ডেটাবেসে সংরক্ষণ করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The school stores student records in a database.",
     "status": "ai-translated",
     "w": "database"
   },
   {
-    "bn": "মা দিবস সবসময় একই তারিখে হয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "Mother's Day is always on the same date",
+    "bn": "আজ তারিখ কত?",
+    "checkedAt": "2026-12-20",
+    "ex": "What is the date today?",
     "status": "ai-translated",
     "w": "date"
   },
   {
-    "bn": "আমাকে এই সময়সীমার মধ্যে কাজ শেষ করতেই হবে, নইলে আমার বস আমাকে মেরে ফেলবেন!",
-    "checkedAt": "2026-12-13",
-    "ex": "I must make this deadline or my boss will kill me!",
+    "bn": "আবেদনের শেষ তারিখ শুক্রবার।",
+    "checkedAt": "2026-12-20",
+    "ex": "The application deadline is Friday.",
     "status": "ai-translated",
     "w": "deadline"
   },
   {
-    "bn": "দুর্ঘটনার ধ্বংসাবশেষ।",
-    "checkedAt": "2026-12-13",
-    "ex": "debris from the crash",
+    "bn": "দুর্ঘটনার ধ্বংসাবশেষ রাস্তা ঢেকে ফেলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Debris from the crash covered the road.",
     "status": "ai-translated",
     "w": "debris"
   },
   {
-    "bn": "আমি আপনার কাছে ঋণী।",
-    "checkedAt": "2026-12-13",
-    "ex": "I am in your debt.",
+    "bn": "তার পরিশোধ করার মতো বড় ঋণ আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He has a large debt to repay.",
     "status": "ai-translated",
     "w": "debt"
   },

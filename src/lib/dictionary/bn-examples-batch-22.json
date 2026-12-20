@@ -1,8 +1,8 @@
 [
   {
-    "bn": "জীবন সামনের দিকে যাপন করা হয়, কিন্তু পেছনে তাকিয়ে বোঝা যায়।—সোয়েরেন কিয়ের্কেগার",
-    "checkedAt": "2026-12-07",
-    "ex": "Life is lived forwards, but understood backwards.—Søren Kierkegaard",
+    "bn": "সে দুই পা পেছনের দিকে নিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He took two steps backwards.",
     "status": "ai-translated",
     "w": "backwards"
   },
@@ -42,9 +42,9 @@
     "w": "ban"
   },
   {
-    "bn": "রাস্তাটির পাশে সারিবদ্ধভাবে সারা রাত খোলা বার ছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "The street was lined with all-night bars.",
+    "bn": "জানালাটিতে লোহার শিক আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The window has iron bars.",
     "status": "ai-translated",
     "w": "bar"
   },
@@ -98,16 +98,16 @@
     "w": "basket"
   },
   {
-    "bn": "তুমি তো অনেকক্ষণ ধরে ব্যাট করছ। এবার কি আমি একটা ব্যাট পেতে পারি?",
-    "checkedAt": "2026-12-07",
-    "ex": "You've been in for ages. Can I have a bat now?",
+    "bn": "একটি বাদুড় রাতে বেরিয়ে উড়ে যায়।",
+    "checkedAt": "2026-12-20",
+    "ex": "A bat flies out at night.",
     "status": "ai-translated",
     "w": "bat"
   },
   {
-    "bn": "তারা গৃহযুদ্ধের যুদ্ধক্ষেত্রগুলো ঘুরে দেখেছিলেন।",
-    "checkedAt": "2026-12-07",
-    "ex": "they made a tour of Civil War battlefields",
+    "bn": "যুদ্ধক্ষেত্রটি এখন একটি শান্ত মাঠ।",
+    "checkedAt": "2026-12-20",
+    "ex": "The battlefield is now a quiet field.",
     "status": "ai-translated",
     "w": "battlefield"
   },
@@ -154,9 +154,9 @@
     "w": "beloved"
   },
   {
-    "bn": "অভিনয়ের অংশ হিসেবে, ওই মোটা ক্লোনের বেল্ট ছিঁড়ে গেল, যার ফলে তার প্যান্ট নিচে পড়ে গেল।",
-    "checkedAt": "2026-12-07",
-    "ex": "As part of the act, the fat clown's belt broke, causing his pants to fall down.",
+    "bn": "সে তার প্যান্টের সঙ্গে একটি কালো বেল্ট পরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He wears a black belt with his trousers.",
     "status": "ai-translated",
     "w": "belt"
   },

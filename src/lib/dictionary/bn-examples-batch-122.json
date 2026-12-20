@@ -1,8 +1,8 @@
 [
   {
-    "bn": "প্রতি সপ্তাহে কয়েক মিনিট নাড়াচাড়া করার পর, সে তার ঘাড়ের ব্যথা থেকে কয়েক দিনের জন্য স্বস্তি পেয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "After a few minutes of manipulation each week, she obtained days of relief from her neck pain.",
+    "bn": "দামের কারসাজি ক্রেতাদের ক্ষতি করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The manipulation of prices harmed buyers.",
     "status": "ai-translated",
     "w": "manipulation"
   },
@@ -14,23 +14,23 @@
     "w": "manufacturing"
   },
   {
-    "bn": "আমি এই ম্যাপে আর খেলতে চাই না!",
-    "checkedAt": "2026-12-13",
-    "ex": "I don't want to play this map again!",
+    "bn": "এই মানচিত্রটি ঢাকার রাস্তাগুলো দেখায়।",
+    "checkedAt": "2026-12-20",
+    "ex": "This map shows the roads of Dhaka.",
     "status": "ai-translated",
     "w": "map"
   },
   {
-    "bn": "বিজয়ের ব্যবধান।",
-    "checkedAt": "2026-12-13",
-    "ex": "the margin of victory",
+    "bn": "প্রান্তে তোমার নাম লেখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Write your name in the margin.",
     "status": "ai-translated",
     "w": "margin"
   },
   {
-    "bn": "তারা বিথোভেনের রচিত একটি মেস বা প্রার্থনা সংগীত বাজিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "they played a Mass composed by Beethoven",
+    "bn": "বাক্সটির ভর পাঁচ কিলোগ্রাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "The mass of the box is five kilograms.",
     "status": "ai-translated",
     "w": "mass"
   },
@@ -42,9 +42,9 @@
     "w": "match"
   },
   {
-    "bn": "দলটির উন্নীত হওয়ার একটি গাণিতিক সম্ভাবনা রয়েছে, তবে তাদের পরবর্তী সাতটি ম্যাচ জিততে হবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The team has a mathematical chance of being promoted, but they need to win the next seven matches.",
+    "bn": "তার শক্তিশালী গাণিতিক দক্ষতা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She has strong mathematical skills.",
     "status": "ai-translated",
     "w": "mathematical"
   },
@@ -56,23 +56,23 @@
     "w": "means"
   },
   {
-    "bn": "পরিমাপগুলো সতর্কতার সাথে করা হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the measurements were carefully done",
+    "bn": "ঘরটির মাপ নাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Take a measurement of the room.",
     "status": "ai-translated",
     "w": "measurement"
   },
   {
-    "bn": "এই গেমে এমন একটি ব্যবস্থা আছে যেখানে কিনারার দিকে দৌড়ালে নিচে পড়ে যাওয়ার বদলে স্বয়ংক্রিয়ভাবে লাফ দেওয়া হয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "This game has a mechanic where if you run toward a ledge you automatically jump off rather than just falling.",
+    "bn": "মেকানিক আমাদের গাড়ি মেরামত করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The mechanic repaired our car.",
     "status": "ai-translated",
     "w": "mechanic"
   },
   {
-    "bn": "পিয়ানো বাদকটি অতিরিক্ত যান্ত্রিক ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The pianist was too mechanical.",
+    "bn": "এটি একটি যান্ত্রিক ঘড়ি।",
+    "checkedAt": "2026-12-20",
+    "ex": "This is a mechanical watch.",
     "status": "ai-translated",
     "w": "mechanical"
   },
@@ -84,9 +84,9 @@
     "w": "media"
   },
   {
-    "bn": "তুমি কি নিয়মিত তোমার ওষুধ খাচ্ছো?",
-    "checkedAt": "2026-12-13",
-    "ex": "Have you been taking your medication? [uncountable]",
+    "bn": "তুমি কি তোমার ওষুধ খাচ্ছ?",
+    "checkedAt": "2026-12-20",
+    "ex": "Have you been taking your medication?",
     "status": "ai-translated",
     "w": "medication"
   },
@@ -112,30 +112,30 @@
     "w": "memorable"
   },
   {
-    "bn": "স্মৃতিশক্তি হলো এমন একটি ক্ষমতা যা সব প্রাণীরই থাকে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Memory is a facility common to all animals.",
+    "bn": "নাম মনে রাখার ক্ষেত্রে আমার স্মৃতি ভালো।",
+    "checkedAt": "2026-12-20",
+    "ex": "I have a good memory for names.",
     "status": "ai-translated",
     "w": "memory"
   },
   {
-    "bn": "অনেক মেন্টর দাবি করেন, সন্তুষ্টির অনুভূতির কারণে তারা বৃত্তিমূলক কর্মীদের সঙ্গে বিনামূল্যে কাজ করবেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Many mentors claim that they would work with the vocationers for free because of the sense of satisfaction the interaction provides",
+    "bn": "আমার শিক্ষক আমার পরামর্শদাতা।",
+    "checkedAt": "2026-12-20",
+    "ex": "My teacher is my mentor.",
     "status": "ai-translated",
     "w": "mentor"
   },
   {
-    "bn": "মেনুটি ফরাসি ভাষায় ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the menu was in French",
+    "bn": "তালিকাটি ফরাসি ভাষায় ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The menu was in French.",
     "status": "ai-translated",
     "w": "menu"
   },
   {
-    "bn": "সে গতির পাগল — খুব দ্রুত গাড়ি চালায়।",
-    "checkedAt": "2026-12-13",
-    "ex": "He's some kind of speed merchant — he drives way too fast",
+    "bn": "তিনি একজন চাল ব্যবসায়ী।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a rice merchant.",
     "status": "ai-translated",
     "w": "merchant"
   },
@@ -147,9 +147,9 @@
     "w": "mercy"
   },
   {
-    "bn": "ডেস্কটপ রূপক; বর্জ্যের ঝুড়ির রূপক।",
-    "checkedAt": "2026-12-13",
-    "ex": "desktop metaphor; wastebasket metaphor",
+    "bn": "'সময় একজন চোর' একটি রূপক।",
+    "checkedAt": "2026-12-20",
+    "ex": "'Time is a thief' is a metaphor.",
     "status": "ai-translated",
     "w": "metaphor"
   },
@@ -161,16 +161,16 @@
     "w": "methodology"
   },
   {
-    "bn": "ভিড়ের মাঝখানে।",
-    "checkedAt": "2026-12-13",
-    "ex": "in the midst of the crowd",
+    "bn": "আমরা ভিড়ের মাঝখানে দাঁড়িয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We stood in the midst of the crowd.",
     "status": "ai-translated",
     "w": "midst"
   },
   {
-    "bn": "শটটি অনেক দূর দিয়ে লক্ষ্যভ্রষ্ট হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The shot missed by a mile.",
+    "bn": "গ্রামটি দুই মাইল দূরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The village is two miles away.",
     "status": "ai-translated",
     "w": "mile"
   }

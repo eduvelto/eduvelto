@@ -28,9 +28,9 @@
     "w": "gather"
   },
   {
-    "bn": "সে তার পিতৃসুলভ দৃষ্টি আমার দিকে নিবদ্ধ করল।",
-    "checkedAt": "2026-12-08",
-    "ex": "he fixed his paternal gaze on me",
+    "bn": "সে দরজার দিকে তার দৃষ্টি স্থির করল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She fixed her gaze on the door.",
     "status": "ai-translated",
     "w": "gaze"
   },
@@ -105,9 +105,9 @@
     "w": "gift"
   },
   {
-    "bn": "হেই, আমরা আবার কবে সেই হোটেলের কাজটা পাব?",
-    "checkedAt": "2026-12-08",
-    "ex": "Hey, when are we gonna get that hotel gig again?",
+    "bn": "ব্যান্ডটি হোটেলে একটি অনুষ্ঠান পরিবেশন করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The band played a gig at the hotel.",
     "status": "ai-translated",
     "w": "gig"
   },
@@ -140,9 +140,9 @@
     "w": "grain"
   },
   {
-    "bn": "ফাইল সি হলো গ্র্যান্ডফাদার কারণ এটি ফাইল বি তৈরি করতে ব্যবহৃত হয়েছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "File C is the grandfather because it was used to create file B",
+    "bn": "আমার দাদা আমাদের গল্প বলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "My grandfather tells us stories.",
     "status": "ai-translated",
     "w": "grandfather"
   },

@@ -7,9 +7,9 @@
     "w": "cap"
   },
   {
-    "bn": "সে তার বন্ধুদের সাথে তাস খেলল।",
-    "checkedAt": "2026-12-12",
-    "ex": "He played cards with his friends.",
+    "bn": "ফটকে তোমার পরিচয়পত্র দেখাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Show your identity card at the gate.",
     "status": "ai-translated",
     "w": "card"
   },
@@ -63,16 +63,16 @@
     "w": "champion"
   },
   {
-    "bn": "নাগরিক অধিকারের পক্ষে তার সংগ্রাম শেষ পর্যন্ত সফল হয়েছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "His championship of civil rights eventually bore fruit.",
+    "bn": "বাংলাদেশ গত বছর চ্যাম্পিয়নশিপ জিতেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Bangladesh won the championship last year.",
     "status": "ai-translated",
     "w": "championship"
   },
   {
-    "bn": "ভূমিকম্পের পর স্থানীয় হাসপাতালটি বিশৃঙ্খল অবস্থার মধ্যে ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "After the earthquake, the local hospital was in chaos",
+    "bn": "ভূমিকম্পের পর স্থানীয় হাসপাতালটি বিশৃঙ্খল অবস্থায় ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "After the earthquake, the local hospital was in chaos.",
     "status": "ai-translated",
     "w": "chaos"
   },
@@ -84,16 +84,16 @@
     "w": "chapter"
   },
   {
-    "bn": "অনুষ্ঠানটি স্থানীয় দাতব্য সংস্থাগুলোর জন্য তহবিল সংগ্রহ করেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "The event raised money for local charities",
+    "bn": "অনুষ্ঠানটি স্থানীয় দাতব্য সংস্থার জন্য অর্থ সংগ্রহ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The event raised money for local charities.",
     "status": "ai-translated",
     "w": "charity"
   },
   {
-    "bn": "এটি জাদুর মতো কাজ করে।",
-    "checkedAt": "2026-12-12",
-    "ex": "It works like a charm.",
+    "bn": "তার হাসিতে দারুণ আকর্ষণ আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Her smile has great charm.",
     "status": "ai-translated",
     "w": "charm"
   },
@@ -119,9 +119,9 @@
     "w": "chase"
   },
   {
-    "bn": "এই চেরুটগুলোই আসল জিনিস।",
-    "checkedAt": "2026-12-12",
-    "ex": "These cheroots are the real cheese",
+    "bn": "আমি আমার রুটিতে পনির পছন্দ করি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I like cheese on my bread.",
     "status": "ai-translated",
     "w": "cheese"
   },
@@ -133,16 +133,16 @@
     "w": "chef"
   },
   {
-    "bn": "মাটির রসায়ন।",
-    "checkedAt": "2026-12-12",
-    "ex": "the chemistry of soil",
+    "bn": "রসায়ন আমার প্রিয় বিষয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Chemistry is my favourite subject.",
     "status": "ai-translated",
     "w": "chemistry"
   },
   {
-    "bn": "মালবাহী ট্রেনের সঙ্গে সাহসের খেলা খেলো না; তোমার হার নিশ্চিত।",
-    "checkedAt": "2026-12-12",
-    "ex": "Don't play chicken with a freight train; you're guaranteed to lose",
+    "bn": "আমরা আমাদের উঠানে মুরগি পালি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We keep chickens in our yard.",
     "status": "ai-translated",
     "w": "chicken"
   },
@@ -161,9 +161,9 @@
     "w": "chocolate"
   },
   {
-    "bn": "সে আমার সিগারেট ধরাতে উঠে দাঁড়াল, তারপর স্বস্তিতে তার বেতের চেয়ারে আবার হেলান দিয়ে বসল। চা হালকা ছিল, তবে হট-প্লেটের কল্যাণে ঠান্ডা হয়নি।",
-    "checkedAt": "2026-12-12",
-    "ex": "He rose to light my cigarette, then sank back into his wicker chair contentedly. The tea was weak, but not cold, thanks to the hot-plate",
+    "bn": "সিগারেট স্বাস্থ্যের জন্য ক্ষতিকর।",
+    "checkedAt": "2026-12-20",
+    "ex": "Cigarettes are harmful to health.",
     "status": "ai-translated",
     "w": "cigarette"
   },

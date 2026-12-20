@@ -1,8 +1,8 @@
 [
   {
-    "bn": "দ্বীপটির পূর্ব প্রান্ত।",
-    "checkedAt": "2026-12-13",
-    "ex": "the eastern end of the island",
+    "bn": "আমরা দ্বীপটির পূর্ব প্রান্ত পরিদর্শন করেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We visited the eastern end of the island.",
     "status": "ai-translated",
     "w": "eastern"
   },
@@ -14,16 +14,16 @@
     "w": "ecological"
   },
   {
-    "bn": "ম্যারি ব্যাংকিংয়ে যাওয়ার আগে পাঁচ বছর অর্থনীতি নিয়ে পড়াশোনা করেছিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Mary studied economics for five years before going into banking",
+    "bn": "মেরি ব্যাংকিংয়ে যাওয়ার আগে পাঁচ বছর অর্থনীতি পড়েছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "Mary studied economics for five years before going into banking.",
     "status": "ai-translated",
     "w": "economics"
   },
   {
-    "bn": "প্রথম সংস্করণটি দ্রুত বিক্রি হয়ে গিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The first edition was soon sold.",
+    "bn": "প্রথম সংস্করণটি শীঘ্রই বিক্রি হয়ে গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The first edition soon sold out.",
     "status": "ai-translated",
     "w": "edition"
   },
@@ -63,16 +63,16 @@
     "w": "efficiency"
   },
   {
-    "bn": "বাবার দিক থেকে অহংকারের চাচাতো ভাই।",
-    "checkedAt": "2026-12-13",
-    "ex": "the cousin of ego on the father's side",
+    "bn": "তার বড় অহংকার তার সঙ্গে কাজ করা কঠিন করে তুলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "His big ego made him hard to work with.",
     "status": "ai-translated",
     "w": "ego"
   },
   {
-    "bn": "তার কোটের কনুইয়ের অংশে তালি লাগানো ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "his coat had patches over the elbows",
+    "bn": "তার কোটের কনুইয়ের ওপর তালি ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "His coat had patches over the elbows.",
     "status": "ai-translated",
     "w": "elbow"
   },
@@ -105,37 +105,37 @@
     "w": "element"
   },
   {
-    "bn": "পরিসংখ্যানের একটি সহজ সমস্যা।",
-    "checkedAt": "2026-12-13",
-    "ex": "an elementary problem in statistics",
+    "bn": "শিশুরা প্রাথমিক বিদ্যালয়ে পড়তে শেখে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Children learn to read at elementary school.",
     "status": "ai-translated",
     "w": "elementary"
   },
   {
-    "bn": "আক্কাদীয় হিয়ারোগ্লিফের কোর্সটি বাদ দেওয়া যাক।",
-    "checkedAt": "2026-12-13",
-    "ex": "Let's eliminate the course on Akkadian hieroglyphics",
+    "bn": "আমাদের এই সমস্যাটি দূর করতে হবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "We must eliminate this problem.",
     "status": "ai-translated",
     "w": "eliminate"
   },
   {
-    "bn": "সমাজের অভিজাত শ্রেণি।",
-    "checkedAt": "2026-12-13",
-    "ex": "the elite of society",
+    "bn": "সে দেশের রাজনৈতিক অভিজাত শ্রেণির অন্তর্ভুক্ত।",
+    "checkedAt": "2026-12-20",
+    "ex": "She belongs to the country's political elite.",
     "status": "ai-translated",
     "w": "elite"
   },
   {
-    "bn": "সুইমিং পুল থেকে ফেরার পর আলিশিয়া অনেক ভালো বোধ করেছিল, যদিও সে তখনও কিছুটা লজ্জিত ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "After returning from the pool, Aleshia felt significantly better, though she was still slightly embarrassed.",
+    "bn": "তার নাম ভুলে গিয়ে সে বিব্রত বোধ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She felt embarrassed when she forgot his name.",
     "status": "ai-translated",
     "w": "embarrassed"
   },
   {
-    "bn": "কেভিন, তুমি এই পরিবারের জন্য একটি লজ্জার কারণ।",
-    "checkedAt": "2026-12-13",
-    "ex": "Kevin, you are an embarrassment to this family.",
+    "bn": "সবার সামনে পড়ে গিয়ে সে লজ্জা বোধ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He felt embarrassment when he fell in front of everyone.",
     "status": "ai-translated",
     "w": "embarrassment"
   },
@@ -147,9 +147,9 @@
     "w": "embassy"
   },
   {
-    "bn": "মূর্তিগুলো গ্রিসে ভাস্কর্যের আবির্ভাবের পূর্বাভাস দেয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "figurines presage the emergence of sculpture in Greece",
+    "bn": "আমরা নতুন প্রযুক্তির আবির্ভাব দেখছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We are seeing the emergence of new technology.",
     "status": "ai-translated",
     "w": "emergence"
   },
@@ -168,9 +168,9 @@
     "w": "empire"
   },
   {
-    "bn": "আপনার কর্মীদের আরও কঠোর পরিশ্রম করতে উৎসাহিত করার একটি উপায় হলো তাদের প্রণোদনা দেওয়া।",
-    "checkedAt": "2026-12-13",
-    "ex": "One way to encourage your employees to work harder is by giving them incentives.",
+    "bn": "কোম্পানিটিতে ৫০ জন কর্মচারী আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The company has 50 employees.",
     "status": "ai-translated",
     "w": "employee"
   }

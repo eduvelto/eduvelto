@@ -42,9 +42,9 @@
     "w": "devastate"
   },
   {
-    "bn": "জীবটি তার বিকাশের একটি গুরুত্বপূর্ণ পর্যায়ে পৌঁছেছে।",
-    "checkedAt": "2026-12-08",
-    "ex": "The organism has reached a crucial stage in its development.",
+    "bn": "শহরটির উন্নয়ন খুব দ্রুত হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The development of the town was very fast.",
     "status": "ai-translated",
     "w": "development"
   },
@@ -56,9 +56,9 @@
     "w": "diagram"
   },
   {
-    "bn": "করাতটি হীরা দিয়ে প্রলেপযুক্ত।",
-    "checkedAt": "2026-12-08",
-    "ex": "The saw is coated with diamond.",
+    "bn": "সে একটি হীরার আংটি পরেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She wore a diamond ring.",
     "status": "ai-translated",
     "w": "diamond"
   },
@@ -84,16 +84,16 @@
     "w": "differentiate"
   },
   {
-    "bn": "আমি একটি ডিজিটাল পত্রিকায় খবর পড়ি।",
-    "checkedAt": "2026-12-08",
-    "ex": "I read the news on a digital newspaper.",
+    "bn": "আমি একটি ডিজিটাল সংস্করণে খবর পড়ি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I read the news in a digital edition.",
     "status": "ai-translated",
     "w": "digital"
   },
   {
-    "bn": "বেগের মাত্রা হলো দৈর্ঘ্যকে সময় দ্বারা ভাগ।",
-    "checkedAt": "2026-12-08",
-    "ex": "The dimension of velocity is length divided by time.",
+    "bn": "অনুগ্রহ করে ঘরটির মাপ নাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please measure the dimensions of the room.",
     "status": "ai-translated",
     "w": "dimension"
   },
@@ -105,9 +105,9 @@
     "w": "diminish"
   },
   {
-    "bn": "ফরাসি কূটনীতিক শান্তি চুক্তিটি নিয়ে আলোচনা করেছিলেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "The French diplomat negotiated the peace treaty",
+    "bn": "ফরাসি কূটনীতিক শান্তিচুক্তি নিয়ে আলোচনা করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The French diplomat negotiated the peace treaty.",
     "status": "ai-translated",
     "w": "diplomat"
   },

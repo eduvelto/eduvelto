@@ -35,9 +35,9 @@
     "w": "acquisition"
   },
   {
-    "bn": "তাকে চুরির সময় হাতেনাতে ধরা হয়েছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "He was caught in the act of stealing.",
+    "bn": "অন্যদের সাহায্য করা একটি সদয় কাজ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Helping others is a kind act.",
     "status": "ai-translated",
     "w": "act"
   },
@@ -63,9 +63,9 @@
     "w": "active"
   },
   {
-    "bn": "প্রকৃত সরকারি খরচ বাজেটকে উল্লেখযোগ্যভাবে ছাড়িয়ে গেছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "The actual government expenses dramatically exceed the budget.",
+    "bn": "প্রকৃত খরচ আমাদের প্রত্যাশার চেয়ে বেশি ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The actual cost was higher than we expected.",
     "status": "ai-translated",
     "w": "actual"
   },
@@ -105,16 +105,16 @@
     "w": "add"
   },
   {
-    "bn": "গত সপ্তাহে কোম্পানিটি স্বেচ্ছায় অবসায়ন প্রক্রিয়ায় প্রবেশ করেছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "The company went into voluntary administration last week.",
+    "bn": "ভালো প্রশাসন একটি বিদ্যালয়কে সুষ্ঠুভাবে চলতে সাহায্য করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Good administration helps a school run smoothly.",
     "status": "ai-translated",
     "w": "administration"
   },
   {
-    "bn": "আমি দুই জন প্রাপ্তবয়স্কের জন্য প্রবেশের অনুরোধ করছি।",
-    "checkedAt": "2026-12-07",
-    "ex": "I request admission for two adults",
+    "bn": "কলেজে ভর্তি জুনে শুরু হয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Admission to the college starts in June.",
     "status": "ai-translated",
     "w": "admission"
   },
@@ -126,9 +126,9 @@
     "w": "advance"
   },
   {
-    "bn": "শিশুটির কঙ্কালের বয়স ‘উন্নত’ হিসেবে শ্রেণীবদ্ধ করা হয়েছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "the child's skeletal age was classified as ‘advanced’",
+    "bn": "সে একটি উচ্চতর ইংরেজি কোর্স করছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is taking an advanced English course.",
     "status": "ai-translated",
     "w": "advanced"
   },
@@ -140,16 +140,16 @@
     "w": "adverse"
   },
   {
-    "bn": "দয়া করে তার এইডস হওয়ার বিষয়টি প্রচার করো না।",
-    "checkedAt": "2026-12-07",
-    "ex": "Please don't advertise the fact that he has AIDS",
+    "bn": "তারা ফেসবুকে তাদের দোকানের বিজ্ঞাপন দেয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "They advertise their shop on Facebook.",
     "status": "ai-translated",
     "w": "advertise"
   },
   {
-    "bn": "শিক্ষার্থীদের ভালো আচরণ এবং বুদ্ধিমত্তা স্কুলটির বিজ্ঞাপন।",
-    "checkedAt": "2026-12-07",
-    "ex": "The good manners and intelligence of the students are an advertisement for the school.",
+    "bn": "আমি একটি চাকরির বিজ্ঞাপন দেখেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I saw an advertisement for a job.",
     "status": "ai-translated",
     "w": "advertisement"
   },

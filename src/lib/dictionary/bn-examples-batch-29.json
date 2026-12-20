@@ -42,9 +42,9 @@
     "w": "confession"
   },
   {
-    "bn": "আমাদের দলের ওপর আমার আস্থা আছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "I have confidence in our team",
+    "bn": "আমাদের দলের প্রতি আমার আস্থা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "I have confidence in our team.",
     "status": "ai-translated",
     "w": "confidence"
   },
@@ -84,9 +84,9 @@
     "w": "confuse"
   },
   {
-    "bn": "সেনাবাহিনী বিভ্রান্ত হয়ে পিছু হটল।",
-    "checkedAt": "2026-12-07",
-    "ex": "the army retreated in confusion",
+    "bn": "সেনাবাহিনী বিশৃঙ্খল অবস্থায় পিছু হটেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The army retreated in confusion.",
     "status": "ai-translated",
     "w": "confusion"
   },
@@ -98,16 +98,16 @@
     "w": "congratulate"
   },
   {
-    "bn": "আমি আমার মনে এই দুটি প্রমাণের মধ্যে সংযোগ স্থাপন করতে পারছি না।",
-    "checkedAt": "2026-12-07",
-    "ex": "I cannot connect these two pieces of evidence in my mind",
+    "bn": "আমি মনে মনে এই দুটি প্রমাণের মধ্যে যোগসূত্র স্থাপন করতে পারছি না।",
+    "checkedAt": "2026-12-20",
+    "ex": "I cannot connect these two pieces of evidence in my mind.",
     "status": "ai-translated",
     "w": "connect"
   },
   {
-    "bn": "গত রাতে আমার বাইরে যাওয়ার সাথে আমার মাথা ব্যথার কোনো সম্পর্ক নেই।",
-    "checkedAt": "2026-12-07",
-    "ex": "My headache has no connection with me going out last night.",
+    "bn": "দুটি ঘটনার মধ্যে কোনো যোগসূত্র নেই।",
+    "checkedAt": "2026-12-20",
+    "ex": "There is no connection between the two events.",
     "status": "ai-translated",
     "w": "connection"
   },

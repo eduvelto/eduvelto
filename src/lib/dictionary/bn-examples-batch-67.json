@@ -98,9 +98,9 @@
     "w": "secondly"
   },
   {
-    "bn": "বাম ভেন্ট্রিকল থেকে নেওয়া অংশগুলোতে রোগাক্রান্ত টিস্যু দেখা গেছে।",
-    "checkedAt": "2026-12-11",
-    "ex": "sections from the left ventricle showed diseased tissue",
+    "bn": "বইটির প্রথম অংশ পড়ো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Read the first section of the book.",
     "status": "ai-translated",
     "w": "section"
   },
@@ -112,9 +112,9 @@
     "w": "secular"
   },
   {
-    "bn": "আমরা জাতীয় নিরাপত্তার স্বার্থে সশস্ত্র বাহিনীকে সমর্থন করি।",
-    "checkedAt": "2026-12-11",
-    "ex": "we support the armed services in the name of national security",
+    "bn": "বিদ্যালয়টি নিরাপত্তাকে গুরুত্বের সঙ্গে নেয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "The school takes security seriously.",
     "status": "ai-translated",
     "w": "security"
   },

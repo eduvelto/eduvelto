@@ -1,8 +1,8 @@
 [
   {
-    "bn": "আমি যুদ্ধের সময় অনেক ভয়াবহতা দেখেছি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I saw many horrors during the war.",
+    "bn": "ভয়ংকর দৃশ্য দেখে সে আতঙ্ক বোধ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She felt horror at the terrible scene.",
     "status": "ai-translated",
     "w": "horror"
   },
@@ -14,9 +14,9 @@
     "w": "huge"
   },
   {
-    "bn": "তাঁর শিকারের ছবিগুলো বিশেষভাবে প্রশংসিত: সব প্রজাতির মূর্তি ও প্রাণী অসাধারণ প্রাণ, স্বাভাবিকতা ও সত্যতা নিয়ে অঙ্কিত।",
-    "checkedAt": "2026-12-13",
-    "ex": "His pictures of huntings are particularly admired: the figures and animals of every species being designed with uncommon spirit, nature, and truth",
+    "bn": "বনে বন্য প্রাণী শিকার নিষিদ্ধ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Hunting wild animals is banned in the forest.",
     "status": "ai-translated",
     "w": "hunting"
   },
@@ -28,9 +28,9 @@
     "w": "icon"
   },
   {
-    "bn": "পাখির প্রজাতি সঠিকভাবে শনাক্ত করার জন্য অনেক শিক্ষা ও অভিজ্ঞতার প্রয়োজন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Much education and experience is required for proper identification of bird species",
+    "bn": "পাখির প্রজাতি শনাক্ত করতে সময় লেগেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Identification of the bird species took time.",
     "status": "ai-translated",
     "w": "identification"
   },
@@ -56,44 +56,44 @@
     "w": "immigrant"
   },
   {
-    "bn": "বর্ধিত অভিবাসন উপনিবেশটিকে শক্তিশালী করেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the increased immigration strengthened the colony",
+    "bn": "অভিবাসন শহরের জনসংখ্যা বাড়িয়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Immigration has increased the city's population.",
     "status": "ai-translated",
     "w": "immigration"
   },
   {
-    "bn": "একটি সুষম খাদ্যের গুরুত্ব।",
-    "checkedAt": "2026-12-13",
-    "ex": "the importance of a well-balanced diet",
+    "bn": "শিক্ষা অত্যন্ত গুরুত্বপূর্ণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Education is of great importance.",
     "status": "ai-translated",
     "w": "importance"
   },
   {
-    "bn": "সামাজিক সম্পর্কগুলো ভদ্রতা বজায় রাখতে বাধ্য করে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Social relations impose courtesy",
+    "bn": "সরকার একটি নতুন কর আরোপ করেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The government imposed a new tax.",
     "status": "ai-translated",
     "w": "impose"
   },
   {
-    "bn": "হোটেলের পরিচ্ছন্নতা দেখে আমি অভিভূত হয়েছিলাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "I was impressed with the cleanliness of the hotel",
+    "bn": "হোটেলের পরিচ্ছন্নতা দেখে আমি মুগ্ধ হয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "I was impressed with the cleanliness of the hotel.",
     "status": "ai-translated",
     "w": "impressed"
   },
   {
-    "bn": "তাদের করা সংস্কারগুলো সম্পত্তির মূল্য বাড়িয়ে দিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "their improvements increased the value of the property",
+    "bn": "তার স্বাস্থ্যের উন্নতি হয়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There has been an improvement in his health.",
     "status": "ai-translated",
     "w": "improvement"
   },
   {
-    "bn": "একটি সাধারণ নিয়ম হলো যে একজন প্রাপ্তবয়স্ক মানুষের হাতের বুড়ো আঙুলের প্রস্থ প্রায় এক ইঞ্চির সমান হতে পারে।",
-    "checkedAt": "2026-12-13",
-    "ex": "One rule of thumb is that the width of an adult thumb can approximate a length of one inch",
+    "bn": "বইটি ছয় ইঞ্চি চওড়া।",
+    "checkedAt": "2026-12-20",
+    "ex": "The book is six inches wide.",
     "status": "ai-translated",
     "w": "inch"
   },
@@ -105,16 +105,16 @@
     "w": "incident"
   },
   {
-    "bn": "যারা ধূমপান করেন তারা তাদের স্বাস্থ্যের জন্য একটি বড় বিপদ ডেকে আনেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "People who smoke incur a great danger to their health",
+    "bn": "ব্যবসায় তার ভারী ক্ষতি হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He incurred a heavy loss in business.",
     "status": "ai-translated",
     "w": "incur"
   },
   {
-    "bn": "তারা স্বাধীনতার পরেও ইংল্যান্ডের সাথে ঘনিষ্ঠ সম্পর্ক বজায় রেখেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "they maintained close relations with England even after independence",
+    "bn": "বাংলাদেশ ১৯৭১ সালে স্বাধীনতা অর্জন করেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Bangladesh achieved independence in 1971.",
     "status": "ai-translated",
     "w": "independence"
   },
@@ -168,9 +168,9 @@
     "w": "input"
   },
   {
-    "bn": "সমস্যাটির একটি গভীর অন্তর্দৃষ্টি।",
-    "checkedAt": "2026-12-13",
-    "ex": "a deep insight into the problem",
+    "bn": "বইটি গ্রামের জীবন সম্পর্কে অন্তর্দৃষ্টি দেয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "The book gives insight into village life.",
     "status": "ai-translated",
     "w": "insight"
   }

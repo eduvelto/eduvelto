@@ -7,9 +7,9 @@
     "w": "settlement"
   },
   {
-    "bn": "নিউ ইংল্যান্ডের প্রথম বসতি স্থাপনকারীরা।",
-    "checkedAt": "2026-12-13",
-    "ex": "the first settlers of New England",
+    "bn": "প্রথম বসতি স্থাপনকারীরা নদীর কাছে বাড়ি তৈরি করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The first settlers built houses near the river.",
     "status": "ai-translated",
     "w": "settler"
   },
@@ -21,23 +21,23 @@
     "w": "shatter"
   },
   {
-    "bn": "ঈশ্বর তোমার ওপর তাঁর কৃপা বর্ষণ করুন।",
-    "checkedAt": "2026-12-13",
-    "ex": "God shed His grace on Thee",
+    "bn": "শরতে গাছের পাতা ঝরে পড়ে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Trees shed their leaves in autumn.",
     "status": "ai-translated",
     "w": "shed"
   },
   {
-    "bn": "তার হালকা, পাতলা পোশাকটি সবার নজর কেড়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Her light, sheer dress caught everyone’s attention.",
+    "bn": "ট্রেনটি ধরতে পারা ছিল নিছক ভাগ্য।",
+    "checkedAt": "2026-12-20",
+    "ex": "It was sheer luck that we caught the train.",
     "status": "ai-translated",
     "w": "sheer"
   },
   {
-    "bn": "সড়কে কাদা এক শক্ত আস্তরণে জমে গেল, এরপর আরও বৃষ্টি জমে সেই কাদার ওপর বরফের আরেকটি আস্তরণ তৈরি করল!",
-    "checkedAt": "2026-12-13",
-    "ex": "Mud froze on the road in a solid sheet, then more rain froze into a sheet of ice on top of the mud!",
+    "bn": "একটি কাগজের পাতায় লেখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Write on a sheet of paper.",
     "status": "ai-translated",
     "w": "sheet"
   },
@@ -49,9 +49,9 @@
     "w": "shelter"
   },
   {
-    "bn": "উল্লিখিত মূল্যের মধ্যে জাহাজীকরণ বা পরিবহন খরচ অন্তর্ভুক্ত রয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The shipping' is included in the quoted price.",
+    "bn": "দামের মধ্যে পাঠানোর খরচ অন্তর্ভুক্ত।",
+    "checkedAt": "2026-12-20",
+    "ex": "Shipping is included in the price.",
     "status": "ai-translated",
     "w": "shipping"
   },
@@ -84,9 +84,9 @@
     "w": "shopping"
   },
   {
-    "bn": "সে গাছের মধ্যে বাতাসের দীর্ঘশ্বাসের মতো শব্দ শুনল।",
-    "checkedAt": "2026-12-13",
-    "ex": "she heard the sigh of the wind in the trees",
+    "bn": "সে স্বস্তির নিঃশ্বাস ফেলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She gave a sigh of relief.",
     "status": "ai-translated",
     "w": "sigh"
   },
@@ -133,23 +133,23 @@
     "w": "sir"
   },
   {
-    "bn": "স্কুলের জন্য একটি ভালো জায়গা।",
-    "checkedAt": "2026-12-13",
-    "ex": "a good site for the school",
+    "bn": "এটি বিদ্যালয়ের জন্য একটি ভালো স্থান।",
+    "checkedAt": "2026-12-20",
+    "ex": "This is a good site for the school.",
     "status": "ai-translated",
     "w": "site"
   },
   {
-    "bn": "এডিটর জন টরিনাস আমাদের ওয়াইনোলজি, ক্রস-কান্ট্রি স্কিইং, সেলিং এবং একজন এডিটর হওয়ার আনন্দ ও বেদনা সম্পর্কে জানাতে পারতেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Editor John Torinus could enlighten us on wineology, crosscountry skiing, sailing and the joys and pains of being an editor",
+    "bn": "শীতে স্কিইং জনপ্রিয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Skiing is popular in winter.",
     "status": "ai-translated",
     "w": "skiing"
   },
   {
-    "bn": "একজন সুপ্রশিক্ষিত বক্সারের দক্ষতা।",
-    "checkedAt": "2026-12-13",
-    "ex": "the skill of a well-trained boxer",
+    "bn": "পড়া একটি গুরুত্বপূর্ণ দক্ষতা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Reading is an important skill.",
     "status": "ai-translated",
     "w": "skill"
   },
@@ -168,9 +168,9 @@
     "w": "skirt"
   },
   {
-    "bn": "উনিশ শতকে দাসপ্রথা বিলুপ্ত করা হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Slavery was abolished in the nineteenth century",
+    "bn": "ঊনবিংশ শতাব্দীতে দাসপ্রথা বিলুপ্ত হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Slavery was abolished in the nineteenth century.",
     "status": "ai-translated",
     "w": "slavery"
   }

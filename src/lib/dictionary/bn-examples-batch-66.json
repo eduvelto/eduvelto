@@ -42,9 +42,9 @@
     "w": "ridiculous"
   },
   {
-    "bn": "সে অপরাধের লাভগুলো দেখেছিল কিন্তু ঝুঁকিগুলো দেখেনি।",
-    "checkedAt": "2026-12-11",
-    "ex": "he saw the rewards but not the risks of crime",
+    "bn": "বন্যার ঝুঁকি আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There is a risk of flooding.",
     "status": "ai-translated",
     "w": "risk"
   },
@@ -140,9 +140,9 @@
     "w": "rubbish"
   },
   {
-    "bn": "রাগবির একটি স্বতন্ত্র বৈশিষ্ট্য হলো স্ক্রাম।",
-    "checkedAt": "2026-12-11",
-    "ex": "The scrum is a distinctive element of rugby",
+    "bn": "আমরা শনিবারে একটি রাগবি খেলা দেখেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We watched a rugby match on Saturday.",
     "status": "ai-translated",
     "w": "rugby"
   },

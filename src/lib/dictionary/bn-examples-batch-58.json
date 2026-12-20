@@ -28,9 +28,9 @@
     "w": "peculiar"
   },
   {
-    "bn": "রাজ্যের একজন অভিজাত।",
-    "checkedAt": "2026-12-10",
-    "ex": "a peer of the realm",
+    "bn": "সে তার সহকর্মীদের সঙ্গে সমস্যাটি আলোচনা করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She discussed the problem with her peers.",
     "status": "ai-translated",
     "w": "peer"
   },
@@ -42,9 +42,9 @@
     "w": "penalty"
   },
   {
-    "bn": "সৎ উপায়ে আয় করা।",
-    "checkedAt": "2026-12-10",
-    "ex": "to turn an honest penny",
+    "bn": "সে রাস্তায় একটি পেনি পেয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He found a penny on the street.",
     "status": "ai-translated",
     "w": "penny"
   },
@@ -98,9 +98,9 @@
     "w": "perform"
   },
   {
-    "bn": "সে স্থায়ীভাবে অক্ষম।",
-    "checkedAt": "2026-12-10",
-    "ex": "he is permanently disabled",
+    "bn": "তারা স্থায়ীভাবে ঢাকায় চলে গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "They moved to Dhaka permanently.",
     "status": "ai-translated",
     "w": "permanently"
   },
@@ -126,9 +126,9 @@
     "w": "pet"
   },
   {
-    "bn": "তিনি আরও স্বীকার করেছেন যে, বড় ট্রাকগুলো পেট্রোল নিয়ে এলে তারা লাঙ্গাটা রোডের পাশে গাড়ি পার্ক করে।",
-    "checkedAt": "2026-12-10",
-    "ex": "He also admitted that when big trucks bring in petrol, they park along Langata Road",
+    "bn": "গাড়িটির পেট্রোল শেষ হয়ে গেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The car has run out of petrol.",
     "status": "ai-translated",
     "w": "petrol"
   },

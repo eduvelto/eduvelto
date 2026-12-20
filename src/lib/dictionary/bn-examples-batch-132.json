@@ -1,8 +1,8 @@
 [
   {
-    "bn": "হয়তো তোমার মদ্যপান কমিয়ে দেওয়া উচিত।",
-    "checkedAt": "2026-12-13",
-    "ex": "Maybe you should lay off the sauce.",
+    "bn": "সে পাস্তায় টমেটো সস দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She put tomato sauce on the pasta.",
     "status": "ai-translated",
     "w": "sauce"
   },
@@ -21,23 +21,23 @@
     "w": "scary"
   },
   {
-    "bn": "দৃশ্যপটটি হলো সন্ত্রাসের রাজত্বকালের সময়কার ফ্রান্স।",
-    "checkedAt": "2026-12-13",
-    "ex": "the scenario is France during the Reign of Terror",
+    "bn": "সবচেয়ে খারাপ পরিস্থিতিতে খেলাটি বাতিল হবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "In the worst scenario, the match will be cancelled.",
     "status": "ai-translated",
     "w": "scenario"
   },
   {
-    "bn": "তারা দৃশ্যপটটির মাঝখানে দাঁড়িয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "They stood in the centre of the scene.",
+    "bn": "চলচ্চিত্রের প্রথম দৃশ্যটি খুব মজার।",
+    "checkedAt": "2026-12-20",
+    "ex": "The first scene of the film is very funny.",
     "status": "ai-translated",
     "w": "scene"
   },
   {
-    "bn": "সময়সূচি মেনে চলো।",
-    "checkedAt": "2026-12-13",
-    "ex": "stick to the schedule",
+    "bn": "ট্রেনের সময়সূচি বোর্ডে আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The train schedule is on the board.",
     "status": "ai-translated",
     "w": "schedule"
   },
@@ -70,9 +70,9 @@
     "w": "scope"
   },
   {
-    "bn": "আমরা সমুদ্র সৈকতে দারুণ আনন্দদায়ক সময় কাটিয়েছিলাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "We had a real scream of a time at the beach.",
+    "bn": "সে একটি চিৎকার করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She let out a scream.",
     "status": "ai-translated",
     "w": "scream"
   },
@@ -84,9 +84,9 @@
     "w": "script"
   },
   {
-    "bn": "দীর্ঘস্থায়ী দাম্পত্যের রহস্য হলো আপস করা।",
-    "checkedAt": "2026-12-13",
-    "ex": "The secret to a long-lasting marriage is compromise.",
+    "bn": "সে আমাকে একটি গোপন কথা বলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She told me a secret.",
     "status": "ai-translated",
     "w": "secret"
   },
@@ -112,16 +112,16 @@
     "w": "self"
   },
   {
-    "bn": "শিক্ষার্থীরা জলবায়ু পরিবর্তন বিষয়ক একটি সেমিনারে যোগ দিয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Students attended a seminar on climate change",
+    "bn": "শিক্ষার্থীরা জলবায়ু পরিবর্তন বিষয়ক একটি সেমিনারে উপস্থিত ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Students attended a seminar on climate change.",
     "status": "ai-translated",
     "w": "seminar"
   },
   {
-    "bn": "স্পর্শের অনুভূতি।",
-    "checkedAt": "2026-12-13",
-    "ex": "a sensation of touch",
+    "bn": "আমি ঠান্ডার অনুভূতি পেয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "I felt a sensation of cold.",
     "status": "ai-translated",
     "w": "sensation"
   },
@@ -168,9 +168,9 @@
     "w": "session"
   },
   {
-    "bn": "ম্যাগনিফিকাটের জন্য বাখের সুরবিন্যাস।",
-    "checkedAt": "2026-12-13",
-    "ex": "Bach's setting of the Magnificat",
+    "bn": "গল্পটির পটভূমি একটি গ্রাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "The story has a village setting.",
     "status": "ai-translated",
     "w": "setting"
   }

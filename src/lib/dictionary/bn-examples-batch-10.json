@@ -112,9 +112,9 @@
     "w": "player"
   },
   {
-    "bn": "সে পরীক্ষায় প্রথম পুরস্কার জিতেছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "She won first prize in the exam.",
+    "bn": "সে প্রতিযোগিতায় প্রথম পুরস্কার জিতেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She won first prize in the competition.",
     "status": "ai-translated",
     "w": "prize"
   },

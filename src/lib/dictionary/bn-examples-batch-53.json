@@ -42,16 +42,16 @@
     "w": "merge"
   },
   {
-    "bn": "ক্লাবগুলোর একত্রীকরণের ফলে দলের সংখ্যা অর্ধেকে নেমে এল।",
-    "checkedAt": "2026-12-08",
-    "ex": "Club mergers reduced the number of teams by half",
+    "bn": "একীভূতকরণ একটি বড় ব্যাংক তৈরি করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The merger created a larger bank.",
     "status": "ai-translated",
     "w": "merger"
   },
   {
-    "bn": "পরীক্ষায় ভালো পারফরম্যান্সের জন্য তার শিক্ষক তাকে দশটি মেরিট দিলেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "For her good performance in the examination, her teacher gave her ten merits.",
+    "bn": "পুরস্কারটি মেধার ভিত্তিতে দেওয়া হয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "The award is given on merit.",
     "status": "ai-translated",
     "w": "merit"
   },
@@ -126,9 +126,9 @@
     "w": "mixture"
   },
   {
-    "bn": "মোবাইলে প্রচুর ব্যবসার সুযোগ রয়েছে।",
-    "checkedAt": "2026-12-08",
-    "ex": "there are many business opportunities in mobile",
+    "bn": "একটি ভ্রাম্যমাণ চিকিৎসাকেন্দ্র গ্রামে যায়।",
+    "checkedAt": "2026-12-20",
+    "ex": "A mobile clinic visits the village.",
     "status": "ai-translated",
     "w": "mobile"
   },
@@ -154,9 +154,9 @@
     "w": "monitor"
   },
   {
-    "bn": "নৈতিকতাহীন বিজ্ঞান ও শিল্প সাধারণ ধারণার মতো বিপজ্জনক নয়। সেগুলো আগুনের মতো বিপজ্জনক নয়, বরং কুয়াশার মতো বিপজ্জনক।",
-    "checkedAt": "2026-12-08",
-    "ex": "Science and art without morality are not dangerous in the sense commonly supposed. They are not dangerous like a fire, but dangerous like a fog",
+    "bn": "সততা নৈতিকতার একটি গুরুত্বপূর্ণ অংশ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Honesty is an important part of morality.",
     "status": "ai-translated",
     "w": "morality"
   },

@@ -98,9 +98,9 @@
     "w": "particular"
   },
   {
-    "bn": "আমার মনে হয়েছিল আংশিক দোষ আমারই।",
-    "checkedAt": "2026-12-10",
-    "ex": "I felt partly to blame",
+    "bn": "বাড়িটি কেবল আংশিকভাবে তৈরি।",
+    "checkedAt": "2026-12-20",
+    "ex": "The house is only partly built.",
     "status": "ai-translated",
     "w": "partly"
   },
@@ -126,9 +126,9 @@
     "w": "passionate"
   },
   {
-    "bn": "সে পাসওয়ার্ডটি ভুলে গেছে।",
-    "checkedAt": "2026-12-10",
-    "ex": "he forgot the password",
+    "bn": "সে তার পাসওয়ার্ড ভুলে গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He forgot his password.",
     "status": "ai-translated",
     "w": "password"
   },
@@ -168,9 +168,9 @@
     "w": "pattern"
   },
   {
-    "bn": "শিক্ষার্থীকে বিরতিগুলোর প্রতি খেয়াল রাখতে শেখাও।",
-    "checkedAt": "2026-12-10",
-    "ex": "Teach the pupil to mind the pauses.",
+    "bn": "উত্তর দেওয়ার আগে একটি ছোট বিরতি ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "There was a short pause before she answered.",
     "status": "ai-translated",
     "w": "pause"
   }

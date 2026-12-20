@@ -1,22 +1,22 @@
 [
   {
-    "bn": "কার্যকর ভাষা শেখা হলো স্কুল, শিক্ষক এবং শিক্ষার্থীর মধ্যে একটি অংশীদারিত্ব।",
-    "checkedAt": "2026-12-13",
-    "ex": "effective language learning is a partnership between school, teacher and student",
+    "bn": "কার্যকর ভাষা শিক্ষা বিদ্যালয়, শিক্ষক ও শিক্ষার্থীর মধ্যে একটি অংশীদারিত্ব।",
+    "checkedAt": "2026-12-20",
+    "ex": "Effective language learning is a partnership between school, teacher and student.",
     "status": "ai-translated",
     "w": "partnership"
   },
   {
-    "bn": "চুক্তি অনুযায়ী প্রথম পক্ষের ফি পরিশোধ করা আবশ্যক।",
-    "checkedAt": "2026-12-13",
-    "ex": "The contract requires that the party of the first part pay the fee.",
+    "bn": "সে একটি রাজনৈতিক দলে যোগ দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She joined a political party.",
     "status": "ai-translated",
     "w": "party"
   },
   {
-    "bn": "সে কঠিন অংশগুলো বাজাতে হিমশিম খাচ্ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "She struggled to play the difficult passages.",
+    "bn": "অনুচ্ছেদটি পড়ো এবং প্রশ্নগুলোর উত্তর দাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Read the passage and answer the questions.",
     "status": "ai-translated",
     "w": "passage"
   },
@@ -105,37 +105,37 @@
     "w": "photographer"
   },
   {
-    "bn": "একটি ফটোগ্রাফি কোর্সে যান।",
-    "checkedAt": "2026-12-13",
-    "ex": "go on a photography course",
+    "bn": "সে আলোকচিত্র শিখছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is learning photography.",
     "status": "ai-translated",
     "w": "photography"
   },
   {
-    "bn": "গাড়ির দুর্ঘটনার পদার্থবিদ্যা টম ক্রুজকে সেভাবে হেঁটে চলে যেতে দিত না।",
-    "checkedAt": "2026-12-13",
-    "ex": "The physics of car crashes would not let Tom Cruise walk away like that.",
+    "bn": "বিদ্যালয়ে পদার্থবিজ্ঞান আমার প্রিয় বিষয়।",
+    "checkedAt": "2026-12-20",
+    "ex": "Physics is my favourite subject at school.",
     "status": "ai-translated",
     "w": "physics"
   },
   {
-    "bn": "বিশেষ করে এই বাগানে পিংক ফুলের সুন্দর একটি কেয়ারি রয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "This garden in particular has a beautiful bed of pinks.",
+    "bn": "সে একটি গোলাপি পোশাক পরেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She wore a pink dress.",
     "status": "ai-translated",
     "w": "pink"
   },
   {
-    "bn": "কিছু রাজনীতিবিদকে সংস্কারের অগ্রদূত হিসেবে বিবেচনা করা যেতে পারে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Certain politicians can be considered as pioneers of reform.",
+    "bn": "সে তার গ্রামে মেয়েদের শিক্ষার একজন অগ্রদূত।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is a pioneer of girls' education in her village.",
     "status": "ai-translated",
     "w": "pioneer"
   },
   {
-    "bn": "আমার প্রতিবেশীরা বাড়ি বাড়াতে যাচ্ছিল, কিন্তু পরিকল্পনার অনুমতি পায়নি।",
-    "checkedAt": "2026-12-13",
-    "ex": "My neighbours were going to build an extension but they didn't get planning.",
+    "bn": "ভালো পরিকল্পনা ভ্রমণ সহজ করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Good planning makes a trip easier.",
     "status": "ai-translated",
     "w": "planning"
   },
@@ -154,9 +154,9 @@
     "w": "pleased"
   },
   {
-    "bn": "আমি এটি নিজের পকেটের টাকা দিয়ে পরিশোধ করেছি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I paid for it out of my own pocket.",
+    "bn": "সে চাবিগুলো তার পকেটে রাখল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He put the keys in his pocket.",
     "status": "ai-translated",
     "w": "pocket"
   },
@@ -168,9 +168,9 @@
     "w": "policeman"
   },
   {
-    "bn": "কমিউনিস্ট পার্টির ক্ষমতা শ্রমিকদের হাতে ফিরিয়ে দেওয়ার নীতি রয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The Communist Party has a policy of returning power to the workers.",
+    "bn": "মোবাইল ফোন সম্পর্কে বিদ্যালয়টির একটি নীতি আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The school has a policy on mobile phones.",
     "status": "ai-translated",
     "w": "policy"
   }

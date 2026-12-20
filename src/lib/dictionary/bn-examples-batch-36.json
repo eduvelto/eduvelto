@@ -7,9 +7,9 @@
     "w": "dose"
   },
   {
-    "bn": "সম্পূর্ণ সংস্করণটি কিনতে চান কিনা তা নির্ধারণ করতে আপনি প্রোগ্রামটির ত্রিশ দিনের একটি ট্রায়াল সংস্করণ ডাউনলোড করতে পারেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "You can download a trial version of the program for thirty days to determine whether you want to purchase the full version.",
+    "bn": "তুমি বিনামূল্যে অ্যাপটি ডাউনলোড করতে পারো।",
+    "checkedAt": "2026-12-20",
+    "ex": "You can download the app for free.",
     "status": "ai-translated",
     "w": "download"
   },
@@ -49,9 +49,9 @@
     "w": "drug"
   },
   {
-    "bn": "ক্ষমতার নেশায় মত্ত হয়ে তিনি অবিলম্বে ব্যবস্থাপনা রদবদলের নির্দেশ দেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "Drunk with power he immediately ordered a management reshuffle.",
+    "bn": "গাড়ি চালানোর পক্ষে সে অতিরিক্ত মাতাল ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He was too drunk to drive.",
     "status": "ai-translated",
     "w": "drunk"
   },
@@ -70,23 +70,23 @@
     "w": "eager"
   },
   {
-    "bn": "আমি অপরিচিতদের সাথে কখনোই স্বাচ্ছন্দ্য বোধ করি না।",
-    "checkedAt": "2026-12-08",
-    "ex": "I am never at ease with strangers",
+    "bn": "অপরিচিতদের সঙ্গে আমি কখনো স্বস্তি বোধ করি না।",
+    "checkedAt": "2026-12-20",
+    "ex": "I am never at ease with strangers.",
     "status": "ai-translated",
     "w": "ease"
   },
   {
-    "bn": "পোর্টসমাউথ সাউথহ্যাম্পটনের পূর্বে অবস্থিত।",
-    "checkedAt": "2026-12-08",
-    "ex": "Portsmouth is to the east of Southampton",
+    "bn": "পোর্টসমাউথ সাউদাম্পটনের পূর্বে অবস্থিত।",
+    "checkedAt": "2026-12-20",
+    "ex": "Portsmouth is to the east of Southampton.",
     "status": "ai-translated",
     "w": "east"
   },
   {
-    "bn": "তৃতীয় নেপোলিয়ন ছিলেন পরাক্রমশালী সম্রাটের একটি প্রতিচ্ছবি, তবে তিনি মানুষ হিসেবে অসীমভাবে ভালো ছিলেন।",
-    "checkedAt": "2026-12-08",
-    "ex": "Napoleon III was an echo of the mighty Emperor but an infinitely better man",
+    "bn": "আমরা গুহায় একটি প্রতিধ্বনি শুনেছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We heard an echo in the cave.",
     "status": "ai-translated",
     "w": "echo"
   },

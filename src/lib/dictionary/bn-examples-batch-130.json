@@ -1,8 +1,8 @@
 [
   {
-    "bn": "স্বর্গ অত্যাচারী শাসনব্যবস্থাগুলোকে ধ্বংস করবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Heaven will eliminate the tyrannical regimes.",
+    "bn": "শাসনব্যবস্থা অবাধ নির্বাচনের প্রতিশ্রুতি দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The regime promised free elections.",
     "status": "ai-translated",
     "w": "regime"
   },
@@ -49,16 +49,16 @@
     "w": "relaxed"
   },
   {
-    "bn": "ভিডিও স্টোরটি প্রচার করেছিল যে তাদের কাছে সব নতুন রিলিজ বা ছবি এসেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The video store advertised that it had all the latest releases.",
+    "bn": "বন্দিদের মুক্তির ঘোষণা দেওয়া হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The release of the prisoners was announced.",
     "status": "ai-translated",
     "w": "release"
   },
   {
-    "bn": "এই বড়িটি আপনার মাথাব্যথা উপশম করবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "This pill will relieve your headaches",
+    "bn": "এই বড়িটি তোমার মাথাব্যথা উপশম করবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "This pill will relieve your headaches.",
     "status": "ai-translated",
     "w": "relieve"
   },
@@ -70,9 +70,9 @@
     "w": "relieved"
   },
   {
-    "bn": "আমি আমার রাতের খাবারের অবশিষ্টাংশ ফেলে দিয়েছি।",
-    "checkedAt": "2026-12-13",
-    "ex": "I threw out the remains of my dinner",
+    "bn": "আমি আমার রাতের খাবারের অবশিষ্টাংশ ফেলে দিয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "I threw out the remains of my dinner.",
     "status": "ai-translated",
     "w": "remains"
   },
@@ -98,9 +98,9 @@
     "w": "reminder"
   },
   {
-    "bn": "এটি কেবলই একটি ভাড়ার সম্পত্তি, তাই আমার এর খুব বেশি যত্ন নেওয়ার প্রয়োজন নেই।",
-    "checkedAt": "2026-12-13",
-    "ex": "It's just a rental, so I don't need to take very good care of it.",
+    "bn": "এই বাড়িটি ভাড়ার।",
+    "checkedAt": "2026-12-20",
+    "ex": "This house is a rental.",
     "status": "ai-translated",
     "w": "rental"
   },
@@ -112,9 +112,9 @@
     "w": "replacement"
   },
   {
-    "bn": "গুরুত্বপূর্ণ সিকিউরিটি বাগের খবর দেওয়া ব্যক্তিদের সফটওয়্যার ডেভেলপার পুরস্কার দিতে পারেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "The reporters of important security bugs may be paid a bounty by the software developer.",
+    "bn": "সাংবাদিক মন্ত্রীকে একটি প্রশ্ন করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The reporter asked the minister a question.",
     "status": "ai-translated",
     "w": "reporter"
   },
@@ -126,9 +126,9 @@
     "w": "republic"
   },
   {
-    "bn": "সার্ভারটি এইচটিটিপি অনুরোধে একটি ৪০৪ ত্রুটি ফেরত পাঠিয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The server returned a 404 error to the HTTP request.",
+    "bn": "সে সাহায্যের জন্য অনুরোধ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She made a request for help.",
     "status": "ai-translated",
     "w": "request"
   },
@@ -168,9 +168,9 @@
     "w": "resort"
   },
   {
-    "bn": "স্থানীয় লাইব্রেরিটি একটি মূল্যবান সম্পদ।",
-    "checkedAt": "2026-12-13",
-    "ex": "the local library is a valuable resource",
+    "bn": "স্থানীয় গ্রন্থাগারটি একটি মূল্যবান সম্পদ।",
+    "checkedAt": "2026-12-20",
+    "ex": "The local library is a valuable resource.",
     "status": "ai-translated",
     "w": "resource"
   }

@@ -63,9 +63,9 @@
     "w": "free"
   },
   {
-    "bn": "শুক্রবার আমাদের সাপ্তাহিক ছুটি।",
-    "checkedAt": "2026-12-07",
-    "ex": "Friday is our weekly holiday.",
+    "bn": "শুক্রবার বাংলাদেশে সাপ্তাহিক ছুটির দিন।",
+    "checkedAt": "2026-12-20",
+    "ex": "Friday is a weekly holiday in Bangladesh.",
     "status": "ai-translated",
     "w": "friday"
   },

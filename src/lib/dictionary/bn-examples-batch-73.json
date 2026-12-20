@@ -7,9 +7,9 @@
     "w": "tablet"
   },
   {
-    "bn": "গাড়ির বুটে থাকা সাবউফারটি এত জোরে বাজছিল যে এটি অ্যালুমিনিয়াম ক্যানের মতো ট্যাগটি কাঁপিয়ে দিচ্ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "The subwoofer in the trunk was so loud, it vibrated the tag like an aluminum can.",
+    "bn": "দামের ট্যাগে ৫০০ টাকা লেখা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The price tag says 500 taka.",
     "status": "ai-translated",
     "w": "tag"
   },
@@ -49,16 +49,16 @@
     "w": "tax"
   },
   {
-    "bn": "আমি আমার বাবার ট্যাক্সিতে করে শহরের কেন্দ্রে একটি পার্সেল পাঠিয়েছিলাম।",
-    "checkedAt": "2026-12-12",
-    "ex": "I cabbed a package downtown in my father's taxi",
+    "bn": "আমরা স্টেশনে যেতে একটি ট্যাক্সি নিয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We took a taxi to the station.",
     "status": "ai-translated",
     "w": "taxi"
   },
   {
-    "bn": "রায়ান সে যে কাগজটির ওপর কাঁদছিল সেখান থেকে চোখের জল মুছে ফেলল।",
-    "checkedAt": "2026-12-12",
-    "ex": "Ryan wiped the tear from the paper he was crying on.",
+    "bn": "তার গাল বেয়ে একটি অশ্রু গড়িয়ে পড়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "A tear rolled down her cheek.",
     "status": "ai-translated",
     "w": "tear"
   },
@@ -77,9 +77,9 @@
     "w": "teenage"
   },
   {
-    "bn": "সে এখানে সাময়িকভাবে কাজ করবে।",
-    "checkedAt": "2026-12-12",
-    "ex": "he will work here temporarily",
+    "bn": "সে এখানে সাময়িকভাবে কাজ করবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He will work here temporarily.",
     "status": "ai-translated",
     "w": "temporarily"
   },

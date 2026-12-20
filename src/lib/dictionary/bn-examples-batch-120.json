@@ -1,8 +1,8 @@
 [
   {
-    "bn": "বিচারক জুরিকে সব তথ্য বিবেচনা করতে নির্দেশ দিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "The judge charged the jury to consider all the facts",
+    "bn": "জুরি সব প্রমাণ শুনেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The jury listened to all the evidence.",
     "status": "ai-translated",
     "w": "jury"
   },
@@ -56,16 +56,16 @@
     "w": "knife"
   },
   {
-    "bn": "দয়া করে এই ভদ্রমহিলাকে নরম আসবাবপত্রের বিভাগে নিয়ে যান।",
-    "checkedAt": "2026-12-13",
-    "ex": "Please direct this lady to the soft furnishings department.",
+    "bn": "ডেস্কের মহিলাটি আমাদের সাহায্য করেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The lady at the desk helped us.",
     "status": "ai-translated",
     "w": "lady"
   },
   {
-    "bn": "বিমানটি একটি সুন্দর অবতরণ করেছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the plane made a smooth landing",
+    "bn": "বিমানটি মসৃণভাবে অবতরণ করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The plane made a smooth landing.",
     "status": "ai-translated",
     "w": "landing"
   },
@@ -77,9 +77,9 @@
     "w": "landlord"
   },
   {
-    "bn": "গলির মাথায় পৌঁছানোর সময় আঙ্কেল মো দুই ব্যবধানে এগিয়ে।",
-    "checkedAt": "2026-12-13",
-    "ex": "And it's Uncle Mo in front by two as they come to the top of the lane.",
+    "bn": "আমরা একটি সরু গলি দিয়ে হেঁটেছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We walked down a narrow lane.",
     "status": "ai-translated",
     "w": "lane"
   },
@@ -92,15 +92,15 @@
   },
   {
     "bn": "সে তার ল্যাপটপে একটি ভিডিও গেম খেলছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "He was playing a video game on his laptop",
+    "checkedAt": "2026-12-20",
+    "ex": "He was playing a video game on his laptop.",
     "status": "ai-translated",
     "w": "laptop"
   },
   {
-    "bn": "আমার মুখের বাকি লোম দূর করার জন্য লেসারের আরও কিছু সেশন বাকি আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I've still got a few more sessions of laser to get rid of the rest of my facial hair",
+    "bn": "কিছু অস্ত্রোপচারে ডাক্তাররা লেজার ব্যবহার করেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "Doctors use a laser in some operations.",
     "status": "ai-translated",
     "w": "laser"
   },
@@ -112,9 +112,9 @@
     "w": "latest"
   },
   {
-    "bn": "শেষোক্ত ক্ষেত্রে।",
-    "checkedAt": "2026-12-13",
-    "ex": "in the latter case",
+    "bn": "পরবর্তী ক্ষেত্রে আমাদের অপেক্ষা করতে হবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "In the latter case, we must wait.",
     "status": "ai-translated",
     "w": "latter"
   },
@@ -126,9 +126,9 @@
     "w": "laughter"
   },
   {
-    "bn": "সে কাঁচের মধ্য দিয়ে আগুনের দিকে তাকাল, এটি ডেস্কের একপাশে রাখল এবং একটি মিহি লিনেনের রুমাল দিয়ে তার ঠোঁট মুছল।",
-    "checkedAt": "2026-12-13",
-    "ex": "He looked through the glass at the fire, set it down on the end of the desk and wiped his lips with a sheer lawn handkerchief",
+    "bn": "শিশুরা লনে খেলছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Children are playing on the lawn.",
     "status": "ai-translated",
     "w": "lawn"
   },
@@ -140,9 +140,9 @@
     "w": "lawsuit"
   },
   {
-    "bn": "একজন আইনজীবীর সময় এবং পরামর্শই তার ব্যবসার মূলধন।",
-    "checkedAt": "2026-12-13",
-    "ex": "A lawyer's time and advice are his stock in trade. - aphorism often credited to Abraham Lincoln, but without attestation",
+    "bn": "সে আইনি পরামর্শের জন্য একজন আইনজীবীকে জিজ্ঞাসা করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She asked a lawyer for legal advice.",
     "status": "ai-translated",
     "w": "lawyer"
   },
@@ -154,9 +154,9 @@
     "w": "leadership"
   },
   {
-    "bn": "শাখার শেষের নতুন পত্রকগুলো পরিপক্ক পাতাগুলোর চেয়ে হালকা সবুজ রঙের ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The new leaflets at the end of the branch were a lighter shade of green than the mature leaves.",
+    "bn": "তারা আমাদের কোর্স সম্পর্কে একটি প্রচারপত্র দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "They gave us a leaflet about the course.",
     "status": "ai-translated",
     "w": "leaflet"
   },
@@ -168,9 +168,9 @@
     "w": "league"
   },
   {
-    "bn": "আর্কটিক অভিযাত্রীদের কিংবদন্তি কীর্তি।",
-    "checkedAt": "2026-12-13",
-    "ex": "the legendary exploits of the arctic trailblazers",
+    "bn": "তিনি একজন কিংবদন্তি ফুটবল খেলোয়াড়।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a legendary football player.",
     "status": "ai-translated",
     "w": "legendary"
   }

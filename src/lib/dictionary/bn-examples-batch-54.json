@@ -35,9 +35,9 @@
     "w": "motor"
   },
   {
-    "bn": "চল সিনেমা দেখতে যাই।",
-    "checkedAt": "2026-12-08",
-    "ex": "Let's go to the movies.",
+    "bn": "গত রাতে আমরা একটি ভালো চলচ্চিত্র দেখেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We watched a good movie last night.",
     "status": "ai-translated",
     "w": "movie"
   },

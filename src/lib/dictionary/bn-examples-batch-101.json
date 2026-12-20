@@ -7,16 +7,16 @@
     "w": "annoying"
   },
   {
-    "bn": "সাক্ষাৎকারের আগে তার মধ্যে উৎকণ্ঠার ঢেউ বয়ে গিয়েছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "She felt a wave of anxiety before the interview",
+    "bn": "সাক্ষাৎকারের আগে সে উদ্বেগ অনুভব করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She felt anxiety before the interview.",
     "status": "ai-translated",
     "w": "anxiety"
   },
   {
-    "bn": "আমি দেরিতে আসার জন্য ক্ষমা চেয়েছি।",
-    "checkedAt": "2026-12-12",
-    "ex": "I apologized for being late",
+    "bn": "দেরি হওয়ার জন্য আমি ক্ষমা চেয়েছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I apologized for being late.",
     "status": "ai-translated",
     "w": "apologize"
   },
@@ -28,30 +28,30 @@
     "w": "applicant"
   },
   {
-    "bn": "আবেদনের শেষ তারিখ ৩১শে ডিসেম্বর।",
-    "checkedAt": "2026-12-12",
-    "ex": "December 31 is the deadline for applications",
+    "bn": "আবেদনের শেষ তারিখ ৩১ ডিসেম্বর।",
+    "checkedAt": "2026-12-20",
+    "ex": "31 December is the deadline for applications.",
     "status": "ai-translated",
     "w": "application"
   },
   {
-    "bn": "তাঁর নিয়োগ উপযুক্ত বলে বিবেচিত হয়েছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "His appointment was deemed suitable",
+    "bn": "ডাক্তারের সঙ্গে আমার একটি সাক্ষাতের সময় আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "I have an appointment with the doctor.",
     "status": "ai-translated",
     "w": "appointment"
   },
   {
-    "bn": "প্লেটো জিনিসগুলোর কারণ হিসেবে পদার্থ, ধারণা এবং একজন দক্ষ স্থপতিকে চিহ্নিত করেছেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "Plato made the causes of things to be matter, ideas, and an efficient architect.",
+    "bn": "স্থপতিটি নতুন বিদ্যালয় ভবনের নকশা করেছেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The architect designed the new school building.",
     "status": "ai-translated",
     "w": "architect"
   },
   {
-    "bn": "ইন্টেল আর্কিটেকচারগুলোর জন্য আরও বেশি সফটওয়্যার লেখা হয়েছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "The Intel architectures have more software written for them.",
+    "bn": "পুরনো মসজিদটির স্থাপত্য সুন্দর।",
+    "checkedAt": "2026-12-20",
+    "ex": "The architecture of the old mosque is beautiful.",
     "status": "ai-translated",
     "w": "architecture"
   },
@@ -70,9 +70,9 @@
     "w": "armed"
   },
   {
-    "bn": "সেনাবাহিনী আইনসভার হস্তক্ষেপের বিরোধিতা করেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "The army opposed the legislature's involvement.",
+    "bn": "সেনাবাহিনী দেশকে রক্ষা করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The army protects the country.",
     "status": "ai-translated",
     "w": "army"
   },
@@ -91,9 +91,9 @@
     "w": "arrow"
   },
   {
-    "bn": "প্রতিটি কেলিসেরা দুটি অংশ নিয়ে গঠিত, যা একটি শক্তিশালী সাঁড়াশি তৈরি করে।",
-    "checkedAt": "2026-12-12",
-    "ex": "Each of the chelicerae is composed of two articles, forming a powerful pincer.",
+    "bn": "আমি শিক্ষা সম্পর্কে একটি প্রবন্ধ পড়েছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I read an article about education.",
     "status": "ai-translated",
     "w": "article"
   },
@@ -105,16 +105,16 @@
     "w": "artistic"
   },
   {
-    "bn": "এমারল্ড অ্যাশ বোরারের কারণে অ্যাশ গাছগুলো মরে যাচ্ছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "The ash trees are dying off due to emerald ash borer.",
+    "bn": "আগুনের পর ছাই মাটি ঢেকে ফেলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Ash covered the ground after the fire.",
     "status": "ai-translated",
     "w": "ash"
   },
   {
-    "bn": "মিথ্যা বলার জন্য কি তোমার লজ্জা করছে?",
-    "checkedAt": "2026-12-12",
-    "ex": "are you ashamed for having lied?",
+    "bn": "মিথ্যা বলার জন্য তুমি কি লজ্জিত?",
+    "checkedAt": "2026-12-20",
+    "ex": "Are you ashamed of having lied?",
     "status": "ai-translated",
     "w": "ashamed"
   },
@@ -126,37 +126,37 @@
     "w": "aspiration"
   },
   {
-    "bn": "বেয়ারিং পরিবর্তন করতে হলে, আপনাকে প্রথমে গিয়ারবক্স অ্যাসেম্বলি খুলে ফেলতে হবে।",
-    "checkedAt": "2026-12-12",
-    "ex": "In order to change the bearing, you must first remove the gearbox assembly.",
+    "bn": "শিক্ষার্থীরা সকালের সমাবেশের জন্য জড়ো হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Students gathered for the morning assembly.",
     "status": "ai-translated",
     "w": "assembly"
   },
   {
-    "bn": "মেরামতের জন্য করা এই মূল্যায়ন ক্লাবের সদস্যদের ক্ষুব্ধ করেছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "the assessment for repairs outraged the club's membership",
+    "bn": "মূল্যায়নটি আগামী সপ্তাহে অনুষ্ঠিত হবে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The assessment will be held next week.",
     "status": "ai-translated",
     "w": "assessment"
   },
   {
-    "bn": "লিজের হস্তান্তর এখনো চূড়ান্ত হয়নি।",
-    "checkedAt": "2026-12-12",
-    "ex": "The assignment of the lease has not been finalised yet.",
+    "bn": "আগামীকালের মধ্যে কাজটি শেষ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Finish the assignment by tomorrow.",
     "status": "ai-translated",
     "w": "assignment"
   },
   {
-    "bn": "আমি ধরে নিচ্ছি তার ট্রেনটি দেরিতে এসেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "I assume his train was late",
+    "bn": "আমি ধরে নিচ্ছি তার ট্রেন দেরি করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "I assume his train was late.",
     "status": "ai-translated",
     "w": "assume"
   },
   {
-    "bn": "তার শ্রেষ্ঠত্বের বিষয়ে তার আত্মবিশ্বাস তাকে জনপ্রিয় করে তোলেনি।",
-    "checkedAt": "2026-12-12",
-    "ex": "his assurance in his superiority did not make him popular",
+    "bn": "সে আমাদের তার সমর্থনের আশ্বাস দিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She gave us assurance of her support.",
     "status": "ai-translated",
     "w": "assurance"
   },
@@ -168,9 +168,9 @@
     "w": "astonishing"
   },
   {
-    "bn": "আমার বাগদত্তার প্রতি আমার কী যে গভীর টান!",
-    "checkedAt": "2026-12-12",
-    "ex": "I have such an attachment towards my fiancé!",
+    "bn": "অনুগ্রহ করে আমার ইমেইলের সংযুক্ত ফাইলটি খোলো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please open the attachment in my email.",
     "status": "ai-translated",
     "w": "attachment"
   }

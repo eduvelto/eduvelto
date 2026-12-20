@@ -84,9 +84,9 @@
     "w": "spread"
   },
   {
-    "bn": "আমার সূত্রে খবর পেয়েছি যে গত রাতে তোমার সময়টা খুব ভালো কেটেছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "my spies tell me that you had a good time last night",
+    "bn": "গুপ্তচরটিকে পুলিশ ধরেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The spy was caught by the police.",
     "status": "ai-translated",
     "w": "spy"
   },
@@ -105,9 +105,9 @@
     "w": "stable"
   },
   {
-    "bn": "সে স্টেডিয়ামে একটি ক্রিকেট ম্যাচ দেখতে যাচ্ছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "He is going for a cricket match at the stadium",
+    "bn": "স্টেডিয়ামটি ক্রিকেট ভক্তে পূর্ণ ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The stadium was full of cricket fans.",
     "status": "ai-translated",
     "w": "stadium"
   },
@@ -161,9 +161,9 @@
     "w": "stem"
   },
   {
-    "bn": "সে ধাপে ধাপে, বা পদক্ষেপে উন্নতি করেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "He improved step by step, or by steps.",
+    "bn": "এক পা সামনে নাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Take one step forward.",
     "status": "ai-translated",
     "w": "step"
   },

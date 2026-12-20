@@ -7,16 +7,16 @@
     "w": "grief"
   },
   {
-    "bn": "কারারক্ষী কক্ষের দরজা খুলে দিল। মেরামত শেষ করার পর সে সাম্প গার্ডটি বদলে ফেলল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The prison guard unlocked the door of the cell.   After completing the repairs, he replaced the sump guard.",
+    "bn": "প্রহরী ফটকে দাঁড়িয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The guard stood at the gate.",
     "status": "ai-translated",
     "w": "guard"
   },
   {
-    "bn": "মার্ক্সবাদী গেরিলাদের বিরুদ্ধে ডানপন্থী আধাসামরিক বাহিনীর আক্রমণ ব্যর্থ হয়েছিল কারণ তারা ভূখণ্ডটি যথেষ্ট ভালোভাবে জানত না।",
-    "checkedAt": "2026-12-13",
-    "ex": "The right-wing paramilitary's offensive against the Marxist guerrillas failed because they did not know the terrain well enough",
+    "bn": "গেরিলারা পাহাড়ে লুকিয়ে ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The guerrillas hid in the hills.",
     "status": "ai-translated",
     "w": "guerrilla"
   },
@@ -35,16 +35,16 @@
     "w": "gun"
   },
   {
-    "bn": "কুকুরের সামনের বাঁ পাটা ভেঙে গিয়েছিল, বেচারা ছোট্টটা।",
-    "checkedAt": "2026-12-13",
-    "ex": "The dog's left foreleg was broken, poor little guy.",
+    "bn": "সে একজন দয়ালু লোক।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a kind guy.",
     "status": "ai-translated",
     "w": "guy"
   },
   {
-    "bn": "জিমন্যাস্টিকস ছিল শারীরিক শিক্ষা পাঠ্যক্রমের একটি গুরুত্বপূর্ণ অংশ।",
-    "checkedAt": "2026-12-13",
-    "ex": "Gymnastics was a significant part of the physical education curriculum.",
+    "bn": "সে প্রতিদিন সকালে ব্যায়ামাগারে যায়।",
+    "checkedAt": "2026-12-20",
+    "ex": "He goes to the gym every morning.",
     "status": "ai-translated",
     "w": "gym"
   },
@@ -56,9 +56,9 @@
     "w": "habitat"
   },
   {
-    "bn": "পানের ফোয়ারাটি করিডোরে ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The drinking fountain was out in the hall.",
+    "bn": "সভাটি হলে অনুষ্ঠিত হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The meeting was held in the hall.",
     "status": "ai-translated",
     "w": "hall"
   },
@@ -91,9 +91,9 @@
     "w": "hatred"
   },
   {
-    "bn": "ক্রুসিবলটিকে কয়েক দফা উত্তপ্ত করা হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The crucible was subjected to several heatings.",
+    "bn": "বাড়িটিতে কেন্দ্রীয় তাপব্যবস্থা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The house has central heating.",
     "status": "ai-translated",
     "w": "heating"
   },
@@ -105,16 +105,16 @@
     "w": "hello"
   },
   {
-    "bn": "রাইড করার সময় হেলমেট পরুন।",
-    "checkedAt": "2026-12-13",
-    "ex": "Wear a helmet when you ride.",
+    "bn": "মোটরসাইকেল চালানোর সময় হেলমেট পরো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Wear a helmet when you ride a motorcycle.",
     "status": "ai-translated",
     "w": "helmet"
   },
   {
-    "bn": "বিশ্ববিদ্যালয়টি ঐতিহ্যগত স্প্যানিশভাষী শিক্ষার্থীদের একটি বিশেষ স্প্যানিশ প্রোগ্রামে ভর্তি হতে বলে, যা অন্য শিক্ষার্থীদের জন্য উপলব্ধ নয়।",
-    "checkedAt": "2026-12-13",
-    "ex": "The university requires heritage Spanish students to enroll in a specially designed Spanish program not available to non-heritage students.",
+    "bn": "পুরনো ভবনটি আমাদের ঐতিহ্যের অংশ।",
+    "checkedAt": "2026-12-20",
+    "ex": "The old building is part of our heritage.",
     "status": "ai-translated",
     "w": "heritage"
   },
@@ -126,23 +126,23 @@
     "w": "hidden"
   },
   {
-    "bn": "তুমি সাফল্যের মহাসড়কে আছো।",
-    "checkedAt": "2026-12-13",
-    "ex": "You're on a highway to greatness",
+    "bn": "বাসটি মহাসড়ক দিয়ে যাত্রা করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The bus travelled on the highway.",
     "status": "ai-translated",
     "w": "highway"
   },
   {
-    "bn": "সমস্ত সেতুতে হিপ ভার্টিক্যালের জন্য স্ট্রাট ডিজাইনগুলোকে অগ্রাধিকার দেওয়া হবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "in all bridges preference will be given to designs having struts for hip verticals",
+    "bn": "পড়ে গিয়ে সে তার নিতম্বে আঘাত পেয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He hurt his hip when he fell.",
     "status": "ai-translated",
     "w": "hip"
   },
   {
-    "bn": "বাস্তব মানুষ ও সমাজ যদি এমনই হয়, তবে ইতিহাসবিদদের জন্য তাদের বিষয়ের জীবনকে গল্পাকারে তুলে ধরা যথাযথ হতে পারে।",
-    "checkedAt": "2026-12-13",
-    "ex": "If this is what real people and societies are like, then it may be appropriate for historians to represent their subjects' lives in storylike form",
+    "bn": "ইতিহাসবিদ প্রাচীন বাংলার সম্পর্কে একটি বই লিখেছেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The historian wrote a book about ancient Bengal.",
     "status": "ai-translated",
     "w": "historian"
   },
@@ -161,9 +161,9 @@
     "w": "honour"
   },
   {
-    "bn": "এটি বর্তমান জ্ঞানের সীমার বাইরে।",
-    "checkedAt": "2026-12-13",
-    "ex": "It is beyond the horizon of present knowledge",
+    "bn": "সূর্য দিগন্তের নিচে ডুবে গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The sun sank below the horizon.",
     "status": "ai-translated",
     "w": "horizon"
   },

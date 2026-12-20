@@ -14,9 +14,9 @@
     "w": "positively"
   },
   {
-    "bn": "সে সম্ভাব্যভাবে বিপজ্জনক হতে পারে।",
-    "checkedAt": "2026-12-15",
-    "ex": "he is potentially dangerous",
+    "bn": "সে সম্ভাব্যভাবে বিপজ্জনক।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is potentially dangerous.",
     "status": "ai-translated",
     "w": "potentially"
   },

@@ -56,9 +56,9 @@
     "w": "likewise"
   },
   {
-    "bn": "পরীক্ষায় সময় প্রতিটি শিক্ষার্থীর জন্য একটি সীমাবদ্ধতা।",
-    "checkedAt": "2026-12-19",
-    "ex": "Time is a limitation for every student in the exam.",
+    "bn": "অর্থের অভাব একটি গুরুতর সীমাবদ্ধতা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Lack of money is a serious limitation.",
     "status": "ai-translated",
     "w": "limitation"
   },
@@ -70,9 +70,9 @@
     "w": "limited"
   },
   {
-    "bn": "বেয়াদবি করো না!",
-    "checkedAt": "2026-12-08",
-    "ex": "Don’t give me any lip!",
+    "bn": "সে উদ্বিগ্নভাবে তার ঠোঁট কামড়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She bit her lip nervously.",
     "status": "ai-translated",
     "w": "lip"
   },
@@ -84,9 +84,9 @@
     "w": "list"
   },
   {
-    "bn": "সে এতটাই অবাক হয়েছিল যে সত্যি সত্যিই বাতাসে বিশ ফুট উঁচুতে লাফিয়ে উঠেছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "He was so surprised, he literally jumped twenty feet in the air.",
+    "bn": "অনুগ্রহ করে এই বাক্যটি আক্ষরিকভাবে অনুবাদ করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please translate this sentence literally.",
     "status": "ai-translated",
     "w": "literally"
   },

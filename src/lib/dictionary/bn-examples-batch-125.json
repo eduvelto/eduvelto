@@ -21,16 +21,16 @@
     "w": "outlet"
   },
   {
-    "bn": "ভাষণের রূপরেখা।",
-    "checkedAt": "2026-12-13",
-    "ex": "the outline of a speech",
+    "bn": "অনুগ্রহ করে তোমার পরিকল্পনার একটি রূপরেখা দাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please give an outline of your plan.",
     "status": "ai-translated",
     "w": "outline"
   },
   {
-    "bn": "খাদের কিনারায় একটি লুকানো দর্শনস্থান ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "Perched on the edge of the cliff was a hidden outlook.",
+    "bn": "জীবন সম্পর্কে তার ইতিবাচক দৃষ্টিভঙ্গি আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She has a positive outlook on life.",
     "status": "ai-translated",
     "w": "outlook"
   },
@@ -49,9 +49,9 @@
     "w": "outstanding"
   },
   {
-    "bn": "বন্ধু, আমি ওভেনের মতো গরম, আমার একটু ভালোবাসা দরকার।",
-    "checkedAt": "2026-12-13",
-    "ex": "Baby I'm hot just like an oven / I need some lovin'",
+    "bn": "কেকটি চুলায় রাখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Put the cake in the oven.",
     "status": "ai-translated",
     "w": "oven"
   },
@@ -84,16 +84,16 @@
     "w": "overwhelming"
   },
   {
-    "bn": "এই নতুন তত্ত্বটি আইনস্টাইনের আপেক্ষিকতা তত্ত্বের কাছে অনেক ঋণী।",
-    "checkedAt": "2026-12-13",
-    "ex": "This new theory owes much to Einstein's Relativity Theory",
+    "bn": "আমি তার কাছে ৫০০ টাকা ঋণী।",
+    "checkedAt": "2026-12-20",
+    "ex": "I owe him 500 taka.",
     "status": "ai-translated",
     "w": "owe"
   },
   {
-    "bn": "মোলার ভগ্নাংশ অনুসারে, ক্যালসিয়াম অক্সাইডে সমান পরিমাণে ক্যালসিয়াম এবং অক্সিজেন থাকে।",
-    "checkedAt": "2026-12-13",
-    "ex": "By molar fraction, calcium oxide contains equal parts calcium and oxygen",
+    "bn": "উদ্ভিদ বাতাসের জন্য অক্সিজেন উৎপন্ন করে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Plants produce oxygen for the air.",
     "status": "ai-translated",
     "w": "oxygen"
   },
@@ -112,9 +112,9 @@
     "w": "pad"
   },
   {
-    "bn": "সে যে বইটি পড়ছিল তাতে ২১৩টি পৃষ্ঠা ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The book which he was reading had 213 pages",
+    "bn": "সে যে বইটি পড়ছিল তার ২১৩টি পৃষ্ঠা ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The book which he was reading had 213 pages.",
     "status": "ai-translated",
     "w": "page"
   },
@@ -133,9 +133,9 @@
     "w": "painting"
   },
   {
-    "bn": "ছেলেগুলোর হাতের তালুতে মুঠো মুঠো বালি ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "On the boys' palms were handfuls of sand",
+    "bn": "ছেলেদের হাতের তালুতে মুঠো মুঠো বালি ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "On the boys' palms were handfuls of sand.",
     "status": "ai-translated",
     "w": "palm"
   },
@@ -147,9 +147,9 @@
     "w": "pan"
   },
   {
-    "bn": "চলচ্চিত্রটি একেবারে বাজে ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The film was a load [or pile] of pants.",
+    "bn": "সে নীল প্যান্ট পরেছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is wearing blue pants.",
     "status": "ai-translated",
     "w": "pants"
   },

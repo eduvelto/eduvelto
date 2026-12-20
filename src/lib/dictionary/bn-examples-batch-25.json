@@ -21,9 +21,9 @@
     "w": "cash"
   },
   {
-    "bn": "না, তিনি বেশ দক্ষ ছিলেন এবং পরিবর্তন বোলার হিসেবে খুব কার্যকরী ছিলেন, কারণ তিনি মুহূর্তের মধ্যে যেকোনো ব্যাটসম্যানের উইকেট ভেঙে ফেলতেন।",
-    "checkedAt": "2026-12-07",
-    "ex": "Nay, he was quite an adept, and was very effective as a change bowler, for in no time he demolished the castle of any batsman",
+    "bn": "পুরনো দুর্গটি একটি পাহাড়ের ওপর দাঁড়িয়ে আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The old castle stands on a hill.",
     "status": "ai-translated",
     "w": "castle"
   },
@@ -56,9 +56,9 @@
     "w": "cave"
   },
   {
-    "bn": "তার ছাদ রং করা অপছন্দ ছিল।",
-    "checkedAt": "2026-12-07",
-    "ex": "he hated painting the ceiling",
+    "bn": "সে ছাদে রং করতে ঘৃণা করত।",
+    "checkedAt": "2026-12-20",
+    "ex": "He hated painting the ceiling.",
     "status": "ai-translated",
     "w": "ceiling"
   },

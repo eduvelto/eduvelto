@@ -21,9 +21,9 @@
     "w": "brick"
   },
   {
-    "bn": "রবার্ট লি-র ২ সেপ্টেম্বর সম্প্রচারকারী সংস্থার হয়ে ভার্জিনিয়া বিশ্ববিদ্যালয়ের একটি খেলা কভার করার কথা ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "Robert Lee was scheduled to cover a University of Virginia game in the city for the broadcaster on 2 September",
+    "bn": "তিনি টেলিভিশনে একজন ক্রীড়া সম্প্রচারক।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a sports broadcaster on television.",
     "status": "ai-translated",
     "w": "broadcaster"
   },
@@ -42,9 +42,9 @@
     "w": "buddy"
   },
   {
-    "bn": "ল্যাবরেটরিটি বছরে দশ লক্ষের বাজেটে চলে।",
-    "checkedAt": "2026-12-12",
-    "ex": "the laboratory runs on a budget of a million a year",
+    "bn": "আমাদের পরিবারের বাজেট ছোট।",
+    "checkedAt": "2026-12-20",
+    "ex": "Our family budget is small.",
     "status": "ai-translated",
     "w": "budget"
   },
@@ -56,16 +56,16 @@
     "w": "buffer"
   },
   {
-    "bn": "এই মাছিগুলো বিরক্তিকর। আমি কিছু পোকা মারার স্প্রে এনে এগুলো মেরে ফেলব।",
-    "checkedAt": "2026-12-12",
-    "ex": "These flies are a bother. I’ll get some bug spray and kill them.",
+    "bn": "বাগানে একটি পোকা আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There is a bug in the garden.",
     "status": "ai-translated",
     "w": "bug"
   },
   {
-    "bn": "জন তার পছন্দের কোনো স্কুলেই সুযোগ পাচ্ছে না; সে গতকাল তাদের শেষেরটি থেকেও প্রত্যাখ্যানের চিঠি পেয়েছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "John's not going to any of his top schools; he got a bullet from the last of them yesterday.",
+    "bn": "গুলিটি দেয়ালে আঘাত করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The bullet hit the wall.",
     "status": "ai-translated",
     "w": "bullet"
   },
@@ -77,16 +77,16 @@
     "w": "burden"
   },
   {
-    "bn": "ঘন চুলে তার কপাল ঢাকা ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "A bush of dark hair covered his forehead",
+    "bn": "আমাদের বাগানে একটি ঝোপ আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There is a bush in our garden.",
     "status": "ai-translated",
     "w": "bush"
   },
   {
-    "bn": "আমি কোনো ব্যবসায়ী নই, আমি নিজেই একটা ব্যবসা, ম্যান।",
-    "checkedAt": "2026-12-12",
-    "ex": "I'm not a businessman, I'm a business, man",
+    "bn": "ব্যবসায়ীটি একটি বড় দোকান চালান।",
+    "checkedAt": "2026-12-20",
+    "ex": "The businessman runs a big shop.",
     "status": "ai-translated",
     "w": "businessman"
   },
@@ -98,16 +98,16 @@
     "w": "button"
   },
   {
-    "bn": "আব্রাহাম লিংকন একটি কাঠের কুটিরে জন্মগ্রহণ করেছিলেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "Abraham Lincoln was born in a log cabin.",
+    "bn": "আমরা হ্রদের কাছে একটি কুটিরে ছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We stayed in a cabin near the lake.",
     "status": "ai-translated",
     "w": "cabin"
   },
   {
-    "bn": "হোমস এটি টুকে নিলেন। তিনি বললেন, ‘আরেকটি প্রশ্ন, ছবিটি কি ক্যাবিনেট সাইজের ছিল?",
-    "checkedAt": "2026-12-12",
-    "ex": "Holmes took a note of it. “One other question,” said he. “Was the photograph a cabinet?”",
+    "bn": "বাজেট নিয়ে আলোচনা করতে মন্ত্রিসভা বৈঠকে বসেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The cabinet met to discuss the budget.",
     "status": "ai-translated",
     "w": "cabinet"
   },
@@ -119,16 +119,16 @@
     "w": "cafe"
   },
   {
-    "bn": "উম, আমি ওই কেকটার কিছু অংশ কাটতে চাই!",
-    "checkedAt": "2026-12-12",
-    "ex": "Mmm, I'd like to cut me some of that cake!",
+    "bn": "তার জন্মদিনে আমরা কেক খেয়েছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We ate cake on her birthday.",
     "status": "ai-translated",
     "w": "cake"
   },
   {
-    "bn": "চীনের রাজনৈতিক বন্দীদের জন্য অনেক ক্যাম্প রয়েছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "China has many camps for political prisoners",
+    "bn": "আমরা নদীর কাছে একটি শিবির তৈরি করেছিলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "We made a camp near the river.",
     "status": "ai-translated",
     "w": "camp"
   },
@@ -140,9 +140,9 @@
     "w": "camping"
   },
   {
-    "bn": "ক্যাম্পাসটি ষাট হেক্টর আয়তনের।",
-    "checkedAt": "2026-12-12",
-    "ex": "The campus is sixty hectares in size.",
+    "bn": "আমাদের ক্যাম্পাস বড় ও সবুজ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Our campus is big and green.",
     "status": "ai-translated",
     "w": "campus"
   },
@@ -154,9 +154,9 @@
     "w": "cancel"
   },
   {
-    "bn": "অবশ্যই, প্রায় সবকিছুই ‘ক্যান্সার সৃষ্টি করে’।",
-    "checkedAt": "2026-12-12",
-    "ex": "Sure, almost everything 'causes cancer",
+    "bn": "তিনি ক্যান্সারের চিকিৎসা নিচ্ছেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is receiving treatment for cancer.",
     "status": "ai-translated",
     "w": "cancer"
   },
@@ -168,9 +168,9 @@
     "w": "candidate"
   },
   {
-    "bn": "সেই ভিকার আগে ইভানজেলিক্যাল ছিলেন, তবে সাম্প্রতিক বছরগুলোতে তিনি আরও ঐতিহ্যবাদী হয়েছেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "That vicar used to be an evangelical, but she's crept up the candle in recent years",
+    "bn": "বিদ্যুৎ চলে গেলে একটি মোমবাতি জ্বালাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Light a candle when the power goes out.",
     "status": "ai-translated",
     "w": "candle"
   }

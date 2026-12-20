@@ -91,9 +91,9 @@
     "w": "equipment"
   },
   {
-    "bn": "আমি এই যুগের ইতিহাস ঘাঁটতে বছরের পর বছর ব্যয় করেছি।",
-    "checkedAt": "2026-12-08",
-    "ex": "I had spent years burrowing into the history of the era",
+    "bn": "বাষ্পীয় ইঞ্জিন ভ্রমণের একটি নতুন যুগ শুরু করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The steam engine began a new era of travel.",
     "status": "ai-translated",
     "w": "era"
   },
@@ -133,9 +133,9 @@
     "w": "establish"
   },
   {
-    "bn": "১৯৮৪ সালে কোম্পানি প্রতিষ্ঠার পর থেকে তারা একটি বৈশ্বিক ব্যবসায় পরিণত হয়েছে।",
-    "checkedAt": "2026-12-08",
-    "ex": "Since their establishment of the company in 1984, they have grown into a global business.",
+    "bn": "বিদ্যালয়টি একটি বড় প্রতিষ্ঠান।",
+    "checkedAt": "2026-12-20",
+    "ex": "The school is a large establishment.",
     "status": "ai-translated",
     "w": "establishment"
   },
@@ -161,9 +161,9 @@
     "w": "evaluation"
   },
   {
-    "bn": "অবশেষে, সমস্ত মৌলিক সংখ্যাই বিজোড়।",
-    "checkedAt": "2026-12-08",
-    "ex": "Eventually, all prime numbers are odd.",
+    "bn": "অনেক চেষ্টার পর সে অবশেষে পরীক্ষায় উত্তীর্ণ হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "After many tries, he eventually passed the exam.",
     "status": "ai-translated",
     "w": "eventually"
   },

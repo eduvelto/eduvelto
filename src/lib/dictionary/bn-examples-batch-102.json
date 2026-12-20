@@ -14,9 +14,9 @@
     "w": "attendance"
   },
   {
-    "bn": "সে সবার আকর্ষণের কেন্দ্রবিন্দু ছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "She was the center of attention",
+    "bn": "অনুগ্রহ করে পাঠের দিকে মনোযোগ দাও।",
+    "checkedAt": "2026-12-20",
+    "ex": "Please pay attention to the lesson.",
     "status": "ai-translated",
     "w": "attention"
   },
@@ -42,9 +42,9 @@
     "w": "award"
   },
   {
-    "bn": "সে তার ব্যাজ পেয়েছে এবং পালিয়েছে: তার হাত পোড়ানো হয়েছিল এবং সে মুক্ত।",
-    "checkedAt": "2026-12-12",
-    "ex": "He has got his badge, and piked: He was burned in the hand, and is at liberty.",
+    "bn": "শিক্ষার্থীরা তাদের পোশাকে বিদ্যালয়ের ব্যাজ পরে।",
+    "checkedAt": "2026-12-20",
+    "ex": "Students wear the school badge on their uniform.",
     "status": "ai-translated",
     "w": "badge"
   },
@@ -70,16 +70,16 @@
     "w": "band"
   },
   {
-    "bn": "অসহিষ্ণুতা বোঝাপড়ার ক্ষেত্রে একটি বাধা।",
-    "checkedAt": "2026-12-12",
-    "ex": "intolerance is a barrier to understanding",
+    "bn": "ফটকে একটি প্রতিবন্ধক আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There is a barrier at the gate.",
     "status": "ai-translated",
     "w": "barrier"
   },
   {
-    "bn": "সে হাইস্কুলে বেসবল খেলত।",
-    "checkedAt": "2026-12-12",
-    "ex": "he played baseball in high school",
+    "bn": "সে উচ্চ বিদ্যালয়ে বেসবল খেলত।",
+    "checkedAt": "2026-12-20",
+    "ex": "He played baseball in high school.",
     "status": "ai-translated",
     "w": "baseball"
   },
@@ -91,9 +91,9 @@
     "w": "basement"
   },
   {
-    "bn": "সে পেশা হিসেবে বাস্কেটবলকে বেছে নিয়েছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "He pursued basketball as his career",
+    "bn": "সে তার পেশা হিসেবে বাস্কেটবল বেছে নিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He pursued basketball as his career.",
     "status": "ai-translated",
     "w": "basketball"
   },
@@ -105,30 +105,30 @@
     "w": "bath"
   },
   {
-    "bn": "শিক্ষার্থীরা তাদের অগ্রগতি পরিমাপের জন্য একগুচ্ছ মানসম্মত পরীক্ষা দেয়।",
-    "checkedAt": "2026-12-12",
-    "ex": "Schoolchildren take a battery of standard tests to measure their progress.",
+    "bn": "আমার ফোনের ব্যাটারি কম।",
+    "checkedAt": "2026-12-20",
+    "ex": "My phone battery is low.",
     "status": "ai-translated",
     "w": "battery"
   },
   {
-    "bn": "গ্রান্ট চ্যাটানুগার যুদ্ধে একটি সিদ্ধান্তমূলক বিজয় অর্জন করেছিলেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "Grant won a decisive victory in the battle of Chattanooga",
+    "bn": "যুদ্ধে অনেক সৈন্য মারা গিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Many soldiers died in the battle.",
     "status": "ai-translated",
     "w": "battle"
   },
   {
-    "bn": "তারা তাকে অসুস্থতার ওয়ার্ডে রেখেছিল।",
-    "checkedAt": "2026-12-12",
-    "ex": "they put him in the sick bay",
+    "bn": "জাহাজটি উপসাগরে থামল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The ship stopped in the bay.",
     "status": "ai-translated",
     "w": "bay"
   },
   {
-    "bn": "আমার একটি কানাকড়িও নেই।",
-    "checkedAt": "2026-12-12",
-    "ex": "I haven't got a bean.",
+    "bn": "আমরা রাতের খাবারের জন্য শিম রান্না করেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We cooked beans for dinner.",
     "status": "ai-translated",
     "w": "bean"
   },
@@ -147,30 +147,30 @@
     "w": "beg"
   },
   {
-    "bn": "অভিভাবক নাবালক শিশুটির পক্ষে চুক্তিতে স্বাক্ষর করেছেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "the guardian signed the contract on behalf of the minor child",
+    "bn": "সে শিক্ষার্থীদের পক্ষে কথা বলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She spoke on behalf of the students.",
     "status": "ai-translated",
     "w": "behalf"
   },
   {
-    "bn": "সে তার অদ্ভুত আচরণ থামাতে পারছে না কারণ তার ওসিডি (অবসেসিভ-কম্পালসিভ ডিসঅর্ডার) আছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "She can't stop the strange behaviour because she has OCD (obsessive-compulsive disorder).",
+    "bn": "বিদ্যালয়ে ভালো আচরণ গুরুত্বপূর্ণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Good behaviour is important at school.",
     "status": "ai-translated",
     "w": "behaviour"
   },
   {
-    "bn": "একটি দৃষ্টিভঙ্গি ধীরে ধীরে সৃষ্টি হচ্ছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "a point of view gradually coming into being",
+    "bn": "প্রতিটি মানুষের খাবার ও পানি দরকার।",
+    "checkedAt": "2026-12-20",
+    "ex": "Every human being needs food and water.",
     "status": "ai-translated",
     "w": "being"
   },
   {
-    "bn": "আমি তোমাকে পরে একটা ফোন দেব।",
-    "checkedAt": "2026-12-12",
-    "ex": "I’ll give you a bell later.",
+    "bn": "বিদ্যালয়ের ঘণ্টা নয়টায় বাজে।",
+    "checkedAt": "2026-12-20",
+    "ex": "The school bell rings at nine.",
     "status": "ai-translated",
     "w": "bell"
   }

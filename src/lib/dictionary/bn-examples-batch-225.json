@@ -7,9 +7,9 @@
     "w": "substantially"
   },
   {
-    "bn": "হঠাৎ করেই আকাশ ভেঙে বৃষ্টি নামল এবং আমরা সবাই ভিজে গেলাম।",
-    "checkedAt": "2026-12-15",
-    "ex": "Suddenly, the heavens opened and we all got drenched.",
+    "bn": "হঠাৎ বৃষ্টি শুরু হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "Suddenly, the rain started.",
     "status": "ai-translated",
     "w": "suddenly"
   },
@@ -21,9 +21,9 @@
     "w": "sufficiently"
   },
   {
-    "bn": "আপনার সাক্ষ্য অনুযায়ী, খুনের সময় আপনি নাকি বাড়িতে টিভি দেখছিলেন।",
-    "checkedAt": "2026-12-15",
-    "ex": "According to your testimony, you were supposedly at home watching TV when the murder occurred.",
+    "bn": "সে নাকি বাড়িতে আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is supposedly at home.",
     "status": "ai-translated",
     "w": "supposedly"
   },
@@ -70,9 +70,9 @@
     "w": "thereafter"
   },
   {
-    "bn": "সে লাল ওয়াইন ফেলে দিল, যার ফলে টেবিলক্লথটি নষ্ট হয়ে গেল।",
-    "checkedAt": "2026-12-15",
-    "ex": "He knocked over the red wine, thereby ruining the table cloth",
+    "bn": "সে লাল মদ ফেলে দিল, যার ফলে টেবিলের কাপড় নষ্ট হয়ে গেল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He knocked over the red wine, thereby ruining the table cloth.",
     "status": "ai-translated",
     "w": "thereby"
   },

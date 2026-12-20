@@ -14,9 +14,9 @@
     "w": "variety"
   },
   {
-    "bn": "কারণগুলো বিভিন্ন রকম।",
-    "checkedAt": "2026-12-12",
-    "ex": "The reasons are various.",
+    "bn": "বিলম্বের বিভিন্ন কারণ আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "There are various reasons for the delay.",
     "status": "ai-translated",
     "w": "various"
   },
@@ -56,9 +56,9 @@
     "w": "verse"
   },
   {
-    "bn": "এটি বাইবেলের শুধুমাত্র কিং জেমস সংস্করণে রয়েছে।",
-    "checkedAt": "2026-12-12",
-    "ex": "It's only in the King James Version of the Bible.",
+    "bn": "এটি অ্যাপটির সর্বশেষ সংস্করণ।",
+    "checkedAt": "2026-12-20",
+    "ex": "This is the latest version of the app.",
     "status": "ai-translated",
     "w": "version"
   },
@@ -140,9 +140,9 @@
     "w": "visible"
   },
   {
-    "bn": "টাওয়ার থেকে ফ্লাইট লিডার ক্যাপ্টেন থমাস এফ ম্যানটেল জুনিয়রকে রেডিওতে অদ্ভুত আগন্তুকটির সামনে যেতে এবং সেটিকে শনাক্ত করার চেষ্টা করতে অনুরোধ করা হলো।",
-    "checkedAt": "2026-12-12",
-    "ex": "The tower radioed the flight leader, Captain Thomas F. Mantell, Jr., and requested that he engage and attempt to identify the strange visitor",
+    "bn": "আজ আমাদের বিদ্যালয়ে একজন অতিথি এসেছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "A visitor came to our school today.",
     "status": "ai-translated",
     "w": "visitor"
   },

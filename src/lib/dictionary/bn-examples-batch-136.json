@@ -28,16 +28,16 @@
     "w": "tale"
   },
   {
-    "bn": "পার্টির পর চারপাশে টেপ ছড়িয়ে ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "After the party there was tape all over the place.",
+    "bn": "কাগজ আটকাতে টেপ ব্যবহার করো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Use tape to stick the paper.",
     "status": "ai-translated",
     "w": "tape"
   },
   {
-    "bn": "ব্যবহারকারী আটকে থাকা কাজটি বন্ধ করেছেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "The user killed the frozen task.",
+    "bn": "আমার কাজ হলো ঘর পরিষ্কার করা।",
+    "checkedAt": "2026-12-20",
+    "ex": "My task is to clean the room.",
     "status": "ai-translated",
     "w": "task"
   },
@@ -70,16 +70,16 @@
     "w": "teenager"
   },
   {
-    "bn": "আমি তার সাথে টেলিফোনে কথা বলেছিলাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "I talked to him on the telephone",
+    "bn": "আমি টেলিফোনে তার সঙ্গে কথা বলেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "I talked to him on the telephone.",
     "status": "ai-translated",
     "w": "telephone"
   },
   {
-    "bn": "আমার শরীরই আমার মন্দির।",
-    "checkedAt": "2026-12-13",
-    "ex": "My body is my temple.",
+    "bn": "আমরা একটি পুরনো মন্দির পরিদর্শন করেছি।",
+    "checkedAt": "2026-12-20",
+    "ex": "We visited an old temple.",
     "status": "ai-translated",
     "w": "temple"
   },
@@ -91,9 +91,9 @@
     "w": "tent"
   },
   {
-    "bn": "একটি লিজ চুক্তির মেয়াদ হলো সেই সময়কাল, যার মধ্যে লিজ কার্যকর থাকে এবং এটি নির্দিষ্ট, সাময়িক বা অনিশ্চিত হতে পারে।",
-    "checkedAt": "2026-12-13",
-    "ex": "The term of a lease agreement is the period of time during which the lease is effective, and may be fixed, periodic, or of indefinite duration.",
+    "bn": "'গণতন্ত্র' রাজনীতিতে ব্যবহৃত একটি পরিভাষা।",
+    "checkedAt": "2026-12-20",
+    "ex": "'Democracy' is a term used in politics.",
     "status": "ai-translated",
     "w": "term"
   },
@@ -112,16 +112,16 @@
     "w": "terrific"
   },
   {
-    "bn": "ধর্মোপদেশ শুরুর জন্য প্রচারক গীতসংহিতা থেকে একটি পংক্তি বেছে নিলেন।",
-    "checkedAt": "2026-12-13",
-    "ex": "the preacher chose a text from Psalms to introduce his sermon",
+    "bn": "পাঠ্যটি মনোযোগ দিয়ে পড়ো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Read the text carefully.",
     "status": "ai-translated",
     "w": "text"
   },
   {
-    "bn": "তার অর্থনীতির পাঠ্যবইটির দশম সংস্করণ প্রকাশিত হয়েছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "his economics textbook is in its tenth edition",
+    "bn": "তার অর্থনীতির পাঠ্যবই দশম সংস্করণে রয়েছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "His economics textbook is in its tenth edition.",
     "status": "ai-translated",
     "w": "textbook"
   },
@@ -168,9 +168,9 @@
     "w": "thief"
   },
   {
-    "bn": "জাপানে ভূমিকম্প একটি ধ্রুবক বিপদ।",
-    "checkedAt": "2026-12-13",
-    "ex": "earthquakes are a constant threat in Japan",
+    "bn": "জাপানে ভূমিকম্প একটি অবিরাম হুমকি।",
+    "checkedAt": "2026-12-20",
+    "ex": "Earthquakes are a constant threat in Japan.",
     "status": "ai-translated",
     "w": "threat"
   }

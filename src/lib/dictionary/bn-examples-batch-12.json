@@ -28,9 +28,9 @@
     "w": "catch"
   },
   {
-    "bn": "শিশুটি দুধের জন্য কাঁদছে।",
-    "checkedAt": "2026-12-07",
-    "ex": "The baby cries for milk.",
+    "bn": "খবরটি শুনে সে কাঁদতে শুরু করেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She started to cry when she heard the news.",
     "status": "ai-translated",
     "w": "cry"
   },
@@ -126,9 +126,9 @@
     "w": "push"
   },
   {
-    "bn": "আমরা নয়টায় স্কুলে পৌঁছাই।",
-    "checkedAt": "2026-12-07",
-    "ex": "We reach school at nine.",
+    "bn": "আমরা প্রতিদিন নয়টায় বিদ্যালয়ে পৌঁছাই।",
+    "checkedAt": "2026-12-20",
+    "ex": "We reach school at nine every day.",
     "status": "ai-translated",
     "w": "reach"
   },

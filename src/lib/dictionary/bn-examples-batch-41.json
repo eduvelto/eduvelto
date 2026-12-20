@@ -21,9 +21,9 @@
     "w": "fence"
   },
   {
-    "bn": "তীব্র ক্ষোভের বশে",
-    "checkedAt": "2026-12-08",
-    "ex": "in a fever of resentment",
+    "bn": "তার উচ্চ জ্বর আছে।",
+    "checkedAt": "2026-12-20",
+    "ex": "She has a high fever.",
     "status": "ai-translated",
     "w": "fever"
   },
@@ -42,9 +42,9 @@
     "w": "filter"
   },
   {
-    "bn": "প্রতিযোগিতাটি দীর্ঘ ছিল, কিন্তু রোমানরা শেষ পর্যন্ত জয়ী হয়েছিল।",
-    "checkedAt": "2026-12-08",
-    "ex": "The contest was long, but the Romans finally conquered.",
+    "bn": "অবশেষে আমরা বাড়ি পৌঁছলাম।",
+    "checkedAt": "2026-12-20",
+    "ex": "Finally, we reached home.",
     "status": "ai-translated",
     "w": "finally"
   },
@@ -119,9 +119,9 @@
     "w": "flow"
   },
   {
-    "bn": "তার ফ্লু হওয়ায় সে কাজে যেতে পারেনি।",
-    "checkedAt": "2026-12-08",
-    "ex": "He missed work because he caught the flu",
+    "bn": "ফ্লুতে আক্রান্ত হওয়ায় সে কাজে যেতে পারেনি।",
+    "checkedAt": "2026-12-20",
+    "ex": "He missed work because he caught the flu.",
     "status": "ai-translated",
     "w": "flu"
   },
@@ -154,9 +154,9 @@
     "w": "forecast"
   },
   {
-    "bn": "ঢাকায় একজন বিদেশি",
-    "checkedAt": "2026-12-08",
-    "ex": "a foreigner in Dhaka",
+    "bn": "তিনি ঢাকায় একজন বিদেশি।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a foreigner in Dhaka.",
     "status": "ai-translated",
     "w": "foreigner"
   },

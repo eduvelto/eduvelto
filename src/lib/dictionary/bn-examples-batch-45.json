@@ -7,9 +7,9 @@
     "w": "helpful"
   },
   {
-    "bn": "আমি জাপানে যাব এবং সেই কারণে পার্টির জন্য সময়মতো এখানে থাকব না।",
-    "checkedAt": "2026-12-08",
-    "ex": "I shall go to Japan and hence will not be here in time for the party.",
+    "bn": "সে অসুস্থ ছিল, এবং তাই আসতে পারেনি।",
+    "checkedAt": "2026-12-20",
+    "ex": "He was ill, and hence could not come.",
     "status": "ai-translated",
     "w": "hence"
   },
@@ -21,9 +21,9 @@
     "w": "herb"
   },
   {
-    "bn": "রয়্যাল এয়ার ফোর্সের পাইলটরাই ছিলেন ব্যাটল অব ব্রিটেন-এর বীর।",
-    "checkedAt": "2026-12-08",
-    "ex": "RAF pilots were the heroes of the Battle of Britain",
+    "bn": "আরএএফ পাইলটরা ব্রিটেনের যুদ্ধের নায়ক ছিলেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "RAF pilots were the heroes of the Battle of Britain.",
     "status": "ai-translated",
     "w": "hero"
   },

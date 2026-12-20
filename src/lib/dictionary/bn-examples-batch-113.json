@@ -35,9 +35,9 @@
     "w": "engaged"
   },
   {
-    "bn": "সে কোন প্রকৌশল শাখায় পড়াশোনা করবে তা নির্ধারণ করতে সমস্যায় পড়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "he had trouble deciding which branch of engineering to study",
+    "bn": "কোন শাখার প্রকৌশল পড়বে তা সিদ্ধান্ত নিতে তার সমস্যা হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He had trouble deciding which branch of engineering to study.",
     "status": "ai-translated",
     "w": "engineering"
   },
@@ -70,16 +70,16 @@
     "w": "entertainment"
   },
   {
-    "bn": "আমি যেকোনো রক-সংগীত অনুরাগীকে চ্যালেঞ্জ করব, এমন গান শুনতে শুনতে পা না ঠুকে থাকতে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I would challenge any rock enthusiast to refrain from tapping his/her foot when listening to such music",
+    "bn": "সে একজন ফুটবল অনুরাগী।",
+    "checkedAt": "2026-12-20",
+    "ex": "He is a football enthusiast.",
     "status": "ai-translated",
     "w": "enthusiast"
   },
   {
-    "bn": "মহাকাশযানটি ধূমকেতুটির চারপাশে গ্যাসের একটি আবরণ শনাক্ত করেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "the spacecraft detected an envelope of gas around the comet",
+    "bn": "চিঠিটি একটি খামে রাখো।",
+    "checkedAt": "2026-12-20",
+    "ex": "Put the letter in an envelope.",
     "status": "ai-translated",
     "w": "envelope"
   },
@@ -91,9 +91,9 @@
     "w": "environmental"
   },
   {
-    "bn": "আমাদের ক্ষমতার ভারসাম্যকে সমীকরণে আনতে হবে।",
-    "checkedAt": "2026-12-13",
-    "ex": "We need to bring the balance of power into equation",
+    "bn": "তুমি কি এই সমীকরণটি সমাধান করতে পারো?",
+    "checkedAt": "2026-12-20",
+    "ex": "Can you solve this equation?",
     "status": "ai-translated",
     "w": "equation"
   },
@@ -105,9 +105,9 @@
     "w": "error"
   },
   {
-    "bn": "পরিবারটির লং আইল্যান্ডে একটি বিশাল সম্পত্তি ছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the family owned a large estate on Long Island",
+    "bn": "পরিবারটির একটি বড় সম্পত্তি ছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The family owned a large estate.",
     "status": "ai-translated",
     "w": "estate"
   },
@@ -168,9 +168,9 @@
     "w": "exceptional"
   },
   {
-    "bn": "ভারী পানির উদ্বৃত্ত অংশ প্রতিবেশী দেশকে দিয়ে দেওয়া হয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "The excess of heavy water was given away to the neighbouring country.",
+    "bn": "অতিরিক্ত চিনি স্বাস্থ্যের জন্য খারাপ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Too much excess sugar is bad for health.",
     "status": "ai-translated",
     "w": "excess"
   }

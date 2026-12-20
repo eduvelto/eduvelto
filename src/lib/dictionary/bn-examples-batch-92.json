@@ -21,9 +21,9 @@
     "w": "dream"
   },
   {
-    "bn": "প্রকৌশলীটি সেতু নির্মাণ করেন।",
-    "checkedAt": "2026-12-12",
-    "ex": "The engineer builds the bridge.",
+    "bn": "প্রকৌশলী সেতুটির নকশা করেছেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The engineer designed the bridge.",
     "status": "ai-translated",
     "w": "engineer"
   },
@@ -35,9 +35,9 @@
     "w": "exam"
   },
   {
-    "bn": "আমি তোমাকে আমার অনুভূতি বলতে পারছি না।",
-    "checkedAt": "2026-12-12",
-    "ex": "I cannot tell you my feeling.",
+    "bn": "আমি আমার অনুভূতি বর্ণনা করতে পারি না।",
+    "checkedAt": "2026-12-20",
+    "ex": "I cannot describe my feelings.",
     "status": "ai-translated",
     "w": "feeling"
   },

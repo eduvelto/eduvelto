@@ -1,22 +1,22 @@
 [
   {
-    "bn": "লোহা একটি খনিজ পদার্থ।",
-    "checkedAt": "2026-12-13",
-    "ex": "iron is a mineral",
+    "bn": "কোয়ার্টজ একটি খনিজ।",
+    "checkedAt": "2026-12-20",
+    "ex": "Quartz is a mineral.",
     "status": "ai-translated",
     "w": "mineral"
   },
   {
-    "bn": "মুখ থেকে রক্ত উঠে গেছে কি না দেখতে আমি আয়নায় একবার তাকালাম।",
-    "checkedAt": "2026-12-13",
-    "ex": "I had a look in the mirror to see if the blood had come off my face.",
+    "bn": "সে আয়নায় তাকিয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "She looked in the mirror.",
     "status": "ai-translated",
     "w": "mirror"
   },
   {
-    "bn": "স্ত্রী তাকে ছেড়ে যাওয়ার পর থেকে তার মুখে কষ্ট দেখা যাচ্ছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Ever since his wife left him you can see the misery on his face.",
+    "bn": "যুদ্ধ চরম দুঃখের কারণ হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The war caused great misery.",
     "status": "ai-translated",
     "w": "misery"
   },
@@ -28,9 +28,9 @@
     "w": "misleading"
   },
   {
-    "bn": "রোডীয়রা, যারা সিসার গুলি ব্যবহার করত, তারা পার্সিয়ান স্লিঙ্গারদের চেয়ে তাদের অস্ত্র দ্বিগুণ দূরে নিক্ষেপ করতে সক্ষম হয়েছিল, যারা বড় পাথর ব্যবহার করত।",
-    "checkedAt": "2026-12-13",
-    "ex": "The Rhodians, who used leaden bullets, were able to project their missiles twice as far as the Persian slingers, who used large stones.",
+    "bn": "ভোরে ক্ষেপণাস্ত্রটি উৎক্ষেপণ করা হয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The missile was launched at dawn.",
     "status": "ai-translated",
     "w": "missile"
   },
@@ -42,9 +42,9 @@
     "w": "missing"
   },
   {
-    "bn": "আমেরিকার অনেক শহর স্প্যানিশ ধর্মপ্রচারক কেন্দ্র থেকে গড়ে উঠেছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "Many cities across the Americas grew from Spanish missions.",
+    "bn": "আমাদের লক্ষ্য শিক্ষার্থীদের শিখতে সাহায্য করা।",
+    "checkedAt": "2026-12-20",
+    "ex": "Our mission is to help students learn.",
     "status": "ai-translated",
     "w": "mission"
   },
@@ -56,9 +56,9 @@
     "w": "modest"
   },
   {
-    "bn": "আমরা কথা বলছিলাম, সন্ন্যাসীটি ছুটে পালাল, আর সে আমাকে তাকে ধরতে পাঠাল।",
-    "checkedAt": "2026-12-13",
-    "ex": "‘We wuz talkin’ and the monk got loose, and she sent me off to catch him.’",
+    "bn": "বৌদ্ধ ভিক্ষু একটি মঠে থাকেন।",
+    "checkedAt": "2026-12-20",
+    "ex": "The Buddhist monk lives in a monastery.",
     "status": "ai-translated",
     "w": "monk"
   },
@@ -70,9 +70,9 @@
     "w": "monument"
   },
   {
-    "bn": "প্রেমিককে ছেড়ে দেওয়ার পর থেকে আমার মেজাজ খারাপ আছে।",
-    "checkedAt": "2026-12-13",
-    "ex": "I've been in a bad mood since I dumped my boyfriend.",
+    "bn": "আজ তার মেজাজ ভালো।",
+    "checkedAt": "2026-12-20",
+    "ex": "She is in a good mood today.",
     "status": "ai-translated",
     "w": "mood"
   },
@@ -84,9 +84,9 @@
     "w": "mosque"
   },
   {
-    "bn": "সংশোধনী প্রস্তাবটি এখন আলোচনার জন্য উন্মুক্ত।",
-    "checkedAt": "2026-12-13",
-    "ex": "The motion to amend is now open for discussion.",
+    "bn": "ট্রেনের চাকাগুলো চলমান।",
+    "checkedAt": "2026-12-20",
+    "ex": "The wheels of the train are in motion.",
     "status": "ai-translated",
     "w": "motion"
   },
@@ -126,9 +126,9 @@
     "w": "nationwide"
   },
   {
-    "bn": "প্রকৃতি কখনো মিথ্যা বলে না।",
-    "checkedAt": "2026-12-13",
-    "ex": "Nature never lies (i.e. tells untruths).",
+    "bn": "আমাদের প্রকৃতি রক্ষা করা উচিত।",
+    "checkedAt": "2026-12-20",
+    "ex": "We should protect nature.",
     "status": "ai-translated",
     "w": "nature"
   },
@@ -147,9 +147,9 @@
     "w": "needle"
   },
   {
-    "bn": "ক্রয়-বিক্রয়ের দরকষাকষিটি বেশ কয়েক দিন ধরে চলল।",
-    "checkedAt": "2026-12-13",
-    "ex": "the buyout negotiation lasted several days",
+    "bn": "দুই পক্ষের মধ্যে আলোচনা কয়েক দিন ধরে চলেছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "The negotiation between the two sides lasted several days.",
     "status": "ai-translated",
     "w": "negotiation"
   },
@@ -161,9 +161,9 @@
     "w": "neighbourhood"
   },
   {
-    "bn": "সে শিক্ষাজগতে তার উপযুক্ত ক্ষেত্র খুঁজে পেয়েছিল।",
-    "checkedAt": "2026-12-13",
-    "ex": "he found his niche in the academic world",
+    "bn": "সে শিক্ষাজগতে তার উপযুক্ত স্থান খুঁজে পেয়েছিল।",
+    "checkedAt": "2026-12-20",
+    "ex": "He found his niche in the academic world.",
     "status": "ai-translated",
     "w": "niche"
   },
