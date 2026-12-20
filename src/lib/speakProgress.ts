@@ -80,7 +80,11 @@ export interface SpeakState {
   perfectLessons: number;
   /** YYYY-MM-DD of the last completed Daily Challenge. */
   lastDailyDate: string;
+  /** Learner-chosen daily XP goal (10/20/30; default 20). */
+  dailyGoalXp: number;
 }
+
+export const SPEAK_DAILY_GOAL_CHOICES = [10, 20, 30] as const;
 
 export const EMPTY_SPEAK_STATE: SpeakState = {
   xp: 0,
@@ -102,6 +106,7 @@ export const EMPTY_SPEAK_STATE: SpeakState = {
   roleplaysCompleted: 0,
   perfectLessons: 0,
   lastDailyDate: '',
+  dailyGoalXp: 20,
 };
 
 export type SpeakStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -191,6 +196,9 @@ export function loadSpeakState(storage: SpeakStorage | null = defaultStorage()):
       roleplaysCompleted: num(p.roleplaysCompleted),
       perfectLessons: num(p.perfectLessons),
       lastDailyDate: typeof p.lastDailyDate === 'string' ? p.lastDailyDate : '',
+      dailyGoalXp: (SPEAK_DAILY_GOAL_CHOICES as readonly number[]).includes(p.dailyGoalXp as number)
+        ? (p.dailyGoalXp as number)
+        : 20,
     };
   } catch {
     return { ...EMPTY_SPEAK_STATE, completedLessons: [], accessories: [], achievements: [] };
@@ -477,6 +485,18 @@ export function equipAccessory(
 ): SpeakState | null {
   if (accessoryId !== null && !state.accessories.includes(accessoryId)) return null;
   const next: SpeakState = { ...state, activeAccessory: accessoryId };
+  saveSpeakState(next, storage);
+  return next;
+}
+
+/** Set the learner's daily XP goal (only 10/20/30 are accepted). */
+export function setDailyGoal(
+  state: SpeakState,
+  goalXp: number,
+  storage: SpeakStorage | null = defaultStorage(),
+): SpeakState {
+  if (!(SPEAK_DAILY_GOAL_CHOICES as readonly number[]).includes(goalXp)) return state;
+  const next = { ...state, dailyGoalXp: goalXp };
   saveSpeakState(next, storage);
   return next;
 }

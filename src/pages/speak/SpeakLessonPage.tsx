@@ -51,6 +51,10 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
   const { user } = useAuth();
   const found = speakLessonBySlug(lessonSlug);
   const [index, setIndex] = useState(0);
+  // Lesson queue: a missed exercise is re-queued once at the end of
+  // the same lesson (retry-while-fresh), like bite-size game lessons.
+  const [queueIds, setQueueIds] = useState<string[]>([]);
+  const [retriedIds, setRetriedIds] = useState<string[]>([]);
   const [hearts, setHearts] = useState(SPEAK_HEARTS_PER_LESSON);
   const [mistakes, setMistakes] = useState(0);
   const [answered, setAnswered] = useState(0);
@@ -64,6 +68,8 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
 
   useEffect(() => {
     setIndex(0);
+    setQueueIds([]);
+    setRetriedIds([]);
     setHearts(SPEAK_HEARTS_PER_LESSON);
     setMistakes(0);
     setAnswered(0);
@@ -92,11 +98,18 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
     );
   }
 
-  const total = lesson.exercises.length;
-  const exercise = lesson.exercises[index];
+  const queue =
+    queueIds.length > 0
+      ? queueIds
+          .map((id) => lesson.exercises.find((e) => e.id === id))
+          .filter((e): e is (typeof lesson.exercises)[number] => Boolean(e))
+      : lesson.exercises;
+  const total = queue.length;
+  const exercise = queue[index] ?? queue[queue.length - 1];
   const isLast = index === total - 1;
   // Plain const so the nested finishLesson closure keeps the type.
   const lessonId = lesson.id;
+  const lessonExerciseIds: string[] = lesson.exercises.map((e) => e.id);
 
   async function finishLesson(finalMistakes: number, finalAnswered: number): Promise<void> {
     if (savedRef.current) return;
@@ -128,6 +141,10 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
       }
       const nextHearts = hearts - 1;
       setHearts(nextHearts);
+      if (nextHearts > 0 && !retriedIds.includes(exercise.id)) {
+        setRetriedIds((r) => [...r, exercise.id]);
+        setQueueIds((q) => [...(q.length > 0 ? q : lessonExerciseIds), exercise.id]);
+      }
       if (nextHearts <= 0) {
         playSpeakFail();
         setPhase('failed');
@@ -148,6 +165,8 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
 
   function retry(): void {
     setIndex(0);
+    setQueueIds([]);
+    setRetriedIds([]);
     setHearts(SPEAK_HEARTS_PER_LESSON);
     setMistakes(0);
     setAnswered(0);
@@ -191,7 +210,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
               ? `প্রশ্ন ${index + 1} / ${total} · ভুল হলে একটি হার্ট যাবে`
               : `Question ${index + 1} of ${total} · a wrong answer costs one heart`}
           </p>
-          <SpeakExercise key={exercise.id} exercise={exercise} onDone={handleDone} onNext={handleNext} />
+          <SpeakExercise key={`${exercise.id}-${index}`} exercise={exercise} onDone={handleDone} onNext={handleNext} />
         </>
       ) : phase === 'failed' ? (
         <div style={{ textAlign: 'center', padding: '24px 0' }}>

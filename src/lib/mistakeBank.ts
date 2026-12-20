@@ -40,6 +40,10 @@ export interface MistakeEntry {
   missedAt: string;
   /** How many times this question has been missed. */
   missCount: number;
+  /** Spaced-review strength 0-3 (optional; old entries = 0). */
+  strength?: number;
+  /** ISO time the item is next due for review (optional; absent = due now). */
+  dueAt?: string;
 }
 
 /** Minimal storage surface — localStorage in the browser, a fake in tests. */
@@ -105,7 +109,7 @@ function upsertMistakes(bank: MistakeEntry[], questions: MockQuestion[], now: st
     const idx = bank.findIndex((e) => e.question.id === q.id);
     if (idx >= 0) {
       const [existing] = bank.splice(idx, 1);
-      bank.push({ ...existing, question: q, missedAt: now, missCount: existing.missCount + 1 });
+      bank.push({ ...existing, question: q, missedAt: now, missCount: existing.missCount + 1, strength: 0, dueAt: now });
     } else {
       bank.push({ question: q, exam: '', subject: '', missedAt: now, missCount: 1 });
     }
@@ -206,4 +210,53 @@ export function removeMistakes(
   const kept = bank.filter((e) => !drop.has(e.question.id));
   persistMistakeBank(kept, storage);
   return kept;
+}
+
+/** Review intervals by new strength: 1, 3, 7 days; strength 3 graduates. */
+export const REVIEW_INTERVAL_DAYS = [1, 3, 7] as const;
+export const REVIEW_GRADUATE_STRENGTH = 3;
+
+/** True when an entry is due for spaced review now. */
+export function isMistakeDue(entry: MistakeEntry, now: Date = new Date()): boolean {
+  if (!entry.dueAt) return true;
+  const t = Date.parse(entry.dueAt);
+  return Number.isNaN(t) || t <= now.getTime();
+}
+
+/**
+ * Record a spaced-review answer. Correct: strength +1 and the next
+ * review is scheduled 1/3/7 days out; at strength 3 the item
+ * graduates and leaves the bank. Wrong: strength resets to 0, due
+ * again tomorrow, miss count bumped. Returns the updated entry, or
+ * null when it graduated / was not found.
+ */
+export function scheduleMistakeReview(
+  questionId: string,
+  correct: boolean,
+  now: Date = new Date(),
+  storage: MistakeStorage | null = defaultStorage(),
+): MistakeEntry | null {
+  if (!storage) return null;
+  const bank = loadMistakeBank(storage);
+  const idx = bank.findIndex((e) => e.question.id === questionId);
+  if (idx < 0) return null;
+  const entry = bank[idx];
+  if (correct) {
+    const strength = (entry.strength ?? 0) + 1;
+    if (strength >= REVIEW_GRADUATE_STRENGTH) {
+      bank.splice(idx, 1);
+      persistMistakeBank(bank, storage);
+      return null;
+    }
+    const due = new Date(now.getTime() + REVIEW_INTERVAL_DAYS[strength - 1] * 86400000);
+    const next = { ...entry, strength, dueAt: due.toISOString() };
+    bank[idx] = next;
+    persistMistakeBank(bank, storage);
+    return next;
+  }
+  const due = new Date(now.getTime() + 86400000);
+  const next = { ...entry, strength: 0, dueAt: due.toISOString(), missCount: entry.missCount + 1, missedAt: now.toISOString() };
+  bank[idx] = next;
+  persistMistakeBank(bank, storage);
+  return next;
 }

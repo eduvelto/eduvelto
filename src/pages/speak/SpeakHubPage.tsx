@@ -23,15 +23,17 @@ import { PageShell } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { Card, LinkButton } from '../../components/ui';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { loadMistakeBank } from '../../lib/mistakeBank';
+import { isMistakeDue, loadMistakeBank } from '../../lib/mistakeBank';
 import { SPEAK_LEVELS, SPEAK_UNITS, speakCurrentLessonId, speakLessonLocked, type McqExercise } from '../../lib/speakCourse';
 import { SPEAK_ACHIEVEMENTS } from '../../lib/speakAchievements';
 import { playSpeakCorrect, playSpeakWrong } from '../../lib/speakSound';
 import {
+  SPEAK_DAILY_GOAL_CHOICES,
   completeFirstWin,
   daysBetween,
   loadSpeakState,
   localDateString,
+  setDailyGoal,
   type SpeakState,
 } from '../../lib/speakProgress';
 import MithuMascot from '../../components/speak/MithuMascot';
@@ -132,7 +134,7 @@ export default function SpeakHubPage() {
   const { lang } = useLanguage();
   const [state, setState] = useState(() => loadSpeakState());
   const [speakMistakes] = useState(
-    () => loadMistakeBank().filter((e) => e.exam === 'speak').length,
+    () => loadMistakeBank().filter((e) => e.exam === 'speak' && isMistakeDue(e)).length,
   );
 
   const todayStr = localDateString(new Date());
@@ -183,6 +185,56 @@ export default function SpeakHubPage() {
             : `Your ${state.streak}-day streak is waiting! Finish one lesson today to keep it alive.`}
         </div>
       ) : null}
+
+      {(() => {
+        const nextId = speakCurrentLessonId(state.completedLessons);
+        const nextLesson = SPEAK_UNITS.flatMap((u) => u.lessons).find((l) => l.id === nextId);
+        const goal = state.dailyGoalXp ?? 20;
+        const todayXp = state.todayDate === todayStr ? state.todayXp : 0;
+        const pct = Math.min(100, Math.round((todayXp / goal) * 100));
+        return (
+          <Card>
+            <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 6 }}>
+              {lang === 'bn' ? 'আজকের ধাপ' : "Today's step"}
+            </div>
+            <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+              {lang === 'bn'
+                ? `আজ ${todayXp}/${goal} XP · ধারা ${state.streak} দিন${speakMistakes > 0 ? ` · ${speakMistakes}টি রিভিউ বাকি` : ''}`
+                : `Today ${todayXp}/${goal} XP · ${state.streak}-day streak${speakMistakes > 0 ? ` · ${speakMistakes} review(s) due` : ''}`}
+            </p>
+            <div className="ev-speak-progress" aria-label={lang === 'bn' ? 'আজকের লক্ষ্য' : 'Daily goal'} style={{ marginBottom: 12 }}>
+              <div className="ev-speak-progress__bar" style={{ width: `${pct}%` }} />
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              {nextLesson ? (
+                <LinkButton to={nextLesson.path} variant="primary">
+                  {lang === 'bn' ? `চালিয়ে যান: ${nextLesson.titleBn}` : `Continue: ${nextLesson.titleEn}`}
+                </LinkButton>
+              ) : null}
+              {speakMistakes > 0 ? (
+                <LinkButton to="/english-course/speak/review" variant="outline">
+                  {lang === 'bn' ? 'রিভিউ করুন' : 'Review now'}
+                </LinkButton>
+              ) : null}
+              <span style={{ fontSize: 13, color: 'var(--muted)' }}>
+                {lang === 'bn' ? 'দৈনিক লক্ষ্য:' : 'Daily goal:'}
+              </span>
+              {SPEAK_DAILY_GOAL_CHOICES.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  className="ev-speak-option"
+                  aria-pressed={goal === g}
+                  onClick={() => setState(setDailyGoal(state, g))}
+                  style={goal === g ? { borderColor: 'var(--forest, #166534)', background: '#e6f4ea', padding: '4px 10px' } : { padding: '4px 10px' }}
+                >
+                  {g} XP
+                </button>
+              ))}
+            </div>
+          </Card>
+        );
+      })()}
 
       {showFirstWin && firstWinQ ? (
         <div style={{ marginTop: 16 }}>

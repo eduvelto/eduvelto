@@ -11,16 +11,16 @@ import { buyStreakFreeze, type SpeakState } from '../../lib/speakProgress';
 import SpeakSoundToggle from './SpeakSoundToggle';
 
 /** Daily-goal ring: today's XP against the 20 XP goal (SVG circle). */
-function DailyGoalRing({ todayXp }: { todayXp: number }) {
+function DailyGoalRing({ todayXp, goalXp }: { todayXp: number; goalXp: number }) {
   const r = 15;
   const c = 2 * Math.PI * r;
-  const done = Math.min(todayXp, SPEAK_DAILY_GOAL_XP);
-  const frac = done / SPEAK_DAILY_GOAL_XP;
+  const done = Math.min(todayXp, goalXp);
+  const frac = done / goalXp;
   return (
     <span
       className="ev-speak-goal"
-      title={`আজকের লক্ষ্য ${SPEAK_DAILY_GOAL_XP} XP — আজ ${todayXp} XP`}
-      aria-label={`আজকের লক্ষ্য ${SPEAK_DAILY_GOAL_XP} XP — আজ ${todayXp} XP`}
+      title={`আজকের লক্ষ্য ${goalXp} XP — আজ ${todayXp} XP`}
+      aria-label={`আজকের লক্ষ্য ${goalXp} XP — আজ ${todayXp} XP`}
     >
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r={r} fill="none" stroke="var(--hatch-widget-border, #d8dee2)" strokeWidth="5" />
@@ -37,7 +37,7 @@ function DailyGoalRing({ todayXp }: { todayXp: number }) {
         />
       </svg>
       <span className="ev-speak-goal-text">
-        {todayXp}/{SPEAK_DAILY_GOAL_XP}
+        {todayXp}/{goalXp}
       </span>
     </span>
   );
@@ -63,7 +63,7 @@ export default function SpeakStatsBar({
       <span className="ev-speak-stat" title={lang === 'bn' ? 'রত্ন' : 'Gems'}>
         <span aria-hidden="true">◆</span> {state.gems}
       </span>
-      <DailyGoalRing todayXp={state.todayXp} />
+      <DailyGoalRing todayXp={state.todayXp} goalXp={state.dailyGoalXp ?? SPEAK_DAILY_GOAL_XP} />
       <SpeakSoundToggle />
       <button
         type="button"

@@ -9,6 +9,8 @@ import {
   MISTAKE_BANK_KEY,
   MISTAKE_BANK_MAX_ENTRIES,
   clearMistakeBank,
+  isMistakeDue,
+  scheduleMistakeReview,
   loadMistakeBank,
   mistakeBankCount,
   mistakeBankQuestions,
@@ -188,5 +190,27 @@ describe('mistake bank — Speak review helpers (1 Dec 2026)', () => {
     expect(sorted[0].missCount).toBe(3);
     // 'a' and 'c' both missed once; the older one ('a') comes first.
     expect(sorted.slice(1).map((e) => e.question.id)).toEqual(['a', 'c']);
+  });
+
+  it('spaced review: correct schedules 1/3/7 days then graduates; wrong resets', () => {
+    const storage = memoryStorage();
+    recordMistakeQuestions([q('s1')], 'speak', 'speak', storage);
+    const t0 = new Date('2026-12-20T10:00:00.000Z');
+    const a = scheduleMistakeReview('s1', true, t0, storage);
+    expect(a?.strength).toBe(1);
+    expect(a?.dueAt).toBe('2026-12-21T10:00:00.000Z');
+    expect(isMistakeDue(a!, t0)).toBe(false);
+    expect(isMistakeDue(a!, new Date('2026-12-21T10:00:01.000Z'))).toBe(true);
+    const b = scheduleMistakeReview('s1', true, t0, storage);
+    expect(b?.strength).toBe(2);
+    expect(b?.dueAt).toBe('2026-12-23T10:00:00.000Z');
+    const c = scheduleMistakeReview('s1', false, t0, storage);
+    expect(c?.strength).toBe(0);
+    expect(c?.dueAt).toBe('2026-12-21T10:00:00.000Z');
+    scheduleMistakeReview('s1', true, t0, storage);
+    scheduleMistakeReview('s1', true, t0, storage);
+    const grad = scheduleMistakeReview('s1', true, t0, storage);
+    expect(grad).toBeNull();
+    expect(loadMistakeBank(storage)).toEqual([]);
   });
 });

@@ -13,9 +13,9 @@ import { Breadcrumb } from '../../components/Breadcrumb';
 import { LinkButton } from '../../components/ui';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
+  isMistakeDue,
   loadMistakeBank,
-  recordMistakeQuestions,
-  removeMistakes,
+  scheduleMistakeReview,
   sortMistakesForReview,
   type MistakeEntry,
 } from '../../lib/mistakeBank';
@@ -25,7 +25,7 @@ import MithuMascot from '../../components/speak/MithuMascot';
 export default function SpeakReviewPage() {
   const { lang } = useLanguage();
   const [queue] = useState<MistakeEntry[]>(() =>
-    sortMistakesForReview(loadMistakeBank().filter((e) => e.exam === 'speak')).slice(0, 10),
+    sortMistakesForReview(loadMistakeBank().filter((e) => e.exam === 'speak' && isMistakeDue(e))).slice(0, 10),
   );
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -42,12 +42,11 @@ export default function SpeakReviewPage() {
     if (picked !== null || !current) return;
     setPicked(i);
     const letter = letters[i];
-    if (letter === current.question.correctLetter) {
-      setCorrectCount((c) => c + 1);
-      removeMistakes([current.question.id]);
-    } else {
-      recordMistakeQuestions([current.question], 'speak', 'speak-greetings');
-    }
+    const correct = letter === current.question.correctLetter;
+    if (correct) setCorrectCount((c) => c + 1);
+    // True spaced repetition: correct schedules the next review
+    // 1/3/7 days out (graduates at strength 3); wrong resets it.
+    scheduleMistakeReview(current.question.id, correct);
   }
 
   function next(): void {
@@ -80,12 +79,12 @@ export default function SpeakReviewPage() {
             <MithuMascot mood="happy" size={120} />
           </div>
           <h2 style={{ fontSize: 20, color: 'var(--heading)', margin: '16px 0 8px' }}>
-            {lang === 'bn' ? 'কোনো ভুল জমা নেই!' : 'No mistakes banked!'}
+            {lang === 'bn' ? 'আজ আর কোনো রিভিউ বাকি নেই!' : 'No mistakes banked!'}
           </h2>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 20px' }}>
             {lang === 'bn'
-              ? 'পাঠে ভুল করলে সেগুলো এখানে জমা হবে — ঠিক করলে তালিকা থেকে চলে যাবে।'
-              : 'Mistakes from lessons will collect here — answer them right and they leave the list.'}
+              ? 'ভুল প্রশ্নগুলো ১, ৩ ও ৭ দিন পর আবার আসবে — তিনবার ঠিক করলেই সেগুলো তালিকা থেকে চলে যাবে।'
+              : 'Missed questions come back after 1, 3 and 7 days — answer right three times and they leave the list.'}
           </p>
           <LinkButton to="/english-course" variant="primary">
             {lang === 'bn' ? 'পাঠ শুরু করুন' : 'Start a lesson'}
@@ -106,8 +105,8 @@ export default function SpeakReviewPage() {
           </p>
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)', margin: '0 0 20px' }}>
             {lang === 'bn'
-              ? 'ঠিক করা প্রশ্নগুলো তালিকা থেকে চলে গেছে; ভুলগুলো পরে আবার আসবে।'
-              : 'The questions you fixed left the list; the wrong ones will come back later.'}
+              ? 'ঠিক করা প্রশ্নগুলো নির্ধারিত দিনে আবার আসবে; তিনবার ঠিক হলে তালিকা থেকে চলে যাবে।'
+              : 'Fixed questions return on schedule; three correct rounds and they leave the list.'}
           </p>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
             <LinkButton to="/english-course" variant="primary">
@@ -120,8 +119,8 @@ export default function SpeakReviewPage() {
           <div>
             <p style={{ fontSize: 14, color: 'var(--muted)', margin: '0 0 16px' }}>
               {lang === 'bn'
-                ? `প্রশ্ন ${index + 1} / ${total} · ঠিক করলে এটি তালিকা থেকে যাবে`
-                : `Question ${index + 1} of ${total} · answer it right and it leaves the list`}
+                ? `প্রশ্ন ${index + 1} / ${total} · ঠিক করলে পরের রিভিউ আরও দূরে যাবে`
+                : `Question ${index + 1} of ${total} · a correct answer pushes the next review further out`}
             </p>
             <p style={{ fontSize: 19, fontWeight: 700, color: 'var(--heading)', margin: '0 0 16px', lineHeight: 1.6 }}>
               {current.question.questionText}
