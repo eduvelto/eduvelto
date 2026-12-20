@@ -23,10 +23,11 @@
 // translation, synonyms/related words and a usage note. Enforced
 // here today: Bengali meaning (Bengali script) + part of speech +
 // synonyms (all 1,811 core words already pass — zero set change,
-// verified 20 Dec 2026). NOT yet enforceable: no second-example or
-// usage-note field exists in the entry data (0/1,811), so requiring
-// them now would noindex the whole core; add those fields via the
-// top-word enrichment batches first, then tighten this gate.
+// verified 20 Dec 2026). NOT yet enforceable: the second-example +
+// usage-note overlay (src/lib/dictionaryEnrichment.ts, batches 01–17)
+// covers 510/1,811 core words (21 Dec 2026), so requiring those
+// fields now would noindex the other 1,301 core pages; keep adding
+// enrichment batches first, then tighten this gate.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write

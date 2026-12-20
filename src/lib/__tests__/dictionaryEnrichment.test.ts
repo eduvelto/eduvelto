@@ -1,6 +1,7 @@
 // Stage A enrichment overlay (accel-v7 lane1 + Worker 1/5 +
 // quality-v7 batches 06–09 +
-// accel-v8 lane1 batches 10–13, 20 Dec 2026): pins batches 01–13 — the 390 weakest indexable-core
+// accel-v8 lane1 batches 10–13, 20 Dec 2026 + night-v8 lane1
+// batches 14–17, 21 Dec 2026): pins batches 01–17 — the 510 weakest indexable-core
 // words, each with a second original example, its Bangla translation
 // and a usage note. Guards against filler/duplicates and against the
 // gate being tightened before coverage exists (core must stay 1,811).
@@ -24,22 +25,27 @@ import BATCH_10 from '../dictionary/enrichment-batch-10.json';
 import BATCH_11 from '../dictionary/enrichment-batch-11.json';
 import BATCH_12 from '../dictionary/enrichment-batch-12.json';
 import BATCH_13 from '../dictionary/enrichment-batch-13.json';
+import BATCH_14 from '../dictionary/enrichment-batch-14.json';
+import BATCH_15 from '../dictionary/enrichment-batch-15.json';
+import BATCH_16 from '../dictionary/enrichment-batch-16.json';
+import BATCH_17 from '../dictionary/enrichment-batch-17.json';
 import { buildDictionaryEnrichment, buildDictionaryWordsData } from '../../../scripts/prerender.mjs';
 import { buildDictionaryWordPage } from '../../../functions/[[path]].js';
 
 const ALL_BATCHES = [
   BATCH_01, BATCH_02, BATCH_03, BATCH_04, BATCH_05, BATCH_06, BATCH_07,
   BATCH_08, BATCH_09, BATCH_10, BATCH_11, BATCH_12, BATCH_13,
+  BATCH_14, BATCH_15, BATCH_16, BATCH_17,
 ];
 const ALL_WORDS = ALL_BATCHES.flatMap((b) =>
   b.map((r) => r.w.toLowerCase()),
 );
 
-describe('dictionary enrichment batches 01-13', () => {
-  it('covers exactly 390 words, all inside the indexable core', () => {
+describe('dictionary enrichment batches 01-17', () => {
+  it('covers exactly 510 words, all inside the indexable core', () => {
     for (const batch of ALL_BATCHES) expect(batch).toHaveLength(30);
-    expect(ENRICHED_WORD_COUNT).toBe(390);
-    expect(new Set(ALL_WORDS).size).toBe(390);
+    expect(ENRICHED_WORD_COUNT).toBe(510);
+    expect(new Set(ALL_WORDS).size).toBe(510);
     for (const w of ALL_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
       expect(INDEXABLE_DICTIONARY_WORDS.has(w), w).toBe(true);
@@ -63,8 +69,8 @@ describe('dictionary enrichment batches 01-13', () => {
     }
   });
 
-  it('static embedding carries ex2/ex2Bn/usageBn for batches 10-13 into edge HTML', () => {
-    const newWords = [BATCH_10, BATCH_11, BATCH_12, BATCH_13].flatMap((b) =>
+  it('static embedding carries ex2/ex2Bn/usageBn for batches 10-17 into edge HTML', () => {
+    const newWords = [BATCH_10, BATCH_11, BATCH_12, BATCH_13, BATCH_14, BATCH_15, BATCH_16, BATCH_17].flatMap((b) =>
       b.map((r) => r.w.toLowerCase()),
     );
     const words = newWords.map((w) => dictionaryWordBySlug(w)!);
