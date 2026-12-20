@@ -72,6 +72,16 @@ export function ZipMakerTool() {
       urlsRef.current.push(url);
       setDoneSize(blob.size);
       setDoneUrl(url);
+      // The button promises "Make & download" — start the download
+      // immediately instead of silently requiring a second click on
+      // the result link (which stays as a fallback). Verified by
+      // browser-e2e 21 Dec 2026: make-click alone downloaded nothing.
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = safeZipFileName(zipName);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     } catch {
       setError(t({ bn: 'ZIP বানানো যায়নি। ফাইলগুলো আবার বেছে চেষ্টা করুন।', en: 'The ZIP could not be made. Pick the files again and try once more.' }));
     } finally {
