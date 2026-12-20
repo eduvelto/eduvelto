@@ -14,6 +14,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import ToolsHubPage, { toolMatchesHubQuery } from '../ToolsHubPage';
 import LifeHubPage from '../LifeHubPage';
 import { TOOLS_META } from '../../lib/toolsMeta';
+import { RISKY_TOOL_SLUGS } from '../../lib/riskyTools';
 
 vi.mock('../../i18n/LanguageContext', () => ({
   useLanguage: () => ({
@@ -33,8 +34,16 @@ describe('tool-hub links point at the canonical lang-prefixed URL', () => {
     const html = renderPage('/bn/tools', <ToolsHubPage />);
     expect(html).toContain('href="/bn/tools/bmi-calculator"');
     expect(html).not.toContain('href="/tools/');
+    // Stage A (20 Dec 2026): the 13 risky tools are delinked from the
+    // hub by owner decision — every OTHER tool must be linked, and no
+    // risky tool may be.
+    const risky = new Set(RISKY_TOOL_SLUGS);
     for (const tool of TOOLS_META) {
-      expect(html, `missing hub link for ${tool.slug}`).toContain(`href="/bn/tools/${tool.slug}"`);
+      if (risky.has(tool.slug)) {
+        expect(html, `risky tool still hub-linked: ${tool.slug}`).not.toContain(`href="/bn/tools/${tool.slug}"`);
+      } else {
+        expect(html, `missing hub link for ${tool.slug}`).toContain(`href="/bn/tools/${tool.slug}"`);
+      }
     }
   });
 

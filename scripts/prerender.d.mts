@@ -108,7 +108,8 @@ export function getPracticeGroupPaths(source: string): string[];
 export function getDictionaryWordPaths(wordsJson: unknown): string[];
 export function getThinDictionarySlugs(thinWordsSource: string): Set<string>;
 export function getIndexableDictionarySlugs(thinWordsSource: string): Set<string>;
-export function getConvertPairPaths(source: string): string[];
+export function getConvertPairPaths(source: string, options?: { all?: boolean }): string[];
+export function getAllConvertPairPaths(source: string): string[];
 export function isPhasedPath(barePath: string): boolean;
 export function langsForPath(barePath: string): string[];
 // 5 Dec 2026 (locale-noindex build): the locales a path is

@@ -65,10 +65,12 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     questionEn: 'What is the BCS preliminary exam pattern?',
     answerBn: [
       '২০০টি MCQ, মোট ২০০ নম্বর, সময় ২ ঘণ্টা (১২০ মিনিট)। প্রতিটি ভুল উত্তরে ০.৫০ নম্বর কাটা যায়। আবেদনের বয়সসীমা ২১–৩২ বছর।',
+      '৫০তম বিসিএসের বিষয়ভিত্তিক বিভাজন: বাংলা ৩০, ইংরেজি ৩০, বাংলাদেশ বিষয়াবলি ২৫, আন্তর্জাতিক বিষয়াবলি ২৫, গাণিতিক যুক্তি ২০, সাধারণ বিজ্ঞান ১৫, কম্পিউটার ও তথ্যপ্রযুক্তি ১৫, মানসিক দক্ষতা ১৫, নৈতিকতা, মূল্যবোধ ও সুশাসন ১৫ এবং ভূগোল (বাংলাদেশ ও বিশ্ব), পরিবেশ ও দুর্যোগ ব্যবস্থাপনা ১০ — সব মিলিয়ে ২০০ নম্বর।',
       'প্রিলিমিনারির কোনো নির্দিষ্ট পাস নম্বর নেই — কাট মার্ক প্রতিটি বিসিএসে বদলায়। প্রিলিমিনারিতে উত্তীর্ণরাই লিখিত পরীক্ষায় বসতে পারেন।',
     ],
     answerEn: [
       '200 MCQs, 200 marks in total, 2 hours (120 minutes). Each wrong answer deducts 0.50 marks. Age limit for applying is 21–32 years.',
+      'The 50th BCS subject split is: Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Mathematical Reasoning 20, General Science 15, Computer and Information Technology 15, Mental Ability 15, Ethics, Values and Good Governance 15, and Geography (Bangladesh and the World), Environment and Disaster Management 10 — 200 marks in total.',
       'There is no fixed pass mark for the preliminary — the cut mark changes in every BCS. Only those who pass the preliminary can sit the written exam.',
     ],
     details: [
@@ -77,7 +79,11 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       { labelBn: 'বাংলাদেশ বিষয়াবলি', valueBn: '২৫', labelEn: 'Bangladesh Affairs', valueEn: '25' },
       { labelBn: 'আন্তর্জাতিক বিষয়াবলি', valueBn: '২৫', labelEn: 'International Affairs', valueEn: '25' },
       { labelBn: 'গাণিতিক যুক্তি', valueBn: '২০', labelEn: 'Mathematical Reasoning', valueEn: '20' },
+      { labelBn: 'সাধারণ বিজ্ঞান', valueBn: '১৫', labelEn: 'General Science', valueEn: '15' },
+      { labelBn: 'কম্পিউটার ও তথ্যপ্রযুক্তি', valueBn: '১৫', labelEn: 'Computer and Information Technology', valueEn: '15' },
+      { labelBn: 'মানসিক দক্ষতা', valueBn: '১৫', labelEn: 'Mental Ability', valueEn: '15' },
       { labelBn: 'নৈতিকতা, মূল্যবোধ ও সুশাসন', valueBn: '১৫', labelEn: 'Ethics, Values and Good Governance', valueEn: '15' },
+      { labelBn: 'ভূগোল (বাংলাদেশ ও বিশ্ব), পরিবেশ ও দুর্যোগ ব্যবস্থাপনা', valueBn: '১০', labelEn: 'Geography (Bangladesh and the World), Environment and Disaster Management', valueEn: '10' },
     ],
     uncertaintyBn:
       'উপরের বিষয়ভিত্তিক বিভাজন ৫০তম বিসিএসের (সার্কুলার ২৬ নভেম্বর ২০২৫)। আগের বিসিএসগুলোতে বিভাজন আলাদা ছিল, তবে মোট নম্বর, সময় ও নেগেটিভ মার্কিং একই। ভাইভা এখন ১০০ নম্বরের (৪৭তম থেকে)।',
@@ -97,10 +103,12 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     questionEn: 'What is the bank job preliminary exam pattern?',
     answerBn: [
       'প্রিলিমিনারি: ১০০টি MCQ, ১০০ নম্বর, সময় ৬০ মিনিট। প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা যায়।',
+      'উদাহরণ হিসেবে ২০২৬ সালের সিনিয়র অফিসার (জেনারেল) পদের বিভাজন ছিল: বাংলা ২০, ইংরেজি ২০, গণিত ২০, ব্যাংকিং জ্ঞান ১০, বিশ্লেষণী দক্ষতা ২০ ও আইসিটি ১০ — সব মিলিয়ে ১০০ নম্বর।',
       'বিষয়ভিত্তিক বিভাজন পদ ও সার্কুলার অনুযায়ী বদলায় — তাই আবেদনের সার্কুলারের বিজ্ঞপ্তিটাই চূড়ান্ত।',
     ],
     answerEn: [
       'Preliminary: 100 MCQs, 100 marks, 60 minutes. Each wrong answer deducts 0.25 marks.',
+      'As an example, the 2026 Senior Officer (General) split was: Bangla 20, English 20, Math 20, Banking Knowledge 10, Analytical Ability 20 and ICT 10 — 100 marks in total.',
       'The subject-wise split varies by post and circular — the notice of the circular you apply for is final.',
     ],
     details: [
@@ -124,10 +132,12 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     questionEn: 'What is the primary assistant teacher recruitment exam pattern?',
     answerBn: [
       'লিখিত পরীক্ষা: ৯০টি MCQ, ৯০ নম্বর, সময় ৯০ মিনিট। মৌখিক পরীক্ষা: ১০ নম্বর। লিখিত ও মৌখিক — দুটিতেই আলাদাভাবে কমপক্ষে ৫০% নম্বর পেতে হয়।',
+      'লিখিত পরীক্ষার বিষয়ভিত্তিক বিভাজন: বাংলা ২৫, ইংরেজি ২৫, গণিত ও দৈনন্দিন বিজ্ঞান ২০ এবং সাধারণ জ্ঞান ২০ — সব মিলিয়ে ৯০ নম্বর।',
       'মোট ১০০ নম্বরের ভিত্তিতে মেধাতালিকা হয়।',
     ],
     answerEn: [
       'Written test: 90 MCQs, 90 marks, 90 minutes. Viva: 10 marks. You need at least 50% separately in the written and in the viva.',
+      'The written subject split is: Bangla 25, English 25, Math and Everyday Science 20, and General Knowledge 20 — 90 marks in total.',
       'The merit list is based on the total of 100 marks.',
     ],
     details: [
@@ -154,10 +164,12 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     questionEn: 'What is the NTRCA teacher registration preliminary exam pattern?',
     answerBn: [
       'প্রিলিমিনারি: ১০০টি MCQ, ১০০ নম্বর, সময় ৬০ মিনিট। প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা যায়। পাস নম্বর ৪০% (৪০ নম্বর)।',
+      'বিষয়ভিত্তিক বিভাজন সমান: বাংলা ২৫, ইংরেজি ২৫, সাধারণ গণিত ২৫ ও সাধারণ জ্ঞান ২৫ — সব মিলিয়ে ১০০ নম্বর।',
       'প্রিলিমিনারিতে উত্তীর্ণরাই লিখিত পরীক্ষায় বসতে পারেন।',
     ],
     answerEn: [
       'Preliminary: 100 MCQs, 100 marks, 60 minutes. Each wrong answer deducts 0.25 marks. Pass mark is 40% (40 marks).',
+      'The subject split is equal: Bangla 25, English 25, General Math 25 and General Knowledge 25 — 100 marks in total.',
       'Only those who pass the preliminary can sit the written exam.',
     ],
     details: [
@@ -208,10 +220,12 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     questionEn: 'What is the medical (MBBS/BDS) admission test pattern?',
     answerBn: [
       '১০০টি MCQ, সময় ৭৫ মিনিট। প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা যায়। পাস নম্বর ৪০।',
+      'বিষয়ভিত্তিক বিভাজন: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থবিজ্ঞান ১৫, ইংরেজি ১৫ ও সাধারণ জ্ঞান ১৫ — সব মিলিয়ে ১০০ নম্বর।',
       'মেধা মোট ২০০ নম্বরের — SSC GPA × ৮ + HSC GPA × ১২ + ভর্তি পরীক্ষা ১০০।',
     ],
     answerEn: [
       '100 MCQs, 75 minutes. Each wrong answer deducts 0.25 marks. Pass mark is 40.',
+      'The subject split is: Biology 30, Chemistry 25, Physics 15, English 15 and General Knowledge 15 — 100 marks in total.',
       'Merit is out of 200 marks — SSC GPA × 8 + HSC GPA × 12 + admission test 100.',
     ],
     details: [
@@ -270,10 +284,12 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     questionEn: 'What is the maximum age limit for entering government service?',
     answerBn: [
       'সর্বোচ্চ ৩২ বছর — সরাসরি নিয়োগের ক্ষেত্রে। আগে এই সীমা ৩০ বছর ছিল।',
+      'বর্তমান আইন হলো সর্বোচ্চ বয়সসীমা (সরাসরি নিয়োগ) আইন, ২০২৬ (আইন নং ২, ২০২৬), যা ৫ এপ্রিল ২০২৬ পাস হয়। এই আইন ১৮ নভেম্বর ২০২৪-এর অধ্যাদেশটি প্রতিস্থাপন করেছে — সেই অধ্যাদেশেই সীমা ৩০ থেকে বাড়িয়ে ৩২ করা হয়েছিল।',
       'বিসিএসসহ সব সরকারি চাকরির সরাসরি নিয়োগে একই সীমা প্রযোজ্য।',
     ],
     answerEn: [
       'Maximum 32 years — for direct recruitment. The limit was 30 years before.',
+      'The current law is the Maximum Age Limit (Direct Recruitment) Act, 2026 (Act No. 2 of 2026), passed on 5 April 2026. It replaced the ordinance of 18 November 2024, which had raised the limit from 30 to 32.',
       'The same limit applies to direct recruitment for all government jobs, including BCS.',
     ],
     details: [

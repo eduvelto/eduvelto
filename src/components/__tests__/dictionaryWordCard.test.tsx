@@ -64,7 +64,8 @@ describe('DictionaryWordCard (30 Nov 2026)', () => {
     expect(html).toContain('/taɪm/');
     expect(html).toContain('সময়');
     expect(html).toContain('What time is it now?');
-    expect(html).toContain('যাচাইকৃত');
+    // Owner rule (19 Dec): no public verification-status label.
+    expect(html).not.toContain('যাচাইকৃত');
     expect(html).toContain('শুনুন');
     expect(html).toContain('শব্দভাণ্ডারে রাখুন');
     expect(html).toContain('প্রিয় করুন');

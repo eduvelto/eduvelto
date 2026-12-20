@@ -86,6 +86,16 @@ export const SITEMAP_PAIRS: ConvertPair[] = CONVERT_PAIRS.filter((p) =>
   SITEMAP_FROM_UNITS[p.category].includes(p.from),
 );
 
+/** Slugs of the 152 sitemap pairs. The other 92 registry pairs stay
+ *  live and prerendered with their own canonical, but carry robots
+ *  'noindex, follow' and stay out of the sitemap (20 Dec 2026,
+ *  accel-v7 lane2): before this they were not prerendered at all, so
+ *  the edge served the /bn home shell (home canonical, no robots
+ *  signal) for e.g. /bn/convert/mm-to-cm — a soft-duplicate of the
+ *  homepage. Mirrors: scripts/prerender.mjs (prerenders all 244,
+ *  sitemap still 152) and functions/[[path]].js isNoindexFollowPath. */
+export const SITEMAP_PAIR_SLUGS: ReadonlySet<string> = new Set(SITEMAP_PAIRS.map((p) => p.slug));
+
 /** Per-category pair counts (length 56, weight 72, volume 42, area 56, speed 12, temperature 6). */
 export const CONVERT_PAIR_COUNTS: Record<UnitCategory, number> = Object.fromEntries(
   CONVERT_PAIR_CATEGORIES.map((category) => [

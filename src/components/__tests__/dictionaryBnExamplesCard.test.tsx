@@ -57,22 +57,27 @@ async function renderCard(word: string, lang: 'bn' | 'en'): Promise<string> {
 }
 
 describe('DictionaryWordCard Bangla example translation (Step 3, 1 Dec 2026)', () => {
-  it("verified 'time' shows its Bangla translation with the verification label (bn)", async () => {
+  it("verified 'time' shows its Bangla translation with the translation label, no verification status (bn)", async () => {
     const html = await renderCard('time', 'bn');
     expect(html).toContain('What time is it now?');
     expect(html).toContain('এখন কয়টা বাজে?');
-    expect(html).toContain('অনুবাদ — মানুষের যাচাই চলছে');
+    expect(html).toContain('অনুবাদ');
+    // Owner rule (19 Dec): no public verification-status label.
+    expect(html).not.toContain('মানুষের যাচাই চলছে');
   });
 
-  it("verified 'time' shows the English verification label (en)", async () => {
+  it("verified 'time' shows the English translation label, no verification status (en)", async () => {
     const html = await renderCard('time', 'en');
     expect(html).toContain('এখন কয়টা বাজে?');
-    expect(html).toContain('Translation — human verification in progress');
+    expect(html).toContain('Translation');
+    expect(html).not.toContain('human verification in progress');
   });
 
   it("'elephant' shows its example with translation and label (bn-examples batch 90)", async () => {
     const html = await renderCard('elephant', 'bn');
     expect(html).toContain('The elephant is very strong.');
-    expect(html).toContain('অনুবাদ — মানুষের যাচাই চলছে');
+    expect(html).toContain('অনুবাদ');
+    // Owner rule (19 Dec): no public verification-status label.
+    expect(html).not.toContain('মানুষের যাচাই চলছে');
   });
 });

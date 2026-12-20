@@ -89,11 +89,16 @@ describe('ToolsDetailPage ad slots (ads rollout B1)', () => {
     expect(html).not.toContain('adsbygoogle');
   });
 
-  it('Lab page shows exactly one of each — no doubling after the local slots were removed', () => {
+  it('Lab page mounts no slots — unpublished in Stage A (20 Dec 2026), redirects to health hub', () => {
+    // Was: exactly one of each (local slots removed, no doubling).
+    // Stage A unpublished lab-test-result-checker until safe wording +
+    // sources exist, so ToolsDetailPage renders the redirect notice
+    // and must mount zero ad placements. The exactly-one guarantee for
+    // published tools is covered by the bmi-calculator case above.
     mockLangState.lang = 'bn';
     const html = renderTool(PREVIEW_HOST, '/bn/tools/lab-test-result-checker');
-    expect(countPlacements(html, 'in-content')).toBe(1);
-    expect(countPlacements(html, 'in-content-2')).toBe(1);
+    expect(countPlacements(html, 'in-content')).toBe(0);
+    expect(countPlacements(html, 'in-content-2')).toBe(0);
   });
 
   it('standalone LifePdfToolsPage (/life/pdf-tools) mounts its own two slots', () => {

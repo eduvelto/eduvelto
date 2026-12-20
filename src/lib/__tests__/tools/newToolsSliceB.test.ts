@@ -67,7 +67,8 @@ describe('septic tank size calculator', () => {
       // width √(17.6573/2) = 2.97 ft, length 5.94 ft.
       expect(r.tiles[0].value).toBe('88.29 ft³');
       expect(r.tiles[1].value).toBe('2.5 m³');
-      expect(r.tiles[2].value).toBe('5.94 × 2.97 × 5 ft');
+      // Ceil-up (depth23B): 5.94×2.97×5=88.21 ft³ < required 88.29 ft³.
+      expect(r.tiles[2].value).toBe('5.95 × 2.98 × 5 ft');
       expect(r.tiles[3].value).toBe('1,000 লিটার');
     }
   });

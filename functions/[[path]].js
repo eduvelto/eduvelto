@@ -680,6 +680,56 @@ const BARE_WILDCARD_FAMILIES = new Set([
   'books', 'lessons', 'health', 'life', 'tools',
 ]);
 
+// Converter pair registry mirror (20 Dec 2026, accel-v7 lane2) —
+// plain-JS copy of src/lib/lifeConverters.ts unit ids +
+// SITEMAP_FROM_UNITS and src/lib/convertPairs.ts UNIT_SLUG_ALIASES.
+// convert/:pair is a CLOSED set like tools/:slug: a real registry
+// pair (or an alias spelling the client redirects to one) is known;
+// anything else (zzz-to-yyy, usd-to-bdt, kg-to-kg) 404s instead of
+// serving the 200 home shell. Pairs outside the 152 sitemap subset
+// are noindex, follow (isNoindexFollowPath below).
+const CONVERT_UNITS_BY_CATEGORY = [
+  ['mm', 'cm', 'm', 'km', 'in', 'ft', 'yd', 'mi'],
+  ['g', 'kg', 'mg', 't', 'oz', 'lb', 'mon', 'ser', 'tola'],
+  ['ml', 'l', 'm3', 'tsp', 'tbsp', 'cup', 'gal'],
+  ['m2', 'km2', 'ft2', 'acre', 'ha', 'decimal', 'katha', 'bigha'],
+  ['ms', 'kmh', 'mph', 'knot'],
+  ['c', 'f', 'k'],
+];
+const CONVERT_SITEMAP_FROM = [
+  ['cm', 'm', 'km', 'in', 'ft', 'mi'],
+  ['g', 'kg', 'oz', 'lb'],
+  ['ml', 'l', 'cup', 'gal'],
+  ['m2', 'ft2', 'acre', 'decimal', 'katha', 'bigha'],
+  ['kmh', 'mph'],
+  ['c', 'f', 'k'],
+];
+const CONVERT_UNIT_ALIASES = {
+  lbs: 'lb', pounds: 'lb', feet: 'ft', inches: 'in', miles: 'mi',
+  yards: 'yd', gallons: 'gal', ounces: 'oz', cups: 'cup',
+  teaspoons: 'tsp', tablespoons: 'tbsp', kilograms: 'kg',
+  kilogram: 'kg', grams: 'g', gram: 'g', meters: 'm', metres: 'm',
+  meter: 'm', metre: 'm', kilometers: 'km', kilometres: 'km',
+  kilometer: 'km', kilometre: 'km', liters: 'l', litres: 'l',
+  liter: 'l', litre: 'l', millimeters: 'mm', millimetres: 'mm',
+  centimeters: 'cm', centimetres: 'cm',
+};
+/** Resolve a convert slug to { from, to, sitemap } or null. */
+export function resolveConvertPairEdge(slug) {
+  const m = /^([a-z0-9]+)-to-([a-z0-9]+)$/.exec(slug || '');
+  if (!m) return null;
+  const from = CONVERT_UNIT_ALIASES[m[1]] ?? m[1];
+  const to = CONVERT_UNIT_ALIASES[m[2]] ?? m[2];
+  if (from === to) return null;
+  for (let i = 0; i < CONVERT_UNITS_BY_CATEGORY.length; i += 1) {
+    const units = CONVERT_UNITS_BY_CATEGORY[i];
+    if (units.includes(from) && units.includes(to)) {
+      return { from, to, sitemap: CONVERT_SITEMAP_FROM[i].includes(from) };
+    }
+  }
+  return null;
+}
+
 function isKnownLangPrefixed(rest) {
   if (rest.length === 0) return true; // /:lang home
   if (LANG_EXACT.has(rest.join('/'))) return true;
@@ -813,10 +863,14 @@ function isKnownLangPrefixed(rest) {
       return rest.length === 2 && TOOL_SLUGS.has(b);
     case 'library':
     case 'lessons':
-    case 'convert':
     case 'smartboard':
     case 'verify':
-      return rest.length === 2; // :param id/slug/pair
+      return rest.length === 2; // :param id/slug
+    case 'convert':
+      // CLOSED set (20 Dec 2026, accel-v7 lane2): only a real
+      // registry pair (or alias spelling) is known; unknown pairs
+      // 404 instead of serving the 200 home shell.
+      return rest.length === 2 && resolveConvertPairEdge(b) !== null;
     case 'books':
       return rest.length === 2 || (rest.length === 4 && c === 'chapters');
     default:
@@ -1296,7 +1350,15 @@ export function isNoindexFollowPath(cleanPath) {
     // Composite news noindexed 20 Dec 2026 (AdSense Low Value):
     // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.
     bare === '/news/government-circulars-mid-december-2026-roundup' ||
-    bare === '/news/bangladesh-admission-deadlines-15-december-2026'
+    bare === '/news/bangladesh-admission-deadlines-15-december-2026' ||
+    // Long-tail converter pairs outside the 152 sitemap subset
+    // (20 Dec 2026, accel-v7 lane2): mirrors
+    // isNoindexConvertPairPath in src/lib/seo.ts.
+    (bare.startsWith('/convert/') &&
+      (() => {
+        const pair = resolveConvertPairEdge(bare.slice('/convert/'.length));
+        return pair !== null && !pair.sitemap;
+      })())
   );
 }
 

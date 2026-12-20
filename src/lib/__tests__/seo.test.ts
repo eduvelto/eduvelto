@@ -1552,6 +1552,13 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     expect(resolveRouteSeo('/convert/kg-to-kg')).toBeNull();
     expect(resolveRouteSeo('/convert/usd-to-bdt')).toBeNull();
     expect(resolveRouteSeo('/convert/not-a-pair')).toBeNull();
+    // Long-tail pair outside the 152 sitemap subset: live with
+    // self-canonical but noindex, follow (accel-v7 lane2) — it must
+    // never serve the home shell/canonical again.
+    const mmCm = resolveRouteSeo('/convert/mm-to-cm')!;
+    expect(mmCm.canonical).toBe('https://eduvelto.com/bn/convert/mm-to-cm');
+    expect(mmCm.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/convert/cm-to-mm')!.robots).toBeUndefined();
   });
 
   it('forbidden-claim sweep over every sitemap URL + all 23 job + 9 NU subject pages + 8 noindexed pages', () => {

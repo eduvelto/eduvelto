@@ -130,7 +130,8 @@ describe('dictionaryCollocations (missing==4, 14 Dec 2026)', () => {
       expect(r.collocations.length).toBeLessThanOrEqual(3);
       expect(new Set(r.collocations).size).toBe(r.collocations.length);
       for (const c of r.collocations) {
-        expect(c).toMatch(/^[a-z][a-z \-']*$/);
+        // Proper nouns may capitalise (near-Earth asteroid, Orion nebula).
+        expect(c).toMatch(/^[a-zA-Z][a-zA-Z \-']*$/);
         expect(new RegExp(`\\b${r.w}s?\\b`).test(c)).toBe(true);
       }
     }

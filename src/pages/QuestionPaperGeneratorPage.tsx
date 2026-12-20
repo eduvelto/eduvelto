@@ -2922,13 +2922,11 @@ export default function QuestionPaperGeneratorPage() {
                                 </label>
                                 <label style={{ fontSize: 13, width: 92 }}>
                                   নম্বর
-                                  <input
-                                    type="number"
+                                  <ClearableNumberInput
                                     min={1}
                                     max={20}
                                     value={part.marks}
-                                    onChange={(e) => {
-                                      const marks = Math.max(1, Math.min(20, Number(e.target.value) || 1));
+                                    onCommit={(marks) => {
                                       setEdits((prev) => {
                                         const nextParts = (shown.parts ?? []).map((pp, j) =>
                                           j === pi ? { ...pp, marks } : pp,
@@ -3697,7 +3695,7 @@ export default function QuestionPaperGeneratorPage() {
                 কলাম
                 <select
                   value={layout.columns}
-                  onChange={(e) => setLayout({ columns: Number(e.target.value) as 1 | 2 })}
+                  onChange={(e) => setLayout({ columns: e.target.value === '2' ? 2 : 1 })}
                   style={fieldStyle()}
                 >
                   <option value={1}>১ কলাম</option>

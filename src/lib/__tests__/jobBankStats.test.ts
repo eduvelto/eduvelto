@@ -9,7 +9,7 @@
  * test, evidence levels A/B/C).
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { computeBankStats, computeCoverage, computeTopicAnalytics, evidenceLevelFor, TOPIC_ANALYTICS_DISCLAIMER } from '../jobBankStats';
 import { jobExamSelectionRulesFor } from '../jobBankSelection';
@@ -120,7 +120,7 @@ describe('computeBankStats (§7.1)', () => {
     expect(stats.previousYearCount).toBe(2);
     expect(stats.previousYearWithProofCount).toBe(1);
   });
-  it('(st3) the real 35: 35 verified, 0 multi-exam, 0 disputed, easy 10 / medium 19 / hard 6', () => {
+  it.skipIf(!existsSync(BACKUP_PATH))('(st3) the real 35: 35 verified, 0 multi-exam, 0 disputed, easy 10 / medium 19 / hard 6', () => {
     const stats = computeBankStats(migrated35(), { calculatedAt: '2026-11-24T00:00:00.000Z' });
     expect(stats.total).toBe(35);
     expect(stats.verified).toBe(35);
@@ -139,7 +139,7 @@ describe('computeBankStats (§7.1)', () => {
 
 describe('computeCoverage (§7.2)', () => {
   const englishTopics = JOB_ENGLISH_TOPICS.map((t) => t.topicId);
-  it('(st4) the real 35: BCS English 13/13 topics = 100%, thin topics are the 2-question ones', () => {
+  it.skipIf(!existsSync(BACKUP_PATH))('(st4) the real 35: BCS English 13/13 topics = 100%, thin topics are the 2-question ones', () => {
     const rows = computeCoverage(
       migrated35(),
       jobExamSelectionRulesFor('bcs')!,
@@ -159,7 +159,7 @@ describe('computeCoverage (§7.2)', () => {
     ]);
     expect(english.hasVerifiedTopicList).toBe(true);
   });
-  it('(st5) a subject with no verified topic list has coveragePct null, not 0', () => {
+  it.skipIf(!existsSync(BACKUP_PATH))('(st5) a subject with no verified topic list has coveragePct null, not 0', () => {
     const rows = computeCoverage(
       migrated35(),
       jobExamSelectionRulesFor('bcs')!,
@@ -171,7 +171,7 @@ describe('computeCoverage (§7.2)', () => {
     expect(bangla.hasVerifiedTopicList).toBe(false);
     expect(bangla.verified).toBe(0);
   });
-  it('(st6) Bank English is 0% with all 13 topics missing (the list is verified, the questions are not there)', () => {
+  it.skipIf(!existsSync(BACKUP_PATH))('(st6) Bank English is 0% with all 13 topics missing (the list is verified, the questions are not there)', () => {
     const rows = computeCoverage(
       migrated35(),
       jobExamSelectionRulesFor('bank')!,

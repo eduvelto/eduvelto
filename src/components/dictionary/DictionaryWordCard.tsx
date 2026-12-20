@@ -41,6 +41,7 @@ import type { WorldDictionaryEntry } from '../../lib/dictionaryWorld';
 import { synonymRecordFor } from '../../lib/dictionarySynonyms';
 import { cefrRecordFor } from '../../lib/dictionaryCefr';
 import { bnExampleRecordFor } from '../../lib/dictionaryBnExamples';
+import { enrichmentRecordFor } from '../../lib/dictionaryEnrichment';
 import { wordFamilyRecordFor } from '../../lib/dictionaryWordFamily';
 import { collocationRecordFor } from '../../lib/dictionaryCollocations';
 import {
@@ -101,13 +102,19 @@ export function DictionaryWordCard({
   const record = synonymRecordFor(entry.headword);
   const cefrRecord = cefrRecordFor(entry.headword);
   const bnExample = bnExampleRecordFor(entry.headword);
+  // Stage A enrichment (20 Dec 2026): second example + Bangla
+  // translation + usage note, only where a record exists (30 words).
+  const enrichment = enrichmentRecordFor(entry.headword);
   // Step 4 (1 Dec 2026): verified word-family forms, ONLY for the
   // 26 verified words that have them — two sources agreeing.
   const familyRecord = wordFamilyRecordFor(entry.headword);
   // Missing==4 pilot (14 Dec 2026): AI-generated collocations,
   // labelled human-verification-pending, never counted as verified.
   const collocationRecord = collocationRecordFor(entry.headword);
-  const examples = entry.meanings.flatMap((m) => m.examples ?? []);
+  const examples = [
+    ...entry.meanings.flatMap((m) => m.examples ?? []),
+    ...(enrichment ? [enrichment.ex2] : []),
+  ];
 
   function refresh(): void {
     setState(cardState(entry.headword));
@@ -266,6 +273,23 @@ export function DictionaryWordCard({
               ))}
             </section>
           ))}
+          {enrichment ? (
+            <>
+              <p className="ev-dict-example" style={{ fontSize: baseFont }}>
+                <em>{enrichment.ex2}</em>
+              </p>
+              <p className="ev-dict-example-bn" style={{ fontSize: baseFont }}>
+                {enrichment.ex2Bn}{' '}
+                <span className="ev-dict-ai-label">
+                  {t({ bn: 'অনুবাদ', en: 'Translation' })}
+                </span>
+              </p>
+              <p className="ev-dict-note" style={{ fontSize: baseFont }}>
+                <strong>{lang === 'bn' ? 'ব্যবহার: ' : 'Usage: '}</strong>
+                {enrichment.usageBn}
+              </p>
+            </>
+          ) : null}
           {cefrRecord?.status === 'oxford-precedence' ? (
             <p className="ev-dict-note">
               {t({
@@ -303,6 +327,17 @@ export function DictionaryWordCard({
                   {bnExample && bnExample.ex === ex ? (
                     <p className="ev-dict-example-bn" style={{ fontSize: baseFont }}>
                       {bnExample.bn}{' '}
+                      <span className="ev-dict-ai-label">
+                        {t({
+                          bn: 'অনুবাদ',
+                          en: 'Translation',
+                        })}
+                      </span>
+                    </p>
+                  ) : null}
+                  {enrichment && enrichment.ex2 === ex ? (
+                    <p className="ev-dict-example-bn" style={{ fontSize: baseFont }}>
+                      {enrichment.ex2Bn}{' '}
                       <span className="ev-dict-ai-label">
                         {t({
                           bn: 'অনুবাদ',

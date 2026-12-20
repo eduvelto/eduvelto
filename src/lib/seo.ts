@@ -55,7 +55,7 @@ import {
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
 import { toolCategoryHubBySlug, toolCategoryHubForCategory } from './toolCategoryHubs';
-import { CATEGORY_LABELS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
+import { CATEGORY_LABELS, SITEMAP_PAIR_SLUGS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
 import { COMPLETE_DICTIONARY_WORDS, INDEXABLE_DICTIONARY_WORDS, THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
@@ -4598,6 +4598,22 @@ export function isNoindexThinClusterPath(path: string): boolean {
   );
 }
 
+/** True for a real converter pair OUTSIDE the 152-pair sitemap subset
+ *  (20 Dec 2026, accel-v7 lane2): the 92 long-tail pairs stay LIVE
+ *  and prerendered with self-canonical, carry robots 'noindex,
+ *  follow', and stay out of the sitemap. Before this they had no
+ *  prerender file, so the edge served the /bn home shell with the
+ *  home canonical and no robots signal (soft-duplicate homepage).
+ *  Unknown pairs resolve to null here and keep the noindex fallback.
+ *  Mirrors: scripts/prerender.mjs sitemap exclusion and
+ *  functions/[[path]].js isNoindexFollowPath. */
+export function isNoindexConvertPairPath(path: string): boolean {
+  const m = path.match(/^\/convert\/([^/]+)$/);
+  if (!m) return false;
+  const resolved = resolveConvertPairSlug(m[1]);
+  return resolved !== null && !SITEMAP_PAIR_SLUGS.has(resolved.pair.slug);
+}
+
 function isNoindexDictionaryWord(path: string, lang: SupportedLang): boolean {
   const m = path.match(/^\/dictionary\/([^/]+)$/);
   if (!m) return false;
@@ -6705,6 +6721,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // the belt-and-braces signal if the SPA is reached directly.
     ...(isPracticeDraftPath(path) ||
     isNoindexThinClusterPath(path) ||
+    isNoindexConvertPairPath(path) ||
     isRiskyToolPath(path) ||
     isUnder150WordNoindexPath(path)
       ? { robots: 'noindex, follow' as const }

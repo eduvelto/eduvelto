@@ -1552,7 +1552,7 @@ export function getIndexableDictionarySlugs(thinWordsSource) {
  *  source. The runtime list in src/lib/convertPairs.ts
  *  (SITEMAP_PAIRS) enumerates the same subset from the same registry
  *  — the test asserts the two agree exactly. */
-export function getConvertPairPaths(source) {
+export function getConvertPairPaths(source, { all = false } = {}) {
   const paths = [];
   const seen = new Set();
   const collectIds = (block) => [...block.matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -1570,7 +1570,7 @@ export function getConvertPairPaths(source) {
   const addPairs = (category, ids) => {
     const fromUnits = tierFrom[category] ?? [];
     for (const from of ids) {
-      if (!fromUnits.includes(from)) continue;
+      if (!all && !fromUnits.includes(from)) continue;
       for (const to of ids) {
         if (from === to) continue;
         const pairPath = `/convert/${from}-to-${to}`;
@@ -1602,6 +1602,16 @@ export function getConvertPairPaths(source) {
     addPairs('temperature', collectIds(source.slice(tempStart, tempEnd)));
   }
   return paths;
+}
+
+/** ALL 244 registry pair paths (20 Dec 2026, accel-v7 lane2): every
+ *  pair is PRERENDERED so no pair URL serves the /bn home shell;
+ *  only the 152 sitemap-subset paths (getConvertPairPaths) join the
+ *  sitemap — the other 92 carry robots 'noindex, follow' from
+ *  src/lib/seo.ts isNoindexConvertPairPath and are excluded from
+ *  the sitemap loop in main(). */
+export function getAllConvertPairPaths(source) {
+  return getConvertPairPaths(source, { all: true });
 }
 
 export function withLangPrefix(path, lang) {
@@ -2961,10 +2971,15 @@ async function main() {
   //  unit. No currency pairs: the site has no live exchange-rate
   //  source.
   let convertPairPaths = [];
+  let convertSitemapPathSet = new Set();
   try {
     const convertersSource = readFileSync(join(root, 'src/lib/lifeConverters.ts'), 'utf8');
-    convertPairPaths = getConvertPairPaths(convertersSource);
-    console.log(`Convert pairs (prerendered + sitemap): ${convertPairPaths.length} paths`);
+    // 20 Dec 2026 (accel-v7 lane2): prerender ALL 244 pairs so the
+    // 92 long-tail pairs stop serving the /bn home shell; the
+    // sitemap still lists only the 152 subset (excluded below).
+    convertPairPaths = getAllConvertPairPaths(convertersSource);
+    convertSitemapPathSet = new Set(getConvertPairPaths(convertersSource));
+    console.log(`Convert pairs: ${convertPairPaths.length} prerendered, ${convertSitemapPathSet.size} in sitemap, ${convertPairPaths.length - convertSitemapPathSet.size} noindex long-tail`);
   } catch (err) {
     console.warn(`WARN: could not derive convert pair paths: ${err.message}`);
   }
@@ -3216,7 +3231,7 @@ async function main() {
     // keep their noindex meta — they simply leave the sitemap, and
     // re-enter automatically when enrichment lifts them out of the
     // thin set. Noindex itself is UNCHANGED (src/lib/seo.ts).
-    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !practiceGroupPathSet.has(barePath) && !isSitemapExcludedThinPath(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath)) {
+    if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !practiceGroupPathSet.has(barePath) && !isSitemapExcludedThinPath(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath) && !(barePath.startsWith('/convert/') && !convertSitemapPathSet.has(barePath))) {
       const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
       for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
       pushSitemapUrl(sitemapEntry);

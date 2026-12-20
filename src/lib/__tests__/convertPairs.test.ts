@@ -27,7 +27,8 @@ import {
   resolveConvertPairSlug,
 } from '../convertPairs';
 import { SITEMAP_FROM_UNITS, convertUnit, unitsForCategory } from '../lifeConverters';
-import { getConvertPairPaths } from '../../../scripts/prerender.mjs';
+import { getAllConvertPairPaths, getConvertPairPaths } from '../../../scripts/prerender.mjs';
+import { isKnownRoute, isNoindexPath, resolveConvertPairEdge } from '../../../functions/[[path]].js';
 
 describe('CONVERT_PAIRS', () => {
   it('has the exact expected total and per-category counts', () => {
@@ -79,6 +80,30 @@ describe('CONVERT_PAIRS', () => {
     const paths = getConvertPairPaths(source);
     expect(paths).toHaveLength(152);
     expect(paths).toEqual(SITEMAP_PAIRS.map((p) => `/convert/${p.slug}`));
+  });
+
+  it('prerenders ALL 244 pairs; long-tail 92 noindex at the edge, unknown pairs 404 (accel-v7 lane2)', () => {
+    const source = readFileSync(join(process.cwd(), 'src', 'lib', 'lifeConverters.ts'), 'utf8');
+    const all = getAllConvertPairPaths(source);
+    expect(all).toHaveLength(244);
+    expect(new Set(all)).toEqual(new Set(CONVERT_PAIRS.map((p) => `/convert/${p.slug}`)));
+    // Edge mirror agrees pair-for-pair with the runtime registry.
+    for (const pair of CONVERT_PAIRS) {
+      const edge = resolveConvertPairEdge(pair.slug);
+      expect(edge).not.toBeNull();
+      expect(edge!.sitemap).toBe(SITEMAP_PAIRS.some((p) => p.slug === pair.slug));
+      expect(isKnownRoute(`/bn/convert/${pair.slug}`)).toBe(true);
+      expect(isNoindexPath(`/bn/convert/${pair.slug}`)).toBe(!edge!.sitemap);
+    }
+    // Alias spellings stay known (client redirects to canonical).
+    expect(isKnownRoute('/bn/convert/kilograms-to-pounds')).toBe(true);
+    // Unknown / same-unit / currency pairs are NOT known routes.
+    expect(isKnownRoute('/bn/convert/zzz-to-yyy')).toBe(false);
+    expect(isKnownRoute('/bn/convert/kg-to-kg')).toBe(false);
+    expect(isKnownRoute('/bn/convert/usd-to-bdt')).toBe(false);
+    expect(isKnownRoute('/en/convert/mm-to-cm')).toBe(true);
+    expect(isNoindexPath('/en/convert/mm-to-cm')).toBe(true);
+    expect(isNoindexPath('/bn/convert/cm-to-mm')).toBe(false);
   });
 
   it('sitemap subset: 152 pairs, all from a Tier-1 unit, marquee pairs in', () => {
