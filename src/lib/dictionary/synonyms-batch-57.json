@@ -26,9 +26,7 @@
   {
     "w": "tribe",
     "synonyms": [
-      "clan",
-      "people",
-      "group"
+      "clan"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -38,8 +36,8 @@
   {
     "w": "troop",
     "synonyms": [
-      "cavalry unit",
-      "squadron"
+      "group",
+      "unit"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -50,8 +48,7 @@
     "w": "trophy",
     "synonyms": [
       "prize",
-      "award",
-      "medal"
+      "award"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -94,7 +91,6 @@
   {
     "w": "tunnel",
     "synonyms": [
-      "burrow",
       "underground passage"
     ],
     "antonyms": [],
@@ -163,9 +159,7 @@
   {
     "w": "universe",
     "synonyms": [
-      "cosmos",
-      "creation",
-      "space"
+      "cosmos"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -174,10 +168,7 @@
   },
   {
     "w": "university",
-    "synonyms": [
-      "academic community",
-      "campus community"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -186,8 +177,7 @@
   {
     "w": "update",
     "synonyms": [
-      "latest news",
-      "recent report"
+      "latest information"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -219,11 +209,7 @@
   },
   {
     "w": "van",
-    "synonyms": [
-      "vanguard",
-      "forefront",
-      "advance guard"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -233,8 +219,7 @@
     "w": "venue",
     "synonyms": [
       "location",
-      "place",
-      "site"
+      "place"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -244,8 +229,8 @@
   {
     "w": "verbal",
     "synonyms": [
-      "linguistic",
-      "lexical"
+      "spoken",
+      "oral"
     ],
     "antonyms": [],
     "status": "ai-generated",

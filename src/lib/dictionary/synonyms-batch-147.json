@@ -259,7 +259,6 @@
     "w": "while",
     "synonyms": [
       "during the time that",
-      "as",
       "whilst"
     ],
     "antonyms": [],
@@ -270,9 +269,7 @@
   {
     "w": "within",
     "synonyms": [
-      "inside",
-      "not exceeding",
-      "no later than"
+      "inside"
     ],
     "antonyms": [],
     "status": "ai-generated",

@@ -15,8 +15,7 @@
     "w": "party",
     "synonyms": [
       "political party",
-      "faction",
-      "organization"
+      "faction"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -38,8 +37,7 @@
   {
     "w": "passenger",
     "synonyms": [
-      "traveler",
-      "commuter",
+      "traveller",
       "rider"
     ],
     "antonyms": [],
@@ -49,9 +47,7 @@
   },
   {
     "w": "passport",
-    "synonyms": [
-      "travel document"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -71,11 +67,7 @@
   },
   {
     "w": "percentage",
-    "synonyms": [
-      "proportion",
-      "fraction",
-      "ratio"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -178,8 +170,7 @@
   {
     "w": "photography",
     "synonyms": [
-      "picture-taking",
-      "camera work"
+      "picture-taking"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -188,10 +179,7 @@
   },
   {
     "w": "physics",
-    "synonyms": [
-      "physical science",
-      "natural philosophy"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -199,10 +187,7 @@
   },
   {
     "w": "pink",
-    "synonyms": [
-      "dianthus",
-      "carnation"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -223,9 +208,7 @@
   {
     "w": "planning",
     "synonyms": [
-      "formulation",
-      "preparation",
-      "mapping out"
+      "preparation"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -258,11 +241,7 @@
   },
   {
     "w": "pocket",
-    "synonyms": [
-      "pouch",
-      "bag",
-      "receptacle"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -271,9 +250,7 @@
   {
     "w": "policeman",
     "synonyms": [
-      "police officer",
-      "constable",
-      "officer"
+      "police officer"
     ],
     "antonyms": [],
     "status": "ai-generated",

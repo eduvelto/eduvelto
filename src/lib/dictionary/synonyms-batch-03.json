@@ -62,9 +62,8 @@
   {
     "w": "follow",
     "synonyms": [
-      "obey",
-      "comply with",
-      "adhere to"
+      "pursue",
+      "obey"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -85,10 +84,7 @@
   },
   {
     "w": "head",
-    "synonyms": [
-      "skull",
-      "crown"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -146,8 +142,7 @@
     "w": "nation",
     "synonyms": [
       "country",
-      "state",
-      "land"
+      "state"
     ],
     "antonyms": [],
     "status": "ai-generated",

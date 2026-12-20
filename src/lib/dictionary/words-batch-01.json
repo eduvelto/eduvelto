@@ -59,8 +59,8 @@
     "w": "have",
     "pos": "v",
     "def": "to own, hold or possess something",
-    "bn": "থাকা; পাওয়া",
-    "ex": "I have two brothers.",
+    "bn": "থাকা; আছে",
+    "ex": "I have a bicycle.",
     "ipa": "/hæv/"
   },
   {
@@ -114,7 +114,7 @@
   {
     "w": "as",
     "pos": "conj",
-    "def": "in the way that, or at the same time as",
+    "def": "in the way that; in the role of; at the same time as",
     "bn": "যেমন; হিসেবে",
     "ex": "Work as a team to finish fast.",
     "ipa": "/æz/"
@@ -322,7 +322,7 @@
   {
     "w": "no",
     "pos": "det",
-    "def": "not any; used to give a negative answer",
+    "def": "not any; not one single thing",
     "bn": "না; কোনো নয়",
     "ex": "There is no milk in the fridge.",
     "ipa": "/nəʊ/"
@@ -356,7 +356,7 @@
     "pos": "adv",
     "def": "to such a degree, or for that reason",
     "bn": "তাই; এত; সুতরাং",
-    "ex": "It was so hot that we rested.",
+    "ex": "It was raining, so we stayed at home.",
     "ipa": "/səʊ/"
   },
   {
@@ -379,7 +379,7 @@
     "w": "up",
     "pos": "adv",
     "def": "towards a higher place or position",
-    "bn": "উপরে; ওপরে",
+    "bn": "উপরের দিকে",
     "ex": "Please stand up now.",
     "ipa": "/ʌp/"
   },
@@ -516,14 +516,14 @@
     "pos": "v",
     "def": "to receive, obtain or become something",
     "bn": "পাওয়া; হওয়া",
-    "ex": "I get up early every morning.",
+    "ex": "You will get a prize if you win.",
     "ipa": "/ɡet/"
   },
   {
     "w": "like",
     "pos": "v",
     "def": "to enjoy something or think it is good",
-    "bn": "পছন্দ করা; ভালোবাসা",
+    "bn": "পছন্দ করা",
     "ex": "I like mangoes very much.",
     "ipa": "/laɪk/"
   },
@@ -787,7 +787,7 @@
     "w": "just",
     "pos": "adv",
     "def": "only, or a very short time ago",
-    "bn": "শুধু; মাত্র",
+    "bn": "শুধু; মাত্র; এইমাত্র",
     "ex": "I just finished my homework.",
     "ipa": "/dʒʌst/"
   },
@@ -859,7 +859,7 @@
     "w": "too",
     "pos": "adv",
     "def": "also, or more than is needed",
-    "bn": "আরও; খুব বেশি",
+    "bn": "ও; এছাড়াও; অতিরিক্ত",
     "ex": "I want to go too.",
     "ipa": "/tuː/"
   },
@@ -899,14 +899,14 @@
     "w": "still",
     "pos": "adv",
     "def": "continuing until now, or without moving",
-    "bn": "এখনো; তবুও",
+    "bn": "এখনো; স্থির",
     "ex": "He is still sleeping.",
     "ipa": "/stɪl/"
   },
   {
     "w": "nation",
     "pos": "n",
-    "def": "a large group of people in one country with its own government",
+    "def": "a large community of people sharing a country, language or culture",
     "bn": "জাতি; দেশ",
     "ex": "Bangladesh is our nation.",
     "ipa": "/ˈneɪʃən/"
@@ -1003,7 +1003,7 @@
     "w": "need",
     "pos": "v",
     "def": "to require something, or to have to do something",
-    "bn": "প্রয়োজন হওয়া; দরকার",
+    "bn": "প্রয়োজন হওয়া; দরকার হওয়া",
     "ex": "I need a pen to write.",
     "ipa": "/niːd/"
   },
@@ -1123,7 +1123,7 @@
     "w": "while",
     "pos": "conj",
     "def": "during the time that something else happens",
-    "bn": "যখন; যে সময়",
+    "bn": "যতক্ষণ; যখন",
     "ex": "While I read, she cooks.",
     "ipa": "/waɪl/"
   },
@@ -1235,7 +1235,7 @@
     "w": "since",
     "pos": "prep",
     "def": "from a time in the past until now",
-    "bn": "থেকে; যেহেতু",
+    "bn": "থেকে",
     "ex": "I have lived here since 2020.",
     "ipa": "/sɪns/"
   },
@@ -1268,14 +1268,14 @@
     "pos": "n",
     "def": "the place where a person lives",
     "bn": "বাড়ি; বাসা",
-    "ex": "I go home after school.",
+    "ex": "This is my home.",
     "ipa": "/həʊm/"
   },
   {
     "w": "interest",
     "pos": "n",
     "def": "a feeling of wanting to know or learn about something",
-    "bn": "আগ্রহ; সুদ",
+    "bn": "আগ্রহ",
     "ex": "He has a great interest in science.",
     "ipa": "/ˈɪntrəst/"
   },
@@ -1315,7 +1315,7 @@
     "w": "public",
     "pos": "adj",
     "def": "for everyone to use, not private",
-    "bn": "সরকারি; জনসাধারণের",
+    "bn": "জনসাধারণের জন্য উন্মুক্ত; সর্বজনীন",
     "ex": "This is a public library.",
     "ipa": "/ˈpʌblɪk/"
   },
@@ -1419,7 +1419,7 @@
     "w": "program",
     "pos": "n",
     "def": "a plan of activities, or a set of computer instructions",
-    "bn": "কার্যক্রম; অনুষ্ঠান",
+    "bn": "অনুষ্ঠান; কম্পিউটার প্রোগ্রাম",
     "ex": "We watched a good program on TV.",
     "ipa": "/ˈprəʊɡræm/"
   },
@@ -1466,7 +1466,7 @@
   {
     "w": "order",
     "pos": "n",
-    "def": "the way things are arranged, or a request to supply something",
+    "def": "the way things are arranged; a command, or a request to supply something",
     "bn": "ক্রম; আদেশ",
     "ex": "Put the books in order, please.",
     "ipa": "/ˈɔːrdər/"
@@ -1531,7 +1531,7 @@
     "w": "play",
     "pos": "v",
     "def": "to do something for fun, or to take part in a game",
-    "bn": "খেলা",
+    "bn": "খেলা করা",
     "ex": "The children play in the park.",
     "ipa": "/pleɪ/"
   },
@@ -1555,8 +1555,8 @@
     "w": "early",
     "pos": "adj",
     "def": "before the usual time; near the start of a period",
-    "bn": "তাড়াতাড়ি; সকাল সকাল",
-    "ex": "I get up early every morning.",
+    "bn": "আগাম; শুরুর দিকের",
+    "ex": "We took an early train.",
     "ipa": "/ˈɜːrli/"
   },
   {
@@ -1818,7 +1818,7 @@
   {
     "w": "meet",
     "pos": "v",
-    "def": "to come together with someone, often for the first time",
+    "def": "to come together with someone by arrangement",
     "bn": "দেখা করা; সাক্ষাৎ করা",
     "ex": "I met my friend at the market.",
     "ipa": "/miːt/"
@@ -1835,7 +1835,7 @@
     "w": "remember",
     "pos": "v",
     "def": "to keep something in your mind from the past",
-    "bn": "মনে রাখা",
+    "bn": "মনে রাখা; মনে পড়া",
     "ex": "I remember my first day at school.",
     "ipa": "/rɪˈmembər/"
   },
@@ -2002,7 +2002,7 @@
   {
     "w": "rice",
     "pos": "n",
-    "def": "a white grain that is a main food in Bangladesh",
+    "def": "the grain of the rice plant, eaten as food",
     "bn": "ভাত; চাল",
     "ex": "We eat rice every day.",
     "ipa": "/raɪs/"
@@ -2034,7 +2034,7 @@
   {
     "w": "tea",
     "pos": "n",
-    "def": "a hot drink made by adding hot water to dried leaves",
+    "def": "a hot drink made by adding hot water to dried tea leaves",
     "bn": "চা",
     "ex": "I drink tea in the morning.",
     "ipa": "/tiː/"
@@ -2050,7 +2050,7 @@
   {
     "w": "sugar",
     "pos": "n",
-    "def": "a sweet white substance used in tea and food",
+    "def": "a sweet substance used in tea and food",
     "bn": "চিনি",
     "ex": "Do not put too much sugar in tea.",
     "ipa": "/ˈʃʊɡər/"
@@ -2058,7 +2058,7 @@
   {
     "w": "salt",
     "pos": "n",
-    "def": "a white substance used to give food a taste",
+    "def": "a substance added to food to improve its flavour",
     "bn": "লবণ",
     "ex": "Add a little salt to the soup.",
     "ipa": "/sɔːlt/"
@@ -2235,14 +2235,14 @@
     "w": "winter",
     "pos": "n",
     "def": "the coldest season of the year",
-    "bn": "শীত",
+    "bn": "শীতকাল",
     "ex": "We wear warm clothes in winter.",
     "ipa": "/ˈwɪntər/"
   },
   {
     "w": "season",
     "pos": "n",
-    "def": "one of the four parts of the year, such as summer or winter",
+    "def": "one of the periods of the year, such as summer or winter",
     "bn": "ঋতু; মৌসুম",
     "ex": "Bangladesh has six seasons.",
     "ipa": "/ˈsiːzən/"
@@ -2258,7 +2258,7 @@
   {
     "w": "moon",
     "pos": "n",
-    "def": "the round object that shines in the sky at night",
+    "def": "the natural satellite that moves around the Earth",
     "bn": "চাঁদ",
     "ex": "The moon is very bright tonight.",
     "ipa": "/muːn/"
@@ -2266,7 +2266,7 @@
   {
     "w": "star",
     "pos": "n",
-    "def": "a small bright point of light in the night sky",
+    "def": "a bright point of light in the night sky",
     "bn": "তারা",
     "ex": "I can see many stars tonight.",
     "ipa": "/stɑːr/"
@@ -2315,14 +2315,14 @@
     "w": "snow",
     "pos": "n",
     "def": "soft white pieces of frozen water that fall from the sky",
-    "bn": "তুষার; বরফ",
+    "bn": "তুষার",
     "ex": "Snow covers the hills in winter.",
     "ipa": "/snəʊ/"
   },
   {
     "w": "river",
     "pos": "n",
-    "def": "a wide flow of water across land into a sea or lake",
+    "def": "a natural flow of water across land",
     "bn": "নদী",
     "ex": "The Padma is a big river.",
     "ipa": "/ˈrɪvər/"
@@ -2363,7 +2363,7 @@
     "w": "mountain",
     "pos": "n",
     "def": "a very high area of land with steep sides",
-    "bn": "পাহাড়",
+    "bn": "পর্বত; উঁচু পাহাড়",
     "ex": "The Himalayas are the highest mountains.",
     "ipa": "/ˈmaʊntən/"
   },
@@ -2371,7 +2371,7 @@
     "w": "hill",
     "pos": "n",
     "def": "an area of land that is higher than the land around it",
-    "bn": "টিলা; পাহাড়",
+    "bn": "টিলা; ছোট পাহাড়",
     "ex": "We climbed a small hill.",
     "ipa": "/hɪl/"
   },
@@ -2418,7 +2418,7 @@
   {
     "w": "road",
     "pos": "n",
-    "def": "a hard flat surface for cars and people to travel on",
+    "def": "a way with a surface for vehicles and people to travel on",
     "bn": "রাস্তা",
     "ex": "The road to the town is very long.",
     "ipa": "/rəʊd/"
@@ -2506,7 +2506,7 @@
   {
     "w": "museum",
     "pos": "n",
-    "def": "a building where interesting old objects are shown",
+    "def": "a building where objects of history, science or art are shown to the public",
     "bn": "জাদুঘর",
     "ex": "We saw old coins in the museum.",
     "ipa": "/mjuːˈziːəm/"
@@ -2530,7 +2530,7 @@
   {
     "w": "hotel",
     "pos": "n",
-    "def": "a building where travellers pay to stay and eat",
+    "def": "a building where travellers pay to stay",
     "bn": "হোটেল",
     "ex": "We stayed in a hotel in Dhaka.",
     "ipa": "/həʊˈtel/"
@@ -2634,7 +2634,7 @@
   {
     "w": "television",
     "pos": "n",
-    "def": "a box with a screen that shows moving pictures and sound",
+    "def": "a device with a screen that shows moving pictures and sound",
     "bn": "টেলিভিশন",
     "ex": "We watch the news on television.",
     "ipa": "/ˈtelɪvɪʒən/"
@@ -2706,7 +2706,7 @@
   {
     "w": "ticket",
     "pos": "n",
-    "def": "a small paper that shows you have paid to travel or enter",
+    "def": "a card, paper or electronic record that shows you have paid to travel or enter",
     "bn": "টিকিট",
     "ex": "Buy a ticket before you travel.",
     "ipa": "/ˈtɪkɪt/"
@@ -2746,7 +2746,7 @@
   {
     "w": "pencil",
     "pos": "n",
-    "def": "a tool with a thin stick inside, used for writing or drawing",
+    "def": "a thin tool with a graphite core, used for writing or drawing",
     "bn": "পেনসিল",
     "ex": "Draw a line with your pencil.",
     "ipa": "/ˈpensəl/"
@@ -2794,7 +2794,7 @@
   {
     "w": "music",
     "pos": "n",
-    "def": "sounds arranged in a way that is pleasant to hear",
+    "def": "sounds arranged in patterns to be listened to, sung or played",
     "bn": "সংগীত",
     "ex": "I like listening to music.",
     "ipa": "/ˈmjuːzɪk/"
@@ -3106,7 +3106,7 @@
   {
     "w": "healthy",
     "pos": "adj",
-    "def": "in good health; strong and well",
+    "def": "in good health; good for your health",
     "bn": "সুস্থ; স্বাস্থ্যকর",
     "ex": "Eat healthy food every day.",
     "ipa": "/ˈhelθi/"
@@ -3354,16 +3354,16 @@
   {
     "w": "left",
     "pos": "adj",
-    "def": "on the side of your body where your heart is",
-    "bn": "বাম",
-    "ex": "Turn left at the corner.",
+    "def": "on the left side; opposite of right",
+    "bn": "বাম দিকের; বাঁ",
+    "ex": "My left hand hurts.",
     "ipa": "/left/"
   },
   {
     "w": "front",
     "pos": "n",
     "def": "the part of something that faces forward",
-    "bn": "সামনে; সম্মুখ",
+    "bn": "সামনের অংশ; সম্মুখভাগ",
     "ex": "Sit in the front of the class.",
     "ipa": "/frʌnt/"
   },
@@ -3452,7 +3452,7 @@
     "pos": "n",
     "def": "the part of the face used for breathing and smelling",
     "bn": "নাক",
-    "ex": "I smell the flower with my nose.",
+    "ex": "My nose is blocked, so I cannot smell anything.",
     "ipa": "/nəʊz/"
   },
   {
@@ -3539,7 +3539,7 @@
     "w": "skin",
     "pos": "n",
     "def": "the outer covering of the body",
-    "bn": "চামড়া; ত্বক",
+    "bn": "ত্বক",
     "ex": "Wash your skin with clean water.",
     "ipa": "/skɪn/"
   },
@@ -3556,7 +3556,7 @@
     "pos": "n",
     "def": "one of the hard parts inside the body",
     "bn": "হাড়",
-    "ex": "The dog eats a bone.",
+    "ex": "He broke a bone in his leg.",
     "ipa": "/bəʊn/"
   },
   {
@@ -3573,7 +3573,7 @@
     "def": "the part inside the chest that pumps blood through the body",
     "bn": "হৃদয়; হৃৎপিণ্ড",
     "ex": "The heart beats fast when we run.",
-    "ipa": "/hɑːrt/"
+    "ipa": "/hɑːt/"
   },
   {
     "w": "dog",
@@ -3636,7 +3636,7 @@
     "pos": "n",
     "def": "a farm animal with a flat nose, kept for meat",
     "bn": "শূকর",
-    "ex": "The pig lives in the farm.",
+    "ex": "The pig lives on a farm.",
     "ipa": "/pɪɡ/"
   },
   {
@@ -3666,7 +3666,7 @@
   {
     "w": "lion",
     "pos": "n",
-    "def": "a large wild cat with a mane, called the king of animals",
+    "def": "a large wild cat; the male has a thick mane around its neck",
     "bn": "সিংহ",
     "ex": "The lion roars in the forest.",
     "ipa": "/ˈlaɪən/"
@@ -3682,7 +3682,7 @@
   {
     "w": "monkey",
     "pos": "n",
-    "def": "an animal with a long tail that climbs trees",
+    "def": "a primate animal that climbs trees, often with a long tail",
     "bn": "বানর",
     "ex": "The monkey eats bananas.",
     "ipa": "/ˈmʌŋki/"
@@ -3874,9 +3874,9 @@
   {
     "w": "potato",
     "pos": "n",
-    "def": "a round vegetable that grows under the ground",
+    "def": "a starchy vegetable that grows underground",
     "bn": "আলু",
-    "ex": "We eat potato with rice.",
+    "ex": "We eat potatoes with rice.",
     "ipa": "/pəˈteɪtəʊ/"
   },
   {
@@ -4066,7 +4066,7 @@
   {
     "w": "ride",
     "pos": "v",
-    "def": "to sit on a horse, bicycle or motorcycle and travel",
+    "def": "to travel on a horse, bicycle or motorcycle, or in a vehicle",
     "bn": "চড়া; সওয়ার হওয়া",
     "ex": "I ride my bicycle to school.",
     "ipa": "/raɪd/"
@@ -4130,7 +4130,7 @@
   {
     "w": "lend",
     "pos": "v",
-    "def": "to give something to someone for a short time",
+    "def": "to give something to someone for a short time, expecting it back",
     "bn": "ধার দেওয়া",
     "ex": "Please lend me your book.",
     "ipa": "/lend/"
@@ -4139,7 +4139,7 @@
     "w": "save",
     "pos": "v",
     "def": "to keep money or something for later use",
-    "bn": "সঞ্চয় করা; বাঁচানো",
+    "bn": "সঞ্চয় করা; জমিয়ে রাখা",
     "ex": "I save money every month.",
     "ipa": "/seɪv/"
   },
@@ -4186,7 +4186,7 @@
   {
     "w": "nurse",
     "pos": "n",
-    "def": "a person who cares for sick people in a hospital",
+    "def": "a person trained to care for sick or injured people",
     "bn": "নার্স",
     "ex": "The nurse helps the doctor.",
     "ipa": "/nɜːrs/"
@@ -4250,8 +4250,8 @@
   {
     "w": "worker",
     "pos": "n",
-    "def": "a person who does physical or manual work",
-    "bn": "শ্রমিক",
+    "def": "a person who works, especially for an employer",
+    "bn": "কর্মী; শ্রমিক",
     "ex": "The workers build the road.",
     "ipa": "/ˈwɜːrkər/"
   },
@@ -4260,7 +4260,7 @@
     "pos": "n",
     "def": "a person who designs and builds machines or structures",
     "bn": "প্রকৌশলী",
-    "ex": "The engineer builds the bridge.",
+    "ex": "The engineer designed the bridge.",
     "ipa": "/ˌendʒɪˈnɪər/"
   },
   {
@@ -4508,7 +4508,7 @@
     "pos": "n",
     "def": "something given to the winner of a contest",
     "bn": "পুরস্কার",
-    "ex": "She won first prize in the exam.",
+    "ex": "She won first prize in the competition.",
     "ipa": "/praɪz/"
   },
   {
@@ -4538,7 +4538,7 @@
   {
     "w": "peace",
     "pos": "n",
-    "def": "a time with no war or fighting",
+    "def": "a time with no war or fighting, or a feeling of calm",
     "bn": "শান্তি",
     "ex": "We all want peace in the world.",
     "ipa": "/piːs/"
@@ -4620,7 +4620,7 @@
     "pos": "n",
     "def": "something you feel in your body or mind, such as joy or pain",
     "bn": "অনুভূতি",
-    "ex": "I cannot tell you my feeling.",
+    "ex": "I cannot describe my feelings.",
     "ipa": "/ˈfiːlɪŋ/"
   },
   {
@@ -4810,8 +4810,8 @@
   {
     "w": "field",
     "pos": "n",
-    "def": "an area of land used for farming or sport",
-    "bn": "মাঠ; ক্ষেত",
+    "def": "an area of land used for farming or sport, or a subject of study or work",
+    "bn": "মাঠ; ক্ষেত; ক্ষেত্র",
     "ex": "The farmers work in the field.",
     "ipa": "/fiːld/"
   },
@@ -4858,9 +4858,9 @@
   {
     "w": "branch",
     "pos": "n",
-    "def": "a part of a tree that grows out from the trunk",
+    "def": "a part of a tree growing from the trunk; a local office of a bank or company",
     "bn": "শাখা; ডাল",
-    "ex": "The bird sits on a branch.",
+    "ex": "The bank has a branch in our town.",
     "ipa": "/brɑːntʃ/"
   },
   {
@@ -4946,9 +4946,9 @@
   {
     "w": "danger",
     "pos": "n",
-    "def": "the chance that something bad will happen",
+    "def": "the possibility that someone may be harmed",
     "bn": "বিপদ",
-    "ex": "Do not go near the danger.",
+    "ex": "Smoking is a danger to health.",
     "ipa": "/ˈdeɪndʒər/"
   },
   {
@@ -5083,7 +5083,7 @@
     "w": "refuse",
     "pos": "v",
     "def": "to say no to something you are asked to do",
-    "bn": "অস্বীকার করা",
+    "bn": "প্রত্যাখ্যান করা; অস্বীকার করা",
     "ex": "He refused to tell a lie.",
     "ipa": "/rɪˈfjuːz/"
   },
@@ -5148,7 +5148,7 @@
     "pos": "v",
     "def": "to make tears fall from your eyes",
     "bn": "কাঁদা",
-    "ex": "The baby cries for milk.",
+    "ex": "She started to cry when she heard the news.",
     "ipa": "/kraɪ/"
   },
   {
@@ -5283,7 +5283,7 @@
     "w": "invent",
     "pos": "v",
     "def": "to make or design something new for the first time",
-    "bn": "আবিষ্কার করা",
+    "bn": "উদ্ভাবন করা",
     "ex": "Who invented the telephone?",
     "ipa": "/ɪnˈvent/"
   },
@@ -5340,7 +5340,7 @@
     "pos": "v",
     "def": "to arrive at a place, or to get to something",
     "bn": "পৌঁছানো",
-    "ex": "We reach school at nine.",
+    "ex": "We reach school at nine every day.",
     "ipa": "/riːtʃ/"
   },
   {
@@ -5699,7 +5699,7 @@
     "w": "miss",
     "pos": "v",
     "def": "to feel sad because someone is not with you, or to fail to catch something",
-    "bn": "মিস করা; হারানো",
+    "bn": "অভাব বোধ করা; ধরতে বা পেতে ব্যর্থ হওয়া",
     "ex": "I miss my friend very much.",
     "ipa": "/mɪs/"
   },
@@ -5723,7 +5723,7 @@
     "w": "wonder",
     "pos": "v",
     "def": "to ask yourself about something you do not know",
-    "bn": "অবাক হওয়া; ভাবা",
+    "bn": "ভাবা; জানতে চাওয়া",
     "ex": "I wonder what will happen.",
     "ipa": "/ˈwʌndər/"
   },
@@ -5867,7 +5867,7 @@
     "w": "yet",
     "pos": "adv",
     "def": "until now, or still to come",
-    "bn": "এখনো; তবু",
+    "bn": "এখনো",
     "ex": "He has not come yet.",
     "ipa": "/jet/"
   },
@@ -5875,7 +5875,7 @@
     "w": "quite",
     "pos": "adv",
     "def": "to a large degree, but not completely",
-    "bn": "বেশ; পুরোপুরি",
+    "bn": "বেশ; মোটামুটি",
     "ex": "The story is quite interesting.",
     "ipa": "/kwaɪt/"
   },
@@ -5980,7 +5980,7 @@
     "pos": "adv",
     "def": "in the inner part of something",
     "bn": "ভিতরে",
-    "ex": "Please come inside, it is raining.",
+    "ex": "Please come inside the house now.",
     "ipa": "/ɪnˈsaɪd/"
   },
   {
@@ -6241,7 +6241,7 @@
   },
   {
     "w": "either",
-    "pos": "pron",
+    "pos": "det",
     "def": "one or the other of two things",
     "bn": "যেকোনো একটি",
     "ex": "Either book is good for you.",
@@ -6252,7 +6252,7 @@
     "pos": "pron",
     "def": "not one nor the other of two things",
     "bn": "কোনোটিই না",
-    "ex": "Neither answer is right.",
+    "ex": "Neither of the answers is right.",
     "ipa": "/ˈnaɪðər/"
   },
   {
@@ -6642,7 +6642,7 @@
   {
     "w": "Monday",
     "pos": "n",
-    "def": "the first day of the week in many countries",
+    "def": "the day after Sunday and before Tuesday",
     "bn": "সোমবার",
     "ex": "School starts on Monday.",
     "ipa": "/ˈmʌndeɪ/"
@@ -6666,7 +6666,7 @@
   {
     "w": "Thursday",
     "pos": "n",
-    "def": "the fourth day of the week",
+    "def": "the day of the week after Wednesday",
     "bn": "বৃহস্পতিবার",
     "ex": "We meet on Thursday.",
     "ipa": "/ˈθɜːrzdeɪ/"
@@ -6674,9 +6674,9 @@
   {
     "w": "Friday",
     "pos": "n",
-    "def": "the fifth day of the week; the weekly holiday in Bangladesh",
+    "def": "the day of the week after Thursday and before Saturday",
     "bn": "শুক্রবার",
-    "ex": "Friday is our weekly holiday.",
+    "ex": "Friday is a weekly holiday in Bangladesh.",
     "ipa": "/ˈfraɪdeɪ/"
   },
   {
@@ -6690,7 +6690,7 @@
   {
     "w": "Sunday",
     "pos": "n",
-    "def": "the seventh day of the week",
+    "def": "the day of the week after Saturday",
     "bn": "রবিবার",
     "ex": "We rest on Sunday.",
     "ipa": "/ˈsʌndeɪ/"
@@ -6708,7 +6708,7 @@
     "pos": "n",
     "def": "the second month of the year",
     "bn": "ফেব্রুয়ারি",
-    "ex": "February has 28 days.",
+    "ex": "February usually has 28 days.",
     "ipa": "/ˈfebrueri/"
   },
   {
@@ -6780,7 +6780,7 @@
     "pos": "n",
     "def": "the eleventh month of the year",
     "bn": "নভেম্বর",
-    "ex": "November is cool and nice.",
+    "ex": "My birthday is in November.",
     "ipa": "/nəʊˈvembər/"
   },
   {
@@ -6794,7 +6794,7 @@
   {
     "w": "weekend",
     "pos": "n",
-    "def": "Saturday and Sunday, when people do not work",
+    "def": "the days at the end of the week when people usually do not work or go to school",
     "bn": "সাপ্তাহিক ছুটি",
     "ex": "We visit our village at the weekend.",
     "ipa": "/ˈwiːkend/"
@@ -6827,7 +6827,7 @@
     "w": "wedding",
     "pos": "n",
     "def": "the ceremony when two people marry",
-    "bn": "বিবাহ",
+    "bn": "বিয়ের অনুষ্ঠান",
     "ex": "We went to a wedding yesterday.",
     "ipa": "/ˈwedɪŋ/"
   },
@@ -7148,7 +7148,7 @@
     "pos": "adj",
     "def": "very old; from a long time ago",
     "bn": "প্রাচীন",
-    "ex": "The ancient building is very old.",
+    "ex": "We visited an ancient temple.",
     "ipa": "/ˈeɪnʃənt/"
   },
   {
@@ -7180,7 +7180,7 @@
     "pos": "adj",
     "def": "for one person or group only; not public",
     "bn": "ব্যক্তিগত",
-    "ex": "This is a private school.",
+    "ex": "This is a private conversation.",
     "ipa": "/ˈpraɪvət/"
   },
   {
@@ -7371,7 +7371,7 @@
     "w": "noon",
     "pos": "n",
     "def": "twelve o'clock in the middle of the day",
-    "bn": "দুপুর",
+    "bn": "মধ্যাহ্ন; দুপুর ১২টা",
     "ex": "We eat lunch at noon.",
     "ipa": "/nuːn/"
   },
@@ -7418,8 +7418,8 @@
   {
     "w": "degree",
     "pos": "n",
-    "def": "a unit for measuring temperature or an angle; a level of study",
-    "bn": "ডিগ্রি",
+    "def": "a unit for measuring temperature or an angle; a qualification from a university",
+    "bn": "ডিগ্রি; পরিমাপের একক; বিশ্ববিদ্যালয়ের উপাধি",
     "ex": "The temperature is 30 degrees today.",
     "ipa": "/dɪˈɡriː/"
   },
@@ -7483,8 +7483,8 @@
     "w": "average",
     "pos": "adj",
     "def": "usual or middle in amount; not very high or low",
-    "bn": "গড়",
-    "ex": "The average marks are good.",
+    "bn": "গড়; সাধারণ",
+    "ex": "The average temperature in Dhaka is high in summer.",
     "ipa": "/ˈævərɪdʒ/"
   },
   {
@@ -7674,7 +7674,7 @@
   {
     "w": "wall",
     "pos": "n",
-    "def": "a flat side of a building or room",
+    "def": "a vertical structure that forms the side of a building or room",
     "bn": "দেয়াল",
     "ex": "The wall of the room is white.",
     "ipa": "/wɔːl/"
@@ -7858,7 +7858,7 @@
   {
     "w": "leather",
     "pos": "n",
-    "def": "the skin of animals, used to make shoes and bags",
+    "def": "animal skin treated for making shoes, bags and other goods",
     "bn": "চামড়া",
     "ex": "My shoes are made of leather.",
     "ipa": "/ˈleðər/"
@@ -7898,7 +7898,7 @@
   {
     "w": "newspaper",
     "pos": "n",
-    "def": "paper with news printed on it, sold every day",
+    "def": "a publication with news, articles and advertisements, printed or online",
     "bn": "সংবাদপত্র",
     "ex": "My father reads the newspaper.",
     "ipa": "/ˈnjuːzpeɪpər/"
@@ -7931,7 +7931,7 @@
     "w": "poetry",
     "pos": "n",
     "def": "poems as a form of writing",
-    "bn": "কবিতা",
+    "bn": "কাব্য; কবিতা",
     "ex": "Poetry is a beautiful form of art.",
     "ipa": "/ˈpəʊətri/"
   },

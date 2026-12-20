@@ -3,8 +3,7 @@
     "w": "nonsense",
     "synonyms": [
       "gibberish",
-      "balderdash",
-      "cock-and-bull story"
+      "balderdash"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -58,11 +57,7 @@
   },
   {
     "w": "observation",
-    "synonyms": [
-      "monitoring",
-      "surveillance",
-      "noticing"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -72,8 +67,7 @@
     "w": "observer",
     "synonyms": [
       "watcher",
-      "onlooker",
-      "spectator"
+      "onlooker"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -95,9 +89,7 @@
   {
     "w": "occasion",
     "synonyms": [
-      "event",
-      "moment",
-      "opportunity"
+      "event"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -119,9 +111,8 @@
   {
     "w": "occupation",
     "synonyms": [
-      "invasion",
-      "conquest",
-      "seizure"
+      "job",
+      "profession"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -144,8 +135,7 @@
     "w": "officer",
     "synonyms": [
       "official",
-      "commander",
-      "authority"
+      "commander"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -178,10 +168,7 @@
   },
   {
     "w": "operator",
-    "synonyms": [
-      "symbol",
-      "character"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -202,7 +189,6 @@
   {
     "w": "opponent",
     "synonyms": [
-      "contestant",
       "rival",
       "adversary"
     ],
@@ -213,10 +199,7 @@
   },
   {
     "w": "orchestra",
-    "synonyms": [
-      "musical ensemble",
-      "symphony orchestra"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -224,10 +207,7 @@
   },
   {
     "w": "organ",
-    "synonyms": [
-      "body part",
-      "structural unit"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -235,11 +215,7 @@
   },
   {
     "w": "organizational",
-    "synonyms": [
-      "administrative",
-      "institutional",
-      "managerial"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

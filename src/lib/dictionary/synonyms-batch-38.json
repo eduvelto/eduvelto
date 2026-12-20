@@ -14,8 +14,7 @@
   {
     "w": "inspector",
     "synonyms": [
-      "examiner",
-      "investigator"
+      "examiner"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -25,9 +24,7 @@
   {
     "w": "instinct",
     "synonyms": [
-      "innate urge",
-      "natural impulse",
-      "intuition"
+      "natural impulse"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -96,9 +93,7 @@
   {
     "w": "introduction",
     "synonyms": [
-      "debut",
-      "launch",
-      "inception"
+      "opening"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -133,8 +128,7 @@
     "w": "investment",
     "synonyms": [
       "capital outlay",
-      "funding",
-      "stake"
+      "funding"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -157,8 +151,7 @@
     "w": "invisible",
     "synonyms": [
       "unseen",
-      "imperceptible",
-      "hidden"
+      "imperceptible"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -181,8 +174,7 @@
     "w": "involved",
     "synonyms": [
       "connected",
-      "associated",
-      "engaged"
+      "associated"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -250,8 +242,7 @@
   {
     "w": "joint",
     "synonyms": [
-      "articulation",
-      "junction"
+      "articulation"
     ],
     "antonyms": [],
     "status": "ai-generated",

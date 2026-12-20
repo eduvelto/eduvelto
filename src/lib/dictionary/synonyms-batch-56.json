@@ -46,9 +46,7 @@
   },
   {
     "w": "tissue",
-    "synonyms": [
-      "cellular tissue"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -67,9 +65,7 @@
   },
   {
     "w": "tobacco",
-    "synonyms": [
-      "nicotiana"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -79,7 +75,6 @@
     "w": "toilet",
     "synonyms": [
       "lavatory",
-      "restroom",
       "loo"
     ],
     "antonyms": [],
@@ -101,9 +96,7 @@
   },
   {
     "w": "ton",
-    "synonyms": [
-      "metric ton"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -123,10 +116,7 @@
   },
   {
     "w": "towel",
-    "synonyms": [
-      "cloth",
-      "rag"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -134,10 +124,7 @@
   },
   {
     "w": "tower",
-    "synonyms": [
-      "skyscraper",
-      "high-rise"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -167,11 +154,7 @@
   },
   {
     "w": "trailer",
-    "synonyms": [
-      "straggler",
-      "laggard",
-      "dawdler"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -215,8 +198,7 @@
   {
     "w": "transit",
     "synonyms": [
-      "theodolite",
-      "surveying instrument"
+      "transportation"
     ],
     "antonyms": [],
     "status": "ai-generated",

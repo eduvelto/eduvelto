@@ -127,9 +127,7 @@
   },
   {
     "w": "january",
-    "synonyms": [
-      "jan"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -162,8 +160,7 @@
   {
     "w": "measure",
     "synonyms": [
-      "gauge",
-      "determine size"
+      "gauge"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -207,9 +204,7 @@
   },
   {
     "w": "sunday",
-    "synonyms": [
-      "sun"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -229,9 +224,7 @@
   },
   {
     "w": "thursday",
-    "synonyms": [
-      "thurs"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

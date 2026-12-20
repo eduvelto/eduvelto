@@ -73,8 +73,6 @@
   {
     "w": "shortly",
     "synonyms": [
-      "briefly",
-      "concisely",
       "soon"
     ],
     "antonyms": [],
@@ -86,8 +84,7 @@
     "w": "significantly",
     "synonyms": [
       "substantially",
-      "considerably",
-      "meaningfully"
+      "considerably"
     ],
     "antonyms": [],
     "status": "ai-generated",

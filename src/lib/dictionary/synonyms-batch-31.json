@@ -119,7 +119,6 @@
   {
     "w": "elbow",
     "synonyms": [
-      "funny bone",
       "elbow joint"
     ],
     "antonyms": [],
@@ -174,9 +173,8 @@
   {
     "w": "elementary",
     "synonyms": [
-      "simple",
       "basic",
-      "uncomplicated"
+      "fundamental"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -198,8 +196,7 @@
   {
     "w": "elite",
     "synonyms": [
-      "upper class",
-      "aristocracy"
+      "upper class"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -267,9 +264,7 @@
   {
     "w": "empire",
     "synonyms": [
-      "realm",
-      "dynasty",
-      "kingdom"
+      "realm"
     ],
     "antonyms": [],
     "status": "ai-generated",

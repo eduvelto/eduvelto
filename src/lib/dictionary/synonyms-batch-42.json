@@ -1,10 +1,7 @@
 [
   {
     "w": "mineral",
-    "synonyms": [
-      "ore",
-      "inorganic substance"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -13,8 +10,7 @@
   {
     "w": "mirror",
     "synonyms": [
-      "looking glass",
-      "reflector"
+      "looking glass"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -36,9 +32,7 @@
   {
     "w": "misleading",
     "synonyms": [
-      "deceptive",
-      "fallacious",
-      "delusive"
+      "deceptive"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -48,8 +42,7 @@
   {
     "w": "missile",
     "synonyms": [
-      "projectile",
-      "weapon"
+      "projectile"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -71,9 +64,8 @@
   {
     "w": "mission",
     "synonyms": [
-      "mission station",
-      "religious outpost",
-      "missionary post"
+      "task",
+      "assignment"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -83,9 +75,8 @@
   {
     "w": "modest",
     "synonyms": [
-      "moderate",
-      "small",
-      "humble"
+      "humble",
+      "unassuming"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -94,11 +85,7 @@
   },
   {
     "w": "monk",
-    "synonyms": [
-      "friar",
-      "monastic",
-      "brother"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -107,9 +94,7 @@
   {
     "w": "monument",
     "synonyms": [
-      "memorial",
-      "landmark",
-      "statue"
+      "memorial"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -119,9 +104,7 @@
   {
     "w": "mood",
     "synonyms": [
-      "frame of mind",
-      "disposition",
-      "humour"
+      "frame of mind"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -131,8 +114,7 @@
   {
     "w": "mosque",
     "synonyms": [
-      "masjid",
-      "place of worship"
+      "masjid"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -142,9 +124,7 @@
   {
     "w": "motion",
     "synonyms": [
-      "proposal",
-      "proposition",
-      "resolution"
+      "movement"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -165,9 +145,7 @@
   {
     "w": "movement",
     "synonyms": [
-      "motion",
-      "move",
-      "stir"
+      "motion"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -210,8 +188,7 @@
   {
     "w": "nature",
     "synonyms": [
-      "innate quality",
-      "essential character"
+      "natural world"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -245,8 +222,7 @@
     "w": "negotiation",
     "synonyms": [
       "talks",
-      "bargaining",
-      "discussion"
+      "bargaining"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -267,11 +243,7 @@
   },
   {
     "w": "niche",
-    "synonyms": [
-      "sweet spot",
-      "calling",
-      "market segment"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

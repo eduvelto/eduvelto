@@ -85,10 +85,7 @@
   },
   {
     "w": "not",
-    "synonyms": [
-      "no",
-      "not at all"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
@@ -121,8 +118,7 @@
   {
     "w": "take",
     "synonyms": [
-      "grab",
-      "hold",
+      "get",
       "pick up"
     ],
     "antonyms": [],

@@ -155,9 +155,7 @@
   {
     "w": "listen",
     "synonyms": [
-      "hear",
-      "pay attention",
-      "attend"
+      "pay attention"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -227,7 +225,6 @@
     "w": "program",
     "synonyms": [
       "show",
-      "broadcast",
       "schedule"
     ],
     "antonyms": [],
@@ -238,9 +235,7 @@
   {
     "w": "sleep",
     "synonyms": [
-      "slumber",
-      "rest",
-      "doze"
+      "slumber"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -251,7 +246,6 @@
     "w": "stand",
     "synonyms": [
       "be upright",
-      "rise",
       "be on one's feet"
     ],
     "antonyms": [],
@@ -261,11 +255,7 @@
   },
   {
     "w": "study",
-    "synonyms": [
-      "learn",
-      "read",
-      "examine"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -285,9 +275,7 @@
   },
   {
     "w": "water",
-    "synonyms": [
-      "liquid"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

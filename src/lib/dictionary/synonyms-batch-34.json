@@ -2,8 +2,8 @@
   {
     "w": "feedback",
     "synonyms": [
-      "return signal",
-      "loopback"
+      "comments",
+      "response"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -96,8 +96,7 @@
   {
     "w": "firework",
     "synonyms": [
-      "pyrotechnics",
-      "firecracker"
+      "none (remove both)"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -178,10 +177,7 @@
   },
   {
     "w": "flour",
-    "synonyms": [
-      "powder",
-      "meal"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -200,9 +196,7 @@
   },
   {
     "w": "fork",
-    "synonyms": [
-      "prong"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -223,9 +217,8 @@
   {
     "w": "foundation",
     "synonyms": [
-      "endowment",
-      "trust",
-      "fund"
+      "charity",
+      "trust"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -247,8 +240,7 @@
   {
     "w": "fridge",
     "synonyms": [
-      "refrigerator",
-      "icebox"
+      "refrigerator"
     ],
     "antonyms": [],
     "status": "ai-generated",

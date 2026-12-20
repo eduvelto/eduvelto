@@ -79,9 +79,7 @@
   },
   {
     "w": "grass",
-    "synonyms": [
-      "turf"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -101,9 +99,7 @@
   },
   {
     "w": "ice",
-    "synonyms": [
-      "frozen water"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -191,9 +187,7 @@
   },
   {
     "w": "root",
-    "synonyms": [
-      "radix"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -202,9 +196,7 @@
   {
     "w": "rule",
     "synonyms": [
-      "regulation",
-      "guideline",
-      "directive"
+      "regulation"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -224,9 +216,7 @@
   },
   {
     "w": "sand",
-    "synonyms": [
-      "grit"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -234,9 +224,7 @@
   },
   {
     "w": "smoke",
-    "synonyms": [
-      "fumes"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

@@ -1,11 +1,7 @@
 [
   {
     "w": "retired",
-    "synonyms": [
-      "superannuated",
-      "pensioned off",
-      "inactive"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -27,7 +23,6 @@
     "w": "revenue",
     "synonyms": [
       "income",
-      "receipts",
       "proceeds"
     ],
     "antonyms": [],
@@ -51,7 +46,6 @@
     "w": "revival",
     "synonyms": [
       "resurgence",
-      "renaissance",
       "renewal"
     ],
     "antonyms": [],
@@ -86,9 +80,7 @@
   {
     "w": "robot",
     "synonyms": [
-      "automaton",
-      "android",
-      "bot"
+      "automaton"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -110,9 +102,7 @@
   {
     "w": "romantic",
     "synonyms": [
-      "amorous",
-      "affectionate",
-      "passionate"
+      "amorous"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -123,8 +113,7 @@
     "w": "route",
     "synonyms": [
       "path",
-      "course",
-      "itinerary"
+      "course"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -135,8 +124,7 @@
     "w": "routine",
     "synonyms": [
       "habit",
-      "procedure",
-      "custom"
+      "procedure"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -146,9 +134,7 @@
   {
     "w": "row",
     "synonyms": [
-      "line",
-      "file",
-      "string"
+      "line"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -157,10 +143,7 @@
   },
   {
     "w": "rubber",
-    "synonyms": [
-      "latex",
-      "caoutchouc"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -180,11 +163,7 @@
   },
   {
     "w": "runner",
-    "synonyms": [
-      "smuggler",
-      "contrabandist",
-      "bootlegger"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -205,8 +184,7 @@
     "w": "sailor",
     "synonyms": [
       "mariner",
-      "seaman",
-      "crewman"
+      "seaman"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -217,8 +195,7 @@
     "w": "sake",
     "synonyms": [
       "purpose",
-      "reason",
-      "benefit"
+      "reason"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -227,10 +204,7 @@
   },
   {
     "w": "salad",
-    "synonyms": [
-      "raw vegetable mix",
-      "greens"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -261,9 +235,7 @@
   {
     "w": "satellite",
     "synonyms": [
-      "artificial satellite",
-      "spacecraft",
-      "orbiter"
+      "artificial satellite"
     ],
     "antonyms": [],
     "status": "ai-generated",

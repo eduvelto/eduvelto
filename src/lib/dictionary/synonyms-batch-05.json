@@ -76,8 +76,7 @@
     "w": "food",
     "synonyms": [
       "nourishment",
-      "sustenance",
-      "eatables"
+      "sustenance"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -86,9 +85,7 @@
   },
   {
     "w": "fruit",
-    "synonyms": [
-      "produce"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -107,9 +104,7 @@
   },
   {
     "w": "meat",
-    "synonyms": [
-      "animal flesh"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -117,9 +112,7 @@
   },
   {
     "w": "month",
-    "synonyms": [
-      "calendar month"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -138,9 +131,7 @@
   },
   {
     "w": "rice",
-    "synonyms": [
-      "grain"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -180,9 +171,7 @@
   },
   {
     "w": "sugar",
-    "synonyms": [
-      "sweetener"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -201,9 +190,7 @@
   },
   {
     "w": "tea",
-    "synonyms": [
-      "chai"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

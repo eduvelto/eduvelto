@@ -145,9 +145,7 @@
   {
     "w": "if",
     "synonyms": [
-      "in the event that",
-      "providing that",
-      "assuming that"
+      "in the event that"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -156,10 +154,7 @@
   },
   {
     "w": "into",
-    "synonyms": [
-      "to the interior of",
-      "inside of"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",

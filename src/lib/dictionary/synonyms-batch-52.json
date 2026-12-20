@@ -2,9 +2,7 @@
   {
     "w": "settlement",
     "synonyms": [
-      "community",
-      "colony",
-      "village"
+      "resolution"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -15,8 +13,7 @@
     "w": "settler",
     "synonyms": [
       "colonist",
-      "pioneer",
-      "inhabitant"
+      "pioneer"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -38,9 +35,7 @@
   {
     "w": "shed",
     "synonyms": [
-      "pour",
-      "drop",
-      "distil"
+      "drop"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -62,9 +57,7 @@
   {
     "w": "sheet",
     "synonyms": [
-      "layer",
-      "film",
-      "blanket"
+      "layer"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -85,10 +78,7 @@
   },
   {
     "w": "shipping",
-    "synonyms": [
-      "fleet",
-      "merchant fleet"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -144,9 +134,7 @@
   {
     "w": "sigh",
     "synonyms": [
-      "exhalation",
-      "deep breath",
-      "moan"
+      "deep breath"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -167,10 +155,7 @@
   },
   {
     "w": "signature",
-    "synonyms": [
-      "autograph",
-      "endorsement"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -203,9 +188,7 @@
   {
     "w": "singing",
     "synonyms": [
-      "vocal music",
-      "chanting",
-      "song"
+      "vocal music"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -214,9 +197,7 @@
   },
   {
     "w": "sir",
-    "synonyms": [
-      "mister"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -226,8 +207,7 @@
     "w": "site",
     "synonyms": [
       "location",
-      "plot",
-      "ground"
+      "plot"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -236,10 +216,7 @@
   },
   {
     "w": "skiing",
-    "synonyms": [
-      "alpine skiing",
-      "nordic skiing"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

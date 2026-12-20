@@ -1,10 +1,7 @@
 [
   {
     "w": "politician",
-    "synonyms": [
-      "political leader",
-      "statesman"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -13,9 +10,7 @@
   {
     "w": "pollution",
     "synonyms": [
-      "contamination",
-      "environmental degradation",
-      "impurity"
+      "contamination"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -25,8 +20,7 @@
   {
     "w": "portrait",
     "synonyms": [
-      "likeness",
-      "painting"
+      "likeness"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -36,9 +30,7 @@
   {
     "w": "possession",
     "synonyms": [
-      "ownership",
-      "holding",
-      "control"
+      "ownership"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -59,9 +51,7 @@
   {
     "w": "pot",
     "synonyms": [
-      "saucepan",
-      "cooking pot",
-      "stockpot"
+      "cooking pot"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -96,8 +86,7 @@
     "w": "poverty",
     "synonyms": [
       "destitution",
-      "penury",
-      "impoverishment"
+      "penury"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -108,7 +97,6 @@
     "w": "practise",
     "synonyms": [
       "rehearse",
-      "exercise",
       "drill"
     ],
     "antonyms": [],
@@ -166,8 +154,7 @@
     "w": "premise",
     "synonyms": [
       "assumption",
-      "presupposition",
-      "hypothesis"
+      "presupposition"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -188,9 +175,8 @@
   {
     "w": "presentation",
     "synonyms": [
-      "display",
-      "delivery",
-      "exhibition"
+      "talk",
+      "display"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -221,11 +207,7 @@
   },
   {
     "w": "prevention",
-    "synonyms": [
-      "hindrance",
-      "obstruction",
-      "deterrence"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -233,11 +215,7 @@
   },
   {
     "w": "prince",
-    "synonyms": [
-      "monarch",
-      "sovereign",
-      "ruler"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -245,10 +223,7 @@
   },
   {
     "w": "princess",
-    "synonyms": [
-      "royal daughter",
-      "royal granddaughter"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -257,9 +232,7 @@
   {
     "w": "principle",
     "synonyms": [
-      "fundamental truth",
-      "rule",
-      "maxim"
+      "rule"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -269,8 +242,7 @@
   {
     "w": "print",
     "synonyms": [
-      "printed text",
-      "type"
+      "printed text"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -280,7 +252,6 @@
   {
     "w": "printer",
     "synonyms": [
-      "output device",
       "printing machine"
     ],
     "antonyms": [],

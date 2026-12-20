@@ -26,9 +26,8 @@
   {
     "w": "outlet",
     "synonyms": [
-      "socket",
-      "receptacle",
-      "plug-in"
+      "shop",
+      "store"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -39,8 +38,7 @@
     "w": "outline",
     "synonyms": [
       "silhouette",
-      "contour",
-      "boundary"
+      "contour"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -85,11 +83,7 @@
   },
   {
     "w": "oven",
-    "synonyms": [
-      "roaster",
-      "furnace",
-      "kiln"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -110,9 +104,7 @@
   {
     "w": "overseas",
     "synonyms": [
-      "foreign",
-      "abroad",
-      "expatriate"
+      "foreign"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -135,8 +127,7 @@
     "w": "overwhelming",
     "synonyms": [
       "irresistible",
-      "overpowering",
-      "compelling"
+      "overpowering"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -156,9 +147,7 @@
   },
   {
     "w": "oxygen",
-    "synonyms": [
-      "oxygen gas"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -189,10 +178,7 @@
   },
   {
     "w": "page",
-    "synonyms": [
-      "sheet",
-      "leaf"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -213,9 +199,8 @@
   {
     "w": "painting",
     "synonyms": [
-      "artwork",
       "picture",
-      "canvas"
+      "artwork"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -224,10 +209,7 @@
   },
   {
     "w": "palm",
-    "synonyms": [
-      "flat of the hand",
-      "inner hand"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -237,8 +219,7 @@
     "w": "pan",
     "synonyms": [
       "skillet",
-      "frying pan",
-      "saucepan"
+      "frying pan"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -248,9 +229,7 @@
   {
     "w": "pants",
     "synonyms": [
-      "underpants",
-      "knickers",
-      "briefs"
+      "trousers"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -259,11 +238,7 @@
   },
   {
     "w": "parking",
-    "synonyms": [
-      "parking space",
-      "car park",
-      "parking lot"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -271,11 +246,7 @@
   },
   {
     "w": "participant",
-    "synonyms": [
-      "contributor",
-      "attendee",
-      "player"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

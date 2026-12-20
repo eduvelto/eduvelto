@@ -88,7 +88,7 @@
   {
     "w": "february",
     "synonyms": [
-      "feb"
+      "none (remove \"feb\")"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -109,8 +109,7 @@
   {
     "w": "half",
     "synonyms": [
-      "one-half",
-      "fifty percent"
+      "one-half"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -119,9 +118,7 @@
   },
   {
     "w": "july",
-    "synonyms": [
-      "jul"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -129,9 +126,7 @@
   },
   {
     "w": "june",
-    "synonyms": [
-      "jun"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -140,8 +135,7 @@
   {
     "w": "local",
     "synonyms": [
-      "nearby",
-      "regional"
+      "nearby"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -162,9 +156,7 @@
   },
   {
     "w": "march",
-    "synonyms": [
-      "mar"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -183,9 +175,7 @@
   },
   {
     "w": "november",
-    "synonyms": [
-      "nov"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -193,9 +183,7 @@
   },
   {
     "w": "october",
-    "synonyms": [
-      "oct"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -215,9 +203,7 @@
   },
   {
     "w": "september",
-    "synonyms": [
-      "sep"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -226,9 +212,7 @@
   {
     "w": "special",
     "synonyms": [
-      "exceptional",
-      "particular",
-      "distinctive"
+      "particular"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -250,7 +234,6 @@
   {
     "w": "weekend",
     "synonyms": [
-      "saturday and sunday",
       "rest days"
     ],
     "antonyms": [],

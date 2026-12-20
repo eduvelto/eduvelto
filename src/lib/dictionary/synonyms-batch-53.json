@@ -47,9 +47,7 @@
   },
   {
     "w": "sock",
-    "synonyms": [
-      "stocking"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -58,9 +56,7 @@
   {
     "w": "software",
     "synonyms": [
-      "computer program",
-      "application",
-      "code"
+      "computer programs"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -80,8 +76,7 @@
   {
     "w": "solution",
     "synonyms": [
-      "mixture",
-      "blend"
+      "answer"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -102,11 +97,7 @@
   },
   {
     "w": "soup",
-    "synonyms": [
-      "broth",
-      "potage",
-      "bouillon"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -114,11 +105,7 @@
   },
   {
     "w": "species",
-    "synonyms": [
-      "biological group",
-      "taxonomic category",
-      "kind"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -162,9 +149,7 @@
   },
   {
     "w": "spelling",
-    "synonyms": [
-      "orthography"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -172,9 +157,7 @@
   },
   {
     "w": "spider",
-    "synonyms": [
-      "arachnid"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -182,9 +165,7 @@
   },
   {
     "w": "spoon",
-    "synonyms": [
-      "utensil"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -240,8 +221,7 @@
     "w": "statement",
     "synonyms": [
       "declaration",
-      "assertion",
-      "communication"
+      "assertion"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -274,8 +254,6 @@
   {
     "w": "strand",
     "synonyms": [
-      "string",
-      "fiber",
       "thread"
     ],
     "antonyms": [],

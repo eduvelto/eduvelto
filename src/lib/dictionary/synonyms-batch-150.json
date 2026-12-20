@@ -1,11 +1,7 @@
 [
   {
     "w": "something",
-    "synonyms": [
-      "some object",
-      "an item",
-      "a thing"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",
@@ -13,11 +9,7 @@
   },
   {
     "w": "such",
-    "synonyms": [
-      "this type of",
-      "that kind of",
-      "like this"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-15 — human verification pending",

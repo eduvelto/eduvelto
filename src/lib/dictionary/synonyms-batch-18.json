@@ -161,10 +161,7 @@
   },
   {
     "w": "ink",
-    "synonyms": [
-      "writing fluid",
-      "pigment"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -172,10 +169,7 @@
   },
   {
     "w": "internet",
-    "synonyms": [
-      "web",
-      "cyberspace"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -183,10 +177,7 @@
   },
   {
     "w": "leather",
-    "synonyms": [
-      "hide",
-      "skin"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -205,10 +196,7 @@
   },
   {
     "w": "musician",
-    "synonyms": [
-      "instrumentalist",
-      "composer"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -217,9 +205,7 @@
   {
     "w": "newspaper",
     "synonyms": [
-      "paper",
-      "daily",
-      "gazette"
+      "paper"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -228,9 +214,7 @@
   },
   {
     "w": "novel",
-    "synonyms": [
-      "work of fiction"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -239,8 +223,7 @@
   {
     "w": "poem",
     "synonyms": [
-      "verse",
-      "rhyme"
+      "verse"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -250,9 +233,7 @@
   {
     "w": "poetry",
     "synonyms": [
-      "verse",
-      "poems",
-      "poetical works"
+      "verse"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -271,9 +252,7 @@
   },
   {
     "w": "wool",
-    "synonyms": [
-      "fleece"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

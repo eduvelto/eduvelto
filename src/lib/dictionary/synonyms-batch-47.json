@@ -2,9 +2,7 @@
   {
     "w": "priority",
     "synonyms": [
-      "precedence",
-      "urgency",
-      "importance"
+      "precedence"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -27,8 +25,7 @@
     "w": "prisoner",
     "synonyms": [
       "inmate",
-      "captive",
-      "convict"
+      "captive"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -37,11 +34,7 @@
   },
   {
     "w": "privacy",
-    "synonyms": [
-      "seclusion",
-      "solitude",
-      "confidentiality"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -74,8 +67,7 @@
     "w": "proclaim",
     "synonyms": [
       "declare",
-      "announce",
-      "profess"
+      "announce"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -97,9 +89,8 @@
   {
     "w": "production",
     "synonyms": [
-      "creation",
-      "generation",
-      "making"
+      "making",
+      "creation"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -109,9 +100,7 @@
   {
     "w": "profession",
     "synonyms": [
-      "occupation",
-      "career",
-      "job"
+      "occupation"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -156,8 +145,7 @@
   {
     "w": "programming",
     "synonyms": [
-      "scheduling",
-      "broadcast scheduling"
+      "coding"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -238,11 +226,7 @@
   },
   {
     "w": "publicity",
-    "synonyms": [
-      "promotion",
-      "advertising",
-      "public relations"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -250,9 +234,7 @@
   },
   {
     "w": "pump",
-    "synonyms": [
-      "compressor"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -261,9 +243,7 @@
   {
     "w": "punishment",
     "synonyms": [
-      "penalty",
-      "discipline",
-      "correction"
+      "penalty"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -272,10 +252,7 @@
   },
   {
     "w": "purple",
-    "synonyms": [
-      "magenta",
-      "violet"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -284,9 +261,7 @@
   {
     "w": "puzzle",
     "synonyms": [
-      "enigma",
-      "mystery",
-      "conundrum"
+      "brain-teaser"
     ],
     "antonyms": [],
     "status": "ai-generated",

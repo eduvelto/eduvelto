@@ -2,9 +2,8 @@
   {
     "w": "manipulation",
     "synonyms": [
-      "handling",
-      "manual operation",
-      "adjustment"
+      "control",
+      "handling"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -38,8 +37,7 @@
     "w": "margin",
     "synonyms": [
       "edge",
-      "border",
-      "periphery"
+      "border"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -49,9 +47,8 @@
   {
     "w": "mass",
     "synonyms": [
-      "eucharist",
-      "holy communion",
-      "liturgy"
+      "bulk",
+      "quantity"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -60,10 +57,7 @@
   },
   {
     "w": "match",
-    "synonyms": [
-      "safety match",
-      "lucifer"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -71,10 +65,7 @@
   },
   {
     "w": "mathematical",
-    "synonyms": [
-      "arithmetical",
-      "numerical"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -84,7 +75,6 @@
     "w": "means",
     "synonyms": [
       "resources",
-      "wealth",
       "income"
     ],
     "antonyms": [],
@@ -95,9 +85,7 @@
   {
     "w": "measurement",
     "synonyms": [
-      "measuring",
-      "mensuration",
-      "quantification"
+      "measuring"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -107,7 +95,6 @@
   {
     "w": "mechanic",
     "synonyms": [
-      "machinist",
       "technician",
       "repairman"
     ],
@@ -118,11 +105,7 @@
   },
   {
     "w": "mechanical",
-    "synonyms": [
-      "automatic",
-      "machine-like",
-      "automated"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -131,7 +114,8 @@
   {
     "w": "media",
     "synonyms": [
-      "middle layer"
+      "press",
+      "mass media"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -210,10 +194,7 @@
   },
   {
     "w": "menu",
-    "synonyms": [
-      "bill of fare",
-      "food list"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -222,9 +203,8 @@
   {
     "w": "merchant",
     "synonyms": [
-      "retailer",
       "trader",
-      "shopkeeper"
+      "dealer"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -245,11 +225,7 @@
   },
   {
     "w": "metaphor",
-    "synonyms": [
-      "figure of speech",
-      "trope",
-      "image"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -271,8 +247,7 @@
     "w": "midst",
     "synonyms": [
       "middle",
-      "center",
-      "thick"
+      "centre"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -281,10 +256,7 @@
   },
   {
     "w": "mile",
-    "synonyms": [
-      "international mile",
-      "statute mile"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

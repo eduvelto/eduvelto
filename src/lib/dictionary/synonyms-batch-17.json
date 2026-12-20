@@ -89,7 +89,7 @@
   {
     "w": "floor",
     "synonyms": [
-      "flooring"
+      "none (remove \"flooring\")"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -99,9 +99,7 @@
   {
     "w": "gate",
     "synonyms": [
-      "gateway",
-      "portal",
-      "doorway"
+      "gateway"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -121,9 +119,7 @@
   {
     "w": "land",
     "synonyms": [
-      "ground",
-      "earth",
-      "soil"
+      "ground"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -143,9 +139,7 @@
   },
   {
     "w": "plastic",
-    "synonyms": [
-      "synthetic material"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -220,11 +214,7 @@
   },
   {
     "w": "street",
-    "synonyms": [
-      "road",
-      "avenue",
-      "lane"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -233,8 +223,7 @@
   {
     "w": "valley",
     "synonyms": [
-      "vale",
-      "basin"
+      "vale"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -243,10 +232,7 @@
   },
   {
     "w": "wall",
-    "synonyms": [
-      "partition",
-      "barrier"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -265,9 +251,7 @@
   },
   {
     "w": "yard",
-    "synonyms": [
-      "courtyard"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

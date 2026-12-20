@@ -133,8 +133,7 @@
     "w": "envelope",
     "synonyms": [
       "wrapper",
-      "cover",
-      "sleeve"
+      "cover"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -156,9 +155,7 @@
   {
     "w": "equation",
     "synonyms": [
-      "equating",
-      "equalization",
-      "balancing"
+      "formula (near-synonym only)"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -181,7 +178,6 @@
     "w": "estate",
     "synonyms": [
       "property",
-      "assets",
       "landholding"
     ],
     "antonyms": [],

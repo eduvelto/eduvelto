@@ -47,8 +47,6 @@
   {
     "w": "game",
     "synonyms": [
-      "sport",
-      "match",
       "pastime"
     ],
     "antonyms": [],
@@ -69,9 +67,7 @@
   },
   {
     "w": "gold",
-    "synonyms": [
-      "precious yellow metal"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -79,10 +75,7 @@
   },
   {
     "w": "green",
-    "synonyms": [
-      "verdant",
-      "emerald"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -123,10 +116,7 @@
   },
   {
     "w": "music",
-    "synonyms": [
-      "melody",
-      "tune"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -168,9 +158,7 @@
   },
   {
     "w": "shirt",
-    "synonyms": [
-      "top"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -178,9 +166,7 @@
   },
   {
     "w": "shoe",
-    "synonyms": [
-      "footwear"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -188,11 +174,7 @@
   },
   {
     "w": "song",
-    "synonyms": [
-      "tune",
-      "track",
-      "melody"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -254,11 +236,7 @@
   },
   {
     "w": "white",
-    "synonyms": [
-      "snowy",
-      "milky",
-      "chalky"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -266,9 +244,7 @@
   },
   {
     "w": "yellow",
-    "synonyms": [
-      "golden"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

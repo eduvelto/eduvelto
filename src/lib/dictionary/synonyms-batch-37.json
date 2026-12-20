@@ -3,8 +3,7 @@
     "w": "horror",
     "synonyms": [
       "terror",
-      "dread",
-      "abhorrence"
+      "dread"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -25,11 +24,7 @@
   },
   {
     "w": "hunting",
-    "synonyms": [
-      "chase",
-      "pursuit",
-      "stalking"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -39,7 +34,6 @@
     "w": "icon",
     "synonyms": [
       "symbol",
-      "idol",
       "embodiment"
     ],
     "antonyms": [],
@@ -50,9 +44,7 @@
   {
     "w": "identification",
     "synonyms": [
-      "recognition",
-      "classification",
-      "determination"
+      "recognition"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -62,9 +54,8 @@
   {
     "w": "illustration",
     "synonyms": [
-      "example",
-      "exemplification",
-      "demonstration"
+      "picture",
+      "drawing"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -73,11 +64,7 @@
   },
   {
     "w": "imagery",
-    "synonyms": [
-      "visualization",
-      "imagination",
-      "mental picture"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -97,9 +84,7 @@
   },
   {
     "w": "immigration",
-    "synonyms": [
-      "in-migration"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -108,9 +93,7 @@
   {
     "w": "importance",
     "synonyms": [
-      "significance",
-      "consequence",
-      "import"
+      "significance"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -120,9 +103,7 @@
   {
     "w": "impose",
     "synonyms": [
-      "enforce",
-      "compel",
-      "require"
+      "enforce"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -132,8 +113,6 @@
   {
     "w": "impressed",
     "synonyms": [
-      "struck",
-      "affected",
       "moved"
     ],
     "antonyms": [],
@@ -155,9 +134,7 @@
   },
   {
     "w": "inch",
-    "synonyms": [
-      "unit of length"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -178,9 +155,7 @@
   {
     "w": "incur",
     "synonyms": [
-      "bring upon oneself",
-      "attract",
-      "invite"
+      "bring upon oneself"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -191,8 +166,7 @@
     "w": "independence",
     "synonyms": [
       "freedom",
-      "liberty",
-      "self-reliance"
+      "liberty"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -202,7 +176,6 @@
   {
     "w": "indoor",
     "synonyms": [
-      "inside",
       "interior"
     ],
     "antonyms": [],
@@ -213,9 +186,7 @@
   {
     "w": "influential",
     "synonyms": [
-      "powerful",
-      "effective",
-      "persuasive"
+      "powerful"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -273,8 +244,7 @@
   {
     "w": "input",
     "synonyms": [
-      "contribution",
-      "comment"
+      "contribution"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -284,9 +254,7 @@
   {
     "w": "insight",
     "synonyms": [
-      "perception",
-      "understanding",
-      "awareness"
+      "understanding"
     ],
     "antonyms": [],
     "status": "ai-generated",

@@ -25,11 +25,7 @@
   },
   {
     "w": "tail",
-    "synonyms": [
-      "rear",
-      "end",
-      "back"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -49,9 +45,7 @@
   {
     "w": "tape",
     "synonyms": [
-      "strip",
-      "band",
-      "ribbon"
+      "adhesive tape"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -94,9 +88,7 @@
   },
   {
     "w": "technology",
-    "synonyms": [
-      "applied science"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -117,8 +109,7 @@
   {
     "w": "telephone",
     "synonyms": [
-      "phone",
-      "landline"
+      "phone"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -128,7 +119,7 @@
   {
     "w": "temple",
     "synonyms": [
-      "side of the head"
+      "place of worship"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -138,8 +129,6 @@
   {
     "w": "tent",
     "synonyms": [
-      "marquee",
-      "pavilion",
       "canvas shelter"
     ],
     "antonyms": [],
@@ -163,8 +152,7 @@
     "w": "terrain",
     "synonyms": [
       "land",
-      "ground",
-      "topography"
+      "ground"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -186,9 +174,7 @@
   {
     "w": "text",
     "synonyms": [
-      "verse",
-      "passage",
-      "scripture"
+      "writing"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -199,7 +185,6 @@
     "w": "textbook",
     "synonyms": [
       "coursebook",
-      "manual",
       "schoolbook"
     ],
     "antonyms": [],
@@ -245,9 +230,7 @@
   {
     "w": "therapy",
     "synonyms": [
-      "treatment",
-      "remedy",
-      "cure"
+      "treatment"
     ],
     "antonyms": [],
     "status": "ai-generated",

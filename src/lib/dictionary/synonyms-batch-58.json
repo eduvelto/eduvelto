@@ -13,8 +13,7 @@
   {
     "w": "viewer",
     "synonyms": [
-      "slide viewer",
-      "image viewer"
+      "spectator"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -48,9 +47,7 @@
   {
     "w": "virtual",
     "synonyms": [
-      "practical",
-      "de facto",
-      "effective"
+      "online"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -60,8 +57,7 @@
   {
     "w": "visa",
     "synonyms": [
-      "entry permit",
-      "travel visa"
+      "entry permit"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -81,9 +77,7 @@
   },
   {
     "w": "volunteer",
-    "synonyms": [
-      "tennessean"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -103,10 +97,7 @@
   },
   {
     "w": "weed",
-    "synonyms": [
-      "mourning band",
-      "mourning garment"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -115,9 +106,7 @@
   {
     "w": "welfare",
     "synonyms": [
-      "social security",
-      "public assistance",
-      "government aid"
+      "well-being"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -126,10 +115,7 @@
   },
   {
     "w": "wheat",
-    "synonyms": [
-      "triticum",
-      "cereal grain"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -150,8 +136,7 @@
   {
     "w": "widow",
     "synonyms": [
-      "bereaved woman",
-      "relict"
+      "bereaved woman"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -160,10 +145,7 @@
   },
   {
     "w": "wildlife",
-    "synonyms": [
-      "fauna",
-      "wild animals"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -172,9 +154,7 @@
   {
     "w": "withdrawal",
     "synonyms": [
-      "retraction",
-      "pullback",
-      "retreat"
+      "removal"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -197,7 +177,6 @@
     "w": "workplace",
     "synonyms": [
       "job site",
-      "office",
       "worksite"
     ],
     "antonyms": [],
@@ -219,11 +198,7 @@
   },
   {
     "w": "worm",
-    "synonyms": [
-      "earthworm",
-      "invertebrate",
-      "larva"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -243,11 +218,7 @@
   },
   {
     "w": "worse",
-    "synonyms": [
-      "inferior",
-      "lower",
-      "poorer"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -269,8 +240,7 @@
     "w": "worthwhile",
     "synonyms": [
       "valuable",
-      "rewarding",
-      "useful"
+      "rewarding"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -280,7 +250,6 @@
   {
     "w": "wrist",
     "synonyms": [
-      "carpus",
       "wrist joint"
     ],
     "antonyms": [],

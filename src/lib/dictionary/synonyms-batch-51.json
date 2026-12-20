@@ -1,11 +1,7 @@
 [
   {
     "w": "sauce",
-    "synonyms": [
-      "condiment",
-      "gravy",
-      "dressing"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -38,9 +34,7 @@
   {
     "w": "scenario",
     "synonyms": [
-      "outline",
-      "plot",
-      "synopsis"
+      "situation"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -50,9 +44,7 @@
   {
     "w": "scene",
     "synonyms": [
-      "setting",
-      "backdrop",
-      "scenery"
+      "setting"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -122,9 +114,7 @@
   {
     "w": "scream",
     "synonyms": [
-      "outcry",
-      "shriek",
-      "yell"
+      "shriek"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -133,10 +123,7 @@
   },
   {
     "w": "script",
-    "synonyms": [
-      "text",
-      "screenplay"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -144,10 +131,7 @@
   },
   {
     "w": "secret",
-    "synonyms": [
-      "mystery",
-      "enigma"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -191,11 +175,7 @@
   },
   {
     "w": "seminar",
-    "synonyms": [
-      "workshop",
-      "symposium",
-      "conference"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -204,9 +184,7 @@
   {
     "w": "sensation",
     "synonyms": [
-      "feeling",
-      "sense",
-      "awareness"
+      "feeling"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -264,9 +242,7 @@
   {
     "w": "servant",
     "synonyms": [
-      "domestic",
-      "attendant",
-      "servitor"
+      "domestic servant"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -276,9 +252,7 @@
   {
     "w": "session",
     "synonyms": [
-      "sitting",
-      "meeting",
-      "assembly"
+      "meeting"
     ],
     "antonyms": [],
     "status": "ai-generated",

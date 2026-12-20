@@ -86,11 +86,7 @@
   },
   {
     "w": "hotel",
-    "synonyms": [
-      "inn",
-      "lodging",
-      "motel"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -98,9 +94,7 @@
   },
   {
     "w": "key",
-    "synonyms": [
-      "tool for opening a lock"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -108,9 +102,7 @@
   },
   {
     "w": "kitchen",
-    "synonyms": [
-      "cooking area"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -140,9 +132,7 @@
   },
   {
     "w": "library",
-    "synonyms": [
-      "reading room"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -150,9 +140,7 @@
   },
   {
     "w": "museum",
-    "synonyms": [
-      "exhibition hall"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -160,9 +148,7 @@
   },
   {
     "w": "paper",
-    "synonyms": [
-      "sheet of paper"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -170,10 +156,7 @@
   },
   {
     "w": "pencil",
-    "synonyms": [
-      "lead pencil",
-      "graphite pencil"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -204,9 +187,7 @@
   },
   {
     "w": "station",
-    "synonyms": [
-      "terminal"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -214,9 +195,7 @@
   },
   {
     "w": "table",
-    "synonyms": [
-      "worktable"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -225,7 +204,7 @@
   {
     "w": "television",
     "synonyms": [
-      "tv"
+      "TV"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -234,10 +213,7 @@
   },
   {
     "w": "ticket",
-    "synonyms": [
-      "pass",
-      "voucher"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -255,9 +231,7 @@
   },
   {
     "w": "window",
-    "synonyms": [
-      "glass window"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

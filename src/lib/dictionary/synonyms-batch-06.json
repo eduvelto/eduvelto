@@ -41,9 +41,7 @@
   },
   {
     "w": "garden",
-    "synonyms": [
-      "cultivated plot"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -73,9 +71,7 @@
   },
   {
     "w": "lake",
-    "synonyms": [
-      "body of fresh water"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -94,9 +90,7 @@
   },
   {
     "w": "moon",
-    "synonyms": [
-      "earth's satellite"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -104,10 +98,7 @@
   },
   {
     "w": "mountain",
-    "synonyms": [
-      "peak",
-      "mount"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -115,9 +106,7 @@
   },
   {
     "w": "ocean",
-    "synonyms": [
-      "sea"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -126,8 +115,7 @@
   {
     "w": "park",
     "synonyms": [
-      "public garden",
-      "recreation ground"
+      "public garden"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -157,9 +145,7 @@
   },
   {
     "w": "river",
-    "synonyms": [
-      "watercourse"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -168,8 +154,7 @@
   {
     "w": "road",
     "synonyms": [
-      "street",
-      "route"
+      "roadway"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -178,10 +163,7 @@
   },
   {
     "w": "sea",
-    "synonyms": [
-      "ocean",
-      "salt water"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -199,9 +181,7 @@
   },
   {
     "w": "sky",
-    "synonyms": [
-      "firmament"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -209,9 +189,7 @@
   },
   {
     "w": "snow",
-    "synonyms": [
-      "frozen water"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -219,9 +197,7 @@
   },
   {
     "w": "star",
-    "synonyms": [
-      "bright point in the sky"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -229,10 +205,7 @@
   },
   {
     "w": "town",
-    "synonyms": [
-      "urban area",
-      "small city"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -240,9 +213,7 @@
   },
   {
     "w": "tree",
-    "synonyms": [
-      "tall plant"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

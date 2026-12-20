@@ -2,9 +2,7 @@
   {
     "w": "grief",
     "synonyms": [
-      "sorrow",
-      "sadness",
-      "bereavement"
+      "sorrow"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -38,7 +36,6 @@
     "w": "guidance",
     "synonyms": [
       "direction",
-      "leadership",
       "counsel"
     ],
     "antonyms": [],
@@ -49,8 +46,7 @@
   {
     "w": "gun",
     "synonyms": [
-      "firearm",
-      "weapon"
+      "firearm"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -60,7 +56,8 @@
   {
     "w": "guy",
     "synonyms": [
-      "effigy"
+      "man",
+      "fellow"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -70,8 +67,7 @@
   {
     "w": "gym",
     "synonyms": [
-      "fitness center",
-      "health club",
+      "fitness centre",
       "gymnasium"
     ],
     "antonyms": [],
@@ -82,8 +78,7 @@
   {
     "w": "habitat",
     "synonyms": [
-      "natural environment",
-      "living area"
+      "natural environment"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -92,11 +87,7 @@
   },
   {
     "w": "hall",
-    "synonyms": [
-      "corridor",
-      "passageway",
-      "hallway"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -153,8 +144,7 @@
   {
     "w": "heating",
     "synonyms": [
-      "warming",
-      "temperature rise"
+      "warming"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -176,7 +166,6 @@
   {
     "w": "helmet",
     "synonyms": [
-      "headgear",
       "protective cap"
     ],
     "antonyms": [],
@@ -188,8 +177,7 @@
     "w": "heritage",
     "synonyms": [
       "tradition",
-      "legacy",
-      "inheritance"
+      "legacy"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -222,10 +210,7 @@
   },
   {
     "w": "hip",
-    "synonyms": [
-      "haunch",
-      "coxa"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -234,9 +219,7 @@
   {
     "w": "historian",
     "synonyms": [
-      "chronicler",
-      "annalist",
-      "historiographer"
+      "chronicler"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -245,11 +228,7 @@
   },
   {
     "w": "homework",
-    "synonyms": [
-      "schoolwork",
-      "assignment",
-      "prep"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -269,11 +248,7 @@
   },
   {
     "w": "horizon",
-    "synonyms": [
-      "skyline",
-      "limit",
-      "bound"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

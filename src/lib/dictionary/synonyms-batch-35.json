@@ -24,10 +24,7 @@
   },
   {
     "w": "fuel",
-    "synonyms": [
-      "propellant",
-      "combustible"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -60,9 +57,7 @@
   {
     "w": "fund",
     "synonyms": [
-      "reserve",
-      "store",
-      "supply"
+      "reserve"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -83,11 +78,7 @@
   },
   {
     "w": "garage",
-    "synonyms": [
-      "repair shop",
-      "service station",
-      "motor repair shop"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -109,7 +100,6 @@
     "w": "genius",
     "synonyms": [
       "prodigy",
-      "mastermind",
       "brilliant person"
     ],
     "antonyms": [],
@@ -120,9 +110,7 @@
   {
     "w": "genre",
     "synonyms": [
-      "category",
-      "type",
-      "class"
+      "type"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -131,11 +119,7 @@
   },
   {
     "w": "girlfriend",
-    "synonyms": [
-      "partner",
-      "romantic partner",
-      "significant other"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -167,10 +151,7 @@
   },
   {
     "w": "glove",
-    "synonyms": [
-      "mitt",
-      "mitten"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -203,8 +184,7 @@
   {
     "w": "golden",
     "synonyms": [
-      "gold-colored",
-      "gilded"
+      "gold-coloured"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -213,9 +193,7 @@
   },
   {
     "w": "golf",
-    "synonyms": [
-      "golf game"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -247,10 +225,7 @@
   },
   {
     "w": "governor",
-    "synonyms": [
-      "state chief",
-      "state executive"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -280,9 +255,7 @@
   {
     "w": "graphics",
     "synonyms": [
-      "visuals",
-      "imagery",
-      "computer graphics"
+      "visuals"
     ],
     "antonyms": [],
     "status": "ai-generated",

@@ -36,8 +36,7 @@
   {
     "w": "engineer",
     "synonyms": [
-      "designer",
-      "constructor"
+      "designer"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -81,9 +80,7 @@
   },
   {
     "w": "geography",
-    "synonyms": [
-      "study of the earth"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -93,7 +90,6 @@
     "w": "guest",
     "synonyms": [
       "visitor",
-      "caller",
       "invitee"
     ],
     "antonyms": [],
@@ -103,9 +99,7 @@
   },
   {
     "w": "hockey",
-    "synonyms": [
-      "field hockey"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -136,9 +130,7 @@
   {
     "w": "lesson",
     "synonyms": [
-      "class",
-      "session",
-      "instruction"
+      "class"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -159,9 +151,7 @@
   {
     "w": "queen",
     "synonyms": [
-      "sovereign",
-      "female monarch",
-      "ruler"
+      "female monarch"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -192,10 +182,7 @@
   },
   {
     "w": "scientist",
-    "synonyms": [
-      "researcher",
-      "investigator"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -214,8 +201,7 @@
   {
     "w": "soldier",
     "synonyms": [
-      "serviceman",
-      "trooper"
+      "service member"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -224,11 +210,7 @@
   },
   {
     "w": "sport",
-    "synonyms": [
-      "athletic activity",
-      "game",
-      "physical activity"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -270,10 +252,7 @@
   },
   {
     "w": "worker",
-    "synonyms": [
-      "laborer",
-      "workman"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

@@ -4978,8 +4978,8 @@
   {
     "w": "ease",
     "synonyms": [
-      "facilitate",
-      "alleviate"
+      "comfort",
+      "relaxation"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -4987,9 +4987,7 @@
   },
   {
     "w": "east",
-    "synonyms": [
-      "eastward"
-    ],
+    "synonyms": [],
     "antonyms": [
       "west"
     ],
@@ -4999,7 +4997,7 @@
   {
     "w": "echo",
     "synonyms": [
-      "resound"
+      "reverberation"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -5180,7 +5178,8 @@
   {
     "w": "employment",
     "synonyms": [
-      "employ"
+      "work",
+      "job"
     ],
     "antonyms": [
       "unemployment"
@@ -5259,7 +5258,8 @@
   {
     "w": "engage",
     "synonyms": [
-      "absorb"
+      "participate",
+      "take part"
     ],
     "antonyms": [
       "disengage"
@@ -5318,8 +5318,7 @@
     "w": "entirely",
     "synonyms": [
       "wholly",
-      "completely",
-      "solely"
+      "completely"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -5355,6 +5354,7 @@
   {
     "w": "episode",
     "synonyms": [
+      "incident",
       "installment"
     ],
     "antonyms": [],
@@ -5677,7 +5677,8 @@
   {
     "w": "excitement",
     "synonyms": [
-      "agitation"
+      "thrill",
+      "enthusiasm"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -5717,7 +5718,7 @@
   {
     "w": "excuse",
     "synonyms": [
-      "pardon"
+      "justification"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -5776,7 +5777,8 @@
   {
     "w": "exit",
     "synonyms": [
-      "departure"
+      "departure",
+      "way out"
     ],
     "antonyms": [
       "enter"
@@ -5999,12 +6001,8 @@
   {
     "w": "fail",
     "synonyms": [
-      "miscarry",
-      "go",
-      "flunk",
-      "bomb",
-      "neglect",
-      "break"
+      "be unsuccessful",
+      "flunk"
     ],
     "antonyms": [
       "succeed"
@@ -6112,8 +6110,7 @@
   {
     "w": "fear",
     "synonyms": [
-      "revere",
-      "venerate"
+      "dread"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -6188,7 +6185,6 @@
     "w": "finally",
     "synonyms": [
       "eventually",
-      "last",
       "lastly"
     ],
     "antonyms": [],
@@ -6299,7 +6295,7 @@
   {
     "w": "flu",
     "synonyms": [
-      "grippe"
+      "influenza"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -6459,7 +6455,6 @@
   {
     "w": "former",
     "synonyms": [
-      "old",
       "previous"
     ],
     "antonyms": [],
@@ -6508,7 +6503,8 @@
   {
     "w": "fortune",
     "synonyms": [
-      "hazard"
+      "wealth",
+      "riches"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -6784,9 +6780,7 @@
   },
   {
     "w": "gallon",
-    "synonyms": [
-      "congius"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -6823,7 +6817,6 @@
     "w": "gap",
     "synonyms": [
       "opening",
-      "col",
       "break"
     ],
     "antonyms": [],
@@ -6841,11 +6834,7 @@
   },
   {
     "w": "gas",
-    "synonyms": [
-      "gasoline",
-      "petrol",
-      "accelerator"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -6946,8 +6935,7 @@
   {
     "w": "ghost",
     "synonyms": [
-      "spook",
-      "ghostwrite"
+      "spook"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -6977,7 +6965,8 @@
   {
     "w": "gig",
     "synonyms": [
-      "fizgig"
+      "performance",
+      "job"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7005,10 +6994,7 @@
     "w": "global",
     "synonyms": [
       "planetary",
-      "world-wide",
-      "ball-shaped",
-      "globular",
-      "spherical"
+      "worldwide"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7135,8 +7121,7 @@
   {
     "w": "grandfather",
     "synonyms": [
-      "granddad",
-      "granddaddy"
+      "granddad"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7212,11 +7197,8 @@
   {
     "w": "growth",
     "synonyms": [
-      "maturation",
       "development",
-      "increase",
-      "increment",
-      "outgrowth"
+      "increase"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7236,9 +7218,7 @@
   },
   {
     "w": "guideline",
-    "synonyms": [
-      "guidepost"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -7304,8 +7284,7 @@
   {
     "w": "harassment",
     "synonyms": [
-      "torment",
-      "molestation"
+      "torment"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7371,9 +7350,7 @@
   },
   {
     "w": "headache",
-    "synonyms": [
-      "cephalalgia"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -7381,7 +7358,7 @@
   {
     "w": "headquarters",
     "synonyms": [
-      "hq"
+      "head office"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7437,9 +7414,7 @@
   },
   {
     "w": "heel",
-    "synonyms": [
-      "dog"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -7456,9 +7431,7 @@
   {
     "w": "helicopter",
     "synonyms": [
-      "chopper",
-      "whirlybird",
-      "eggbeater"
+      "chopper"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7475,9 +7448,7 @@
   },
   {
     "w": "hell",
-    "synonyms": [
-      "underworld"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -7494,9 +7465,7 @@
   },
   {
     "w": "hero",
-    "synonyms": [
-      "sub"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -7809,9 +7778,7 @@
   },
   {
     "w": "imagination",
-    "synonyms": [
-      "imaginativeness"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -7860,7 +7827,8 @@
   {
     "w": "imply",
     "synonyms": [
-      "connote"
+      "suggest",
+      "hint"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -7965,10 +7933,10 @@
   },
   {
     "w": "income",
-    "synonyms": [],
-    "antonyms": [
-      "outgo"
+    "synonyms": [
+      "earnings"
     ],
+    "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
   },
@@ -8239,7 +8207,7 @@
   {
     "w": "injury",
     "synonyms": [
-      "wound"
+      "harm"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -8260,7 +8228,7 @@
   {
     "w": "inquiry",
     "synonyms": [
-      "research"
+      "investigation"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -8334,7 +8302,10 @@
   },
   {
     "w": "insufficient",
-    "synonyms": [],
+    "synonyms": [
+      "inadequate",
+      "not enough"
+    ],
     "antonyms": [
       "sufficient"
     ],
@@ -8344,8 +8315,7 @@
   {
     "w": "insult",
     "synonyms": [
-      "affront",
-      "diss"
+      "affront"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -8373,7 +8343,9 @@
   },
   {
     "w": "intelligence",
-    "synonyms": [],
+    "synonyms": [
+      "intellect"
+    ],
     "antonyms": [
       "stupidity"
     ],
@@ -8382,7 +8354,10 @@
   },
   {
     "w": "intelligent",
-    "synonyms": [],
+    "synonyms": [
+      "smart",
+      "clever"
+    ],
     "antonyms": [
       "unintelligent"
     ],
@@ -8473,8 +8448,8 @@
   {
     "w": "interpretation",
     "synonyms": [
-      "version",
-      "interpreting"
+      "explanation",
+      "version"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -8786,9 +8761,7 @@
   },
   {
     "w": "ladder",
-    "synonyms": [
-      "run"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -8833,10 +8806,11 @@
   },
   {
     "w": "leading",
-    "synonyms": [],
-    "antonyms": [
-      "following"
+    "synonyms": [
+      "chief",
+      "foremost"
     ],
+    "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
   },
@@ -8862,9 +8836,7 @@
   },
   {
     "w": "learning",
-    "synonyms": [
-      "erudition"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -8881,7 +8853,8 @@
   {
     "w": "legacy",
     "synonyms": [
-      "bequest"
+      "bequest",
+      "inheritance"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -8961,7 +8934,8 @@
   {
     "w": "limitation",
     "synonyms": [
-      "limit"
+      "restriction",
+      "constraint"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -9006,9 +8980,7 @@
   },
   {
     "w": "lip",
-    "synonyms": [
-      "backtalk"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -9036,7 +9008,10 @@
   },
   {
     "w": "literally",
-    "synonyms": [],
+    "synonyms": [
+      "word for word",
+      "exactly"
+    ],
     "antonyms": [
       "figuratively"
     ],
@@ -9090,9 +9065,7 @@
   },
   {
     "w": "log",
-    "synonyms": [
-      "logarithm"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -9369,9 +9342,7 @@
   },
   {
     "w": "mask",
-    "synonyms": [
-      "disguise"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -9497,7 +9468,7 @@
   {
     "w": "meaning",
     "synonyms": [
-      "import"
+      "sense"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -9533,7 +9504,8 @@
   {
     "w": "medium",
     "synonyms": [
-      "spiritualist"
+      "means",
+      "channel"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -9578,7 +9550,10 @@
   },
   {
     "w": "merit",
-    "synonyms": [],
+    "synonyms": [
+      "worth",
+      "excellence"
+    ],
     "antonyms": [
       "demerit"
     ],
@@ -9672,9 +9647,12 @@
   },
   {
     "w": "mobile",
-    "synonyms": [],
+    "synonyms": [
+      "movable",
+      "portable"
+    ],
     "antonyms": [
-      "stabile"
+      "immobile"
     ],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -9759,7 +9737,7 @@
     "w": "mostly",
     "synonyms": [
       "largely",
-      "generally"
+      "mainly"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -9929,10 +9907,7 @@
     "w": "nearly",
     "synonyms": [
       "almost",
-      "near",
-      "nigh",
-      "virtually",
-      "well-nigh"
+      "virtually"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10043,7 +10018,10 @@
   },
   {
     "w": "nice",
-    "synonyms": [],
+    "synonyms": [
+      "pleasant",
+      "kind"
+    ],
     "antonyms": [
       "nasty"
     ],
@@ -10053,7 +10031,7 @@
   {
     "w": "nightmare",
     "synonyms": [
-      "incubus"
+      "bad dream"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10080,7 +10058,7 @@
   {
     "w": "noise",
     "synonyms": [
-      "stochasticity"
+      "din"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10136,7 +10114,9 @@
   },
   {
     "w": "north",
-    "synonyms": [],
+    "synonyms": [
+      "none (no true synonym)"
+    ],
     "antonyms": [
       "south"
     ],
@@ -10250,7 +10230,8 @@
   {
     "w": "obligation",
     "synonyms": [
-      "duty"
+      "duty",
+      "responsibility"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10388,10 +10369,7 @@
   },
   {
     "w": "operation",
-    "synonyms": [
-      "surgery",
-      "procedure"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -10426,7 +10404,9 @@
   },
   {
     "w": "optimism",
-    "synonyms": [],
+    "synonyms": [
+      "hopefulness"
+    ],
     "antonyms": [
       "pessimism"
     ],
@@ -10512,7 +10492,6 @@
   {
     "w": "originate",
     "synonyms": [
-      "initiate",
       "arise"
     ],
     "antonyms": [],
@@ -10539,7 +10518,9 @@
   },
   {
     "w": "outer",
-    "synonyms": [],
+    "synonyms": [
+      "external"
+    ],
     "antonyms": [
       "inner"
     ],
@@ -10559,7 +10540,7 @@
   {
     "w": "outsider",
     "synonyms": [
-      "foreigner"
+      "stranger"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10586,7 +10567,7 @@
   {
     "w": "overwhelm",
     "synonyms": [
-      "whelm"
+      "overpower"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10613,10 +10594,11 @@
   },
   {
     "w": "pack",
-    "synonyms": [],
-    "antonyms": [
-      "unpack"
+    "synonyms": [
+      "package",
+      "bundle"
     ],
+    "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
   },
@@ -10734,7 +10716,9 @@
   },
   {
     "w": "partly",
-    "synonyms": [],
+    "synonyms": [
+      "partially"
+    ],
     "antonyms": [
       "wholly"
     ],
@@ -10762,8 +10746,8 @@
   {
     "w": "passion",
     "synonyms": [
-      "passionateness",
-      "heat"
+      "enthusiasm",
+      "desire"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10772,8 +10756,7 @@
   {
     "w": "password",
     "synonyms": [
-      "watchword",
-      "word"
+      "passcode"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -10875,7 +10858,9 @@
   },
   {
     "w": "penalty",
-    "synonyms": [],
+    "synonyms": [
+      "punishment"
+    ],
     "antonyms": [
       "reward"
     ],
@@ -10929,7 +10914,9 @@
   },
   {
     "w": "permanently",
-    "synonyms": [],
+    "synonyms": [
+      "forever"
+    ],
     "antonyms": [
       "temporarily"
     ],
@@ -11078,8 +11065,7 @@
   {
     "w": "pilot",
     "synonyms": [
-      "cowcatcher",
-      "aviate"
+      "aviator"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -11087,9 +11073,7 @@
   },
   {
     "w": "pin",
-    "synonyms": [
-      "peg"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -11270,9 +11254,7 @@
   },
   {
     "w": "pool",
-    "synonyms": [
-      "kitty"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -11297,7 +11279,9 @@
   },
   {
     "w": "popularity",
-    "synonyms": [],
+    "synonyms": [
+      "fame"
+    ],
     "antonyms": [
       "unpopularity"
     ],
@@ -11376,7 +11360,9 @@
   {
     "w": "postpone",
     "synonyms": [
-      "prorogue"
+      "delay",
+      "defer",
+      "put off"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -11423,9 +11409,7 @@
   },
   {
     "w": "prayer",
-    "synonyms": [
-      "orison"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -11433,7 +11417,7 @@
   {
     "w": "precede",
     "synonyms": [
-      "forego"
+      "come before"
     ],
     "antonyms": [
       "succeed"
@@ -11535,19 +11519,14 @@
   },
   {
     "w": "presidency",
-    "synonyms": [
-      "presidentship"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
   },
   {
     "w": "president",
-    "synonyms": [
-      "chair",
-      "prexy"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -11555,8 +11534,7 @@
   {
     "w": "press",
     "synonyms": [
-      "closet",
-      "wardrobe"
+      "media"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -11601,9 +11579,8 @@
   {
     "w": "previous",
     "synonyms": [
-      "old",
       "former",
-      "late"
+      "preceding"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -11620,7 +11597,10 @@
   },
   {
     "w": "pride",
-    "synonyms": [],
+    "synonyms": [
+      "self-respect",
+      "dignity"
+    ],
     "antonyms": [
       "humility"
     ],
@@ -11775,9 +11755,12 @@
   },
   {
     "w": "progress",
-    "synonyms": [],
+    "synonyms": [
+      "advancement",
+      "development"
+    ],
     "antonyms": [
-      "regress"
+      "regression"
     ],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -11821,7 +11804,9 @@
   },
   {
     "w": "promotion",
-    "synonyms": [],
+    "synonyms": [
+      "advancement"
+    ],
     "antonyms": [
       "demotion"
     ],
@@ -11831,7 +11816,7 @@
   {
     "w": "proof",
     "synonyms": [
-      "proofread"
+      "evidence"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -11840,7 +11825,8 @@
   {
     "w": "properly",
     "synonyms": [
-      "right"
+      "correctly",
+      "appropriately"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -11858,7 +11844,7 @@
   {
     "w": "proportion",
     "synonyms": [
-      "dimension"
+      "share"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -11903,7 +11889,10 @@
   },
   {
     "w": "prospective",
-    "synonyms": [],
+    "synonyms": [
+      "future",
+      "potential"
+    ],
     "antonyms": [
       "retrospective"
     ],
@@ -11933,7 +11922,9 @@
   },
   {
     "w": "proud",
-    "synonyms": [],
+    "synonyms": [
+      "pleased"
+    ],
     "antonyms": [
       "humble"
     ],
@@ -12143,7 +12134,8 @@
   {
     "w": "rally",
     "synonyms": [
-      "muster"
+      "gathering",
+      "meeting"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -12225,7 +12217,9 @@
   },
   {
     "w": "realistic",
-    "synonyms": [],
+    "synonyms": [
+      "practical"
+    ],
     "antonyms": [
       "unrealistic"
     ],
@@ -12317,6 +12311,7 @@
   {
     "w": "recognition",
     "synonyms": [
+      "identification",
       "acknowledgment"
     ],
     "antonyms": [],
@@ -12326,7 +12321,7 @@
   {
     "w": "recognize",
     "synonyms": [
-      "acknowledge"
+      "identify"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -12409,7 +12404,7 @@
   {
     "w": "regret",
     "synonyms": [
-      "repent"
+      "remorse"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -12496,7 +12491,10 @@
   },
   {
     "w": "relevant",
-    "synonyms": [],
+    "synonyms": [
+      "pertinent",
+      "related"
+    ],
     "antonyms": [
       "irrelevant"
     ],
@@ -12517,7 +12515,7 @@
   {
     "w": "relief",
     "synonyms": [
-      "assuagement"
+      "comfort"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -12633,8 +12631,7 @@
     "w": "reply",
     "synonyms": [
       "answer",
-      "response",
-      "respond"
+      "response"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -12823,7 +12820,8 @@
   {
     "w": "responsibility",
     "synonyms": [
-      "responsibleness"
+      "duty",
+      "obligation"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -12840,9 +12838,7 @@
   },
   {
     "w": "restoration",
-    "synonyms": [
-      "restitution"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -12870,8 +12866,8 @@
   {
     "w": "retain",
     "synonyms": [
-      "continue",
-      "keep"
+      "keep",
+      "hold"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -12888,7 +12884,9 @@
   },
   {
     "w": "retreat",
-    "synonyms": [],
+    "synonyms": [
+      "withdrawal"
+    ],
     "antonyms": [
       "advance"
     ],
@@ -12966,10 +12964,10 @@
   },
   {
     "w": "reward",
-    "synonyms": [],
-    "antonyms": [
-      "penalty"
+    "synonyms": [
+      "recompense"
     ],
+    "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
   },
@@ -13015,8 +13013,7 @@
     "w": "risk",
     "synonyms": [
       "hazard",
-      "peril",
-      "danger"
+      "peril"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -13061,7 +13058,8 @@
   {
     "w": "role",
     "synonyms": [
-      "part"
+      "part",
+      "function"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -13237,7 +13235,10 @@
   },
   {
     "w": "satisfy",
-    "synonyms": [],
+    "synonyms": [
+      "please",
+      "fulfil"
+    ],
     "antonyms": [
       "dissatisfy"
     ],
@@ -13378,8 +13379,7 @@
   {
     "w": "security",
     "synonyms": [
-      "protection",
-      "surety"
+      "protection"
     ],
     "antonyms": [
       "insecurity"
@@ -13428,8 +13428,7 @@
   {
     "w": "selection",
     "synonyms": [
-      "choice",
-      "option"
+      "choice"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -13550,10 +13549,7 @@
   },
   {
     "w": "shame",
-    "synonyms": [
-      "pity",
-      "dishonor"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -13803,7 +13799,6 @@
   {
     "w": "slide",
     "synonyms": [
-      "chute",
       "glide"
     ],
     "antonyms": [],
@@ -13878,7 +13873,7 @@
   {
     "w": "smooth",
     "synonyms": [
-      "fluid"
+      "even"
     ],
     "antonyms": [
       "rough"
@@ -13991,9 +13986,7 @@
   },
   {
     "w": "somehow",
-    "synonyms": [
-      "someway"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -14047,11 +14040,9 @@
   {
     "w": "source",
     "synonyms": [
-      "beginning"
+      "origin"
     ],
-    "antonyms": [
-      "sink"
-    ],
+    "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
   },
@@ -14086,9 +14077,7 @@
   },
   {
     "w": "speaker",
-    "synonyms": [
-      "talker"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -14217,8 +14206,8 @@
   {
     "w": "spot",
     "synonyms": [
-      "place",
-      "point"
+      "mark",
+      "place"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14227,7 +14216,7 @@
   {
     "w": "spy",
     "synonyms": [
-      "espy"
+      "secret agent"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14244,9 +14233,7 @@
   },
   {
     "w": "stadium",
-    "synonyms": [
-      "arena"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -14254,7 +14241,8 @@
   {
     "w": "staff",
     "synonyms": [
-      "stave"
+      "employees",
+      "workforce"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14282,8 +14270,7 @@
   {
     "w": "stall",
     "synonyms": [
-      "cubicle",
-      "procrastinate"
+      "booth"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14364,7 +14351,8 @@
   {
     "w": "step",
     "synonyms": [
-      "stride"
+      "stride",
+      "stage"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14438,9 +14426,7 @@
   },
   {
     "w": "stranger",
-    "synonyms": [
-      "alien"
-    ],
+    "synonyms": [],
     "antonyms": [
       "acquaintance"
     ],
@@ -14556,9 +14542,7 @@
   },
   {
     "w": "stroke",
-    "synonyms": [
-      "cva"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -14614,7 +14598,7 @@
   {
     "w": "substitute",
     "synonyms": [
-      "reserve"
+      "replacement"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14632,7 +14616,8 @@
   {
     "w": "subtle",
     "synonyms": [
-      "insidious"
+      "faint",
+      "delicate"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14687,9 +14672,7 @@
   {
     "w": "suck",
     "synonyms": [
-      "blow",
-      "stink",
-      "absorb"
+      "draw in"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14725,7 +14708,7 @@
   {
     "w": "suggestion",
     "synonyms": [
-      "hint",
+      "proposal",
       "proposition"
     ],
     "antonyms": [],
@@ -14856,7 +14839,7 @@
   {
     "w": "supporter",
     "synonyms": [
-      "friend"
+      "backer"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -14864,9 +14847,7 @@
   },
   {
     "w": "surgeon",
-    "synonyms": [
-      "sawbones"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -14992,7 +14973,8 @@
   {
     "w": "sweater",
     "synonyms": [
-      "perspirer"
+      "pullover",
+      "jumper"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -15138,8 +15120,7 @@
   {
     "w": "target",
     "synonyms": [
-      "quarry",
-      "object"
+      "goal"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -15158,7 +15139,7 @@
   {
     "w": "tear",
     "synonyms": [
-      "rip"
+      "teardrop"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -15220,7 +15201,9 @@
   },
   {
     "w": "temporarily",
-    "synonyms": [],
+    "synonyms": [
+      "for a short time"
+    ],
     "antonyms": [
       "permanently"
     ],
@@ -15266,10 +15249,7 @@
   },
   {
     "w": "terminal",
-    "synonyms": [
-      "final",
-      "last"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -15505,9 +15485,7 @@
   },
   {
     "w": "tone",
-    "synonyms": [
-      "tint"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -15542,9 +15520,7 @@
   },
   {
     "w": "tournament",
-    "synonyms": [
-      "tourney"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -15570,7 +15546,9 @@
   },
   {
     "w": "tragedy",
-    "synonyms": [],
+    "synonyms": [
+      "disaster"
+    ],
     "antonyms": [
       "comedy"
     ],
@@ -15630,9 +15608,8 @@
   {
     "w": "transport",
     "synonyms": [
-      "conveyance",
-      "rapture",
-      "enrapture"
+      "transportation",
+      "conveyance"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -15668,7 +15645,8 @@
   {
     "w": "tremendous",
     "synonyms": [
-      "enormous"
+      "enormous",
+      "huge"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -15694,9 +15672,7 @@
   },
   {
     "w": "trigger",
-    "synonyms": [
-      "activate"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -15705,10 +15681,7 @@
     "w": "trio",
     "synonyms": [
       "threesome",
-      "troika",
-      "triad",
-      "trine",
-      "trinity"
+      "triad"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -15795,7 +15768,7 @@
   {
     "w": "tv",
     "synonyms": [
-      "telly"
+      "television"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -15812,7 +15785,10 @@
   },
   {
     "w": "typically",
-    "synonyms": [],
+    "synonyms": [
+      "usually",
+      "normally"
+    ],
     "antonyms": [
       "atypically"
     ],
@@ -15830,7 +15806,9 @@
   },
   {
     "w": "unable",
-    "synonyms": [],
+    "synonyms": [
+      "incapable"
+    ],
     "antonyms": [
       "able"
     ],
@@ -15867,7 +15845,7 @@
   {
     "w": "uncertainty",
     "synonyms": [
-      "uncertainness"
+      "doubt"
     ],
     "antonyms": [
       "certainty"
@@ -15951,7 +15929,9 @@
   },
   {
     "w": "unemployment",
-    "synonyms": [],
+    "synonyms": [
+      "joblessness"
+    ],
     "antonyms": [
       "employment"
     ],
@@ -15969,7 +15949,10 @@
   },
   {
     "w": "unfold",
-    "synonyms": [],
+    "synonyms": [
+      "open",
+      "spread out"
+    ],
     "antonyms": [
       "fold"
     ],
@@ -15989,8 +15972,7 @@
     "w": "unfortunately",
     "synonyms": [
       "unluckily",
-      "regrettably",
-      "alas"
+      "regrettably"
     ],
     "antonyms": [
       "fortunately"
@@ -16289,7 +16271,8 @@
   {
     "w": "variety",
     "synonyms": [
-      "assortment"
+      "assortment",
+      "diversity"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -16298,7 +16281,8 @@
   {
     "w": "various",
     "synonyms": [
-      "diverse"
+      "diverse",
+      "different"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -16309,7 +16293,7 @@
     "synonyms": [
       "change",
       "alter",
-      "depart"
+      "differ"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -16337,8 +16321,7 @@
     "w": "version",
     "synonyms": [
       "variant",
-      "adaptation",
-      "interpretation"
+      "edition"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -16405,7 +16388,7 @@
   {
     "w": "visitor",
     "synonyms": [
-      "visitant"
+      "guest"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
@@ -16593,9 +16576,7 @@
   },
   {
     "w": "wing",
-    "synonyms": [
-      "fender"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",
     "checkedAt": "2026-12-07"
@@ -16616,7 +16597,9 @@
   },
   {
     "w": "wisdom",
-    "synonyms": [],
+    "synonyms": [
+      "sagacity"
+    ],
     "antonyms": [
       "folly"
     ],
@@ -16635,7 +16618,7 @@
   {
     "w": "wit",
     "synonyms": [
-      "humour"
+      "cleverness"
     ],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-12-07",

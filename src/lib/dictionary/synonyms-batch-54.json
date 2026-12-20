@@ -1,10 +1,7 @@
 [
   {
     "w": "structural",
-    "synonyms": [
-      "organizational",
-      "institutional"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -13,9 +10,7 @@
   {
     "w": "structure",
     "synonyms": [
-      "construction",
-      "building",
-      "edifice"
+      "construction"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -25,9 +20,7 @@
   {
     "w": "studio",
     "synonyms": [
-      "workroom",
-      "atelier",
-      "workshop"
+      "atelier"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -49,9 +42,7 @@
   {
     "w": "subsidy",
     "synonyms": [
-      "grant",
-      "subvention",
-      "financial support"
+      "subvention"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -60,11 +51,7 @@
   },
   {
     "w": "suburb",
-    "synonyms": [
-      "outskirts",
-      "residential area",
-      "periphery"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -132,9 +119,7 @@
   {
     "w": "supermarket",
     "synonyms": [
-      "grocery store",
-      "hypermarket",
-      "superstore"
+      "grocery store"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -214,9 +199,7 @@
   {
     "w": "survival",
     "synonyms": [
-      "continuation of life",
-      "subsistence",
-      "existence"
+      "continuation of life"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -269,7 +252,8 @@
   {
     "w": "sympathetic",
     "synonyms": [
-      "adrenergic"
+      "compassionate",
+      "understanding"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -278,11 +262,7 @@
   },
   {
     "w": "syndrome",
-    "synonyms": [
-      "medical condition",
-      "disorder",
-      "complex"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

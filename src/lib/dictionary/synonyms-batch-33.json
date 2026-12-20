@@ -26,8 +26,8 @@
   {
     "w": "executive",
     "synonyms": [
-      "administration",
-      "governing body"
+      "manager",
+      "director"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -107,9 +107,8 @@
   {
     "w": "extra",
     "synonyms": [
-      "special edition",
-      "supplement",
-      "special issue"
+      "additional",
+      "supplementary"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -143,9 +142,8 @@
   {
     "w": "facility",
     "synonyms": [
-      "aptitude",
-      "skill",
-      "dexterity"
+      "amenity",
+      "service"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -155,9 +153,8 @@
   {
     "w": "faction",
     "synonyms": [
-      "clique",
-      "coterie",
-      "splinter group"
+      "splinter group",
+      "clique"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -191,9 +188,8 @@
   {
     "w": "fare",
     "synonyms": [
-      "agenda",
-      "program",
-      "schedule"
+      "travel cost",
+      "ticket price"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -203,9 +199,8 @@
   {
     "w": "fashion",
     "synonyms": [
-      "manner",
       "style",
-      "mode"
+      "trend"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -251,9 +246,7 @@
   {
     "w": "favourite",
     "synonyms": [
-      "front-runner",
-      "probable winner",
-      "top contender"
+      "preferred choice"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -275,8 +268,7 @@
   {
     "w": "feature",
     "synonyms": [
-      "facial characteristic",
-      "lineament"
+      "characteristic"
     ],
     "antonyms": [],
     "status": "ai-generated",

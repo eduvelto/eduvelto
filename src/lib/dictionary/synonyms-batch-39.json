@@ -66,8 +66,8 @@
   {
     "w": "kit",
     "synonyms": [
-      "case",
-      "pack"
+      "equipment",
+      "set"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -76,10 +76,7 @@
   },
   {
     "w": "knife",
-    "synonyms": [
-      "blade",
-      "cutter"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -88,8 +85,7 @@
   {
     "w": "lady",
     "synonyms": [
-      "woman",
-      "gentlewoman"
+      "woman"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -121,9 +117,8 @@
   {
     "w": "lane",
     "synonyms": [
-      "path",
       "alley",
-      "narrow road"
+      "path"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -132,9 +127,7 @@
   },
   {
     "w": "lap",
-    "synonyms": [
-      "knees"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -143,8 +136,7 @@
   {
     "w": "laptop",
     "synonyms": [
-      "notebook computer",
-      "portable computer"
+      "notebook computer"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -153,9 +145,7 @@
   },
   {
     "w": "laser",
-    "synonyms": [
-      "optical device"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -247,7 +237,8 @@
   {
     "w": "leaflet",
     "synonyms": [
-      "foliole"
+      "pamphlet",
+      "flyer"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -269,9 +260,8 @@
   {
     "w": "legendary",
     "synonyms": [
-      "mythical",
-      "fabled",
-      "iconic"
+      "famous",
+      "celebrated"
     ],
     "antonyms": [],
     "status": "ai-generated",

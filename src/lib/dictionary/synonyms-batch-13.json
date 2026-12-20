@@ -59,8 +59,7 @@
   {
     "w": "greet",
     "synonyms": [
-      "say hello",
-      "welcome"
+      "say hello"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -80,9 +79,7 @@
   },
   {
     "w": "hear",
-    "synonyms": [
-      "perceive"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -101,10 +98,7 @@
   },
   {
     "w": "invite",
-    "synonyms": [
-      "ask",
-      "request"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -134,9 +128,7 @@
   },
   {
     "w": "patient",
-    "synonyms": [
-      "sick person"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",
@@ -180,8 +172,8 @@
   {
     "w": "return",
     "synonyms": [
-      "give back",
-      "bring back"
+      "go back",
+      "give back"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -225,8 +217,7 @@
   {
     "w": "thank",
     "synonyms": [
-      "express gratitude",
-      "appreciate"
+      "express gratitude"
     ],
     "antonyms": [],
     "status": "ai-generated",

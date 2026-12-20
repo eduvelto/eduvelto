@@ -3,8 +3,7 @@
     "w": "qualification",
     "synonyms": [
       "credential",
-      "certification",
-      "license"
+      "certification"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -14,9 +13,7 @@
   {
     "w": "qualified",
     "synonyms": [
-      "certified",
-      "eligible",
-      "licensed"
+      "eligible"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -25,10 +22,7 @@
   },
   {
     "w": "questionnaire",
-    "synonyms": [
-      "survey",
-      "form"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -37,9 +31,7 @@
   {
     "w": "queue",
     "synonyms": [
-      "line",
-      "file",
-      "column"
+      "line"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -60,8 +52,6 @@
   {
     "w": "racism",
     "synonyms": [
-      "racial discrimination",
-      "bigotry",
       "racialism"
     ],
     "antonyms": [],
@@ -71,10 +61,7 @@
   },
   {
     "w": "racist",
-    "synonyms": [
-      "bigot",
-      "racial supremacist"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -82,9 +69,7 @@
   },
   {
     "w": "radar",
-    "synonyms": [
-      "radio detection and ranging"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -93,9 +78,7 @@
   {
     "w": "rail",
     "synonyms": [
-      "railing",
-      "bar",
-      "barrier"
+      "railing"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -105,8 +88,7 @@
   {
     "w": "rape",
     "synonyms": [
-      "rapeseed",
-      "oilseed rape"
+      "sexual assault"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -115,11 +97,7 @@
   },
   {
     "w": "rat",
-    "synonyms": [
-      "scab",
-      "traitor",
-      "informer"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -151,10 +129,7 @@
   },
   {
     "w": "reading",
-    "synonyms": [
-      "learning",
-      "scholarship"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -163,9 +138,7 @@
   {
     "w": "reality",
     "synonyms": [
-      "actuality",
-      "realness",
-      "factuality"
+      "actuality"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -175,9 +148,8 @@
   {
     "w": "realization",
     "synonyms": [
-      "fulfillment",
-      "actualization",
-      "materialization"
+      "awareness",
+      "understanding"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -197,10 +169,7 @@
   },
   {
     "w": "receipt",
-    "synonyms": [
-      "acknowledgment",
-      "acceptance"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -232,11 +201,7 @@
   },
   {
     "w": "recording",
-    "synonyms": [
-      "audio recording",
-      "video recording",
-      "tape"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

@@ -14,9 +14,7 @@
   {
     "w": "legislative",
     "synonyms": [
-      "lawmaking",
-      "law-giving",
-      "enacting"
+      "lawmaking"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -26,8 +24,6 @@
   {
     "w": "legislature",
     "synonyms": [
-      "parliament",
-      "congress",
       "assembly"
     ],
     "antonyms": [],
@@ -62,8 +58,7 @@
     "w": "lifestyle",
     "synonyms": [
       "way of life",
-      "mode of living",
-      "habits"
+      "mode of living"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -95,11 +90,7 @@
   },
   {
     "w": "limb",
-    "synonyms": [
-      "appendage",
-      "arm",
-      "leg"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -140,11 +131,7 @@
   },
   {
     "w": "loan",
-    "synonyms": [
-      "advance",
-      "borrowed money",
-      "credit"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -165,9 +152,7 @@
   {
     "w": "logo",
     "synonyms": [
-      "emblem",
-      "symbol",
-      "trademark"
+      "emblem"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -177,9 +162,7 @@
   {
     "w": "lorry",
     "synonyms": [
-      "truck",
-      "heavy vehicle",
-      "freight wagon"
+      "truck"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -200,11 +183,7 @@
   },
   {
     "w": "lottery",
-    "synonyms": [
-      "gamble",
-      "chance event",
-      "luck of the draw"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -212,9 +191,7 @@
   },
   {
     "w": "lung",
-    "synonyms": [
-      "respiratory organ"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",
@@ -236,8 +213,7 @@
     "w": "maintenance",
     "synonyms": [
       "upkeep",
-      "servicing",
-      "care"
+      "servicing"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -259,8 +235,7 @@
   {
     "w": "make-up",
     "synonyms": [
-      "substitute event",
-      "rescheduled event"
+      "cosmetics"
     ],
     "antonyms": [],
     "status": "ai-generated",
@@ -270,9 +245,7 @@
   {
     "w": "mall",
     "synonyms": [
-      "plaza",
-      "promenade",
-      "walkway"
+      "shopping centre"
     ],
     "antonyms": [],
     "status": "ai-generated",
