@@ -107,6 +107,17 @@ export default function AboutPage() {
         })}
       </p>
 
+      {/* AI provider disclosure (20 Dec 2026, AdSense trust): the
+          About page named no AI provider in either language, while
+          Privacy §6 / Terms §6 name Google Gemini for the four AI
+          tools. Same facts here, both languages, no new claim. */}
+      <p style={{ marginTop: 16, lineHeight: 1.7 }}>
+        {t({
+          bn: 'Eduvelto-র চারটি AI টুল — AI PDF Summarizer, AI Math Solver, AI Grammar Checker ও AI Resume Tailor — তৃতীয় পক্ষের AI সেবা Google Gemini ব্যবহার করে; টুলে দেওয়া লেখা Eduvelto-র নিজস্ব প্রক্সি হয়ে Google Gemini-তে পাঠানো হয়। খসড়া লেখা, অনুবাদ ও অনুশীলনী বিষয়বস্তু তৈরিতেও AI সহায়ক হিসেবে ব্যবহার হতে পারে, তবে AI-সহায়তায় তৈরি বিষয়বস্তুকে শিক্ষক-যাচাইকৃত বলে দেখানো হয় না এবং প্রকাশিত বিষয়বস্তুর চূড়ান্ত দায়িত্ব প্রতিষ্ঠাতার। বিস্তারিত গোপনীয়তা নীতি ও সম্পাদকীয় নীতিতে আছে।',
+          en: 'Eduvelto’s four AI tools — AI PDF Summarizer, AI Math Solver, AI Grammar Checker and AI Resume Tailor — use the third-party AI service Google Gemini; text entered in a tool is sent to Google Gemini through Eduvelto’s own proxy. AI may also assist with drafting, translation and practice material, but AI-assisted material is never presented as teacher-verified, and final responsibility for what Eduvelto publishes rests with its founder. Details are in the Privacy Policy and Editorial Policy.',
+        })}
+      </p>
+
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
         {t({ bn: 'আমাদের নীতি: ', en: 'Our policies: ' })}
         <Link to="/editorial-policy">{t({ bn: 'সম্পাদকীয় নীতি', en: 'Editorial policy' })}</Link>

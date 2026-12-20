@@ -86,13 +86,13 @@ export default function EditorialPolicyPage() {
         en="3. The role of AI"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>AI may assist with drafting, translation and practice material. AI-assisted material is never presented as teacher-verified writing.</li>
+            <li>AI may assist with drafting, translation and practice material. AI-assisted material is never presented as teacher-verified writing. Eduvelto’s AI tools use the third-party AI service Google Gemini (see the Privacy Policy for what is sent to it).</li>
             <li>Human review of AI-assisted material is ongoing in batches (see section 2); until an item’s review is complete, treat it as practice/draft content and check important points against a textbook or official source. Final responsibility for what Eduvelto publishes rests with its founder.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>খসড়া লেখা, অনুবাদ ও অনুশীলনী বিষয়বস্তু তৈরিতে AI সহায়ক হিসেবে ব্যবহার হতে পারে। AI-সহায়তায় তৈরি বিষয়বস্তুকে কখনো শিক্ষক-যাচাইকৃত লেখা বলে দেখানো হয় না।</li>
+          <li>খসড়া লেখা, অনুবাদ ও অনুশীলনী বিষয়বস্তু তৈরিতে AI সহায়ক হিসেবে ব্যবহার হতে পারে। AI-সহায়তায় তৈরি বিষয়বস্তুকে কখনো শিক্ষক-যাচাইকৃত লেখা বলে দেখানো হয় না। Eduvelto-র AI টুলগুলো তৃতীয় পক্ষের AI সেবা Google Gemini ব্যবহার করে (কী পাঠানো হয় তা গোপনীয়তা নীতিতে আছে)।</li>
           <li>AI-সহায়তায় তৈরি বিষয়বস্তুর মানুষের যাচাই ধাপে ধাপে চলছে (দেখুন ২ নম্বর অংশ); কোনো বিষয়ের যাচাই শেষ না হওয়া পর্যন্ত সেটিকে অনুশীলন/খসড়া হিসেবে ধরুন এবং গুরুত্বপূর্ণ বিষয় পাঠ্যবই বা অফিসিয়াল উৎস থেকে মিলিয়ে নিন। Eduvelto যা প্রকাশ করে তার চূড়ান্ত দায়িত্ব প্রতিষ্ঠাতার।</li>
         </ul>
       </Section>

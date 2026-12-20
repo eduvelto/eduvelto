@@ -18,6 +18,15 @@
 // no other entry shares. Every other word (thin + weak/incomplete)
 // stays LIVE with its own self-canonical, robots 'noindex, follow',
 // and leaves the sitemap until enrichment lifts it into the core.
+// QUALITY GATE (owner Stage A, 20 Dec 2026): indexable only with a
+// Bengali meaning, part of speech, 2+ original examples with Bangla
+// translation, synonyms/related words and a usage note. Enforced
+// here today: Bengali meaning (Bengali script) + part of speech +
+// synonyms (all 1,811 core words already pass — zero set change,
+// verified 20 Dec 2026). NOT yet enforceable: no second-example or
+// usage-note field exists in the entry data (0/1,811), so requiring
+// them now would noindex the whole core; add those fields via the
+// top-word enrichment batches first, then tighten this gate.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write
@@ -253,6 +262,10 @@ export function computeThinWords() {
       bnEx.has(key) &&
       syn.has(key) &&
       typeof w.ipa === 'string' && w.ipa.trim() !== '' &&
+      // Owner Stage A quality gate (20 Dec 2026): Bengali meaning in
+      // Bengali script + part of speech are mandatory for indexation.
+      typeof w.bn === 'string' && /[ঀ-৿]/.test(w.bn) &&
+      typeof w.pos === 'string' && w.pos.trim() !== '' &&
       wordCount(w.def) >= 6 &&
       wordCount(w.ex) >= 4 &&
       defCounts.get(String(w.def ?? '').trim().toLowerCase()) === 1

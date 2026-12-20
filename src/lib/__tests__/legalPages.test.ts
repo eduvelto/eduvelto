@@ -105,6 +105,19 @@ describe('legal pages — rendered copy (both languages)', () => {
     expect(en).not.toContain('170 books');
   });
 
+  it('About + Editorial Policy name the AI provider in both languages (20 Dec 2026 AdSense trust)', async () => {
+    for (const page of ['AboutPage', 'EditorialPolicyPage'] as const) {
+      for (const lang of ['bn', 'en'] as const) {
+        const html = await renderComponent(lang, `../../pages/${page}`);
+        expect(html, `${page} (${lang}) AI provider`).toContain('Google Gemini');
+      }
+    }
+    const bn = await renderComponent('bn', '../../pages/AboutPage');
+    expect(bn).toContain('তৃতীয় পক্ষের AI সেবা Google Gemini');
+    const en = await renderComponent('en', '../../pages/AboutPage');
+    expect(en).toContain('third-party AI service Google Gemini');
+  });
+
   it('Terms carries the educational disclaimer — no guaranteed results', async () => {
     expect(await renderComponent('bn', '../../pages/TermsPage')).toContain(
       'তথ্যের নির্ভুলতা — কোনো গ্যারান্টি নেই',
@@ -140,7 +153,8 @@ describe('Footer links all four legal pages (both languages)', () => {
   it('links /about, /contact, /privacy-policy and /terms with the right labels', async () => {
     const bn = await renderComponent('bn', '../../components/Footer');
     for (const path of LEGAL_PATHS) {
-      expect(bn, `Footer (bn) missing ${path}`).toContain(`href="${path}"`);
+      // Footer links are language-prefixed (LangLink) — /bn/about etc.
+      expect(bn, `Footer (bn) missing ${path}`).toContain(`href="/bn${path}"`);
     }
     for (const label of ['আমাদের সম্পর্কে', 'যোগাযোগ', 'গোপনীয়তা নীতি', 'শর্তাবলী']) {
       expect(bn, `Footer (bn) missing label ${label}`).toContain(label);
@@ -148,7 +162,7 @@ describe('Footer links all four legal pages (both languages)', () => {
 
     const en = await renderComponent('en', '../../components/Footer');
     for (const path of LEGAL_PATHS) {
-      expect(en, `Footer (en) missing ${path}`).toContain(`href="${path}"`);
+      expect(en, `Footer (en) missing ${path}`).toContain(`href="/en${path}"`);
     }
     for (const label of ['About', 'Contact', 'Privacy Policy', 'Terms']) {
       expect(en, `Footer (en) missing label ${label}`).toContain(label);
