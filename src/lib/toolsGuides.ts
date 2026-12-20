@@ -3733,6 +3733,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কোন সাইজে ভিডিও বানানো যাবে?`, a: `9:16, 1:1, 4:5 ও 16:9 — Reels, Shorts, পোস্ট ও YouTube-এর জন্য। Safe area গাইডে লেখা কোথায় নিরাপদ তা দেখা যায়।` },
         { q: `Auto Cut কি এখনই কেটে দেয়?`, a: `নীরব অংশের তালিকা ও কত সেকেন্ড বাঁচবে তা দেখায়, preview-তে নীরব অংশ এড়িয়েও যাওয়া যায়। কেটে নতুন ফাইল export করা পরের ধাপে আসবে।` },
         { q: `Clean sound কী করে?`, a: `এটি একটি সাধারণ ফিল্টার যা নিচু গুঞ্জন কমায় ও আওয়াজের মাত্রা সমান করে। এটি AI noise removal নয়।` },
+        { q: `ক্যাপশনসহ ভিডিও export-এ কত সময় লাগে?`, a: `ভিডিওটি আবার রেকর্ড হয়, তাই প্রায় ভিডিওর দৈর্ঘ্যের সমান সময় লাগে এবং ফলাফল সাধারণত WebM হয়। Export চলার সময় ট্যাব খোলা রাখুন ও ভিডিও pause করবেন না। ফাইল থেকে সরাসরি অফলাইন transcription এখনো নেই — কথা শোনা হয় মাইক দিয়ে, অথবা লেখা বসিয়ে ক্যাপশন বানানো যায়।` },
       ],
     },
     en: {
@@ -3751,6 +3752,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Which sizes are supported?`, a: `9:16, 1:1, 4:5 and 16:9 for Reels, Shorts, posts and YouTube, with a safe-area guide.` },
         { q: `Does Auto Cut cut the file now?`, a: `It lists silent parts and how many seconds cutting would save, and preview can skip silences. Exporting a cut file is planned next.` },
         { q: `What does clean sound do?`, a: `It is a basic filter that reduces low rumble and evens out loudness. It is not AI noise removal.` },
+        { q: `How long does captioned video export take?`, a: `The video is re-recorded, so it takes about as long as the video itself and the result is usually WebM. Keep the tab visible and do not pause during export. Direct offline transcription from the file is not available yet — speech is heard through the microphone, or captions can be built from a pasted transcript.` },
       ],
     },
   },

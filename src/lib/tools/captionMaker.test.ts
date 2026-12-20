@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CAPTION_STYLES, activeCue, activeWordIndex, assignTimings, detectSilences,
-  formatSrtTime, silenceSavings, splitTranscript, toAss, toSrt, toVtt, wordTimings,
+  CAPTION_STYLES, activeCue, activeWordIndex, appendRecognizedCues, assignTimings,
+  detectSilences, formatSrtTime, mixToMono, silenceSavings, splitTranscript,
+  toAss, toSrt, toVtt, validateCues, wordTimings, wrapCaptionWords,
 } from './captionMaker';
 
 describe('captionMaker', () => {
@@ -55,5 +56,103 @@ describe('captionMaker', () => {
     expect(segs[0].start).toBeCloseTo(1, 1);
     expect(silenceSavings(segs)).toBeGreaterThan(1.5);
     expect(detectSilences(new Float32Array(0), sr)).toEqual([]);
+  });
+
+  it('keeps decimals, abbreviations and pasted line breaks intact', () => {
+    expect(splitTranscript('দাম 3.5 টাকা। Dr. Rahman এলেন।')).toEqual(['দাম 3.5 টাকা।', 'Dr. Rahman এলেন।']);
+    expect(splitTranscript('প্রথম লাইন\nদ্বিতীয় লাইন')).toEqual(['প্রথম লাইন', 'দ্বিতীয় লাইন']);
+    const clause = splitTranscript('এক দুই তিন চার, পাঁচ ছয় সাত আট নয় দশ');
+    expect(clause[0]).toBe('এক দুই তিন চার,');
+  });
+
+  it('rejects non-finite timing inputs instead of emitting NaN cues', () => {
+    expect(assignTimings(['a'], Number.NaN)).toEqual([]);
+    expect(assignTimings(['a'], Number.POSITIVE_INFINITY)).toEqual([]);
+    expect(formatSrtTime(Number.NaN)).toBe('00:00:00,000');
+    expect(activeWordIndex({ id: 1, start: 0, end: 1, text: '  ' }, 0.5)).toBe(-1);
+  });
+
+  it('recognised cues never overlap or pile up at one instant', () => {
+    const prev = [{ id: 5, start: 8, end: 10, text: 'আগের লাইন' }];
+    // Paused video / mic-only: recogniser reports endTime 0 repeatedly.
+    const once = appendRecognizedCues(prev, ['নতুন লাইন'], 0);
+    const twice = appendRecognizedCues(once, ['আরেক লাইন'], 0);
+    expect(once[1].start).toBeGreaterThanOrEqual(10);
+    expect(twice[2].start).toBeGreaterThanOrEqual(once[1].end);
+    expect(twice[2].id).toBe(7);
+    // Normal case: cues end near the reported time, after previous end.
+    const normal = appendRecognizedCues(prev, ['ঠিক আছে'], 13);
+    expect(normal[1].end).toBeCloseTo(13, 1);
+    expect(normal[1].start).toBeGreaterThanOrEqual(10);
+  });
+
+  it('validates cues for export quality', () => {
+    const issues = validateCues([
+      { id: 1, start: 0, end: 0.4, text: 'খুব দ্রুত লাইন এখানে' },
+      { id: 2, start: 0.3, end: 3, text: 'ওভারল্যাপ' },
+      { id: 3, start: 5, end: 4, text: 'ভুল সময়' },
+      { id: 4, start: 6, end: 20, text: 'ভিডিওর বাইরে' },
+      { id: 5, start: 7, end: 9, text: '   ' },
+    ], 12);
+    const kinds = issues.map((i) => `${i.cueId}:${i.kind}`);
+    expect(kinds).toContain('1:too-short');
+    expect(kinds).toContain('1:overlap');
+    expect(kinds).toContain('3:invalid-range');
+    expect(kinds).toContain('4:beyond-duration');
+    expect(kinds).toContain('5:empty');
+    expect(validateCues([{ id: 1, start: 0, end: 3, text: 'ঠিক লাইন' }], 12)).toEqual([]);
+  });
+
+  it('export text cannot break SRT/VTT/ASS structure', () => {
+    const cues = [{ id: 1, start: 0, end: 2, text: 'a --> b\n\n{\\an8}c <tag> & more' }];
+    const srt = toSrt(cues);
+    expect(srt.match(/-->/g)).toHaveLength(1);
+    expect(srt).not.toContain('\n\n\n');
+    const vtt = toVtt(cues);
+    expect(vtt).toContain('&lt;tag&gt; &amp; more');
+    const ass = toAss(cues, CAPTION_STYLES[0]);
+    expect(ass).not.toContain('{');
+    expect(ass).not.toContain('\\an8');
+  });
+
+  it('ASS export uses the style background, transparent style uses outline', () => {
+    const cue = [{ id: 1, start: 0, end: 2, text: 'হ্যালো' }];
+    const cream = CAPTION_STYLES.find((s) => s.id === 'cream-card')!;
+    const creamAss = toAss(cue, cream);
+    // Cream rgba(244,241,233,0.94) -> BGR E9F1F4, not a black box.
+    expect(creamAss).toContain('E9F1F4');
+    expect(creamAss).toContain(',3,2,0,2,');
+    const minimal = CAPTION_STYLES.find((s) => s.id === 'minimal')!;
+    expect(toAss(cue, minimal)).toContain(',1,2,0,2,');
+  });
+
+  it('one loud click does not make quiet speech read as silence', () => {
+    const sr = 8000;
+    const samples = new Float32Array(sr * 3);
+    for (let i = 0; i < sr; i++) samples[i] = 0.01; // quiet speech
+    samples[10] = 1; // single click
+    // 1s silence, then quiet speech again
+    for (let i = sr * 2; i < sr * 3; i++) samples[i] = 0.01;
+    const segs = detectSilences(samples, sr, { minSilenceSec: 0.6 });
+    expect(segs).toHaveLength(1);
+    expect(segs[0].start).toBeCloseTo(1, 1);
+  });
+
+  it('mixes stereo to mono and wraps burn-in lines to width', () => {
+    const mono = mixToMono([new Float32Array([0, 0]), new Float32Array([1, -1])]);
+    expect([...mono]).toEqual([0.5, -0.5]);
+    const measure = (s: string) => s.length * 10;
+    const lines = wrapCaptionWords(['aaaa', 'bbbb', 'cccc', 'dddd'], measure, 95);
+    expect(lines.length).toBe(2);
+    for (const line of lines) expect(measure(line.join(' '))).toBeLessThanOrEqual(95);
+  });
+
+  it('overlapping active cue resolves to the latest start', () => {
+    const cues = [
+      { id: 1, start: 0, end: 10, text: 'লম্বা' },
+      { id: 2, start: 4, end: 6, text: 'ভেতরে' },
+    ];
+    expect(activeCue(cues, 5)?.id).toBe(2);
+    expect(activeCue([...cues].reverse(), 5)?.id).toBe(2);
   });
 });

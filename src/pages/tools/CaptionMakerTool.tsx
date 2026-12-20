@@ -11,9 +11,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, labelStyle, cardStyle, primaryButtonStyle, buttonStyle, noteStyle } from './toolUi';
 import {
-  ASPECT_RATIOS, CAPTION_STYLES, activeCue, activeWordIndex, assignTimings,
-  detectSilences, silenceSavings, splitTranscript, toAss, toSrt, toVtt,
-  type CaptionCue, type SilenceSegment,
+  ASPECT_RATIOS, CAPTION_STYLES, activeCue, activeWordIndex, appendRecognizedCues,
+  assignTimings, detectSilences, mixToMono, silenceSavings, splitTranscript,
+  toAss, toSrt, toVtt, validateCues, wrapCaptionWords,
+  type CaptionCue, type CueIssue, type SilenceSegment,
 } from '../../lib/tools/captionMaker';
 
 const selectStyle: CSSProperties = {
@@ -48,35 +49,63 @@ export function CaptionMakerTool() {
   const [skipSilence, setSkipSilence] = useState(false);
   const [cleanSound, setCleanSound] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [exportPct, setExportPct] = useState(0);
+  const [notice, setNotice] = useState('');
+  const [interim, setInterim] = useState('');
+  const [analyzing, setAnalyzing] = useState(false);
+  const [silenceChecked, setSilenceChecked] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileRef = useRef<File | null>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
-  const listenStartRef = useRef(0);
+  const wantListeningRef = useRef(false);
+  const listenClockRef = useRef({ wallStart: 0, cueBase: 0 });
+  const exportCancelRef = useRef(false);
   const audioGraphRef = useRef<{ ctx: AudioContext; clean: BiquadFilterNode; comp: DynamicsCompressorNode } | null>(null);
 
   const style = CAPTION_STYLES.find((s) => s.id === styleId) ?? CAPTION_STYLES[0];
   const cue = activeCue(cues, time);
 
   useEffect(() => () => {
+    wantListeningRef.current = false;
     recognitionRef.current?.stop();
     if (videoUrl) URL.revokeObjectURL(videoUrl);
   }, [videoUrl]);
 
   const onFile = (file: File | undefined) => {
     if (!file) return;
+    if (file.type && !file.type.startsWith('video/') && !file.type.startsWith('audio/')) {
+      setError(t({ bn: 'ভিডিও বা অডিও ফাইল বেছে নিন।', en: 'Choose a video or audio file.' }));
+      return;
+    }
     fileRef.current = file;
     setFileName(file.name);
     setVideoUrl(URL.createObjectURL(file));
-    setSilences([]);
-    setError('');
+    // A new file invalidates the old file's duration, cues and silences.
+    setDuration(0); setTime(0); setCues([]); setSilences([]);
+    setSkipSilence(false); setSilenceChecked(false); setError('');
+    setNotice(file.size > 200 * 1024 * 1024
+      ? t({ bn: 'বড় ফাইল: নীরব অংশ খোঁজা ও ভিডিও export ধীর হতে পারে বা ব্যর্থ হতে পারে। SRT/VTT/ASS export ঠিক থাকবে।', en: 'Large file: silence analysis and video export may be slow or fail. SRT/VTT/ASS export still works.' })
+      : '');
   };
 
   const buildFromTranscript = () => {
     const texts = splitTranscript(transcript);
     if (!texts.length) { setError(t({ bn: 'আগে লেখা বসান।', en: 'Paste a transcript first.' })); return; }
-    const dur = duration > 0 ? duration : Math.max(6, texts.length * 2.2);
+    if (cues.length && !window.confirm(t({ bn: 'আগের ক্যাপশন লাইনগুলো বদলে নতুন লাইন বসবে। চলবে?', en: 'This replaces the current caption lines. Continue?' }))) return;
+    const estimated = !(duration > 0);
+    const dur = estimated ? Math.max(6, texts.length * 2.2) : duration;
     setCues(assignTimings(texts, dur));
     setError('');
+    setNotice(estimated
+      ? t({ bn: 'ভিডিওর দৈর্ঘ্য পাওয়া যায়নি, তাই সময় অনুমান করে বসানো হয়েছে — মিলিয়ে ঠিক করুন।', en: 'Video duration was unavailable, so timings are estimated — check and adjust them.' })
+      : t({ bn: 'সময় লেখার দৈর্ঘ্য অনুযায়ী ভাগ করা হয়েছে — কথা শুরুর জায়গা মিলিয়ে ঠিক করুন।', en: 'Timings are spread by text length — adjust them to where speech actually starts.' }));
+  };
+
+  const stopListening = () => {
+    wantListeningRef.current = false;
+    recognitionRef.current?.stop();
+    setListening(false);
+    setInterim('');
   };
 
   const startListening = () => {
@@ -92,46 +121,84 @@ export function CaptionMakerTool() {
       setError(t({ bn: 'এই ব্রাউজারে কণ্ঠ শনাক্তকরণ নেই। Chrome বা Edge ব্যবহার করুন, অথবা লেখা বসিয়ে ক্যাপশন বানান।', en: 'Speech recognition is not available in this browser. Use Chrome or Edge, or paste a transcript.' }));
       return;
     }
-    setError('');
-    listenStartRef.current = videoRef.current?.currentTime ?? 0;
+    setError(''); setInterim('');
+    // Cue clock: while the video plays, its timeline is the truth. Paused or
+    // mic-only speech uses elapsed wall time from the last cue end, so lines
+    // do not all pile up at the paused timestamp.
+    listenClockRef.current = {
+      wallStart: performance.now(),
+      cueBase: Math.max(videoRef.current?.currentTime ?? 0, cues.reduce((m, c) => Math.max(m, c.end), 0)),
+    };
     if (videoRef.current && videoUrl) void videoRef.current.play().catch(() => undefined);
     const recognition = new Ctor();
     recognition.lang = lang;
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.continuous = true;
     recognition.onresult = (e) => {
+      let live = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const result = e.results[i] as unknown as { isFinal?: boolean; 0?: { transcript: string } };
-        if (result.isFinal && result[0]?.transcript?.trim()) {
-          const end = videoRef.current?.currentTime ?? (performance.now() / 1000 - listenStartRef.current);
-          const texts = splitTranscript(result[0].transcript);
-          setCues((prev) => {
-            const startAt = prev.length ? Math.max(prev[prev.length - 1].end, end - Math.max(1.2, texts.length * 1.6)) : Math.max(0, end - Math.max(1.2, texts.length * 1.6));
-            const added = assignTimings(texts, Math.max(0.8, end - startAt), startAt)
-              .map((c, j) => ({ ...c, id: prev.length + j + 1 }));
-            return [...prev, ...added];
-          });
-        }
+        const text = result[0]?.transcript?.trim() ?? '';
+        if (!text) continue;
+        if (!result.isFinal) { live = text; continue; }
+        const video = videoRef.current;
+        const end = video && videoUrl && !video.paused
+          ? video.currentTime
+          : listenClockRef.current.cueBase + (performance.now() - listenClockRef.current.wallStart) / 1000;
+        const texts = splitTranscript(text);
+        setCues((prev) => appendRecognizedCues(prev, texts, end));
       }
+      setInterim(live);
     };
-    recognition.onerror = () => { setListening(false); setError(t({ bn: 'কণ্ঠ শোনা যায়নি। মাইকের অনুমতি দেখে আবার চেষ্টা করুন।', en: 'Speech could not be heard. Check microphone permission and try again.' })); };
-    recognition.onend = () => setListening(false);
+    recognition.onerror = (e) => {
+      // 'no-speech'/'aborted' are routine (silence, manual stop, auto-restart);
+      // onend decides whether to keep listening. Only real failures surface.
+      if (e.error === 'no-speech' || e.error === 'aborted') return;
+      wantListeningRef.current = false;
+      setListening(false); setInterim('');
+      setError(e.error === 'not-allowed' || e.error === 'service-not-allowed'
+        ? t({ bn: 'মাইকের অনুমতি দেওয়া হয়নি। ব্রাউজারের ঠিকানা বারের পাশে মাইক অনুমতি চালু করে আবার চেষ্টা করুন।', en: 'Microphone permission was denied. Allow the microphone in the browser address bar and try again.' })
+        : e.error === 'network'
+          ? t({ bn: 'কণ্ঠ শনাক্তকরণের সার্ভিসে যোগাযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা লেখা বসিয়ে ক্যাপশন বানান।', en: 'The speech recognition service could not be reached. Check the connection and retry, or paste a transcript.' })
+          : t({ bn: 'কণ্ঠ শোনা যায়নি। মাইকের অনুমতি দেখে আবার চেষ্টা করুন।', en: 'Speech could not be heard. Check microphone permission and try again.' }));
+    };
+    recognition.onend = () => {
+      // Browsers stop continuous recognition on their own; restart until the
+      // user presses Stop, instead of silently ending a long dictation.
+      if (wantListeningRef.current) {
+        try { recognition.start(); return; } catch { /* fall through */ }
+      }
+      setListening(false); setInterim('');
+    };
     recognitionRef.current = recognition;
-    try { recognition.start(); setListening(true); } catch { setError(t({ bn: 'শুরু করা যায়নি।', en: 'Could not start.' })); }
+    wantListeningRef.current = true;
+    try { recognition.start(); setListening(true); } catch {
+      wantListeningRef.current = false;
+      setError(t({ bn: 'শুরু করা যায়নি।', en: 'Could not start.' }));
+    }
   };
 
   const analyzeSilence = async () => {
     const file = fileRef.current;
     if (!file) { setError(t({ bn: 'আগে ভিডিও/অডিও ফাইল বেছে নিন।', en: 'Choose a video/audio file first.' })); return; }
+    if (file.size > 250 * 1024 * 1024) {
+      setError(t({ bn: 'ফাইলটি ২৫০ MB-এর বড় — নীরব অংশ খোঁজা এই ফাইলে করা যাবে না। ছোট ফাইল বা শুধু অডিও ব্যবহার করুন।', en: 'This file is over 250 MB — silence analysis cannot run on it. Use a smaller file or audio only.' }));
+      return;
+    }
+    setAnalyzing(true);
+    let ctx: AudioContext | null = null;
     try {
-      const ctx = new AudioContext();
+      ctx = new AudioContext();
       const buffer = await ctx.decodeAudioData(await file.arrayBuffer());
-      const mono = buffer.getChannelData(0);
-      setSilences(detectSilences(mono, buffer.sampleRate));
-      await ctx.close();
+      const channels = Array.from({ length: buffer.numberOfChannels }, (_, i) => buffer.getChannelData(i));
+      setSilences(detectSilences(mixToMono(channels), buffer.sampleRate));
+      setSilenceChecked(true);
       setError('');
     } catch {
-      setError(t({ bn: 'এই ফাইলের অডিও পড়া যায়নি।', en: 'Could not read audio from this file.' }));
+      setError(t({ bn: 'এই ফাইলের অডিও পড়া যায়নি। অন্য ফরম্যাট (MP4/WebM/MP3/WAV) চেষ্টা করুন।', en: 'Could not read audio from this file. Try another format (MP4/WebM/MP3/WAV).' }));
+    } finally {
+      setAnalyzing(false);
+      if (ctx) await ctx.close().catch(() => undefined);
     }
   };
 
@@ -149,8 +216,12 @@ export function CaptionMakerTool() {
         source.connect(clean); clean.connect(comp); comp.connect(ctx.destination);
         audioGraphRef.current = { ctx, clean, comp };
       }
-      const { ctx, clean } = audioGraphRef.current;
-      clean.frequency.value = on ? 120 : 10; // basic rumble cut; not AI noise removal
+      const { ctx, clean, comp } = audioGraphRef.current;
+      // Basic rumble cut + levelling; not AI noise removal. Off = near-bypass
+      // (the media-element graph itself cannot be un-routed once created).
+      clean.frequency.value = on ? 120 : 10;
+      comp.threshold.value = on ? -24 : 0;
+      comp.ratio.value = on ? 4 : 1;
       void ctx.resume();
     } catch { /* preview audio graph is best-effort */ }
   };
@@ -168,71 +239,162 @@ export function CaptionMakerTool() {
   const exportBurnIn = async () => {
     const video = videoRef.current;
     if (!video || !videoUrl) { setError(t({ bn: 'আগে ভিডিও বেছে নিন।', en: 'Choose a video first.' })); return; }
+    if (!video.videoWidth || !video.videoHeight) {
+      setError(t({ bn: 'এটি অডিও ফাইল — ক্যাপশনসহ ভিডিও বানাতে ভিডিও ফাইল লাগবে। SRT/VTT/ASS নেওয়া যাবে।', en: 'This is an audio file — captioned video export needs a video file. SRT/VTT/ASS still work.' }));
+      return;
+    }
     if (typeof MediaRecorder === 'undefined') { setError(t({ bn: 'এই ব্রাউজারে ভিডিও export সমর্থিত নয়। SRT/VTT/ASS নিন।', en: 'Video export is not supported in this browser. Use SRT/VTT/ASS.' })); return; }
-    setExporting(true);
+    // Snapshot everything so edits during the realtime render cannot corrupt it.
+    const snapCues = cues; const snapStyle = style; const snapAspect = aspect;
+    const wasSkip = skipSilence;
+    setSkipSilence(false);
+    exportCancelRef.current = false;
+    setExporting(true); setExportPct(0); setError('');
+    setNotice(t({
+      bn: 'ভিডিও তৈরি হচ্ছে — এটি ভিডিওর দৈর্ঘ্যের সমান সময় নেয়। এই ট্যাব খোলা রাখুন, ভিডিও pause করবেন না।',
+      en: 'Rendering the video — it takes as long as the video itself. Keep this tab visible and do not pause the video.',
+    }));
     try {
-      const W = aspect.w >= aspect.h ? 1280 : Math.round(1280 * aspect.w / aspect.h);
-      const H = aspect.w >= aspect.h ? Math.round(1280 * aspect.h / aspect.w) : 1280;
+      const W = snapAspect.w >= snapAspect.h ? 1280 : Math.round(1280 * snapAspect.w / snapAspect.h);
+      const H = snapAspect.w >= snapAspect.h ? Math.round(1280 * snapAspect.h / snapAspect.w) : 1280;
       const canvas = document.createElement('canvas');
       canvas.width = W; canvas.height = H;
       const g = canvas.getContext('2d');
       if (!g) throw new Error('no ctx');
       const stream = canvas.captureStream(30);
+      let hasAudio = false;
       try {
         const vs = (video as unknown as { captureStream?: () => MediaStream }).captureStream?.();
-        vs?.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+        vs?.getAudioTracks().forEach((tr) => { stream.addTrack(tr); hasAudio = true; });
       } catch { /* audio track optional */ }
-      const mime = ['video/webm;codecs=vp9,opus', 'video/webm'].find((m) => MediaRecorder.isTypeSupported(m)) ?? '';
-      const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+      const mime = ['video/webm;codecs=vp9,opus', 'video/webm', 'video/mp4']
+        .find((m) => MediaRecorder.isTypeSupported(m)) ?? '';
+      const recorder = new MediaRecorder(stream, {
+        ...(mime ? { mimeType: mime } : {}),
+        videoBitsPerSecond: 5_000_000,
+        audioBitsPerSecond: 128_000,
+      });
       const chunks: Blob[] = [];
       recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
       const done = new Promise<void>((resolve) => { recorder.onstop = () => resolve(); });
-      video.currentTime = 0;
+      // Wait for the seek to 0 to land before recording, or the export can
+      // start mid-video while captions assume t=0.
+      await new Promise<void>((resolve) => {
+        if (video.currentTime < 0.05) { resolve(); return; }
+        const onSeeked = () => { video.removeEventListener('seeked', onSeeked); resolve(); };
+        video.addEventListener('seeked', onSeeked);
+        video.currentTime = 0;
+        setTimeout(resolve, 2000);
+      });
       await video.play();
       recorder.start(250);
+      let finished = false;
       const draw = () => {
-        if (video.ended || video.paused) { recorder.stop(); return; }
-        // cover-fit
+        if (finished) return;
+        if (exportCancelRef.current || video.ended || video.paused) {
+          finished = true;
+          if (recorder.state !== 'inactive') recorder.stop();
+          return;
+        }
+        if (duration > 0) setExportPct(Math.min(99, Math.round((video.currentTime / duration) * 100)));
         const scale = Math.max(W / video.videoWidth, H / video.videoHeight);
         const dw = video.videoWidth * scale, dh = video.videoHeight * scale;
         g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
         g.drawImage(video, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        const c = activeCue(cues, video.currentTime);
+        const c = activeCue(snapCues, video.currentTime);
         if (c) {
-          const words = c.text.split(/\s+/);
+          const words = c.text.split(/\s+/).filter(Boolean);
           const active = activeWordIndex(c, video.currentTime);
-          const fontPx = Math.round(W * style.fontScale);
-          g.font = `${style.bold ? '700' : '500'} ${fontPx}px "Hind Siliguri", sans-serif`;
-          g.textAlign = 'center'; g.textBaseline = 'middle';
-          const line = words.join(' ');
-          const tw = Math.min(W * 0.92, g.measureText(line).width + fontPx);
-          const y = H * 0.84;
-          g.fillStyle = style.bg;
-          g.beginPath(); g.roundRect((W - tw) / 2, y - fontPx * 0.85, tw, fontPx * 1.7, fontPx * 0.35); g.fill();
-          // draw word by word for karaoke highlight
-          const widths = words.map((wd) => g.measureText(wd).width);
+          let fontPx = Math.round(W * snapStyle.fontScale);
+          const setFont = () => { g.font = `${snapStyle.bold ? '700' : '500'} ${fontPx}px "Hind Siliguri", sans-serif`; };
+          setFont();
+          // Wrap to at most 2 lines; shrink until the widest line fits, so
+          // long Bangla lines are never clipped at the canvas edges.
+          let lines = wrapCaptionWords(words, (txt) => g.measureText(txt).width, W * 0.88);
+          const widest = () => Math.max(...lines.map((l) => g.measureText(l.join(' ')).width), 1);
+          while (widest() > W * 0.88 && fontPx > 14) {
+            fontPx = Math.max(14, Math.floor(fontPx * 0.92));
+            setFont();
+            lines = wrapCaptionWords(words, (txt) => g.measureText(txt).width, W * 0.88);
+          }
+          const lineH = fontPx * 1.35;
+          const boxW = Math.min(W * 0.94, widest() + fontPx);
+          const boxH = lineH * lines.length + fontPx * 0.5;
+          const yBottom = H * 0.93;
+          g.fillStyle = snapStyle.bg;
+          g.beginPath();
+          if (typeof g.roundRect === 'function') g.roundRect((W - boxW) / 2, yBottom - boxH, boxW, boxH, fontPx * 0.35);
+          else g.rect((W - boxW) / 2, yBottom - boxH, boxW, boxH);
+          g.fill();
+          g.textBaseline = 'middle'; g.textAlign = 'left';
           const space = g.measureText(' ').width;
-          const totalW = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
-          let x = (W - totalW) / 2;
-          g.textAlign = 'left';
-          words.forEach((wd, i) => {
-            g.fillStyle = i === active ? style.highlight : style.color;
-            g.fillText(wd, x, y);
-            x += widths[i] + space;
+          let wordIdx = 0;
+          lines.forEach((lineWords, li) => {
+            const widths = lineWords.map((wd) => g.measureText(wd).width);
+            const totalW = widths.reduce((a, b) => a + b, 0) + space * (lineWords.length - 1);
+            let x = (W - totalW) / 2;
+            const y = yBottom - boxH + fontPx * 0.25 + lineH * (li + 0.5);
+            lineWords.forEach((wd, i) => {
+              g.fillStyle = wordIdx === active ? snapStyle.highlight : snapStyle.color;
+              g.fillText(wd, x, y);
+              x += widths[i] + space;
+              wordIdx++;
+            });
           });
         }
         requestAnimationFrame(draw);
       };
       draw();
       await done;
-      download('eduvelto-caption-video.webm', new Blob(chunks, { type: 'video/webm' }));
+      if (exportCancelRef.current || !video.ended) {
+        // Cancelled or paused mid-render: never download a truncated file
+        // as if it were the finished export.
+        setNotice(t({ bn: 'ভিডিও export বাতিল হয়েছে — কোনো ফাইল ডাউনলোড হয়নি।', en: 'Video export was cancelled — no file was downloaded.' }));
+      } else {
+        const ext = recorder.mimeType.includes('mp4') ? 'mp4' : 'webm';
+        download(`eduvelto-caption-video.${ext}`, new Blob(chunks, { type: recorder.mimeType || 'video/webm' }));
+        setExportPct(100);
+        setNotice(hasAudio
+          ? t({ bn: 'ক্যাপশনসহ ভিডিও ডাউনলোড হয়েছে।', en: 'Captioned video downloaded.' })
+          : t({ bn: 'ভিডিও ডাউনলোড হয়েছে, তবে এই ব্রাউজারে অডিও ট্র্যাক যোগ করা যায়নি — ফাইলটি নিঃশব্দ হতে পারে।', en: 'Video downloaded, but this browser could not attach the audio track — the file may be silent.' }));
+      }
     } catch {
       setError(t({ bn: 'ভিডিও export হয়নি। SRT/VTT/ASS export ব্যবহার করুন।', en: 'Video export failed. Use SRT/VTT/ASS export.' }));
-    } finally { setExporting(false); }
+    } finally {
+      setExporting(false);
+      setSkipSilence(wasSkip);
+    }
   };
 
   const updateCue = (id: number, patch: Partial<CaptionCue>) =>
     setCues((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
+
+  const issues = validateCues(cues, duration);
+  const droppedCount = issues.filter((i) => i.kind === 'invalid-range' || i.kind === 'empty').length;
+  const issueLabel = (kind: CueIssue['kind']) => t({
+    bn: { 'invalid-range': 'সময় ভুল (শেষ শুরুর আগে)', empty: 'লেখা খালি', overlap: 'পরের লাইনের সঙ্গে সময় মিলে গেছে', 'too-short': 'খুব অল্প সময় দেখাবে', 'too-fast': 'পড়ার জন্য খুব দ্রুত', 'beyond-duration': 'ভিডিওর দৈর্ঘ্যের বাইরে' }[kind],
+    en: { 'invalid-range': 'end is not after start', empty: 'text is empty', overlap: 'overlaps the next line', 'too-short': 'shown too briefly', 'too-fast': 'too fast to read', 'beyond-duration': 'beyond the video duration' }[kind],
+  });
+  const downloadCaptions = (name: string, content: string) => {
+    if (droppedCount) {
+      setNotice(t({
+        bn: `${droppedCount}টি ভুল/খালি লাইন export-এ যাবে না — বাকিগুলো ডাউনলোড হচ্ছে।`,
+        en: `${droppedCount} invalid/empty line(s) will not be exported — downloading the rest.`,
+      }));
+    }
+    download(name, content);
+  };
+  const addCue = () => setCues((prev) => {
+    const start = prev.length ? Math.max(...prev.map((c) => c.end)) : 0;
+    const id = prev.reduce((m, c) => Math.max(m, c.id), 0) + 1;
+    return [...prev, { id, start: Math.round(start * 10) / 10, end: Math.round((start + 2) * 10) / 10, text: '' }];
+  });
+  const seekTo = (sec: number) => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = Math.max(0, sec);
+    void video.play().catch(() => undefined);
+  };
 
   return (
     <section className="ev-card" style={cardStyle}>
@@ -293,7 +455,7 @@ export function CaptionMakerTool() {
           <div style={{
             position: 'absolute', left: '6%', right: '6%', bottom: '9%', textAlign: 'center',
             background: style.bg, color: style.color, borderRadius: 10, padding: '8px 10px',
-            fontWeight: style.bold ? 700 : 500, fontSize: 'clamp(16px, 4.6vw, 24px)', lineHeight: 1.35,
+            fontWeight: style.bold ? 700 : 500, fontSize: 'clamp(16px, 4.6vw, 24px)', lineHeight: 1.35, pointerEvents: 'none',
           }}>
             {cue.text.split(/\s+/).map((word, i) => (
               <span key={i} style={{ color: i === activeWordIndex(cue, time) ? style.highlight : style.color }}>{word} </span>
@@ -312,7 +474,7 @@ export function CaptionMakerTool() {
           </select>
         </div>
         {listening ? (
-          <button type="button" style={primaryButtonStyle} onClick={() => { recognitionRef.current?.stop(); setListening(false); }}>
+          <button type="button" style={primaryButtonStyle} onClick={stopListening}>
             {t({ bn: 'থামান', en: 'Stop listening' })}
           </button>
         ) : (
@@ -320,10 +482,17 @@ export function CaptionMakerTool() {
             {t({ bn: 'কথা শুনে ক্যাপশন বানান', en: 'Listen and caption' })}
           </button>
         )}
-        <button type="button" style={buttonStyle} onClick={analyzeSilence}>
-          {t({ bn: 'নীরব অংশ খুঁজুন (Auto Cut)', en: 'Find silences (Auto Cut)' })}
+        <button type="button" style={buttonStyle} onClick={analyzeSilence} disabled={analyzing}>
+          {analyzing
+            ? t({ bn: 'অডিও মাপা হচ্ছে…', en: 'Analyzing audio…' })
+            : t({ bn: 'নীরব অংশ খুঁজুন (Auto Cut)', en: 'Find silences (Auto Cut)' })}
         </button>
       </div>
+      {listening ? (
+        <p role="status" aria-live="polite" style={{ ...noteStyle, fontWeight: 600 }}>
+          {interim || t({ bn: 'শুনছি… কথা বলুন বা ভিডিও চালান।', en: 'Listening… speak or play the video.' })}
+        </p>
+      ) : null}
       <p style={noteStyle}>
         {t({
           bn: 'ভিডিও চালিয়ে তার কথা মাইকের কাছে শোনালে, অথবা নিজে কথা বললে, ক্যাপশন সময়সহ যোগ হবে। ভুল থাকতে পারে — নিচে ঠিক করে নিন।',
@@ -341,13 +510,22 @@ export function CaptionMakerTool() {
         </button>
       </ButtonRow>
 
+      {silenceChecked && !silences.length ? (
+        <p style={noteStyle}>{t({ bn: 'কোনো লম্বা নীরব অংশ পাওয়া যায়নি।', en: 'No long silent parts were found.' })}</p>
+      ) : null}
       {silences.length ? (
         <div style={{ marginTop: 14 }}>
           <p style={{ fontWeight: 700 }}>
             {t({ bn: `নীরব অংশ: ${silences.length}টি, কাটলে প্রায় ${silenceSavings(silences)} সেকেন্ড বাঁচবে`, en: `Silences: ${silences.length}, cutting saves about ${silenceSavings(silences)}s` })}
           </p>
           <ul style={{ margin: '6px 0', paddingLeft: 18 }}>
-            {silences.slice(0, 20).map((s, i) => <li key={i}>{s.start.toFixed(1)}s – {s.end.toFixed(1)}s</li>)}
+            {silences.slice(0, 20).map((s, i) => (
+              <li key={i}>
+                <button type="button" style={{ ...buttonStyle, minHeight: 36, padding: '4px 10px' }} onClick={() => seekTo(s.start)}>
+                  {s.start.toFixed(1)}s – {s.end.toFixed(1)}s
+                </button>
+              </li>
+            ))}
           </ul>
           <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
             <input type="checkbox" checked={skipSilence} onChange={(e) => setSkipSilence(e.target.checked)} />
@@ -359,14 +537,28 @@ export function CaptionMakerTool() {
       {cues.length ? (
         <div style={{ marginTop: 16 }}>
           <p style={{ fontWeight: 700 }}>{t({ bn: `ক্যাপশন লাইন: ${cues.length}টি — লেখা ও সময় ঠিক করুন`, en: `Caption lines: ${cues.length} — edit text and timing` })}</p>
+          {issues.length ? (
+            <div role="status" style={{ marginTop: 8, padding: '10px 12px', borderRadius: 8, background: '#fffbeb', color: '#92400e' }}>
+              <strong>{t({ bn: `যাচাইয়ে ${issues.length}টি সমস্যা:`, en: `${issues.length} quality issue(s):` })}</strong>
+              <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+                {issues.slice(0, 8).map((issue, i) => (
+                  <li key={i}>{t({ bn: 'লাইন', en: 'Line' })} {cues.findIndex((c) => c.id === issue.cueId) + 1}: {issueLabel(issue.kind)}</li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p style={noteStyle}>{t({ bn: 'সময় ও পড়ার গতি যাচাইয়ে ঠিক আছে। লেখা নিজে মিলিয়ে নিন।', en: 'Timing and reading-speed checks pass. Still proofread the text yourself.' })}</p>
+          )}
           {cues.map((c) => (
             <div key={c.id} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8, alignItems: 'center' }}>
+              <button type="button" style={{ ...buttonStyle, minHeight: 44 }} onClick={() => seekTo(c.start)}
+                aria-label={t({ bn: 'এই লাইন থেকে চালান', en: 'Play from this line' })}>▶</button>
               <input aria-label={t({ bn: 'শুরু (সেকেন্ড)', en: 'Start (seconds)' })} type="number" step="0.1" min="0"
-                style={smallInput} value={c.start}
-                onChange={(e) => updateCue(c.id, { start: Number(e.target.value) || 0 })} />
+                style={smallInput} key={`s-${c.id}-${c.start}`} defaultValue={c.start}
+                onBlur={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) updateCue(c.id, { start: Math.max(0, v) }); }} />
               <input aria-label={t({ bn: 'শেষ (সেকেন্ড)', en: 'End (seconds)' })} type="number" step="0.1" min="0"
-                style={smallInput} value={c.end}
-                onChange={(e) => updateCue(c.id, { end: Number(e.target.value) || 0 })} />
+                style={smallInput} key={`e-${c.id}-${c.end}`} defaultValue={c.end}
+                onBlur={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) updateCue(c.id, { end: Math.max(0, v) }); }} />
               <input aria-label={t({ bn: 'ক্যাপশন লেখা', en: 'Caption text' })} type="text"
                 style={{ ...selectStyle, flex: '1 1 220px' }} value={c.text}
                 onChange={(e) => updateCue(c.id, { text: e.target.value })} />
@@ -377,12 +569,19 @@ export function CaptionMakerTool() {
             </div>
           ))}
           <ButtonRow>
-            <button type="button" style={primaryButtonStyle} onClick={() => download('eduvelto-captions.srt', toSrt(cues))}>SRT</button>
-            <button type="button" style={buttonStyle} onClick={() => download('eduvelto-captions.vtt', toVtt(cues))}>VTT</button>
-            <button type="button" style={buttonStyle} onClick={() => download('eduvelto-captions.ass', toAss(cues, style, aspect.w >= aspect.h ? 1920 : 1080, aspect.w >= aspect.h ? 1080 : 1920))}>ASS</button>
-            <button type="button" style={buttonStyle} disabled={exporting} onClick={exportBurnIn}>
-              {exporting ? t({ bn: 'ভিডিও তৈরি হচ্ছে…', en: 'Rendering video…' }) : t({ bn: 'ক্যাপশনসহ ভিডিও (WebM)', en: 'Captioned video (WebM)' })}
-            </button>
+            <button type="button" style={buttonStyle} onClick={addCue}>{t({ bn: 'লাইন যোগ করুন', en: 'Add line' })}</button>
+            <button type="button" style={primaryButtonStyle} onClick={() => downloadCaptions('eduvelto-captions.srt', toSrt(cues))}>SRT</button>
+            <button type="button" style={buttonStyle} onClick={() => downloadCaptions('eduvelto-captions.vtt', toVtt(cues))}>VTT</button>
+            <button type="button" style={buttonStyle} onClick={() => downloadCaptions('eduvelto-captions.ass', toAss(cues, style, aspect.w >= aspect.h ? 1920 : 1080, aspect.w >= aspect.h ? 1080 : 1920))}>ASS</button>
+            {exporting ? (
+              <button type="button" style={buttonStyle} onClick={() => { exportCancelRef.current = true; videoRef.current?.pause(); }}>
+                {t({ bn: `ভিডিও তৈরি হচ্ছে ${exportPct}% — বাতিল করুন`, en: `Rendering video ${exportPct}% — cancel` })}
+              </button>
+            ) : (
+              <button type="button" style={buttonStyle} onClick={exportBurnIn}>
+                {t({ bn: 'ক্যাপশনসহ ভিডিও (WebM)', en: 'Captioned video (WebM)' })}
+              </button>
+            )}
           </ButtonRow>
           <p style={noteStyle}>
             {t({
@@ -393,6 +592,7 @@ export function CaptionMakerTool() {
         </div>
       ) : null}
 
+      {notice ? <div role="status" style={{ marginTop: 12, padding: '10px 12px', borderRadius: 8, background: '#ecfdf5', color: '#065f46' }}>{notice}</div> : null}
       {error ? <div role="alert" style={{ marginTop: 12, padding: '10px 12px', borderRadius: 8, background: '#fef2f2', color: '#991b1b' }}>{error}</div> : null}
     </section>
   );
