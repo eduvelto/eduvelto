@@ -2012,7 +2012,10 @@ export function interpretTest(input: InterpretInput): InterpretResult {
   }
 
   const value = input.value;
-  if (value === undefined || !Number.isFinite(value)) {
+  // No test in the catalogue has a negative range, so a negative
+  // value is a typing error — it must not fall into the lowest
+  // band and read as "very low — urgent".
+  if (value === undefined || !Number.isFinite(value) || value < 0) {
     return {
       found: true,
       test,

@@ -5,6 +5,13 @@
 // bazar prices change daily, so every price field starts empty and
 // the user fills in the rate from their own bazar.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   // Lakh grouping (en-IN); tiny non-zero values keep 6 decimals so
@@ -75,8 +82,8 @@ export const bazarBudgetCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const subtotals: { item: BazarItem; qty: number; price: number; sub: number }[] = [];
     for (const item of ITEMS) {
-      const qty = Number(inputs[item.qtyKey]);
-      const price = Number(inputs[item.priceKey]);
+      const qty = num(inputs[item.qtyKey]);
+      const price = num(inputs[item.priceKey]);
       if (!Number.isFinite(qty) || !Number.isFinite(price)) {
         return {
           ok: false,

@@ -356,10 +356,12 @@ export async function fileToDataUrl(file: Blob): Promise<string> {
 
 /** Parse a data URL back into a Blob. Pure. */
 export function dataUrlToBlob(dataUrl: string): Blob {
-  const match = /^data:([^;,]+)?(;base64)?,([\s\S]*)$/.exec(dataUrl.trim());
+  // Allow RFC 2397 parameters (e.g. data:image/svg+xml;charset=utf-8,...)
+  // before the optional ;base64 marker — the old regex rejected them.
+  const match = /^data:([^;,]+)?((?:;[^;,]*)*),([\s\S]*)$/.exec(dataUrl.trim());
   if (!match) throw new Error('Not a valid data URL — it must start with "data:"');
   const mime = match[1] || 'application/octet-stream';
-  const isBase64 = Boolean(match[2]);
+  const isBase64 = /(?:^|;)base64$/i.test(match[2]);
   const data = match[3];
   if (isBase64) {
     if (!/^[A-Za-z0-9+/=\s]*$/.test(data)) throw new Error('Not valid Base64 data');

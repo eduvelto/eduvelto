@@ -6,6 +6,7 @@
 // start from a photo taken against a plain white background.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
 import {
@@ -338,11 +339,11 @@ export function PassportVisaPhotoTool() {
         <div style={gridStyle}>
           <div>
             <label style={labelStyle} htmlFor="pv-custom-w">{t({ bn: 'প্রস্থ (মিমি)', en: 'Width (mm)' })}</label>
-            <input id="pv-custom-w" style={inputStyle} type="number" min="1" max="200" step="any" value={customW} onChange={(e) => { invalidateResult(); setCustomW(e.target.value); }} />
+            <input id="pv-custom-w" style={inputStyle} type="text" inputMode="decimal" value={customW} onChange={(e) => { invalidateResult(); setCustomW(normalizeBanglaDigits(e.target.value)); }} />
           </div>
           <div>
             <label style={labelStyle} htmlFor="pv-custom-h">{t({ bn: 'উচ্চতা (মিমি)', en: 'Height (mm)' })}</label>
-            <input id="pv-custom-h" style={inputStyle} type="number" min="1" max="200" step="any" value={customH} onChange={(e) => { invalidateResult(); setCustomH(e.target.value); }} />
+            <input id="pv-custom-h" style={inputStyle} type="text" inputMode="decimal" value={customH} onChange={(e) => { invalidateResult(); setCustomH(normalizeBanglaDigits(e.target.value)); }} />
           </div>
         </div>
       )}

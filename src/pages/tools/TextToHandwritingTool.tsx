@@ -11,6 +11,7 @@ import { ToolSection } from './eduToolUi';
 import { errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
 import { canvasToBlob, formatBytes } from '../../lib/tools/imageCanvas';
 import { charsPerLineForWidth, computeHandwritingLayout } from '../../lib/tools/textToHandwriting';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const CANVAS_WIDTH = 1000;
 
@@ -50,7 +51,7 @@ export function TextToHandwritingTool() {
       setError('empty');
       return;
     }
-    const size = Number(fontSize);
+    const size = parseLocalizedNumber(fontSize) ?? NaN;
     const lh = Number(lineHeight);
     if (!Number.isFinite(size) || size < 16 || size > 80 || !Number.isFinite(lh) || lh <= 0) {
       setError('bad-size');
@@ -131,7 +132,7 @@ export function TextToHandwritingTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="hw-size">{t({ bn: 'অক্ষরের আকার (পিক্সেল)', en: 'Font size (pixels)' })}</label>
-          <input id="hw-size" style={inputStyle} type="number" min="16" max="80" value={fontSize} onChange={(e) => setFontSize(e.target.value)} />
+          <input id="hw-size" style={inputStyle} type="text" inputMode="numeric" value={fontSize} onChange={(e) => setFontSize(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="hw-lineheight">{t({ bn: 'লাইনের ফাঁক', en: 'Line height' })}</label>

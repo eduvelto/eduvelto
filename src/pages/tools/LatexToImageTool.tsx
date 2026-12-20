@@ -3,6 +3,7 @@
 // html2canvas are loaded ONLY by dynamic import() inside the render
 // handler — never statically. Everything runs in the browser.
 import { useRef, useState } from 'react';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -99,7 +100,7 @@ export function LatexToImageTool() {
       <div style={{ ...gridStyle, marginTop: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="latex-size">{t({ bn: 'অক্ষরের আকার (পিক্সেল)', en: 'Font size (pixels)' })}</label>
-          <input id="latex-size" style={inputStyle} type="number" min="12" max="96" value={fontSize} onChange={(e) => setFontSize(e.target.value)} />
+          <input id="latex-size" style={inputStyle} type="text" inputMode="numeric" value={fontSize} onChange={(e) => setFontSize(normalizeBanglaDigits(e.target.value))} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="latex-bg">{t({ bn: 'পেছন', en: 'Background' })}</label>

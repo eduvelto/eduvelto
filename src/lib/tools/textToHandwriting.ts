@@ -50,8 +50,9 @@ export function wrapText(text: string, maxCharsPerLine: number): string[] {
     }
     if (current) out.push(current);
   }
-  // Drop a single trailing empty line from a trailing newline.
-  if (out.length > 1 && out[out.length - 1] === '' && !String(text).endsWith('\n\n')) {
+  // Drop the phantom line after one trailing newline: "a\n" is one
+  // line and "a\n\n" is "a" plus one real blank line, not two.
+  if (out.length > 1 && out[out.length - 1] === '' && String(text).endsWith('\n')) {
     out.pop();
   }
   return out;

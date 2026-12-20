@@ -111,7 +111,7 @@ export async function grayscalePdf(
         0,
       );
       jpegBytes.push(await canvasToJpegBytes(page.canvas, preset.quality));
-      pageSizes.push({ width: page.width / preset.scale, height: page.height / preset.scale });
+      pageSizes.push({ width: page.pointWidth, height: page.pointHeight });
     },
   );
 

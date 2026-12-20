@@ -141,7 +141,11 @@ export function PomodoroTool() {
             {t({ bn: 'রিসেট', en: 'Reset' })}
           </button>
           <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }}
-            onClick={() => goToPhase(nextPomodoroPhase(phase, completed), completed)}>
+              // Skipping a focus session does not complete it (see note
+              // below), so it always leads to a short break — passing
+              // `completed` gave a second long break when skipping the
+              // focus session right after a long break (completed=4).
+              onClick={() => goToPhase(phase === 'focus' ? 'shortBreak' : 'focus', completed)}>
             {t({ bn: 'পরের ধাপে যান', en: 'Skip to next phase' })}
           </button>
           <CopyBtn text={copyText} labelBn="সারাংশ কপি করুন" labelEn="Copy summary" />

@@ -12,6 +12,8 @@
 // addresses or anything without a fixed pattern, so the result must
 // still be read through before sharing.
 
+import { normalizeBanglaDigits } from './banglaDigits';
+
 export type RedactKind = 'email' | 'phone' | 'card' | 'ip' | 'url';
 export type RedactStyle = 'label' | 'redacted' | 'block';
 
@@ -109,37 +111,59 @@ export function redactText(text: string, options: RedactOptions = {}): RedactRes
   const style = options.style ?? 'label';
   const counts: Record<RedactKind, number> = { email: 0, phone: 0, card: 0, ip: 0, url: 0 };
 
-  const out = text.replace(COMBINED_RE, (match, _p1, _p2, _p3, _p4, _p5, _offset, _full, groups) => {
-    const g = groups as Record<string, string | undefined>;
+  // Match on a Bangla-digit-normalised copy (০১৭১২-৩৪৫৬৭৮ is a phone
+  // number too) but build the output from the ORIGINAL text, so
+  // untouched Bangla digits elsewhere stay Bangla. Normalisation is
+  // one code unit per digit, so match offsets line up exactly.
+  const normalized = normalizeBanglaDigits(text);
+  let out = '';
+  let last = 0;
+  COMBINED_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = COMBINED_RE.exec(normalized)) !== null) {
+    const match = m[0];
+    const g = m.groups as Record<string, string | undefined>;
     let kind: RedactKind | null = null;
     if (g.email !== undefined) kind = 'email';
     else if (g.url !== undefined) kind = 'url';
     else if (g.ip !== undefined) kind = 'ip';
     else if (g.card !== undefined) kind = 'card';
     else if (g.phone !== undefined) kind = 'phone';
-    if (kind === null || !enabled[kind]) return match;
 
-    if (kind === 'card') {
-      if (!isCardCandidate(match)) return match;
-      // A trailing separator belongs to the text, not the number.
-      const trimmed = match.replace(/[ -]+$/, '');
-      counts.card += 1;
-      return replacement('card', trimmed, style) + match.slice(trimmed.length);
+    let rendered: string | null = null;
+    if (kind !== null && enabled[kind]) {
+      if (kind === 'card') {
+        const trimmed = match.replace(/[ -]+$/, '');
+        // A digit directly before or after means this is part of a
+        // longer number (e.g. 20 digits), not a 13-19 digit card —
+        // never half-hide it and leave the rest visible.
+        const before = normalized[m.index - 1] ?? '';
+        const after = normalized[m.index + trimmed.length] ?? '';
+        if (isCardCandidate(match) && !/\d/.test(before) && !/\d/.test(after)) {
+          counts.card += 1;
+          // A trailing separator belongs to the text, not the number.
+          rendered = replacement('card', trimmed, style) + match.slice(trimmed.length);
+        }
+      } else if (kind === 'phone') {
+        if (isPhoneCandidate(match)) {
+          counts.phone += 1;
+          rendered = replacement('phone', match, style);
+        }
+      } else if (kind === 'url') {
+        // Trailing punctuation is sentence punctuation, not the link.
+        const trimmed = match.replace(/[.,;:!?]+$/, '');
+        counts.url += 1;
+        rendered = replacement('url', trimmed, style) + match.slice(trimmed.length);
+      } else {
+        counts[kind] += 1;
+        rendered = replacement(kind, match, style);
+      }
     }
-    if (kind === 'phone') {
-      if (!isPhoneCandidate(match)) return match;
-      counts.phone += 1;
-      return replacement('phone', match, style);
-    }
-    if (kind === 'url') {
-      // Trailing punctuation is sentence punctuation, not the link.
-      const trimmed = match.replace(/[.,;:!?]+$/, '');
-      counts.url += 1;
-      return replacement('url', trimmed, style) + match.slice(trimmed.length);
-    }
-    counts[kind] += 1;
-    return replacement(kind, match, style);
-  });
+    out += text.slice(last, m.index) + (rendered ?? text.slice(m.index, m.index + match.length));
+    last = m.index + match.length;
+    if (match.length === 0) COMBINED_RE.lastIndex += 1;
+  }
+  out += text.slice(last);
 
   return { text: out, counts, total: counts.email + counts.phone + counts.card + counts.ip + counts.url };
 }

@@ -374,8 +374,11 @@ export interface YoutubeMoneyResult {
 
 export function calculateYoutubeMoney(views: number, rpm: number): YoutubeMoneyResult | null {
   if (!isValid(views) || !isValid(rpm)) return null;
-  if (views < 0 || rpm < 0) return null;
-  return { estimatedEarnings: round2((views / 1000) * rpm) };
+  // Views are whole numbers; huge inputs overflowed to Infinity.
+  if (!Number.isInteger(views) || views < 0 || rpm < 0) return null;
+  const estimatedEarnings = round2((views / 1000) * rpm);
+  if (!Number.isFinite(estimatedEarnings)) return null;
+  return { estimatedEarnings };
 }
 
 // -------------------------------------------------- AdSense revenue (#167)

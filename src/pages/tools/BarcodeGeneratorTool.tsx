@@ -7,6 +7,7 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { validateBarcodeValue, ean13CheckDigit, upcCheckDigit, normalizeBarcodeValue, renderBarcode, type BarcodeFormat } from '../../lib/tools/qrBarcode';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 
 const errorStyle: CSSProperties = {
@@ -40,7 +41,7 @@ export function BarcodeGeneratorTool() {
   const { t, lang } = useLanguage();
   const [format, setFormat] = useState<BarcodeFormat>('CODE128');
   const [value, setValue] = useState('HELLO123');
-  const [height, setHeight] = useState(100);
+  const [height, setHeight] = useState('100');
   const [showValue, setShowValue] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [checkHint, setCheckHint] = useState<string | null>(null);
@@ -78,7 +79,7 @@ export function BarcodeGeneratorTool() {
     try {
       validateBarcodeValue(format, value);
       setError(null);
-      const clampedHeight = Math.min(200, Math.max(40, height || 100));
+      const clampedHeight = Math.min(200, Math.max(40, parseLocalizedNumber(height) ?? 100));
       void renderBarcode(svg, value, format, { height: clampedHeight, displayValue: showValue }).catch((e: unknown) => {
         if (renderSeq.current === seq) setError(localizeError(e));
       });
@@ -147,7 +148,7 @@ export function BarcodeGeneratorTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="bc-height">{t({ bn: 'উচ্চতা (পিক্সেল)', en: 'Height (pixels)' })}</label>
-          <input id="bc-height" style={inputStyle} type="number" min={40} max={200} value={height} onChange={(e) => setHeight(Math.min(200, Math.max(40, Number(e.target.value) || 100)))} />
+          <input id="bc-height" style={inputStyle} type="text" inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} />
         </div>
       </div>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>

@@ -97,6 +97,9 @@ export function createNoiseGenerator(type: NoiseType, rng: () => number): () => 
       return pink * 0.11;
     };
   }
+  if (type !== 'brown') {
+    throw new Error(`Noise type must be white, pink or brown, got ${type}`);
+  }
   // Brown noise: a leaky integrator over the random stream.
   let last = 0;
   return () => {

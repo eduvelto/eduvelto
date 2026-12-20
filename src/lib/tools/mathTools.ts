@@ -1126,7 +1126,7 @@ const BASE_DIGITS: Record<number, RegExp> = {
 };
 
 export function convertBase(value: string, fromBase: 2 | 8 | 10 | 16): BaseResult | null {
-  const v = value.trim();
+  const v = normalizeBanglaDigits(value.trim());
   if (v === '' || !BASE_DIGITS[fromBase].test(v)) return null;
   const dec = parseInt(v, fromBase);
   if (!Number.isSafeInteger(dec)) return null;

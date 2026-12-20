@@ -5,6 +5,7 @@
 // noise of any length up to 30 minutes as a WAV file, for sleep,
 // focus or testing. No file input — the noise is made in this tab.
 import { useState, type CSSProperties } from 'react';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
@@ -171,13 +172,13 @@ export function NoiseGeneratorTool() {
                 <input
                   id="noise-minutes"
                   style={inputStyle}
-                  type="number"
+                  type="text"
                   min="0"
                   max="30"
                   step="1"
                   inputMode="numeric"
                   value={minutes}
-                  onChange={(e) => setMinutes(e.target.value)}
+                  onChange={(e) => setMinutes(normalizeBanglaDigits(e.target.value))}
                 />
               </div>
               <div>
@@ -187,13 +188,13 @@ export function NoiseGeneratorTool() {
                 <input
                   id="noise-seconds"
                   style={inputStyle}
-                  type="number"
+                  type="text"
                   min="0"
                   max="59"
                   step="1"
                   inputMode="numeric"
                   value={seconds}
-                  onChange={(e) => setSeconds(e.target.value)}
+                  onChange={(e) => setSeconds(normalizeBanglaDigits(e.target.value))}
                 />
               </div>
             </div>

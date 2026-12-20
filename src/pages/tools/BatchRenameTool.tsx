@@ -19,6 +19,7 @@ import {
   type CaseChange, type RenameOrder,
 } from '../../lib/tools/batchRename';
 import { downloadBlob, formatFileSize } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
@@ -142,7 +143,7 @@ export function BatchRenameTool() {
   const preview = useMemo(() => {
     if (files.length === 0) return null;
     try {
-      const start = Number(startNumber);
+      const start = parseLocalizedNumber(startNumber);
       const renamed = renameFiles(
         files.map((f) => ({ name: f.name, lastModified: f.lastModified })),
         {
@@ -152,7 +153,7 @@ export function BatchRenameTool() {
           replace,
           useRegex,
           caseChange,
-          startNumber: Number.isInteger(start) ? start : 1,
+          startNumber: start !== null && Number.isInteger(start) ? start : 1,
         },
       );
       return { renamed, error: null as string | null };
@@ -278,8 +279,8 @@ export function BatchRenameTool() {
             <input
               id="rename-start"
               style={inputStyle}
-              type="number"
-              min={0}
+              type="text"
+              inputMode="numeric"
               value={startNumber}
               onChange={(e) => { setStartNumber(e.target.value); clearResults(); }}
             />

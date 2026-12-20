@@ -145,6 +145,35 @@ export async function inspectPdf(
     }
   }
 
+  // AES-256 files (e.g. made by pdf-password-protector) keep the
+  // page tree inside an encrypted object stream: the
+  // ignoreEncryption load succeeds but getPageCount() then throws
+  // a raw pdf-lib error. Return the encrypted report the UI
+  // already has rows for instead. pageCount 0 is the
+  // "unreadable without the password" sentinel — the UI must not
+  // display it as a real zero.
+  if (encrypted) {
+    try {
+      doc.getPageCount();
+    } catch {
+      return {
+        fileName: file.name,
+        fileSizeBytes: file.size,
+        version,
+        pageCount: 0,
+        pageSizes: [],
+        fonts: [],
+        imageCount: 0,
+        imagesCounted: false,
+        fontsCounted: false,
+        formFieldCount: 0,
+        encrypted: true,
+        metadata: {},
+        hasXmp: false,
+      };
+    }
+  }
+
   const pageCount = doc.getPageCount();
   const sizeGroups = new Map<string, PdfPageSizeGroup>();
   for (const page of doc.getPages()) {

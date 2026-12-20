@@ -21,6 +21,7 @@ import {
   type ThreadPost,
 } from '../../lib/tools/threadSplitter';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
@@ -112,7 +113,7 @@ export function ThreadSplitterTool() {
     }
     let customLimit: number | undefined;
     if (platform === 'custom') {
-      const n = Number(customLimitRaw);
+      const n = parseLocalizedNumber(customLimitRaw) ?? NaN;
       if (!Number.isInteger(n) || n < 10 || n > 5000) {
         setError(t({ bn: 'নিজের সীমা ১০ থেকে ৫,০০০ এর মধ্যে হতে হবে।', en: 'Custom length must be between 10 and 5,000.' }));
         return;
@@ -192,9 +193,8 @@ export function ThreadSplitterTool() {
                 <input
                   id="thread-splitter-custom-limit"
                   style={inputStyle}
-                  type="number"
-                  min={10}
-                  max={5000}
+                  type="text"
+                  inputMode="numeric"
                   value={customLimitRaw}
                   onChange={(e) => { setCustomLimitRaw(e.target.value); clearResults(); }}
                 />

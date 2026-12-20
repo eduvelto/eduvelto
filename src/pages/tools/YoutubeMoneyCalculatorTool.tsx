@@ -5,6 +5,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { calculateYoutubeMoney } from '../../lib/tools/financeHealthTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = {
   marginTop: 14,
@@ -21,9 +22,8 @@ const errorStyle: CSSProperties = {
 };
 
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits accepted (type="number" + bare Number() rejected them).
+  return parseLocalizedNumber(s);
 }
 
 const fmtMoney = (n: number): string => `$${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
@@ -44,11 +44,11 @@ export function YoutubeMoneyCalculatorTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="yt-views">{t({ bn: 'ভিউ সংখ্যা', en: 'Number of views' })}</label>
-          <input id="yt-views" style={shortInputStyle} type="number" min="0" inputMode="numeric" value={views} onChange={(e) => setViews(e.target.value)} placeholder="100000" />
+          <input id="yt-views" style={shortInputStyle} type="text" inputMode="numeric" value={views} onChange={(e) => setViews(e.target.value)} placeholder="100000" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="yt-rpm">{t({ bn: 'আরপিএম (প্রতি ১,০০০ ভিউতে আয়, ডলার) — আপনি নিজে দিন', en: 'RPM (earnings per 1,000 views, USD) — enter it yourself' })}</label>
-          <input id="yt-rpm" style={shortInputStyle} type="number" min="0" step="0.1" inputMode="decimal" value={rpm} onChange={(e) => setRpm(e.target.value)} placeholder="2" />
+          <input id="yt-rpm" style={shortInputStyle} type="text" inputMode="decimal" value={rpm} onChange={(e) => setRpm(e.target.value)} placeholder="2" />
         </div>
       </div>
       {result ? (

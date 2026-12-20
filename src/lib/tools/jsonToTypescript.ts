@@ -138,8 +138,18 @@ export function convertJsonToTypescript(text: string, opts: JsonToTypescriptOpti
     return { type: 'unknown' };
   };
 
+  const rootIsArray = Array.isArray(parsed);
   const rootType = (() => {
-    if (Array.isArray(parsed)) return infer(parsed, rootName).type;
+    if (Array.isArray(parsed)) {
+      // The root type must say "array": name the item shape
+      // RootItem and alias Root = RootItem[] below. Naming the
+      // item interface Root (and emitting no alias) made a root
+      // array look like a plain object type. Reserve rootName so
+      // a nested "root" field cannot claim it and clash with the
+      // alias.
+      usedNames.add(rootName);
+      return infer(parsed, `${rootName}Item`).type;
+    }
     if (parsed !== null && typeof parsed === 'object') {
       const iface = newInterface(rootName);
       mergeInto(iface, parsed as Record<string, unknown>);
@@ -161,7 +171,7 @@ export function convertJsonToTypescript(text: string, opts: JsonToTypescriptOpti
     lines.push('}');
     lines.push('');
   }
-  if (interfaces.length === 0 || !interfaces.some((i) => i.name === rootType.replace(/\[\]$/, ''))) {
+  if (rootIsArray || interfaces.length === 0 || !interfaces.some((i) => i.name === rootType.replace(/\[\]$/, ''))) {
     lines.push(`${addExport ? 'export ' : ''}type ${rootName} = ${rootType};`);
     lines.push('');
   }

@@ -4,6 +4,7 @@
 // rings while this page stays open (and the device stays awake) — closing
 // the tab or letting the device sleep silences it. 100% in-browser.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle, buttonStyle, primaryButtonStyle } from './toolUi';
 import { alarmDelayMs, formatCountdown } from '../../lib/tools/converterTools';
@@ -110,11 +111,11 @@ export function OnlineAlarmClockTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="alarm-hour">{t({ bn: 'ঘণ্টা (০–২৩)', en: 'Hour (0–23)' })}</label>
-          <input id="alarm-hour" style={shortInputStyle} type="number" min="0" max="23" inputMode="numeric" value={hour} onChange={(e) => setHour(e.target.value)} placeholder="7" disabled={armed} />
+          <input id="alarm-hour" style={shortInputStyle} type="text" inputMode="numeric" value={hour} onChange={(e) => setHour(normalizeBanglaDigits(e.target.value))} placeholder="7" disabled={armed} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="alarm-minute">{t({ bn: 'মিনিট (০–৫৯)', en: 'Minute (0–59)' })}</label>
-          <input id="alarm-minute" style={shortInputStyle} type="number" min="0" max="59" inputMode="numeric" value={minute} onChange={(e) => setMinute(e.target.value)} placeholder="30" disabled={armed} />
+          <input id="alarm-minute" style={shortInputStyle} type="text" inputMode="numeric" value={minute} onChange={(e) => setMinute(normalizeBanglaDigits(e.target.value))} placeholder="30" disabled={armed} />
         </div>
       </div>
       <ButtonRow>

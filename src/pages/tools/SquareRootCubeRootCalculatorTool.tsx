@@ -5,14 +5,14 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, shortInputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { sqrtCbrt } from '../../lib/tools/mathTools';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const resultStyle: CSSProperties = { marginTop: 14, padding: '18px 16px', borderRadius: 12, background: 'var(--teal-soft)', boxShadow: 'var(--shadow-sm)' };
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
 
 function parseNum(s: string): number | null {
-  if (s.trim() === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
+  // Bangla digits (৬৪) accepted; blank/junk stays null.
+  return parseLocalizedNumber(s);
 }
 
 export function SquareRootCubeRootCalculatorTool() {
@@ -28,7 +28,7 @@ export function SquareRootCubeRootCalculatorTool() {
       <ToolHero titleBn="বর্গমূল ও ঘনমূল ক্যালকুলেটর" titleEn="Square Root & Cube Root Calculator" descBn="যেকোনো সংখ্যার বর্গমূল ও ঘনমূল বের করুন।" descEn="Find the square root and cube root of any number." />
       <div>
         <label style={labelStyle} htmlFor="root-x">{t({ bn: 'সংখ্যা', en: 'Number' })}</label>
-        <input id="root-x" style={shortInputStyle} type="number" step="any" inputMode="decimal" value={x} onChange={(e) => setX(e.target.value)} placeholder="64" />
+        <input id="root-x" style={shortInputStyle} type="text" inputMode="decimal" value={x} onChange={(e) => setX(e.target.value)} placeholder="64" />
       </div>
       {result ? (
         <>

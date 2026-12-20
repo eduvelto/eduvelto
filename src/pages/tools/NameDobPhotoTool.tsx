@@ -5,6 +5,7 @@
 // No AI involved.
 
 import { useRef, useState } from 'react';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
@@ -149,7 +150,7 @@ export function NameDobPhotoTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-size">{t({ bn: 'অক্ষরের আকার (পিক্সেল)', en: 'Font size (pixels)' })}</label>
-          <input id="name-dob-size" style={inputStyle} type="number" min="12" max="200" step="1" inputMode="numeric" value={fontSize} onChange={(e) => { setFontSize(e.target.value); invalidate(); }} />
+          <input id="name-dob-size" style={inputStyle} type="text" inputMode="numeric" value={fontSize} onChange={(e) => { setFontSize(normalizeBanglaDigits(e.target.value)); invalidate(); }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="name-dob-colour">{t({ bn: 'লেখার রং', en: 'Text colour' })}</label>

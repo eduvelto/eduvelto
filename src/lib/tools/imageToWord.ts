@@ -39,7 +39,9 @@ export function fitImageToPage(
     throw new Error(`Page area must be positive numbers, got ${maxWidthPx}x${maxHeightPx}`);
   }
   const scale = Math.min(1, maxWidthPx / width, maxHeightPx / height);
-  return { width: Math.round(width * scale), height: Math.round(height * scale) };
+  // Extreme aspect ratios (1x10000) round the short side to 0, which
+  // ImageRun cannot draw — keep at least 1px on each side.
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
 
 export type DocxImageType = 'jpg' | 'png' | 'gif' | 'bmp';

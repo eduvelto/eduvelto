@@ -7,6 +7,7 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import {ToolHero, Tiles, ButtonRow, ExampleButton, ClearButton, inputStyle, labelStyle, cardStyle, noteStyle } from './toolUi';
 import { parseCsv, detectDelimiter } from '../../lib/tools/docConverters';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { normalizeBanglaDigits } from '../../lib/tools/banglaDigits';
 
 
 const errorStyle: CSSProperties = {
@@ -21,6 +22,14 @@ const errorStyle: CSSProperties = {
 // v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
 // pdfSample (native path: cache + share sheet) — no local copy.
 const SAMPLE_CSV = 'নাম,রোল,নম্বর\nরহিম,1,85\nকরিম,2,90\nসালমা,3,78';
+
+// Numbers stay numbers in the sheet (the tool's promise): a plain
+// numeric cell (Latin or Bangla digits) becomes a numeric Excel cell.
+// Leading-zero values (phone numbers) and dates stay text.
+function toExcelCell(value: string): string | number {
+  const normalized = normalizeBanglaDigits(value.trim());
+  return /^-?(0|[1-9]\d*)(\.\d+)?$/.test(normalized) ? Number(normalized) : value;
+}
 
 export function CsvToExcelTool() {
   const { t, lang } = useLanguage();
@@ -65,12 +74,16 @@ export function CsvToExcelTool() {
       setError(t({ bn: 'শিটের নামে [ ] : * ? / \ চিহ্ন দেওয়া যায় না।', en: 'Sheet names cannot contain [ ] : * ? / \.' }));
       return;
     }
-    if (rows.length === 0) { setError(t({ bn: 'প্রথমে CSV লিখুন বা ফাইল বাছুন।', en: 'First type CSV or choose a file.' })); return; }
+    if (safeName.length > 31) {
+      setError(t({ bn: 'শিটের নাম সর্বোচ্চ ৩১ অক্ষর হতে পারে।', en: 'Sheet names can be at most 31 characters.' }));
+      return;
+    }
+    if (rows.length === 0 || rows.every((row) => row.every((cell) => cell.trim() === ''))) { setError(t({ bn: 'প্রথমে CSV লিখুন বা ফাইল বাছুন।', en: 'First type CSV or choose a file.' })); return; }
     setBusy(true);
     try {
       const XLSX = await import('xlsx');
       const data = hasHeader ? rows : [rows[0].map((_, i) => `Column ${i + 1}`), ...rows];
-      const body = data;
+      const body = data.map((row) => row.map(toExcelCell));
       const ws = XLSX.utils.aoa_to_sheet(body);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, safeName);

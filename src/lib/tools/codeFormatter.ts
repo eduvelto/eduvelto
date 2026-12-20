@@ -240,9 +240,14 @@ export function beautifyCode(code: string, lang: CodeLanguage): string {
       lines[lines.length - 1] += ';';
       continue;
     }
-    if (line.startsWith('}')) depth = Math.max(0, depth - 1);
+    // A leading '}' closes one level for this line's indent; do not
+    // subtract it again in the depth update below, or every line
+    // after a nested block loses one indent level (Batch 57).
+    const leadingClose = line.startsWith('}') ? 1 : 0;
+    if (leadingClose) depth = Math.max(0, depth - 1);
     lines.push(indent.repeat(depth) + line);
-    depth += (line.match(/\{/g) ?? []).length - (line.match(/\}/g) ?? []).length;
+    depth += (line.match(/\{/g) ?? []).length
+      - ((line.match(/\}/g) ?? []).length - leadingClose);
     if (depth < 0) depth = 0;
   }
   return restore(lines.join('\n'));

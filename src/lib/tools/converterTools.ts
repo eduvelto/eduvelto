@@ -629,6 +629,12 @@ export function leapYearExplanation(year: number): 'leap' | 'not-leap-divisible-
 export function gregorianToJulianDay(year: number, month: number, day: number): number | null {
   if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
   if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  // Reject impossible dates (2023-02-29, 2026-04-31): the formula
+  // below would silently roll them into the next month and report
+  // that day's number as if the typed date existed.
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+  if (day > daysInMonth) return null;
   const a = Math.floor((14 - month) / 12);
   const y = year + 4800 - a;
   const m = month + 12 * a - 3;

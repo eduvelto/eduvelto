@@ -3,6 +3,7 @@
 // Invalid input returns null (never throws on user input).
 
 import { RANDOM_WORDS, ANAGRAM_WORDS, type RandomWord } from './textWordList';
+import { normalizeBanglaDigits } from './banglaDigits';
 
 export type { RandomWord };
 
@@ -676,7 +677,7 @@ export function readabilityScore(text: string): ReadabilityResult | null {
 // ---------------------------------------------------------------------------
 
 export function generateUsernameIdeas(keyword: string): string[] {
-  const base = keyword.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+  const base = normalizeBanglaDigits(keyword.trim()).toLowerCase().replace(/[^a-z0-9_]/g, '');
   if (base === '') return [];
   const clean = base.replace(/_/g, '');
   const ideas = [
@@ -1199,7 +1200,7 @@ export function findSpellingIssues(text: string): SpellingIssue[] {
 /** Applies the built-in corrections and collapses repeated words. */
 export function fixSpelling(text: string): string {
   // Collapse repeated words first ("the the" -> "the").
-  let out = text.replace(/\b([A-Za-z]+)(\s+)\1\b/g, '$1');
+  let out = text.replace(/\b([A-Za-z]+)(\s+)\1\b/gi, '$1'); // case-insensitive: findSpellingIssues flags 'The the' too
   out = out.replace(WORD_RE, (word) => {
     const correction = COMMON_MISSPELLINGS[word.toLowerCase()];
     if (!correction) return word;

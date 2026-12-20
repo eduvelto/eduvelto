@@ -96,9 +96,17 @@ export function FaviconGeneratorTool() {
         pngs.push({ size, url: URL.createObjectURL(blob), bytes: blob.size, buf: await blob.arrayBuffer() });
       }
       // ICO entries hold at most 256px; 512 stays a PNG download only.
-      const ico = buildIco(pngs.filter((p) => p.size <= 256).map((p) => ({ size: p.size, png: p.buf })));
-      setIcoBytes(ico.size);
-      setIcoUrl(URL.createObjectURL(ico));
+      // When ONLY 512 is chosen there is no ICO at all — the PNG must
+      // still be delivered instead of buildIco([]) failing the run.
+      const icoEntries = pngs.filter((p) => p.size <= 256).map((p) => ({ size: p.size, png: p.buf }));
+      if (icoEntries.length > 0) {
+        const ico = buildIco(icoEntries);
+        setIcoBytes(ico.size);
+        setIcoUrl(URL.createObjectURL(ico));
+      } else {
+        setIcoBytes(0);
+        setIcoUrl(null);
+      }
       setPngUrls(pngs.map((p) => ({ size: p.size, url: p.url, bytes: p.bytes })));
     } catch {
       setError('failed');

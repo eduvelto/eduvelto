@@ -73,7 +73,9 @@ export const PRINT_SHEETS: Record<PrintSheetId, PrintSheetSpec> = {
 
 /** Look up a print-sheet spec; throws on an unknown id. */
 export function getPrintSheet(id: string): PrintSheetSpec {
-  const spec = PRINT_SHEETS[id as PrintSheetId];
+  const spec = Object.prototype.hasOwnProperty.call(PRINT_SHEETS, id)
+    ? PRINT_SHEETS[id as PrintSheetId]
+    : undefined;
   if (!spec) {
     throw new Error(`unknown print sheet: ${id}`);
   }

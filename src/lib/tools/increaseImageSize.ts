@@ -89,7 +89,10 @@ export function refineUpscaleScale(
     targetKb <= loKb ||
     targetKb > hiKb
   ) {
-    return between(Math.sqrt(loScale * hiScale)) ?? Math.round(((loScale + hiScale) / 2) * 1000) / 1000;
+    // Unrounded midpoint: rounding to 3 decimals can land exactly on
+    // an endpoint when the interval is <= 0.001 wide, breaking the
+    // strictly-between guarantee (a repeat encode, no progress).
+    return between(Math.sqrt(loScale * hiScale)) ?? (loScale + hiScale) / 2;
   }
   const alpha = Math.min(
     4,
@@ -99,7 +102,7 @@ export function refineUpscaleScale(
   return (
     between(solved) ??
     between(Math.sqrt(loScale * hiScale)) ??
-    Math.round(((loScale + hiScale) / 2) * 1000) / 1000
+    (loScale + hiScale) / 2
   );
 }
 

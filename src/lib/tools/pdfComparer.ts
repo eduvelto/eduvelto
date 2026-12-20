@@ -267,6 +267,14 @@ export async function comparePdfs(
   const scale = PDF_COMPARE_RENDER_SCALE;
 
   const docA = await openPdfForRender(a);
+  // Pre-fetch A's page proxies BEFORE opening B: with pdf.js's
+  // fake worker (Node/tests) opening B makes A's later pages
+  // throw "Invalid page request" when A is the longer file
+  // (Batch 67A). Cached proxies render correctly afterwards.
+  const pagesA = [];
+  for (let n = 1; n <= docA.doc.numPages; n++) {
+    pagesA.push(await docA.doc.getPage(n));
+  }
   const docB = await openPdfForRender(b);
   const pageCountA = docA.doc.numPages;
   const pageCountB = docB.doc.numPages;
@@ -293,7 +301,7 @@ export async function comparePdfs(
     let canvasB: { canvas: ReturnType<PdfDomDeps['createCanvas']>; width: number; height: number } | null = null;
 
     if (n <= pageCountA) {
-      const page = await docA.doc.getPage(n);
+      const page = pagesA[n - 1];
       const viewport = page.getViewport({ scale });
       const width = Math.max(1, Math.round(viewport.width));
       const height = Math.max(1, Math.round(viewport.height));

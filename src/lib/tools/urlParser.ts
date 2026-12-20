@@ -66,6 +66,12 @@ export function parseUrl(raw: string): ParsedUrl | null {
     url = tryParse(`https://${input}`);
     assumedScheme = true;
   }
+  if (!url && /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(input)) {
+    // A scheme was typed but the address still does not parse
+    // (e.g. "https://" alone): assuming https:// again would
+    // invent a host named "https" instead of reporting invalid.
+    return null;
+  }
   if (!url) {
     url = tryParse(`https://${input}`);
     assumedScheme = true;

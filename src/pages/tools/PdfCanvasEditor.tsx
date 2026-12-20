@@ -23,6 +23,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { openPdfForRender } from '../../lib/tools/pdfRender';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   addItem,
   cloneItems,
@@ -917,13 +918,12 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
               </label>
               <input
                 id="pdfedit-text-size"
-                type="number"
-                min={6}
-                max={72}
+                type="text"
+                inputMode="numeric"
                 style={fieldInputStyle}
                 value={selected && selected.kind === 'text' ? selected.size : style.textSize}
                 onChange={(e) => {
-                  const v = Math.min(72, Math.max(6, Number(e.target.value) || 18));
+                  const v = Math.min(72, Math.max(6, parseLocalizedNumber(e.target.value) || 18));
                   setStyle((s) => ({ ...s, textSize: v }));
                   if (selected && selected.kind === 'text') commitSelectedUpdate({ size: v });
                 }}
@@ -938,13 +938,12 @@ export function PdfCanvasEditor(props: PdfCanvasEditorProps) {
               </label>
               <input
                 id="pdfedit-line-width"
-                type="number"
-                min={1}
-                max={12}
+                type="text"
+                inputMode="numeric"
                 style={fieldInputStyle}
                 value={selected && (selected.kind === 'rect' || selected.kind === 'highlight' || selected.kind === 'freehand') ? selected.lineWidth : style.lineWidth}
                 onChange={(e) => {
-                  const v = Math.min(12, Math.max(1, Number(e.target.value) || 2));
+                  const v = Math.min(12, Math.max(1, parseLocalizedNumber(e.target.value) || 2));
                   setStyle((s) => ({ ...s, lineWidth: v }));
                   if (selected && (selected.kind === 'rect' || selected.kind === 'highlight' || selected.kind === 'freehand')) {
                     commitSelectedUpdate({ lineWidth: v });

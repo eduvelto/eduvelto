@@ -5,6 +5,13 @@
 // one lot must hold shares. Pure arithmetic — brokerage and fees are
 // not included.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   // Lakh grouping (en-IN); tiny non-zero values keep 6 decimals so
@@ -86,8 +93,8 @@ export const stockAverageCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { shares1: 10, price1: 100, shares2: 5, price2: 120, shares3: 0, price3: 0 }, headline: '৳106.67' },
   compute: (inputs) => {
     const lots = [1, 2, 3].map((i) => ({
-      shares: Number(inputs[`shares${i}`]),
-      price: Number(inputs[`price${i}`]),
+      shares: num(inputs[`shares${i}`]),
+      price: num(inputs[`price${i}`]),
     }));
     if (lots.some((lot) => !Number.isFinite(lot.shares) || !Number.isFinite(lot.price) || lot.shares < 0 || lot.price < 0 || !Number.isInteger(lot.shares) || lot.shares > 1e12 || lot.price > 1e12)) {
       return {

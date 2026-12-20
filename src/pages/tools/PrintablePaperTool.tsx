@@ -6,6 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { PAPER_TYPES, paperSpec, type PaperType } from '../../lib/tools/printablePaper';
 import { downloadBlob } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import {
   CopyBtn, Tiles, ToolSection, errorStyle, formulaStyle, gridStyle,
   inputStyle, labelStyle, noteStyle, resultStyle,
@@ -42,7 +43,7 @@ export function PrintablePaperTool() {
   const [downloaded, setDownloaded] = useState(false);
 
   const spec = useMemo(() => {
-    try { return paperSpec(type, Number(spacing), Number(pages)); } catch { return null; }
+    try { return paperSpec(type, parseLocalizedNumber(spacing) ?? Number.NaN, parseLocalizedNumber(pages) ?? Number.NaN); } catch { return null; }
   }, [type, spacing, pages]);
 
   async function handleDownload(): Promise<void> {
@@ -97,11 +98,11 @@ export function PrintablePaperTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="paper-spacing">{t({ bn: 'ফাঁক (মিমি, ৪–২০)', en: 'Spacing (mm, 4–20)' })}</label>
-          <input id="paper-spacing" style={inputStyle} type="number" min="4" max="20" step="1" value={spacing} onChange={(e) => setSpacing(e.target.value)} />
+          <input id="paper-spacing" style={inputStyle} type="text" inputMode="numeric" value={spacing} onChange={(e) => setSpacing(e.target.value)} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="paper-pages">{t({ bn: 'পৃষ্ঠা (১–৫০)', en: 'Pages (1–50)' })}</label>
-          <input id="paper-pages" style={inputStyle} type="number" min="1" max="50" step="1" value={pages} onChange={(e) => setPages(e.target.value)} />
+          <input id="paper-pages" style={inputStyle} type="text" inputMode="numeric" value={pages} onChange={(e) => setPages(e.target.value)} />
         </div>
       </div>
       {spec ? (

@@ -233,6 +233,8 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
   let depth = 0;
   const lines: string[] = [];
   const openStack: { name: string; line: number }[] = [];
+  // XML allows exactly one root element; text/CDATA outside it is invalid.
+  let rootSeen = false;
   // Inline text: <leaf>1</leaf> stays on one line (standard pretty-printer
   // behaviour). Set when a text token is appended to an open-tag line; the
   // following close tag then appends to the same line.
@@ -273,6 +275,10 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
       }
       const selfClosing = tok.endsWith('/>');
       const name = tagName(tok);
+      if (depth === 0) {
+        if (rootSeen) throw new Error(`XML must have exactly one root element (line ${lineAt(tokIndex)})`);
+        rootSeen = true;
+      }
       lines.push(indent.repeat(depth) + tok);
       inlineOpen = false;
       if (!selfClosing && name) {
@@ -280,6 +286,9 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
         depth += 1;
       }
     } else {
+      if (depth === 0 && !tok.startsWith('<!--') && !tok.startsWith('<?') && !/^<!DOCTYPE/i.test(tok)) {
+        throw new Error(`Text outside the root element is not valid XML (line ${lineAt(tokIndex)})`);
+      }
       // Text / comment / CDATA / PI / doctype. CDATA and comments may
       // hold a bare & legally; text may not.
       if (!tok.startsWith('<')) checkEntities(tok, tokIndex);
@@ -292,6 +301,7 @@ export function formatXml(xmlText: string, indentSpaces = 2): { formatted: strin
       }
     }
   }
+  if (!rootSeen) throw new Error('This XML has no root element');
   if (openStack.length > 0) {
     const top = openStack[openStack.length - 1];
     throw new Error(`Unclosed tag: "<${top.name}>" was opened but never closed (opened on line ${top.line})`);

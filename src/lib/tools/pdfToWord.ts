@@ -159,7 +159,16 @@ export function splitLineIntoRuns(line: string): TextRunSegment[] {
   for (const ch of line) {
     if (isWhiteSpace(ch)) {
       if (current) current.text += ch;
-      else runs.push({ text: ch, script: 'en' });
+      else if (
+        runs.length > 0 &&
+        runs[runs.length - 1].script === 'en' &&
+        runs[runs.length - 1].text.trim() === ''
+      ) {
+        // Leading whitespace: accumulate into ONE run so the merge
+        // below can fold it into the run after it (pushing one run
+        // per space left a stray English whitespace run behind).
+        runs[runs.length - 1].text += ch;
+      } else runs.push({ text: ch, script: 'en' });
       continue;
     }
     const script: TextScript = isBengaliChar(ch) ? 'bn' : 'en';

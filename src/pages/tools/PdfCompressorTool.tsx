@@ -370,8 +370,7 @@ export function PdfCompressorTool({
           <input
             id="pdf-compress-target"
             style={inputStyle}
-            type="number"
-            min="1"
+            type="text"
             inputMode="decimal"
             value={targetValue}
             onChange={(e) => {

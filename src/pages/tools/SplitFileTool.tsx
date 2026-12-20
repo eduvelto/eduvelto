@@ -15,6 +15,7 @@ import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { parsePartSizeMB, splitPlan, SPLIT_MAX_PARTS, type SplitPlan } from '../../lib/tools/splitFile';
 import { downloadBlob, formatFileSize } from '../../lib/tools/pdfSample';
+import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const errorStyle: CSSProperties = {
   marginTop: 14,
@@ -107,7 +108,7 @@ export function SplitFileTool() {
         }
         next = splitPlan(file.name, file.size, { kind: 'size', partSizeBytes });
       } else {
-        const count = Number(countText);
+        const count = parseLocalizedNumber(countText) ?? Number.NaN; // Bangla digits (৩) accepted like the size field
         if (!Number.isInteger(count) || count < 1) {
           setError(t({ bn: 'অংশের সংখ্যাটি ১ বা তার বেশি পূর্ণসংখ্যায় লিখুন।', en: 'Write the number of parts as a whole number of 1 or more.' }));
           return;

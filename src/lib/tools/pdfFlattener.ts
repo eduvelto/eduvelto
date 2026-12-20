@@ -67,7 +67,8 @@ export async function flattenPdfForm(pdf: Blob): Promise<FlattenPdfResult> {
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('A non-empty PDF file is required');
   }
-  const { PDFDocument, PDFSignature } = await import('pdf-lib');
+  const { PDFDocument, PDFSignature, PDFTextField, PDFDropdown, PDFOptionList, PDFRadioGroup } =
+    await import('pdf-lib');
   let doc: Awaited<ReturnType<typeof PDFDocument.load>>;
   try {
     doc = await PDFDocument.load(await pdf.arrayBuffer());
@@ -79,6 +80,26 @@ export async function flattenPdfForm(pdf: Blob): Promise<FlattenPdfResult> {
   const hadSignatureField = fields.some((f) => f instanceof PDFSignature);
   const fieldCount = fields.length;
   let bytes: Uint8Array;
+  // pdf-lib silently drops answers it cannot encode in the
+  // standard form font (e.g. Bangla) instead of throwing — the
+  // flattened file then reports success with the answer gone
+  // (Batch 67A). Refuse up front with the friendly error below.
+  const { latinSafeText } = await import('./pdfPageOps');
+  for (const field of fields) {
+    const values =
+      field instanceof PDFTextField
+        ? [field.getText() ?? '']
+        : field instanceof PDFDropdown || field instanceof PDFOptionList
+          ? field.getSelected()
+          : field instanceof PDFRadioGroup
+            ? [field.getSelected() ?? '']
+            : [];
+    if (values.some((v) => latinSafeText(v) !== v)) {
+      throw new Error(
+        'Could not flatten this form — the answers may use characters that cannot be baked into the page; keep the fillable original',
+      );
+    }
+  }
   try {
     if (fieldCount > 0) {
       form.flatten();

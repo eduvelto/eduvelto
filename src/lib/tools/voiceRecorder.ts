@@ -8,7 +8,9 @@
 
 /** Format seconds as mm:ss (01:05) or h:mm:ss once past an hour. */
 export function formatVoiceTime(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds));
+  // Non-finite input (NaN/Infinity) reads as 00:00, never "NaN:NaN"
+  // (same guard as formatSeconds in videoCommon.ts).
+  const s = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const r = s % 60;

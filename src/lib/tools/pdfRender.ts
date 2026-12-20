@@ -40,6 +40,10 @@ export interface RenderedCanvasPage {
   pageNumber: number;
   width: number;
   height: number;
+  /** Exact page size in PDF points (viewport / scale, unrounded).
+   *  width/scale drifts by up to ~0.3pt from px rounding. */
+  pointWidth: number;
+  pointHeight: number;
   canvas: PdfCanvas;
   ctx: CanvasRenderingContext2D;
   imageData: ImageDataLike;
@@ -172,7 +176,16 @@ export async function renderPdfPages(
     // is present, so pass the canvas.
     await page.render({ canvas: canvas as unknown as HTMLCanvasElement, viewport }).promise;
     const imageData = ctx.getImageData(0, 0, width, height) as unknown as ImageDataLike;
-    await onPage({ pageNumber: n, width, height, canvas, ctx, imageData });
+    await onPage({
+      pageNumber: n,
+      width,
+      height,
+      pointWidth: viewport.width / options.scale,
+      pointHeight: viewport.height / options.scale,
+      canvas,
+      ctx,
+      imageData,
+    });
     options.onProgress?.(n, doc.numPages);
   }
   return { pageCount: doc.numPages };

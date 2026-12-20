@@ -41,10 +41,11 @@ export function removeDuplicateCsvRows(text: string, opts: RemoveDuplicatesOptio
   const table = parseCsv(text, { hasHeader });
   const ignoreCase = opts.ignoreCase ?? false;
   const ignoreSpaces = opts.ignoreSpaces ?? false;
+  // Empty column box means whole rows (the UI note promises this).
+  const mode = opts.mode === 'column' && (opts.column ?? '').trim() !== '' ? 'column' : 'row';
   let columnIndex = -1;
-  if (opts.mode === 'column') {
+  if (mode === 'column') {
     const spec = (opts.column ?? '').trim();
-    if (spec === '') throw new Error('Type a column name or number to compare by column.');
     if (hasHeader) {
       const exact = table.headers.findIndex((h) => h === spec);
       const ci = table.headers.findIndex((h) => h.toLowerCase() === spec.toLowerCase());
@@ -69,12 +70,12 @@ export function removeDuplicateCsvRows(text: string, opts: RemoveDuplicatesOptio
   const seen = new Set<string>();
   // A header line repeated inside the data (merged CSVs) is a duplicate
   // of the header itself in whole-row mode.
-  if (hasHeader && opts.mode !== 'column' && table.headers.length > 0) {
+  if (hasHeader && mode !== 'column' && table.headers.length > 0) {
     seen.add(rowKey(table.headers));
   }
   const keptRows: string[][] = [];
   for (const row of table.rows) {
-    if (opts.mode === 'column') {
+    if (mode === 'column') {
       const key = normalize(row[columnIndex] ?? '', { ignoreCase, ignoreSpaces });
       // Rows with a blank compared value are never duplicates of each
       // other — collapsing every blank-email row into one loses data.

@@ -124,7 +124,9 @@ export function PdfInspectorTool() {
       {busy ? <p style={noteStyle}>{t({ bn: 'পরীক্ষা করা হচ্ছে…', en: 'Inspecting…' })}</p> : null}
       {result ? (
         <div style={resultStyle} role="status">
-          <p style={{ margin: '0 0 6px', fontSize: 16 }}><strong>{t({ bn: `${result.pageCount} পাতা`, en: `${result.pageCount} page(s)` })}</strong></p>
+          <p style={{ margin: '0 0 6px', fontSize: 16 }}><strong>{result.encrypted && result.pageCount === 0
+            ? t({ bn: 'পাসওয়ার্ড দেওয়া ফাইল — পাতার সংখ্যা পড়া যায়নি', en: 'Encrypted file — page count could not be read' })
+            : t({ bn: `${result.pageCount} পাতা`, en: `${result.pageCount} page(s)` })}</strong></p>
           <div style={{ overflowX: 'auto' }}>
             <table style={tableStyle}>
               <tbody>
@@ -139,6 +141,7 @@ export function PdfInspectorTool() {
                 <tr>
                   <td style={cellStyle}><strong>{t({ bn: 'পাতার মাপ', en: 'Page sizes' })}</strong></td>
                   <td style={cellStyle}>
+                    {result.pageSizes.length === 0 ? '—' : null}
                     {result.pageSizes.map((s) => (
                       <span key={`${s.widthMm}x${s.heightMm}`} style={{ display: 'block' }}>
                         {s.name ? `${s.name} — ` : ''}{s.widthMm} × {s.heightMm} mm ({s.count} {t({ bn: 'পাতা', en: 'page(s)' })})
