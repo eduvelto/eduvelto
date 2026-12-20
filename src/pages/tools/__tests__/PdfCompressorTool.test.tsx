@@ -121,7 +121,9 @@ describe('PdfCompressorTool rendered HTML', () => {
     const html = await renderTool(undefined, true);
     expect(html).toContain('লক্ষ্য আকার');
     expect(html).toContain('id="pdf-compress-target"');
-    expect(html).toContain('type="number"');
+    // Bangla-digit fix (20 Dec 2026): text+decimal so ০-৯ can be typed.
+    expect(html).toContain('type="text"');
+    expect(html).toContain('inputMode="decimal"');
     expect(html).toContain('placeholder="500"');
     expect(html).toContain('>KB<');
     expect(html).toContain('>MB<');
@@ -131,7 +133,9 @@ describe('PdfCompressorTool rendered HTML', () => {
     const html = await renderTool('en', true);
     expect(html).toContain('Target size');
     expect(html).toContain('id="pdf-compress-target"');
-    expect(html).toContain('type="number"');
+    // Bangla-digit fix (20 Dec 2026): text+decimal so ০-৯ can be typed.
+    expect(html).toContain('type="text"');
+    expect(html).toContain('inputMode="decimal"');
     expect(html).toContain('placeholder="500"');
     expect(html).toContain('>KB<');
     expect(html).toContain('>MB<');
