@@ -32,6 +32,8 @@ import {
   buildBookPayload,
   buildRobotsTxt,
   buildSitemapXml,
+  parseSlugVerifiedDates,
+  loadSitemapLastmods,
   fetchBooksFromRest,
   fetchChaptersFromRest,
   getAcademicPracticePaths,
@@ -470,6 +472,35 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     expect(xml.match(/<loc>/g)?.length).toBe(2);
     expect(xml).not.toMatch(/<loc>https:\/\/eduvelto\.com\/(jobs|books)\//);
     expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/en/jobs/bcs"');
+  });
+
+  it('emits <lastmod> only for entries with a real verifiedDate (21 Dec 2026)', () => {
+    const xml = buildSitemapXml([
+      { loc: 'https://eduvelto.com/bn/news/x', bn: 'https://eduvelto.com/bn/news/x', en: 'https://eduvelto.com/en/news/x', lastmod: '2026-12-20' },
+      { loc: 'https://eduvelto.com/bn/dictionary/ability', bn: 'https://eduvelto.com/bn/dictionary/ability', en: 'https://eduvelto.com/en/dictionary/ability' },
+      { loc: 'https://eduvelto.com/bn/tools/pdf-compressor', bn: 'https://eduvelto.com/bn/tools/pdf-compressor', en: 'https://eduvelto.com/en/tools/pdf-compressor', lastmod: 'not-a-date' },
+    ]);
+    expect(xml.match(/<lastmod>/g)?.length).toBe(1);
+    expect(xml).toContain('<lastmod>2026-12-20</lastmod>');
+  });
+
+  it('parseSlugVerifiedDates never borrows the next entry date', () => {
+    const map = parseSlugVerifiedDates(
+      "slug: 'a', verifiedDate: '2026-12-01', slug: 'b', headline: 'x', slug: 'c', verifiedDate: '2026-12-19'",
+    );
+    expect(map.get('a')).toBe('2026-12-01');
+    expect(map.has('b')).toBe(false);
+    expect(map.get('c')).toBe('2026-12-19');
+  });
+
+  it('loadSitemapLastmods covers news + answers only, from real data', () => {
+    const map = loadSitemapLastmods(process.cwd());
+    const news = [...map.keys()].filter((k) => k.startsWith('/news/'));
+    const answers = [...map.keys()].filter((k) => k.startsWith('/answers/'));
+    expect(news.length).toBeGreaterThan(90);
+    expect(answers.length).toBeGreaterThan(200);
+    expect(map.size).toBe(news.length + answers.length);
+    for (const date of map.values()) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it('allows / and disallows /app/, with a Sitemap line, and does not block /books/ or /login', () => {

@@ -2506,19 +2506,67 @@ export function rewriteInternalHrefs(html, lang) {
  *  (entries carrying all 8 language keys) get all 8 alternates; the
  *  rest keep bn/en. x-default always points at the English URL
  *  (default language, owner order 17 Dec 2026). */
+/** Parse slug -> verifiedDate pairs from a TS data file's text. Each
+ *  entry's date is searched only inside its own object segment (from
+ *  its slug to the next entry's slug), so a missing date can never
+ *  borrow the next entry's. Returns a Map; malformed dates are dropped. */
+export function parseSlugVerifiedDates(text) {
+  const out = new Map();
+  const slugRe = /\bslug:\s*'([^']+)'/g;
+  const slugs = [...text.matchAll(slugRe)];
+  for (let i = 0; i < slugs.length; i += 1) {
+    const start = slugs[i].index;
+    const end = i + 1 < slugs.length ? slugs[i + 1].index : text.length;
+    const m = /\bverifiedDate:\s*'(\d{4}-\d{2}-\d{2})'/.exec(text.slice(start, end));
+    if (m) out.set(slugs[i][1], m[1]);
+  }
+  return out;
+}
+
+/** Real per-URL <lastmod> dates, only where the data carries one:
+ *  news items and answers each store a verifiedDate (the date the
+ *  content was last checked against its source). Dictionary, tools
+ *  and convert pages share bulk data files with no per-page date, so
+ *  they get NO lastmod — never the build date (F7, 8 Dec 2026: stamping
+ *  every URL "today" on each build is a false freshness signal).
+ *  Keys are bare paths (/news/<slug>, /answers/<slug>). */
+export function loadSitemapLastmods(root) {
+  const out = new Map();
+  const libDir = join(root, 'src', 'lib');
+  const newsFile = join(libDir, 'news.ts');
+  if (existsSync(newsFile)) {
+    for (const [slug, date] of parseSlugVerifiedDates(readFileSync(newsFile, 'utf8'))) {
+      out.set(`/news/${slug}`, date);
+    }
+  }
+  if (existsSync(libDir)) {
+    for (const name of readdirSync(libDir)) {
+      if (!/^verifiedAnswers.*\.ts$/.test(name)) continue;
+      for (const [slug, date] of parseSlugVerifiedDates(readFileSync(join(libDir, name), 'utf8'))) {
+        out.set(`/answers/${slug}`, date);
+      }
+    }
+  }
+  return out;
+}
+
 export function buildSitemapXml(urls) {
-  // F7 (8 Dec 2026): no <lastmod> — the build date stamped every URL
-  // with "today", a false per-page signal (every build rewrote all
-  // lastmods). Real per-URL dates do not exist in the data, so none
-  // is emitted rather than an invented one.
+  // F7 (8 Dec 2026), refined 21 Dec 2026: <lastmod> is emitted ONLY
+  // for entries carrying a real verifiedDate from the data (news +
+  // answers, see loadSitemapLastmods). Every other URL omits it
+  // rather than claiming the build date as a freshness signal.
   const entries = urls
     .map((u) => {
       const langs = PHASED_LANGS.filter((l) => typeof u[l] === 'string');
       const alternates = langs
         .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${u[l]}" />\n`)
         .join('');
+      const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(u.lastmod ?? '')
+        ? `    <lastmod>${u.lastmod}</lastmod>\n`
+        : '';
       return (
         `  <url>\n    <loc>${u.loc}</loc>\n` +
+        lastmod +
         alternates +
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${u.en ?? u.bn}" />\n  </url>`
       );
@@ -3079,6 +3127,8 @@ async function main() {
   // no word is shadowed any more — but the sitemap must list each URL
   // once, so dedupe by loc here as a safety net anyway.
   const seenSitemapLocs = new Set();
+  // Real verifiedDate lastmods for news + answers only (21 Dec 2026).
+  const sitemapLastmods = loadSitemapLastmods(root);
   const pushSitemapUrl = (entry) => {
     if (seenSitemapLocs.has(entry.loc)) return;
     seenSitemapLocs.add(entry.loc);
@@ -3242,6 +3292,8 @@ async function main() {
     // thin set. Noindex itself is UNCHANGED (src/lib/seo.ts).
     if (!isThinDictionaryPath && !thinPracticePaths.has(barePath) && !practiceGroupPathSet.has(barePath) && !isSitemapExcludedThinPath(barePath) && !SITEMAP_EXCLUDE_PATHS.has(barePath) && !(barePath.startsWith('/convert/') && !convertSitemapPathSet.has(barePath))) {
       const sitemapEntry = { loc: canonicalUrl(barePath, 'bn') };
+      const lastmod = sitemapLastmods.get(barePath);
+      if (lastmod) sitemapEntry.lastmod = lastmod;
       for (const l of indexableLangsForPath(barePath)) sitemapEntry[l] = canonicalUrl(barePath, l);
       pushSitemapUrl(sitemapEntry);
     }

@@ -52,8 +52,8 @@
  *      title/description/canonical; resolveRouteSeo still returns
  *      null for unknown slugs. /founder resolves since Phase 2
  *      (25 Nov 2026) — its SEO moved into SeoHead data.
- *  (14) no sitemap <url> carries a <lastmod> (F7, 8 Dec 2026 — the
- *      build date was a false per-page signal; none is emitted).
+ *  (14) sitemap <lastmod> only on news/answers URLs with a real
+ *      verifiedDate (F7 refined 21 Dec 2026 — never the build date).
  *  (15) forbidden-claim sweep over every sitemap URL + all 23 job +
  *      9 NU subject pages: no "#1" claim; practice/mock mentions
  *      carry "এখনো চালু হয়নি"; no live "প্রশ্নব্যাংক" / "AI শিক্ষক";
@@ -1510,11 +1510,10 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     expect(resolveRouteSeo('/jobs/primary')).toBeNull();
   });
 
-  it('no sitemap <url> carries a <lastmod> (F7, 8 Dec 2026)', () => {
-    // F7: the prerender used to stamp EVERY sitemap URL with the build
-    // date, so every build rewrote all lastmods to "today" — a false
-    // per-page signal. Real per-URL dates do not exist in the data,
-    // so buildSitemapXml emits no <lastmod> at all.
+  it('sitemap <lastmod> only on news/answers with real verifiedDate (F7 refined, 21 Dec 2026)', () => {
+    // F7: stamping EVERY URL with the build date is a false freshness
+    // signal. News + answers carry a real per-item verifiedDate, so
+    // only those URLs emit <lastmod>; dictionary/tools/convert omit it.
     const xml = readFileSync(
       fileURLToPath(new URL('../../../public/sitemap.xml', import.meta.url)),
       'utf8',
@@ -1522,12 +1521,20 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(blocks.length).toBe(locs.length);
-    expect(xml).not.toContain('<lastmod>');
+    let withLastmod = 0;
     for (const block of blocks) {
-      expect(block).not.toContain('<lastmod>');
+      const loc = /<loc>([^<]+)<\/loc>/.exec(block)?.[1] ?? '';
+      const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(block)?.[1];
+      if (lastmod) {
+        withLastmod += 1;
+        expect(loc).toMatch(/\/bn\/(news|answers)\/[^/]+$/);
+        expect(lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
     }
+    // 93 news detail + 209 answers detail at 21 Dec 2026; floor allows growth.
+    expect(withLastmod).toBeGreaterThanOrEqual(300);
+    expect(withLastmod).toBeLessThan(locs.length / 2);
   });
-
   it('committed public/robots.txt equals buildRobotsTxt() exactly (F4, 8 Dec 2026)', () => {
     // The committed copy used to contradict the generated file (it
     // Disallow:ed /books/ and missed /app/ + /bn/search). The live
