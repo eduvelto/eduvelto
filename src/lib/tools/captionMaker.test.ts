@@ -161,3 +161,21 @@ describe('captionMaker', () => {
     for (const c of cues) { expect(c.end).toBeLessThanOrEqual(0.051); expect(c.end).toBeGreaterThan(c.start); }
   });
 });
+
+import { cuesFromChunks } from './captionMaker';
+
+describe('cuesFromChunks', () => {
+  it('maps timestamped chunks to cues and splits long chunks', () => {
+    const cues = cuesFromChunks([
+      { text: 'আসসালামু আলাইকুম সবাইকে স্বাগতম আজকের ভিডিওতে আমরা শিখব', timestamp: [0, 4] },
+      { text: 'Hello everyone', timestamp: [4, null] },
+    ], 6);
+    expect(cues.length).toBeGreaterThan(2);
+    expect(cues[0].start).toBe(0);
+    expect(cues[cues.length - 1].end).toBeCloseTo(6, 1);
+    expect(cues.every((c, i) => c.id === i + 1 && c.end > c.start)).toBe(true);
+  });
+  it('drops empty chunks', () => {
+    expect(cuesFromChunks([{ text: '  ', timestamp: [0, 1] }], 2)).toEqual([]);
+  });
+});

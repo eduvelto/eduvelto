@@ -3719,14 +3719,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'caption-maker': {
     bn: {
       title: `ক্যাপশন মেকার`,
-      intro: `এই টুল দিয়ে নিজের ভিডিওতে বাংলা ও English ক্যাপশন বানানো যায়। কথা শুনে ক্যাপশন তৈরি করা যায়, আবার পুরো লেখা বসিয়ে সময় অনুযায়ী লাইনে ভাগও করা যায়। প্রতিটি লাইনের লেখা ও শুরু-শেষের সময় ঠিক করা যায়, চলমান শব্দ আলাদা রঙে জ্বলে। 9:16, 1:1, 4:5 ও 16:9 সাইজে preview দেখা যায়, safe area গাইডও থাকে। শেষে SRT, VTT বা ASS ফাইল, অথবা ক্যাপশন বসানো WebM ভিডিও ডাউনলোড করা যায়। নীরব অংশ খুঁজে auto-cut-এর তালিকাও পাওয়া যায়।`,
+      intro: `এই টুল দিয়ে নিজের ভিডিওতে বাংলা ও English ক্যাপশন বানানো যায়। ভিডিও ফাইল থেকে সরাসরি অটো ক্যাপশন তৈরি করা যায়, মাইকে কথা বলেও করা যায়, আবার পুরো লেখা বসিয়ে সময় অনুযায়ী লাইনে ভাগও করা যায়। প্রতিটি লাইনের লেখা ও শুরু-শেষের সময় ঠিক করা যায়, চলমান শব্দ আলাদা রঙে জ্বলে। 9:16, 1:1, 4:5 ও 16:9 সাইজে preview দেখা যায়, safe area গাইডও থাকে। শেষে SRT, VTT বা ASS ফাইল, অথবা ক্যাপশন বসানো WebM ভিডিও ডাউনলোড করা যায়। নীরব অংশ খুঁজে auto-cut-এর তালিকাও পাওয়া যায়।`,
       howTo: [
         `ভিডিও ফাইল বেছে নিন এবং সাইজ (9:16, 1:1, 4:5 বা 16:9) ঠিক করুন।`,
-        `কথা শুনে ক্যাপশন বানান, অথবা পুরো লেখা বসিয়ে লেখা থেকে ক্যাপশন বানান।`,
+        `ভিডিও ফাইল থেকে অটো ক্যাপশন বোতাম চাপুন (প্রথমবার মডেল নামবে), অথবা পুরো লেখা বসিয়ে লেখা থেকে ক্যাপশন বানান।`,
         `প্রতিটি লাইনের লেখা ও সময় মিলিয়ে ঠিক করুন, স্টাইল বেছে নিন।`,
         `SRT/VTT/ASS ফাইল অথবা ক্যাপশনসহ ভিডিও ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: কথা শনাক্তকরণ ব্রাউজারের ওপর নির্ভর করে, Chrome ও Edge-এ সাধারণত চলে। নির্ভুলতা আওয়াজ, উচ্চারণ ও ভাষার মিশ্রণের ওপর নির্ভর করে — কোনো speech-to-text-ই পুরোপুরি নির্ভুল হয় না, তাই প্রকাশের আগে প্রতিটি লাইন মিলিয়ে নিন। লেখা বসালে লাইনগুলো অক্ষরের দৈর্ঘ্য অনুযায়ী ভিডিওর সময়ে ভাগ হয়; সময় হাতে ঠিক করা যায়। নীরব অংশ খোঁজা হয় অডিওর মাত্রা মেপে।`,
+      formula: `নিয়ম: ফাইল থেকে অটো ক্যাপশনে একটি speech মডেল প্রথমবার নামে (মান অনুযায়ী প্রায় 41–76 MB) ও পরে cache থেকে চলে; মাইকের অপশন ব্রাউজারের ওপর নির্ভর করে, Chrome ও Edge-এ সাধারণত চলে। নির্ভুলতা আওয়াজ, উচ্চারণ ও ভাষার মিশ্রণের ওপর নির্ভর করে — কোনো speech-to-text-ই পুরোপুরি নির্ভুল হয় না, তাই প্রকাশের আগে প্রতিটি লাইন মিলিয়ে নিন। লেখা বসালে লাইনগুলো অক্ষরের দৈর্ঘ্য অনুযায়ী ভিডিওর সময়ে ভাগ হয়; সময় হাতে ঠিক করা যায়। নীরব অংশ খোঁজা হয় অডিওর মাত্রা মেপে।`,
       example: `উদাহরণ: ৩০ সেকেন্ডের Reels ভিডিওতে লেখা বসালে লাইনগুলো ৩০ সেকেন্ডে ভাগ হয়ে যায়, 9:16 preview-তে চলমান শব্দ সোনালি রঙে দেখায়, তারপর SRT ফাইল ডাউনলোড করে যেকোনো এডিটরে বসানো যায়।`,
       faq: [
         { q: `বাংলা ক্যাপশন কি ঠিক আসবে?`, a: `ব্রাউজার ও আওয়াজের ওপর নির্ভর করে। পরিষ্কার কথা ও কম পেছনের আওয়াজে ফল ভালো হয়, তবু ভুল থাকতে পারে বলে লাইনগুলো মিলিয়ে নেওয়ার ব্যবস্থা আছে।` },
@@ -3738,14 +3738,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Caption Maker`,
-      intro: `This tool creates Bangla and English captions for your own video. Captions can be made by listening to speech, or by pasting the full transcript and splitting it into timed lines. Every line's text and start/end time can be edited, and the current word lights up in a different colour. Preview in 9:16, 1:1, 4:5 or 16:9 with a safe-area guide, then download an SRT, VTT or ASS file, or a WebM video with captions burned in. Silent parts can also be listed for auto-cut.`,
+      intro: `This tool creates Bangla and English captions for your own video. Captions can be made automatically from the video file itself, by speaking into the microphone, or by pasting the full transcript and splitting it into timed lines. Every line's text and start/end time can be edited, and the current word lights up in a different colour. Preview in 9:16, 1:1, 4:5 or 16:9 with a safe-area guide, then download an SRT, VTT or ASS file, or a WebM video with captions burned in. Silent parts can also be listed for auto-cut.`,
       howTo: [
         `Choose a video file and pick the size (9:16, 1:1, 4:5 or 16:9).`,
-        `Caption by listening to speech, or paste the transcript and build captions from text.`,
+        `Press Auto caption from video file (the model downloads the first time), or paste the transcript and build captions from text.`,
         `Check and fix each line's text and timing, and choose a style.`,
         `Download SRT/VTT/ASS, or the captioned video.`,
       ],
-      formula: `Rule: speech recognition depends on the browser and usually works in Chrome and Edge. Accuracy depends on audio quality, pronunciation and language mixing — no speech-to-text is perfectly accurate, so check every line before publishing. Pasted text is split across the video duration weighted by line length; timings can be edited by hand. Silences are found by measuring audio level.`,
+      formula: `Rule: auto caption from file downloads a speech model once (about 41–76 MB by quality) and then runs from cache; the microphone option depends on the browser and usually works in Chrome and Edge. Accuracy depends on audio quality, pronunciation and language mixing — no speech-to-text is perfectly accurate, so check every line before publishing. Pasted text is split across the video duration weighted by line length; timings can be edited by hand. Silences are found by measuring audio level.`,
       example: `Example: paste the transcript of a 30-second Reels video and the lines are spread across 30 seconds, the current word shows in gold in the 9:16 preview, and the SRT file can be dropped into any editor.`,
       faq: [
         { q: `Will Bangla captions be correct?`, a: `It depends on the browser and audio. Clear speech with little background noise works best, and lines can be edited because mistakes are possible.` },

@@ -383,3 +383,29 @@ export function detectSilences(
 export function silenceSavings(segments: SilenceSegment[], keepPadSec = 0.15): number {
   return round3(segments.reduce((sum, s) => sum + Math.max(0, s.end - s.start - keepPadSec), 0));
 }
+
+export interface TranscriptChunk {
+  text: string;
+  timestamp: [number, number | null];
+}
+
+/**
+ * Turn timestamped transcription chunks (Whisper-style) into readable
+ * cues: long chunks are split with splitTranscript and their span is
+ * shared out by assignTimings; missing end times fall back to the next
+ * chunk start or the media duration. Pure — unit tested.
+ */
+export function cuesFromChunks(chunks: TranscriptChunk[], durationSec: number): CaptionCue[] {
+  const cues: CaptionCue[] = [];
+  const clean = chunks.filter((c) => c.text.trim());
+  clean.forEach((chunk, i) => {
+    const start = Math.max(0, chunk.timestamp[0] ?? 0);
+    const nextStart = i + 1 < clean.length ? clean[i + 1].timestamp[0] : null;
+    let end = chunk.timestamp[1] ?? nextStart ?? (durationSec > start ? durationSec : start + 2);
+    if (end <= start) end = start + 1;
+    const texts = splitTranscript(chunk.text);
+    const added = assignTimings(texts.length ? texts : [chunk.text.trim()], end - start, start);
+    for (const c of added) cues.push({ ...c, id: cues.length + 1 });
+  });
+  return cues;
+}

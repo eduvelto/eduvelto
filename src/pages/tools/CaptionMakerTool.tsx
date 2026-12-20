@@ -12,9 +12,9 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, labelStyle, cardStyle, primaryButtonStyle, buttonStyle, noteStyle } from './toolUi';
 import {
   ASPECT_RATIOS, CAPTION_STYLES, activeCue, activeWordIndex, appendRecognizedCues,
-  assignTimings, detectSilences, mixToMono, silenceSavings, splitTranscript,
-  toAss, toSrt, toVtt, validateCues, wrapCaptionWords,
-  type CaptionCue, type CueIssue, type SilenceSegment,
+  assignTimings, cuesFromChunks, detectSilences, mixToMono, silenceSavings,
+  splitTranscript, toAss, toSrt, toVtt, validateCues, wrapCaptionWords,
+  type CaptionCue, type CueIssue, type SilenceSegment, type TranscriptChunk,
 } from '../../lib/tools/captionMaker';
 
 const selectStyle: CSSProperties = {
@@ -54,9 +54,12 @@ export function CaptionMakerTool() {
   const [interim, setInterim] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
   const [silenceChecked, setSilenceChecked] = useState(false);
+  const [model, setModel] = useState<'base' | 'tiny'>('base');
+  const [transcribing, setTranscribing] = useState(false);
+  const [autoStatus, setAutoStatus] = useState('');
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileRef = useRef<File | null>(null);
-  const recognitionRef = useRef<{ stop: () => void } | null>(null);
+  const recognitionRef = useRef<{ stop: () => void; start: () => void } | null>(null);
   const wantListeningRef = useRef(false);
   const listenClockRef = useRef({ wallStart: 0, cueBase: 0 });
   const exportCancelRef = useRef(false);
@@ -106,6 +109,90 @@ export function CaptionMakerTool() {
     recognitionRef.current?.stop();
     setListening(false);
     setInterim('');
+  };
+
+
+  // Auto caption FROM THE FILE: decode its audio to 16 kHz mono and run a
+  // Whisper model on the device (Transformers.js, loaded on demand; the
+  // model downloads once and is then cached by the browser). This is the
+  // path owners expect — the microphone path below cannot hear a file.
+  const autoCaptionFromFile = async () => {
+    const file = fileRef.current;
+    if (!file) { setError(t({ bn: 'আগে ভিডিও/অডিও ফাইল বেছে নিন, তারপর অটো ক্যাপশন চাপুন।', en: 'Choose a video/audio file first, then press Auto caption.' })); return; }
+    setError('');
+    setTranscribing(true);
+    try {
+      setAutoStatus(t({ bn: 'ফাইলের অডিও পড়ছি…', en: 'Reading audio from the file…' }));
+      const decodeCtx = new AudioContext();
+      let buffer: AudioBuffer;
+      try {
+        buffer = await decodeCtx.decodeAudioData(await file.arrayBuffer());
+      } finally { await decodeCtx.close().catch(() => undefined); }
+      if (buffer.duration > 900) {
+        setError(t({ bn: 'ফাইল ১৫ মিনিটের বেশি লম্বা। ছোট অংশ কেটে আবার চেষ্টা করুন।', en: 'The file is longer than 15 minutes. Trim a shorter part and try again.' }));
+        return;
+      }
+      const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(buffer.duration * 16000)), 16000);
+      const source = offline.createBufferSource();
+      source.buffer = buffer;
+      source.connect(offline.destination);
+      source.start();
+      const rendered = await offline.startRendering();
+      const audio = rendered.getChannelData(0);
+
+      const sizeMb = model === 'base' ? 76 : 41;
+      setAutoStatus(t({
+        bn: `ক্যাপশন মডেল নামছে (প্রথমবার প্রায় ${sizeMb} MB, পরে cache থেকে চলবে)…`,
+        en: `Downloading the caption model (about ${sizeMb} MB the first time, cached afterwards)…`,
+      }));
+      const transformersUrl = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/+esm';
+      const mod = await import(/* @vite-ignore */ transformersUrl) as {
+        pipeline: (task: string, modelId: string, opts: Record<string, unknown>) => Promise<
+          (audio: Float32Array, opts: Record<string, unknown>) => Promise<{ text?: string; chunks?: TranscriptChunk[] }>>;
+      };
+      const transcriber = await mod.pipeline('automatic-speech-recognition', `Xenova/whisper-${model}`, {
+        dtype: 'q8',
+        progress_callback: (info: { status?: string; progress?: number }) => {
+          if (info.status === 'progress' && typeof info.progress === 'number') {
+            setAutoStatus(t({
+              bn: `ক্যাপশন মডেল নামছে… ${Math.round(info.progress)}%`,
+              en: `Downloading the caption model… ${Math.round(info.progress)}%`,
+            }));
+          }
+        },
+      });
+      setAutoStatus(t({ bn: 'কথা শুনে ক্যাপশন বানাচ্ছি… লম্বা ফাইলে সময় লাগতে পারে।', en: 'Listening and building captions… long files can take a while.' }));
+      const result = await transcriber(audio, {
+        language: lang.startsWith('bn') ? 'bengali' : 'english',
+        task: 'transcribe',
+        return_timestamps: true,
+        chunk_length_s: 30,
+        stride_length_s: 5,
+      });
+      const chunks = result.chunks?.length
+        ? result.chunks
+        : (result.text?.trim() ? [{ text: result.text, timestamp: [0, buffer.duration] as [number, number] }] : []);
+      const built = cuesFromChunks(chunks, buffer.duration);
+      if (!built.length) {
+        setError(t({ bn: 'ফাইলে পরিষ্কার কথা পাওয়া যায়নি। আওয়াজ বেশি এমন ফাইল দিয়ে আবার চেষ্টা করুন, অথবা লেখা বসিয়ে ক্যাপশন বানান।', en: 'No clear speech was found in the file. Try a file with louder speech, or paste the transcript.' }));
+        return;
+      }
+      setCues(built);
+      setTranscript(built.map((c) => c.text).join(' '));
+      const romanized = lang.startsWith('bn') && !/[\u0980-\u09FF]/.test(built.map((c) => c.text).join(' '));
+      setAutoStatus(t({
+        bn: romanized
+          ? `অটো ক্যাপশন তৈরি: ${built.length} লাইন, তবে বাংলা হরফে আসেনি (ছোট মডেলের সীমা)। লাইনগুলো ঠিক করে নিন, অথবা মাইকে কথা বলে বাংলা হরফে ক্যাপশন বানান।`
+          : `অটো ক্যাপশন তৈরি: ${built.length} লাইন। ভুল থাকতে পারে — নিচে মিলিয়ে ঠিক করুন।`,
+        en: `Auto captions ready: ${built.length} lines. Mistakes are possible — check and fix them below.`,
+      }));
+    } catch {
+      setError(t({
+        bn: 'অটো ক্যাপশন হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন (প্রথমবার মডেল নামতে হয়), অথবা লেখা বসিয়ে ক্যাপশন বানান।',
+        en: 'Auto caption failed. Check your internet connection and try again (the model downloads the first time), or paste the transcript.',
+      }));
+      setAutoStatus('');
+    } finally { setTranscribing(false); }
   };
 
   const startListening = () => {
@@ -464,6 +551,30 @@ export function CaptionMakerTool() {
         ) : null}
       </div>
 
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-end', marginTop: 6 }}>
+        <div>
+          <label style={labelStyle} htmlFor="cap-model">{t({ bn: 'অটো ক্যাপশনের মান', en: 'Auto caption quality' })}</label>
+          <select id="cap-model" style={selectStyle} value={model} disabled={transcribing}
+            onChange={(e) => setModel(e.target.value === 'tiny' ? 'tiny' : 'base')}>
+            <option value="base">{t({ bn: 'ভালো বাংলা (প্রথমবার ~76 MB নামবে)', en: 'Better Bangla (~76 MB first download)' })}</option>
+            <option value="tiny">{t({ bn: 'দ্রুত (প্রথমবার ~41 MB নামবে)', en: 'Faster (~41 MB first download)' })}</option>
+          </select>
+        </div>
+        <button type="button" style={primaryButtonStyle} disabled={transcribing} onClick={autoCaptionFromFile}>
+          {transcribing
+            ? t({ bn: 'অটো ক্যাপশন হচ্ছে…', en: 'Auto captioning…' })
+            : t({ bn: 'ভিডিও ফাইল থেকে অটো ক্যাপশন', en: 'Auto caption from video file' })}
+        </button>
+      </div>
+      {autoStatus ? <p role="status" style={{ ...noteStyle, fontWeight: 700 }}>{autoStatus}</p> : null}
+      <p style={noteStyle}>
+        {t({
+          bn: 'ফাইল বেছে উপরের বোতাম চাপলেই ভিডিওর কথা শুনে সময়সহ ক্যাপশন তৈরি হবে — মাইক লাগবে না। প্রথমবার মডেল নামতে ইন্টারনেট লাগবে, পরে cache থেকে চলবে। নির্ভুলতা আওয়াজের ওপর নির্ভর করে, লাইন মিলিয়ে নিন।',
+          en: 'Choose a file and press the button above: captions are built from the video speech with timing — no microphone needed. The first run downloads the model; later runs use the cache. Accuracy depends on the audio, so check the lines.',
+        })}
+      </p>
+
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-end' }}>
         <div>
           <label style={labelStyle} htmlFor="cap-lang">{t({ bn: 'কণ্ঠের ভাষা', en: 'Speech language' })}</label>
@@ -478,8 +589,8 @@ export function CaptionMakerTool() {
             {t({ bn: 'থামান', en: 'Stop listening' })}
           </button>
         ) : (
-          <button type="button" style={primaryButtonStyle} onClick={startListening}>
-            {t({ bn: 'কথা শুনে ক্যাপশন বানান', en: 'Listen and caption' })}
+          <button type="button" style={buttonStyle} onClick={startListening}>
+            {t({ bn: 'মাইকে কথা বলে ক্যাপশন', en: 'Caption by speaking into the mic' })}
           </button>
         )}
         <button type="button" style={buttonStyle} onClick={analyzeSilence} disabled={analyzing}>
@@ -495,8 +606,8 @@ export function CaptionMakerTool() {
       ) : null}
       <p style={noteStyle}>
         {t({
-          bn: 'ভিডিও চালিয়ে তার কথা মাইকের কাছে শোনালে, অথবা নিজে কথা বললে, ক্যাপশন সময়সহ যোগ হবে। ভুল থাকতে পারে — নিচে ঠিক করে নিন।',
-          en: 'Play the video near the microphone, or speak yourself, and captions are added with timing. Mistakes are possible — fix them below.',
+          bn: 'মাইকের এই অপশন আপনার কণ্ঠ শোনে, ফাইল শোনে না। ফাইলের জন্য উপরের অটো ক্যাপশন ব্যবহার করুন। ভুল থাকতে পারে — নিচে ঠিক করে নিন।',
+          en: 'This microphone option listens to your voice, not to the file. For the file itself use Auto caption above. Mistakes are possible — fix them below.',
         })}
       </p>
 
@@ -585,8 +696,8 @@ export function CaptionMakerTool() {
           </ButtonRow>
           <p style={noteStyle}>
             {t({
-              bn: 'পরের ধাপের পরিকল্পনা: ফাইল থেকে সরাসরি অফলাইন transcription, আসল auto-cut export ও উন্নত noise removal — এগুলো এখনো এই MVP-তে নেই।',
-              en: 'Planned next: direct offline transcription from the file, true auto-cut export, and stronger noise removal — not in this MVP yet.',
+              bn: 'পরের ধাপের পরিকল্পনা: আসল auto-cut export ও উন্নত noise removal — এগুলো এখনো নেই।',
+              en: 'Planned next: true auto-cut export and stronger noise removal — not available yet.',
             })}
           </p>
         </div>
