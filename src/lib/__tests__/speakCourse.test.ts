@@ -200,9 +200,10 @@ describe('speak course data', () => {
     expect(speakLessonLocked(greetingsDone, 'greetings-2')).toBe(false);
     expect(speakLessonLocked(greetingsDone, 'greetings-3')).toBe(false);
     expect(speakLessonLocked(greetingsDone, 'introducing-yourself-1')).toBe(false);
-    // Alphabet lessons do not count as prerequisites either: the
-    // first unfinished lesson ignores them entirely.
-    expect(speakCurrentLessonId(greetingsDone)).toBe('alphabet-sounds-1');
+    // Alphabet lessons do not count as prerequisites either: an
+    // existing learner's next lesson ignores the warm-up entirely
+    // (quality v7 — they are not sent back to the alphabet).
+    expect(speakCurrentLessonId(greetingsDone)).toBe('introducing-yourself-1');
     expect(
       speakCurrentLessonId([...greetingsDone, 'alphabet-sounds-1', 'alphabet-sounds-2', 'alphabet-sounds-3']),
     ).toBe('introducing-yourself-1');
@@ -347,7 +348,8 @@ describe('exerciseToMockQuestion (mistake review)', () => {
     expect(listen).toBeDefined();
     const q = exerciseToMockQuestion(listen!);
     expect(q?.questionText).toContain('ইংরেজিতে কোন বাক্যটি?');
-    expect(q?.options[0]?.text).toBe('Good morning!');
+    const idx = (q?.correctLetter ?? 'A').charCodeAt(0) - 65;
+    expect(q?.options[idx]?.text).toBe('Good morning!');
   });
 
   it('match review targets the missed pair when given', () => {
@@ -355,7 +357,8 @@ describe('exerciseToMockQuestion (mistake review)', () => {
     const match = lesson.exercises.find((e) => e.kind === 'match');
     const q = exerciseToMockQuestion(match!, { en: 'good night', bn: 'শুভ রাত্রি' });
     expect(q?.questionText).toContain('good night');
-    expect(q?.options[0]?.text).toBe('শুভ রাত্রি');
+    const idx = (q?.correctLetter ?? 'A').charCodeAt(0) - 65;
+    expect(q?.options[idx]?.text).toBe('শুভ রাত্রি');
   });
 });
 

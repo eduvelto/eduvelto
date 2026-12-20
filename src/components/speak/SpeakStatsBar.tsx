@@ -7,11 +7,15 @@
 
 import { useLanguage } from '../../i18n/LanguageContext';
 import { SPEAK_DAILY_GOAL_XP, SPEAK_STREAK_FREEZE_COST } from '../../lib/speakCourse';
-import { buyStreakFreeze, type SpeakState } from '../../lib/speakProgress';
+import { buyStreakFreeze, localDateString, type SpeakState } from '../../lib/speakProgress';
 import SpeakSoundToggle from './SpeakSoundToggle';
 
 /** Daily-goal ring: today's XP against the 20 XP goal (SVG circle). */
 function DailyGoalRing({ todayXp, goalXp }: { todayXp: number; goalXp: number }) {
+  const { lang } = useLanguage();
+  const label = lang === 'bn'
+    ? `আজকের লক্ষ্য ${goalXp} XP — আজ ${todayXp} XP`
+    : `Daily goal ${goalXp} XP — ${todayXp} XP today`;
   const r = 15;
   const c = 2 * Math.PI * r;
   const done = Math.min(todayXp, goalXp);
@@ -19,8 +23,9 @@ function DailyGoalRing({ todayXp, goalXp }: { todayXp: number; goalXp: number })
   return (
     <span
       className="ev-speak-goal"
-      title={`আজকের লক্ষ্য ${goalXp} XP — আজ ${todayXp} XP`}
-      aria-label={`আজকের লক্ষ্য ${goalXp} XP — আজ ${todayXp} XP`}
+      role="img"
+      title={label}
+      aria-label={label}
     >
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r={r} fill="none" stroke="var(--hatch-widget-border, #d8dee2)" strokeWidth="5" />
@@ -63,7 +68,7 @@ export default function SpeakStatsBar({
       <span className="ev-speak-stat" title={lang === 'bn' ? 'রত্ন' : 'Gems'}>
         <span aria-hidden="true">◆</span> {state.gems}
       </span>
-      <DailyGoalRing todayXp={state.todayXp} goalXp={state.dailyGoalXp ?? SPEAK_DAILY_GOAL_XP} />
+      <DailyGoalRing todayXp={state.todayDate === localDateString(new Date()) ? state.todayXp : 0} goalXp={state.dailyGoalXp ?? SPEAK_DAILY_GOAL_XP} />
       <SpeakSoundToggle />
       <button
         type="button"

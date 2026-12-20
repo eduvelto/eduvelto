@@ -153,7 +153,7 @@ export const SPEAK_GAME_WORDS: CourseVocab[] = [
   { en: 'sea / beach', bn: 'সমুদ্র / সৈকত' },
   { en: 'hotel', bn: 'হোটেল' },
   { en: 'sunny', bn: 'রোদেলা' },
-  { en: 'cloudy', bn: 'মে�ঘলা' },
+  { en: 'cloudy', bn: 'মেঘলা' },
   { en: 'rainy', bn: 'বৃষ্টির দিন' },
   { en: 'hot / cold', bn: 'গরম / ঠান্ডা' },
   { en: 'summer / winter', bn: 'গ্রীষ্ম / শীত' },

@@ -132,7 +132,10 @@ function parseDate(s: string): Date | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
   if (!m) return null;
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return Number.isNaN(d.getTime()) ? null : d;
+  // Reject overflow dates (2026-02-31 rolls into March) so corrupt
+  // storage can never produce a wrong streak gap.
+  if (Number.isNaN(d.getTime()) || localDateString(d) !== s) return null;
+  return d;
 }
 
 /** Whole calendar days between two local dates (b - a). */
@@ -180,11 +183,11 @@ export function loadSpeakState(storage: SpeakStorage | null = defaultStorage()):
       xp: num(p.xp),
       gems: num(p.gems),
       streak: num(p.streak),
-      lastActiveDate: typeof p.lastActiveDate === 'string' ? p.lastActiveDate : '',
+      lastActiveDate: typeof p.lastActiveDate === 'string' && parseDate(p.lastActiveDate) ? p.lastActiveDate : '',
       freezes: num(p.freezes),
       completedLessons: strArr(p.completedLessons),
       placementPassed: p.placementPassed === true,
-      todayDate: typeof p.todayDate === 'string' ? p.todayDate : '',
+      todayDate: typeof p.todayDate === 'string' && parseDate(p.todayDate) ? p.todayDate : '',
       todayXp: num(p.todayXp),
       firstWinDone: p.firstWinDone === true,
       accessories: strArr(p.accessories),
@@ -195,7 +198,7 @@ export function loadSpeakState(storage: SpeakStorage | null = defaultStorage()):
       gamesCompleted: num(p.gamesCompleted),
       roleplaysCompleted: num(p.roleplaysCompleted),
       perfectLessons: num(p.perfectLessons),
-      lastDailyDate: typeof p.lastDailyDate === 'string' ? p.lastDailyDate : '',
+      lastDailyDate: typeof p.lastDailyDate === 'string' && parseDate(p.lastDailyDate) ? p.lastDailyDate : '',
       dailyGoalXp: (SPEAK_DAILY_GOAL_CHOICES as readonly number[]).includes(p.dailyGoalXp as number)
         ? (p.dailyGoalXp as number)
         : 20,
@@ -227,7 +230,12 @@ export function applyActivityDay(
     return { streak: 1, lastActiveDate: today, freezes: state.freezes, usedFreeze: false };
   }
   const gap = daysBetween(state.lastActiveDate, today);
-  if (gap === null || gap <= 0) {
+  if (gap === null) {
+    // Corrupt stored date: restart today rather than freezing the
+    // streak forever (the old code kept the bad date for good).
+    return { streak: 1, lastActiveDate: today, freezes: state.freezes, usedFreeze: false };
+  }
+  if (gap <= 0) {
     // Same day (or clock moved backwards): streak unchanged.
     return { streak: state.streak, lastActiveDate: state.lastActiveDate, freezes: state.freezes, usedFreeze: false };
   }
@@ -249,7 +257,7 @@ export interface LessonReward {
 }
 
 export function lessonReward(mistakes: number): LessonReward {
-  const perfect = mistakes === 0;
+  const perfect = Math.max(0, Math.floor(mistakes) || 0) === 0;
   return {
     xp: SPEAK_XP_PER_LESSON + (perfect ? SPEAK_XP_PERFECT_BONUS : 0),
     gems: SPEAK_GEMS_PER_LESSON + (perfect ? SPEAK_GEMS_PERFECT_BONUS : 0),
@@ -284,6 +292,7 @@ export function awardXp(
   } = {},
 ): AwardResult {
   const { streakDay = false, today = new Date(), storage = defaultStorage(), patch = {} } = opts;
+  amount = Number.isFinite(amount) ? Math.max(0, Math.floor(amount)) : 0;
   const todayStr = localDateString(today);
   const applied = streakDay
     ? applyActivityDay(state, todayStr)
@@ -369,6 +378,7 @@ export function completeReviewSession(
   today: Date = new Date(),
   storage: SpeakStorage | null = defaultStorage(),
 ): AwardResult {
+  correctCount = Math.max(0, Math.floor(correctCount) || 0);
   return awardXp(state, correctCount * SPEAK_XP_PER_REVIEW_CORRECT, {
     streakDay: true,
     today,
@@ -387,12 +397,16 @@ export function completeFirstWin(
   return awardXp(state, SPEAK_XP_FIRST_WIN, { today, storage, patch: { firstWinDone: true } });
 }
 
-/** Daily Challenge: +10 XP + streak day. Callers enforce once per day. */
+/** Daily Challenge: +10 XP + streak day, once per calendar day
+    (enforced here, so a remount/replay can never double-award). */
 export function completeDailyChallenge(
   state: SpeakState,
   today: Date = new Date(),
   storage: SpeakStorage | null = defaultStorage(),
 ): AwardResult {
+  if (state.lastDailyDate === localDateString(today)) {
+    return { state, usedFreeze: false, earnedFreeze: false, newAchievements: [] };
+  }
   return awardXp(state, SPEAK_XP_DAILY_CHALLENGE, {
     streakDay: true,
     today,
@@ -432,6 +446,7 @@ export function completeGame(
   opts: { adventure?: boolean; today?: Date; storage?: SpeakStorage | null } = {},
 ): { state: SpeakState; reward: GameReward; newAchievements: string[] } {
   const { adventure = false, today = new Date(), storage = defaultStorage() } = opts;
+  correctCount = Math.max(0, Math.floor(correctCount) || 0);
   const reward: GameReward = adventure
     ? { xp: SPEAK_XP_ADVENTURE_COMPLETE, gems: SPEAK_GEMS_ADVENTURE_COMPLETE }
     : { xp: correctCount * SPEAK_XP_PER_GAME_CORRECT + SPEAK_XP_GAME_COMPLETE, gems: 0 };

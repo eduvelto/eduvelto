@@ -115,7 +115,7 @@ function FirstWinCard({
               </div>
               {picked !== null && !correct ? (
                 <p style={{ fontSize: 14, color: 'var(--muted)', margin: '8px 0 0' }}>
-                  {lang === 'bn' ? 'সঠিক উত্তরটি দেখো, আবার চেষ্টা করো — হবে!' : 'See the right answer and try again — you will get it!'}
+                  {lang === 'bn' ? 'এটি নয় — আরেকটি বেছে নাও, হবে!' : 'Not that one — pick another, you will get it!'}
                 </p>
               ) : null}
             </>
@@ -202,7 +202,15 @@ export default function SpeakHubPage() {
                 ? `আজ ${todayXp}/${goal} XP · ধারা ${state.streak} দিন${speakMistakes > 0 ? ` · ${speakMistakes}টি রিভিউ বাকি` : ''}`
                 : `Today ${todayXp}/${goal} XP · ${state.streak}-day streak${speakMistakes > 0 ? ` · ${speakMistakes} review(s) due` : ''}`}
             </p>
-            <div className="ev-speak-progress" aria-label={lang === 'bn' ? 'আজকের লক্ষ্য' : 'Daily goal'} style={{ marginBottom: 12 }}>
+            <div
+              className="ev-speak-progress"
+              role="progressbar"
+              aria-label={lang === 'bn' ? 'আজকের লক্ষ্য' : 'Daily goal'}
+              aria-valuemin={0}
+              aria-valuemax={goal}
+              aria-valuenow={Math.min(todayXp, goal)}
+              style={{ marginBottom: 12 }}
+            >
               <div className="ev-speak-progress__bar" style={{ width: `${pct}%` }} />
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -302,7 +310,13 @@ export default function SpeakHubPage() {
                             </div>
                           ) : null}
                           {isLocked ? (
-                            <span className={nodeClass}>{inner}</span>
+                            <span
+                              className={nodeClass}
+                              role="img"
+                              aria-label={`${lang === 'bn' ? lesson.titleBn : lesson.titleEn} — ${lang === 'bn' ? 'আগের পাঠ শেষ করলে খুলবে' : 'locked, finish the earlier lessons to open'}`}
+                            >
+                              {inner}
+                            </span>
                           ) : (
                             <Link to={lesson.path} className={nodeClass}>
                               {inner}
@@ -454,6 +468,7 @@ export default function SpeakHubPage() {
                 key={a.id}
                 className={`ev-speak-badge${unlocked ? ' ev-speak-badge--on' : ''}`}
                 title={lang === 'bn' ? a.descBn : a.descEn}
+                aria-label={`${lang === 'bn' ? a.titleBn : a.titleEn} — ${unlocked ? (lang === 'bn' ? 'অর্জিত' : 'unlocked') : (lang === 'bn' ? 'এখনো অর্জিত নয়' : 'not yet unlocked')}: ${lang === 'bn' ? a.descBn : a.descEn}`}
               >
                 <span aria-hidden="true">{unlocked ? '★' : '☆'}</span>
                 <span>{lang === 'bn' ? a.titleBn : a.titleEn}</span>

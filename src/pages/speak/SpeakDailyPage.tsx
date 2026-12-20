@@ -12,6 +12,7 @@ import { Button, LinkButton } from '../../components/ui';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { recordMistakeQuestions } from '../../lib/mistakeBank';
 import { dailyChallengeExercises } from '../../lib/speakDaily';
+import { SPEAK_XP_DAILY_CHALLENGE } from '../../lib/speakCourse';
 import { completeDailyChallenge, loadSpeakState, localDateString, type SpeakState } from '../../lib/speakProgress';
 import MithuMascot from '../../components/speak/MithuMascot';
 import SpeakExercise, { type ExerciseResult } from '../../components/speak/SpeakExercise';
@@ -20,7 +21,11 @@ import SpeakStatsBar from '../../components/speak/SpeakStatsBar';
 export default function SpeakDailyPage() {
   const { lang } = useLanguage();
   const [state, setState] = useState(() => loadSpeakState());
-  const exercises = useMemo(() => dailyChallengeExercises(), []);
+  const [initialCompleted] = useState(() => state.completedLessons);
+  const exercises = useMemo(
+    () => dailyChallengeExercises(new Date(), initialCompleted),
+    [initialCompleted],
+  );
   const [index, setIndex] = useState(0);
   const [hearts, setHearts] = useState(3);
   const [mistakes, setMistakes] = useState(0);
@@ -40,7 +45,7 @@ export default function SpeakDailyPage() {
     savedRef.current = true;
     const awarded = completeDailyChallenge(loadSpeakState());
     setState(awarded.state);
-    setReward({ state: awarded.state, xp: 10 });
+    setReward({ state: awarded.state, xp: SPEAK_XP_DAILY_CHALLENGE });
     setPhase('complete');
   }
 
@@ -49,16 +54,20 @@ export default function SpeakDailyPage() {
       const nextMistakes = mistakes + 1;
       setMistakes(nextMistakes);
       if (result.mockQuestion) {
-        recordMistakeQuestions([result.mockQuestion], 'speak', 'speak-greetings');
+        recordMistakeQuestions([result.mockQuestion], 'speak', 'speak-daily');
       }
       const nextHearts = hearts - 1;
       setHearts(nextHearts);
-      if (nextHearts <= 0) setPhase('failed');
+      // Feedback first; the failed screen waits for Continue.
     }
   }
 
   function handleNext(): void {
     if (phase === 'failed') return;
+    if (hearts <= 0) {
+      setPhase('failed');
+      return;
+    }
     if (isLast) finish();
     else setIndex((i) => i + 1);
   }
@@ -133,10 +142,17 @@ export default function SpeakDailyPage() {
       ) : exercise ? (
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '16px 0' }}>
-            <div className="ev-speak-progress" aria-label={lang === 'bn' ? 'অগ্রগতি' : 'Progress'}>
+            <div
+              className="ev-speak-progress"
+              role="progressbar"
+              aria-label={lang === 'bn' ? 'অগ্রগতি' : 'Progress'}
+              aria-valuemin={0}
+              aria-valuemax={total}
+              aria-valuenow={index}
+            >
               <div className="ev-speak-progress__bar" style={{ width: `${((index + 1) / total) * 100}%` }} />
             </div>
-            <span aria-label={`${hearts} hearts`} style={{ fontSize: 16, whiteSpace: 'nowrap', marginLeft: 12 }}>
+            <span role="img" aria-label={lang === 'bn' ? `${hearts}টি হার্ট বাকি` : `${hearts} hearts left`} style={{ fontSize: 16, whiteSpace: 'nowrap', marginLeft: 12 }}>
               {'♥'.repeat(hearts)}
               {'♡'.repeat(Math.max(0, 3 - hearts))}
             </span>

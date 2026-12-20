@@ -32,8 +32,9 @@ import SpeakSoundToggle from '../../components/speak/SpeakSoundToggle';
 import SpeakExercise, { type ExerciseResult } from '../../components/speak/SpeakExercise';
 
 function HeartRow({ hearts }: { hearts: number }) {
+  const { lang } = useLanguage();
   return (
-    <span aria-label={`${hearts} hearts`} style={{ display: 'inline-flex', gap: 2 }}>
+    <span role="img" aria-label={lang === 'bn' ? `${hearts}টি হার্ট বাকি` : `${hearts} hearts left`} style={{ display: 'inline-flex', gap: 2 }}>
       {Array.from({ length: SPEAK_HEARTS_PER_LESSON }, (_, i) => (
         <svg key={i} width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
           <path
@@ -137,7 +138,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
       const nextMistakes = mistakes + 1;
       setMistakes(nextMistakes);
       if (result.mockQuestion) {
-        recordMistakeQuestions([result.mockQuestion], 'speak', 'speak-greetings');
+        recordMistakeQuestions([result.mockQuestion], 'speak', unit.slug);
       }
       const nextHearts = hearts - 1;
       setHearts(nextHearts);
@@ -145,15 +146,19 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
         setRetriedIds((r) => [...r, exercise.id]);
         setQueueIds((q) => [...(q.length > 0 ? q : lessonExerciseIds), exercise.id]);
       }
-      if (nextHearts <= 0) {
-        playSpeakFail();
-        setPhase('failed');
-      }
+      // Out of hearts: still show this answer's feedback first —
+      // the failed screen comes when Continue is tapped, so the
+      // learner always sees the correct answer and explanation.
     }
   }
 
   function handleNext(): void {
     if (phase !== 'playing') return;
+    if (hearts <= 0) {
+      playSpeakFail();
+      setPhase('failed');
+      return;
+    }
     if (isLast) {
       // `answered` already includes this last exercise (handleDone
       // ran before Continue was tapped) — do not add 1 again.
@@ -196,7 +201,15 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
       {phase === 'playing' ? (
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-            <div className="ev-speak-progress" aria-label={lang === 'bn' ? 'পাঠের অগ্রগতি' : 'Lesson progress'}>
+            <div
+              className="ev-speak-progress"
+              role="progressbar"
+              aria-label={lang === 'bn' ? 'পাঠের অগ্রগতি' : 'Lesson progress'}
+              aria-valuemin={0}
+              aria-valuemax={total}
+              aria-valuenow={index}
+              aria-valuetext={lang === 'bn' ? `প্রশ্ন ${index + 1} / ${total}` : `Question ${index + 1} of ${total}`}
+            >
               <div
                 className="ev-speak-progress__bar"
                 style={{ width: `${Math.round((index / total) * 100)}%` }}

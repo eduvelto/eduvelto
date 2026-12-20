@@ -5687,6 +5687,21 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   cursor: pointer;
 }
 .ev-speak-tile:disabled { opacity: 0.4; cursor: default; }
+/* Speak quality pass (20 Dec 2026): 44px touch targets, a visible
+   keyboard focus ring on every speak control, and long words wrap
+   inside their button instead of overflowing a phone screen. */
+.ev-speak-option, .ev-speak-match, .ev-speak-tile,
+.ev-speak-continue, .ev-speak-check, .ev-speak-ghost {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.ev-speak-option:focus-visible, .ev-speak-match:focus-visible,
+.ev-speak-tile:focus-visible, .ev-speak-continue:focus-visible,
+.ev-speak-check:focus-visible, .ev-speak-ghost:focus-visible,
+.ev-speak-freeze:focus-visible, .ev-speak-sound-toggle:focus-visible {
+  outline: 3px solid var(--forest, #166534);
+  outline-offset: 2px;
+}
 
 /* Eduvelto Speak — Phase B (1 Dec 2026): retention layer + games. */
 .ev-speak-goal { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; }

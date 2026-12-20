@@ -64,7 +64,14 @@ function isMistakeEntry(value: unknown): value is MistakeEntry {
   const q = e.question as Record<string, unknown> | null;
   if (!q || typeof q !== 'object') return false;
   if (typeof q.id !== 'string' || typeof q.questionText !== 'string') return false;
-  if (!Array.isArray(q.options) || typeof q.correctLetter !== 'string') return false;
+  if (!Array.isArray(q.options) || q.options.length < 2 || typeof q.correctLetter !== 'string') return false;
+  // Options must be {letter, text} — a foreign/legacy shape would
+  // render blank buttons in review, so drop those entries.
+  if (!q.options.every((o) => o && typeof o === 'object'
+    && typeof (o as Record<string, unknown>).letter === 'string'
+    && typeof (o as Record<string, unknown>).text === 'string'
+    && ((o as Record<string, unknown>).text as string).trim() !== '')) return false;
+  if (!q.options.some((o) => (o as Record<string, unknown>).letter === q.correctLetter)) return false;
   if (typeof q.explanation !== 'string') return false;
   return (
     typeof e.exam === 'string' &&
@@ -92,7 +99,20 @@ export function loadMistakeBank(storage: MistakeStorage | null = defaultStorage(
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(isMistakeEntry).slice(0, MISTAKE_BANK_MAX_ENTRIES);
+    const seen = new Set<string>();
+    const clean: MistakeEntry[] = [];
+    for (const e of parsed.filter(isMistakeEntry)) {
+      if (seen.has(e.question.id)) continue;
+      seen.add(e.question.id);
+      clean.push({
+        ...e,
+        missCount: Math.max(1, Math.floor(e.missCount) || 1),
+        strength: Math.min(3, Math.max(0, Math.floor(e.strength ?? 0) || 0)),
+        dueAt: e.dueAt && !Number.isNaN(Date.parse(e.dueAt)) ? e.dueAt : undefined,
+      });
+    }
+    // Newest-missed last: keep the LAST 500, not the oldest 500.
+    return clean.slice(-MISTAKE_BANK_MAX_ENTRIES);
   } catch {
     return [];
   }
@@ -104,14 +124,14 @@ export function mistakeBankCount(storage: MistakeStorage | null = defaultStorage
 }
 
 /** Shared upsert: bump-or-push each question, newest-missed last, capped. */
-function upsertMistakes(bank: MistakeEntry[], questions: MockQuestion[], now: string): MistakeEntry[] {
+function upsertMistakes(bank: MistakeEntry[], questions: MockQuestion[], now: string, exam = '', subject = ''): MistakeEntry[] {
   for (const q of questions) {
     const idx = bank.findIndex((e) => e.question.id === q.id);
     if (idx >= 0) {
       const [existing] = bank.splice(idx, 1);
       bank.push({ ...existing, question: q, missedAt: now, missCount: existing.missCount + 1, strength: 0, dueAt: now });
     } else {
-      bank.push({ question: q, exam: '', subject: '', missedAt: now, missCount: 1 });
+      bank.push({ question: q, exam, subject, missedAt: now, missCount: 1 });
     }
   }
   return bank.length > MISTAKE_BANK_MAX_ENTRIES
@@ -140,9 +160,7 @@ export function recordMistakes(
   if (wrong.length === 0) return loadMistakeBank(storage);
   const bank = loadMistakeBank(storage);
   const now = new Date().toISOString();
-  const trimmed = upsertMistakes(bank, wrong, now).map((e) =>
-    e.exam === '' ? { ...e, exam, subject } : e,
-  );
+  const trimmed = upsertMistakes(bank, wrong, now, exam, subject);
   persistMistakeBank(trimmed, storage);
   return trimmed;
 }
@@ -162,9 +180,7 @@ export function recordMistakeQuestions(
   if (questions.length === 0) return loadMistakeBank(storage);
   const bank = loadMistakeBank(storage);
   const now = new Date().toISOString();
-  const trimmed = upsertMistakes(bank, questions, now).map((e) =>
-    e.exam === '' ? { ...e, exam, subject } : e,
-  );
+  const trimmed = upsertMistakes(bank, questions, now, exam, subject);
   persistMistakeBank(trimmed, storage);
   return trimmed;
 }
@@ -212,9 +228,11 @@ export function removeMistakes(
   return kept;
 }
 
-/** Review intervals by new strength: 1, 3, 7 days; strength 3 graduates. */
+/** Review intervals by new strength: 1, 3, 7 days; the next
+    correct answer after the 7-day round graduates the item
+    (strength 4). Graduating at 3 made the 7-day round unreachable. */
 export const REVIEW_INTERVAL_DAYS = [1, 3, 7] as const;
-export const REVIEW_GRADUATE_STRENGTH = 3;
+export const REVIEW_GRADUATE_STRENGTH = 4;
 
 /** True when an entry is due for spaced review now. */
 export function isMistakeDue(entry: MistakeEntry, now: Date = new Date()): boolean {
@@ -225,7 +243,7 @@ export function isMistakeDue(entry: MistakeEntry, now: Date = new Date()): boole
 
 /**
  * Record a spaced-review answer. Correct: strength +1 and the next
- * review is scheduled 1/3/7 days out; at strength 3 the item
+ * review is scheduled 1/3/7 days out; at strength 4 the item
  * graduates and leaves the bank. Wrong: strength resets to 0, due
  * again tomorrow, miss count bumped. Returns the updated entry, or
  * null when it graduated / was not found.

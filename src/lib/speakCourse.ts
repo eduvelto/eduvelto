@@ -192,12 +192,37 @@ export function joinTiles(tiles: string[]): string {
   return out;
 }
 
-/** Normalise typed / heard text for comparison: case, spaces and punctuation ignored. */
+/** Contractions a learner may type for a dictation the device read
+    in full ("I am fine" heard, "I'm fine" typed) — both are the
+    same correct English, so both normalise to the full form. */
+const SPOKEN_CONTRACTIONS: Record<string, string> = {
+  "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is',
+  "it's": 'it is', "we're": 'we are', "they're": 'they are',
+  "i've": 'i have', "we've": 'we have', "they've": 'they have',
+  "i'll": 'i will', "you'll": 'you will', "he'll": 'he will',
+  "she'll": 'she will', "we'll": 'we will', "they'll": 'they will',
+  "don't": 'do not', "doesn't": 'does not', "didn't": 'did not',
+  "can't": 'cannot', "couldn't": 'could not', "won't": 'will not',
+  "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not',
+  "weren't": 'were not', "haven't": 'have not', "hasn't": 'has not',
+  "let's": 'let us', "what's": 'what is', "that's": 'that is',
+  "there's": 'there is', "here's": 'here is',
+};
+
+/** Normalise typed / heard text for comparison: case, spaces and
+    punctuation ignored; hyphens count as spaces ("twenty-five" =
+    "twenty five") and contractions expand to their full form. */
 export function normaliseSpoken(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[.,!?;:'’“”"()]/g, '')
+    .replace(/[’‘]/g, "'")
+    .replace(/[-–—]/g, ' ')
+    .split(/\s+/)
+    .map((w) => SPOKEN_CONTRACTIONS[w.replace(/[.,!?;:"“”()]/g, '')] ?? w)
+    .join(' ')
+    .replace(/[.,!?;:'"“”()]/g, '')
     .replace(/\s+/g, ' ')
+    .replace(/\bcan not\b/g, 'cannot')
     .trim();
 }
 
@@ -11532,10 +11557,17 @@ export function speakLessonLocked(completedIds: string[], lessonId: string): boo
 }
 
 /** The first unfinished lesson on the path (the "next lesson"),
-    or null when the whole path is done. */
+    or null when the whole path is done. Alphabet & Sounds is a
+    warm-up that never blocks (see speakLessonLocked): a learner
+    who already finished later lessons before it existed is sent
+    to their real next lesson, not back to the alphabet. */
 export function speakCurrentLessonId(completedIds: string[]): string | null {
   const order = allSpeakLessons().map(({ lesson }) => lesson.id);
-  return order.find((id) => !completedIds.includes(id)) ?? null;
+  const startedBeyondWarmup = completedIds.some((id) => !id.startsWith('alphabet-sounds-'));
+  const chain = startedBeyondWarmup
+    ? order.filter((id) => !id.startsWith('alphabet-sounds-'))
+    : order;
+  return chain.find((id) => !completedIds.includes(id)) ?? null;
 }
 
 type MockLetter = 'A' | 'B' | 'C' | 'D';
@@ -11549,6 +11581,13 @@ const MOCK_LETTERS: MockLetter[] = ['A', 'B', 'C', 'D'];
  * the same cast), while exam/subject ('speak' /
  * 'speak-greetings') identify the real source.
  */
+/** Stable small hash of an exercise id (review option placement). */
+function hashId(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i += 1) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return h;
+}
+
 function mkMockQuestion(
   id: string,
   questionText: string,
@@ -11556,12 +11595,22 @@ function mkMockQuestion(
   correctIndex: number,
   explanation: string,
 ): MockQuestion {
+  // Keep the correct option plus up to three distinct distractors,
+  // then rotate the list so the correct answer lands in a position
+  // that varies by exercise. Without this, listen/match/order
+  // review questions always had the answer at A (78% of the bank)
+  // and learners could pass review by tapping the first option.
+  const correct = optionTexts[correctIndex];
+  const distractors = [...new Set(optionTexts.filter((t, i) => i !== correctIndex && t !== correct))].slice(0, 3);
+  const base = [correct, ...distractors];
+  const target = base.length > 1 ? hashId(id) % base.length : 0;
+  const rotated = base.map((_, i) => base[(i - target + base.length) % base.length]);
   return {
     id,
     topic: 'grammar',
     questionText,
-    options: optionTexts.slice(0, 4).map((text, i) => ({ letter: MOCK_LETTERS[i], text })),
-    correctLetter: MOCK_LETTERS[correctIndex],
+    options: rotated.map((text, i) => ({ letter: MOCK_LETTERS[i], text })),
+    correctLetter: MOCK_LETTERS[target],
     explanation,
   } as MockQuestion;
 }
@@ -11593,9 +11642,16 @@ export function exerciseToMockQuestion(
           l.exercises.filter((e): e is ListenExercise => e.kind === 'listen').map((e) => e.text),
         ),
       ).filter((t) => t !== ex.text);
-      const distractors = pool.slice(0, 2);
+      // Pick distractors by exercise hash, not always the first two
+      // sentences of the course (the same pair gave the game away).
+      const uniquePool = [...new Set(pool)];
+      const start = uniquePool.length > 0 ? hashId(ex.id) % uniquePool.length : 0;
+      const distractors = [0, 1, 2]
+        .map((k) => uniquePool[(start + k * 37) % Math.max(1, uniquePool.length)])
+        .filter((t): t is string => Boolean(t));
+      for (let i = distractors.length - 1; i > 0; i -= 1) if (distractors.indexOf(distractors[i]) < i) distractors.splice(i, 1);
       for (const fb of ['Hello, Rina. How are you?', 'Good morning, Karim!']) {
-        if (distractors.length >= 2) break;
+        if (distractors.length >= 3) break;
         if (fb !== ex.text && !distractors.includes(fb)) distractors.push(fb);
       }
       // Review re-tests the same knowledge as translation — the
@@ -11604,7 +11660,7 @@ export function exerciseToMockQuestion(
       return mkMockQuestion(
         `speak-${ex.id}`,
         `“${ex.textBn}” — ইংরেজিতে কোন বাক্যটি?`,
-        [ex.text, ...distractors.slice(0, 2)],
+        [ex.text, ...distractors.slice(0, 3)],
         0,
         explanation,
       );
@@ -11615,7 +11671,7 @@ export function exerciseToMockQuestion(
       return mkMockQuestion(
         `speak-${ex.id}`,
         `“${target.en}”-এর বাংলা কী?`,
-        [target.bn, ...others.slice(0, 2)],
+        [target.bn, ...others.slice(0, 3)],
         0,
         explanation,
       );
@@ -11626,11 +11682,12 @@ export function exerciseToMockQuestion(
         joinTiles([...ex.tiles].reverse()),
         joinTiles([...ex.tiles].sort()),
         joinTiles([ex.tiles[ex.tiles.length - 1], ...ex.tiles.slice(0, -1)]),
+        joinTiles([...ex.tiles.slice(1), ex.tiles[0]]),
       ];
       const options = [correct];
       for (const c of candidates) {
         if (c !== correct && !options.includes(c)) options.push(c);
-        if (options.length === 3) break;
+        if (options.length === 4) break;
       }
       return mkMockQuestion(
         `speak-${ex.id}`,

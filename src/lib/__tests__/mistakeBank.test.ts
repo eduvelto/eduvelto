@@ -209,6 +209,9 @@ describe('mistake bank — Speak review helpers (1 Dec 2026)', () => {
     expect(c?.dueAt).toBe('2026-12-21T10:00:00.000Z');
     scheduleMistakeReview('s1', true, t0, storage);
     scheduleMistakeReview('s1', true, t0, storage);
+    const sevenDay = scheduleMistakeReview('s1', true, t0, storage);
+    expect(sevenDay?.strength).toBe(3);
+    expect(sevenDay?.dueAt).toBe('2026-12-27T10:00:00.000Z');
     const grad = scheduleMistakeReview('s1', true, t0, storage);
     expect(grad).toBeNull();
     expect(loadMistakeBank(storage)).toEqual([]);
