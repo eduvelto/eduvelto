@@ -95,11 +95,13 @@ export function assignTimings(texts: string[], durationSec: number, startAt = 0)
   const weights = texts.map((t) => Math.max(4, t.length));
   const total = weights.reduce((a, b) => a + b, 0);
   const gap = texts.length > 1 ? Math.min(0.08, durationSec / texts.length / 10) : 0;
-  const usable = Math.max(0.1, durationSec - gap * (texts.length - 1));
+  const usable = Math.max(0, durationSec - gap * (texts.length - 1));
   let cursor = startAt;
   return texts.map((text, i) => {
     const span = (weights[i] / total) * usable;
-    const cue: CaptionCue = { id: i + 1, start: round3(cursor), end: round3(cursor + span), text };
+    const st = round3(Math.min(cursor, startAt + durationSec));
+    const en = round3(Math.min(Math.max(cursor + span, st + 0.001), startAt + durationSec));
+    const cue: CaptionCue = { id: i + 1, start: st, end: Math.max(en, st), text };
     cursor += span + gap;
     return cue;
   });

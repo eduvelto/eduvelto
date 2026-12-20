@@ -194,3 +194,10 @@ describe('caption all-features', () => {
     expect(cues[0]).toMatchObject({ start: 2.5, end: 4 });
   });
 });
+
+describe('assignTimings tiny duration', () => {
+  it('never exceeds a tiny duration', () => {
+    const cues = assignTimings(['এক', 'দুই', 'তিন', 'চার', 'পাঁচ'], 0.05);
+    for (const c of cues) { expect(c.end).toBeLessThanOrEqual(0.051); expect(c.end).toBeGreaterThan(c.start); }
+  });
+});
