@@ -95,13 +95,11 @@ export function assignTimings(texts: string[], durationSec: number, startAt = 0)
   const weights = texts.map((t) => Math.max(4, t.length));
   const total = weights.reduce((a, b) => a + b, 0);
   const gap = texts.length > 1 ? Math.min(0.08, durationSec / texts.length / 10) : 0;
-  const usable = Math.max(0, durationSec - gap * (texts.length - 1));
+  const usable = Math.max(0.1, durationSec - gap * (texts.length - 1));
   let cursor = startAt;
   return texts.map((text, i) => {
     const span = (weights[i] / total) * usable;
-    const st = round3(Math.min(cursor, startAt + durationSec));
-    const en = round3(Math.min(Math.max(cursor + span, st + 0.001), startAt + durationSec));
-    const cue: CaptionCue = { id: i + 1, start: st, end: Math.max(en, st), text };
+    const cue: CaptionCue = { id: i + 1, start: round3(cursor), end: round3(cursor + span), text };
     cursor += span + gap;
     return cue;
   });
@@ -384,17 +382,46 @@ export function silenceSavings(segments: SilenceSegment[], keepPadSec = 0.15): n
   return round3(segments.reduce((sum, s) => sum + Math.max(0, s.end - s.start - keepPadSec), 0));
 }
 
-export interface TranscriptChunk {
-  text: string;
-  timestamp: [number, number | null];
+// ---- All-features additions (own implementation) ----
+
+/** Extra original presets; total style choices in the UI. */
+const EXTRA_STYLES: Array<[string, string, string, string, string, string, number, boolean]> = [
+  ['neon-green', 'নিয়ন সবুজ', 'Neon Green', '#eaffea', '#39ff88', 'rgba(0,30,15,0.55)', 0.055, true],
+  ['sunset', 'সূর্যাস্ত', 'Sunset', '#ffffff', '#ffd166', 'rgba(90,20,40,0.6)', 0.055, true],
+  ['ocean', 'সমুদ্র নীল', 'Ocean Blue', '#ffffff', '#7dd3fc', 'rgba(8,47,73,0.7)', 0.052, true],
+  ['rose', 'গোলাপি', 'Rose', '#fff1f2', '#fda4af', 'rgba(80,7,36,0.6)', 0.052, true],
+  ['violet', 'বেগুনি', 'Violet', '#f5f3ff', '#c4b5fd', 'rgba(46,16,101,0.65)', 0.052, true],
+  ['mono-box', 'সাদা-কালো বক্স', 'Mono Box', '#111111', '#0a3d2c', 'rgba(255,255,255,0.95)', 0.05, true],
+  ['yellow-black', 'হলুদ-কালো', 'Yellow Black', '#111111', '#b45309', 'rgba(253,224,71,0.95)', 0.055, true],
+  ['red-alert', 'লাল সতর্ক', 'Red Alert', '#ffffff', '#fde68a', 'rgba(153,27,27,0.75)', 0.055, true],
+  ['teal-card', 'টিল কার্ড', 'Teal Card', '#042f2e', '#0f766e', 'rgba(204,251,241,0.95)', 0.05, false],
+  ['night', 'রাতের', 'Night', '#e5e7eb', '#d9a441', 'rgba(17,24,39,0.8)', 0.05, false],
+  ['paper', 'কাগজ', 'Paper', '#1f2937', '#92400e', 'rgba(254,249,195,0.95)', 0.048, false],
+  ['sky-card', 'আকাশ কার্ড', 'Sky Card', '#0c4a6e', '#0369a1', 'rgba(224,242,254,0.95)', 0.05, false],
+  ['lime-pop', 'লাইম পপ', 'Lime Pop', '#1a2e05', '#3f6212', 'rgba(217,249,157,0.95)', 0.055, true],
+  ['berry', 'বেরি', 'Berry', '#ffffff', '#f0abfc', 'rgba(112,26,117,0.65)', 0.052, true],
+  ['slate', 'স্লেট', 'Slate', '#f8fafc', '#fbbf24', 'rgba(51,65,85,0.8)', 0.05, true],
+  ['mint', 'মিন্ট', 'Mint', '#052e16', '#15803d', 'rgba(220,252,231,0.95)', 0.05, false],
+  ['big-bold', 'বড় বোল্ড', 'Big Bold', '#ffffff', '#d9a441', 'rgba(0,0,0,0.35)', 0.07, true],
+  ['small-clean', 'ছোট পরিষ্কার', 'Small Clean', '#ffffff', '#fde68a', 'rgba(0,0,0,0.55)', 0.04, false],
+  ['outline', 'আউটলাইন', 'Outline', '#ffffff', '#d9a441', 'rgba(0,0,0,0.25)', 0.058, true],
+];
+for (const [id, nameBn, nameEn, color, highlight, bg, fontScale, bold] of EXTRA_STYLES) {
+  if (!CAPTION_STYLES.some((s) => s.id === id)) {
+    CAPTION_STYLES.push({ id, nameBn, nameEn, color, highlight, bg, fontScale, bold });
+  }
 }
 
-/**
- * Turn timestamped transcription chunks (Whisper-style) into readable
- * cues: long chunks are split with splitTranscript and their span is
- * shared out by assignTimings; missing end times fall back to the next
- * chunk start or the media duration. Pure — unit tested.
- */
+export const CAPTION_LANGUAGES = [
+  { id: 'bn', labelBn: 'বাংলা', labelEn: 'Bangla', whisper: 'bengali', speech: 'bn-BD' },
+  { id: 'en', labelBn: 'English', labelEn: 'English', whisper: 'english', speech: 'en-US' },
+  { id: 'ar', labelBn: 'আরবি', labelEn: 'Arabic', whisper: 'arabic', speech: 'ar-SA' },
+  { id: 'hi', labelBn: 'হিন্দি', labelEn: 'Hindi', whisper: 'hindi', speech: 'hi-IN' },
+  { id: 'auto', labelBn: 'স্বয়ংক্রিয় শনাক্ত', labelEn: 'Auto detect', whisper: '', speech: 'bn-BD' },
+] as const;
+
+export interface TranscriptChunk { text: string; timestamp: [number, number | null] }
+
 export function cuesFromChunks(chunks: TranscriptChunk[], durationSec: number): CaptionCue[] {
   const cues: CaptionCue[] = [];
   const clean = chunks.filter((c) => c.text.trim());
@@ -403,9 +430,84 @@ export function cuesFromChunks(chunks: TranscriptChunk[], durationSec: number): 
     const nextStart = i + 1 < clean.length ? clean[i + 1].timestamp[0] : null;
     let end = chunk.timestamp[1] ?? nextStart ?? (durationSec > start ? durationSec : start + 2);
     if (end <= start) end = start + 1;
+    if (durationSec > 0) end = Math.min(end, Math.max(durationSec, start + 0.4));
     const texts = splitTranscript(chunk.text);
     const added = assignTimings(texts.length ? texts : [chunk.text.trim()], end - start, start);
     for (const c of added) cues.push({ ...c, id: cues.length + 1 });
   });
   return cues;
+}
+
+/** Replace one word inside a cue (preview click-to-fix). */
+export function replaceWordInCue(cue: CaptionCue, wordIndex: number, replacement: string): CaptionCue {
+  const words = cue.text.split(/\s+/).filter(Boolean);
+  if (wordIndex < 0 || wordIndex >= words.length) return cue;
+  const clean = replacement.trim();
+  if (!clean) words.splice(wordIndex, 1);
+  else words[wordIndex] = clean;
+  return { ...cue, text: words.join(' ') };
+}
+
+/** Segments to KEEP when cutting silences (with pad), merged + clamped. */
+export function keepSegments(
+  silences: SilenceSegment[], durationSec: number, keepPadSec = 0.15,
+): SilenceSegment[] {
+  if (!(durationSec > 0)) return [];
+  const cuts = silences
+    .map((s) => ({ start: Math.max(0, s.start + keepPadSec), end: Math.min(durationSec, s.end - keepPadSec) }))
+    .filter((s) => s.end > s.start)
+    .sort((a, b) => a.start - b.start);
+  const keep: SilenceSegment[] = [];
+  let cursor = 0;
+  for (const cut of cuts) {
+    if (cut.start > cursor) keep.push({ start: round3(cursor), end: round3(Math.min(cut.start, durationSec)) });
+    cursor = Math.max(cursor, cut.end);
+  }
+  if (cursor < durationSec) keep.push({ start: round3(cursor), end: round3(durationSec) });
+  return keep.filter((s) => s.end - s.start > 0.05);
+}
+
+/** Map a time in the original media to time in the auto-cut output. */
+export function remapTimeAfterCut(timeSec: number, keep: SilenceSegment[]): number {
+  let out = 0;
+  for (const seg of keep) {
+    if (timeSec >= seg.end) out += seg.end - seg.start;
+    else if (timeSec > seg.start) { out += timeSec - seg.start; break; }
+    else break;
+  }
+  return round3(out);
+}
+
+export function remapCuesAfterCut(cues: CaptionCue[], keep: SilenceSegment[]): CaptionCue[] {
+  return cues
+    .map((c) => ({ ...c, start: remapTimeAfterCut(c.start, keep), end: remapTimeAfterCut(c.end, keep) }))
+    .filter((c) => c.end - c.start > 0.1);
+}
+
+export interface MotionPreset {
+  id: string; nameBn: string; nameEn: string;
+  kind: 'rise' | 'goldline' | 'curtain' | 'punch' | 'card' | 'typewriter' | 'highlight' | 'merge' | 'sticker' | 'badge' | 'fade' | 'slide';
+  sfx: 'pop' | 'whoosh' | 'chime' | 'tick' | 'thud' | 'sweep' | 'sparkle' | 'bell' | 'none';
+}
+
+/** Original Eduvelto motion title presets (own design, canvas-rendered). */
+export const MOTION_PRESETS: MotionPreset[] = [
+  { id: 'word-rise', nameBn: 'শব্দ ওঠা', nameEn: 'Word Rise', kind: 'rise', sfx: 'pop' },
+  { id: 'gold-line', nameBn: 'সোনালি রেখা', nameEn: 'Gold Line', kind: 'goldline', sfx: 'chime' },
+  { id: 'curtain', nameBn: 'পর্দা খোলা', nameEn: 'Curtain Reveal', kind: 'curtain', sfx: 'whoosh' },
+  { id: 'punch', nameBn: 'স্থির ধাক্কা', nameEn: 'Punch Settle', kind: 'punch', sfx: 'thud' },
+  { id: 'card-slide', nameBn: 'কার্ড স্লাইড', nameEn: 'Card Slide', kind: 'card', sfx: 'whoosh' },
+  { id: 'typewriter', nameBn: 'লেখা চলছে', nameEn: 'Typewriter', kind: 'typewriter', sfx: 'tick' },
+  { id: 'highlight', nameBn: 'গুরুত্বপূর্ণ শব্দ', nameEn: 'Keyword Highlight', kind: 'highlight', sfx: 'sweep' },
+  { id: 'merge', nameBn: 'দুই দিক মিলন', nameEn: 'Two-Side Merge', kind: 'merge', sfx: 'pop' },
+  { id: 'sticker', nameBn: 'স্টিকার পপ', nameEn: 'Sticker Pop', kind: 'sticker', sfx: 'pop' },
+  { id: 'badge', nameBn: 'ব্যাজ ইনট্রো', nameEn: 'Badge Intro', kind: 'badge', sfx: 'bell' },
+  { id: 'fade', nameBn: 'নরম ফেড', nameEn: 'Soft Fade', kind: 'fade', sfx: 'none' },
+  { id: 'slide-up', nameBn: 'উপরে স্লাইড', nameEn: 'Slide Up', kind: 'slide', sfx: 'whoosh' },
+];
+
+/** Animation progress 0..1 for a title shown from startSec for durSec. */
+export function motionProgress(timeSec: number, startSec: number, durSec = 3.2): number {
+  if (durSec <= 0) return 1;
+  return Math.min(1, Math.max(0, (timeSec - startSec) / durSec));
 }

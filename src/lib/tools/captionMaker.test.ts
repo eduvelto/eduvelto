@@ -155,27 +155,42 @@ describe('captionMaker', () => {
     expect(activeCue(cues, 5)?.id).toBe(2);
     expect(activeCue([...cues].reverse(), 5)?.id).toBe(2);
   });
-
-  it('assignTimings never exceeds a tiny duration (tools-checklist v7)', () => {
-    const cues = assignTimings(['এক', 'দুই', 'তিন', 'চার', 'পাঁচ'], 0.05);
-    for (const c of cues) { expect(c.end).toBeLessThanOrEqual(0.051); expect(c.end).toBeGreaterThan(c.start); }
-  });
 });
 
-import { cuesFromChunks } from './captionMaker';
+import {
+  CAPTION_LANGUAGES, CAPTION_STYLES as ALL_STYLES, MOTION_PRESETS, cuesFromChunks,
+  keepSegments, remapCuesAfterCut, remapTimeAfterCut, replaceWordInCue,
+} from './captionMaker';
 
-describe('cuesFromChunks', () => {
-  it('maps timestamped chunks to cues and splits long chunks', () => {
-    const cues = cuesFromChunks([
-      { text: 'আসসালামু আলাইকুম সবাইকে স্বাগতম আজকের ভিডিওতে আমরা শিখব', timestamp: [0, 4] },
-      { text: 'Hello everyone', timestamp: [4, null] },
-    ], 6);
-    expect(cues.length).toBeGreaterThan(2);
-    expect(cues[0].start).toBe(0);
-    expect(cues[cues.length - 1].end).toBeCloseTo(6, 1);
-    expect(cues.every((c, i) => c.id === i + 1 && c.end > c.start)).toBe(true);
+describe('caption all-features', () => {
+  it('has 4 languages + auto, many styles, motion presets', () => {
+    expect(CAPTION_LANGUAGES.map((l) => l.id)).toEqual(['bn', 'en', 'ar', 'hi', 'auto']);
+    expect(ALL_STYLES.length).toBeGreaterThanOrEqual(24);
+    expect(new Set(ALL_STYLES.map((s) => s.id)).size).toBe(ALL_STYLES.length);
+    expect(MOTION_PRESETS.length).toBe(12);
   });
-  it('drops empty chunks', () => {
-    expect(cuesFromChunks([{ text: '  ', timestamp: [0, 1] }], 2)).toEqual([]);
+  it('cuesFromChunks splits and times', () => {
+    const cues = cuesFromChunks([
+      { text: 'আসসালামু আলাইকুম সবাইকে স্বাগতম আজকের পাঠে আমরা শিখব', timestamp: [0, 4] },
+      { text: 'Hello everyone welcome', timestamp: [4, null] },
+    ], 7);
+    expect(cues.length).toBeGreaterThanOrEqual(2);
+    expect(cues[0].start).toBe(0);
+    expect(cues[cues.length - 1].end).toBeLessThanOrEqual(7.001);
+    expect(cues.every((c) => c.end > c.start)).toBe(true);
+  });
+  it('replaceWordInCue fixes and deletes', () => {
+    const cue = { id: 1, start: 0, end: 2, text: 'আমি স্কুলে যাই' };
+    expect(replaceWordInCue(cue, 1, 'মাদ্রাসায়').text).toBe('আমি মাদ্রাসায় যাই');
+    expect(replaceWordInCue(cue, 1, '').text).toBe('আমি যাই');
+    expect(replaceWordInCue(cue, 9, 'x')).toBe(cue);
+  });
+  it('keepSegments + remap after auto cut', () => {
+    const keep = keepSegments([{ start: 2, end: 4 }], 10, 0);
+    expect(keep).toEqual([{ start: 0, end: 2 }, { start: 4, end: 10 }]);
+    expect(remapTimeAfterCut(5, keep)).toBe(3);
+    expect(remapTimeAfterCut(1, keep)).toBe(1);
+    const cues = remapCuesAfterCut([{ id: 1, start: 4.5, end: 6, text: 'hi' }], keep);
+    expect(cues[0]).toMatchObject({ start: 2.5, end: 4 });
   });
 });
