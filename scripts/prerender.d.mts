@@ -173,7 +173,9 @@ export function rewriteInternalHrefs(html: string, lang: string): string;
 // alternates are emitted only for the locales the page is
 // indexable in (see indexableLangsForPath — 5 Dec 2026,
 // locale-noindex build). Noindexed locales get no alternate.
-export function buildSitemapXml(urls: Array<{ loc: string; bn: string; en: string; [lang: string]: string }>): string;
+export function buildSitemapXml(urls: Array<{ loc: string; bn: string; en: string; lastmod?: string; [lang: string]: string | undefined }>): string;
+export function parseSlugVerifiedDates(text: string): Map<string, string>;
+export function loadSitemapLastmods(root: string): Map<string, string>;
 export function buildRobotsTxt(): string;
 export function stripShellSeo(headInner: string): string;
 export function buildHubLinksHtml(barePath: string, lang: string): string | undefined;
