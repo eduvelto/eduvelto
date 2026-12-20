@@ -138,7 +138,7 @@ export default function SpeakLessonPage({ lesson: lessonSlug }: { lesson: string
       const nextMistakes = mistakes + 1;
       setMistakes(nextMistakes);
       if (result.mockQuestion) {
-        recordMistakeQuestions([result.mockQuestion], 'speak', unit.slug);
+        recordMistakeQuestions([result.mockQuestion], 'speak', unit?.slug ?? 'speak');
       }
       const nextHearts = hearts - 1;
       setHearts(nextHearts);
