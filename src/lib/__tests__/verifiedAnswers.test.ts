@@ -60,6 +60,27 @@ describe('Verified Answers Hub data', () => {
     expect(isKnownRoute('/bn/answers/no-such-answer')).toBe(false);
   });
 
+  it('the 16 thinnest answers (20 Dec 2026 batch) carry depth in both languages', () => {
+    // Measured <300 visible words in prerendered bn HTML on
+    // 20 Dec 2026; each gained an original second paragraph +
+    // a 3-row details list (bn/en). Guard against regression.
+    const enriched = [
+      'factorial-of-100', 'what-causes-day-night', 'how-are-rainbows-formed',
+      'what-causes-rain', 'why-is-sky-blue', 'why-is-ocean-blue',
+      'get-e-tin-certificate-online', 'how-many-weeks-in-year',
+      'update-phone-s-software', 'register-mygov-bangladesh', 'chatgpt',
+      'how-is-honey-made', 'what-causes-seasons', 'how-is-glass-made',
+      'how-is-pearl-formed', 'take-screenshot-windows',
+    ];
+    for (const slug of enriched) {
+      const a = verifiedAnswerBySlug(slug);
+      expect(a, slug).toBeDefined();
+      expect(a!.answerBn.length, slug).toBeGreaterThanOrEqual(2);
+      expect(a!.answerEn.length, slug).toBeGreaterThanOrEqual(2);
+      expect(a!.details?.length, slug).toBe(3);
+    }
+  });
+
   it('details labels and values are present in both languages', () => {
     for (const a of VERIFIED_ANSWERS) {
       for (const d of a.details ?? []) {

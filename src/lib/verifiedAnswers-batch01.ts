@@ -85,9 +85,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How do I take a screenshot on Windows?',
     answerBn: [
       'উইন্ডোজে স্ক্রিনশট নেওয়ার সবচেয়ে সহজ উপায় Win + Shift + S — এতে Snipping Tool খুলবে। তারপর মাউস দিয়ে স্ক্রিনের যে অংশ চান, সেটুকু সিলেক্ট করুন; ছবিটি ক্লিপবোর্ডে কপি হবে, যেকোনো জায়গায় Ctrl + V দিয়ে পেস্ট করতে পারবেন। পুরো স্ক্রিনের ছবি ফাইল হিসেবে সংরক্ষণ করতে Win + PrtScn চাপুন — ছবিটি Pictures > Screenshots ফোল্ডারে জমা হবে। শুধু চালু থাকা উইন্ডোটির ছবি নিতে Alt + PrtScn চাপুন।',
+      'Windows 11-এ Snipping Tool দিয়ে স্ক্রিন রেকর্ডও (ভিডিও) করা যায় এবং টাইমার দিয়ে কয়েক সেকেন্ড পরে স্ক্রিনশট নেওয়া যায় — মেনু খোলা অবস্থার ছবি তুলতে এটি কাজে লাগে। কপি করা স্ক্রিনশট পরে খুঁজতে Win + V চেপে ক্লিপবোর্ড ইতিহাস দেখুন। চাইলে Settings > Accessibility > Keyboard থেকে PrtScn কী দিয়েই Snipping Tool খোলার ব্যবস্থা করা যায়।',
     ],
     answerEn: [
       'The easiest way to take a screenshot on Windows is Win + Shift + S — it opens the Snipping Tool. Then select the part of the screen you want with the mouse; the image is copied to the clipboard and you can paste it anywhere with Ctrl + V. To save a picture of the whole screen as a file, press Win + PrtScn — the image is saved in the Pictures > Screenshots folder. To capture only the active window, press Alt + PrtScn.',
+      'On Windows 11, the Snipping Tool can also record the screen (video), and its timer can delay a screenshot by a few seconds — useful for capturing an open menu. Press Win + V to see clipboard history and find a copied screenshot later. You can also set the PrtScn key itself to open the Snipping Tool in Settings > Accessibility > Keyboard.',
+    ],
+        details: [
+      { labelBn: 'অংশবিশেষ', valueBn: 'Win + Shift + S', labelEn: 'Selected area', valueEn: 'Win + Shift + S' },
+      { labelBn: 'পুরো স্ক্রিন ফাইলে', valueBn: 'Win + PrtScn', labelEn: 'Full screen to file', valueEn: 'Win + PrtScn' },
+      { labelBn: 'শুধু চালু উইন্ডো', valueBn: 'Alt + PrtScn', labelEn: 'Active window only', valueEn: 'Alt + PrtScn' },
     ],
     sourceNameBn: 'মাইক্রোসফট',
     sourceNameEn: 'Microsoft',
@@ -235,9 +242,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How do I update my phone\'s software?',
     answerBn: [
       'আইফোন: Settings > General > Software Update-এ যান, তারপর Download and Install চাপুন। আপডেটের আগে চার্জ ৫০%-এর বেশি রাখুন, ওয়াই-ফাইয়ে যুক্ত থাকুন এবং ব্যাকআপ নিয়ে রাখুন। অ্যান্ড্রয়েড: Settings > System > Software update-এ গিয়ে Check for update চাপুন (স্যামসাং ফোনে Settings > Software update > Download and install)।',
+      'আপডেট শুধু নতুন ফিচার আনে না — নিরাপত্তার ফাঁক (security patch) বন্ধ করে, তাই মাসিক নিরাপত্তা আপডেট এলে দেরি না করে ইনস্টল করুন। ফোনের জায়গা কম থাকলে আপডেট আটকে যেতে পারে; আগে অপ্রয়োজনীয় ফাইল সরিয়ে জায়গা খালি করুন। সিস্টেম আপডেটের পর অ্যাপগুলোও আলাদা করে আপডেট করুন (Play Store / App Store থেকে), আর বড় আপডেটের পর ফোন একবার রিস্টার্ট দিন। স্বয়ংক্রিয় আপডেট চালু রাখলে ওয়াই-ফাইয়ে থাকা অবস্থায় ফোন নিজে থেকেই আপডেট নেবে।',
     ],
     answerEn: [
       'iPhone: go to Settings > General > Software Update, then tap Download and Install. Before updating, keep the charge above 50%, stay connected to Wi-Fi, and take a backup. Android: go to Settings > System > Software update and tap Check for update (on Samsung phones: Settings > Software update > Download and install).',
+      'Updates do not only add new features — they close security holes (security patches), so install monthly security updates without delay. If storage is low, an update can get stuck; free up space first. After a system update, update your apps separately too (from the Play Store / App Store), and restart the phone once after a major update. With automatic updates on, the phone updates itself while on Wi-Fi.',
+    ],
+        details: [
+      { labelBn: 'আপডেটের আগে', valueBn: 'চার্জ ৫০%-এর বেশি, ওয়াই-ফাই, ব্যাকআপ', labelEn: 'Before updating', valueEn: 'Charge above 50%, Wi-Fi, backup' },
+      { labelBn: 'নিরাপত্তা আপডেট', valueBn: 'প্রতি মাসে ইনস্টল করুন', labelEn: 'Security updates', valueEn: 'Install every month' },
+      { labelBn: 'আপডেটের পর', valueBn: 'অ্যাপ আপডেট + রিস্টার্ট', labelEn: 'After updating', valueEn: 'Update apps + restart' },
     ],
     sourceNameBn: 'অ্যাপল সাপোর্ট',
     sourceNameEn: 'Apple Support',
@@ -443,9 +457,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'What is ChatGPT?',
     answerBn: [
       'ChatGPT হলো OpenAI-এর তৈরি একটি কথোপকথন-ভিত্তিক এআই চ্যাটবট, যা GPT (Generative Pre-trained Transformer) ল্যাঙ্গুয়েজ মডেলের উপর ভিত্তি করে তৈরি এবং মানুষের ফিডব্যাক দিয়ে প্রশিক্ষিত (RLHF)। এটি আপনার প্রশ্নের উত্তর দেয়, পরের প্রশ্নের প্রেক্ষাপট ধরে রাখে, ভুল স্বীকার করতে পারে, ভুল ধারণা চ্যালেঞ্জ করতে পারে এবং অনুপযুক্ত অনুরোধ প্রত্যাখ্যান করে। এটি মানুষের মতো শোনাতে পারে, তবে ভুল উত্তরও দিতে পারে — তাই গুরুত্বপূর্ণ তথ্য সবসময় যাচাই করে নিন।',
+      'শিক্ষার্থীরা এটি দিয়ে কঠিন বিষয় সহজে বুঝতে, লেখার খসড়া তৈরি করতে, অনুবাদ ও প্রোগ্রামিংয়ের ভুল খুঁজতে ব্যবহার করে। তবে এটি মাঝে মাঝে আত্মবিশ্বাসের সঙ্গে ভুল তথ্য, ভুয়া উদ্ধৃতি বা ভুল হিসাব দিতে পারে (hallucination) — পরীক্ষা, চিকিৎসা বা আইনি সিদ্ধান্তে এর উত্তরের ওপর একা নির্ভর করবেন না। নিজের পাসওয়ার্ড, ব্যাংক তথ্য বা ব্যক্তিগত নথি চ্যাটে দেবেন না।',
     ],
     answerEn: [
       'ChatGPT is a conversation-based AI chatbot built by OpenAI, based on the GPT (Generative Pre-trained Transformer) language model and trained with human feedback (RLHF). It answers your questions, keeps the context of follow-up questions, can admit mistakes, can challenge wrong ideas, and can refuse inappropriate requests. It can sound human, but it can also give wrong answers — so always verify important information.',
+      'Students use it to understand difficult topics in simple words, draft writing, translate, and find programming errors. But it can sometimes give wrong information, fake citations, or wrong calculations with full confidence (hallucination) — do not rely on its answers alone for exams, medical, or legal decisions. Do not put your passwords, bank details, or personal documents into the chat.',
+    ],
+        details: [
+      { labelBn: 'তৈরি করেছে', valueBn: 'OpenAI', labelEn: 'Built by', valueEn: 'OpenAI' },
+      { labelBn: 'ভিত্তি', valueBn: 'GPT ল্যাঙ্গুয়েজ মডেল', labelEn: 'Based on', valueEn: 'GPT language model' },
+      { labelBn: 'সতর্কতা', valueBn: 'ভুল উত্তর দিতে পারে — যাচাই করুন', labelEn: 'Warning', valueEn: 'Can be wrong — verify' },
     ],
     sourceNameBn: 'ওপেনএআই সহায়তা',
     sourceNameEn: 'OpenAI Help',
@@ -1903,9 +1924,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How do I get an e-TIN certificate online?',
     answerBn: [
       'ই-টিআইএন পাওয়া সম্পূর্ণ বিনামূল্যে, সময় লাগে প্রায় ১০–১৫ মিনিট: (১) secure.incometax.gov.bd-তে যান (NBR-এর অফিসিয়াল ই-টিআইএন পোর্টাল)। (২) NID নম্বর, জন্মতারিখ, মোবাইল নম্বর ও ব্যক্তিগত তথ্য দিয়ে রেজিস্ট্রেশন করুন। (৩) যাচাই শেষে ১২ সংখ্যার ই-টিআইএন নম্বর পাবেন — সার্টিফিকেটটি সঙ্গে সঙ্গে ডাউনলোড ও প্রিন্ট করা যায়।',
+      'ই-টিআইএন লাগে ব্যাংক ঋণ, ট্রেড লাইসেন্স, জমি রেজিস্ট্রি, গাড়ি কেনা ও আয়কর রিটার্ন জমা দেওয়ার মতো কাজে। সার্টিফিকেটটি PDF হিসেবে সংরক্ষণ করে রাখুন — পরে দরকার হলে একই পোর্টালে লগইন করে আবার ডাউনলোড করা যায়। নাম বা ঠিকানায় ভুল থাকলে নিজের কর অঞ্চল (tax circle) অফিসে আবেদন করে সংশোধন করতে হয়। এক ব্যক্তির একটিই টিআইএন থাকা উচিত — একাধিক টিআইএন নেওয়া আইনত দণ্ডনীয়।',
     ],
     answerEn: [
       'Getting an e-TIN is completely free and takes about 10–15 minutes: (1) Go to secure.incometax.gov.bd (NBR\'s official e-TIN portal). (2) Register with your NID number, date of birth, mobile number, and personal information. (3) After verification you will receive a 12-digit e-TIN number — the certificate can be downloaded and printed immediately.',
+      'An e-TIN is needed for bank loans, trade licences, land registration, buying a vehicle, and filing income tax returns. Save the certificate as a PDF — you can log in to the same portal and download it again later. If your name or address is wrong, apply to your tax circle office for a correction. One person should have only one TIN — taking multiple TINs is punishable by law.',
+    ],
+        details: [
+      { labelBn: 'খরচ', valueBn: 'সম্পূর্ণ বিনামূল্যে', labelEn: 'Cost', valueEn: 'Completely free' },
+      { labelBn: 'টিআইএন সংখ্যা', valueBn: '১২ সংখ্যার', labelEn: 'TIN number', valueEn: '12 digits' },
+      { labelBn: 'পোর্টাল', valueBn: 'secure.incometax.gov.bd', labelEn: 'Portal', valueEn: 'secure.incometax.gov.bd' },
     ],
     sourceNameBn: 'এনবিআর ই-টিআইএন পোর্টাল',
     sourceNameEn: 'NBR e-TIN Portal',
@@ -1997,9 +2025,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How do I register on myGov Bangladesh?',
     answerBn: [
       'myGov হলো সরকারের একক জানালা (single-window) প্ল্যাটফর্ম — ২০০টির বেশি সরকারি সেবা এক জায়গায়। নিবন্ধন করতে: (১) mygov.bd-তে যান। (২) মোবাইল নম্বর দিয়ে OTP যাচাই করুন। (৩) NID (বা জন্ম নিবন্ধন নম্বর) দিয়ে পরিচয় যাচাই করুন। (৪) প্রোফাইল সম্পূর্ণ করলেই সেবাগুলো ব্যবহার করা যাবে — যেমন অ্যাপোস্টিল, সার্টিফিকেট, আবেদনপত্র।',
+      'একবার নিবন্ধন করলে একই অ্যাকাউন্ট দিয়ে একাধিক সরকারি সেবার আবেদন করা যায় এবং আবেদনের অবস্থা (status) অনলাইনে দেখা যায় — বারবার অফিসে যেতে হয় না। নিবন্ধনের মোবাইল নম্বরটি চালু রাখুন, কারণ OTP ও সেবার বার্তা সেই নম্বরেই আসে। OTP কখনো কারো সঙ্গে ভাগ করবেন না — সরকারি অফিস ফোন করে OTP চায় না।',
     ],
     answerEn: [
       'myGov is the government\'s single-window platform — more than 200 government services in one place. To register: (1) Go to mygov.bd. (2) Verify with an OTP on your mobile number. (3) Verify your identity with your NID (or birth registration number). (4) Once your profile is complete, you can use the services — such as apostille, certificates, and applications.',
+      'Once registered, the same account can be used to apply for multiple government services and to check application status online — without visiting offices again and again. Keep the registered mobile number active, because OTPs and service messages arrive on that number. Never share your OTP with anyone — government offices do not phone to ask for it.',
+    ],
+        details: [
+      { labelBn: 'প্ল্যাটফর্ম', valueBn: 'mygov.bd', labelEn: 'Platform', valueEn: 'mygov.bd' },
+      { labelBn: 'যাচাই', valueBn: 'মোবাইল OTP + NID', labelEn: 'Verification', valueEn: 'Mobile OTP + NID' },
+      { labelBn: 'সতর্কতা', valueBn: 'OTP কারো সঙ্গে ভাগ করবেন না', labelEn: 'Warning', valueEn: 'Never share your OTP' },
     ],
     sourceNameBn: 'মাইগভ বাংলাদেশ',
     sourceNameEn: 'myGov Bangladesh',
@@ -2675,9 +2710,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'Why is the sky blue?',
     answerBn: [
       'সূর্যের আলো বায়ুমণ্ডলের ক্ষুদ্র অণুতে ছড়িয়ে পড়ে (Rayleigh scattering) — নীল আলোর তরঙ্গ সবচেয়ে ছোট বলে তা সবচেয়ে বেশি ছড়ায়, তাই আকাশ নীল দেখায়। দিগন্তের কাছে আকাশ ফ্যাকাশে দেখায়, কারণ সেখানকার নীল আলো বারবার ছড়িয়ে দুর্বল হয়ে যায়। সূর্যাস্তের সময় নীল আলো ছড়িয়ে চলে যায়, তাই লাল-হলুদ রং থেকে যায়।',
+      'বেগুনি আলো নীল আলোর চেয়েও বেশি ছড়ায়, কিন্তু সূর্যের আলোতে বেগুনি কম থাকে এবং মানুষের চোখ বেগুনিতে কম সংবেদনশীল — তাই আকাশ বেগুনি নয়, নীল দেখায়। ছড়ানোর পরিমাণ তরঙ্গদৈর্ঘ্যের চতুর্থ ঘাতের ব্যস্তানুপাতিক (১/λ⁴), তাই ছোট তরঙ্গের নীল আলো লাল আলোর চেয়ে প্রায় পাঁচ গুণ বেশি ছড়ায়। মঙ্গল গ্রহের আকাশ ধুলোর কারণে বাদামি-হলুদ দেখায়।',
     ],
     answerEn: [
       'Sunlight scatters off tiny molecules in the atmosphere (Rayleigh scattering) — blue light has the shortest wavelength, so it scatters the most, which is why the sky looks blue. Near the horizon the sky looks pale, because the blue light there has scattered repeatedly and weakened. At sunset, the blue light is scattered away, leaving the red and yellow colours.',
+      'Violet light scatters even more than blue, but sunlight contains less violet and human eyes are less sensitive to it — so the sky looks blue, not violet. Scattering is inversely proportional to the fourth power of wavelength (1/λ⁴), so short-wave blue light scatters about five times more than red light. Mars has a butterscotch-coloured sky because of its dust.',
+    ],
+        details: [
+      { labelBn: 'ঘটনার নাম', valueBn: 'রেইলি বিচ্ছুরণ', labelEn: 'Phenomenon', valueEn: 'Rayleigh scattering' },
+      { labelBn: 'সবচেয়ে বেশি ছড়ায়', valueBn: 'নীল-বেগুনি আলো', labelEn: 'Scatters most', valueEn: 'Blue-violet light' },
+      { labelBn: 'সূর্যাস্তে লাল', valueBn: 'নীল আলো ছড়িয়ে যায় বলে', labelEn: 'Red at sunset', valueEn: 'Blue light is scattered away' },
     ],
     sourceNameBn: 'নাসা স্পেস প্লেস',
     sourceNameEn: 'NASA Space Place',
@@ -2693,9 +2735,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'What causes rain?',
     answerBn: [
       'পানিচক্রের (water cycle) মাধ্যমে বৃষ্টি হয়: (১) সূর্যের তাপে সমুদ্র, নদী ও ভূমির পানি বাষ্প হয়ে ওপরে ওঠে (বাষ্পীভবন)। (২) ওপরে ঠান্ডায় বাষ্প ঘনীভূত হয়ে মেঘ তৈরি করে। (৩) মেঘের পানির ফোঁটা বড় ও ভারী হয়ে গেলে মাধ্যাকর্ষণে নিচে পড়ে — সেটাই বৃষ্টি। ঠান্ডা বেশি হলে তুষার, শিলা বা শিলাবৃষ্টি হয়।',
+      'মেঘের ফোঁটা জন্মাতে ধূলিকণা বা লবণের কণার মতো ঘনীভবন কেন্দ্র (condensation nuclei) লাগে — বাষ্প সেগুলোর গায়ে জমে ফোঁটা হয়। বৃষ্টি মূলত তিনভাবে হয়: গরম বাতাস ওপরে উঠে ঠান্ডা হলে (পরিচলন), আর্দ্র বাতাস পাহাড়ে ধাক্কা খেয়ে ওপরে উঠলে (শৈলোৎক্ষেপ), আর ঠান্ডা ও গরম বায়ুভরের সংঘর্ষে (বায়ুপ্রাচীর)। বাংলাদেশের বর্ষার বৃষ্টি মূলত মৌসুমি বায়ুর আর্দ্র বাতাস থেকে হয়।',
     ],
     answerEn: [
       'Rain happens through the water cycle: (1) The sun\'s heat evaporates water from seas, rivers, and land, and it rises (evaporation). (2) Higher up, the vapour condenses in the cold and forms clouds. (3) When the water droplets in the cloud grow big and heavy, they fall under gravity — that is rain. If it is colder, it falls as snow, sleet, or hail.',
+      'Cloud droplets need condensation nuclei — specks of dust or salt — for vapour to condense on. Rain forms mainly in three ways: warm air rising and cooling (convectional), moist air forced up over hills (orographic), and cold and warm air masses meeting (frontal). Bangladesh monsoon rain comes mainly from moist monsoon winds.',
+    ],
+        details: [
+      { labelBn: 'প্রথম ধাপ', valueBn: 'বাষ্পীভবন', labelEn: 'First step', valueEn: 'Evaporation' },
+      { labelBn: 'দ্বিতীয় ধাপ', valueBn: 'ঘনীভবন ও মেঘ', labelEn: 'Second step', valueEn: 'Condensation and clouds' },
+      { labelBn: 'তৃতীয় ধাপ', valueBn: 'বৃষ্টিপাত', labelEn: 'Third step', valueEn: 'Precipitation' },
     ],
     sourceNameBn: 'এনওএএ',
     sourceNameEn: 'NOAA',
@@ -2711,9 +2760,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How are rainbows formed?',
     answerBn: [
       'বৃষ্টির ফোঁটায় সূর্যের আলো প্রতিসরিত (refracted), প্রতিফলিত ও বিচ্ছুরিত (dispersed) হয়ে রংধনু তৈরি হয়। বৃষ্টির ফোঁটা ছোট প্রিজমের মতো কাজ করে — সাদা আলোকে সাত রঙে ভাগ করে দেয়। রংধনু দেখতে হলে সূর্য আপনার পেছনে আর বৃষ্টি সামনে থাকতে হয়।',
+      'প্রাথমিক রংধনু দেখা যায় সূর্যের বিপরীত দিকে প্রায় ৪২° কোণে — লাল রং থাকে বাইরের দিকে, বেগুনি ভেতরের দিকে। আলো ফোঁটার ভেতরে দুইবার প্রতিফলিত হলে দ্বিতীয়, ফ্যাকাশে রংধনু তৈরি হয় প্রায় ৫১° কোণে, যেখানে রঙের ক্রম উল্টো থাকে। মাটি থেকে রংধনু অর্ধবৃত্ত দেখায়, কিন্তু বিমান বা পাহাড়ের ওপর থেকে পুরো বৃত্তও দেখা যেতে পারে।',
     ],
     answerEn: [
       'A rainbow forms when sunlight is refracted, reflected, and dispersed in raindrops. Each raindrop works like a tiny prism — splitting white light into seven colours. To see a rainbow, the sun must be behind you and the rain in front of you.',
+      'A primary rainbow appears at about 42° from the direction opposite the Sun — red on the outer edge, violet on the inner edge. When light reflects twice inside the drops, a fainter secondary rainbow forms at about 51°, with the colour order reversed. From the ground a rainbow looks like a semicircle, but from an aeroplane or a mountaintop the full circle can sometimes be seen.',
+    ],
+        details: [
+      { labelBn: 'প্রাথমিক রংধনুর কোণ', valueBn: 'প্রায় ৪২°', labelEn: 'Primary rainbow angle', valueEn: 'About 42°' },
+      { labelBn: 'দ্বিতীয় রংধনুর কোণ', valueBn: 'প্রায় ৫১°', labelEn: 'Secondary rainbow angle', valueEn: 'About 51°' },
+      { labelBn: 'শর্ত', valueBn: 'সূর্য পেছনে, বৃষ্টি সামনে', labelEn: 'Condition', valueEn: 'Sun behind you, rain in front' },
     ],
     sourceNameBn: 'ন্যাশনাল ওয়েদার সার্ভিস',
     sourceNameEn: 'National Weather Service',
@@ -2821,9 +2877,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'Why is the ocean blue?',
     answerBn: [
       'সমুদ্রের পানি আলোর লাল অংশ শোষণ করে নেয়, আর নীল অংশ প্রতিফলিত হয় — তাই সমুদ্র নীল দেখায়। এটি শুধু আকাশের প্রতিফলন নয়: এক গ্লাস পানি স্বচ্ছ দেখায়, কারণ সেখানে আলোর যাত্রাপথ খুব ছোট — শোষণের জন্য যথেষ্ট পানি নেই। গভীর সমুদ্রে আলো অনেক দূর যায়, তাই নীল রং স্পষ্ট হয়।',
+      'উপকূলের পানি প্রায়ই সবুজ দেখায়, কারণ সেখানে প্ল্যাংকটন (ক্ষুদ্র উদ্ভিদ) ও নদীর পলি বেশি থাকে — প্ল্যাংকটনের সবুজ রং পানির নীলের সঙ্গে মিশে সবুজ আভা দেয়। গভীরে নামলে লাল আলো সবার আগে শোষিত হয়, তারপর হলুদ ও সবুজ; সবশেষে থাকে নীল। তাই গভীর সমুদ্রের প্রাণীদের কাছে লাল রং প্রায় কালো দেখায়।',
     ],
     answerEn: [
       'Seawater absorbs the red part of light and reflects the blue part — so the ocean looks blue. It is not just a reflection of the sky: a glass of water looks clear because light travels a very short distance through it — there is not enough water for absorption. In the deep ocean, light travels much farther, so the blue colour becomes clear.',
+      'Coastal water often looks green because it holds more plankton (tiny plants) and river sediment — the green of plankton mixes with the blue of the water. Going deeper, red light is absorbed first, then yellow and green; blue remains last. That is why red looks almost black to deep-sea animals.',
+    ],
+        details: [
+      { labelBn: 'লাল আলো', valueBn: 'সবার আগে শোষিত হয়', labelEn: 'Red light', valueEn: 'Absorbed first' },
+      { labelBn: 'সবুজ উপকূল', valueBn: 'প্ল্যাংকটন ও পলি', labelEn: 'Green coasts', valueEn: 'Plankton and sediment' },
+      { labelBn: 'গভীর সমুদ্র', valueBn: 'গাঢ় নীল', labelEn: 'Deep ocean', valueEn: 'Deep blue' },
     ],
     sourceNameBn: 'এনওএএ ওশান সার্ভিস',
     sourceNameEn: 'NOAA Ocean Service',
@@ -2839,9 +2902,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'What causes day and night?',
     answerBn: [
       'পৃথিবী নিজের অক্ষের চারপাশে ঘোরে (আবর্তন) — এক পূর্ণ আবর্তনে এক দিন লাগে। পৃথিবীর যে দিকটা সূর্যের দিকে থাকে, সেখানে দিন; উল্টো দিকে রাত। পৃথিবী ঘুরতে ঘুরতে সূর্যের দিক বদলায়, তাই দিন-রাত বদলায়।',
+      'পৃথিবী তারার সাপেক্ষে একবার ঘুরতে নেয় প্রায় ২৩ ঘণ্টা ৫৬ মিনিট (নাক্ষত্র দিন); সূর্যের সাপেক্ষে হিসাব করলে হয় গড়ে ২৪ ঘণ্টা (সৌর দিন), কারণ ঘোরার পাশাপাশি পৃথিবী কক্ষপথেও এগিয়ে যায়। দিন ও রাতের সীমানাকে বলে টার্মিনেটর (terminator) — সেখানেই সূর্যোদয় ও সূর্যাস্ত ঘটে। এই আবর্তনের কারণেই বাংলাদেশে দিন থাকলে পৃথিবীর উল্টো দিকের দেশে রাত থাকে।',
     ],
     answerEn: [
       'The Earth spins on its own axis (rotation) — one full rotation takes one day. The side of the Earth facing the Sun has day; the opposite side has night. As the Earth keeps spinning, the side facing the Sun changes, so day and night change.',
+      'Relative to the stars, Earth rotates once in about 23 hours 56 minutes (a sidereal day); relative to the Sun it averages 24 hours (a solar day), because Earth also moves along its orbit while spinning. The boundary between day and night is called the terminator — sunrise and sunset happen there. This rotation is why it is night on the opposite side of Earth when it is day in Bangladesh.',
+    ],
+        details: [
+      { labelBn: 'আবর্তনের সময়', valueBn: 'প্রায় ২৪ ঘণ্টা', labelEn: 'Rotation period', valueEn: 'About 24 hours' },
+      { labelBn: 'দিন-রাতের সীমানা', valueBn: 'টার্মিনেটর', labelEn: 'Day-night boundary', valueEn: 'The terminator' },
+      { labelBn: 'কারণ', valueBn: 'অক্ষের চারপাশে আবর্তন', labelEn: 'Cause', valueEn: 'Rotation on its axis' },
     ],
     sourceNameBn: 'নাসা স্পেস প্লেস',
     sourceNameEn: 'NASA Space Place',
@@ -2857,9 +2927,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'What causes the seasons?',
     answerBn: [
       'ঋতু বদলের কারণ পৃথিবীর অক্ষের কাত — পৃথিবীর অক্ষ উল্লম্ব থেকে প্রায় ২৩.৫° কাত হয়ে আছে। পৃথিবী সূর্যের চারপাশে ঘোরার সময় এক গোলার্ধ সূর্যের দিকে কাত হয় (সেখানে গ্রীষ্ম), আর অন্য গোলার্ধ দূরে কাত হয় (সেখানে শীত)। তাই উত্তর গোলার্ধে গ্রীষ্ম হলে দক্ষিণ গোলার্ধে শীত হয়। ঋতু বদলের কারণ সূর্য থেকে দূরত্ব নয় — বরং পৃথিবী জানুয়ারির শুরুতে সূর্যের সবচেয়ে কাছেই থাকে, তখন উত্তর গোলার্ধে শীত।',
+      'বছরে দুইবার দিন-রাত প্রায় সমান হয় (বিষুব, প্রায় ২০ মার্চ ও ২২ সেপ্টেম্বর), আর দুইবার দিন সবচেয়ে বড় বা সবচেয়ে ছোট হয় (অয়নান্ত, প্রায় ২১ জুন ও ২১ ডিসেম্বর)। বাংলাদেশে ঐতিহ্যগতভাবে ছয় ঋতু ধরা হয় — গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত — যেখানে বর্ষা মৌসুমি বৃষ্টির জন্য আলাদা। বিষুবরেখার কাছে দিনের দৈর্ঘ্য সারা বছর প্রায় একই থাকে বলে ঋতুর পার্থক্য কম বোঝা যায়।',
     ],
     answerEn: [
       'The seasons change because of the tilt of the Earth\'s axis — the Earth\'s axis is tilted about 23.5° from vertical. As the Earth orbits the Sun, one hemisphere tilts toward the Sun (summer there) and the other tilts away (winter there). So when it is summer in the northern hemisphere, it is winter in the southern hemisphere. The seasons do not change because of distance from the Sun — in fact, the Earth is closest to the Sun at the beginning of January, when it is winter in the northern hemisphere.',
+      'Twice a year day and night are nearly equal (the equinoxes, around 20 March and 22 September), and twice the day is longest or shortest (the solstices, around 21 June and 21 December). Bangladesh traditionally counts six seasons — summer, monsoon, autumn, late autumn, winter, and spring — with the monsoon distinct because of its rain. Near the equator, day length stays almost the same all year, so seasonal differences are small.',
+    ],
+        details: [
+      { labelBn: 'অক্ষের কাত', valueBn: 'প্রায় ২৩.৫°', labelEn: 'Axial tilt', valueEn: 'About 23.5°' },
+      { labelBn: 'বিষুব', valueBn: 'প্রায় ২০ মার্চ ও ২২ সেপ্টেম্বর', labelEn: 'Equinoxes', valueEn: 'Around 20 March and 22 September' },
+      { labelBn: 'বাংলাদেশের ঋতু', valueBn: 'ঐতিহ্যগতভাবে ছয়টি', labelEn: 'Seasons in Bangladesh', valueEn: 'Traditionally six' },
     ],
     sourceNameBn: 'নাসা',
     sourceNameEn: 'NASA',
@@ -2893,9 +2970,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How is honey made?',
     answerBn: [
       'কর্মী মৌমাছি ফুল থেকে অমৃত (nectar) সংগ্রহ করে — অমৃতের ৭০–৮০% পানি, বাকিটা মূলত সুক্রোজ (চিনি)। মৌমাছির পেটের বিশেষ থলিতে (honey stomach) ইনভার্টেজ (invertase) এনজাইম সুক্রোজকে গ্লুকোজ ও ফ্রুক্টোজে ভেঙে দেয়। মৌমাছিরা মুখে মুখে অমৃত আদান-প্রদান করে, মোমের চাকে জমা করে, তারপর ডানা ঝাপটিয়ে পানি বাষ্পীভূত করে — পানির পরিমাণ প্রায় ১৭–১৮%-এ নামলে মোম দিয়ে সিল করে দেয়। সেটাই মধু।',
+      'একটি কর্মী মৌমাছি সারা জীবনে মাত্র প্রায় এক চা-চামচের বারো ভাগের এক ভাগ মধু তৈরি করে — তাই এক কেজি মধুর পেছনে হাজার হাজার মৌমাছির পরিশ্রম থাকে। মৌচাকের ভেতরের তাপমাত্রা মৌমাছিরা প্রায় ৩৫°C-এ ধরে রাখে। ঠান্ডায় মধু জমে দানা বাঁধা (crystallisation) স্বাভাবিক — এটি নষ্ট হওয়ার লক্ষণ নয়; হালকা গরম পানিতে বোতল বসালে আবার তরল হয়। মধু শুকনো ও ঢাকনা-বন্ধ পাত্রে রাখুন।',
     ],
     answerEn: [
       'Worker bees collect nectar from flowers — nectar is 70–80% water, the rest mainly sucrose (sugar). In a special pouch in the bee\'s stomach (the honey stomach), the invertase enzyme breaks sucrose into glucose and fructose. Bees pass the nectar from mouth to mouth, store it in the wax comb, then fan their wings to evaporate the water — when the water content falls to about 17–18%, they seal it with wax. That is honey.',
+      'One worker bee makes only about one-twelfth of a teaspoon of honey in its whole life — so thousands of bees work behind every kilogram of honey. Bees keep the inside of the hive at about 35°C. Honey crystallising in the cold is normal — it is not a sign of spoilage; standing the bottle in warm water makes it liquid again. Store honey in a dry, sealed container.',
+    ],
+        details: [
+      { labelBn: 'অমৃতে পানি', valueBn: '৭০–৮০%', labelEn: 'Water in nectar', valueEn: '70–80%' },
+      { labelBn: 'মধুতে পানি', valueBn: 'প্রায় ১৭–১৮%', labelEn: 'Water in honey', valueEn: 'About 17–18%' },
+      { labelBn: 'চাকের তাপমাত্রা', valueBn: 'প্রায় ৩৫°C', labelEn: 'Hive temperature', valueEn: 'About 35°C' },
     ],
     sourceNameBn: 'ট্রাইসায়েন্স',
     sourceNameEn: 'TryScience',
@@ -2911,9 +2995,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How is glass made?',
     answerBn: [
       'সাধারণ (সোডা-লাইম) কাচের মূল উপাদান তিনটি: সিলিকা বালি (SiO₂, প্রায় ৭০–৭৫%), সোডা অ্যাশ (Na₂CO₃) — গলনাঙ্ক কমায়, আর চুনাপাথর (CaCO₃) — কাচকে টেকসই ও পানিরোধী করে। বিশুদ্ধ সিলিকা গলতে প্রায় ১,৭০০°C লাগে; সোডা অ্যাশ মেশানোয় চুল্লিতে মিশ্রণ প্রায় ১,৪০০–১,৬০০°C-এ গলে যায়। তারপর গলিত কাচকে আকার দেওয়া হয় (ফ্লোট, ফুঁ দিয়ে বা ছাঁচে) এবং নিয়ন্ত্রিতভাবে ঠান্ডা করা হয় (annealing) — যাতে ভেতরে চাপ না থেকে যায়।',
+      'ভাঙা কাচ (cullet) গলিয়ে আবার নতুন কাচ বানানো যায়, আর তাতে নতুন কাঁচামাল গলানোর চেয়ে কম শক্তি লাগে — তাই কাচ বারবার রিসাইকেল করা যায়। জানালা ও গাড়িতে সাধারণ কাচের বদলে টেম্পার্ড (tempered) বা ল্যামিনেটেড (laminated) নিরাপত্তা কাচ ব্যবহার হয়, যা ভাঙলে ধারালো টুকরো হয়ে ছড়ায় না। রান্নার পাত্রে বোরোসিলিকেট কাচ (যেমন পাইরেক্স) তাপের ধাক্কা সহ্য করতে পারে।',
     ],
     answerEn: [
       'Ordinary (soda-lime) glass has three main ingredients: silica sand (SiO₂, about 70–75%), soda ash (Na₂CO₃) — which lowers the melting point — and limestone (CaCO₃) — which makes the glass durable and water-resistant. Pure silica needs about 1,700°C to melt; with soda ash mixed in, the mixture melts in a furnace at about 1,400–1,600°C. The molten glass is then shaped (by floating, blowing, or moulding) and cooled in a controlled way (annealing) — so no stress remains inside.',
+      'Broken glass (cullet) can be melted down to make new glass, using less energy than melting fresh raw materials — so glass can be recycled again and again. Windows and vehicles use tempered or laminated safety glass instead of ordinary glass, which does not shatter into sharp pieces. Borosilicate glass (such as Pyrex) used in cookware can withstand sudden temperature changes.',
+    ],
+        details: [
+      { labelBn: 'মূল উপাদান', valueBn: 'সিলিকা বালি প্রায় ৭০–৭৫%', labelEn: 'Main ingredient', valueEn: 'Silica sand, about 70–75%' },
+      { labelBn: 'গলন তাপমাত্রা', valueBn: 'প্রায় ১,৪০০–১,৬০০°C', labelEn: 'Melting temperature', valueEn: 'About 1,400–1,600°C' },
+      { labelBn: 'রিসাইকেল', valueBn: 'বারবার করা যায়', labelEn: 'Recycling', valueEn: 'Can be repeated' },
     ],
     sourceNameBn: 'সায়েন্সএবিসি',
     sourceNameEn: 'ScienceABC',
@@ -2929,9 +3020,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How is a pearl formed?',
     answerBn: [
       'মুক্তা ঝিনুকের (pearl oyster) ভেতরে কোনো বিরক্তিকর বস্তু — যেমন পরজীবী বা খাবারের কণা (খুব কম ক্ষেত্রে বালির কণা) — ঢুকে গেলে ঝিনুক তার ওপর স্তরে স্তরে ন্যাকর (nacre, মুক্তার মা — অ্যারাগোনাইট CaCO₃ + কনকিওলিন) জমাতে থাকে। স্তরের পর স্তর জমে মুক্তা তৈরি হয়। চাষের মুক্তা (cultured pearl) একই প্রক্রিয়ায় হয় — মানুষ কৃত্রিমভাবে একটি গুটি বা টিস্যু ঢুকিয়ে দেয়, ঝিনুক সেটিকে ন্যাকর দিয়ে ঢেকে দেয়।',
+      'প্রাকৃতিক মুক্তা অত্যন্ত বিরল — বাজারের প্রায় সব মুক্তাই চাষের (cultured)। লবণাক্ত পানির মুক্তা (যেমন আকোয়া) সাধারণত বেশি গোল ও উজ্জ্বল হয়; মিঠা পানির মুক্তা নানা আকার ও রঙের হয়। মুক্তার যত্নে পারফিউম, অ্যাসিড ও ঘাম থেকে দূরে রাখুন — ন্যাকরের স্তর নরম বলে সহজে দাগ পড়ে। একটি মুক্তা তৈরি হতে কয়েক মাস থেকে কয়েক বছর পর্যন্ত লাগতে পারে।',
     ],
     answerEn: [
       'A pearl forms when an irritating object — such as a parasite or a food particle (very rarely a grain of sand) — gets inside a pearl oyster, and the oyster starts coating it layer by layer with nacre (mother-of-pearl — aragonite CaCO₃ + conchiolin). Layer upon layer builds up to form the pearl. A cultured pearl forms the same way — a person artificially inserts a bead or tissue, and the oyster covers it with nacre.',
+      'Natural pearls are extremely rare — almost all pearls on the market are cultured. Saltwater pearls (such as Akoya) are usually rounder and more lustrous; freshwater pearls come in many shapes and colours. Keep pearls away from perfume, acids, and sweat — the nacre layers are soft and mark easily. A pearl can take from a few months to several years to form.',
+    ],
+        details: [
+      { labelBn: 'উপাদান', valueBn: 'ন্যাকর (অ্যারাগোনাইট + কনকিওলিন)', labelEn: 'Material', valueEn: 'Nacre (aragonite + conchiolin)' },
+      { labelBn: 'বাজারের মুক্তা', valueBn: 'প্রায় সবই চাষের', labelEn: 'Market pearls', valueEn: 'Almost all cultured' },
+      { labelBn: 'সময় লাগে', valueBn: 'কয়েক মাস থেকে কয়েক বছর', labelEn: 'Time taken', valueEn: 'Months to years' },
     ],
     sourceNameBn: 'ব্রিটানিকা',
     sourceNameEn: 'Britannica',
@@ -3005,9 +3103,16 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
     questionEn: 'How many weeks are there in a year?',
     answerBn: [
       'সাধারণ বছরে ৫২ সপ্তাহ + ১ দিন (৩৬৫ ÷ ৭ = ৫২.১৪); লিপ ইয়ারে ৫২ সপ্তাহ + ২ দিন (৫২.২৯)। তাই এক বছরে পুরো ৫২টি সপ্তাহ থাকে, সঙ্গে ১ বা ২ দিন বাড়তি থাকে। ISO সপ্তাহ-সংখ্যা পদ্ধতিতে বছরে ৫২ বা ৫৩টি সংখ্যাযুক্ত সপ্তাহ হয় (বছরটি কীভাবে শুরু হলো তার ওপর নির্ভর করে)।',
+      'বছরে ৫২ সপ্তাহের বেশি ১ দিন থাকে বলে প্রতি বছর আপনার জন্মদিন সপ্তাহের একদিন এগিয়ে যায়; লিপ ইয়ারে ফেব্রুয়ারির পরের তারিখগুলো দুইদিন এগিয়ে যায়। ISO পদ্ধতিতে বছরের প্রথম সপ্তাহ হলো সেই সপ্তাহ যার মধ্যে বছরের প্রথম বৃহস্পতিবার পড়ে। ৫৩ সপ্তাহের ISO বছর আসে মোটামুটি প্রতি ৫–৬ বছরে একবার।',
     ],
     answerEn: [
       'A normal year has 52 weeks + 1 day (365 ÷ 7 = 52.14); a leap year has 52 weeks + 2 days (52.29). So a year contains 52 full weeks, plus 1 or 2 extra days. Under the ISO week-numbering system, a year has 52 or 53 numbered weeks (depending on how the year starts).',
+      'Because a year has 1 day more than 52 weeks, your birthday moves one weekday later each year; after February in a leap year, dates move two weekdays later. In the ISO system, the first week of a year is the week containing the first Thursday of that year. A 53-week ISO year occurs roughly once every 5–6 years.',
+    ],
+        details: [
+      { labelBn: 'সাধারণ বছর', valueBn: '৫২ সপ্তাহ + ১ দিন', labelEn: 'Normal year', valueEn: '52 weeks + 1 day' },
+      { labelBn: 'লিপ ইয়ার', valueBn: '৫২ সপ্তাহ + ২ দিন', labelEn: 'Leap year', valueEn: '52 weeks + 2 days' },
+      { labelBn: 'ISO সপ্তাহ', valueBn: '৫২ বা ৫৩টি', labelEn: 'ISO weeks', valueEn: '52 or 53' },
     ],
     sourceNameBn: 'লাইভসায়েন্স',
     sourceNameEn: 'Live Science',
@@ -3025,11 +3130,18 @@ export const VERIFIED_ANSWERS_BATCH01: VerifiedAnswer[] = [
       '১০০! = ১×২×৩×…×১০০ — মোট ১৫৮ অঙ্কের সংখ্যা:',
       '৯৩৩২৬২১৫৪৪৩৯৪৪১৫২৬৮১৬৯৯২৩৮৮৫৬২৬৬৭০০৪৯০৭১৫৯৬৮২৬৪৩৮১৬২১৪৬৮৫৯২৯৬৩৮৯৫২১৭৫৯৯৯৯৩২২৯৯১৫৬০৮৯৪১৪৬৩৯৭৬১৫৬৫১৮২৮৬২৫৩৬৯৭৯২০৮২৭২২৩৭৫৮২৫১১৮৫২১০৯১৬৮৪০০০০০০০০০০০০০০০০০০০০০০০০০',
       'সংখ্যাটি গণনা করে যাচাই করা হয়েছে (Python math.factorial)। শেষের ২৪টি শূন্য আসে ১০০-এর মধ্যে থাকা ২ ও ৫-এর গুণফল থেকে।',
+      'ফ্যাক্টরিয়াল মানে সাজানোর সংখ্যা: ১০০টি আলাদা জিনিসকে ১০০! ভাবে সাজানো যায় — তাই সংখ্যাটি মহাবিশ্বের পরমাণুর আনুমানিক সংখ্যার (প্রায় ১০^৮০) চেয়েও অনেক বড়। বড় ফ্যাক্টরিয়ালের আসন্ন মান বের করতে স্টার্লিংয়ের সূত্র (Stirling approximation) ব্যবহার হয়: n! ≈ √(2πn)·(n/e)^n। শেষে কয়টি শূন্য হবে তা বের হয় ৫-এর গুণিতক গুনে: ⌊১০০/৫⌋ + ⌊১০০/২৫⌋ = ২০ + ৪ = ২৪।',
     ],
     answerEn: [
       '100! = 1×2×3×…×100 — a 158-digit number:',
       '93326215443944152681699238856266700490715968264381621468592963895217599993229915608941463976156518286253697920827223758251185210916864000000000000000000000000',
       'The number was verified by computation (Python math.factorial). The 24 trailing zeros come from the products of 2s and 5s within 100.',
+      'A factorial counts arrangements: 100 different items can be arranged in 100! ways — which is why the number is far larger than the estimated number of atoms in the observable universe (about 10^80). For large factorials, Stirling approximation gives a close estimate: n! ≈ √(2πn)·(n/e)^n. The trailing zeros come from counting multiples of 5: ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24.',
+    ],
+        details: [
+      { labelBn: 'অঙ্ক সংখ্যা', valueBn: '১৫৮', labelEn: 'Digits', valueEn: '158' },
+      { labelBn: 'শেষের শূন্য', valueBn: '২৪টি', labelEn: 'Trailing zeros', valueEn: '24' },
+      { labelBn: 'আসন্ন মান', valueBn: 'প্রায় ৯.৩৩ × ১০^১৫৭', labelEn: 'Approximate value', valueEn: 'About 9.33 × 10^157' },
     ],
     sourceNameBn: 'উইকিপিডিয়া — ফ্যাক্টরিয়াল',
     sourceNameEn: 'Wikipedia — Factorial',

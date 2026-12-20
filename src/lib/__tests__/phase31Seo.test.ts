@@ -162,6 +162,17 @@ describe('Phase 3.1 — convert pairs prerender', () => {
     // No second sitemap push for the pairs (count unchanged).
     expect(prerender).not.toContain('for (const pairPath of convertPairPaths)');
   });
+
+  it('long-tail pairs resolve noindex, sitemap pairs stay indexable', () => {
+    // 92 non-sitemap pairs (e.g. knot-to-kmh: knot is not a sitemap
+    // from-unit) carry robots noindex, follow via RouteSeo/seo.ts;
+    // the 152 sitemap pairs (e.g. kmh-to-knot, kg-to-lb) do not.
+    // Verified in prerendered dist HTML 20 Dec 2026.
+    expect(resolveRouteSeo('/convert/knot-to-kmh', 'bn')?.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/convert/ms-to-kmh', 'en')?.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/convert/kmh-to-knot', 'bn')?.robots).toBeUndefined();
+    expect(resolveRouteSeo('/convert/kg-to-lb', 'bn')?.robots).toBeUndefined();
+  });
 });
 
 describe('Phase 3.1 — /holidays', () => {
