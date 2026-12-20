@@ -390,10 +390,10 @@
   {
     "w": "well",
     "synonyms": [
-      "properly. Antonym: badly"
+      "properly"
     ],
     "antonyms": [
-      "ill"
+      "badly"
     ],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
     "checkedAt": "2026-11-30"
@@ -1246,9 +1246,7 @@
   },
   {
     "w": "fish",
-    "synonyms": [
-      "none (remove \"angle\")"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
     "checkedAt": "2026-11-30"
@@ -1269,9 +1267,7 @@
   },
   {
     "w": "evening",
-    "synonyms": [
-      "(none — remove \"even\")"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
     "checkedAt": "2026-11-30"
@@ -1937,9 +1933,7 @@
   },
   {
     "w": "left",
-    "synonyms": [
-      "none (no true synonym)"
-    ],
+    "synonyms": [],
     "antonyms": [
       "right"
     ],
@@ -3097,9 +3091,7 @@
   },
   {
     "w": "miss",
-    "synonyms": [
-      "none (no true synonym)"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "source": "Open English WordNet (CC-BY) + Wiktionary (CC BY-SA) — 2-source verified 2026-11-30",
     "checkedAt": "2026-11-30"

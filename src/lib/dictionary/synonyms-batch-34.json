@@ -95,9 +95,7 @@
   },
   {
     "w": "firework",
-    "synonyms": [
-      "none (remove both)"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-13 — human verification pending",

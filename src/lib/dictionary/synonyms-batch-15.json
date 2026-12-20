@@ -87,9 +87,7 @@
   },
   {
     "w": "february",
-    "synonyms": [
-      "none (remove \"feb\")"
-    ],
+    "synonyms": [],
     "antonyms": [],
     "status": "ai-generated",
     "source": "AI-generated synonyms (Gemini proxy), sense-checked against seed definition 2026-12-12 — human verification pending",

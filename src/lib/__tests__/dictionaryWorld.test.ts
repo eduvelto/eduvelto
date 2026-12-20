@@ -593,7 +593,10 @@ describe('synonyms & academic starters', () => {
     expect(synonymRecordFor('the')).toBeUndefined();
     // Step 1 build (30 Nov 2026, WordNet + Wiktionary 2-source):
     // 427 records — 335 words with verified synonyms, 168 with verified
-    // antonyms, 573 words honestly empty.
+    // antonyms, 573 words honestly empty. Counts updated 20 Dec 2026
+    // after the core-draft apply corrected wrong-sense synonyms/antonyms:
+    // 326 with synonyms, 164 with antonyms. Phrase synonyms (e.g.
+    // 'day off') are allowed by the item regex below.
     const batch = SYNONYMS_BATCH_01 as unknown as {
       w: string;
       synonyms: string[];
@@ -601,8 +604,11 @@ describe('synonyms & academic starters', () => {
       source: string;
       checkedAt: string;
     }[];
-    expect(batch.filter((r) => r.synonyms.length > 0).length).toBe(335);
-    expect(batch.filter((r) => r.antonyms.length > 0).length).toBe(168);
+    expect(batch.filter((r) => r.synonyms.length > 0).length).toBe(326);
+    expect(batch.filter((r) => r.antonyms.length > 0).length).toBe(164);
+    // 44 records honestly have neither after the 20 Dec 2026 correction
+    // (wrong-sense synonyms removed, no true synonym/antonym).
+    expect(batch.filter((r) => r.synonyms.length + r.antonyms.length === 0).length).toBe(44);
     for (const record of batch) {
       expect(record.source.length).toBeGreaterThan(0);
       expect(record.source).toContain('WordNet');
@@ -610,10 +616,9 @@ describe('synonyms & academic starters', () => {
       expect(record.checkedAt).toBe('2026-11-30');
       expect(record.synonyms.length).toBeLessThanOrEqual(8);
       expect(record.antonyms.length).toBeLessThanOrEqual(4);
-      expect(record.synonyms.length + record.antonyms.length).toBeGreaterThan(0);
       expect(synonymRecordFor(record.w)?.w).toBe(record.w);
       for (const x of [...record.synonyms, ...record.antonyms]) {
-        expect(x).toMatch(/^[a-z][a-z-]*$/);
+        expect(x).toMatch(/^[a-z][a-z -]*$/);
         expect(x.toLowerCase()).not.toBe(record.w.toLowerCase());
       }
       expect(new Set(record.synonyms).size).toBe(record.synonyms.length);
@@ -634,7 +639,8 @@ describe('synonyms & academic starters', () => {
     }[];
     expect(batch).toHaveLength(1751);
     expect(batch.filter((r) => r.synonyms.length > 0).length).toBe(1397);
-    expect(batch.filter((r) => r.antonyms.length > 0).length).toBe(503);
+    expect(batch.filter((r) => r.antonyms.length > 0).length).toBe(498); // 503 -> 498, 20 Dec 2026 core-draft apply
+    expect(batch.filter((r) => r.synonyms.length + r.antonyms.length === 0).length).toBe(31);
     expect(new Set(batch.map((r) => r.w)).size).toBe(1751);
     const seed = new Set(DICTIONARY_WORDS.map((e) => e.w));
     for (const record of batch) {
@@ -644,10 +650,9 @@ describe('synonyms & academic starters', () => {
       expect(record.checkedAt).toBe('2026-12-07');
       expect(record.synonyms.length).toBeLessThanOrEqual(8);
       expect(record.antonyms.length).toBeLessThanOrEqual(4);
-      expect(record.synonyms.length + record.antonyms.length).toBeGreaterThan(0);
       expect(synonymRecordFor(record.w)?.w).toBe(record.w);
       for (const x of [...record.synonyms, ...record.antonyms]) {
-        expect(x).toMatch(/^[a-z][a-z-]*$/);
+        expect(x).toMatch(/^[a-z][a-z -]*$/);
         expect(x.toLowerCase()).not.toBe(record.w.toLowerCase());
       }
       expect(new Set(record.synonyms).size).toBe(record.synonyms.length);
