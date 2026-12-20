@@ -2630,7 +2630,12 @@ export function buildDictionaryWordsData(words, noindexSlugs, enrichment = null)
       // files rendered only after JS, so crawlers saw a ~58-word
       // template. The Function now renders them into the static
       // body. Shape: [cefr, [[syn, bnSense], ...], [[ant, bnSense],
-      // ...], bnExample, [familyForm, ...], [collocation, ...]].
+      // ...], bnExample, [familyForm, ...], [collocation, ...],
+      // ex2, ex2Bn, usageBn] — the last three are the Stage A
+      // second example + Bangla translation + usage note from
+      // enrichment-batch-*.json (quality-v7, 20 Dec 2026; before
+      // this they rendered only in the React card, so no-JS
+      // crawlers never saw them).
       // Null for non-core words (noindex tail; keeps the JSON lean).
       !noindex && enrichment ? (enrichment.get(slug) ?? null) : null,
     ];
@@ -2663,6 +2668,7 @@ export function buildDictionaryEnrichment(root, words) {
   const cefr = load('cefr');
   const fam = load('word-family');
   const col = load('collocations');
+  const stageA = load('enrichment');
   const bnSenseOf = new Map();
   for (const entry of words) {
     const sense = (String(entry.bn ?? '').split(/[;,]/)[0] || '').trim();
@@ -2686,8 +2692,11 @@ export function buildDictionaryEnrichment(root, words) {
       typeof bnEx.get(key)?.bn === 'string' ? bnEx.get(key).bn : '',
       (Array.isArray(fam.get(key)?.forms) ? fam.get(key).forms : []).map(String).slice(0, 6),
       (Array.isArray(col.get(key)?.collocations) ? col.get(key).collocations : []).map(String).slice(0, 6),
+      typeof stageA.get(key)?.ex2 === 'string' ? stageA.get(key).ex2 : '',
+      typeof stageA.get(key)?.ex2Bn === 'string' ? stageA.get(key).ex2Bn : '',
+      typeof stageA.get(key)?.usageBn === 'string' ? stageA.get(key).usageBn : '',
     ];
-    if (tuple[0] || tuple[1].length || tuple[2].length || tuple[3] || tuple[4].length || tuple[5].length) {
+    if (tuple[0] || tuple[1].length || tuple[2].length || tuple[3] || tuple[4].length || tuple[5].length || tuple[6] || tuple[8]) {
       enrichment.set(slug, tuple);
     }
   }

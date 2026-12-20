@@ -106,6 +106,11 @@ describe('dictionary static enrichment (audit Part B blocker 3)', () => {
     expect(childhood![0]).toBe('B1'); // CEFR
     expect(childhood![1].map(([w]) => w)).toContain('youth'); // synonyms
     expect(childhood![3]).toContain('শৈশব'); // Bangla example translation
+    // Stage A ex2/usage embedded statically (quality-v7): childhood
+    // is enrichment batch 01, so tuple[6..8] must carry them.
+    expect(childhood![6]).toBeTruthy();
+    expect(childhood![7]).toMatch(/[\u0980-\u09FF]/);
+    expect(childhood![8]).toMatch(/[\u0980-\u09FF]/);
   });
 
   it('only core words carry enrichment in dictionary-words data', () => {
@@ -130,13 +135,17 @@ describe('dictionary static enrichment (audit Part B blocker 3)', () => {
     const entry: Parameters<typeof buildDictionaryWordPage>[3] = [
       'childhood', 'n', 'The state of being a child.', 'শৈশব',
       'She had a happy childhood.', '/ˈtʃaɪldhʊd/', 0,
-      ['B1', [['youth', 'যৌবন']], [], 'তার শৈশবটি বেশ সুখের ছিল।', [], []],
+      ['B1', [['youth', 'যৌবন']], [], 'তার শৈশবটি বেশ সুখের ছিল।', [], [],
+        'She spent her childhood in a village.', 'সে গ্রামে তার শৈশব কাটিয়েছিল।',
+        'childhood uncountable; in childhood গঠন চলে।'],
     ];
     const bn = buildDictionaryWordPage(shell, 'bn', 'childhood', entry);
     expect(bn).toContain('CEFR B1');
     expect(bn).toContain('সমার্থক শব্দ');
     expect(bn).toContain('href="/bn/dictionary/youth"');
     expect(bn).toContain('তার শৈশবটি বেশ সুখের ছিল।');
+    expect(bn).toContain('She spent her childhood in a village.');
+    expect(bn).toContain('ব্যবহার: ');
     expect(bn).toContain('বিশেষ্য');
     expect(bn).not.toContain('name="robots"');
     const en = buildDictionaryWordPage(shell, 'en', 'childhood', entry);

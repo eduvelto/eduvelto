@@ -1,0 +1,182 @@
+[
+ {
+  "w": "just",
+  "ex2": "The train has just left the station.",
+  "ex2Bn": "ট্রেনটি এইমাত্র স্টেশন ছেড়েছে।",
+  "usageBn": "just এখনই ঘটেছে বোঝাতে present perfect-এর সঙ্গে বসে; just now মানে এইমাত্র।"
+ },
+ {
+  "w": "kick",
+  "ex2": "He kicked the ball over the fence.",
+  "ex2Bn": "সে বলটিতে লাথি মেরে বেড়ার ওপারে পাঠিয়েছিল।",
+  "usageBn": "kick-এর past kicked; kick off মানে খেলা শুরু করা বা শুরু হওয়া।"
+ },
+ {
+  "w": "largely",
+  "ex2": "The village depends largely on farming.",
+  "ex2Bn": "গ্রামটি প্রধানত কৃষির ওপর নির্ভরশীল।",
+  "usageBn": "largely মানে বেশিরভাগ ক্ষেত্রে; largely due to মানে মূলত কোনো কারণে।"
+ },
+ {
+  "w": "late",
+  "ex2": "The bus arrived late because of traffic.",
+  "ex2Bn": "যানজটের কারণে বাসটি দেরি করে পৌঁছেছিল।",
+  "usageBn": "be late for মানে কোনো কিছুর জন্য দেরি করা; lately মানে সম্প্রতি, সম্পূর্ণ আলাদা।"
+ },
+ {
+  "w": "lawn",
+  "ex2": "He mowed the lawn on Friday afternoon.",
+  "ex2Bn": "সে শুক্রবার বিকেলে লনের ঘাস কেটেছিল।",
+  "usageBn": "mow the lawn মানে লনের ঘাস কাটা; lawn countable noun।"
+ },
+ {
+  "w": "lemon",
+  "ex2": "She squeezed a lemon over the fish.",
+  "ex2Bn": "সে মাছের ওপর একটি লেবু চিপে দিয়েছিল।",
+  "usageBn": "lemon juice মানে লেবুর রস; lemon-এর রং বোঝাতে lemon yellow বলা হয়।"
+ },
+ {
+  "w": "lock",
+  "ex2": "Please lock the gate when you leave.",
+  "ex2Bn": "তুমি যাওয়ার সময় দয়া করে গেটে তালা দিয়ো।",
+  "usageBn": "lock noun মানে তালা, verb মানে তালা দেওয়া; unlock মানে তালা খোলা।"
+ },
+ {
+  "w": "mathematics",
+  "ex2": "Mathematics helps us solve everyday problems.",
+  "ex2Bn": "গণিত আমাদের দৈনন্দিন সমস্যা সমাধানে সাহায্য করে।",
+  "usageBn": "mathematics-এর পর singular verb বসে; সংক্ষেপে ব্রিটিশ maths, আমেরিকান math।"
+ },
+ {
+  "w": "mechanic",
+  "ex2": "The mechanic checked the engine carefully.",
+  "ex2Bn": "মিস্ত্রি ইঞ্জিনটি যত্ন করে পরীক্ষা করেছিলেন।",
+  "usageBn": "mechanic ব্যক্তি, mechanical adjective; car mechanic খুব প্রচলিত জুটি।"
+ },
+ {
+  "w": "medicine",
+  "ex2": "This medicine should be taken twice daily.",
+  "ex2Bn": "এই ঔষধটি দিনে দুইবার খাওয়া উচিত।",
+  "usageBn": "take medicine মানে ঔষধ খাওয়া; medicine সাধারণত uncountable noun।"
+ },
+ {
+  "w": "medium",
+  "ex2": "Radio is still a popular medium in villages.",
+  "ex2Bn": "গ্রামে রেডিও এখনও একটি জনপ্রিয় মাধ্যম।",
+  "usageBn": "মাধ্যম অর্থে plural media; আকারে medium মানে মাঝারি, যেমন medium size।"
+ },
+ {
+  "w": "mentor",
+  "ex2": "A good mentor guides without controlling you.",
+  "ex2Bn": "একজন ভালো পরামর্শদাতা নিয়ন্ত্রণ না করে পথ দেখান।",
+  "usageBn": "mentor শুধু শিক্ষক নন, অভিজ্ঞ পথপ্রদর্শক; mentee হলেন যিনি পরামর্শ পান।"
+ },
+ {
+  "w": "merchant",
+  "ex2": "The merchant imported cloth from abroad.",
+  "ex2Bn": "বণিকটি বিদেশ থেকে কাপড় আমদানি করেছিলেন।",
+  "usageBn": "merchant বড় ব্যবসায়ী; ছোট দোকানদারকে সাধারণত shopkeeper বলা হয়।"
+ },
+ {
+  "w": "modern",
+  "ex2": "Modern phones can do many useful things.",
+  "ex2Bn": "আধুনিক ফোন অনেক দরকারি কাজ করতে পারে।",
+  "usageBn": "modern-এর বিপরীত old-fashioned বা ancient; modern history মানে আধুনিক ইতিহাস।"
+ },
+ {
+  "w": "most",
+  "ex2": "Most of the students passed the test.",
+  "ex2Bn": "বেশিরভাগ শিক্ষার্থী পরীক্ষায় উত্তীর্ণ হয়েছিল।",
+  "usageBn": "most students আর most of the students দুটোই চলে; the most মানে সবচেয়ে বেশি।"
+ },
+ {
+  "w": "mother",
+  "ex2": "My mother wakes up before everyone else.",
+  "ex2Bn": "আমার মা সবার আগে ঘুম থেকে ওঠেন।",
+  "usageBn": "mother আনুষ্ঠানিক, পরিবারে mum/mom চলে; mother tongue মানে মাতৃভাষা।"
+ },
+ {
+  "w": "musician",
+  "ex2": "The young musician plays the flute beautifully.",
+  "ex2Bn": "তরুণ সংগীতশিল্পীটি সুন্দর বাঁশি বাজান।",
+  "usageBn": "musician ব্যক্তি, music noun, musical adjective — বানানে খেয়াল রাখতে হয়।"
+ },
+ {
+  "w": "natural",
+  "ex2": "Natural light makes the room look bigger.",
+  "ex2Bn": "প্রাকৃতিক আলো ঘরটিকে বড় দেখায়।",
+  "usageBn": "natural-এর বিপরীত artificial; of course অর্থে naturally adverb ব্যবহৃত হয়।"
+ },
+ {
+  "w": "never",
+  "ex2": "I have never visited the sea beach.",
+  "ex2Bn": "আমি কখনো সমুদ্রসৈকতে যাইনি।",
+  "usageBn": "never সাধারণত main verb-এর আগে বসে; never-এর সঙ্গে আর not বসে না।"
+ },
+ {
+  "w": "ocean",
+  "ex2": "Ships cross the ocean carrying heavy goods.",
+  "ex2Bn": "জাহাজ ভারী পণ্য বহন করে মহাসাগর পাড়ি দেয়।",
+  "usageBn": "ocean মহাসাগর, sea তার চেয়ে ছোট; the Pacific Ocean-এ the বসে।"
+ },
+ {
+  "w": "organizational",
+  "ex2": "Good organizational skills help a team succeed.",
+  "ex2Bn": "ভালো সাংগঠনিক দক্ষতা একটি দলকে সফল হতে সাহায্য করে।",
+  "usageBn": "organizational adjective; organization noun, organize verb — একই পরিবারের শব্দ।"
+ },
+ {
+  "w": "out",
+  "ex2": "The cat ran out through the open door.",
+  "ex2Bn": "বিড়ালটি খোলা দরজা দিয়ে বাইরে দৌড়ে গিয়েছিল।",
+  "usageBn": "go out মানে বাইরে যাওয়া; out of মানে বাইরে বা কোনো কিছু শেষ হয়ে যাওয়া।"
+ },
+ {
+  "w": "pants",
+  "ex2": "These pants are too long for me.",
+  "ex2Bn": "এই প্যান্টটি আমার জন্য খুব লম্বা।",
+  "usageBn": "pants সবসময় plural, verb-ও plural; a pair of pants বলে গোনা হয়।"
+ },
+ {
+  "w": "patience",
+  "ex2": "Teaching young children requires great patience.",
+  "ex2Bn": "ছোট শিশুদের পড়াতে প্রচুর ধৈর্য লাগে।",
+  "usageBn": "patience uncountable; patient adjective মানে ধৈর্যশীল, noun মানে রোগী।"
+ },
+ {
+  "w": "people",
+  "ex2": "Many people gathered to hear the speech.",
+  "ex2Bn": "বক্তৃতা শুনতে অনেক মানুষ জড়ো হয়েছিল।",
+  "usageBn": "people plural, verb-ও plural; person একজনের জন্য, peoples মানে জাতিগোষ্ঠীসমূহ।"
+ },
+ {
+  "w": "picture",
+  "ex2": "Draw a picture of your favourite place.",
+  "ex2Bn": "তোমার প্রিয় জায়গার একটি ছবি আঁকো।",
+  "usageBn": "take a picture মানে ছবি তোলা, draw a picture মানে ছবি আঁকা।"
+ },
+ {
+  "w": "pilot",
+  "ex2": "The pilot announced a short delay.",
+  "ex2Bn": "পাইলট একটি সংক্ষিপ্ত বিলম্বের ঘোষণা দিয়েছিলেন।",
+  "usageBn": "pilot বিমানচালক; co-pilot সহকারী চালক, pilot project মানে পরীক্ষামূলক প্রকল্প।"
+ },
+ {
+  "w": "political",
+  "ex2": "He avoided political arguments at family dinners.",
+  "ex2Bn": "সে পারিবারিক খাবারের আসরে রাজনৈতিক তর্ক এড়িয়ে চলত।",
+  "usageBn": "political adjective, politics noun; politician মানে রাজনীতিবিদ।"
+ },
+ {
+  "w": "precede",
+  "ex2": "A short speech will precede the prize ceremony.",
+  "ex2Bn": "পুরস্কার অনুষ্ঠানের আগে একটি সংক্ষিপ্ত বক্তৃতা থাকবে।",
+  "usageBn": "precede মানে আগে আসা; এর বিপরীত follow, আর preceding মানে পূর্ববর্তী।"
+ },
+ {
+  "w": "prefer",
+  "ex2": "She prefers walking to riding a rickshaw.",
+  "ex2Bn": "সে রিকশায় চড়ার চেয়ে হাঁটতে বেশি পছন্দ করে।",
+  "usageBn": "prefer A to B গঠন চলে; prefer to do মানে কোনো কাজ করতে বেশি পছন্দ করা।"
+ }
+]

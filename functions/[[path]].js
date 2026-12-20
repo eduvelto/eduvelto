@@ -1105,7 +1105,7 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
   // files (scripts/prerender.mjs buildDictionaryEnrichment). It
   // renders into the raw HTML so crawlers see the same depth the
   // JS page shows - no filler, only recorded data.
-  const [cefr, synonyms, antonyms, bnExample, wordFamily, collocations] =
+  const [cefr, synonyms, antonyms, bnExample, wordFamily, collocations, ex2, ex2Bn, usageBn] =
     Array.isArray(enrichment) ? enrichment : ['', [], [], '', [], []];
   const posLabel = DICT_POS_LABELS[pos] ? DICT_POS_LABELS[pos][lang === 'bn' ? 0 : 1] : pos;
   const wordList = (pairs) =>
@@ -1136,6 +1136,12 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
     def ? `<h2>${lang === 'bn' ? 'সংজ্ঞা' : 'Definition'}</h2><p>${escapeHtml(def)}</p>` : '',
     example ? `<h2>${lang === 'bn' ? 'উদাহরণ বাক্য' : 'Example sentence'}</h2><p>${escapeHtml(example)}</p>` : '',
     bnExample ? `<p>${lang === 'bn' ? 'বাংলা অনুবাদ' : 'Bangla translation'}: ${escapeHtml(bnExample)}</p>` : '',
+    // Stage A second example + usage note (quality-v7, 20 Dec
+    // 2026): mirrors DictionaryWordCard so the static HTML a
+    // no-JS crawler sees carries the same depth as the JS page.
+    ex2 ? `<p>${escapeHtml(ex2)}</p>` : '',
+    ex2Bn ? `<p>${lang === 'bn' ? 'বাংলা অনুবাদ' : 'Bangla translation'}: ${escapeHtml(ex2Bn)}</p>` : '',
+    usageBn ? `<p><strong>${lang === 'bn' ? 'ব্যবহার: ' : 'Usage: '}</strong>${escapeHtml(usageBn)}</p>` : '',
     synonyms?.length
       ? `<h2>${lang === 'bn' ? 'সমার্থক শব্দ' : 'Synonyms'}</h2>${wordList(synonyms)}`
       : '',

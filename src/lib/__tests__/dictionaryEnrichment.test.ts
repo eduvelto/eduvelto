@@ -1,5 +1,5 @@
-// Stage A enrichment overlay (accel-v7 lane1 + Worker 1/5,
-// 20 Dec 2026): pins batches 01–05 — the 150 weakest indexable-core
+// Stage A enrichment overlay (accel-v7 lane1 + Worker 1/5 +
+// quality-v7, 20 Dec 2026): pins batches 01–09 — the 270 weakest indexable-core
 // words, each with a second original example, its Bangla translation
 // and a usage note. Guards against filler/duplicates and against the
 // gate being tightened before coverage exists (core must stay 1,811).
@@ -15,17 +15,21 @@ import BATCH_02 from '../dictionary/enrichment-batch-02.json';
 import BATCH_03 from '../dictionary/enrichment-batch-03.json';
 import BATCH_04 from '../dictionary/enrichment-batch-04.json';
 import BATCH_05 from '../dictionary/enrichment-batch-05.json';
+import BATCH_06 from '../dictionary/enrichment-batch-06.json';
+import BATCH_07 from '../dictionary/enrichment-batch-07.json';
+import BATCH_08 from '../dictionary/enrichment-batch-08.json';
+import BATCH_09 from '../dictionary/enrichment-batch-09.json';
 
-const ALL_BATCHES = [BATCH_01, BATCH_02, BATCH_03, BATCH_04, BATCH_05];
+const ALL_BATCHES = [BATCH_01, BATCH_02, BATCH_03, BATCH_04, BATCH_05, BATCH_06, BATCH_07, BATCH_08, BATCH_09];
 const ALL_WORDS = ALL_BATCHES.flatMap((b) =>
   b.map((r) => r.w.toLowerCase()),
 );
 
-describe('dictionary enrichment batches 01-05', () => {
-  it('covers exactly 150 words, all inside the indexable core', () => {
+describe('dictionary enrichment batches 01-09', () => {
+  it('covers exactly 270 words, all inside the indexable core', () => {
     for (const batch of ALL_BATCHES) expect(batch).toHaveLength(30);
-    expect(ENRICHED_WORD_COUNT).toBe(150);
-    expect(new Set(ALL_WORDS).size).toBe(150);
+    expect(ENRICHED_WORD_COUNT).toBe(270);
+    expect(new Set(ALL_WORDS).size).toBe(270);
     for (const w of ALL_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
       expect(INDEXABLE_DICTIONARY_WORDS.has(w), w).toBe(true);

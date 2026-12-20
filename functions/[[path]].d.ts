@@ -19,6 +19,11 @@ export type DictionaryEnrichmentTuple = [
   string,
   string[],
   string[],
+  // Stage A ex2 / ex2Bn / usageBn (quality-v7); optional so
+  // pre-existing 6-tuples in tests stay valid.
+  string?,
+  string?,
+  string?,
 ];
 export function buildDictionaryWordPage(
   shell: string,
