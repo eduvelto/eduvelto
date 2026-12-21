@@ -3135,10 +3135,10 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
   });
 
   it('a core word page stays indexable in bn; en entry noindex (19 Dec 2026)', () => {
-    // 'be' is core. Owner decision 19 Dec 2026: every English
+    // 'ability' is core (depth-cut survivor). Owner decision 19 Dec 2026: every English
     // dictionary entry is noindex, follow; bn core stays indexable.
-    expect(resolveRouteSeo('/bn/dictionary/be')!.robots).toBeUndefined();
-    expect(resolveRouteSeo('/en/dictionary/be')!.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/bn/dictionary/ability')!.robots).toBeUndefined();
+    expect(resolveRouteSeo('/en/dictionary/ability')!.robots).toBe('noindex, follow');
   });
 
   it('non-core word pages leave the sitemap, core stay (owner cut 19 Dec 2026)', () => {
@@ -3148,10 +3148,10 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     );
     expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/abandon</loc>');
     expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/aah</loc>');
-    expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/be</loc>');
+    expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/ability</loc>');
     // 19 Dec 2026: no en dictionary entry URL anywhere in the sitemap
     // (neither loc nor hreflang alternate); hub en alternate stays.
-    expect(xml).not.toContain('https://eduvelto.com/en/dictionary/be');
+    expect(xml).not.toContain('https://eduvelto.com/en/dictionary/ability');
     expect(xml).not.toContain('https://eduvelto.com/en/dictionary/ability');
     expect(xml).toContain('hreflang="en" href="https://eduvelto.com/en/dictionary"');
   });

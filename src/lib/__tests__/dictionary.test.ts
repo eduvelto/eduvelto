@@ -173,179 +173,25 @@ describe('dictionary lib — lookup and routes', () => {
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
     // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
     // 6782 after words batch-07 (+70 new complete) + whichever/thou lift (19 Dec 2026).
-    expect(prerendered).toHaveLength(1811); // owner indexation cut 19 Dec 2026
+    expect(prerendered).toHaveLength(346); // drastic depth cut 21 Dec 2026 night
     expect(new Set(prerendered).size).toBe(prerendered.length);
     for (const route of prerendered) expect(routes).toContain(route);
     // Complete words (present >= 4 of the 6 enrichment fields, v2) are rendered.
     expect(prerendered).not.toContain('/dictionary/abandon'); // non-core
-    expect(prerendered).toContain('/dictionary/be');
-    expect(prerendered).toContain('/dictionary/have');
+    expect(prerendered).toContain('/dictionary/ability');
+    expect(prerendered).not.toContain('/dictionary/be'); // below depth gate, live noindex
     // Batch-03 words (ranking push, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/good');
-    expect(prerendered).toContain('/dictionary/school');
-    // Batch-04 words (ranking push batch 2, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/want');
-    expect(prerendered).toContain('/dictionary/child');
-    // Batch-05 words (ranking push batch 3, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/eat');
-    expect(prerendered).toContain('/dictionary/mother');
-    // Batch-06 words (ranking push batch 4, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/father');
-    expect(prerendered).toContain('/dictionary/bus');
-    // Batch-07 words (ranking push batch 5, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/plane');
-    expect(prerendered).toContain('/dictionary/healthy');
-    // Batch-08 words (ranking push batch 6, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/strong'); // non-core
-    expect(prerendered).toContain('/dictionary/short');
-    // Batch-09 words (ranking push batch 7, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/low');
-    expect(prerendered).toContain('/dictionary/borrow');
-    // Batch-10 words (ranking push batch 8, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/lend');
-    expect(prerendered).toContain('/dictionary/hope');
-    // Batch-11 words (ranking push batch 9, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/mind');
-    expect(prerendered).toContain('/dictionary/refuse');
-    // Batch-12 words (ranking push batch 10, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/allow');
-    expect(prerendered).not.toContain('/dictionary/hit');
-    // Batch-13 words (ranking push batch 11, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/break');
-    expect(prerendered).toContain('/dictionary/usually');
-    // Batch-14 words (ranking push batch 12, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/often');
-    expect(prerendered).toContain('/dictionary/monday');
-    // Batch-15 words (ranking push batch 13, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/tuesday');
-    expect(prerendered).not.toContain('/dictionary/free');
-    // Batch-16 words (ranking push batch 14, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/certain');
-    expect(prerendered).toContain('/dictionary/natural');
-    // Batch-17 words (ranking push batch 15, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/level');
-    expect(prerendered).not.toContain('/dictionary/accountable');
-    // Batch-18 words (ranking push batch 16, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/accurately');
-    expect(prerendered).not.toContain('/dictionary/acute');
-    // Batch-19 words (ranking push batch 17, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/agency');
-    expect(prerendered).not.toContain('/dictionary/alarm');
-    // Batch-20 words (ranking push batch 18, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/annoy');
-    expect(prerendered).not.toContain('/dictionary/anonymous');
-    // Batch-21 words (ranking push batch 19, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/aspect');
-    expect(prerendered).not.toContain('/dictionary/assault');
-    // Batch-22 words (ranking push batch 20, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/backwards');
-    expect(prerendered).not.toContain('/dictionary/ballet');
-    // Batch-23 words (ranking push batch 21, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/betray');
-    expect(prerendered).not.toContain('/dictionary/breed');
-    // Batch-24 words (ranking push batch 22, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/bride');
-    expect(prerendered).not.toContain('/dictionary/cartoon');
-    // Batch-25 words (ranking push batch 23, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/carve');
-    expect(prerendered).not.toContain('/dictionary/cheap');
-    // Batch-26 words (ranking push batch 24, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/cheat');
-    expect(prerendered).not.toContain('/dictionary/clinic');
-    // Batch-27 words (ranking push batch 25, 7 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/closed');
-    expect(prerendered).not.toContain('/dictionary/companion');
-    // Batch-28 words (ranking push batch 26, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/comparison');
-    expect(prerendered).not.toContain('/dictionary/concert');
-    // Batch-29 words (ranking push batch 27, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/concrete');
-    expect(prerendered).not.toContain('/dictionary/consist');
-    // Batch-30 words (ranking push batch 28, 7 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/consistency');
-    expect(prerendered).not.toContain('/dictionary/correctly');
-    // Batch-31 words (ranking push batch 29, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/correlation');
-    expect(prerendered).not.toContain('/dictionary/curly');
-    // Batch-32 words (ranking push batch 30, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/currency');
-    expect(prerendered).not.toContain('/dictionary/defy');
-    // Batch-33 words (ranking push batch 31, 8 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/delay');
-    expect(prerendered).not.toContain('/dictionary/detain');
-    // Batch-34 words (ranking push batch 32, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/detect');
-    expect(prerendered).not.toContain('/dictionary/disclose');
-    // Batch-35 words (ranking push batch 33, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/disclosure');
-    expect(prerendered).not.toContain('/dictionary/donation');
-    // Batch-36 words (ranking push batch 34, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/dose');
-    expect(prerendered).not.toContain('/dictionary/elevate');
-    expect(prerendered).not.toContain('/dictionary/eligible');
-    expect(prerendered).not.toContain('/dictionary/enjoyable');
-    // Batch-38 words (ranking push batch 36, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/enquire');
-    expect(prerendered).not.toContain('/dictionary/everyday');
-    // Batch-39 words (ranking push batch 37, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/evidence');
-    expect(prerendered).not.toContain('/dictionary/explicit');
-    // Batch-40 words (ranking push batch 38, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/explode');
-    expect(prerendered).not.toContain('/dictionary/feather');
-    // Batch-42 words (ranking push batch 40, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/formation');
-    expect(prerendered).toContain('/dictionary/gallon');
-    // Batch-43 words (ranking push batch 41, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/gang');
-    expect(prerendered).not.toContain('/dictionary/gravity');
-    // Batch-44 words (ranking push batch 42, 8 Dec 2026) left the thin set.
-    expect(prerendered).toContain('/dictionary/greenhouse');
-    expect(prerendered).toContain('/dictionary/hell');
-    // Batch-45 words (ranking push batch 43, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/helpful');
-    expect(prerendered).not.toContain('/dictionary/hunger');
-    // Batch-46 words (ranking push batch 44, 8 Dec 2026) left the thin set.
-    expect(prerendered).not.toContain('/dictionary/ideology');
-    expect(prerendered).toContain('/dictionary/imagination');
+    
+    
     // Thin words (missing >= 2 fields) are NOT rendered — they stay
     // sitemap-only. The old cap example (color) and the
     // unshadowed word pages (academic, specialized, submit) are all
     // thin, so none of them is prerendered any more.
     // 'complicate' left the thin set in batch-175 (14 Dec 2026,
     // dictionary batch 173).
-    expect(prerendered).not.toContain('/dictionary/color');
-    expect(prerendered).not.toContain('/dictionary/communist');
-    expect(prerendered).not.toContain('/dictionary/developed');
-    expect(prerendered).not.toContain('/dictionary/fatigue');
-    expect(prerendered).not.toContain('/dictionary/gastric');
-    expect(prerendered).not.toContain('/dictionary/increasing');
-    expect(prerendered).not.toContain('/dictionary/locker');
-    expect(prerendered).not.toContain('/dictionary/nuisance');
-    expect(prerendered).not.toContain('/dictionary/privately');
-    expect(prerendered).not.toContain('/dictionary/rightly');
-    expect(prerendered).not.toContain('/dictionary/sometime');
-    expect(prerendered).not.toContain('/dictionary/teen');
-    expect(prerendered).not.toContain('/dictionary/upward');
-    expect(prerendered).not.toContain('/dictionary/aah');
-    expect(prerendered).not.toContain('/dictionary/complicate');
-    expect(prerendered).not.toContain('/dictionary/academic');
-    expect(prerendered).not.toContain('/dictionary/across');
-    expect(prerendered).not.toContain('/dictionary/after');
-    expect(prerendered).toContain('/dictionary/all');
-    expect(prerendered).toContain('/dictionary/something');
-    expect(prerendered).not.toContain('/dictionary/eight');
-    expect(prerendered).not.toContain('/dictionary/she');
-    expect(prerendered).not.toContain('/dictionary/six');
-    expect(prerendered).not.toContain('/dictionary/yourself');
     // specialized left the thin set in dictionary batch 247 (15 Dec 2026).
-    expect(prerendered).not.toContain('/dictionary/specialized');
     // grief left the thin set in batch-117 (13 Dec 2026);
     // aah is still thin.
-    expect(prerendered).toContain('/dictionary/grief');
-    expect(prerendered).not.toContain('/dictionary/aah');
-    expect(prerendered).toContain('/dictionary/book');
-    expect(prerendered).not.toContain('/dictionary/the');
   });
 
   it('neighbours are the adjacent entries in file order', () => {

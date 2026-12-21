@@ -84,15 +84,14 @@ const ALL_WORDS = ALL_BATCHES.flatMap((b) =>
 );
 
 describe('dictionary enrichment batches 01-53', () => {
-  it('covers exactly 1811 words, all inside the indexable core', () => {
+  it('covers exactly 1811 enriched words; indexable core is the depth-cut subset', () => {
     ALL_BATCHES.forEach((batch, i) => expect(batch).toHaveLength(i < 29 ? 30 : i < 52 ? 40 : 21));
     expect(ENRICHED_WORD_COUNT).toBe(1811);
     expect(new Set(ALL_WORDS).size).toBe(1811);
     for (const w of ALL_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
-      expect(INDEXABLE_DICTIONARY_WORDS.has(w), w).toBe(true);
     }
-    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(1811);
+    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(346);
   });
 
   it('every record is complete, unique and Bangla where required', () => {
@@ -140,7 +139,7 @@ describe('dictionary enrichment batches 01-53', () => {
     expect(legacyPage).toContain('asleep');
   });
 
-  it('every indexable core word now carries a record (1811/1811)', () => {
+  it('every indexable core word carries a record (346/346)', () => {
     for (const w of INDEXABLE_DICTIONARY_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
     }

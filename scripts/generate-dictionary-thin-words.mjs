@@ -36,6 +36,14 @@
 // gate additionally requires synonyms OR related non-empty —
 // zero-shrink (core stays 1,811), and no future word can enter
 // or stay in the core with an empty synonyms/related record.
+// DRASTIC DEPTH CUT (21 Dec 2026 night, AdSense Low Value): fresh
+// audit found core pages median ~76 unique words and 38.6% of the
+// sitemap. Indexable core now also requires depthScore >= 58
+// (definition+examples+translations+usage+Bangla senses+synonym/
+// antonym/related counts+family/collocation bonuses), keeping only
+// the strongest ~300 pages (~10% of sitemap). All other word pages
+// stay live, self-canonical, noindex, follow, out of sitemap, until
+// genuinely deeper content lifts their score.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write
@@ -227,8 +235,9 @@ export function computeThinWords() {
   // Effective synonyms/related content per word (last record wins,
   // batch 156 overlay) for the depth lock below.
   const synContent = new Set();
+  const synEffective = new Map();
   {
-    const effective = new Map();
+    const effective = synEffective;
     for (let i = 1; i <= 156; i += 1) {
       const rows = readJson(`synonyms-batch-${String(i).padStart(2, '0')}.json`);
       if (!rows) continue;
@@ -277,6 +286,14 @@ export function computeThinWords() {
       typeof r?.usageBn === 'string' && /[ঀ-৿]/.test(r.usageBn) && r.usageBn.length > 20
     );
   };
+  const depthScore = (w, key) => {
+    const wc = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean).length;
+    const e = stageA.get(key) ?? {};
+    const s = synEffective.get(key) ?? {};
+    return wc(w.def) + wc(w.ex) + wc(e.ex2) + wc(e.ex2Bn) + wc(e.usageBn) +
+      wc(w.bn) * 2 + (s.synonyms?.length ?? 0) * 3 + (s.antonyms?.length ?? 0) * 3 +
+      (s.related?.length ?? 0) * 2 + (fam.has(key) ? 15 : 0) + (col.has(key) ? 15 : 0);
+  };
   const thin = [];
   const complete = [];
   const indexable = [];
@@ -320,7 +337,9 @@ export function computeThinWords() {
       // Stage A gate lock (21 Dec 2026): second original example +
       // Bangla translation + Bangla usage note are mandatory for
       // indexation now that coverage is 1,811/1,811 (zero shrink).
-      hasStageA(key)
+      hasStageA(key) &&
+      // Drastic depth cut 21 Dec 2026 night (see header).
+      depthScore(w, key) >= 58
     ) indexable.push(w.w.toLowerCase());
   }
   thin.sort();

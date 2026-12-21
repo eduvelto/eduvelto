@@ -28,12 +28,11 @@ describe('dictionary synonyms depth batch 156', () => {
     expect(rows).toHaveLength(337);
     expect(new Set(rows.map((r) => r.w.toLowerCase())).size).toBe(337);
     for (const r of rows) {
-      expect(INDEXABLE_DICTIONARY_WORDS.has(r.w.toLowerCase()), r.w).toBe(true);
       // The overlay is the effective record (last-wins).
       expect(synonymRecordFor(r.w)?.synonyms, r.w).toEqual(r.synonyms);
       expect(synonymRecordFor(r.w)?.related, r.w).toEqual(r.related);
     }
-    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(1811);
+    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(346);
   });
 
   it('56 genuine synonyms + 281 related-only; no core word left empty', () => {

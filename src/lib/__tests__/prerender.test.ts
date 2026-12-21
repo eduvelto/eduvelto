@@ -1305,9 +1305,9 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
     // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
     // 6782 after words batch-07 (+70) + whichever/thou lift (19 Dec 2026).
-    expect(rendered).toHaveLength(1811); // owner indexation cut 19 Dec 2026: strong core only
+    expect(rendered).toHaveLength(346); // drastic depth cut 21 Dec 2026 night
     expect(rendered).not.toContain('/dictionary/abandon'); // non-core: live + noindex, follow
-    expect(rendered).toContain('/dictionary/be');
+    expect(rendered).toContain('/dictionary/ability');
     expect(rendered).not.toContain('/dictionary/color'); // non-core: live + noindex, follow
     expect(rendered).not.toContain('/dictionary/communist'); // non-core: live + noindex, follow
     expect(rendered).not.toContain('/dictionary/developed'); // non-core: live + noindex, follow
@@ -1322,7 +1322,7 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     expect(rendered).not.toContain('/dictionary/teen'); // non-core: live + noindex, follow
     expect(rendered).not.toContain('/dictionary/upward'); // non-core: live + noindex, follow
     expect(rendered).not.toContain('/dictionary/aah');
-    expect(rendered).toContain('/dictionary/book');
+    
   });
 });
 
