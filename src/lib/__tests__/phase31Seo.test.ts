@@ -154,9 +154,9 @@ describe('Phase 3.1 — clean not-found shell + fallback', () => {
 });
 
 describe('Phase 3.1 — convert pairs prerender', () => {
-  it('derives 152 pair paths and prerender joins them to staticPaths', () => {
+  it('derives 74 pair paths and prerender joins them to staticPaths', () => {
     const source = readFileSync(join(process.cwd(), 'src/lib/lifeConverters.ts'), 'utf8');
-    expect(getConvertPairPaths(source).length).toBe(152);
+    expect(getConvertPairPaths(source).length).toBe(74);
     const prerender = readFileSync(join(process.cwd(), 'scripts/prerender.mjs'), 'utf8');
     expect(prerender).toContain('...practiceGroupPaths, ...convertPairPaths]');
     // No second sitemap push for the pairs (count unchanged).
@@ -170,7 +170,8 @@ describe('Phase 3.1 — convert pairs prerender', () => {
     // Verified in prerendered dist HTML 20 Dec 2026.
     expect(resolveRouteSeo('/convert/knot-to-kmh', 'bn')?.robots).toBe('noindex, follow');
     expect(resolveRouteSeo('/convert/ms-to-kmh', 'en')?.robots).toBe('noindex, follow');
-    expect(resolveRouteSeo('/convert/kmh-to-knot', 'bn')?.robots).toBeUndefined();
+    expect(resolveRouteSeo('/convert/kmh-to-knot', 'bn')?.robots).toBe('noindex, follow');
+    expect(resolveRouteSeo('/convert/kmh-to-mph', 'bn')?.robots).toBeUndefined();
     expect(resolveRouteSeo('/convert/kg-to-lb', 'bn')?.robots).toBeUndefined();
   });
 });

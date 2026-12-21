@@ -312,7 +312,7 @@ a:hover {
 /* Inline prose links must not rely on colour alone (PageSpeed a11y,
    16 Dec 2026). Card/nav links are not inside paragraphs, so their
    designed no-underline treatment is unchanged. */
-p a {
+p a, li a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -5569,7 +5569,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
 .ev-speak-node__circle--done { background: var(--amber); color: var(--heading); }
 .ev-speak-node--locked .ev-speak-node__circle { background: var(--muted); border-color: var(--muted); }
 .ev-speak-node__label { font-size: 17px; font-weight: 700; }
-.ev-speak-node--locked .ev-speak-node__label { color: var(--muted); }
+.ev-speak-node--locked .ev-speak-node__label { color: var(--heading); }
 .ev-speak-progress {
   flex: 1;
   height: 12px;
@@ -5747,11 +5747,11 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   border-radius: 12px;
   border: 2px solid var(--hatch-widget-border, #e3ddd0);
   background: var(--hatch-widget-surface-muted, #f7f5ef);
-  color: var(--muted);
+  color: var(--heading);
   font-size: 13px;
   font-weight: 700;
   text-align: center;
-  opacity: 0.65;
+  opacity: 1;
 }
 .ev-speak-badge--on { border-color: var(--amber); background: var(--amber-soft); color: var(--heading); opacity: 1; }
 .ev-speak-option--ok { border-color: var(--forest, #166534); background: #e6f4ea; }

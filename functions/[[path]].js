@@ -696,7 +696,7 @@ const BARE_WILDCARD_FAMILIES = new Set([
 // convert/:pair is a CLOSED set like tools/:slug: a real registry
 // pair (or an alias spelling the client redirects to one) is known;
 // anything else (zzz-to-yyy, usd-to-bdt, kg-to-kg) 404s instead of
-// serving the 200 home shell. Pairs outside the 152 sitemap subset
+// serving the 200 home shell. Pairs outside the 74 sitemap subset
 // are noindex, follow (isNoindexFollowPath below).
 const CONVERT_UNITS_BY_CATEGORY = [
   ['mm', 'cm', 'm', 'km', 'in', 'ft', 'yd', 'mi'],
@@ -724,6 +724,82 @@ const CONVERT_UNIT_ALIASES = {
   liter: 'l', litre: 'l', millimeters: 'mm', millimetres: 'mm',
   centimeters: 'cm', centimetres: 'cm',
 };
+const CONVERT_SITEMAP_SLUGS = new Set([
+  'cm-to-m',
+  'cm-to-in',
+  'cm-to-ft',
+  'm-to-cm',
+  'm-to-km',
+  'm-to-in',
+  'm-to-ft',
+  'km-to-m',
+  'km-to-mi',
+  'in-to-cm',
+  'in-to-m',
+  'in-to-ft',
+  'ft-to-cm',
+  'ft-to-m',
+  'ft-to-in',
+  'mi-to-m',
+  'mi-to-km',
+  'mi-to-ft',
+  'g-to-kg',
+  'g-to-oz',
+  'g-to-lb',
+  'g-to-ser',
+  'g-to-tola',
+  'kg-to-g',
+  'kg-to-oz',
+  'kg-to-lb',
+  'kg-to-mon',
+  'kg-to-ser',
+  'kg-to-tola',
+  'oz-to-g',
+  'oz-to-kg',
+  'lb-to-g',
+  'lb-to-kg',
+  'lb-to-oz',
+  'ml-to-l',
+  'ml-to-tbsp',
+  'ml-to-cup',
+  'l-to-ml',
+  'l-to-tbsp',
+  'l-to-cup',
+  'l-to-gal',
+  'cup-to-ml',
+  'cup-to-l',
+  'cup-to-tbsp',
+  'gal-to-ml',
+  'gal-to-l',
+  'm2-to-ft2',
+  'm2-to-decimal',
+  'm2-to-katha',
+  'ft2-to-m2',
+  'ft2-to-decimal',
+  'acre-to-m2',
+  'acre-to-ft2',
+  'acre-to-decimal',
+  'acre-to-bigha',
+  'decimal-to-m2',
+  'decimal-to-ft2',
+  'decimal-to-acre',
+  'decimal-to-katha',
+  'decimal-to-bigha',
+  'katha-to-m2',
+  'katha-to-ft2',
+  'katha-to-decimal',
+  'bigha-to-acre',
+  'bigha-to-decimal',
+  'bigha-to-katha',
+  'kmh-to-ms',
+  'kmh-to-mph',
+  'mph-to-ms',
+  'mph-to-kmh',
+  'c-to-f',
+  'c-to-k',
+  'f-to-c',
+  'k-to-c',
+]);
 /** Resolve a convert slug to { from, to, sitemap } or null. */
 export function resolveConvertPairEdge(slug) {
   const m = /^([a-z0-9]+)-to-([a-z0-9]+)$/.exec(slug || '');
@@ -734,7 +810,7 @@ export function resolveConvertPairEdge(slug) {
   for (let i = 0; i < CONVERT_UNITS_BY_CATEGORY.length; i += 1) {
     const units = CONVERT_UNITS_BY_CATEGORY[i];
     if (units.includes(from) && units.includes(to)) {
-      return { from, to, sitemap: CONVERT_SITEMAP_FROM[i].includes(from) };
+      return { from, to, sitemap: CONVERT_SITEMAP_SLUGS.has(`${from}-to-${to}`) };
     }
   }
   return null;
@@ -1367,7 +1443,7 @@ export function isNoindexFollowPath(cleanPath) {
     // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.
     bare === '/news/government-circulars-mid-december-2026-roundup' ||
     bare === '/news/bangladesh-admission-deadlines-15-december-2026' ||
-    // Long-tail converter pairs outside the 152 sitemap subset
+    // Converter pairs outside the 74 sitemap subset
     // (20 Dec 2026, accel-v7 lane2): mirrors
     // isNoindexConvertPairPath in src/lib/seo.ts.
     (bare.startsWith('/convert/') &&
@@ -1500,7 +1576,7 @@ async function handleRequest(context) {
     '/en/tools/pdf-page-extractor': '/en/tools/pdf-splitter',
     '/bn/tools/jpg-to-pdf': '/bn/tools/image-to-pdf',
     '/en/tools/jpg-to-pdf': '/en/tools/image-to-pdf',
-    // 19 Dec 2026 AdSense audit: /convert hub 404ed while 152
+    // 19 Dec 2026 AdSense audit: /convert hub 404ed while 74
     // convert pair pages are indexable — 301 the hub guess to the
     // real Unit Converter tool (no new thin hub page).
     '/bn/convert': '/bn/tools/unit-converter',

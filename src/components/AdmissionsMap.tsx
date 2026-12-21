@@ -116,7 +116,7 @@ export default function AdmissionsMap() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' }}>
         <svg
           viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
-          role="img"
+          role="group"
           aria-label={t({ bn: 'বাংলাদেশের মানচিত্র — ভর্তির প্রতিষ্ঠানগুলোর অবস্থান', en: 'Map of Bangladesh — locations of the admission institutions' })}
           style={{ flex: '0 1 460px', width: '100%', maxWidth: 460, height: 'auto', display: 'block', margin: '0 auto', background: '#fff', border: '1px solid var(--hatch-widget-border)', borderRadius: 12 }}
         >

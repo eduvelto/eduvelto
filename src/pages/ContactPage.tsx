@@ -115,6 +115,9 @@ export default function ContactPage() {
         {t({ bn: ' ব্যাখ্যা করা আছে।', en: '.' })}
       </p>
 
+      <h2 style={{ fontSize: 19, margin: '24px 0 8px' }}>{t({ bn: 'ভালো বার্তা লিখতে যা যা দেবেন', en: 'What to include in a good message' })}</h2>
+      <p style={{ lineHeight: 1.7 }}>{t({ bn: 'দ্রুত ও সঠিক উত্তর পেতে বার্তায় তিনটি জিনিস রাখুন: কোন পেজ বা টুল নিয়ে সমস্যা তার লিংক, আপনি কী করতে চেয়েছিলেন, আর পর্দায় ঠিক কী দেখা গেছে। স্ক্রিনশট থাকলে ইমেইলে যুক্ত করুন। অ্যাকাউন্ট-সংক্রান্ত সমস্যায় আপনার Eduvelto অ্যাকাউন্টের ইমেইল ঠিকানাটি লিখুন, কিন্তু পাসওয়ার্ড, OTP বা কোনো গোপন কোড কখনোই পাঠাবেন না — Eduvelto কখনো এগুলো চায় না।', en: 'For a fast, accurate reply, include three things: a link to the page or tool with the problem, what you were trying to do, and exactly what appeared on screen. Attach a screenshot by email if you have one. For account problems, write the email address of your Eduvelto account, but never send your password, an OTP or any secret code — Eduvelto never asks for those.' })}</p>
+      <p style={{ lineHeight: 1.7 }}>{t({ bn: 'শিক্ষক, বিদ্যালয় বা প্রতিষ্ঠান থেকে লিখলে প্রতিষ্ঠানের নাম ও আপনার ভূমিকা উল্লেখ করুন। নতুন ফিচার বা বিষয়বস্তুর পরামর্শ হলে কোন শ্রেণি, বিষয় বা পরীক্ষার জন্য তা দরকার সেটি লিখলে অগ্রাধিকার ঠিক করা সহজ হয়। একই বিষয়ে বারবার বার্তা না পাঠিয়ে আগের বার্তার উত্তরের অপেক্ষা করুন; জরুরি হলে ইমেইলের বিষয়ে \u201cজরুরি\u201d লিখুন।', en: 'If you write as a teacher, school or institution, mention the institution name and your role. For a new feature or content suggestion, saying which class, subject or exam it is for makes prioritising easier. Please wait for a reply instead of sending repeated messages on the same topic; if it is urgent, write \u201cUrgent\u201d in the email subject.' })}</p>
       <h2 style={{ fontSize: 19, margin: '24px 0 8px' }}>{t({ bn: 'বার্তা পাঠান', en: 'Send a message' })}</h2>
       {!user ? (
         <p>

@@ -36,6 +36,9 @@ export default function SupportPage() {
         })}
       </p>
 
+      <h2 style={{ fontSize: 20, margin: '28px 0 10px' }}>{t({ bn: 'সহায়তা ছাড়াও যেভাবে পাশে থাকতে পারেন', en: 'Ways to help besides giving' })}</h2>
+      <p style={{ lineHeight: 1.8 }}>{t({ bn: 'টাকা না দিয়েও Eduvelto-কে অনেকভাবে সাহায্য করা যায়। কোনো পাঠ বা প্রশ্নে ভুল দেখলে যোগাযোগ পেজে জানান — সঠিক তথ্য সবার জন্য সবচেয়ে বড় সহায়তা। সহপাঠী, শিক্ষক বা অভিভাবকদের কাছে দরকারি পেজের লিংক শেয়ার করুন, বিশেষ করে পরীক্ষা ও ভর্তির সময়। আপনি শিক্ষক হলে প্রশ্ন যাচাইয়ে অংশ নেওয়ার আগ্রহ জানাতে পারেন।', en: 'You can help Eduvelto in many ways without giving money. If you spot an error in a lesson or question, report it on the contact page — correct information is the biggest help for everyone. Share useful page links with classmates, teachers or guardians, especially around exams and admissions. If you are a teacher, you can express interest in helping verify questions.' })}</p>
+      <p style={{ lineHeight: 1.8 }}>{t({ bn: 'সহায়তা করলে আপনার নাম Supporters Wall-এ দেখা যেতে পারে, তবে ফোন নম্বর কখনো প্রকাশ করা হয় না। ভুল নম্বরে টাকা পাঠিয়ে ফেললে বা TrxID মিলতে সমস্যা হলে যোগাযোগ পেজে লেনদেনের তথ্যসহ লিখুন। সহায়তা সম্পূর্ণ স্বেচ্ছামূলক এবং এর বিনিময়ে কোনো বিশেষ সুবিধা বা ফলাফলের প্রতিশ্রুতি দেওয়া হয় না।', en: 'If you give, your name may appear on the Supporters Wall, but your phone number is never published. If you sent money to a wrong number or your TrxID does not match, write on the contact page with the transaction details. Support is entirely voluntary, and no special benefit or result is promised in return.' })}</p>
       <h2 style={{ fontSize: 20, margin: '28px 0 10px' }}>
         {t({ bn: 'কীভাবে সহায়তা করবেন', en: 'How to support' })}
       </h2>

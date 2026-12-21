@@ -7,7 +7,7 @@
 // (d) the prerender derivation matches the runtime SITEMAP list
 //     exactly (same registry, same order — getConvertPairPaths
 //     regex-parses src/lib/lifeConverters.ts, incl. the
-//     SITEMAP_FROM_UNITS tier sets); the sitemap lists 152 pairs,
+//     SITEMAP_FROM_UNITS tier sets); the sitemap lists 74 pairs,
 //     the route still renders all 244.
 // (e) temperature spot checks.
 // Plus: unknown slugs (incl. currency pairs — deliberately never
@@ -78,7 +78,7 @@ describe('CONVERT_PAIRS', () => {
   it('prerender derivation matches the runtime SITEMAP list exactly', () => {
     const source = readFileSync(join(process.cwd(), 'src', 'lib', 'lifeConverters.ts'), 'utf8');
     const paths = getConvertPairPaths(source);
-    expect(paths).toHaveLength(152);
+    expect(paths).toHaveLength(74);
     expect(paths).toEqual(SITEMAP_PAIRS.map((p) => `/convert/${p.slug}`));
   });
 
@@ -103,17 +103,18 @@ describe('CONVERT_PAIRS', () => {
     expect(isKnownRoute('/bn/convert/usd-to-bdt')).toBe(false);
     expect(isKnownRoute('/en/convert/mm-to-cm')).toBe(true);
     expect(isNoindexPath('/en/convert/mm-to-cm')).toBe(true);
-    expect(isNoindexPath('/bn/convert/cm-to-mm')).toBe(false);
+    expect(isNoindexPath('/bn/convert/cm-to-mm')).toBe(true);
+    expect(isNoindexPath('/bn/convert/kg-to-lb')).toBe(false);
   });
 
-  it('sitemap subset: 152 pairs, all from a Tier-1 unit, marquee pairs in', () => {
-    expect(SITEMAP_PAIRS).toHaveLength(152);
+  it('sitemap subset: 74 enriched pairs, marquee pairs in', () => {
+    expect(SITEMAP_PAIRS).toHaveLength(74);
     const counts: Record<string, number> = {};
     for (const p of SITEMAP_PAIRS) {
       counts[p.category] = (counts[p.category] ?? 0) + 1;
       expect(SITEMAP_FROM_UNITS[p.category]).toContain(p.from);
     }
-    expect(counts).toEqual({ length: 42, weight: 32, volume: 24, area: 42, speed: 6, temperature: 6 });
+    expect(counts).toEqual({ length: 18, weight: 16, volume: 12, area: 20, speed: 4, temperature: 4 });
     // Marquee pairs (owner's example + the most-searched conversions).
     for (const slug of [
       'kg-to-lb',
@@ -133,7 +134,7 @@ describe('CONVERT_PAIRS', () => {
       'l-to-gal',
       'gal-to-l',
       'acre-to-decimal',
-      'katha-to-bigha',
+      'bigha-to-katha',
       'kmh-to-mph',
       'mph-to-kmh',
     ]) {

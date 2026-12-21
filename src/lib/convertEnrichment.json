@@ -1,0 +1,1556 @@
+[
+ {
+  "slug": "cm-to-m",
+  "examples": [
+   {
+    "scenarioBn": "দর্জির খাতায় জামার মাপ লেখা আছে: 500 cm। মিটার (m)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A tailor recorded a garment measurement: 500 cm. Convert to metre (m) to compare with an everyday measurement.",
+    "workBn": "500 × 0.01 = 5 m।",
+    "workEn": "500 × 0.01 = 5 m."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 2000 cm পাওয়া গেছে; m-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 2000 cm; knowing the value in m makes comparison easier.",
+    "workBn": "2000 × 0.01 = 20 m।",
+    "workEn": "2000 × 0.01 = 20 m."
+   }
+  ],
+  "useNoteBn": "সেন্টিমিটার থেকে মিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting centimetre to metre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "cm-to-in",
+  "examples": [
+   {
+    "scenarioBn": "দর্জির খাতায় জামার মাপ লেখা আছে: 50 cm। ইঞ্চি (in)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A tailor recorded a garment measurement: 50 cm. Convert to inch (in) to compare with an everyday measurement.",
+    "workBn": "50 × 0.393701 = 19.685 in।",
+    "workEn": "50 × 0.393701 = 19.685 in."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 150 cm পাওয়া গেছে; in-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 150 cm; knowing the value in in makes comparison easier.",
+    "workBn": "150 × 0.393701 = 59.0551 in।",
+    "workEn": "150 × 0.393701 = 59.0551 in."
+   }
+  ],
+  "useNoteBn": "সেন্টিমিটার থেকে ইঞ্চি রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting centimetre to inch helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "cm-to-ft",
+  "examples": [
+   {
+    "scenarioBn": "দর্জির খাতায় জামার মাপ লেখা আছে: 500 cm। ফুট (ft)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A tailor recorded a garment measurement: 500 cm. Convert to foot (ft) to compare with an everyday measurement.",
+    "workBn": "500 × 0.0328084 = 16.4042 ft।",
+    "workEn": "500 × 0.0328084 = 16.4042 ft."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1500 cm পাওয়া গেছে; ft-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1500 cm; knowing the value in ft makes comparison easier.",
+    "workBn": "1500 × 0.0328084 = 49.2126 ft।",
+    "workEn": "1500 × 0.0328084 = 49.2126 ft."
+   }
+  ],
+  "useNoteBn": "সেন্টিমিটার থেকে ফুট রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting centimetre to foot helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "m-to-cm",
+  "examples": [
+   {
+    "scenarioBn": "ঘরের এক দেয়াল থেকে অন্য দেয়ালের দূরত্ব মাপা হয়েছে: 0.05 m। সেন্টিমিটার (cm)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A room wall-to-wall distance was measured: 0.05 m. Convert to centimetre (cm) to compare with an everyday measurement.",
+    "workBn": "0.05 × 100 = 5 cm।",
+    "workEn": "0.05 × 100 = 5 cm."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.2 m পাওয়া গেছে; cm-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.2 m; knowing the value in cm makes comparison easier.",
+    "workBn": "0.2 × 100 = 20 cm।",
+    "workEn": "0.2 × 100 = 20 cm."
+   }
+  ],
+  "useNoteBn": "মিটার থেকে সেন্টিমিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting metre to centimetre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "m-to-km",
+  "examples": [
+   {
+    "scenarioBn": "ঘরের এক দেয়াল থেকে অন্য দেয়ালের দূরত্ব মাপা হয়েছে: 5000 m। কিলোমিটার (km)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A room wall-to-wall distance was measured: 5000 m. Convert to kilometre (km) to compare with an everyday measurement.",
+    "workBn": "5000 × 0.001 = 5 km।",
+    "workEn": "5000 × 0.001 = 5 km."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 20000 m পাওয়া গেছে; km-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 20000 m; knowing the value in km makes comparison easier.",
+    "workBn": "20000 × 0.001 = 20 km।",
+    "workEn": "20000 × 0.001 = 20 km."
+   }
+  ],
+  "useNoteBn": "মিটার থেকে কিলোমিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting metre to kilometre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "m-to-in",
+  "examples": [
+   {
+    "scenarioBn": "ঘরের এক দেয়াল থেকে অন্য দেয়ালের দূরত্ব মাপা হয়েছে: 0.5 m। ইঞ্চি (in)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A room wall-to-wall distance was measured: 0.5 m. Convert to inch (in) to compare with an everyday measurement.",
+    "workBn": "0.5 × 39.3701 = 19.685 in।",
+    "workEn": "0.5 × 39.3701 = 19.685 in."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 m পাওয়া গেছে; in-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 m; knowing the value in in makes comparison easier.",
+    "workBn": "1.5 × 39.3701 = 59.0551 in।",
+    "workEn": "1.5 × 39.3701 = 59.0551 in."
+   }
+  ],
+  "useNoteBn": "মিটার থেকে ইঞ্চি রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting metre to inch helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "m-to-ft",
+  "examples": [
+   {
+    "scenarioBn": "ঘরের এক দেয়াল থেকে অন্য দেয়ালের দূরত্ব মাপা হয়েছে: 2 m। ফুট (ft)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A room wall-to-wall distance was measured: 2 m. Convert to foot (ft) to compare with an everyday measurement.",
+    "workBn": "2 × 3.28084 = 6.56168 ft।",
+    "workEn": "2 × 3.28084 = 6.56168 ft."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 6 m পাওয়া গেছে; ft-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 6 m; knowing the value in ft makes comparison easier.",
+    "workBn": "6 × 3.28084 = 19.685 ft।",
+    "workEn": "6 × 3.28084 = 19.685 ft."
+   }
+  ],
+  "useNoteBn": "মিটার থেকে ফুট রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting metre to foot helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "km-to-m",
+  "examples": [
+   {
+    "scenarioBn": "দুটি বাজারের মধ্যে সড়কপথের দূরত্ব জানা আছে: 0.005 km। মিটার (m)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "The road distance between two markets is known: 0.005 km. Convert to metre (m) to compare with an everyday measurement.",
+    "workBn": "0.005 × 1000 = 5 m।",
+    "workEn": "0.005 × 1000 = 5 m."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.02 km পাওয়া গেছে; m-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.02 km; knowing the value in m makes comparison easier.",
+    "workBn": "0.02 × 1000 = 20 m।",
+    "workEn": "0.02 × 1000 = 20 m."
+   }
+  ],
+  "useNoteBn": "কিলোমিটার থেকে মিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilometre to metre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "km-to-mi",
+  "examples": [
+   {
+    "scenarioBn": "দুটি বাজারের মধ্যে সড়কপথের দূরত্ব জানা আছে: 30 km। মাইল (mi)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "The road distance between two markets is known: 30 km. Convert to mile (mi) to compare with an everyday measurement.",
+    "workBn": "30 × 0.621371 = 18.6411 mi।",
+    "workEn": "30 × 0.621371 = 18.6411 mi."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 100 km পাওয়া গেছে; mi-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 100 km; knowing the value in mi makes comparison easier.",
+    "workBn": "100 × 0.621371 = 62.1371 mi।",
+    "workEn": "100 × 0.621371 = 62.1371 mi."
+   }
+  ],
+  "useNoteBn": "কিলোমিটার থেকে মাইল রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilometre to mile helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "in-to-cm",
+  "examples": [
+   {
+    "scenarioBn": "ফোন বা টিভির পর্দার মাপ দেওয়া আছে: 2.5 in। সেন্টিমিটার (cm)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A phone or tv screen size is given: 2.5 in. Convert to centimetre (cm) to compare with an everyday measurement.",
+    "workBn": "2.5 × 2.54 = 6.35 cm।",
+    "workEn": "2.5 × 2.54 = 6.35 cm."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 8 in পাওয়া গেছে; cm-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 8 in; knowing the value in cm makes comparison easier.",
+    "workBn": "8 × 2.54 = 20.32 cm।",
+    "workEn": "8 × 2.54 = 20.32 cm."
+   }
+  ],
+  "useNoteBn": "ইঞ্চি থেকে সেন্টিমিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting inch to centimetre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "in-to-m",
+  "examples": [
+   {
+    "scenarioBn": "ফোন বা টিভির পর্দার মাপ দেওয়া আছে: 250 in। মিটার (m)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A phone or tv screen size is given: 250 in. Convert to metre (m) to compare with an everyday measurement.",
+    "workBn": "250 × 0.0254 = 6.35 m।",
+    "workEn": "250 × 0.0254 = 6.35 m."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 750 in পাওয়া গেছে; m-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 750 in; knowing the value in m makes comparison easier.",
+    "workBn": "750 × 0.0254 = 19.05 m।",
+    "workEn": "750 × 0.0254 = 19.05 m."
+   }
+  ],
+  "useNoteBn": "ইঞ্চি থেকে মিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting inch to metre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "in-to-ft",
+  "examples": [
+   {
+    "scenarioBn": "ফোন বা টিভির পর্দার মাপ দেওয়া আছে: 250 in। ফুট (ft)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A phone or tv screen size is given: 250 in. Convert to foot (ft) to compare with an everyday measurement.",
+    "workBn": "250 × 0.0833333 = 20.8333 ft।",
+    "workEn": "250 × 0.0833333 = 20.8333 ft."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 750 in পাওয়া গেছে; ft-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 750 in; knowing the value in ft makes comparison easier.",
+    "workBn": "750 × 0.0833333 = 62.5 ft।",
+    "workEn": "750 × 0.0833333 = 62.5 ft."
+   }
+  ],
+  "useNoteBn": "ইঞ্চি থেকে ফুট রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting inch to foot helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ft-to-cm",
+  "examples": [
+   {
+    "scenarioBn": "একজন শিক্ষার্থীর উচ্চতা মাপা হয়েছে: 0.5 ft। সেন্টিমিটার (cm)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A student height was measured: 0.5 ft. Convert to centimetre (cm) to compare with an everyday measurement.",
+    "workBn": "0.5 × 30.48 = 15.24 cm।",
+    "workEn": "0.5 × 30.48 = 15.24 cm."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 ft পাওয়া গেছে; cm-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 ft; knowing the value in cm makes comparison easier.",
+    "workBn": "1.5 × 30.48 = 45.72 cm।",
+    "workEn": "1.5 × 30.48 = 45.72 cm."
+   }
+  ],
+  "useNoteBn": "ফুট থেকে সেন্টিমিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting foot to centimetre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ft-to-m",
+  "examples": [
+   {
+    "scenarioBn": "একজন শিক্ষার্থীর উচ্চতা মাপা হয়েছে: 60 ft। মিটার (m)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A student height was measured: 60 ft. Convert to metre (m) to compare with an everyday measurement.",
+    "workBn": "60 × 0.3048 = 18.288 m।",
+    "workEn": "60 × 0.3048 = 18.288 m."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 200 ft পাওয়া গেছে; m-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 200 ft; knowing the value in m makes comparison easier.",
+    "workBn": "200 × 0.3048 = 60.96 m।",
+    "workEn": "200 × 0.3048 = 60.96 m."
+   }
+  ],
+  "useNoteBn": "ফুট থেকে মিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting foot to metre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ft-to-in",
+  "examples": [
+   {
+    "scenarioBn": "একজন শিক্ষার্থীর উচ্চতা মাপা হয়েছে: 1.5 ft। ইঞ্চি (in)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A student height was measured: 1.5 ft. Convert to inch (in) to compare with an everyday measurement.",
+    "workBn": "1.5 × 12 = 18 in।",
+    "workEn": "1.5 × 12 = 18 in."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 5 ft পাওয়া গেছে; in-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 5 ft; knowing the value in in makes comparison easier.",
+    "workBn": "5 × 12 = 60 in।",
+    "workEn": "5 × 12 = 60 in."
+   }
+  ],
+  "useNoteBn": "ফুট থেকে ইঞ্চি রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting foot to inch helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "mi-to-m",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি মানচিত্রে দূরত্ব দেওয়া আছে: 0.01 mi। মিটার (m)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign map gives the distance: 0.01 mi. Convert to metre (m) to compare with an everyday measurement.",
+    "workBn": "0.01 × 1609.34 = 16.0934 m।",
+    "workEn": "0.01 × 1609.34 = 16.0934 m."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.05 mi পাওয়া গেছে; m-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.05 mi; knowing the value in m makes comparison easier.",
+    "workBn": "0.05 × 1609.34 = 80.4672 m।",
+    "workEn": "0.05 × 1609.34 = 80.4672 m."
+   }
+  ],
+  "useNoteBn": "মাইল থেকে মিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting mile to metre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "mi-to-km",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি মানচিত্রে দূরত্ব দেওয়া আছে: 4 mi। কিলোমিটার (km)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign map gives the distance: 4 mi. Convert to kilometre (km) to compare with an everyday measurement.",
+    "workBn": "4 × 1.60934 = 6.43738 km।",
+    "workEn": "4 × 1.60934 = 6.43738 km."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 12 mi পাওয়া গেছে; km-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 12 mi; knowing the value in km makes comparison easier.",
+    "workBn": "12 × 1.60934 = 19.3121 km।",
+    "workEn": "12 × 1.60934 = 19.3121 km."
+   }
+  ],
+  "useNoteBn": "মাইল থেকে কিলোমিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting mile to kilometre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "mi-to-ft",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি মানচিত্রে দূরত্ব দেওয়া আছে: 0.001 mi। ফুট (ft)-এ দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign map gives the distance: 0.001 mi. Convert to foot (ft) to compare with an everyday measurement.",
+    "workBn": "0.001 × 5280 = 5.28 ft।",
+    "workEn": "0.001 × 5280 = 5.28 ft."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.005 mi পাওয়া গেছে; ft-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.005 mi; knowing the value in ft makes comparison easier.",
+    "workBn": "0.005 × 5280 = 26.4 ft।",
+    "workEn": "0.005 × 5280 = 26.4 ft."
+   }
+  ],
+  "useNoteBn": "মাইল থেকে ফুট রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting mile to foot helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "g-to-kg",
+  "examples": [
+   {
+    "scenarioBn": "রান্নার উপকরণ ওজন করা হয়েছে: 5000 g। কিলোগ্রাম (kg)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A cooking ingredient was weighed: 5000 g. Convert to kilogram (kg) to match market or recipe calculations.",
+    "workBn": "5000 × 0.001 = 5 kg।",
+    "workEn": "5000 × 0.001 = 5 kg."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 20000 g পাওয়া গেছে; kg-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 20000 g; knowing the value in kg makes comparison easier.",
+    "workBn": "20000 × 0.001 = 20 kg।",
+    "workEn": "20000 × 0.001 = 20 kg."
+   }
+  ],
+  "useNoteBn": "গ্রাম থেকে কিলোগ্রাম রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting gram to kilogram helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "g-to-oz",
+  "examples": [
+   {
+    "scenarioBn": "রান্নার উপকরণ ওজন করা হয়েছে: 500 g। আউন্স (oz)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A cooking ingredient was weighed: 500 g. Convert to ounce (oz) to match market or recipe calculations.",
+    "workBn": "500 × 0.035274 = 17.637 oz।",
+    "workEn": "500 × 0.035274 = 17.637 oz."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1500 g পাওয়া গেছে; oz-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1500 g; knowing the value in oz makes comparison easier.",
+    "workBn": "1500 × 0.035274 = 52.9109 oz।",
+    "workEn": "1500 × 0.035274 = 52.9109 oz."
+   }
+  ],
+  "useNoteBn": "গ্রাম থেকে আউন্স রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting gram to ounce helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "g-to-lb",
+  "examples": [
+   {
+    "scenarioBn": "রান্নার উপকরণ ওজন করা হয়েছে: 2000 g। পাউন্ড (lb)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A cooking ingredient was weighed: 2000 g. Convert to pound (lb) to match market or recipe calculations.",
+    "workBn": "2000 × 0.00220462 = 4.40925 lb।",
+    "workEn": "2000 × 0.00220462 = 4.40925 lb."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 10000 g পাওয়া গেছে; lb-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 10000 g; knowing the value in lb makes comparison easier.",
+    "workBn": "10000 × 0.00220462 = 22.0462 lb।",
+    "workEn": "10000 × 0.00220462 = 22.0462 lb."
+   }
+  ],
+  "useNoteBn": "গ্রাম থেকে পাউন্ড রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting gram to pound helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "g-to-ser",
+  "examples": [
+   {
+    "scenarioBn": "রান্নার উপকরণ ওজন করা হয়েছে: 5000 g। সের (ser)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A cooking ingredient was weighed: 5000 g. Convert to ser (ser) to match market or recipe calculations.",
+    "workBn": "5000 × 0.0010717 = 5.35848 ser।",
+    "workEn": "5000 × 0.0010717 = 5.35848 ser."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 20000 g পাওয়া গেছে; ser-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 20000 g; knowing the value in ser makes comparison easier.",
+    "workBn": "20000 × 0.0010717 = 21.4339 ser।",
+    "workEn": "20000 × 0.0010717 = 21.4339 ser."
+   }
+  ],
+  "useNoteBn": "গ্রাম থেকে সের রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting gram to ser helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "g-to-tola",
+  "examples": [
+   {
+    "scenarioBn": "রান্নার উপকরণ ওজন করা হয়েছে: 75 g। তোলা (tola)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A cooking ingredient was weighed: 75 g. Convert to tola (tola) to match market or recipe calculations.",
+    "workBn": "75 × 0.0857354 = 6.43015 tola।",
+    "workEn": "75 × 0.0857354 = 6.43015 tola."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 250 g পাওয়া গেছে; tola-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 250 g; knowing the value in tola makes comparison easier.",
+    "workBn": "250 × 0.0857354 = 21.4338 tola।",
+    "workEn": "250 × 0.0857354 = 21.4338 tola."
+   }
+  ],
+  "useNoteBn": "গ্রাম থেকে তোলা রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting gram to tola helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kg-to-g",
+  "examples": [
+   {
+    "scenarioBn": "বাজার থেকে চাল বা সবজি কেনা হয়েছে: 0.005 kg। গ্রাম (g)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Rice or vegetables were bought from the market: 0.005 kg. Convert to gram (g) to match market or recipe calculations.",
+    "workBn": "0.005 × 1000 = 5 g।",
+    "workEn": "0.005 × 1000 = 5 g."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.02 kg পাওয়া গেছে; g-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.02 kg; knowing the value in g makes comparison easier.",
+    "workBn": "0.02 × 1000 = 20 g।",
+    "workEn": "0.02 × 1000 = 20 g."
+   }
+  ],
+  "useNoteBn": "কিলোগ্রাম থেকে গ্রাম রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilogram to gram helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kg-to-oz",
+  "examples": [
+   {
+    "scenarioBn": "বাজার থেকে চাল বা সবজি কেনা হয়েছে: 0.5 kg। আউন্স (oz)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Rice or vegetables were bought from the market: 0.5 kg. Convert to ounce (oz) to match market or recipe calculations.",
+    "workBn": "0.5 × 35.274 = 17.637 oz।",
+    "workEn": "0.5 × 35.274 = 17.637 oz."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 kg পাওয়া গেছে; oz-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 kg; knowing the value in oz makes comparison easier.",
+    "workBn": "1.5 × 35.274 = 52.9109 oz।",
+    "workEn": "1.5 × 35.274 = 52.9109 oz."
+   }
+  ],
+  "useNoteBn": "কিলোগ্রাম থেকে আউন্স রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilogram to ounce helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kg-to-lb",
+  "examples": [
+   {
+    "scenarioBn": "বাজার থেকে চাল বা সবজি কেনা হয়েছে: 3 kg। পাউন্ড (lb)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Rice or vegetables were bought from the market: 3 kg. Convert to pound (lb) to match market or recipe calculations.",
+    "workBn": "3 × 2.20462 = 6.61387 lb।",
+    "workEn": "3 × 2.20462 = 6.61387 lb."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 10 kg পাওয়া গেছে; lb-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 10 kg; knowing the value in lb makes comparison easier.",
+    "workBn": "10 × 2.20462 = 22.0462 lb।",
+    "workEn": "10 × 2.20462 = 22.0462 lb."
+   }
+  ],
+  "useNoteBn": "কিলোগ্রাম থেকে পাউন্ড রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilogram to pound helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kg-to-mon",
+  "examples": [
+   {
+    "scenarioBn": "বাজার থেকে চাল বা সবজি কেনা হয়েছে: 250 kg। মণ (mon)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Rice or vegetables were bought from the market: 250 kg. Convert to maund (mon) to match market or recipe calculations.",
+    "workBn": "250 × 0.0267923 = 6.69807 mon।",
+    "workEn": "250 × 0.0267923 = 6.69807 mon."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 750 kg পাওয়া গেছে; mon-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 750 kg; knowing the value in mon makes comparison easier.",
+    "workBn": "750 × 0.0267923 = 20.0942 mon।",
+    "workEn": "750 × 0.0267923 = 20.0942 mon."
+   }
+  ],
+  "useNoteBn": "কিলোগ্রাম থেকে মণ রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilogram to maund helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kg-to-ser",
+  "examples": [
+   {
+    "scenarioBn": "বাজার থেকে চাল বা সবজি কেনা হয়েছে: 6 kg। সের (ser)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Rice or vegetables were bought from the market: 6 kg. Convert to ser (ser) to match market or recipe calculations.",
+    "workBn": "6 × 1.0717 = 6.43018 ser।",
+    "workEn": "6 × 1.0717 = 6.43018 ser."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 20 kg পাওয়া গেছে; ser-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 20 kg; knowing the value in ser makes comparison easier.",
+    "workBn": "20 × 1.0717 = 21.4339 ser।",
+    "workEn": "20 × 1.0717 = 21.4339 ser."
+   }
+  ],
+  "useNoteBn": "কিলোগ্রাম থেকে সের রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilogram to ser helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kg-to-tola",
+  "examples": [
+   {
+    "scenarioBn": "বাজার থেকে চাল বা সবজি কেনা হয়েছে: 0.25 kg। তোলা (tola)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Rice or vegetables were bought from the market: 0.25 kg. Convert to tola (tola) to match market or recipe calculations.",
+    "workBn": "0.25 × 85.7354 = 21.4338 tola।",
+    "workEn": "0.25 × 85.7354 = 21.4338 tola."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1 kg পাওয়া গেছে; tola-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1 kg; knowing the value in tola makes comparison easier.",
+    "workBn": "1 × 85.7354 = 85.7354 tola।",
+    "workEn": "1 × 85.7354 = 85.7354 tola."
+   }
+  ],
+  "useNoteBn": "কিলোগ্রাম থেকে তোলা রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilogram to tola helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "oz-to-g",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি রেসিপিতে উপকরণের ওজন দেওয়া আছে: 0.5 oz। গ্রাম (g)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign recipe gives an ingredient weight: 0.5 oz. Convert to gram (g) to match market or recipe calculations.",
+    "workBn": "0.5 × 28.3495 = 14.1748 g।",
+    "workEn": "0.5 × 28.3495 = 14.1748 g."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 oz পাওয়া গেছে; g-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 oz; knowing the value in g makes comparison easier.",
+    "workBn": "1.5 × 28.3495 = 42.5243 g।",
+    "workEn": "1.5 × 28.3495 = 42.5243 g."
+   }
+  ],
+  "useNoteBn": "আউন্স থেকে গ্রাম রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting ounce to gram helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "oz-to-kg",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি রেসিপিতে উপকরণের ওজন দেওয়া আছে: 250 oz। কিলোগ্রাম (kg)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign recipe gives an ingredient weight: 250 oz. Convert to kilogram (kg) to match market or recipe calculations.",
+    "workBn": "250 × 0.0283495 = 7.08738 kg।",
+    "workEn": "250 × 0.0283495 = 7.08738 kg."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 750 oz পাওয়া গেছে; kg-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 750 oz; knowing the value in kg makes comparison easier.",
+    "workBn": "750 × 0.0283495 = 21.2621 kg।",
+    "workEn": "750 × 0.0283495 = 21.2621 kg."
+   }
+  ],
+  "useNoteBn": "আউন্স থেকে কিলোগ্রাম রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting ounce to kilogram helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "lb-to-g",
+  "examples": [
+   {
+    "scenarioBn": "বিমানবন্দরে ব্যাগেজের ওজন দেখানো হয়েছে: 0.01 lb। গ্রাম (g)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Airport baggage weight was shown: 0.01 lb. Convert to gram (g) to match market or recipe calculations.",
+    "workBn": "0.01 × 453.592 = 4.53592 g।",
+    "workEn": "0.01 × 453.592 = 4.53592 g."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.05 lb পাওয়া গেছে; g-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.05 lb; knowing the value in g makes comparison easier.",
+    "workBn": "0.05 × 453.592 = 22.6796 g।",
+    "workEn": "0.05 × 453.592 = 22.6796 g."
+   }
+  ],
+  "useNoteBn": "পাউন্ড থেকে গ্রাম রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting pound to gram helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "lb-to-kg",
+  "examples": [
+   {
+    "scenarioBn": "বিমানবন্দরে ব্যাগেজের ওজন দেখানো হয়েছে: 40 lb। কিলোগ্রাম (kg)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Airport baggage weight was shown: 40 lb. Convert to kilogram (kg) to match market or recipe calculations.",
+    "workBn": "40 × 0.453592 = 18.1437 kg।",
+    "workEn": "40 × 0.453592 = 18.1437 kg."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 120 lb পাওয়া গেছে; kg-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 120 lb; knowing the value in kg makes comparison easier.",
+    "workBn": "120 × 0.453592 = 54.4311 kg।",
+    "workEn": "120 × 0.453592 = 54.4311 kg."
+   }
+  ],
+  "useNoteBn": "পাউন্ড থেকে কিলোগ্রাম রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting pound to kilogram helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "lb-to-oz",
+  "examples": [
+   {
+    "scenarioBn": "বিমানবন্দরে ব্যাগেজের ওজন দেখানো হয়েছে: 0.5 lb। আউন্স (oz)-এ বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "Airport baggage weight was shown: 0.5 lb. Convert to ounce (oz) to match market or recipe calculations.",
+    "workBn": "0.5 × 16 = 8 oz।",
+    "workEn": "0.5 × 16 = 8 oz."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 lb পাওয়া গেছে; oz-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 lb; knowing the value in oz makes comparison easier.",
+    "workBn": "1.5 × 16 = 24 oz।",
+    "workEn": "1.5 × 16 = 24 oz."
+   }
+  ],
+  "useNoteBn": "পাউন্ড থেকে আউন্স রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting pound to ounce helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ml-to-l",
+  "examples": [
+   {
+    "scenarioBn": "সিরাপের বোতলে পরিমাণ লেখা আছে: 5000 ml। লিটার (l)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A syrup bottle states the amount: 5000 ml. Convert to litre (l) to match cooking or capacity calculations.",
+    "workBn": "5000 × 0.001 = 5 l।",
+    "workEn": "5000 × 0.001 = 5 l."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 20000 ml পাওয়া গেছে; l-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 20000 ml; knowing the value in l makes comparison easier.",
+    "workBn": "20000 × 0.001 = 20 l।",
+    "workEn": "20000 × 0.001 = 20 l."
+   }
+  ],
+  "useNoteBn": "মিলিলিটার থেকে লিটার রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting millilitre to litre helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ml-to-tbsp",
+  "examples": [
+   {
+    "scenarioBn": "সিরাপের বোতলে পরিমাণ লেখা আছে: 100 ml। টেবিল চামচ (tbsp)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A syrup bottle states the amount: 100 ml. Convert to tablespoon (tbsp) to match cooking or capacity calculations.",
+    "workBn": "100 × 0.067628 = 6.7628 tbsp।",
+    "workEn": "100 × 0.067628 = 6.7628 tbsp."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 300 ml পাওয়া গেছে; tbsp-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 300 ml; knowing the value in tbsp makes comparison easier.",
+    "workBn": "300 × 0.067628 = 20.2884 tbsp।",
+    "workEn": "300 × 0.067628 = 20.2884 tbsp."
+   }
+  ],
+  "useNoteBn": "মিলিলিটার থেকে টেবিল চামচ রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting millilitre to tablespoon helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ml-to-cup",
+  "examples": [
+   {
+    "scenarioBn": "সিরাপের বোতলে পরিমাণ লেখা আছে: 1500 ml। কাপ (cup)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A syrup bottle states the amount: 1500 ml. Convert to cup (cup) to match cooking or capacity calculations.",
+    "workBn": "1500 × 0.00422675 = 6.34013 cup।",
+    "workEn": "1500 × 0.00422675 = 6.34013 cup."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 5000 ml পাওয়া গেছে; cup-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 5000 ml; knowing the value in cup makes comparison easier.",
+    "workBn": "5000 × 0.00422675 = 21.1338 cup।",
+    "workEn": "5000 × 0.00422675 = 21.1338 cup."
+   }
+  ],
+  "useNoteBn": "মিলিলিটার থেকে কাপ রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting millilitre to cup helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "l-to-ml",
+  "examples": [
+   {
+    "scenarioBn": "পানির জারে পরিমাণ জানা আছে: 0.005 l। মিলিলিটার (ml)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A water jar amount is known: 0.005 l. Convert to millilitre (ml) to match cooking or capacity calculations.",
+    "workBn": "0.005 × 1000 = 5 ml।",
+    "workEn": "0.005 × 1000 = 5 ml."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.02 l পাওয়া গেছে; ml-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.02 l; knowing the value in ml makes comparison easier.",
+    "workBn": "0.02 × 1000 = 20 ml।",
+    "workEn": "0.02 × 1000 = 20 ml."
+   }
+  ],
+  "useNoteBn": "লিটার থেকে মিলিলিটার রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting litre to millilitre helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "l-to-tbsp",
+  "examples": [
+   {
+    "scenarioBn": "পানির জারে পরিমাণ জানা আছে: 0.25 l। টেবিল চামচ (tbsp)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A water jar amount is known: 0.25 l. Convert to tablespoon (tbsp) to match cooking or capacity calculations.",
+    "workBn": "0.25 × 67.628 = 16.907 tbsp।",
+    "workEn": "0.25 × 67.628 = 16.907 tbsp."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1 l পাওয়া গেছে; tbsp-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1 l; knowing the value in tbsp makes comparison easier.",
+    "workBn": "1 × 67.628 = 67.628 tbsp।",
+    "workEn": "1 × 67.628 = 67.628 tbsp."
+   }
+  ],
+  "useNoteBn": "লিটার থেকে টেবিল চামচ রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting litre to tablespoon helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "l-to-cup",
+  "examples": [
+   {
+    "scenarioBn": "পানির জারে পরিমাণ জানা আছে: 1.5 l। কাপ (cup)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A water jar amount is known: 1.5 l. Convert to cup (cup) to match cooking or capacity calculations.",
+    "workBn": "1.5 × 4.22675 = 6.34013 cup।",
+    "workEn": "1.5 × 4.22675 = 6.34013 cup."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 5 l পাওয়া গেছে; cup-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 5 l; knowing the value in cup makes comparison easier.",
+    "workBn": "5 × 4.22675 = 21.1338 cup।",
+    "workEn": "5 × 4.22675 = 21.1338 cup."
+   }
+  ],
+  "useNoteBn": "লিটার থেকে কাপ রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting litre to cup helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "l-to-gal",
+  "examples": [
+   {
+    "scenarioBn": "পানির জারে পরিমাণ জানা আছে: 25 l। গ্যালন (gal)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A water jar amount is known: 25 l. Convert to gallon (us) (gal) to match cooking or capacity calculations.",
+    "workBn": "25 × 0.264172 = 6.6043 gal।",
+    "workEn": "25 × 0.264172 = 6.6043 gal."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 75 l পাওয়া গেছে; gal-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 75 l; knowing the value in gal makes comparison easier.",
+    "workBn": "75 × 0.264172 = 19.8129 gal।",
+    "workEn": "75 × 0.264172 = 19.8129 gal."
+   }
+  ],
+  "useNoteBn": "লিটার থেকে গ্যালন রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting litre to gallon (us) helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "cup-to-ml",
+  "examples": [
+   {
+    "scenarioBn": "রেসিপিতে আটা মাপতে বলা হয়েছে: 0.02 cup। মিলিলিটার (ml)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A recipe asks to measure flour: 0.02 cup. Convert to millilitre (ml) to match cooking or capacity calculations.",
+    "workBn": "0.02 × 236.588 = 4.73176 ml।",
+    "workEn": "0.02 × 236.588 = 4.73176 ml."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.1 cup পাওয়া গেছে; ml-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.1 cup; knowing the value in ml makes comparison easier.",
+    "workBn": "0.1 × 236.588 = 23.6588 ml।",
+    "workEn": "0.1 × 236.588 = 23.6588 ml."
+   }
+  ],
+  "useNoteBn": "কাপ থেকে মিলিলিটার রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting cup to millilitre helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "cup-to-l",
+  "examples": [
+   {
+    "scenarioBn": "রেসিপিতে আটা মাপতে বলা হয়েছে: 75 cup। লিটার (l)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A recipe asks to measure flour: 75 cup. Convert to litre (l) to match cooking or capacity calculations.",
+    "workBn": "75 × 0.236588 = 17.7441 l।",
+    "workEn": "75 × 0.236588 = 17.7441 l."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 250 cup পাওয়া গেছে; l-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 250 cup; knowing the value in l makes comparison easier.",
+    "workBn": "250 × 0.236588 = 59.1471 l।",
+    "workEn": "250 × 0.236588 = 59.1471 l."
+   }
+  ],
+  "useNoteBn": "কাপ থেকে লিটার রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting cup to litre helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "cup-to-tbsp",
+  "examples": [
+   {
+    "scenarioBn": "রেসিপিতে আটা মাপতে বলা হয়েছে: 0.5 cup। টেবিল চামচ (tbsp)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A recipe asks to measure flour: 0.5 cup. Convert to tablespoon (tbsp) to match cooking or capacity calculations.",
+    "workBn": "0.5 × 16 = 8 tbsp।",
+    "workEn": "0.5 × 16 = 8 tbsp."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 cup পাওয়া গেছে; tbsp-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 cup; knowing the value in tbsp makes comparison easier.",
+    "workBn": "1.5 × 16 = 24 tbsp।",
+    "workEn": "1.5 × 16 = 24 tbsp."
+   }
+  ],
+  "useNoteBn": "কাপ থেকে টেবিল চামচ রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting cup to tablespoon helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "gal-to-ml",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি গাড়ির জ্বালানি ট্যাংকের মাপ দেওয়া আছে: 0.005 gal। মিলিলিটার (ml)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign car fuel tank size is given: 0.005 gal. Convert to millilitre (ml) to match cooking or capacity calculations.",
+    "workBn": "0.005 × 3785.41 = 18.9271 ml।",
+    "workEn": "0.005 × 3785.41 = 18.9271 ml."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.02 gal পাওয়া গেছে; ml-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.02 gal; knowing the value in ml makes comparison easier.",
+    "workBn": "0.02 × 3785.41 = 75.7082 ml।",
+    "workEn": "0.02 × 3785.41 = 75.7082 ml."
+   }
+  ],
+  "useNoteBn": "গ্যালন থেকে মিলিলিটার রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting gallon (us) to millilitre helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "gal-to-l",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি গাড়ির জ্বালানি ট্যাংকের মাপ দেওয়া আছে: 5 gal। লিটার (l)-এ রান্না বা ধারণক্ষমতার হিসাব মেলাতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign car fuel tank size is given: 5 gal. Convert to litre (l) to match cooking or capacity calculations.",
+    "workBn": "5 × 3.78541 = 18.9271 l।",
+    "workEn": "5 × 3.78541 = 18.9271 l."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 15 gal পাওয়া গেছে; l-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 15 gal; knowing the value in l makes comparison easier.",
+    "workBn": "15 × 3.78541 = 56.7812 l।",
+    "workEn": "15 × 3.78541 = 56.7812 l."
+   }
+  ],
+  "useNoteBn": "গ্যালন থেকে লিটার রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting gallon (us) to litre helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "m2-to-ft2",
+  "examples": [
+   {
+    "scenarioBn": "একটি ঘরের মেঝের ক্ষেত্রফল মাপা হয়েছে: 2 m2। বর্গফুট (ft2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A room floor area was measured: 2 m2. Convert to square foot (ft2) to check land or flat calculations.",
+    "workBn": "2 × 10.7639 = 21.5278 ft2।",
+    "workEn": "2 × 10.7639 = 21.5278 ft2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 6 m2 পাওয়া গেছে; ft2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 6 m2; knowing the value in ft2 makes comparison easier.",
+    "workBn": "6 × 10.7639 = 64.5835 ft2।",
+    "workEn": "6 × 10.7639 = 64.5835 ft2."
+   }
+  ],
+  "useNoteBn": "বর্গমিটার থেকে বর্গফুট রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting square metre to square foot helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "m2-to-decimal",
+  "examples": [
+   {
+    "scenarioBn": "একটি ঘরের মেঝের ক্ষেত্রফল মাপা হয়েছে: 250 m2। শতাংশ (decimal)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A room floor area was measured: 250 m2. Convert to decimal (decimal) to check land or flat calculations.",
+    "workBn": "250 × 0.0247105 = 6.17763 decimal।",
+    "workEn": "250 × 0.0247105 = 6.17763 decimal."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 750 m2 পাওয়া গেছে; decimal-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 750 m2; knowing the value in decimal makes comparison easier.",
+    "workBn": "750 × 0.0247105 = 18.5329 decimal।",
+    "workEn": "750 × 0.0247105 = 18.5329 decimal."
+   }
+  ],
+  "useNoteBn": "বর্গমিটার থেকে শতাংশ রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting square metre to decimal helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "m2-to-katha",
+  "examples": [
+   {
+    "scenarioBn": "একটি ঘরের মেঝের ক্ষেত্রফল মাপা হয়েছে: 500 m2। কাঠা (katha)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A room floor area was measured: 500 m2. Convert to katha (katha) to check land or flat calculations.",
+    "workBn": "500 × 0.0149499 = 7.47493 katha।",
+    "workEn": "500 × 0.0149499 = 7.47493 katha."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1500 m2 পাওয়া গেছে; katha-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1500 m2; knowing the value in katha makes comparison easier.",
+    "workBn": "1500 × 0.0149499 = 22.4248 katha।",
+    "workEn": "1500 × 0.0149499 = 22.4248 katha."
+   }
+  ],
+  "useNoteBn": "বর্গমিটার থেকে কাঠা রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting square metre to katha helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ft2-to-m2",
+  "examples": [
+   {
+    "scenarioBn": "ফ্ল্যাটের বিজ্ঞাপনে আয়তন দেওয়া আছে: 200 ft2। বর্গমিটার (m2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A flat advertisement gives the area: 200 ft2. Convert to square metre (m2) to check land or flat calculations.",
+    "workBn": "200 × 0.092903 = 18.5806 m2।",
+    "workEn": "200 × 0.092903 = 18.5806 m2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 750 ft2 পাওয়া গেছে; m2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 750 ft2; knowing the value in m2 makes comparison easier.",
+    "workBn": "750 × 0.092903 = 69.6773 m2।",
+    "workEn": "750 × 0.092903 = 69.6773 m2."
+   }
+  ],
+  "useNoteBn": "বর্গফুট থেকে বর্গমিটার রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting square foot to square metre helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "ft2-to-decimal",
+  "examples": [
+   {
+    "scenarioBn": "ফ্ল্যাটের বিজ্ঞাপনে আয়তন দেওয়া আছে: 2000 ft2। শতাংশ (decimal)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A flat advertisement gives the area: 2000 ft2. Convert to decimal (decimal) to check land or flat calculations.",
+    "workBn": "2000 × 0.00229568 = 4.59137 decimal।",
+    "workEn": "2000 × 0.00229568 = 4.59137 decimal."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 10000 ft2 পাওয়া গেছে; decimal-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 10000 ft2; knowing the value in decimal makes comparison easier.",
+    "workBn": "10000 × 0.00229568 = 22.9568 decimal।",
+    "workEn": "10000 × 0.00229568 = 22.9568 decimal."
+   }
+  ],
+  "useNoteBn": "বর্গফুট থেকে শতাংশ রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting square foot to decimal helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "acre-to-m2",
+  "examples": [
+   {
+    "scenarioBn": "কৃষিজমির পরিমাণ দলিলে লেখা আছে: 0.005 acre। বর্গমিটার (m2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Farmland amount is written in a deed: 0.005 acre. Convert to square metre (m2) to check land or flat calculations.",
+    "workBn": "0.005 × 4046.86 = 20.2343 m2।",
+    "workEn": "0.005 × 4046.86 = 20.2343 m2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.02 acre পাওয়া গেছে; m2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.02 acre; knowing the value in m2 makes comparison easier.",
+    "workBn": "0.02 × 4046.86 = 80.9371 m2।",
+    "workEn": "0.02 × 4046.86 = 80.9371 m2."
+   }
+  ],
+  "useNoteBn": "একর থেকে বর্গমিটার রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting acre to square metre helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "acre-to-ft2",
+  "examples": [
+   {
+    "scenarioBn": "কৃষিজমির পরিমাণ দলিলে লেখা আছে: 0.001 acre। বর্গফুট (ft2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Farmland amount is written in a deed: 0.001 acre. Convert to square foot (ft2) to check land or flat calculations.",
+    "workBn": "0.001 × 43560 = 43.56 ft2।",
+    "workEn": "0.001 × 43560 = 43.56 ft2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.005 acre পাওয়া গেছে; ft2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.005 acre; knowing the value in ft2 makes comparison easier.",
+    "workBn": "0.005 × 43560 = 217.8 ft2।",
+    "workEn": "0.005 × 43560 = 217.8 ft2."
+   }
+  ],
+  "useNoteBn": "একর থেকে বর্গফুট রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting acre to square foot helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "acre-to-decimal",
+  "examples": [
+   {
+    "scenarioBn": "কৃষিজমির পরিমাণ দলিলে লেখা আছে: 0.05 acre। শতাংশ (decimal)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Farmland amount is written in a deed: 0.05 acre. Convert to decimal (decimal) to check land or flat calculations.",
+    "workBn": "0.05 × 100 = 5 decimal।",
+    "workEn": "0.05 × 100 = 5 decimal."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.2 acre পাওয়া গেছে; decimal-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.2 acre; knowing the value in decimal makes comparison easier.",
+    "workBn": "0.2 × 100 = 20 decimal।",
+    "workEn": "0.2 × 100 = 20 decimal."
+   }
+  ],
+  "useNoteBn": "একর থেকে শতাংশ রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting acre to decimal helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "acre-to-bigha",
+  "examples": [
+   {
+    "scenarioBn": "কৃষিজমির পরিমাণ দলিলে লেখা আছে: 6 acre। বিঘা (bigha)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Farmland amount is written in a deed: 6 acre. Convert to bigha (bigha) to check land or flat calculations.",
+    "workBn": "6 × 3.025 = 18.15 bigha।",
+    "workEn": "6 × 3.025 = 18.15 bigha."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 20 acre পাওয়া গেছে; bigha-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 20 acre; knowing the value in bigha makes comparison easier.",
+    "workBn": "20 × 3.025 = 60.4999 bigha।",
+    "workEn": "20 × 3.025 = 60.4999 bigha."
+   }
+  ],
+  "useNoteBn": "একর থেকে বিঘা রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting acre to bigha helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "decimal-to-m2",
+  "examples": [
+   {
+    "scenarioBn": "জমির খতিয়ানে পরিমাণ লেখা আছে: 0.5 decimal। বর্গমিটার (m2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Land amount is written in a khatian: 0.5 decimal. Convert to square metre (m2) to check land or flat calculations.",
+    "workBn": "0.5 × 40.4686 = 20.2343 m2।",
+    "workEn": "0.5 × 40.4686 = 20.2343 m2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 decimal পাওয়া গেছে; m2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 decimal; knowing the value in m2 makes comparison easier.",
+    "workBn": "1.5 × 40.4686 = 60.7028 m2।",
+    "workEn": "1.5 × 40.4686 = 60.7028 m2."
+   }
+  ],
+  "useNoteBn": "শতাংশ থেকে বর্গমিটার রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting decimal to square metre helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "decimal-to-ft2",
+  "examples": [
+   {
+    "scenarioBn": "জমির খতিয়ানে পরিমাণ লেখা আছে: 0.05 decimal। বর্গফুট (ft2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Land amount is written in a khatian: 0.05 decimal. Convert to square foot (ft2) to check land or flat calculations.",
+    "workBn": "0.05 × 435.6 = 21.78 ft2।",
+    "workEn": "0.05 × 435.6 = 21.78 ft2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.2 decimal পাওয়া গেছে; ft2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.2 decimal; knowing the value in ft2 makes comparison easier.",
+    "workBn": "0.2 × 435.6 = 87.12 ft2।",
+    "workEn": "0.2 × 435.6 = 87.12 ft2."
+   }
+  ],
+  "useNoteBn": "শতাংশ থেকে বর্গফুট রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting decimal to square foot helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "decimal-to-acre",
+  "examples": [
+   {
+    "scenarioBn": "জমির খতিয়ানে পরিমাণ লেখা আছে: 500 decimal। একর (acre)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Land amount is written in a khatian: 500 decimal. Convert to acre (acre) to check land or flat calculations.",
+    "workBn": "500 × 0.01 = 5 acre।",
+    "workEn": "500 × 0.01 = 5 acre."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 2000 decimal পাওয়া গেছে; acre-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 2000 decimal; knowing the value in acre makes comparison easier.",
+    "workBn": "2000 × 0.01 = 20 acre।",
+    "workEn": "2000 × 0.01 = 20 acre."
+   }
+  ],
+  "useNoteBn": "শতাংশ থেকে একর রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting decimal to acre helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "decimal-to-katha",
+  "examples": [
+   {
+    "scenarioBn": "জমির খতিয়ানে পরিমাণ লেখা আছে: 30 decimal। কাঠা (katha)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Land amount is written in a khatian: 30 decimal. Convert to katha (katha) to check land or flat calculations.",
+    "workBn": "30 × 0.604999 = 18.15 katha।",
+    "workEn": "30 × 0.604999 = 18.15 katha."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 100 decimal পাওয়া গেছে; katha-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 100 decimal; knowing the value in katha makes comparison easier.",
+    "workBn": "100 × 0.604999 = 60.4999 katha।",
+    "workEn": "100 × 0.604999 = 60.4999 katha."
+   }
+  ],
+  "useNoteBn": "শতাংশ থেকে কাঠা রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting decimal to katha helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "decimal-to-bigha",
+  "examples": [
+   {
+    "scenarioBn": "জমির খতিয়ানে পরিমাণ লেখা আছে: 250 decimal। বিঘা (bigha)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Land amount is written in a khatian: 250 decimal. Convert to bigha (bigha) to check land or flat calculations.",
+    "workBn": "250 × 0.03025 = 7.56249 bigha।",
+    "workEn": "250 × 0.03025 = 7.56249 bigha."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 750 decimal পাওয়া গেছে; bigha-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 750 decimal; knowing the value in bigha makes comparison easier.",
+    "workBn": "750 × 0.03025 = 22.6875 bigha।",
+    "workEn": "750 × 0.03025 = 22.6875 bigha."
+   }
+  ],
+  "useNoteBn": "শতাংশ থেকে বিঘা রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting decimal to bigha helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "katha-to-m2",
+  "examples": [
+   {
+    "scenarioBn": "শহরের প্লটের মাপ বলা হয়েছে: 0.25 katha। বর্গমিটার (m2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A city plot size was stated: 0.25 katha. Convert to square metre (m2) to check land or flat calculations.",
+    "workBn": "0.25 × 66.8903 = 16.7226 m2।",
+    "workEn": "0.25 × 66.8903 = 16.7226 m2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1 katha পাওয়া গেছে; m2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1 katha; knowing the value in m2 makes comparison easier.",
+    "workBn": "1 × 66.8903 = 66.8903 m2।",
+    "workEn": "1 × 66.8903 = 66.8903 m2."
+   }
+  ],
+  "useNoteBn": "কাঠা থেকে বর্গমিটার রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting katha to square metre helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "katha-to-ft2",
+  "examples": [
+   {
+    "scenarioBn": "শহরের প্লটের মাপ বলা হয়েছে: 0.02 katha। বর্গফুট (ft2)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A city plot size was stated: 0.02 katha. Convert to square foot (ft2) to check land or flat calculations.",
+    "workBn": "0.02 × 720.001 = 14.4 ft2।",
+    "workEn": "0.02 × 720.001 = 14.4 ft2."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 0.1 katha পাওয়া গেছে; ft2-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 0.1 katha; knowing the value in ft2 makes comparison easier.",
+    "workBn": "0.1 × 720.001 = 72.0001 ft2।",
+    "workEn": "0.1 × 720.001 = 72.0001 ft2."
+   }
+  ],
+  "useNoteBn": "কাঠা থেকে বর্গফুট রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting katha to square foot helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "katha-to-decimal",
+  "examples": [
+   {
+    "scenarioBn": "শহরের প্লটের মাপ বলা হয়েছে: 4 katha। শতাংশ (decimal)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "A city plot size was stated: 4 katha. Convert to decimal (decimal) to check land or flat calculations.",
+    "workBn": "4 × 1.65289 = 6.61158 decimal।",
+    "workEn": "4 × 1.65289 = 6.61158 decimal."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 12 katha পাওয়া গেছে; decimal-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 12 katha; knowing the value in decimal makes comparison easier.",
+    "workBn": "12 × 1.65289 = 19.8347 decimal।",
+    "workEn": "12 × 1.65289 = 19.8347 decimal."
+   }
+  ],
+  "useNoteBn": "কাঠা থেকে শতাংশ রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting katha to decimal helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "bigha-to-acre",
+  "examples": [
+   {
+    "scenarioBn": "গ্রামের জমির পরিমাণ বলা হয়েছে: 20 bigha। একর (acre)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Village land amount was stated: 20 bigha. Convert to acre (acre) to check land or flat calculations.",
+    "workBn": "20 × 0.330579 = 6.61158 acre।",
+    "workEn": "20 × 0.330579 = 6.61158 acre."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 60 bigha পাওয়া গেছে; acre-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 60 bigha; knowing the value in acre makes comparison easier.",
+    "workBn": "60 × 0.330579 = 19.8347 acre।",
+    "workEn": "60 × 0.330579 = 19.8347 acre."
+   }
+  ],
+  "useNoteBn": "বিঘা থেকে একর রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting bigha to acre helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "bigha-to-decimal",
+  "examples": [
+   {
+    "scenarioBn": "গ্রামের জমির পরিমাণ বলা হয়েছে: 0.5 bigha। শতাংশ (decimal)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Village land amount was stated: 0.5 bigha. Convert to decimal (decimal) to check land or flat calculations.",
+    "workBn": "0.5 × 33.0579 = 16.5289 decimal।",
+    "workEn": "0.5 × 33.0579 = 16.5289 decimal."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 1.5 bigha পাওয়া গেছে; decimal-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 1.5 bigha; knowing the value in decimal makes comparison easier.",
+    "workBn": "1.5 × 33.0579 = 49.5868 decimal।",
+    "workEn": "1.5 × 33.0579 = 49.5868 decimal."
+   }
+  ],
+  "useNoteBn": "বিঘা থেকে শতাংশ রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting bigha to decimal helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "bigha-to-katha",
+  "examples": [
+   {
+    "scenarioBn": "গ্রামের জমির পরিমাণ বলা হয়েছে: 1 bigha। কাঠা (katha)-এ জমি বা ফ্ল্যাটের হিসাব যাচাই করতে রূপান্তর দরকার।",
+    "scenarioEn": "Village land amount was stated: 1 bigha. Convert to katha (katha) to check land or flat calculations.",
+    "workBn": "1 × 20 = 20 katha।",
+    "workEn": "1 × 20 = 20 katha."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 3 bigha পাওয়া গেছে; katha-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 3 bigha; knowing the value in katha makes comparison easier.",
+    "workBn": "3 × 20 = 60 katha।",
+    "workEn": "3 × 20 = 60 katha."
+   }
+  ],
+  "useNoteBn": "বিঘা থেকে কাঠা রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting bigha to katha helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kmh-to-ms",
+  "examples": [
+   {
+    "scenarioBn": "বাসের গতিসীমা সাইনবোর্ডে লেখা আছে: 25 kmh। মিটার প্রতি সেকেন্ড (ms)-এ যাত্রার সময়ের হিসাব বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A bus speed limit is written on a signboard: 25 kmh. Convert to metre per second (ms) to understand travel-time calculations.",
+    "workBn": "25 × 0.277778 = 6.94444 ms।",
+    "workEn": "25 × 0.277778 = 6.94444 ms."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 75 kmh পাওয়া গেছে; ms-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 75 kmh; knowing the value in ms makes comparison easier.",
+    "workBn": "75 × 0.277778 = 20.8333 ms।",
+    "workEn": "75 × 0.277778 = 20.8333 ms."
+   }
+  ],
+  "useNoteBn": "কিলোমিটার প্রতি ঘণ্টা থেকে মিটার প্রতি সেকেন্ড রূপান্তর যাত্রার সময়ের হিসাব বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilometre per hour to metre per second helps to understand travel-time calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "kmh-to-mph",
+  "examples": [
+   {
+    "scenarioBn": "বাসের গতিসীমা সাইনবোর্ডে লেখা আছে: 30 kmh। মাইল প্রতি ঘণ্টা (mph)-এ যাত্রার সময়ের হিসাব বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A bus speed limit is written on a signboard: 30 kmh. Convert to mile per hour (mph) to understand travel-time calculations.",
+    "workBn": "30 × 0.621371 = 18.6411 mph।",
+    "workEn": "30 × 0.621371 = 18.6411 mph."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 100 kmh পাওয়া গেছে; mph-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 100 kmh; knowing the value in mph makes comparison easier.",
+    "workBn": "100 × 0.621371 = 62.1371 mph।",
+    "workEn": "100 × 0.621371 = 62.1371 mph."
+   }
+  ],
+  "useNoteBn": "কিলোমিটার প্রতি ঘণ্টা থেকে মাইল প্রতি ঘণ্টা রূপান্তর যাত্রার সময়ের হিসাব বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kilometre per hour to mile per hour helps to understand travel-time calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "mph-to-ms",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি গাড়ির স্পিডোমিটারে গতি দেখা যাচ্ছে: 40 mph। মিটার প্রতি সেকেন্ড (ms)-এ যাত্রার সময়ের হিসাব বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign car speedometer shows the speed: 40 mph. Convert to metre per second (ms) to understand travel-time calculations.",
+    "workBn": "40 × 0.44704 = 17.8816 ms।",
+    "workEn": "40 × 0.44704 = 17.8816 ms."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 120 mph পাওয়া গেছে; ms-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 120 mph; knowing the value in ms makes comparison easier.",
+    "workBn": "120 × 0.44704 = 53.6448 ms।",
+    "workEn": "120 × 0.44704 = 53.6448 ms."
+   }
+  ],
+  "useNoteBn": "মাইল প্রতি ঘণ্টা থেকে মিটার প্রতি সেকেন্ড রূপান্তর যাত্রার সময়ের হিসাব বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting mile per hour to metre per second helps to understand travel-time calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "mph-to-kmh",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি গাড়ির স্পিডোমিটারে গতি দেখা যাচ্ছে: 4 mph। কিলোমিটার প্রতি ঘণ্টা (kmh)-এ যাত্রার সময়ের হিসাব বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign car speedometer shows the speed: 4 mph. Convert to kilometre per hour (kmh) to understand travel-time calculations.",
+    "workBn": "4 × 1.60934 = 6.43738 kmh।",
+    "workEn": "4 × 1.60934 = 6.43738 kmh."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 12 mph পাওয়া গেছে; kmh-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 12 mph; knowing the value in kmh makes comparison easier.",
+    "workBn": "12 × 1.60934 = 19.3121 kmh।",
+    "workEn": "12 × 1.60934 = 19.3121 kmh."
+   }
+  ],
+  "useNoteBn": "মাইল প্রতি ঘণ্টা থেকে কিলোমিটার প্রতি ঘণ্টা রূপান্তর যাত্রার সময়ের হিসাব বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting mile per hour to kilometre per hour helps to understand travel-time calculations; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "c-to-f",
+  "examples": [
+   {
+    "scenarioBn": "আবহাওয়ার খবরে তাপমাত্রা বলা হয়েছে: 30 c। ফারেনহাইট (f)-এ আবহাওয়া বা বিজ্ঞানের মান বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A weather report states the temperature: 30 c. Convert to fahrenheit (f) to understand weather or science values.",
+    "workBn": "সূত্র °F = °C × 9/5 + 32 ব্যবহার করে: 30 c = 86 f।",
+    "workEn": "Using °F = °C × 9/5 + 32: 30 c = 86 f."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 37 c পাওয়া গেছে; f-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 37 c; knowing the value in f makes comparison easier.",
+    "workBn": "সূত্র °F = °C × 9/5 + 32 ব্যবহার করে: 37 c = 98.6 f।",
+    "workEn": "Using °F = °C × 9/5 + 32: 37 c = 98.6 f."
+   }
+  ],
+  "useNoteBn": "সেলসিয়াস থেকে ফারেনহাইট রূপান্তর আবহাওয়া বা বিজ্ঞানের মান বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting celsius to fahrenheit helps to understand weather or science values; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "c-to-k",
+  "examples": [
+   {
+    "scenarioBn": "আবহাওয়ার খবরে তাপমাত্রা বলা হয়েছে: 30 c। কেলভিন (k)-এ আবহাওয়া বা বিজ্ঞানের মান বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A weather report states the temperature: 30 c. Convert to kelvin (k) to understand weather or science values.",
+    "workBn": "সূত্র K = °C + 273.15 ব্যবহার করে: 30 c = 303.15 k।",
+    "workEn": "Using K = °C + 273.15: 30 c = 303.15 k."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 37 c পাওয়া গেছে; k-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 37 c; knowing the value in k makes comparison easier.",
+    "workBn": "সূত্র K = °C + 273.15 ব্যবহার করে: 37 c = 310.15 k।",
+    "workEn": "Using K = °C + 273.15: 37 c = 310.15 k."
+   }
+  ],
+  "useNoteBn": "সেলসিয়াস থেকে কেলভিন রূপান্তর আবহাওয়া বা বিজ্ঞানের মান বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting celsius to kelvin helps to understand weather or science values; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "f-to-c",
+  "examples": [
+   {
+    "scenarioBn": "বিদেশি আবহাওয়া অ্যাপে তাপমাত্রা দেখা যাচ্ছে: 86 f। সেলসিয়াস (c)-এ আবহাওয়া বা বিজ্ঞানের মান বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A foreign weather app shows the temperature: 86 f. Convert to celsius (c) to understand weather or science values.",
+    "workBn": "সূত্র °C = (°F − 32) × 5/9 ব্যবহার করে: 86 f = 30 c।",
+    "workEn": "Using °C = (°F − 32) × 5/9: 86 f = 30 c."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 98.6 f পাওয়া গেছে; c-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 98.6 f; knowing the value in c makes comparison easier.",
+    "workBn": "সূত্র °C = (°F − 32) × 5/9 ব্যবহার করে: 98.6 f = 37 c।",
+    "workEn": "Using °C = (°F − 32) × 5/9: 98.6 f = 37 c."
+   }
+  ],
+  "useNoteBn": "ফারেনহাইট থেকে সেলসিয়াস রূপান্তর আবহাওয়া বা বিজ্ঞানের মান বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting fahrenheit to celsius helps to understand weather or science values; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ },
+ {
+  "slug": "k-to-c",
+  "examples": [
+   {
+    "scenarioBn": "পদার্থবিজ্ঞানের অঙ্কে তাপমাত্রা দেওয়া আছে: 300 k। সেলসিয়াস (c)-এ আবহাওয়া বা বিজ্ঞানের মান বুঝতে রূপান্তর দরকার।",
+    "scenarioEn": "A physics problem gives the temperature: 300 k. Convert to celsius (c) to understand weather or science values.",
+    "workBn": "সূত্র °C = K − 273.15 ব্যবহার করে: 300 k = 26.85 c।",
+    "workEn": "Using °C = K − 273.15: 300 k = 26.85 c."
+   },
+   {
+    "scenarioBn": "আরেকটি হিসাবে 310 k পাওয়া গেছে; c-এ মানটি জানা থাকলে তুলনা সহজ হয়।",
+    "scenarioEn": "Another calculation gives 310 k; knowing the value in c makes comparison easier.",
+    "workBn": "সূত্র °C = K − 273.15 ব্যবহার করে: 310 k = 36.85 c।",
+    "workEn": "Using °C = K − 273.15: 310 k = 36.85 c."
+   }
+  ],
+  "useNoteBn": "কেলভিন থেকে সেলসিয়াস রূপান্তর আবহাওয়া বা বিজ্ঞানের মান বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
+  "useNoteEn": "Converting kelvin to celsius helps to understand weather or science values; the result uses fixed constants, not an estimate.",
+  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
+  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+ }
+]

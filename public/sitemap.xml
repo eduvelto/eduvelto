@@ -17471,22 +17471,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/bn/dictionary/inquiry" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/cm-to-mm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cm-to-mm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cm-to-mm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cm-to-mm" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/cm-to-m</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cm-to-m" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cm-to-m" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cm-to-m" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/cm-to-km</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cm-to-km" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cm-to-km" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cm-to-km" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/cm-to-in</loc>
@@ -17499,24 +17487,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cm-to-ft" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cm-to-ft" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cm-to-ft" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/cm-to-yd</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cm-to-yd" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cm-to-yd" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cm-to-yd" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/cm-to-mi</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cm-to-mi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cm-to-mi" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cm-to-mi" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/m-to-mm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m-to-mm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m-to-mm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m-to-mm" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/m-to-cm</loc>
@@ -17543,64 +17513,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m-to-ft" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/m-to-yd</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m-to-yd" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m-to-yd" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m-to-yd" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/m-to-mi</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m-to-mi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m-to-mi" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m-to-mi" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/km-to-mm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/km-to-mm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/km-to-mm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/km-to-mm" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/km-to-cm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/km-to-cm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/km-to-cm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/km-to-cm" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/km-to-m</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/km-to-m" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/km-to-m" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/km-to-m" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/km-to-in</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/km-to-in" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/km-to-in" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/km-to-in" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/km-to-ft</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/km-to-ft" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/km-to-ft" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/km-to-ft" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/km-to-yd</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/km-to-yd" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/km-to-yd" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/km-to-yd" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/km-to-mi</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/km-to-mi" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/km-to-mi" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/km-to-mi" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/in-to-mm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/in-to-mm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/in-to-mm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/in-to-mm" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/in-to-cm</loc>
@@ -17615,34 +17537,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/in-to-m" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/in-to-km</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/in-to-km" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/in-to-km" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/in-to-km" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/in-to-ft</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/in-to-ft" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/in-to-ft" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/in-to-ft" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/in-to-yd</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/in-to-yd" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/in-to-yd" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/in-to-yd" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/in-to-mi</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/in-to-mi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/in-to-mi" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/in-to-mi" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ft-to-mm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft-to-mm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft-to-mm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft-to-mm" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/ft-to-cm</loc>
@@ -17657,40 +17555,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft-to-m" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/ft-to-km</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft-to-km" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft-to-km" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft-to-km" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/ft-to-in</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft-to-in" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft-to-in" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft-to-in" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ft-to-yd</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft-to-yd" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft-to-yd" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft-to-yd" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ft-to-mi</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft-to-mi" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft-to-mi" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft-to-mi" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/mi-to-mm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mi-to-mm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mi-to-mm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mi-to-mm" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/mi-to-cm</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mi-to-cm" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mi-to-cm" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mi-to-cm" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/mi-to-m</loc>
@@ -17705,40 +17573,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mi-to-km" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/mi-to-in</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mi-to-in" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mi-to-in" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mi-to-in" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/mi-to-ft</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mi-to-ft" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mi-to-ft" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mi-to-ft" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/mi-to-yd</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mi-to-yd" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mi-to-yd" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mi-to-yd" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/g-to-kg</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/g-to-kg" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/g-to-kg" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/g-to-kg" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/g-to-mg</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/g-to-mg" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/g-to-mg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/g-to-mg" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/g-to-t</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/g-to-t" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/g-to-t" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/g-to-t" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/g-to-oz</loc>
@@ -17751,12 +17595,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/g-to-lb" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/g-to-lb" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/g-to-lb" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/g-to-mon</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/g-to-mon" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/g-to-mon" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/g-to-mon" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/g-to-ser</loc>
@@ -17775,18 +17613,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/kg-to-g" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/kg-to-g" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/kg-to-g" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/kg-to-mg</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/kg-to-mg" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/kg-to-mg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/kg-to-mg" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/kg-to-t</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/kg-to-t" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/kg-to-t" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/kg-to-t" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/kg-to-oz</loc>
@@ -17831,42 +17657,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/oz-to-kg" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/oz-to-mg</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/oz-to-mg" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/oz-to-mg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/oz-to-mg" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/oz-to-t</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/oz-to-t" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/oz-to-t" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/oz-to-t" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/oz-to-lb</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/oz-to-lb" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/oz-to-lb" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/oz-to-lb" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/oz-to-mon</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/oz-to-mon" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/oz-to-mon" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/oz-to-mon" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/oz-to-ser</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/oz-to-ser" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/oz-to-ser" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/oz-to-ser" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/oz-to-tola</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/oz-to-tola" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/oz-to-tola" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/oz-to-tola" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/lb-to-g</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/lb-to-g" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/lb-to-g" />
@@ -17879,58 +17669,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/lb-to-kg" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/lb-to-mg</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/lb-to-mg" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/lb-to-mg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/lb-to-mg" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/lb-to-t</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/lb-to-t" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/lb-to-t" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/lb-to-t" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/lb-to-oz</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/lb-to-oz" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/lb-to-oz" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/lb-to-oz" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/lb-to-mon</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/lb-to-mon" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/lb-to-mon" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/lb-to-mon" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/lb-to-ser</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/lb-to-ser" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/lb-to-ser" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/lb-to-ser" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/lb-to-tola</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/lb-to-tola" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/lb-to-tola" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/lb-to-tola" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/ml-to-l</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ml-to-l" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ml-to-l" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ml-to-l" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ml-to-m3</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ml-to-m3" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ml-to-m3" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ml-to-m3" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ml-to-tsp</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ml-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ml-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ml-to-tsp" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/ml-to-tbsp</loc>
@@ -17945,28 +17693,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ml-to-cup" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/ml-to-gal</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ml-to-gal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ml-to-gal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ml-to-gal" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/l-to-ml</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/l-to-ml" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/l-to-ml" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/l-to-ml" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/l-to-m3</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/l-to-m3" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/l-to-m3" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/l-to-m3" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/l-to-tsp</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/l-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/l-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/l-to-tsp" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/l-to-tbsp</loc>
@@ -17999,28 +17729,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cup-to-l" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/cup-to-m3</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cup-to-m3" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cup-to-m3" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cup-to-m3" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/cup-to-tsp</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cup-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cup-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cup-to-tsp" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/cup-to-tbsp</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cup-to-tbsp" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cup-to-tbsp" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cup-to-tbsp" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/cup-to-gal</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/cup-to-gal" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/cup-to-gal" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/cup-to-gal" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/gal-to-ml</loc>
@@ -18035,52 +17747,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/gal-to-l" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/gal-to-m3</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/gal-to-m3" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/gal-to-m3" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/gal-to-m3" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/gal-to-tsp</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/gal-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/gal-to-tsp" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/gal-to-tsp" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/gal-to-tbsp</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/gal-to-tbsp" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/gal-to-tbsp" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/gal-to-tbsp" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/gal-to-cup</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/gal-to-cup" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/gal-to-cup" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/gal-to-cup" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/m2-to-km2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m2-to-km2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m2-to-km2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m2-to-km2" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/m2-to-ft2</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m2-to-ft2" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m2-to-ft2" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m2-to-ft2" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/m2-to-acre</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m2-to-acre" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m2-to-acre" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m2-to-acre" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/m2-to-ha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m2-to-ha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m2-to-ha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m2-to-ha" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/m2-to-decimal</loc>
@@ -18095,34 +17765,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m2-to-katha" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/m2-to-bigha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/m2-to-bigha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/m2-to-bigha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/m2-to-bigha" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/ft2-to-m2</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft2-to-m2" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft2-to-m2" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft2-to-m2" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ft2-to-km2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft2-to-km2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft2-to-km2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft2-to-km2" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ft2-to-acre</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft2-to-acre" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft2-to-acre" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft2-to-acre" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ft2-to-ha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft2-to-ha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft2-to-ha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft2-to-ha" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/ft2-to-decimal</loc>
@@ -18131,28 +17777,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft2-to-decimal" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/ft2-to-katha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft2-to-katha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft2-to-katha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft2-to-katha" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/ft2-to-bigha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/ft2-to-bigha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/ft2-to-bigha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/ft2-to-bigha" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/acre-to-m2</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/acre-to-m2" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/acre-to-m2" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/acre-to-m2" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/acre-to-km2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/acre-to-km2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/acre-to-km2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/acre-to-km2" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/acre-to-ft2</loc>
@@ -18161,22 +17789,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/acre-to-ft2" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/acre-to-ha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/acre-to-ha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/acre-to-ha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/acre-to-ha" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/acre-to-decimal</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/acre-to-decimal" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/acre-to-decimal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/acre-to-decimal" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/acre-to-katha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/acre-to-katha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/acre-to-katha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/acre-to-katha" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/acre-to-bigha</loc>
@@ -18191,12 +17807,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/decimal-to-m2" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/decimal-to-km2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/decimal-to-km2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/decimal-to-km2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/decimal-to-km2" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/decimal-to-ft2</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/decimal-to-ft2" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/decimal-to-ft2" />
@@ -18207,12 +17817,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/decimal-to-acre" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/decimal-to-acre" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/decimal-to-acre" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/decimal-to-ha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/decimal-to-ha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/decimal-to-ha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/decimal-to-ha" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/decimal-to-katha</loc>
@@ -18233,28 +17837,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/katha-to-m2" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/katha-to-km2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/katha-to-km2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/katha-to-km2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/katha-to-km2" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/katha-to-ft2</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/katha-to-ft2" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/katha-to-ft2" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/katha-to-ft2" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/katha-to-acre</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/katha-to-acre" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/katha-to-acre" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/katha-to-acre" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/katha-to-ha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/katha-to-ha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/katha-to-ha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/katha-to-ha" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/katha-to-decimal</loc>
@@ -18263,40 +17849,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/katha-to-decimal" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/katha-to-bigha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/katha-to-bigha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/katha-to-bigha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/katha-to-bigha" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/bigha-to-m2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/bigha-to-m2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/bigha-to-m2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/bigha-to-m2" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/bigha-to-km2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/bigha-to-km2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/bigha-to-km2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/bigha-to-km2" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/bigha-to-ft2</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/bigha-to-ft2" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/bigha-to-ft2" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/bigha-to-ft2" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/bigha-to-acre</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/bigha-to-acre" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/bigha-to-acre" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/bigha-to-acre" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/bigha-to-ha</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/bigha-to-ha" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/bigha-to-ha" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/bigha-to-ha" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/bigha-to-decimal</loc>
@@ -18323,12 +17879,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/kmh-to-mph" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/kmh-to-knot</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/kmh-to-knot" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/kmh-to-knot" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/kmh-to-knot" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/mph-to-ms</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mph-to-ms" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mph-to-ms" />
@@ -18339,12 +17889,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mph-to-kmh" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mph-to-kmh" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mph-to-kmh" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/mph-to-knot</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/mph-to-knot" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/mph-to-knot" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/mph-to-knot" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/convert/c-to-f</loc>
@@ -18365,21 +17909,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/f-to-c" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/convert/f-to-k</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/f-to-k" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/f-to-k" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/f-to-k" />
-  </url>
-  <url>
     <loc>https://eduvelto.com/bn/convert/k-to-c</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/k-to-c" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/k-to-c" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/k-to-c" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/convert/k-to-f</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/convert/k-to-f" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/convert/k-to-f" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/convert/k-to-f" />
   </url>
 </urlset>

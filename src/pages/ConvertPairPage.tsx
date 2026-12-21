@@ -33,6 +33,7 @@ import { langUrl } from '../lib/langRouting';
 import { convertUnit, unitsForCategory } from '../lib/lifeConverters';
 import {
   CATEGORY_LABELS,
+  CONVERT_ENRICHMENT_BY_SLUG,
   findUnitDef,
   relatedPairs,
   resolveConvertPairSlug,
@@ -403,6 +404,28 @@ export default function ConvertPairPage() {
           })}
         </p>
       </section>
+
+
+      {CONVERT_ENRICHMENT_BY_SLUG.get(pair.slug) ? (
+        <section className="ev-card" style={{ marginTop: 20, padding: '18px 16px' }} aria-labelledby="pair-examples-title">
+          <h2 id="pair-examples-title" style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 8px' }}>
+            {t({ bn: 'বাস্তব উদাহরণ', en: 'Worked examples' })}
+          </h2>
+          {CONVERT_ENRICHMENT_BY_SLUG.get(pair.slug)!.examples.map((ex, i) => (
+            <p key={i} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink)', margin: '0 0 10px' }}>
+              {lang === 'bn' ? ex.scenarioBn : ex.scenarioEn}{' '}
+              <strong>{lang === 'bn' ? ex.workBn : ex.workEn}</strong>
+            </p>
+          ))}
+          <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink)', margin: '0 0 10px' }}>
+            {lang === 'bn' ? CONVERT_ENRICHMENT_BY_SLUG.get(pair.slug)!.useNoteBn : CONVERT_ENRICHMENT_BY_SLUG.get(pair.slug)!.useNoteEn}
+          </p>
+          <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink)', margin: 0 }}>
+            {t({ bn: 'সতর্কতা: ', en: 'Caution: ' })}
+            {lang === 'bn' ? CONVERT_ENRICHMENT_BY_SLUG.get(pair.slug)!.cautionBn : CONVERT_ENRICHMENT_BY_SLUG.get(pair.slug)!.cautionEn}
+          </p>
+        </section>
+      ) : null}
 
       <section className="ev-card" style={{ marginTop: 20, padding: '18px 16px' }} aria-labelledby="pair-common-title">
         <h2 id="pair-common-title" style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 8px' }}>

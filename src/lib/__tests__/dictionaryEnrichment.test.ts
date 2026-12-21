@@ -53,6 +53,18 @@ import BATCH_38 from '../dictionary/enrichment-batch-38.json';
 import BATCH_39 from '../dictionary/enrichment-batch-39.json';
 import BATCH_40 from '../dictionary/enrichment-batch-40.json';
 import BATCH_41 from '../dictionary/enrichment-batch-41.json';
+import BATCH_42 from '../dictionary/enrichment-batch-42.json';
+import BATCH_43 from '../dictionary/enrichment-batch-43.json';
+import BATCH_44 from '../dictionary/enrichment-batch-44.json';
+import BATCH_45 from '../dictionary/enrichment-batch-45.json';
+import BATCH_46 from '../dictionary/enrichment-batch-46.json';
+import BATCH_47 from '../dictionary/enrichment-batch-47.json';
+import BATCH_48 from '../dictionary/enrichment-batch-48.json';
+import BATCH_49 from '../dictionary/enrichment-batch-49.json';
+import BATCH_50 from '../dictionary/enrichment-batch-50.json';
+import BATCH_51 from '../dictionary/enrichment-batch-51.json';
+import BATCH_52 from '../dictionary/enrichment-batch-52.json';
+import BATCH_53 from '../dictionary/enrichment-batch-53.json';
 import { buildDictionaryEnrichment, buildDictionaryWordsData } from '../../../scripts/prerender.mjs';
 import { buildDictionaryWordPage } from '../../../functions/[[path]].js';
 
@@ -64,16 +76,18 @@ const ALL_BATCHES = [
   BATCH_24, BATCH_25, BATCH_26, BATCH_27, BATCH_28, BATCH_29,
   BATCH_30, BATCH_31, BATCH_32, BATCH_33, BATCH_34, BATCH_35,
   BATCH_36, BATCH_37, BATCH_38, BATCH_39, BATCH_40, BATCH_41,
+  BATCH_42, BATCH_43, BATCH_44, BATCH_45, BATCH_46, BATCH_47,
+  BATCH_48, BATCH_49, BATCH_50, BATCH_51, BATCH_52, BATCH_53,
 ];
 const ALL_WORDS = ALL_BATCHES.flatMap((b) =>
   b.map((r) => r.w.toLowerCase()),
 );
 
-describe('dictionary enrichment batches 01-41', () => {
-  it('covers exactly 1350 words, all inside the indexable core', () => {
-    ALL_BATCHES.forEach((batch, i) => expect(batch).toHaveLength(i < 29 ? 30 : 40));
-    expect(ENRICHED_WORD_COUNT).toBe(1350);
-    expect(new Set(ALL_WORDS).size).toBe(1350);
+describe('dictionary enrichment batches 01-53', () => {
+  it('covers exactly 1811 words, all inside the indexable core', () => {
+    ALL_BATCHES.forEach((batch, i) => expect(batch).toHaveLength(i < 29 ? 30 : i < 52 ? 40 : 21));
+    expect(ENRICHED_WORD_COUNT).toBe(1811);
+    expect(new Set(ALL_WORDS).size).toBe(1811);
     for (const w of ALL_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
       expect(INDEXABLE_DICTIONARY_WORDS.has(w), w).toBe(true);
@@ -126,8 +140,9 @@ describe('dictionary enrichment batches 01-41', () => {
     expect(legacyPage).toContain('asleep');
   });
 
-  it('words without a record stay unenriched (no invented filler)', () => {
-    expect(enrichmentRecordFor('ability')).toBeUndefined();
-    expect(enrichmentRecordFor('education')).toBeUndefined();
+  it('every indexable core word now carries a record (1811/1811)', () => {
+    for (const w of INDEXABLE_DICTIONARY_WORDS) {
+      expect(enrichmentRecordFor(w), w).toBeDefined();
+    }
   });
 });

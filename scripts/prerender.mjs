@@ -1563,6 +1563,16 @@ export function getIndexableDictionarySlugs(thinWordsSource) {
  *  (SITEMAP_PAIRS) enumerates the same subset from the same registry
  *  — the test asserts the two agree exactly. */
 export function getConvertPairPaths(source, { all = false } = {}) {
+  // 21 Dec 2026 hybrid: sitemap = 74 enriched pairs in
+  // src/lib/convertEnrichment.json (same source as convertPairs.ts);
+  // the other 170 prerender noindex. `all` still returns 244.
+  let keepSlugs = null;
+  if (!all) {
+    try {
+      const enrichPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'lib', 'convertEnrichment.json');
+      keepSlugs = new Set(JSON.parse(readFileSync(enrichPath, 'utf8')).map((e) => e.slug));
+    } catch { keepSlugs = null; }
+  }
   const paths = [];
   const seen = new Set();
   const collectIds = (block) => [...block.matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -1580,9 +1590,10 @@ export function getConvertPairPaths(source, { all = false } = {}) {
   const addPairs = (category, ids) => {
     const fromUnits = tierFrom[category] ?? [];
     for (const from of ids) {
-      if (!all && !fromUnits.includes(from)) continue;
+      if (!all && !keepSlugs && !fromUnits.includes(from)) continue;
       for (const to of ids) {
         if (from === to) continue;
+        if (!all && keepSlugs && !keepSlugs.has(`${from}-to-${to}`)) continue;
         const pairPath = `/convert/${from}-to-${to}`;
         if (!seen.has(pairPath)) {
           seen.add(pairPath);
@@ -1616,7 +1627,7 @@ export function getConvertPairPaths(source, { all = false } = {}) {
 
 /** ALL 244 registry pair paths (20 Dec 2026, accel-v7 lane2): every
  *  pair is PRERENDERED so no pair URL serves the /bn home shell;
- *  only the 152 sitemap-subset paths (getConvertPairPaths) join the
+ *  only the 74 sitemap-subset paths (getConvertPairPaths) join the
  *  sitemap — the other 92 carry robots 'noindex, follow' from
  *  src/lib/seo.ts isNoindexConvertPairPath and are excluded from
  *  the sitemap loop in main(). */
@@ -3043,7 +3054,7 @@ async function main() {
     const convertersSource = readFileSync(join(root, 'src/lib/lifeConverters.ts'), 'utf8');
     // 20 Dec 2026 (accel-v7 lane2): prerender ALL 244 pairs so the
     // 92 long-tail pairs stop serving the /bn home shell; the
-    // sitemap still lists only the 152 subset (excluded below).
+    // sitemap still lists only the 74 enriched subset (excluded below).
     convertPairPaths = getAllConvertPairPaths(convertersSource);
     convertSitemapPathSet = new Set(getConvertPairPaths(convertersSource));
     console.log(`Convert pairs: ${convertPairPaths.length} prerendered, ${convertSitemapPathSet.size} in sitemap, ${convertPairPaths.length - convertSitemapPathSet.size} noindex long-tail`);
@@ -3094,7 +3105,7 @@ async function main() {
     console.warn(`WARN: could not derive dictionary word paths: ${err.message}`);
   }
 
-  // Phase 3.1 (18 Dec 2026): convert pair pages (152) are
+  // Phase 3.1 (18 Dec 2026): convert pair pages (74 sitemap) are
   // PRERENDERED like every other static path — they join
   // staticPaths, so the loop below renders bn+en HTML and pushes
   // their sitemap entries. The old sitemap-only push is removed,

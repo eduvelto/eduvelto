@@ -11,7 +11,7 @@
 // Total: 244 (length 56 + weight 72 + volume 42 + area 56 +
 // speed 12 + temperature 6). The count is asserted in
 // convertPairs.test.ts. The SITEMAP list is the bounded subset:
-// only pairs starting from a commonly-used unit (152) —
+// 74 enriched high-demand pairs (21 Dec 2026 hybrid: 78 low-use pairs noindex) —
 // SITEMAP_PAIRS below; the route still renders all 244.
 //
 // CURRENCY IS DELIBERATELY EXCLUDED: the site has no live
@@ -26,8 +26,8 @@
 // regex-parses the same file) produces the identical ordered list,
 // and the cross-check test can compare exactly.
 
+import CONVERT_ENRICHMENT from './convertEnrichment.json';
 import {
-  SITEMAP_FROM_UNITS,
   TEMPERATURE_UNITS,
   UNIT_CATEGORIES,
   unitsForCategory,
@@ -82,11 +82,11 @@ export const CONVERT_PAIRS: ConvertPair[] = buildPairs();
  *  the 244 registry pairs. The /convert/:pair route still renders ANY
  *  registry pair when visited; only the sitemap list is bounded, so
  *  no pair page is ever a dead link. */
-export const SITEMAP_PAIRS: ConvertPair[] = CONVERT_PAIRS.filter((p) =>
-  SITEMAP_FROM_UNITS[p.category].includes(p.from),
-);
+export interface ConvertEnrichment { slug: string; examples: { scenarioBn: string; scenarioEn: string; workBn: string; workEn: string }[]; useNoteBn: string; useNoteEn: string; cautionBn: string; cautionEn: string; }
+export const CONVERT_ENRICHMENT_BY_SLUG: ReadonlyMap<string, ConvertEnrichment> = new Map((CONVERT_ENRICHMENT as ConvertEnrichment[]).map((e) => [e.slug, e]));
+export const SITEMAP_PAIRS: ConvertPair[] = CONVERT_PAIRS.filter((p) => CONVERT_ENRICHMENT_BY_SLUG.has(p.slug));
 
-/** Slugs of the 152 sitemap pairs. The other 92 registry pairs stay
+/** Slugs of the 74 sitemap pairs. The other 170 registry pairs stay
  *  live and prerendered with their own canonical, but carry robots
  *  'noindex, follow' and stay out of the sitemap (20 Dec 2026,
  *  accel-v7 lane2): before this they were not prerendered at all, so
@@ -192,14 +192,15 @@ export function parseConvertPair(slug: string): ConvertPair | null {
 export function relatedPairs(pair: ConvertPair, limit = 8): ConvertPair[] {
   const out: ConvertPair[] = [];
   const seen = new Set<string>([pair.slug]);
-  for (const candidate of CONVERT_PAIRS) {
+  const ordered = [...CONVERT_PAIRS].sort((a, b) => Number(CONVERT_ENRICHMENT_BY_SLUG.has(b.slug)) - Number(CONVERT_ENRICHMENT_BY_SLUG.has(a.slug)));
+  for (const candidate of ordered) {
     if (candidate.category !== pair.category || candidate.from !== pair.from) continue;
     if (seen.has(candidate.slug)) continue;
     seen.add(candidate.slug);
     out.push(candidate);
     if (out.length >= limit) return out;
   }
-  for (const candidate of CONVERT_PAIRS) {
+  for (const candidate of ordered) {
     if (candidate.category !== pair.category || candidate.to !== pair.to) continue;
     if (seen.has(candidate.slug)) continue;
     seen.add(candidate.slug);

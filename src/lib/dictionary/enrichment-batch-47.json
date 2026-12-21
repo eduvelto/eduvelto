@@ -1,0 +1,242 @@
+[
+  {
+    "w": "miss",
+    "ex2": "Do not miss the early train tomorrow morning.",
+    "ex2Bn": "কাল সকালে ভোরের ট্রেনটি মিস কোরো না।",
+    "usageBn": "miss ক্রিয়া; কাউকে না পেয়ে মন খারাপ বা কিছু ধরতে ব্যর্থ হওয়া বোঝায়।"
+  },
+  {
+    "w": "monk",
+    "ex2": "The old monk prayed quietly inside the temple.",
+    "ex2Bn": "বৃদ্ধ সন্ন্যাসী মন্দিরের ভিতরে শান্তভাবে প্রার্থনা করলেন।",
+    "usageBn": "monk বিশেষ্য; ধর্মে জীবন উৎসর্গ করা মঠবাসী পুরুষকে বোঝায়।"
+  },
+  {
+    "w": "mouse",
+    "ex2": "A tiny mouse hid under the wooden bed.",
+    "ex2Bn": "ছোট্ট একটি ইঁদুর কাঠের খাটের নিচে লুকিয়ে ছিল।",
+    "usageBn": "mouse বিশেষ্য; লম্বা লেজওয়ালা ছোট প্রাণী ইঁদুরকে বোঝায়।"
+  },
+  {
+    "w": "museum",
+    "ex2": "Children visited the museum with their history teacher.",
+    "ex2Bn": "শিশুরা তাদের ইতিহাস শিক্ষকের সঙ্গে জাদুঘর পরিদর্শন করল।",
+    "usageBn": "museum বিশেষ্য; ইতিহাস বা শিল্পের বস্তু প্রদর্শনের ভবন বোঝায়।"
+  },
+  {
+    "w": "prince",
+    "ex2": "The young prince waved at the cheering crowd.",
+    "ex2Bn": "তরুণ রাজকুমার উল্লসিত জনতার দিকে হাত নাড়লেন।",
+    "usageBn": "prince বিশেষ্য; রাজপরিবারের পুরুষ সদস্য বা রাজকুমার বোঝায়।"
+  },
+  {
+    "w": "progress",
+    "ex2": "Her progress in English surprised everyone this year.",
+    "ex2Bn": "ইংরেজিতে তার অগ্রগতি এ বছর সবাইকে অবাক করেছে।",
+    "usageBn": "progress বিশেষ্য; উন্নতি বা আরও উন্নত অবস্থার দিকে এগোনো বোঝায়।"
+  },
+  {
+    "w": "province",
+    "ex2": "This province grows rice, tea and many vegetables.",
+    "ex2Bn": "এই প্রদেশে ধান, চা ও অনেক সবজি জন্মে।",
+    "usageBn": "province বিশেষ্য; নিজস্ব স্থানীয় সরকারসহ দেশের বড় এলাকা বোঝায়।"
+  },
+  {
+    "w": "rail",
+    "ex2": "The iron rail felt cold under his hand.",
+    "ex2Bn": "তার হাতের নিচে লোহার রেলটি ঠান্ডা লাগছিল।",
+    "usageBn": "rail বিশেষ্য; লোহার দণ্ড বা রেলপথে যাতায়াত বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "reflection",
+    "ex2": "Her reflection appeared clearly in the calm lake.",
+    "ex2Bn": "শান্ত হ্রদে তার প্রতিবিম্ব স্পষ্টভাবে দেখা গেল।",
+    "usageBn": "reflection বিশেষ্য; আয়না বা চকচকে পৃষ্ঠে দেখা প্রতিবিম্ব বোঝায়।"
+  },
+  {
+    "w": "reporter",
+    "ex2": "A local reporter covered the flood news yesterday.",
+    "ex2Bn": "একজন স্থানীয় প্রতিবেদক গতকাল বন্যার খবর সংগ্রহ করেছেন।",
+    "usageBn": "reporter বিশেষ্য; সংবাদ সংগ্রহ ও প্রতিবেদন করা সাংবাদিক বোঝায়।"
+  },
+  {
+    "w": "resolution",
+    "ex2": "They adopted a resolution to protect the forest.",
+    "ex2Bn": "তারা বন রক্ষার জন্য একটি আনুষ্ঠানিক প্রস্তাব গ্রহণ করল।",
+    "usageBn": "resolution বিশেষ্য; সভায় গৃহীত আনুষ্ঠানিক প্রস্তাব বা সিদ্ধান্ত বোঝায়।"
+  },
+  {
+    "w": "secret",
+    "ex2": "Please keep this secret between us two only.",
+    "ex2Bn": "দয়া করে এই গোপন বিষয়টি শুধু আমাদের দুজনের মধ্যে রাখো।",
+    "usageBn": "secret বিশেষ্য; অন্যদের কাছ থেকে লুকিয়ে রাখা গোপন বিষয় বোঝায়।"
+  },
+  {
+    "w": "shame",
+    "ex2": "He felt deep shame after lying to mother.",
+    "ex2Bn": "মায়ের কাছে মিথ্যা বলার পর সে গভীর লজ্জা অনুভব করল।",
+    "usageBn": "shame বিশেষ্য; অপরাধবোধ বা অযোগ্যতা থেকে আসা লজ্জার অনুভূতি বোঝায়।"
+  },
+  {
+    "w": "survival",
+    "ex2": "Clean water is essential for survival in deserts.",
+    "ex2Bn": "মরুভূমিতে বেঁচে থাকার জন্য পরিষ্কার পানি অপরিহার্য।",
+    "usageBn": "survival বিশেষ্য; বেঁচে থাকা বা টিকে থাকার অবস্থাকে বোঝায়।"
+  },
+  {
+    "w": "threaten",
+    "ex2": "Dark clouds threaten rain over the whole town.",
+    "ex2Bn": "কালো মেঘ পুরো শহরের ওপর বৃষ্টির হুমকি দিচ্ছে।",
+    "usageBn": "threaten ক্রিয়া; ক্ষতি করার হুমকি দেওয়া বা বিপদ ডাকা বোঝায়।"
+  },
+  {
+    "w": "ticket",
+    "ex2": "She bought a ticket for the evening show.",
+    "ex2Bn": "সে সন্ধ্যার অনুষ্ঠানের জন্য একটি টিকিট কিনল।",
+    "usageBn": "ticket বিশেষ্য; ভ্রমণ বা প্রবেশের জন্য কেনা টিকিট বোঝায়।"
+  },
+  {
+    "w": "tissue",
+    "ex2": "Healthy tissue repairs itself after a small injury.",
+    "ex2Bn": "সুস্থ দেহকলা ছোট আঘাতের পর নিজে নিজে সেরে ওঠে।",
+    "usageBn": "tissue বিশেষ্য; একই কাজ করা কোষের দল বা দেহকলা বোঝায়।"
+  },
+  {
+    "w": "trait",
+    "ex2": "Honesty is a trait everyone respects very much.",
+    "ex2Bn": "সততা এমন একটি বৈশিষ্ট্য যা সবাই খুব সম্মান করে।",
+    "usageBn": "trait বিশেষ্য; ব্যক্তির স্বভাবের স্বতন্ত্র বৈশিষ্ট্য বা গুণ বোঝায়।"
+  },
+  {
+    "w": "welfare",
+    "ex2": "They care deeply about welfare of village people.",
+    "ex2Bn": "তারা গ্রামের মানুষের কল্যাণ নিয়ে গভীরভাবে ভাবেন।",
+    "usageBn": "welfare বিশেষ্য; মানুষের কল্যাণ বা প্রয়োজনে সরকারি সহায়তা বোঝায়।"
+  },
+  {
+    "w": "wisdom",
+    "ex2": "Old people share wisdom through stories and advice.",
+    "ex2Bn": "বৃদ্ধরা গল্প ও উপদেশের মাধ্যমে প্রজ্ঞা ভাগ করে নেন।",
+    "usageBn": "wisdom বিশেষ্য; জ্ঞান ও অভিজ্ঞতা থেকে সঠিক সিদ্ধান্তের ক্ষমতা বোঝায়।"
+  },
+  {
+    "w": "absence",
+    "ex2": "Her absence made the meeting feel very quiet.",
+    "ex2Bn": "তার অনুপস্থিতিতে সভাটি খুব নীরব মনে হচ্ছিল।",
+    "usageBn": "absence বিশেষ্য; যেখানে থাকার কথা সেখানে অনুপস্থিত থাকা বোঝায়।"
+  },
+  {
+    "w": "accurate",
+    "ex2": "Please give accurate information on this application form.",
+    "ex2Bn": "দয়া করে এই আবেদন ফরমে যথাযথ তথ্য দাও।",
+    "usageBn": "accurate বিশেষণ; তথ্য বা মানের সঙ্গে হুবহু মিলে যাওয়া বোঝায়।"
+  },
+  {
+    "w": "alcohol",
+    "ex2": "Doctors warn that alcohol damages the human liver.",
+    "ex2Bn": "চিকিৎসকরা সতর্ক করেন যে অ্যালকোহল মানুষের যকৃতের ক্ষতি করে।",
+    "usageBn": "alcohol বিশেষ্য; মদ্যপানীয় পানীয়ে থাকা নেশাজাতীয় রাসায়নিক বোঝায়।"
+  },
+  {
+    "w": "anxiety",
+    "ex2": "His anxiety grew before the final exam results.",
+    "ex2Bn": "চূড়ান্ত পরীক্ষার ফলাফলের আগে তার উদ্বেগ বেড়ে গেল।",
+    "usageBn": "anxiety বিশেষ্য; অনিশ্চিত ঘটনা নিয়ে মানসিক উদ্বেগ বা দুশ্চিন্তা বোঝায়।"
+  },
+  {
+    "w": "architect",
+    "ex2": "The architect drew plans for a tall bridge.",
+    "ex2Bn": "স্থপতি একটি উঁচু সেতুর নকশা আঁকলেন।",
+    "usageBn": "architect বিশেষ্য; ভবন বা স্থাপনার নকশা করা পেশাদার ব্যক্তি বোঝায়।"
+  },
+  {
+    "w": "assemble",
+    "ex2": "Workers assemble the machine parts in this factory.",
+    "ex2Bn": "শ্রমিকরা এই কারখানায় যন্ত্রের অংশগুলো জোড়া লাগান।",
+    "usageBn": "assemble ক্রিয়া; মানুষ বা অংশ এক জায়গায় জড়ো করা বোঝায়।"
+  },
+  {
+    "w": "attraction",
+    "ex2": "This old fort is a famous attraction nearby.",
+    "ex2Bn": "এই পুরোনো দুর্গটি কাছের একটি বিখ্যাত দর্শনীয় স্থান।",
+    "usageBn": "attraction বিশেষ্য; আকর্ষণ, দর্শনীয় স্থান বা টানার শক্তি বোঝায়।"
+  },
+  {
+    "w": "bath",
+    "ex2": "A warm bath relaxes her after long work.",
+    "ex2Bn": "দীর্ঘ কাজের পর উষ্ণ স্নান তাকে আরাম দেয়।",
+    "usageBn": "bath বিশেষ্য; শরীর ধোয়ার স্নান বা পানিভর্তি গোসলের পাত্র বোঝায়।"
+  },
+  {
+    "w": "border",
+    "ex2": "Soldiers guard the border during day and night.",
+    "ex2Bn": "সৈন্যরা দিনরাত সীমান্ত পাহারা দেন।",
+    "usageBn": "border বিশেষ্য; দুই অঞ্চল বা দেশের মাঝের সীমান্তরেখা বোঝায়।"
+  },
+  {
+    "w": "charity",
+    "ex2": "She donates monthly to a charity for orphans.",
+    "ex2Bn": "সে এতিমদের জন্য একটি দাতব্য সংস্থায় মাসে মাসে দান করে।",
+    "usageBn": "charity বিশেষ্য; প্রয়োজনে থাকা মানুষকে সাহায্যকারী সংস্থা বা দান বোঝায়।"
+  },
+  {
+    "w": "collection",
+    "ex2": "His stamp collection fills three large wooden boxes.",
+    "ex2Bn": "তার ডাকটিকিটের সংগ্রহ তিনটি বড় কাঠের বাক্স ভরে আছে।",
+    "usageBn": "collection বিশেষ্য; একসঙ্গে রাখা অনেক জিনিসের সংগ্রহকে বোঝায়।"
+  },
+  {
+    "w": "dam",
+    "ex2": "Workers built a dam across the wide river.",
+    "ex2Bn": "শ্রমিকরা প্রশস্ত নদীর ওপর একটি বাঁধ নির্মাণ করলেন।",
+    "usageBn": "dam বিশেষ্য; পানির প্রবাহ আটকাতে নির্মিত বাঁধকে বোঝায়।"
+  },
+  {
+    "w": "deadline",
+    "ex2": "We must meet the deadline for this project.",
+    "ex2Bn": "এই প্রকল্পের নির্দিষ্ট সময়সীমা আমাদের মানতেই হবে।",
+    "usageBn": "deadline বিশেষ্য; কাজ শেষ করার শেষ তারিখ বা সময়সীমা বোঝায়।"
+  },
+  {
+    "w": "demand",
+    "ex2": "Demand for fresh vegetables rises during winter season.",
+    "ex2Bn": "শীতের মৌসুমে তাজা সবজির চাহিদা বেড়ে যায়।",
+    "usageBn": "demand বিশেষ্য; জোরালো দাবি বা পণ্যের প্রতি ক্রেতার চাহিদা বোঝায়।"
+  },
+  {
+    "w": "economics",
+    "ex2": "She teaches economics at a college in Dhaka.",
+    "ex2Bn": "সে ঢাকার একটি কলেজে অর্থনীতি পড়ায়।",
+    "usageBn": "economics বিশেষ্য; অর্থ ও পণ্য উৎপাদন-ব্যবহারের অধ্যয়নকে বোঝায়।"
+  },
+  {
+    "w": "effectiveness",
+    "ex2": "Regular practice increases effectiveness of this teaching method.",
+    "ex2Bn": "নিয়মিত অনুশীলন এই শিক্ষণ পদ্ধতির কার্যকারিতা বাড়ায়।",
+    "usageBn": "effectiveness বিশেষ্য; ফল আনার ক্ষমতা বা কার্যকারিতাকে বোঝায়।"
+  },
+  {
+    "w": "embarrassment",
+    "ex2": "His embarrassment showed clearly on his red face.",
+    "ex2Bn": "তার লাল মুখে বিব্রতভাব স্পষ্টভাবে ফুটে উঠেছিল।",
+    "usageBn": "embarrassment বিশেষ্য; সবার সামনে প্রকাশ পাওয়া লজ্জা বা বিব্রতভাব বোঝায়।"
+  },
+  {
+    "w": "empire",
+    "ex2": "The empire expanded across mountains, rivers and deserts.",
+    "ex2Bn": "সাম্রাজ্যটি পাহাড়, নদী ও মরুভূমি জুড়ে বিস্তৃত হয়েছিল।",
+    "usageBn": "empire বিশেষ্য; এক শাসকের অধীনে অনেক দেশের সাম্রাজ্য বোঝায়।"
+  },
+  {
+    "w": "engineering",
+    "ex2": "Engineering students built a small robot this semester.",
+    "ex2Bn": "প্রকৌশলের শিক্ষার্থীরা এই সেমিস্টারে একটি ছোট রোবট তৈরি করল।",
+    "usageBn": "engineering বিশেষ্য; বিজ্ঞান ও প্রযুক্তির ব্যবহারিক প্রয়োগ বা প্রকৌশল বোঝায়।"
+  },
+  {
+    "w": "expense",
+    "ex2": "Travel expense increased because of higher fuel prices.",
+    "ex2Bn": "জ্বালানির দাম বাড়ায় ভ্রমণ ব্যয় বেড়ে গেছে।",
+    "usageBn": "expense বিশেষ্য; কোনো কিছুর জন্য খরচ করা অর্থ বা ব্যয় বোঝায়।"
+  }
+]

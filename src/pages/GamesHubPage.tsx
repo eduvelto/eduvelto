@@ -308,7 +308,7 @@ export default function GamesHubPage() {
       </div>
 
       <div className="gh-hero">
-        <h1>🎮 {bn ? 'মস্তিষ্কের খেলা ও ভাইরাল মিনি-গেম' : 'Instant Brain & Viral Mini-Games'}</h1>
+        <h2>🎮 {bn ? 'মস্তিষ্কের খেলা ও ভাইরাল মিনি-গেম' : 'Instant Brain & Viral Mini-Games'}</h2>
         <p>
           {bn
             ? 'ডাউনলোড নেই। সাইন-আপ নেই। দুই মিনিটের পড়ার বিরতি নিন, প্রতিক্রিয়া পরীক্ষা করুন, ব্যবসায়িক সাম্রাজ্য গড়ুন, অথবা বন্ধুদের চ্যালেঞ্জ করুন!'

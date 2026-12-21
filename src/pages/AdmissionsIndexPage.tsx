@@ -218,11 +218,11 @@ export default function AdmissionsIndexPage() {
           </Card>
         ))}
         {laterInstitutions.map((inst) => (
-          <Card key={inst.bn} style={{ opacity: 0.85 }}>
+          <Card key={inst.bn}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               <strong style={{ fontSize: 16, color: 'var(--heading)' }}>{t({ bn: inst.bn, en: inst.en })}</strong>
             </div>
-            <p style={{ color: 'var(--muted-ivory)', lineHeight: 1.8, margin: '8px 0 0', fontSize: 14 }}>
+            <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8, margin: '8px 0 0', fontSize: 14 }}>
               {t({
                 bn: 'এই প্রতিষ্ঠানের প্রস্তুতি এখনো তৈরি হয়নি — জাতীয় বিশ্ববিদ্যালয় আগে।',
                 en: 'Preparation for this institution is not built yet — National University comes first.',

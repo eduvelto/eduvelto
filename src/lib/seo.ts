@@ -4610,7 +4610,7 @@ export function isNoindexThinClusterPath(path: string): boolean {
   );
 }
 
-/** True for a real converter pair OUTSIDE the 152-pair sitemap subset
+/** True for a real converter pair OUTSIDE the 74-pair sitemap subset
  *  (20 Dec 2026, accel-v7 lane2): the 92 long-tail pairs stay LIVE
  *  and prerendered with self-canonical, carry robots 'noindex,
  *  follow', and stay out of the sitemap. Before this they had no
