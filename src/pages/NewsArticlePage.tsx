@@ -212,6 +212,24 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
           </Link>
         </p>
       ) : null}
+      {data.slug === 'chittagong-university-admission-2026-27' ? (
+        <>
+          <h2 style={{ fontSize: 19, margin: '28px 0 12px' }}>
+            {viewLang === 'bn' ? 'ইউনিটভিত্তিক প্রস্তুতি প্রশ্নব্যাংক' : 'Unit-wise preparation question banks'}
+          </h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {(['a', 'b', 'b1', 'b2', 'c', 'd', 'd1'] as const).map((u) => (
+              <LinkButton
+                key={u}
+                to={`/store/chittagong-university-admission-question-bank-unit-${u}`}
+                variant="outline"
+              >
+                {viewLang === 'bn' ? `চবি ${u.toUpperCase()} ইউনিট` : `CU Unit ${u.toUpperCase()}`}
+              </LinkButton>
+            ))}
+          </div>
+        </>
+      ) : null}
       {related.length > 0 ? (
         <>
           <h2 style={{ fontSize: 19, margin: '28px 0 12px' }}>

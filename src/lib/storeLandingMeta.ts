@@ -28,7 +28,7 @@ export const STORE_LANDING: Record<StoreProductId, StoreLandingMeta> = {
   p16: { slug: 'ministries-recruitment-question-bank', titleBn: 'মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক', titleEn: 'Ministries Recruitment Question Bank' },
   p17: { slug: 'dhaka-university-admission-question-bank-science', titleBn: 'ঢাবি ভর্তি প্রশ্নব্যাংক (বিজ্ঞান ইউনিট)', titleEn: 'Dhaka University Admission Bank (Science)' },
   p18: { slug: 'rajshahi-university-admission-question-bank-unit-a', titleBn: 'রাবি ভর্তি প্রশ্নব্যাংক (A ইউনিট)', titleEn: 'RU Admission Question Bank (Unit A)' },
-  p19: { slug: 'chittagong-university-admission-question-bank-unit-b', titleBn: 'চবি ভর্তি প্রশ্নব্যাংক (B ইউনিট)', titleEn: 'CU Admission Question Bank (Unit B)' },
+  p19: { slug: 'chittagong-university-admission-question-bank-unit-b', titleBn: 'চবি B ইউনিট প্রশ্নব্যাংক', titleEn: 'CU Unit B Bank' },
   p20: { slug: 'jahangirnagar-university-admission-question-bank-unit-b', titleBn: 'জাবি ভর্তি প্রশ্নব্যাংক (B ইউনিট)', titleEn: 'JU Admission Question Bank (Unit B)' },
   p21: { slug: 'gst-admission-question-bank-unit-b', titleBn: 'গুচ্ছ ভর্তি প্রশ্নব্যাংক (B ইউনিট)', titleEn: 'GST Admission Question Bank (Unit B)' },
   p22: { slug: 'kuet-admission-question-bank', titleBn: 'কুয়েট ভর্তি প্রশ্নব্যাংক', titleEn: 'KUET Admission Question Bank' },
