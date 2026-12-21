@@ -6793,6 +6793,9 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // the belt-and-braces signal if the SPA is reached directly.
     ...(isPracticeDraftPath(path) ||
     isNoindexThinClusterPath(path) ||
+    // en/learn articles: body is Bangla (median 88% Bangla chars,
+    // 21 Dec audit) — duplicate of bn twin until truly translated.
+    (lang === 'en' && /^\/learn\/(?!practice$)[^/]+$/.test(path)) ||
     isNoindexConvertPairPath(path) ||
     isRiskyToolPath(path) ||
     isUnder150WordNoindexPath(path)

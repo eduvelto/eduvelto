@@ -1490,6 +1490,7 @@ export function isNoindexFollowPath(cleanPath) {
     // with home canonical and no robots signal at the edge).
     /^\/books\/[^/]+(\/chapters\/[^/]+)?$/.test(bare) ||
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(bare) ||
+    (segs[0] === 'en' && /^\/learn\/(?!practice$)[^/]+$/.test(bare)) ||
     /^\/english-course\/speak\/(lesson\/[^/]+|unit\/[^/]+|exam\/[^/]+|placement|daily|review|roleplay|shop|games\/[^/]+)$/.test(bare) ||
     // Composite news noindexed 20 Dec 2026 (AdSense Low Value):
     // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.

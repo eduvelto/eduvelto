@@ -204,6 +204,8 @@ export function langsForBarePath(barePath: string): readonly SupportedLang[] {
   ) {
     return ['bn'] as const;
   }
+  // en/learn article bodies are Bangla duplicates (21 Dec 2026 audit).
+  if (/^\/learn\/(?!practice$)[^/]+$/.test(clean)) return ['bn'] as const;
   if (clean === '/privacy-policy' || clean === '/tools') return ['bn', 'en', 'es'] as const;
   return ['bn', 'en'] as const;
 }

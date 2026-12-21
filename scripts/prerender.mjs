@@ -1327,7 +1327,8 @@ export function indexableLangsForPath(barePath) {
   const isDictionaryEntry =
     /^\/dictionary\/[^/]+$/.test(barePath) &&
     !SITEMAP_DICTIONARY_TAB_PATHS.has(barePath);
-  if (!SITEMAP_BANGLA_ONLY_PATHS.has(barePath) && !isDictionaryEntry) langs.push('en');
+  const isLearnArticle = /^\/learn\/(?!practice$)[^/]+$/.test(barePath); // en body Bangla duplicate
+  if (!SITEMAP_BANGLA_ONLY_PATHS.has(barePath) && !isDictionaryEntry && !isLearnArticle) langs.push('en');
   if (barePath === '/privacy-policy' || barePath === '/tools') langs.push('es');
   return langs;
 }
