@@ -2876,7 +2876,17 @@ export function buildDictionaryEnrichment(root, words) {
   const dictDir = join(root, 'src/lib/dictionary');
   const load = (prefix, lastWins = false) => {
     const map = new Map();
-    for (const file of readdirSync(dictDir).filter((f) => f.startsWith(`${prefix}-batch-`) && f.endsWith('.json')).sort()) {
+    // Numeric batch order, NOT lexicographic: 'synonyms-batch-156.json'
+    // sorts before 'synonyms-batch-16.json' as a string, so with
+    // last-wins the old empty records in batches 16-99 overwrote the
+    // batch-156 depth overlay for 114 core words in static HTML
+    // (21 Dec 2026 lane1 audit; client + thin-words generator were
+    // already numeric, so only prerendered HTML was wrong).
+    const batchNo = (f) => Number(f.match(/-batch-(\d+)\.json$/)?.[1] ?? 0);
+    const files = readdirSync(dictDir)
+      .filter((f) => f.startsWith(`${prefix}-batch-`) && f.endsWith('.json'))
+      .sort((a, b) => batchNo(a) - batchNo(b));
+    for (const file of files) {
       for (const row of JSON.parse(readFileSync(join(dictDir, file), 'utf8'))) {
         const key = String(row?.w ?? '').toLowerCase();
         // Synonyms are last-wins (batch 156 depth overlay overrides

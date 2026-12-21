@@ -91,4 +91,24 @@ describe('dictionary synonyms depth batch 156', () => {
     expect(ability).toContain('সমার্থক শব্দ');
     expect(ability).toContain('/bn/dictionary/capability');
   });
+
+  it('prerender enrichment carries depth for ALL 337 (numeric batch order)', () => {
+    // Regression pin (21 Dec 2026 lane1): prerender load() sorted
+    // batch files lexicographically, so batch-156 loaded before
+    // batches 16-99 and last-wins let 114 old empty records
+    // overwrite the overlay in static HTML (live: secret/firework
+    // had no synonyms/related section) while client data was fine.
+    const words = rows.map((r) => dictionaryWordBySlug(r.w)!);
+    const enrichment = buildDictionaryEnrichment(process.cwd(), words);
+    for (const r of rows) {
+      const tuple = enrichment.get(r.w.toLowerCase());
+      expect(tuple, r.w).toBeDefined();
+      expect(
+        tuple![1].length > 0 || (tuple![9]?.length ?? 0) > 0,
+        `${r.w} empty in prerender enrichment`,
+      ).toBe(true);
+      expect(tuple![1].map(([w]) => w), r.w).toEqual(r.synonyms);
+      expect((tuple![9] ?? []).map(([w]) => w), r.w).toEqual(r.related ?? []);
+    }
+  });
 });
