@@ -588,6 +588,35 @@ describe('trailing-slash duplicates 301 to the clean path (F6, 8 Dec 2026)', () 
     expect(res.status).toBe(404);
   });
 
+  // Lane E (21 Dec 2026): remaining double-slash gaps — root,
+  // duplicate-host chain, asset spellings, unknown lang-prefixed.
+  it('duplicate-slash root: bot 301s to /, first-visit human 302s to /en', async () => {
+    const botCtx = mockContext('https://eduvelto.com//');
+    botCtx.request.headers = { get: (n: string) => (n === 'user-agent' ? 'Googlebot' : '') };
+    const bot = await onRequest(botCtx);
+    expect(bot.status).toBe(301);
+    expect(bot.headers.get('Location')).toBe('https://eduvelto.com/');
+    const human = await onRequest(mockContext('https://eduvelto.com///'));
+    expect(human.status).toBe(302);
+    expect(human.headers.get('Location')).toBe('/en');
+  });
+
+  it.each([
+    ['https://www.eduvelto.com//bn/tools/weather?x=1', 'https://eduvelto.com/bn/tools/weather?x=1'],
+    ['https://eduvelto.pages.dev//bn//tools/weather/', 'https://eduvelto.com/bn/tools/weather'],
+    ['https://eduvelto.com/assets//app.js', 'https://eduvelto.com/assets/app.js'],
+    ['https://eduvelto.com//sitemap.xml', 'https://eduvelto.com/sitemap.xml'],
+  ])('variant %s 301s in one hop to %s', async (from, target) => {
+    const res = await onRequest(mockContext(from));
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe(target);
+  });
+
+  it('unknown lang-prefixed variant 404s directly, no 301 chain', async () => {
+    const res = await onRequest(mockContext('https://eduvelto.com/bn//unknown-xyz'));
+    expect(res.status).toBe(404);
+  });
+
   it('preserves the query string on the bare-variant redirect', async () => {
     const res = await onRequest(mockContext('https://eduvelto.com/founder/?x=1'));
     expect(res.status).toBe(301);

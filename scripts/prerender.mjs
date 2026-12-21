@@ -79,11 +79,22 @@
 //   deliberately NOT disallowed any more — book pages are public
 //   prerendered content now (the old robots.txt blocked /books/
 //   when chapter pages were login-gated).
-// - dist/sitemap.xml — canonical /bn URLs, with reciprocal hreflang:
-//   phased URLs (homepage, tools hub, /free-quiz, /about, /support,
-//   /contact + top-20 tools) carry all 8 language alternates; the
-//   rest carry bn/en. x-default -> en everywhere (default language,
-//   owner order 17 Dec 2026).
+// - dist/sitemap.xml — one <loc> per INDEXABLE locale (21 Dec 2026,
+//   lane E): every locale URL a page is indexable in (bn, plus en
+//   where indexableLangsForPath allows it, plus es on the two real
+//   Spanish pages) is its own <url> entry carrying the SAME
+//   reciprocal hreflang alternate set, per Google's hreflang-sitemap
+//   guidance (each language version listed separately, each listing
+//   itself + every alternate). Before this only the /bn URL was a
+//   <loc> and /en existed solely as an alternate. Noindexed locales
+//   (en dictionary entries, Bangla-only QPG pages, the phased
+//   hi/ar/pt/fr/id shells) get neither a <loc> nor an alternate, so
+//   expansion cannot submit a noindexed URL. x-default -> en where
+//   en is indexable, else bn (default language, owner order
+//   17 Dec 2026). One sitemap, not a separate en sitemap: ~4.8k locs
+//   is far under the 50k-URL / 50MB sitemap limits, and a second
+//   file would need its own robots.txt + Search Console submission
+//   and could drift from this one.
 // - __INITIAL_DATA__ (Phase 2b, 25 Nov 2026): book pages carry a
 //   JSON data block with the book + its public preview chapters;
 //   /books + /library carry page 1 (50 books); /class carries the
@@ -1201,6 +1212,44 @@ export const SITEMAP_EXCLUDE_PATHS = new Set([
   '/answers/bank-statement-need-show-uk-student-visa',
   '/answers/find-job-bangladesh-fresher',
   '/answers/open-bo-account-bangladesh-online',
+  // + 35 from the lane D full-corpus audit (21 Dec 2026):
+  // clearly thin + non-authoritative source; see
+  // NOINDEX_THIN_ANSWER_PATHS in src/lib/seo.ts for criteria.
+  '/answers/passport-with-only-birth-certificate',
+  '/answers/check-passport-application-status',
+  '/answers/find-government-job-circulars-bangladesh',
+  '/answers/difference-cv-resume',
+  '/answers/difference-between-chatgpt-gemini',
+  '/answers/verify-birth-certificate-online',
+  '/answers/calculate-percentage',
+  '/answers/peel-boiled-egg-easily',
+  '/answers/send-money-bangladesh-from-abroad',
+  '/answers/clean-washing-machine-musty-smell',
+  '/answers/where-see-yourself-5-years',
+  '/answers/why-should-we-hire-you',
+  '/answers/explain-employment-gap',
+  '/answers/difference-full-scholarship-partial-scholarship',
+  '/answers/unclog-drain-without-plumber',
+  '/answers/remove-limescale-showerhead',
+  '/answers/questions-to-ask-interviewer',
+  '/answers/handle-difficult-situation-work',
+  '/answers/remove-virus-phone-computer',
+  '/answers/sudden-large-deposit-bank-statement-cause-visa-refusal',
+  '/answers/open-nagad-account',
+  '/answers/australian-student-visa-refusal-rate-bangladeshi-students',
+  '/answers/lost-passport-abroad',
+  '/answers/what-to-wear-job-interview',
+  '/answers/open-stuck-jar',
+  '/answers/why-leave-current-company',
+  '/answers/get-rid-of-fruit-flies-fast',
+  '/answers/apply-chevening-scholarship-bangladesh',
+  '/answers/spot-fake-bkash-nagad-agent-scam',
+  '/answers/stipendium-hungaricum-scholarship-apply',
+  '/answers/documents-needed-bangladeshi-passport',
+  '/answers/renew-bangladeshi-passport',
+  '/answers/ielts-band-needed-uk-university',
+  '/answers/how-to-make-money-online',
+  '/answers/get-trade-licence-online-bangladesh',
 ]);
 /** Risky tools (owner decision 20 Dec 2026, AdSense Step 1
  *  section M) — plain-JS mirror of src/lib/riskyTools.ts (parity
@@ -1253,7 +1302,11 @@ export function isSitemapExcludedThinPath(barePath) {
     /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(barePath) ||
     /^\/books\/[^/]+$/.test(barePath) ||
     (toolMatch !== null && RISKY_TOOL_SLUG_SET.has(toolMatch[1])) ||
-    UNDER_150_WORD_NOINDEX_PATHS.includes(barePath)
+    UNDER_150_WORD_NOINDEX_PATHS.includes(barePath) ||
+    // Explicit noindex paths (personal pages, practice-drafts,
+    // composite news, thin/weak-source answers — lane D audit
+    // 21 Dec 2026) are sitemap-excluded by the same rule.
+    SITEMAP_EXCLUDE_PATHS.has(barePath)
   );
 }
 const SITEMAP_DICTIONARY_TAB_PATHS = new Set([
@@ -2587,10 +2640,8 @@ export function rewriteInternalHrefs(html, lang) {
     .replace(/href="\/"/g, `href="/${lang}"`);
 }
 
-/** Sitemap: canonical /bn URLs, with reciprocal hreflang. Phased URLs
- *  (entries carrying all 8 language keys) get all 8 alternates; the
- *  rest keep bn/en. x-default always points at the English URL
- *  (default language, owner order 17 Dec 2026). */
+/** Sitemap: one <loc> per indexable locale, with reciprocal
+ *  hreflang (21 Dec 2026, lane E — see buildSitemapXml). */
 /** Parse slug -> verifiedDate pairs from a TS data file's text. Each
  *  entry's date is searched only inside its own object segment (from
  *  its slug to the next entry's slug), so a missing date can never
@@ -2635,25 +2686,61 @@ export function loadSitemapLastmods(root) {
   return out;
 }
 
+/** Expand one entry per bare path ({ loc: bnUrl, bn, en?, es?,
+ *  lastmod? } — locale keys present ONLY for locales the page is
+ *  indexable in, see indexableLangsForPath) into one entry per
+ *  indexable locale (21 Dec 2026, lane E). Google's hreflang-sitemap
+ *  guidance lists EACH language version as its own <url>, every one
+ *  carrying the full alternate set including itself; listing only
+ *  the /bn version as <loc> left /en discoverable only as an
+ *  alternate annotation. This is not duplicate submission: the en
+ *  URL is already indexable, self-canonical and advertised as the
+ *  hreflang alternate + x-default — the <loc> only makes its
+ *  discovery explicit. Noindexed locales never reach this function
+ *  (no locale key), so they gain neither a <loc> nor an alternate.
+ *  Locs are deduped across the whole sitemap, so a caller passing
+ *  an already-expanded or duplicated entry cannot emit a URL twice.
+ *  Entries stay grouped by bare path (bn, en, es adjacent). */
+export function expandSitemapEntries(urls) {
+  const seenLocs = new Set();
+  const expanded = [];
+  for (const u of urls) {
+    const langs = PHASED_LANGS.filter((l) => typeof u[l] === 'string' && u[l]);
+    // No locale keys (defensive; main() always sets at least bn):
+    // fall back to the entry's own loc as the sole version.
+    const versions = langs.length > 0 ? langs.map((l) => u[l]) : [u.loc];
+    for (const loc of versions) {
+      if (!loc || seenLocs.has(loc)) continue;
+      seenLocs.add(loc);
+      expanded.push({ ...u, loc });
+    }
+  }
+  return expanded;
+}
+
 export function buildSitemapXml(urls) {
   // F7 (8 Dec 2026), refined 21 Dec 2026: <lastmod> is emitted ONLY
   // for entries carrying a real verifiedDate from the data (news +
   // answers, see loadSitemapLastmods). Every other URL omits it
-  // rather than claiming the build date as a freshness signal.
-  const entries = urls
+  // rather than claiming the build date as a freshness signal. The
+  // same verifiedDate rides on every locale version of the page —
+  // it dates the content, not the translation.
+  const escapeXml = (s) =>
+    String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const entries = expandSitemapEntries(urls)
     .map((u) => {
-      const langs = PHASED_LANGS.filter((l) => typeof u[l] === 'string');
+      const langs = PHASED_LANGS.filter((l) => typeof u[l] === 'string' && u[l]);
       const alternates = langs
-        .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${u[l]}" />\n`)
+        .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${escapeXml(u[l])}" />\n`)
         .join('');
       const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(u.lastmod ?? '')
         ? `    <lastmod>${u.lastmod}</lastmod>\n`
         : '';
       return (
-        `  <url>\n    <loc>${u.loc}</loc>\n` +
+        `  <url>\n    <loc>${escapeXml(u.loc)}</loc>\n` +
         lastmod +
         alternates +
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${u.en ?? u.bn}" />\n  </url>`
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(u.en ?? u.bn ?? u.loc)}" />\n  </url>`
       );
     })
     .join('\n');
@@ -3365,10 +3452,12 @@ async function main() {
       }
     }
     // 5 Dec 2026 (locale-noindex build): the sitemap lists ONLY
-    // indexable locales as alternates (see indexableLangsForPath) —
-    // a noindexed locale (mixed language, or a Bangla-only body on
-    // an English URL) must not be advertised. The <loc> stays the
-    // Bangla canonical either way, so the <loc> count does not change.
+    // indexable locales (see indexableLangsForPath) — a noindexed
+    // locale (mixed language, or a Bangla-only body on an English
+    // URL) must not be advertised. 21 Dec 2026 (lane E): each
+    // indexable locale also becomes its own <loc> in
+    // buildSitemapXml (expandSitemapEntries); the entry pushed here
+    // stays one per bare path, keyed by the Bangla canonical.
     // F1 (8 Dec 2026): a noindexed page must not be submitted in the
     // sitemap. Thin dictionary words (isThinDictionaryPath, computed
     // above) and practice chapter pages (19 Dec 2026) stay live and
@@ -3468,7 +3557,7 @@ async function main() {
   console.log(`Dictionary data: ${Object.keys(dictionaryData).length} words -> dist/dictionary-words.json + dictionary-shell.html`);
 
   console.log(`Rendered pages: ${rendered} (${staticPaths.length} static paths (${phasedStatic} phased x 8 langs, rest x 2 langs) + ${books.length} books x 2 langs)`);
-  console.log(`Sitemap URLs: ${sitemapUrls.length} locs (${phasedStatic} phased rendered x 8 langs; sitemap alternates limited to indexable locales, 5 Dec 2026)`);
+  console.log(`Sitemap URLs: ${expandSitemapEntries(sitemapUrls).length} locs from ${sitemapUrls.length} bare paths (${phasedStatic} phased rendered x 8 langs; one loc per indexable locale, alternates limited to indexable locales, 21 Dec 2026)`);
   console.log(`SSR render fallbacks (shell + head only): ${renderFallbacks}`);
   if (noindexWarnings.length > 0) {
     console.log(`WARN: ${noindexWarnings.length} prerendered URL(s) carry a noindex head (fallback SEO — check whether they should be indexable):`);

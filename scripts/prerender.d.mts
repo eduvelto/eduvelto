@@ -169,11 +169,16 @@ export function buildBookHead(book: PrerenderBook, lang: string): string;
 export function buildBookSummary(book: PrerenderBook, lang: string): string;
 export function buildBookSummaryHtml(book: PrerenderBook, lang: string): string;
 export function rewriteInternalHrefs(html: string, lang: string): string;
-// Sitemap entries carry the bn canonical as <loc>; hreflang
-// alternates are emitted only for the locales the page is
+// Sitemap input entries are one per bare path, keyed by the bn
+// canonical, with a locale key ONLY for locales the page is
 // indexable in (see indexableLangsForPath — 5 Dec 2026,
-// locale-noindex build). Noindexed locales get no alternate.
-export function buildSitemapXml(urls: Array<{ loc: string; bn: string; en: string; lastmod?: string; [lang: string]: string | undefined }>): string;
+// locale-noindex build). buildSitemapXml expands each entry to one
+// <loc> per indexable locale (21 Dec 2026, lane E), every version
+// carrying the same reciprocal hreflang alternate set. Noindexed
+// locales get neither a <loc> nor an alternate.
+export type SitemapEntry = { loc: string; bn: string; en?: string; lastmod?: string; [lang: string]: string | undefined };
+export function expandSitemapEntries(urls: SitemapEntry[]): SitemapEntry[];
+export function buildSitemapXml(urls: SitemapEntry[]): string;
 export function parseSlugVerifiedDates(text: string): Map<string, string>;
 export function loadSitemapLastmods(root: string): Map<string, string>;
 export function buildRobotsTxt(): string;

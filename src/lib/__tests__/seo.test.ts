@@ -1058,7 +1058,11 @@ describe('resolveRouteSeo — public routes', () => {
           p !== '/news/bangladesh-admission-deadlines-15-december-2026' &&
           !isSitemapExcludedThinPath(p),
       )
-      .map((p) => canonicalUrl(p, 'bn'));
+      // One <loc> per indexable locale (lane E, 21 Dec 2026):
+      // bn everywhere, en where indexableLangsForPath allows it
+      // (never en dictionary entries / Bangla-only pages), es on
+      // the two real Spanish pages.
+      .flatMap((p) => indexableLangsForPath(p).map((l) => canonicalUrl(p, l)));
     expect(locs.sort()).toEqual(expected.sort());
   });
 
@@ -1527,12 +1531,16 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
       const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(block)?.[1];
       if (lastmod) {
         withLastmod += 1;
-        expect(loc).toMatch(/\/bn\/(news|answers)\/[^/]+$/);
+        // bn + en locs both carry the content verifiedDate
+        // (lane E, 21 Dec 2026).
+        expect(loc).toMatch(/\/(bn|en)\/(news|answers)\/[^/]+$/);
         expect(lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
     }
-    // 93 news detail + 209 answers detail at 21 Dec 2026; floor allows growth.
-    expect(withLastmod).toBeGreaterThanOrEqual(300);
+    // (104 news detail + 168 answers detail) x bn/en locs at
+    // 21 Dec 2026, after the thin-answers sitemap exclusion;
+    // floor allows growth.
+    expect(withLastmod).toBeGreaterThanOrEqual(500);
     expect(withLastmod).toBeLessThan(locs.length / 2);
   });
   it('committed public/robots.txt equals buildRobotsTxt() exactly (F4, 8 Dec 2026)', () => {

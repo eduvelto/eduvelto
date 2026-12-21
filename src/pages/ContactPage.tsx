@@ -6,6 +6,15 @@
 // moderators (see firestore.rules), never updated or deleted from the client. Sending
 // needs a signed-in account; signed-out visitors use the email/phone
 // links instead. No private-tuition line anywhere (owner rule 22:54).
+//
+// Email readability (21 Dec 2026): the official email is wrapped in
+// Cloudflare's <!--email_off-->…<!--/email_off--> markers so Scrape
+// Shield email obfuscation does NOT rewrite it into a
+// /cdn-cgi/l/email-protection link in the served static HTML — the
+// plain address + mailto stay readable for crawlers, no-JS visitors
+// and view-source. The markers are HTML comments (invisible), emitted
+// verbatim by the prerender (renderToString) via dangerouslySetInnerHTML
+// with a fixed literal — no user input is involved.
 
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -68,7 +77,12 @@ export default function ContactPage() {
       </p>
       <p style={{ lineHeight: 1.8 }}>
         {t({ bn: 'অফিসিয়াল ইমেইল', en: 'Official email' })}:{' '}
-        <a href="mailto:ahmmizan23@gmail.com">ahmmizan23@gmail.com</a>
+        <span
+          dangerouslySetInnerHTML={{
+            __html:
+              '<!--email_off--><a href="mailto:ahmmizan23@gmail.com">ahmmizan23@gmail.com</a><!--/email_off-->',
+          }}
+        />
       </p>
       <p style={{ lineHeight: 1.8 }}>
         {t({ bn: 'সোশ্যাল মিডিয়া', en: 'Social media' })}:{' '}
@@ -108,8 +122,13 @@ export default function ContactPage() {
       </p>
       <p style={{ lineHeight: 1.7 }}>
         {t({
-          bn: 'স্টোর থেকে কেনা PDF ডাউনলোডে সমস্যা হলে অর্ডারের তথ্যসহ উপরের ইমেইলে লিখুন। আপনার ব্যক্তিগত তথ্য কীভাবে ব্যবহার হয় তা ',
-          en: 'If a PDF bought from the store will not download, write to the email above with your order details. How your personal information is used is explained in the ',
+          bn: 'স্টোর থেকে কেনা PDF ডাউনলোডে সমস্যা হলে, ভুল/নষ্ট ফাইল গেলে বা একই কেনাকাটায় দুবার পেমেন্ট হলে পণ্যের নাম ও TrxIDসহ উপরের ইমেইলে লিখুন — প্রথমে সঠিক ফাইল আবার দেওয়া হবে, সম্ভব না হলে ফেরতের নিয়ম ',
+          en: 'If a PDF bought from the store will not download, the wrong or a damaged file arrives, or you paid twice for the same purchase, write to the email above with the product name and TrxID — the correct file will be provided again first; if that is not possible, the refund rules are in the ',
+        })}
+        <Link to="/terms#paid-refunds">{t({ bn: 'শর্তাবলীর পেইড পণ্য ও ফেরত অংশে', en: 'Paid products & refunds section of the Terms' })}</Link>
+        {t({
+          bn: ' আছে। আপনার ব্যক্তিগত তথ্য কীভাবে ব্যবহার হয় তা ',
+          en: '. How your personal information is used is explained in the ',
         })}
         <Link to="/privacy-policy">{t({ bn: 'গোপনীয়তা নীতিতে', en: 'Privacy Policy' })}</Link>
         {t({ bn: ' ব্যাখ্যা করা আছে।', en: '.' })}

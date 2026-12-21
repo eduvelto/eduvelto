@@ -66,7 +66,7 @@ import BATCH_51 from '../dictionary/enrichment-batch-51.json';
 import BATCH_52 from '../dictionary/enrichment-batch-52.json';
 import BATCH_53 from '../dictionary/enrichment-batch-53.json';
 import { buildDictionaryEnrichment, buildDictionaryWordsData } from '../../../scripts/prerender.mjs';
-import { buildDictionaryWordPage } from '../../../functions/[[path]].js';
+import { buildDictionaryWordPage, dictionaryRelatedSlugs } from '../../../functions/[[path]].js';
 
 const ALL_BATCHES = [
   BATCH_01, BATCH_02, BATCH_03, BATCH_04, BATCH_05, BATCH_06, BATCH_07,
@@ -144,5 +144,32 @@ describe('dictionary enrichment batches 01-53', () => {
     for (const w of INDEXABLE_DICTIONARY_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
     }
+  });
+
+  it('static related words put shared-Bangla-sense core words first (21 Dec 2026)', () => {
+    // মধ্যে group from real data: in/into/between/among/within/amid.
+    const entry = (w: string, bn: string, flag = 0) =>
+      [w, 'prep', 'def', bn, '', '', flag] as [string, string, string, string, string, string, number];
+    const data = {
+      apple: entry('apple', 'আপেল'),
+      between: entry('between', 'মধ্যে; দুটির মাঝে'),
+      amid: entry('amid', 'মধ্যে'),
+      in: entry('in', 'মধ্যে; ভিতরে'),
+      into: entry('into', 'মধ্যে; ভিতরে'),
+      inside: entry('inside', 'ভিতরে'),
+      // Thin/noindex words are never linked, even on a sense match.
+      amidst: entry('amidst', 'মধ্যে', 1),
+      zebra: entry('zebra', 'জেব্রা'),
+    };
+    const related = dictionaryRelatedSlugs(data, 'in');
+    // Sense-sharing core words first (data order), then neighbours
+    // (amid/into already in), then same-initial fill.
+    expect(related.slice(0, 4)).toEqual(['between', 'amid', 'into', 'inside']);
+    expect(related).not.toContain('amidst');
+    expect(related).not.toContain('in');
+    // No sense match -> previous neighbour/same-initial behaviour
+    // (zebra's only neighbour is thin, no same-initial core word).
+    expect(dictionaryRelatedSlugs(data, 'zebra')).toEqual([]);
+    expect(dictionaryRelatedSlugs(data, 'unknown')).toEqual([]);
   });
 });

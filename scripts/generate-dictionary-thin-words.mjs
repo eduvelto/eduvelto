@@ -21,13 +21,19 @@
 // QUALITY GATE (owner Stage A, 20 Dec 2026): indexable only with a
 // Bengali meaning, part of speech, 2+ original examples with Bangla
 // translation, synonyms/related words and a usage note. Enforced
-// here today: Bengali meaning (Bengali script) + part of speech +
-// synonyms (all 1,811 core words already pass — zero set change,
-// verified 20 Dec 2026). NOT yet enforceable: the second-example +
-// usage-note overlay (src/lib/dictionaryEnrichment.ts, batches 01–17)
-// covers 510/1,811 core words (21 Dec 2026), so requiring those
-// fields now would noindex the other 1,301 core pages; keep adding
-// enrichment batches first, then tighten this gate.
+// here: Bengali meaning (Bengali script) + part of speech +
+// synonyms record + the Stage A second-example/usage-note overlay
+// (src/lib/dictionaryEnrichment.ts, enrichment-batch-*.json).
+// The overlay reached 1,811/1,811 core words (batches 01–53,
+// 21 Dec 2026), so requiring it now is a zero-shrink gate lock:
+// the indexable set is unchanged, but no future word can enter the
+// core (or stay in it after a data edit) without a second original
+// example (>= 5 words), its Bangla translation and a Bangla usage
+// note (> 20 chars) — the same thresholds dictionaryEnrichment.test
+// pins. NOTE (measured 21 Dec 2026): 337 core words carry a
+// synonyms record with an EMPTY synonyms array (mostly function
+// words); requiring non-empty synonyms would noindex 337 core
+// pages at once, so that tightening is deliberately NOT done here.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write
@@ -36,7 +42,7 @@
 // Re-run after EVERY enrichment batch lands (synonyms / CEFR /
 // Bn examples / word family / collocations / IPA) — the set only shrinks when the
 // data does. Never hand-edit the generated file.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -233,6 +239,25 @@ export function computeThinWords() {
   ]);
   const col = wordsWith(['collocations-batch-01.json', 'collocations-batch-02.json', 'collocations-batch-03.json', 'collocations-batch-04.json', 'collocations-batch-05.json', 'collocations-batch-06.json', 'collocations-batch-07.json', 'collocations-batch-08.json', 'collocations-batch-09.json', 'collocations-batch-10.json', 'collocations-batch-11.json', 'collocations-batch-12.json', 'collocations-batch-13.json', 'collocations-batch-14.json', 'collocations-batch-15.json', 'collocations-batch-16.json', 'collocations-batch-17.json', 'collocations-batch-18.json', 'collocations-batch-19.json', 'collocations-batch-20.json', 'collocations-batch-21.json', 'collocations-batch-22.json', 'collocations-batch-23.json', 'collocations-batch-24.json', 'collocations-batch-25.json', 'collocations-batch-26.json', 'collocations-batch-27.json', 'collocations-batch-28.json', 'collocations-batch-29.json', 'collocations-batch-30.json', 'collocations-batch-31.json', 'collocations-batch-32.json', 'collocations-batch-33.json', 'collocations-batch-34.json', 'collocations-batch-35.json', 'collocations-batch-36.json', 'collocations-batch-37.json', 'collocations-batch-38.json', 'collocations-batch-39.json', 'collocations-batch-40.json', 'collocations-batch-41.json', 'collocations-batch-42.json', 'collocations-batch-43.json', 'collocations-batch-44.json', 'collocations-batch-45.json', 'collocations-batch-46.json', 'collocations-batch-47.json', 'collocations-batch-48.json', 'collocations-batch-49.json', 'collocations-batch-50.json', 'collocations-batch-51.json', 'collocations-batch-52.json', 'collocations-batch-53.json', 'collocations-batch-54.json', 'collocations-batch-55.json', 'collocations-batch-56.json', 'collocations-batch-57.json', 'collocations-batch-58.json', 'collocations-batch-59.json', 'collocations-batch-60.json', 'collocations-batch-61.json', 'collocations-batch-62.json', 'collocations-batch-63.json', 'collocations-batch-64.json', 'collocations-batch-65.json', 'collocations-batch-66.json', 'collocations-batch-67.json', 'collocations-batch-68.json', 'collocations-batch-69.json', 'collocations-batch-70.json', 'collocations-batch-71.json', 'collocations-batch-72.json', 'collocations-batch-73.json', 'collocations-batch-74.json', 'collocations-batch-75.json', 'collocations-batch-76.json', 'collocations-batch-77.json', 'collocations-batch-78.json', 'collocations-batch-79.json', 'collocations-batch-80.json', 'collocations-batch-81.json', 'collocations-batch-82.json', 'collocations-batch-83.json', 'collocations-batch-84.json', 'collocations-batch-85.json', 'collocations-batch-86.json', 'collocations-batch-87.json', 'collocations-batch-88.json', 'collocations-batch-89.json', 'collocations-batch-90.json', 'collocations-batch-91.json', 'collocations-batch-92.json', 'collocations-batch-93.json', 'collocations-batch-94.json']);
 
+  // Stage A enrichment overlay (enrichment-batch-*.json, batches
+  // 01–53 = all 1,811 core words at 21 Dec 2026). Loaded by pattern
+  // so a future batch is picked up without a list edit here; first
+  // record per word wins (same rule as the client/prerender loaders).
+  const stageA = new Map();
+  for (const file of readdirSync(DICT).filter((f) => f.startsWith('enrichment-batch-') && f.endsWith('.json')).sort()) {
+    for (const r of JSON.parse(readFileSync(join(DICT, file), 'utf8'))) {
+      const key = String(r?.w ?? '').toLowerCase();
+      if (key && !stageA.has(key)) stageA.set(key, r);
+    }
+  }
+  const hasStageA = (key) => {
+    const r = stageA.get(key);
+    return (
+      typeof r?.ex2 === 'string' && r.ex2.trim().split(/\s+/).filter(Boolean).length >= 5 &&
+      typeof r?.ex2Bn === 'string' && /[ঀ-৿]/.test(r.ex2Bn) &&
+      typeof r?.usageBn === 'string' && /[ঀ-৿]/.test(r.usageBn) && r.usageBn.length > 20
+    );
+  };
   const thin = [];
   const complete = [];
   const indexable = [];
@@ -269,7 +294,11 @@ export function computeThinWords() {
       typeof w.pos === 'string' && w.pos.trim() !== '' &&
       wordCount(w.def) >= 6 &&
       wordCount(w.ex) >= 4 &&
-      defCounts.get(String(w.def ?? '').trim().toLowerCase()) === 1
+      defCounts.get(String(w.def ?? '').trim().toLowerCase()) === 1 &&
+      // Stage A gate lock (21 Dec 2026): second original example +
+      // Bangla translation + Bangla usage note are mandatory for
+      // indexation now that coverage is 1,811/1,811 (zero shrink).
+      hasStageA(key)
     ) indexable.push(w.w.toLowerCase());
   }
   thin.sort();
@@ -340,7 +369,9 @@ function render(result) {
     '\n]);\n\n' +
     '/** Strong core words that stay indexable + in the sitemap (owner cut, 19 Dec 2026:\n' +
     ' *  complete + CEFR + Bangla example + synonyms + IPA + definition >= 6 words +\n' +
-    ' *  example >= 4 words + unique definition). Every other word page stays live\n' +
+    ' *  example >= 4 words + unique definition + Stage A second example/Bangla\n' +
+    ' *  translation/usage note, gate-locked 21 Dec 2026 at 1,811/1,811 coverage).\n' +
+    ' *  Every other word page stays live\n' +
     ' *  with its own self-canonical and robots noindex, follow. */\n' +
     'export const INDEXABLE_DICTIONARY_WORDS: ReadonlySet<string> = new Set([\n' +
     result.indexable.map((w) => '  ' + JSON.stringify(w) + ',').join('\n') +

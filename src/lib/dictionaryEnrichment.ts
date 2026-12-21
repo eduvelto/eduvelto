@@ -7,8 +7,9 @@
 // translation (ex2Bn) and one genuine usage note (usageBn) per word.
 // Words without a record show nothing extra — never invented filler.
 // The indexation gate in scripts/generate-dictionary-thin-words.mjs
-// must NOT require these fields until a meaningful share of the core
-// carries them (1,811/1,811 today).
+// REQUIRES these fields since coverage reached 1,811/1,811
+// (21 Dec 2026 gate lock, zero-shrink): a word without a complete
+// record here can no longer enter or stay in the indexable core.
 import ENRICHMENT_BATCH_01 from './dictionary/enrichment-batch-01.json';
 import ENRICHMENT_BATCH_02 from './dictionary/enrichment-batch-02.json';
 import ENRICHMENT_BATCH_03 from './dictionary/enrichment-batch-03.json';

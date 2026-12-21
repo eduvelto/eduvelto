@@ -4603,10 +4603,11 @@ export const NOINDEX_COMPOSITE_NEWS_PATHS = new Set([
 ]);
 
 // Thin / weak-source answers noindexed 21 Dec 2026 (AdSense final
-// audit lane 4 sample: ~100-160 words, weak or missing source for
-// visa/finance claims). Pages stay live for readers; out of sitemap
-// until enriched with authoritative sources. Mirrors
-// scripts/prerender.mjs SITEMAP_EXCLUDE_PATHS + functions/[[path]].js.
+// audit lane 4 sample, then lane D full-corpus audit of all 209
+// answers: word count + source quality). Pages stay live for
+// readers; out of sitemap until enriched with authoritative
+// sources. Mirrors scripts/prerender.mjs SITEMAP_EXCLUDE_PATHS +
+// functions/[[path]].js isNoindexFollowPath — keep all three in sync.
 export const NOINDEX_THIN_ANSWER_PATHS = new Set([
   '/answers/answer-tell-me-about-yourself-interview',
   '/answers/apply-visa-visit-bangladesh',
@@ -4614,6 +4615,50 @@ export const NOINDEX_THIN_ANSWER_PATHS = new Set([
   '/answers/bank-statement-need-show-uk-student-visa',
   '/answers/find-job-bangladesh-fresher',
   '/answers/open-bo-account-bangladesh-online',
+  // Full-corpus audit 21 Dec 2026 (lane D, all 209 answers):
+  // the 35 below are clearly thin (<=135 Bangla words incl.
+  // details/warning; 136-145 for the last four) AND sourced
+  // from a non-authoritative site (aggregator/blog/commercial
+  // content, incl. visa/passport/finance claims and one
+  // mismatched source: verify-birth-certificate-online).
+  // Thin answers with an official/primary source were enriched
+  // instead (exam patterns, UK visa, apostille, website safety,
+  // data deletion, Perplexity) and stay indexable.
+  '/answers/passport-with-only-birth-certificate',
+  '/answers/check-passport-application-status',
+  '/answers/find-government-job-circulars-bangladesh',
+  '/answers/difference-cv-resume',
+  '/answers/difference-between-chatgpt-gemini',
+  '/answers/verify-birth-certificate-online',
+  '/answers/calculate-percentage',
+  '/answers/peel-boiled-egg-easily',
+  '/answers/send-money-bangladesh-from-abroad',
+  '/answers/clean-washing-machine-musty-smell',
+  '/answers/where-see-yourself-5-years',
+  '/answers/why-should-we-hire-you',
+  '/answers/explain-employment-gap',
+  '/answers/difference-full-scholarship-partial-scholarship',
+  '/answers/unclog-drain-without-plumber',
+  '/answers/remove-limescale-showerhead',
+  '/answers/questions-to-ask-interviewer',
+  '/answers/handle-difficult-situation-work',
+  '/answers/remove-virus-phone-computer',
+  '/answers/sudden-large-deposit-bank-statement-cause-visa-refusal',
+  '/answers/open-nagad-account',
+  '/answers/australian-student-visa-refusal-rate-bangladeshi-students',
+  '/answers/lost-passport-abroad',
+  '/answers/what-to-wear-job-interview',
+  '/answers/open-stuck-jar',
+  '/answers/why-leave-current-company',
+  '/answers/get-rid-of-fruit-flies-fast',
+  '/answers/apply-chevening-scholarship-bangladesh',
+  '/answers/spot-fake-bkash-nagad-agent-scam',
+  '/answers/stipendium-hungaricum-scholarship-apply',
+  '/answers/documents-needed-bangladeshi-passport',
+  '/answers/renew-bangladeshi-passport',
+  '/answers/ielts-band-needed-uk-university',
+  '/answers/how-to-make-money-online',
+  '/answers/get-trade-licence-online-bangladesh',
 ]);
 
 export function isNoindexThinClusterPath(path: string): boolean {

@@ -6,6 +6,9 @@
 // must stay in parity with this data file — asserted here through
 // isKnownRoute behaviour, not by importing the (unexported) set.
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { NOINDEX_THIN_ANSWER_PATHS } from '../seo';
 import { isKnownRoute } from '../../../functions/[[path]].js';
 import {
   VERIFIED_ANSWERS,
@@ -114,6 +117,42 @@ describe('Verified Answers Hub data', () => {
       expect(a!.answerEn.length, slug).toBeGreaterThanOrEqual(4);
       expect(a!.details?.length ?? 0, slug).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it('thin/weak noindex set is in parity across seo, prerender and Function (lane D, 21 Dec 2026)', () => {
+    // Full-corpus audit of all 209 answers (word count + source
+    // quality): 41 clearly thin/weak-source answers are noindex,
+    // follow + out of sitemap; the 10 useful borderline answers
+    // below were enriched instead and must stay indexable.
+    expect(NOINDEX_THIN_ANSWER_PATHS.size).toBe(41);
+    for (const path of NOINDEX_THIN_ANSWER_PATHS) {
+      expect(verifiedAnswerBySlug(path.replace('/answers/', '')), path).toBeDefined();
+    }
+    const prerender = readFileSync(join(process.cwd(), 'scripts', 'prerender.mjs'), 'utf8');
+    const fn = readFileSync(join(process.cwd(), 'functions', '[[path]].js'), 'utf8');
+    for (const path of NOINDEX_THIN_ANSWER_PATHS) {
+      expect(prerender, path).toContain(`'${path}',`);
+      expect(fn, path).toContain(`bare === '${path}'`);
+    }
+    const enriched = [
+      'bcs-preliminary-pattern', 'how-to-know-website-safe',
+      'delete-personal-data-website-app', 'perplexity-use-research',
+      'ntrca-preliminary-pattern', 'medical-admission-pattern',
+      'primary-teacher-exam-pattern', 'bank-job-exam-pattern',
+      'apply-uk-student-visa-bangladesh', 'apostille-document-bangladesh',
+    ];
+    for (const slug of enriched) {
+      expect(NOINDEX_THIN_ANSWER_PATHS.has(`/answers/${slug}`), slug).toBe(false);
+      const a = verifiedAnswerBySlug(slug)!;
+      const words = (parts: string[]) => parts.join(' ').split(/\s+/).filter(Boolean).length;
+      const bnAll = words([...a.answerBn, ...(a.details ?? []).map((d) => d.labelBn + ' ' + d.valueBn), a.warningBn ?? '', a.uncertaintyBn ?? '']);
+      const enAll = words([...a.answerEn, ...(a.details ?? []).map((d) => d.labelEn + ' ' + d.valueEn), a.warningEn ?? '', a.uncertaintyEn ?? '']);
+      expect(bnAll, slug).toBeGreaterThanOrEqual(160);
+      expect(enAll, slug).toBeGreaterThanOrEqual(160);
+    }
+    // Perplexity source upgraded from a pricing blog to the
+    // official help center in the same audit.
+    expect(verifiedAnswerBySlug('perplexity-use-research')!.sourceUrl).toContain('perplexity.ai/help-center');
   });
 
   it('details labels and values are present in both languages', () => {

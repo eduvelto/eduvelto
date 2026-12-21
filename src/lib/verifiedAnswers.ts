@@ -67,11 +67,13 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       '২০০টি MCQ, মোট ২০০ নম্বর, সময় ২ ঘণ্টা (১২০ মিনিট)। প্রতিটি ভুল উত্তরে ০.৫০ নম্বর কাটা যায়। আবেদনের বয়সসীমা ২১–৩২ বছর।',
       '৫০তম বিসিএসের বিষয়ভিত্তিক বিভাজন: বাংলা ৩০, ইংরেজি ৩০, বাংলাদেশ বিষয়াবলি ২৫, আন্তর্জাতিক বিষয়াবলি ২৫, গাণিতিক যুক্তি ২০, সাধারণ বিজ্ঞান ১৫, কম্পিউটার ও তথ্যপ্রযুক্তি ১৫, মানসিক দক্ষতা ১৫, নৈতিকতা, মূল্যবোধ ও সুশাসন ১৫ এবং ভূগোল (বাংলাদেশ ও বিশ্ব), পরিবেশ ও দুর্যোগ ব্যবস্থাপনা ১০ — সব মিলিয়ে ২০০ নম্বর।',
       'প্রিলিমিনারির কোনো নির্দিষ্ট পাস নম্বর নেই — কাট মার্ক প্রতিটি বিসিএসে বদলায়। প্রিলিমিনারিতে উত্তীর্ণরাই লিখিত পরীক্ষায় বসতে পারেন।',
+      'প্রস্তুতিতে নম্বর অনুযায়ী সময় ভাগ করুন: বাংলা ও ইংরেজি মিলে ৬০ নম্বর, অর্থাৎ মোটের প্রায় এক-তৃতীয়াংশ, আর বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি মিলে আরও ৫০ নম্বর — এই চার বিষয়েই অর্ধেকের বেশি নম্বর। ১২০ মিনিটে ২০০ প্রশ্ন মানে প্রতি প্রশ্নে গড়ে মাত্র ৩৬ সেকেন্ড, তাই সময় ধরে মডেল টেস্ট দেওয়ার অভ্যাস জরুরি; কঠিন প্রশ্নে আটকে না থেকে চিহ্ন দিয়ে এগিয়ে যান এবং শেষে সময় থাকলে ফিরে আসুন। প্রতিটি ভুলে ০.৫০ কাটা যায় বলে সম্পূর্ণ আন্দাজে উত্তর দেওয়া লাভজনক নয় — অন্তত দুটি অপশন নিশ্চিতভাবে বাদ দিতে পারলে তবেই ঝুঁকি নিন।',
     ],
     answerEn: [
       '200 MCQs, 200 marks in total, 2 hours (120 minutes). Each wrong answer deducts 0.50 marks. Age limit for applying is 21–32 years.',
       'The 50th BCS subject split is: Bangla 30, English 30, Bangladesh Affairs 25, International Affairs 25, Mathematical Reasoning 20, General Science 15, Computer and Information Technology 15, Mental Ability 15, Ethics, Values and Good Governance 15, and Geography (Bangladesh and the World), Environment and Disaster Management 10 — 200 marks in total.',
       'There is no fixed pass mark for the preliminary — the cut mark changes in every BCS. Only those who pass the preliminary can sit the written exam.',
+      'Allocate preparation time by marks: Bangla and English together carry 60 marks, about a third of the total, and Bangladesh Affairs plus International Affairs carry another 50 — so these four subjects hold more than half the paper. Two hundred questions in 120 minutes means an average of only 36 seconds per question, so timed model tests are essential; mark a hard question and move on, then return to it if time remains. Because each wrong answer deducts 0.50, pure guessing does not pay — take the risk only when you can confidently eliminate at least two options.',
     ],
     details: [
       { labelBn: 'বাংলা', valueBn: '৩০', labelEn: 'Bangla', valueEn: '30' },
@@ -105,11 +107,13 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       'প্রিলিমিনারি: ১০০টি MCQ, ১০০ নম্বর, সময় ৬০ মিনিট। প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা যায়।',
       'উদাহরণ হিসেবে ২০২৬ সালের সিনিয়র অফিসার (জেনারেল) পদের বিভাজন ছিল: বাংলা ২০, ইংরেজি ২০, গণিত ২০, ব্যাংকিং জ্ঞান ১০, বিশ্লেষণী দক্ষতা ২০ ও আইসিটি ১০ — সব মিলিয়ে ১০০ নম্বর।',
       'বিষয়ভিত্তিক বিভাজন পদ ও সার্কুলার অনুযায়ী বদলায় — তাই আবেদনের সার্কুলারের বিজ্ঞপ্তিটাই চূড়ান্ত।',
+      'গতি এই পরীক্ষার সবচেয়ে বড় চ্যালেঞ্জ: ৬০ মিনিটে ১০০ প্রশ্ন মানে প্রতি প্রশ্নে গড়ে ৩৬ সেকেন্ড। উপরের উদাহরণে গণিত ও বিশ্লেষণী দক্ষতা মিলে ৪০ নম্বর, আর এই দুই অংশেই সময় সবচেয়ে বেশি লাগে — তাই প্রতিদিন সময় ধরে গণিত ও বিশ্লেষণী প্রশ্ন অনুশীলন করুন এবং পরীক্ষার হলে সহজ প্রশ্ন আগে শেষ করুন। ভুল উত্তরে ০.২৫ কাটা যায় বলে দুটি অপশন বাদ দিতে পারলে উত্তর দিন, সম্পূর্ণ আন্দাজে নয়। আবেদনের পর সার্কুলারের বিজ্ঞপ্তি থেকে নিজের পদের বিভাজন মিলিয়ে নিয়ে সেই অনুযায়ী প্রস্তুতির সময় ভাগ করুন।',
     ],
     answerEn: [
       'Preliminary: 100 MCQs, 100 marks, 60 minutes. Each wrong answer deducts 0.25 marks.',
       'As an example, the 2026 Senior Officer (General) split was: Bangla 20, English 20, Math 20, Banking Knowledge 10, Analytical Ability 20 and ICT 10 — 100 marks in total.',
       'The subject-wise split varies by post and circular — the notice of the circular you apply for is final.',
+      'Speed is the biggest challenge in this exam: 100 questions in 60 minutes means an average of 36 seconds per question. In the example above, Math and Analytical Ability together carry 40 marks, and these two parts also take the most time — so practise maths and analytical questions against the clock every day, and finish the easy questions first in the exam hall. A wrong answer deducts 0.25, so answer when you can eliminate two options, not on a pure guess. After applying, check the split for your own post in the circular notice and divide your preparation time accordingly.',
     ],
     details: [
       { labelBn: 'উদাহরণ — সিনিয়র অফিসার (জেনারেল), ২০২৬', valueBn: 'বাংলা ২০, ইংরেজি ২০, গণিত ২০, ব্যাংকিং জ্ঞান ১০, বিশ্লেষণী দক্ষতা ২০, আইসিটি ১০', labelEn: 'Example — Senior Officer (General), 2026', valueEn: 'Bangla 20, English 20, Math 20, Banking Knowledge 10, Analytical Ability 20, ICT 10' },
@@ -134,11 +138,13 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       'লিখিত পরীক্ষা: ৯০টি MCQ, ৯০ নম্বর, সময় ৯০ মিনিট। মৌখিক পরীক্ষা: ১০ নম্বর। লিখিত ও মৌখিক — দুটিতেই আলাদাভাবে কমপক্ষে ৫০% নম্বর পেতে হয়।',
       'লিখিত পরীক্ষার বিষয়ভিত্তিক বিভাজন: বাংলা ২৫, ইংরেজি ২৫, গণিত ও দৈনন্দিন বিজ্ঞান ২০ এবং সাধারণ জ্ঞান ২০ — সব মিলিয়ে ৯০ নম্বর।',
       'মোট ১০০ নম্বরের ভিত্তিতে মেধাতালিকা হয়।',
+      'লিখিত পরীক্ষায় বাংলা ও ইংরেজি মিলে ৫০ নম্বর — মোট ৯০-এর অর্ধেকের বেশি, তাই ভাষার দুই বিষয়ে নিয়মিত অনুশীলন সবচেয়ে বেশি ফল দেয়। ৯০ মিনিটে ৯০ প্রশ্ন মানে প্রতি প্রশ্নে গড়ে এক মিনিট; গণিতের প্রশ্নে আটকে গেলে চিহ্ন দিয়ে এগিয়ে যান। মৌখিক পরীক্ষা মাত্র ১০ নম্বরের হলেও সেখানে আলাদাভাবে কমপক্ষে ৫০% পেতে হয়, অর্থাৎ মৌখিকে খারাপ করলে লিখিতের ভালো নম্বরও কাজে আসবে না — নিজের পরিচয়, প্রাথমিক শিক্ষা ও শিশুদের পড়ানো নিয়ে সহজ ভাষায় কথা বলার অনুশীলন আগে থেকেই করুন।',
     ],
     answerEn: [
       'Written test: 90 MCQs, 90 marks, 90 minutes. Viva: 10 marks. You need at least 50% separately in the written and in the viva.',
       'The written subject split is: Bangla 25, English 25, Math and Everyday Science 20, and General Knowledge 20 — 90 marks in total.',
       'The merit list is based on the total of 100 marks.',
+      'Bangla and English together carry 50 of the 90 written marks — more than half — so regular practice in the two language subjects pays off most. Ninety questions in 90 minutes means an average of one minute per question; if a maths question stalls you, mark it and move on. The viva is only 10 marks, but you must score at least 50% in it separately, so a poor viva wastes even a strong written score — practise speaking simply about yourself, primary education, and teaching children well before the day.',
     ],
     details: [
       { labelBn: 'বাংলা', valueBn: '২৫', labelEn: 'Bangla', valueEn: '25' },
@@ -166,11 +172,13 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       'প্রিলিমিনারি: ১০০টি MCQ, ১০০ নম্বর, সময় ৬০ মিনিট। প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা যায়। পাস নম্বর ৪০% (৪০ নম্বর)।',
       'বিষয়ভিত্তিক বিভাজন সমান: বাংলা ২৫, ইংরেজি ২৫, সাধারণ গণিত ২৫ ও সাধারণ জ্ঞান ২৫ — সব মিলিয়ে ১০০ নম্বর।',
       'প্রিলিমিনারিতে উত্তীর্ণরাই লিখিত পরীক্ষায় বসতে পারেন।',
+      'চার বিষয়ে সমান ২৫ করে নম্বর থাকায় কোনো বিষয়ই অবহেলা করা যায় না — একটি বিষয়ে দুর্বলতা মানেই সরাসরি নম্বর হারানো। ৬০ মিনিটে ১০০ প্রশ্ন, অর্থাৎ প্রতি প্রশ্নে গড়ে ৩৬ সেকেন্ড; গণিতের প্রশ্নে সময় বেশি লাগে বলে সহজ প্রশ্নগুলো আগে শেষ করে গণিতে ফিরে আসার কৌশল কাজে দেয়। পাস নম্বর ৪০ হলেও লক্ষ্য শুধু পাস রাখবেন না, কারণ লিখিত পরীক্ষার প্রস্তুতির ভিত্তি এই বিষয়গুলোই। ভুল উত্তরে ০.২৫ কাটা যায়, তাই দুটি অপশন বাদ দিতে পারলে উত্তর দেওয়া যুক্তিসংগত, কিন্তু সম্পূর্ণ আন্দাজ এড়িয়ে চলুন।',
     ],
     answerEn: [
       'Preliminary: 100 MCQs, 100 marks, 60 minutes. Each wrong answer deducts 0.25 marks. Pass mark is 40% (40 marks).',
       'The subject split is equal: Bangla 25, English 25, General Math 25 and General Knowledge 25 — 100 marks in total.',
       'Only those who pass the preliminary can sit the written exam.',
+      'With an equal 25 marks in each of the four subjects, none can be neglected — weakness in one subject is a direct loss of marks. One hundred questions in 60 minutes means an average of 36 seconds per question; maths questions take longer, so finish the easy questions first and come back to maths. Although the pass mark is 40, do not aim only to pass, because these same subjects form the base for the written exam. A wrong answer deducts 0.25, so answering after eliminating two options is reasonable, but avoid pure guessing.',
     ],
     details: [
       { labelBn: 'বাংলা', valueBn: '২৫', labelEn: 'Bangla', valueEn: '25' },
@@ -232,11 +240,13 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       '১০০টি MCQ, সময় ৭৫ মিনিট। প্রতিটি ভুল উত্তরে ০.২৫ নম্বর কাটা যায়। পাস নম্বর ৪০।',
       'বিষয়ভিত্তিক বিভাজন: জীববিজ্ঞান ৩০, রসায়ন ২৫, পদার্থবিজ্ঞান ১৫, ইংরেজি ১৫ ও সাধারণ জ্ঞান ১৫ — সব মিলিয়ে ১০০ নম্বর।',
       'মেধা মোট ২০০ নম্বরের — SSC GPA × ৮ + HSC GPA × ১২ + ভর্তি পরীক্ষা ১০০।',
+      'প্রস্তুতির অগ্রাধিকার বিভাজন থেকেই বোঝা যায়: জীববিজ্ঞান একাই ৩০ নম্বর, তারপর রসায়ন ২৫ — এই দুই বিষয়ে শক্ত ভিত্তি মানেই মোটের অর্ধেকের বেশি নম্বরের সুযোগ। মেধার হিসাবটাও মাথায় রাখুন: SSC ও HSC দুটিতেই GPA ৫.০০ থাকলে পরীক্ষা শুরুর আগেই ৪০ + ৬০ = ১০০ নম্বর থাকে, অর্থাৎ ভর্তি পরীক্ষার প্রতিটি নম্বরই মেধাতালিকায় বড় পার্থক্য গড়ে। ৭৫ মিনিটে ১০০ প্রশ্ন মানে প্রতি প্রশ্নে গড়ে ৪৫ সেকেন্ড, তাই সময় ধরে অনুশীলন করুন। পাস নম্বর ৪০ হলেও সরকারি মেডিকেলে সুযোগ পেতে তার চেয়ে অনেক বেশি লাগে — লক্ষ্য রাখুন যতটা সম্ভব বেশি নম্বরের দিকে।',
     ],
     answerEn: [
       '100 MCQs, 75 minutes. Each wrong answer deducts 0.25 marks. Pass mark is 40.',
       'The subject split is: Biology 30, Chemistry 25, Physics 15, English 15 and General Knowledge 15 — 100 marks in total.',
       'Merit is out of 200 marks — SSC GPA × 8 + HSC GPA × 12 + admission test 100.',
+      'The split itself shows the preparation priority: Biology alone carries 30 marks, then Chemistry 25 — a strong base in these two subjects opens up more than half the paper. Keep the merit calculation in mind too: with GPA 5.00 in both SSC and HSC, you start with 40 + 60 = 100 marks before the test, so every test mark makes a real difference in the merit list. One hundred questions in 75 minutes means an average of 45 seconds per question, so practise against the clock. The pass mark is 40, but a government medical seat needs far more than that — aim as high as you can.',
     ],
     details: [
       { labelBn: 'জীববিজ্ঞান', valueBn: '৩০', labelEn: 'Biology', valueEn: '30' },

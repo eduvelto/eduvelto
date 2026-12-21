@@ -87,6 +87,19 @@
 // longer 301s to the apex host (nobody links .html URLs —
 // canonical URLs are extensionless and still redirect).
 const SUPPORTED_LANGS = new Set(['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']);
+
+/** Canonical pathname form (19 Dec 2026 checklist P2, completed
+ *  21 Dec 2026 lane E): collapse duplicate slashes anywhere in the
+ *  path and strip trailing slashes, so /bn//tools/weather,
+ *  //bn/tools/weather, /bn/tools/weather// and /bn/tools/weather/
+ *  all share /bn/tools/weather, and // + /// share /. Every
+ *  redirect block keys off this form, so a variant URL gets a
+ *  SINGLE 301 straight to its final target instead of serving a
+ *  200 duplicate or chaining through the clean spelling. */
+export function normalizeCanonicalPath(pathname) {
+  if (pathname === '/') return '/';
+  return pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+}
 // Live class levels (src/lib/classLevels.ts CLASS_LEVELS) — the only
 // slugs class/:slug, class/:slug/:tab and class/:slug/subjects/:dept
 // accept. honours-masters + class-1-5 are gone (30 Nov / 27 Nov 2026
@@ -1064,11 +1077,16 @@ const DICT_WEBSITE_JSON_LD = {
 };
 // Related-word links for the static word-page body (19 Dec 2026):
 // crawlers previously saw no word-to-word internal links — related
-// words rendered client-side only. Mirrors the client rule in
-// src/lib/dictionary.ts dictionaryRelatedWords: prev/next neighbours
-// in data order first, then same-initial words in data (frequency)
-// order, capped at 8, thin (noindex, entry[6] === 1) words never
-// linked, self and duplicates skipped.
+// words rendered client-side only. Order (21 Dec 2026, AdSense
+// dictionary lane): genuinely related words FIRST — core words
+// sharing an exact Bangla sense token with this entry (entry[3],
+// e.g. মধ্যে: in/into/between/among/within/amid; 426 of the 1,811
+// core words have such a neighbour, incl. 41 of the 337 core words
+// whose synonyms record is empty) — then prev/next neighbours in
+// data order, then same-initial words in data (frequency) order,
+// capped at 8, thin (noindex, entry[6] === 1) words never linked,
+// self and duplicates skipped. Derived only from recorded senses;
+// nothing is invented.
 export function dictionaryRelatedSlugs(data, slug, limit = 8) {
   const slugs = Object.keys(data);
   const idx = slugs.indexOf(slug);
@@ -1079,6 +1097,26 @@ export function dictionaryRelatedSlugs(data, slug, limit = 8) {
     if (!data[s] || data[s][6] === 1) return;
     out.push(s);
   };
+  const sensesOf = (entry) =>
+    new Set(
+      String(entry?.[3] ?? '')
+        .split(/[;,]/)
+        .map((s) => s.trim().replace(/[।.]+$/, '').trim())
+        .filter((s) => s.length >= 2),
+    );
+  const ownSenses = sensesOf(data[slug]);
+  if (ownSenses.size) {
+    for (const s of slugs) {
+      if (out.length >= limit) break;
+      if (s === slug || !data[s] || data[s][6] === 1) continue;
+      for (const sense of sensesOf(data[s])) {
+        if (ownSenses.has(sense)) {
+          push(s);
+          break;
+        }
+      }
+    }
+  }
   push(slugs[idx - 1]);
   push(slugs[idx + 1]);
   const letter = slug.charAt(0).toLowerCase();
@@ -1452,6 +1490,41 @@ export function isNoindexFollowPath(cleanPath) {
     bare === '/answers/bank-statement-need-show-uk-student-visa' ||
     bare === '/answers/find-job-bangladesh-fresher' ||
     bare === '/answers/open-bo-account-bangladesh-online' ||
+    bare === '/answers/passport-with-only-birth-certificate' ||
+    bare === '/answers/check-passport-application-status' ||
+    bare === '/answers/find-government-job-circulars-bangladesh' ||
+    bare === '/answers/difference-cv-resume' ||
+    bare === '/answers/difference-between-chatgpt-gemini' ||
+    bare === '/answers/verify-birth-certificate-online' ||
+    bare === '/answers/calculate-percentage' ||
+    bare === '/answers/peel-boiled-egg-easily' ||
+    bare === '/answers/send-money-bangladesh-from-abroad' ||
+    bare === '/answers/clean-washing-machine-musty-smell' ||
+    bare === '/answers/where-see-yourself-5-years' ||
+    bare === '/answers/why-should-we-hire-you' ||
+    bare === '/answers/explain-employment-gap' ||
+    bare === '/answers/difference-full-scholarship-partial-scholarship' ||
+    bare === '/answers/unclog-drain-without-plumber' ||
+    bare === '/answers/remove-limescale-showerhead' ||
+    bare === '/answers/questions-to-ask-interviewer' ||
+    bare === '/answers/handle-difficult-situation-work' ||
+    bare === '/answers/remove-virus-phone-computer' ||
+    bare === '/answers/sudden-large-deposit-bank-statement-cause-visa-refusal' ||
+    bare === '/answers/open-nagad-account' ||
+    bare === '/answers/australian-student-visa-refusal-rate-bangladeshi-students' ||
+    bare === '/answers/lost-passport-abroad' ||
+    bare === '/answers/what-to-wear-job-interview' ||
+    bare === '/answers/open-stuck-jar' ||
+    bare === '/answers/why-leave-current-company' ||
+    bare === '/answers/get-rid-of-fruit-flies-fast' ||
+    bare === '/answers/apply-chevening-scholarship-bangladesh' ||
+    bare === '/answers/spot-fake-bkash-nagad-agent-scam' ||
+    bare === '/answers/stipendium-hungaricum-scholarship-apply' ||
+    bare === '/answers/documents-needed-bangladeshi-passport' ||
+    bare === '/answers/renew-bangladeshi-passport' ||
+    bare === '/answers/ielts-band-needed-uk-university' ||
+    bare === '/answers/how-to-make-money-online' ||
+    bare === '/answers/get-trade-licence-online-bangladesh' ||
     // Converter pairs outside the 74 sitemap subset
     // (20 Dec 2026, accel-v7 lane2): mirrors
     // isNoindexConvertPairPath in src/lib/seo.ts.
@@ -1544,13 +1617,19 @@ async function handleRequest(context) {
   // the duplicate hosts redirect permanently to the apex host, keeping
   // path + query. Exact-host match only, so branch preview hosts
   // (<branch>.eduvelto.pages.dev) pass through untouched, and the apex
-  // host itself is never redirected (no loop).
+  // host itself is never redirected (no loop). The path is
+  // canonicalised in the SAME hop (21 Dec 2026, lane E):
+  // www.eduvelto.com//bn//tools/weather/ used to 301 to the apex
+  // double-slash spelling and only then 301 again to the clean URL.
   if (
     url.hostname === 'www.eduvelto.com' ||
     url.hostname === 'eduvelto.pages.dev' ||
     url.hostname === 'www.eduvelto.pages.dev'
   ) {
-    return Response.redirect(`https://eduvelto.com${url.pathname}${url.search}`, 301);
+    return Response.redirect(
+      `https://eduvelto.com${normalizeCanonicalPath(url.pathname)}${url.search}`,
+      301,
+    );
   }
   const path = url.pathname;
   // Default language (owner order 17 Dec 2026): English. A visitor's
@@ -1713,6 +1792,24 @@ async function handleRequest(context) {
     '/store/bau-agriculture-cluster-admission-question-bank': '/bn/store/agriculture-cluster-admission-question-bank',
     '/bn/store/bau-agriculture-cluster-admission-question-bank': '/bn/store/agriculture-cluster-admission-question-bank',
     '/en/store/bau-agriculture-cluster-admission-question-bank': '/en/store/agriculture-cluster-admission-question-bank',
+    // 21 Dec 2026 (store duplicate-slug audit, lane C): GST Unit B is
+    // ONE product (p21) whose established canonical slug is
+    // gst-admission-question-bank-unit-b (sitemap + the GST-member
+    // redirects above already point there) — it is NOT renamed for
+    // pattern cosmetics. Its siblings p91/p92 use the
+    // gst-unit-a-science-… / gst-unit-c-business-… pattern, so the
+    // pattern-guess Unit B aliases 301 to the canonical instead of
+    // 404ing or ever becoming a second indexable copy. The aliases
+    // stay out of STORE_SLUGS, the prerender list and the sitemap.
+    // (BWDB p45/p48 and CU p19/p54/p55 were audited in the same pass
+    // and are distinct products — no redirect/noindex for them; see
+    // storeDuplicateSlugs.test.ts.)
+    '/store/gst-unit-b-humanities-admission-question-bank': '/bn/store/gst-admission-question-bank-unit-b',
+    '/bn/store/gst-unit-b-humanities-admission-question-bank': '/bn/store/gst-admission-question-bank-unit-b',
+    '/en/store/gst-unit-b-humanities-admission-question-bank': '/en/store/gst-admission-question-bank-unit-b',
+    '/store/gst-unit-b-admission-question-bank': '/bn/store/gst-admission-question-bank-unit-b',
+    '/bn/store/gst-unit-b-admission-question-bank': '/bn/store/gst-admission-question-bank-unit-b',
+    '/en/store/gst-unit-b-admission-question-bank': '/en/store/gst-admission-question-bank-unit-b',
     '/store/primary-question-bank': '/bn/store/primary-teacher-recruitment-question-bank',
     '/bn/store/primary-question-bank': '/bn/store/primary-teacher-recruitment-question-bank',
     '/en/store/primary-question-bank': '/en/store/primary-teacher-recruitment-question-bank',
@@ -1857,8 +1954,7 @@ async function handleRequest(context) {
   // /bn/tools/weather// and /bn/tools/weather/ share one cleanPath.
   // Every redirect block below keys off cleanPath, so a variant URL
   // still gets a SINGLE 301 straight to its final target.
-  const cleanPath =
-    path === '/' ? '/' : path.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+  const cleanPath = normalizeCanonicalPath(path);
   // Unpublished health tools (owner decision 20 Dec 2026):
   // medicine-dosage / lab-test-result / blood-alcohol are
   // unpublished until safe wording/sources exist. Temporary 302
@@ -1909,9 +2005,38 @@ async function handleRequest(context) {
   // cleanPath), so they still get a SINGLE 301 to their final target.
   if (path !== cleanPath && cleanPath !== '/' && !/\.[a-zA-Z0-9]+$/.test(cleanPath)) {
     const firstSeg = cleanPath.split('/').filter(Boolean)[0];
-    if (SUPPORTED_LANGS.has(firstSeg) && !TOOL_REDIRECTS[cleanPath]) {
+    // Known routes only (21 Dec 2026, lane E): an unknown
+    // lang-prefixed variant (/bn//unknown-xyz) used to 301 to its
+    // clean spelling and 404 on the next hop; it now falls through
+    // to the 404 below directly, like unknown bare variants. No
+    // live page is lost — the matcher already 404s the clean form
+    // before any prerender fetch.
+    if (SUPPORTED_LANGS.has(firstSeg) && !TOOL_REDIRECTS[cleanPath] && isKnownRoute(cleanPath)) {
       return Response.redirect(new URL(`${cleanPath}${url.search}`, url), 301);
     }
+  }
+  // Duplicate-slash asset URLs (21 Dec 2026, lane E):
+  // /assets//app.js, //sitemap.xml and
+  // /bn/tools/weather//index.html served the asset with 200 — a
+  // duplicate of the clean asset URL. GET/HEAD only (a 301 would
+  // rewrite the method/body of anything else), duplicate slashes
+  // only (a lone trailing slash on an asset stays untouched, F6),
+  // and never /api/ or /s/ (API routes and short links keep their
+  // own handling/404). NOTE: public/_routes.json excludes most
+  // static extensions from invoking this Function at all, so in
+  // production Pages may still serve some of these spellings
+  // directly — this block covers every request that does reach
+  // the Function; closing the rest needs a _routes.json change.
+  const requestMethod = context.request.method ?? 'GET';
+  if (
+    path.includes('//') &&
+    path !== cleanPath &&
+    /\.[a-zA-Z0-9]+$/.test(cleanPath) &&
+    (requestMethod === 'GET' || requestMethod === 'HEAD') &&
+    !cleanPath.startsWith('/api/') &&
+    !cleanPath.startsWith('/s/')
+  ) {
+    return Response.redirect(new URL(`${cleanPath}${url.search}`, url), 301);
   }
   if (TOOL_REDIRECTS[cleanPath]) {
     // Fragment targets (e.g. /bn/store#p10): a query string must go
@@ -2113,6 +2238,18 @@ async function handleRequest(context) {
   const BOT_RE = /bot|crawler|spider|googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot/i;
   if (cleanPath === '/') {
     const ua = context.request.headers.get('user-agent') ?? '';
+    // Duplicate-slash root (21 Dec 2026, lane E): // and /// used
+    // to serve the home page with 200 — a duplicate of /. Anyone
+    // the first-visit redirect below would NOT send to /en (bots,
+    // cookie holders, explicit ?lang=) 301s to the clean / in one
+    // hop; a first-visit human falls through to that 302 and lands
+    // on /en directly, also in one hop.
+    if (
+      path !== '/' &&
+      (cookieLang || url.searchParams.has('lang') || BOT_RE.test(ua))
+    ) {
+      return Response.redirect(new URL(`/${url.search}`, url), 301);
+    }
     if (!cookieLang && !url.searchParams.has('lang') && !BOT_RE.test(ua)) {
       // NOTE: Response.redirect() returns a Response with IMMUTABLE
       // headers — headers.set('Set-Cookie') on it throws TypeError
@@ -2202,10 +2339,7 @@ export async function onRequest(context) {
   // Same canonical normalisation as handleRequest (19 Dec 2026):
   // security-header / noindex decisions must see the clean path even
   // for trailing/double-slash variant URLs.
-  const cleanPath =
-    url.pathname === '/'
-      ? '/'
-      : url.pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+  const cleanPath = normalizeCanonicalPath(url.pathname);
   const response = await handleRequest(context);
   return withSecurityHeaders(response, cleanPath);
 }

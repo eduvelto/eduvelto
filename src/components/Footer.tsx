@@ -221,7 +221,9 @@ export default function Footer() {
       <div className="ev-footer-bottom">
         © 2026 Eduvelto — {t({ bn: 'বিনামূল্যে শিক্ষা, সবার জন্য।', en: 'Free education for everyone.' })}
         <br />
-        {t({ bn: 'যোগাযোগ', en: 'Contact' })}: ahmmizan23@gmail.com · {t({ bn: 'কক্সবাজার, বাংলাদেশ', en: "Cox's Bazar, Bangladesh" })}
+        {t({ bn: 'যোগাযোগ', en: 'Contact' })}:{' '}
+        <span dangerouslySetInnerHTML={{ __html: '<!--email_off--><a href="mailto:ahmmizan23@gmail.com">ahmmizan23@gmail.com</a><!--/email_off-->' }} />
+        {' '}· {t({ bn: 'কক্সবাজার, বাংলাদেশ', en: "Cox's Bazar, Bangladesh" })}
         {/* CEO Panel (4 Dec 2026, owner order — he could not find /ceo
             from inside the website): clearly labelled gold link on its
             own line, not a faded footnote. Owner + admin — AdminGuard

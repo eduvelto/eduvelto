@@ -96,6 +96,51 @@ describe('legal pages — rendered copy (both languages)', () => {
     }
   });
 
+  it('Contact email stays plain + mailto in static HTML, wrapped in Cloudflare email_off markers (21 Dec 2026)', async () => {
+    for (const lang of ['bn', 'en'] as const) {
+      const html = await renderComponent(lang, '../../pages/ContactPage');
+      // Prerendered (renderToString) output carries the markers verbatim,
+      // so Cloudflare obfuscation leaves the address readable as served.
+      expect(html, `Contact (${lang}) email_off`).toContain(
+        '<!--email_off--><a href="mailto:ahmmizan23@gmail.com">ahmmizan23@gmail.com</a><!--/email_off-->',
+      );
+      expect(html, `Contact (${lang}) obfuscated`).not.toContain('/cdn-cgi/l/email-protection');
+      expect(html, `Contact (${lang}) terms refund link`).toContain(`href="/${lang}/terms#paid-refunds"`);
+    }
+  });
+
+  it('Terms states paid Pro + refund/download-failure remedy honestly, bn + en (21 Dec 2026)', async () => {
+    const bn = await renderComponent('bn', '../../pages/TermsPage');
+    expect(bn).toContain('২. পেইড পণ্য, Pro ও ফেরত (রিফান্ড)');
+    expect(bn).toContain('id="paid-refunds"');
+    expect(bn).toContain('প্রশ্নপত্র জেনারেটরের Pro সুবিধা');
+    expect(bn).toContain('Teacher Monthly ৳১৯৯/মাস');
+    expect(bn).toContain('href="/bn/pricing"');
+    expect(bn).toContain('ডাউনলোড ব্যর্থ হলে');
+    expect(bn).toContain('সঠিক ফাইলটি আবার দেওয়া');
+    expect(bn).toContain('দ্বৈত (ডুপ্লিকেট) পেমেন্ট');
+    expect(bn).toContain('অতিরিক্ত পেমেন্টটি ফেরত দেওয়া হবে');
+    expect(bn).toContain('সফলভাবে ডাউনলোড হয়ে');
+    expect(bn).toContain('মন বদল');
+    expect(bn).toContain('ত্রুটিপূর্ণ/ভুল পণ্যের ক্ষেত্রে');
+    expect(bn).toContain('নিজে থেকে টাকা কাটা হয় না');
+
+    const en = await renderComponent('en', '../../pages/TermsPage');
+    expect(en).toContain('2. Paid products, Pro &amp; refunds');
+    expect(en).toContain('id="paid-refunds"');
+    expect(en).toContain('Question Paper Generator Pro features');
+    expect(en).toContain('Teacher Monthly ৳199/month');
+    expect(en).toContain('href="/en/pricing"');
+    expect(en).toContain('If a download fails');
+    expect(en).toContain('provide the correct file again (a replacement)');
+    expect(en).toContain('Duplicate payment');
+    expect(en).toContain('the extra payment will be refunded');
+    expect(en).toContain('After a successful download');
+    expect(en).toContain('no refund is given for a change of mind');
+    expect(en).toContain('defective or wrong product');
+    expect(en).toContain('nothing is charged automatically');
+  });
+
   it('About names the library without counts (owner no-numbers rule, 1 Dec 2026)', async () => {
     const bn = await renderComponent('bn', '../../pages/AboutPage');
     expect(bn).toContain('ডিজিটাল লাইব্রেরি');

@@ -7,7 +7,9 @@
 // bilingual Bangla + English throughout — 24 Nov 2026 language system).
 // Contact: ahmmizan23@gmail.com. Dated 23 November 2026; payment
 // passages updated 5 December 2026; AI/translation + advertising
-// passages added 20 December 2026 (draft for owner legal review).
+// passages added 20 December 2026; paid Pro + refund/download-failure
+// remedy section added 21 December 2026 (mirrors the store page's
+// support-and-refunds wording, plus duplicate-payment refund).
 //
 // APPROVED by the owner 23 Nov 2026 06:57 ("onomoti dilam"), after a
 // full parent check of the text for mistakes (none found). The visible
@@ -42,11 +44,11 @@ import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 
-function Section({ bn, en, children }: { bn: string; en: string; children: React.ReactNode }) {
+function Section({ bn, en, id, children }: { bn: string; en: string; id?: string; children: React.ReactNode }) {
   const { lang } = useLanguage();
   return (
     <Card style={{ marginBottom: 14 }}>
-      <h2 style={{ fontSize: 18, color: 'var(--heading)', margin: '0 0 10px' }}>{lang === 'bn' ? bn : en}</h2>
+      <h2 id={id} style={{ fontSize: 18, color: 'var(--heading)', margin: '0 0 10px' }}>{lang === 'bn' ? bn : en}</h2>
       <div style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink)' }}>{children}</div>
     </Card>
   );
@@ -58,8 +60,8 @@ export default function TermsPage() {
     <PageShell titleBn="শর্তাবলী" titleEn="Terms & Conditions — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ২০ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
-          en: 'Last updated: 20 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). These terms explain the rules of using Eduvelto, your responsibilities, and what we can and cannot provide.',
+          bn: 'সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳১৫০) ও প্রশ্নপত্র জেনারেটরের Pro সুবিধা আলাদা করে কেনা যায়। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, পেইড পণ্য ও ফেরতের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
+          en: 'Last updated: 21 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store (৳49–৳150) and the Question Paper Generator Pro features can be bought separately. These terms explain the rules of using Eduvelto, the rules for paid products and refunds, your responsibilities, and what we can and cannot provide.',
         })}
       </p>
 
@@ -72,9 +74,11 @@ export default function TermsPage() {
             </p>
             <p style={{ margin: '10px 0 0' }}>
               পাঠ পড়া, পরীক্ষা দেওয়া ও লাইব্রেরি ব্যবহার সম্পূর্ণ বিনামূল্যে — এর জন্য কোনো
-              ফি নেই। ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০);
-              পেমেন্ট বিকাশ/নগদ Send Money-তে হয়, আর প্রমাণ হিসেবে TrxID জমা দিতে হয়।
-              আমরা কার্ডের তথ্য সংগ্রহ করি না।
+              ফি নেই। পেইড জিনিস শুধু এগুলো: ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳১৫০),
+              প্রশ্নপত্র জেনারেটরের Pro সুবিধা ও কাস্টম প্রশ্নপত্র সেবা — বিস্তারিত পরের
+              অংশে। পেমেন্ট বিকাশ/নগদ Send Money-তে হয়, আর প্রমাণ হিসেবে TrxID জমা দিতে
+              হয়। আমরা কার্ডের তথ্য সংগ্রহ করি না, আর কোনো পেমেন্ট স্বয়ংক্রিয়ভাবে
+              নবায়নও হয় না।
             </p>
           </>
         ) : (
@@ -85,15 +89,127 @@ export default function TermsPage() {
             </p>
             <p style={{ margin: '10px 0 0' }}>
               Reading lessons, taking exams and using the library are completely free —
-              there is no fee for them. Digital question-bank PDFs in the store can be
-              bought separately (৳49–৳150); payment is by bKash/Nagad Send Money, with
-              the TrxID submitted as proof. We do not collect card information.
+              there is no fee for them. The only paid things are: digital question-bank
+              PDFs in the store (৳49–৳150), the Question Paper Generator Pro features,
+              and the custom question-paper service — details in the next section.
+              Payment is by bKash/Nagad Send Money, with the TrxID submitted as proof.
+              We do not collect card information, and no payment renews automatically.
             </p>
           </>
         )}
       </Section>
 
-      <Section bn="২. অ্যাকাউন্ট ও লগইন" en="2. Accounts & login">
+      <Section bn="২. পেইড পণ্য, Pro ও ফেরত (রিফান্ড)" en="2. Paid products, Pro & refunds" id="paid-refunds">
+        {lang === 'bn' ? (
+          <>
+            <p style={{ margin: 0 }}>
+              <strong>কী কী পেইড:</strong> (ক) স্টোরের ডিজিটাল প্রশ্নব্যাংক PDF (৳৪৯–৳১৫০);
+              (খ) প্রশ্নপত্র জেনারেটরের Pro সুবিধা — জলছাপ ছাড়া পরিষ্কার PDF, প্রতিষ্ঠানের
+              লোগো ও Answer Key শিট (প্রতি পেপার ৳৪৯, Teacher Monthly ৳১৯৯/মাস, আর
+              শ্রেণি/বিষয়/বান্ডেলভিত্তিক বার্ষিক প্যাকেজ — মূল্য ও মেয়াদ{' '}
+              <Link to="/pricing">মূল্যের পাতায়</Link> দেওয়া আছে); (গ) কাস্টম প্রশ্নপত্র সেবা
+              (৳৪৯/পেপার — আমরা হাতে বানিয়ে PDF পাঠিয়ে দিই)। ফ্রি স্তরে প্রতি মাসে
+              জলছাপসহ সীমিত সংখ্যক পেপার বানানো যায়; Pro কিনলে সেই সীমা ও জলছাপ থাকে না
+              (প্যাকেজ অনুযায়ী)। পেমেন্ট যাচাই (TrxID) শেষে Pro চালু হয় বা ডাউনলোড
+              খুলে যায়; মাসিক/বার্ষিক মেয়াদ চালু হওয়ার দিন থেকে গণনা হয়, আর মেয়াদ শেষে
+              নিজে থেকে টাকা কাটা হয় না — আবার কিনলেই কেবল নবায়ন হয়।
+            </p>
+            <ul style={{ margin: '10px 0 0', paddingLeft: 20 }}>
+              <li>
+                <strong>ডাউনলোড ব্যর্থ হলে:</strong> পেমেন্টের পর PDF ডাউনলোড না হলে,
+                লিংক কাজ না করলে বা ফাইল নষ্ট/অসম্পূর্ণ হলে প্রথমে সঠিক ফাইলটি আবার দেওয়া
+                হবে (প্রতিস্থাপন) — পণ্যের নাম ও TrxIDসহ যোগাযোগ করুন (যোগাযোগ পাতা বা
+                ahmmizan23@gmail.com)। সঠিক, কাজের ফাইল দেওয়া সম্ভব না হলে সেই পণ্যের
+                টাকা ফেরত দেওয়া হবে।
+              </li>
+              <li>
+                <strong>ভুল পণ্য গেলে:</strong> কেনা পণ্যের বদলে ভুল ফাইল/ভুল পণ্য গেলে
+                সঠিকটি দেওয়া হবে; সঠিকটি দেওয়া সম্ভব না হলে টাকা ফেরত দেওয়া হবে।
+              </li>
+              <li>
+                <strong>দ্বৈত (ডুপ্লিকেট) পেমেন্ট:</strong> একই কেনাকাটায় ভুল করে দুবার
+                টাকা পাঠালে, যাচাইয়ের পর অতিরিক্ত পেমেন্টটি ফেরত দেওয়া হবে — দুটি
+                TrxIDই জানান।
+              </li>
+              <li>
+                <strong>Pro চালু না হলে:</strong> পেমেন্ট যাচাইয়ের পরও Pro চালু না হলে
+                জানান — চালু করে দেওয়া হবে; চালু করা সম্ভব না হলে টাকা ফেরত দেওয়া হবে।
+                কাস্টম প্রশ্নপত্র পৌঁছে দেওয়া সম্ভব না হলেও একই নিয়ম।
+              </li>
+              <li>
+                <strong>সফল ডাউনলোডের পর:</strong> ডিজিটাল ফাইল সফলভাবে ডাউনলোড হয়ে
+                গেলে (বা Pro দিয়ে পরিষ্কার পেপার ডাউনলোড করা হলে) মন বদল, প্রয়োজন শেষ
+                বা ভুল করে কেনার কারণে ফেরত দেওয়া হয় না — ব্যতিক্রম শুধু উপরের
+                ত্রুটিপূর্ণ/ভুল পণ্যের ক্ষেত্রে, যেখানে প্রতিস্থাপন সম্ভব হয়নি। যে
+                পণ্যে ফ্রি স্যাম্পল আছে, কেনার আগে সেটি দেখে নিন।
+              </li>
+              <li>
+                ফেরত অনুমোদিত হলে টাকা পাঠানো হবে যাচাই করা পেমেন্টের মাধ্যমেই
+                (বিকাশ/নগদ), পেমেন্টের প্রমাণ (TrxID) মিলিয়ে। ভুয়া TrxID বা অন্যের
+                পেমেন্টের দাবিতে ফেরত দেওয়া হবে না।
+              </li>
+            </ul>
+          </>
+        ) : (
+          <>
+            <p style={{ margin: 0 }}>
+              <strong>What is paid:</strong> (a) digital question-bank PDFs in the store
+              (৳49–৳150); (b) the Question Paper Generator Pro features — a clean PDF
+              without watermark, your institution&apos;s logo and an Answer Key sheet
+              (৳49 per paper, Teacher Monthly ৳199/month, and annual class / subject /
+              bundle packages — prices and durations are on the{' '}
+              <Link to="/pricing">Pricing page</Link>); (c) the custom question-paper
+              service (৳49/paper — we build it by hand and send the PDF). The free tier
+              allows a limited number of watermarked papers per month; Pro removes that
+              limit and the watermark (as per the package). Pro is activated, or the
+              download opens, after the payment (TrxID) is verified; a monthly/annual
+              term runs from the day of activation, and nothing is charged automatically
+              when it ends — it renews only if you buy again.
+            </p>
+            <ul style={{ margin: '10px 0 0', paddingLeft: 20 }}>
+              <li>
+                <strong>If a download fails:</strong> if after payment the PDF will not
+                download, the link does not work, or the file is damaged/incomplete, we
+                will first provide the correct file again (a replacement) — contact us
+                with the product name and TrxID (Contact page or ahmmizan23@gmail.com).
+                If a correct, working file cannot be provided, the price of that product
+                will be refunded.
+              </li>
+              <li>
+                <strong>If you receive the wrong product:</strong> if a wrong file or
+                wrong product is delivered instead of what you bought, the correct one
+                will be provided; if that is not possible, the price will be refunded.
+              </li>
+              <li>
+                <strong>Duplicate payment:</strong> if you accidentally pay twice for the
+                same purchase, the extra payment will be refunded after verification —
+                send us both TrxIDs.
+              </li>
+              <li>
+                <strong>If Pro is not activated:</strong> if Pro is still not active
+                after your payment is verified, tell us — it will be activated; if
+                activation is not possible, the price will be refunded. The same applies
+                if a custom question paper cannot be delivered.
+              </li>
+              <li>
+                <strong>After a successful download:</strong> once a digital file has
+                been downloaded successfully (or a clean paper has been downloaded with
+                Pro), no refund is given for a change of mind, no longer needing it, or
+                buying by mistake — the only exception is a defective or wrong product
+                above, where a replacement was not possible. Where a product has a free
+                sample, please view it before buying.
+              </li>
+              <li>
+                An approved refund is sent through the verified payment channel
+                (bKash/Nagad), matched against the payment proof (TrxID). No refund is
+                given for a fake TrxID or a claim on someone else&apos;s payment.
+              </li>
+            </ul>
+          </>
+        )}
+      </Section>
+
+      <Section bn="৩. অ্যাকাউন্ট ও লগইন" en="3. Accounts & login">
         {lang === 'bn' ? (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>
@@ -145,7 +261,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৩. গ্রহণযোগ্য ব্যবহার" en="3. Acceptable use">
+      <Section bn="৪. গ্রহণযোগ্য ব্যবহার" en="4. Acceptable use">
         {lang === 'bn' ? (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>প্ল্যাটফর্মের ক্ষতি করা, অপব্যবহার করা বা অন্যের ক্ষতি করা যাবে না।</li>
@@ -161,7 +277,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৪. আপনি যা জমা দেন" en="4. What you submit">
+      <Section bn="৫. আপনি যা জমা দেন" en="5. What you submit">
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
@@ -193,7 +309,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৫. তথ্যের নির্ভুলতা — কোনো গ্যারান্টি নেই" en="5. Accuracy — no guarantee of results">
+      <Section bn="৬. তথ্যের নির্ভুলতা — কোনো গ্যারান্টি নেই" en="6. Accuracy — no guarantee of results">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             আমাদের পাঠ ও প্রশ্ন শেখা ও অনুশীলনের জন্য, যত্ন করে যাচাই করা হয় — তবু তাতে ভুল
@@ -214,7 +330,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৬. AI ও অনুবাদ টুল এবং বিজ্ঞাপন" en="6. AI and translation tools, and advertising">
+      <Section bn="৭. AI ও অনুবাদ টুল এবং বিজ্ঞাপন" en="7. AI and translation tools, and advertising">
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
@@ -261,7 +377,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৭. মেধাস্বত্ব" en="7. Intellectual property">
+      <Section bn="৮. মেধাস্বত্ব" en="8. Intellectual property">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             Eduvelto-র পাঠ ও প্রশ্ন শেখার জন্য বিনামূল্যে ব্যবহার করা যায়। এগুলো বিক্রি করা,
@@ -277,7 +393,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৮. গোপনীয়তা" en="8. Privacy">
+      <Section bn="৯. গোপনীয়তা" en="9. Privacy">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             আপনার অ্যাকাউন্টের তথ্য (নাম, ইমেইল, শ্রেণি/বর্ষ) ও শেখার তথ্য (পাঠ, পরীক্ষা,
@@ -299,7 +415,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="৯. শর্তাবলীর পরিবর্তন" en="9. Changes to these terms">
+      <Section bn="১০. শর্তাবলীর পরিবর্তন" en="10. Changes to these terms">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             এই শর্তাবলী বদলালে নতুন সংস্করণ তারিখসহ এখানেই প্রকাশ করা হবে। বড় কোনো পরিবর্তন
@@ -313,7 +429,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="১০. দায় ও বিরোধ" en="10. Liability & disputes">
+      <Section bn="১১. দায় ও বিরোধ" en="11. Liability & disputes">
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
@@ -345,7 +461,7 @@ export default function TermsPage() {
         )}
       </Section>
 
-      <Section bn="১১. যোগাযোগ" en="11. Contact">
+      <Section bn="১২. যোগাযোগ" en="12. Contact">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             শর্তাবলী নিয়ে কোনো প্রশ্ন থাকলে লিখুন: <strong>ahmmizan23@gmail.com</strong>

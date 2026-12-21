@@ -4,6 +4,7 @@
 // the vitest suite + `tsc --noEmit`. Keep the two in sync.
 
 export function isKnownRoute(cleanPath: string): boolean;
+export function normalizeCanonicalPath(pathname: string): string;
 export function onRequest(context: any): Promise<Response>;
 export function notFoundResponse(context: any, url: URL): Promise<Response>;
 export function __resetDictionaryCacheForTests(): void;

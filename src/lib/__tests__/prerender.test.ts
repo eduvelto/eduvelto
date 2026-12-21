@@ -168,15 +168,26 @@ describe('PRERENDER_STATIC_PATHS', () => {
           !isSitemapExcludedThinPath(p),
       ),
     );
-    expect(sitemapPaths.length).toBe(expected.size);
+    // One <loc> per indexable locale (lane E, 21 Dec 2026): the
+    // loc count is the bare-path count expanded by
+    // indexableLangsForPath (bn everywhere, en where indexable,
+    // es on the two Spanish pages).
+    const expectedLocCount = [...expected].reduce(
+      (n, p) => n + indexableLangsForPath(p).length,
+      0,
+    );
+    expect(sitemapPaths.length).toBe(expectedLocCount);
+    expect(new Set(sitemapPaths).size).toBe(sitemapPaths.length);
     for (const excluded of SITEMAP_EXCLUDE_PATHS) {
       expect(sitemapPaths).not.toContain(`/bn${excluded}`);
+      expect(sitemapPaths).not.toContain(`/en${excluded}`);
       expect(sitemapPaths).not.toContain(excluded);
     }
     for (const p of sitemapPaths) {
-      // Sitemap locs are bn canonicals (/bn/about, /bn for home) —
-      // strip the /bn prefix to get the bare path the prerender renders.
-      const bare = p === '/bn' ? '/' : p.replace(/^\/bn/, '');
+      // Sitemap locs are locale canonicals (/bn/about, /en/about,
+      // /bn + /en for home) — strip the locale prefix to get the
+      // bare path the prerender renders.
+      const bare = /^\/(bn|en|es)$/.test(p) ? '/' : p.replace(/^\/(bn|en|es)/, '');
       // Every committed-sitemap URL is a prerendered static path or a
       // book page (login-gated /exam + /progress stay OUT of the
       // sitemap — Day 1 audit fix, 26 Nov 2026).
@@ -464,14 +475,26 @@ describe('dictionary Function-serving data + shell (15 Dec 2026, 20k file limit)
 });
 
 describe('buildSitemapXml / buildRobotsTxt', () => {
-  it('emits canonical bn + en URLs only, with reciprocal hreflang', () => {
+  it('emits one <loc> per indexable locale, each with reciprocal hreflang (lane E, 21 Dec 2026)', () => {
     const xml = buildSitemapXml([
       { loc: 'https://eduvelto.com/bn/jobs/bcs', bn: 'https://eduvelto.com/bn/jobs/bcs', en: 'https://eduvelto.com/en/jobs/bcs' },
       { loc: 'https://eduvelto.com/bn/books/hons-211001', bn: 'https://eduvelto.com/bn/books/hons-211001', en: 'https://eduvelto.com/en/books/hons-211001' },
+      // No en key = en not indexable (en dictionary entry /
+      // Bangla-only page): bn loc only, x-default falls back to bn.
+      { loc: 'https://eduvelto.com/bn/dictionary/be', bn: 'https://eduvelto.com/bn/dictionary/be' },
     ]);
-    expect(xml.match(/<loc>/g)?.length).toBe(2);
+    // bn + en for the first two, bn only for the third.
+    expect(xml.match(/<loc>/g)?.length).toBe(5);
+    expect(xml).toContain('<loc>https://eduvelto.com/en/jobs/bcs</loc>');
+    expect(xml).not.toContain('https://eduvelto.com/en/dictionary/be');
     expect(xml).not.toMatch(/<loc>https:\/\/eduvelto\.com\/(jobs|books)\//);
     expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/en/jobs/bcs"');
+    expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/bn/dictionary/be"');
+    // Every loc lists itself among its own alternates.
+    for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = /<loc>([^<]+)<\/loc>/.exec(block[1])![1];
+      expect(block[1]).toContain(`href="${loc}"`);
+    }
   });
 
   it('emits <lastmod> only for entries with a real verifiedDate (21 Dec 2026)', () => {
@@ -480,7 +503,8 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
       { loc: 'https://eduvelto.com/bn/dictionary/ability', bn: 'https://eduvelto.com/bn/dictionary/ability', en: 'https://eduvelto.com/en/dictionary/ability' },
       { loc: 'https://eduvelto.com/bn/tools/pdf-compressor', bn: 'https://eduvelto.com/bn/tools/pdf-compressor', en: 'https://eduvelto.com/en/tools/pdf-compressor', lastmod: 'not-a-date' },
     ]);
-    expect(xml.match(/<lastmod>/g)?.length).toBe(1);
+    // One per locale version of the news entry (bn + en locs).
+    expect(xml.match(/<lastmod>/g)?.length).toBe(2);
     expect(xml).toContain('<lastmod>2026-12-20</lastmod>');
   });
 
