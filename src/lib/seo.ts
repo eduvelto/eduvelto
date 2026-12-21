@@ -5097,13 +5097,13 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // to null (not a page — it must never look indexable).
     if (path === '/answers') {
       entry = {
-        title: 'প্রশ্নোত্তর — অফিসিয়াল উৎসসহ উত্তর | Eduvelto',
+        title: 'প্রশ্নোত্তর — উৎসসহ উত্তর | Eduvelto',
         description:
-          'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর উত্তর এক জায়গায়। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক। Eduvelto।',
+          'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর উত্তর এক জায়গায়। প্রতিটি উত্তরের সঙ্গে আছে উৎসের লিংক। Eduvelto।',
         crumb: 'প্রশ্নোত্তর',
-        titleEn: 'Question Answers — Answers with Official Sources | Eduvelto',
+        titleEn: 'Question Answers — Answers with Source Links | Eduvelto',
         descriptionEn:
-          'Answers to the questions that are hard to find answers for. Every answer carries its official source link. Eduvelto.',
+          'Answers to the questions that are hard to find answers for. Every answer carries its source link. Eduvelto.',
         crumbEn: 'Question Answers',
       };
       crumbs = lang === 'bn' ? ['প্রশ্নোত্তর'] : ['Question Answers'];
@@ -6624,7 +6624,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'Question',
           name: lang === 'bn' ? 'নোটগুলোর দাম কত এবং কীভাবে পাবো?' : 'How much do the notes cost and how do I get them?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'প্রতিটি নোট ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।' : 'Each note costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বেশিরভাগ নোট ৳১৫০; প্রতিটি পণ্যের দাম তার নিজের পাতায় দেওয়া আছে। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।' : 'Most notes cost ৳150; each product shows its own price on its page. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
         },
         {
           '@type': 'Question',

@@ -1005,7 +1005,7 @@ export default function StorePage() {
           },
           {
             q: { bn: 'নোটগুলোর দাম কত এবং কীভাবে পাবো?', en: 'How much do the notes cost and how do I get them?' },
-            a: { bn: 'প্রতিটি নোট ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'Each note costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+            a: { bn: 'বেশিরভাগ নোট ৳১৫০; প্রতিটি পণ্যের দাম তার নিজের পাতায় দেওয়া আছে। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'Most notes cost ৳150; each product shows its own price on its page. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
           },
           {
             q: { bn: 'আবেদনের শেষ তারিখ কবে?', en: 'What are the application deadlines?' },

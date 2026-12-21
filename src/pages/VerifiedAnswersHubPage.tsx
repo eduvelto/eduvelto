@@ -31,8 +31,8 @@ export default function VerifiedAnswersHubPage() {
       <Breadcrumb items={[{ label: lang === 'bn' ? 'প্রশ্নোত্তর' : 'Question Answers' }]} />
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', fontSize: 15, lineHeight: 1.7 }}>
         {lang === 'bn'
-          ? 'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর উত্তর এক জায়গায়। প্রতিটি উত্তরের সঙ্গে আছে অফিসিয়াল উৎসের লিংক, যাতে নিজে মিলিয়ে দেখতে পারেন।'
-          : 'Answers to the questions that are hard to find answers for, in one place. Every answer carries its official source link so you can check it yourself.'}
+          ? 'যে প্রশ্নগুলোর উত্তর খুঁজে পাওয়া কঠিন — সেগুলোর উত্তর এক জায়গায়। প্রতিটি উত্তরের সঙ্গে আছে উৎসের লিংক, যাতে নিজে মিলিয়ে দেখতে পারেন।'
+          : 'Answers to the questions that are hard to find answers for, in one place. Every answer carries its source link so you can check it yourself.'}
       </p>
       <input
         type="search"

@@ -58,7 +58,7 @@ describe('homepage pillar cards', () => {
       ['useful-tools', '/tools', 'Boost productivity with powerful online tools.'],
       ['library', '/library', 'NCTB books, lessons and exams — for every class.'],
       ['question-maker', '/question-paper-generator', 'Build chapter-wise question papers — in simple steps.'],
-      ['answers', '/answers', 'Answers to hard questions — with official sources.'],
+      ['answers', '/answers', 'Answers to hard questions — with source links.'],
     ];
     for (const [id, to, descEn] of expected) {
       const entry = pillars.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));

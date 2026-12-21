@@ -157,8 +157,8 @@ export function TasbihCounterTool() {
         </div>
         <p style={noteStyle}>
           {t({
-            bn: 'আপনার গণনা শুধু এই ব্রাউজারের localStorage-এ থাকে — Eduvelto-র সার্ভারে কিছু পাঠানো হয় না। অন্য ডিভাইসে এটি দেখা যাবে না; ব্রাউজারের ডেটা মুছলে গণনা মুছে যাবে।',
-            en: 'Your count lives only in this browser’s localStorage — nothing is sent to Eduvelto’s servers. It will not appear on another device, and clearing browser data deletes it.',
+            bn: 'আপনার গণনা শুধু এই ব্রাউজারের localStorage-এ থাকে। অন্য ডিভাইসে এটি দেখা যাবে না; ব্রাউজারের ডেটা মুছলে গণনা মুছে যাবে।',
+            en: 'Your count lives only in this browser’s localStorage. It will not appear on another device, and clearing browser data deletes it.',
           })}
         </p>
       </div>

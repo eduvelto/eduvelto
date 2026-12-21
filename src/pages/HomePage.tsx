@@ -425,10 +425,10 @@ const PILLARS = [
     icon: <CheckIcon />,
     titleBn: 'প্রশ্নোত্তর',
     titleEn: 'Question Answers',
-    descBn: 'কঠিন প্রশ্নের উত্তর — অফিসিয়াল উৎসসহ।',
-    descEn: 'Answers to hard questions — with official sources.',
-    statBn: `অফিসিয়াল উৎস · যাচাইয়ের তারিখসহ`,
-    statEn: `Official sources · with verification dates`,
+    descBn: 'কঠিন প্রশ্নের উত্তর — উৎসের লিংকসহ।',
+    descEn: 'Answers to hard questions — with source links.',
+    statBn: `প্রতিটি উত্তরে উৎসের লিংক`,
+    statEn: `Source link with every answer`,
   },
 ];
 

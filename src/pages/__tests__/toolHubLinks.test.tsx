@@ -14,7 +14,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import ToolsHubPage, { toolMatchesHubQuery } from '../ToolsHubPage';
 import LifeHubPage from '../LifeHubPage';
 import { TOOLS_META } from '../../lib/toolsMeta';
-import { RISKY_TOOL_SLUGS } from '../../lib/riskyTools';
+import { RISKY_TOOL_SLUGS, isRiskyToolSlug } from '../../lib/riskyTools';
 
 vi.mock('../../i18n/LanguageContext', () => ({
   useLanguage: () => ({
@@ -77,12 +77,16 @@ describe('tool-hub links point at the canonical lang-prefixed URL', () => {
     expect(toolMatchesHubQuery(gst, 'bn', 'binary')).toBe(false);
   });
 
-  it("LifeHubPage's All Free Tools section links every tool as /bn/tools/:slug", () => {
+  it("LifeHubPage's All Free Tools section links every non-risky tool as /bn/tools/:slug and no risky tool", () => {
     const html = renderPage('/bn/life', <LifeHubPage />);
     expect(html).toContain('সব ফ্রি টুলস');
     expect(html).not.toContain('href="/tools/');
     for (const tool of TOOLS_META) {
-      expect(html, `missing life link for ${tool.slug}`).toContain(`href="/bn/tools/${tool.slug}"`);
+      if (isRiskyToolSlug(tool.slug)) {
+        expect(html, `risky life link for ${tool.slug}`).not.toContain(`href="/bn/tools/${tool.slug}"`);
+      } else {
+        expect(html, `missing life link for ${tool.slug}`).toContain(`href="/bn/tools/${tool.slug}"`);
+      }
     }
   });
 });

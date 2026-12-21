@@ -3,6 +3,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { ToolIcon } from '../components/ToolIcon';
 import { TOOLS_META, TOOL_CATEGORY_META } from '../lib/toolsMeta';
+import { isRiskyToolSlug } from '../lib/riskyTools';
 import { langUrl } from '../lib/langRouting';
 
 // Eduvelto Life hub (§3C) — /life.
@@ -38,7 +39,7 @@ export default function LifeHubPage() {
       <p style={{ color: 'var(--muted)', fontSize: 14 }}>
         {t({
           bn: 'সব টুল সম্পূর্ণ বিনামূল্যে, লগইন ছাড়াই ব্যবহার করা যায়।',
-          en: 'All tools are completely free and need no login. Your personal entries stay only on your device',
+          en: 'All tools are completely free and need no login.',
         })}
       </p>
       <div
@@ -101,7 +102,7 @@ export default function LifeHubPage() {
           })}
         </p>
         {TOOL_CATEGORY_META.map((category) => {
-          const tools = TOOLS_META.filter((tool) => tool.category === category.key);
+          const tools = TOOLS_META.filter((tool) => tool.category === category.key && !isRiskyToolSlug(tool.slug));
           if (tools.length === 0) return null;
           return (
             <section key={category.key} aria-labelledby={`life-tools-${category.key}`}>

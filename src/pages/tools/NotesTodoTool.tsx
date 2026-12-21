@@ -166,8 +166,8 @@ export function NotesTodoTool() {
       ) : null}
       <p style={noteStyle}>
         {t({
-          bn: 'আপনার তালিকা শুধু এই ব্রাউজারের localStorage-এ থাকে — Eduvelto-র সার্ভারে কিছু পাঠানো হয় না। অন্য ডিভাইস বা ব্রাউজারে এটি দেখা যাবে না; ব্রাউজারের ডেটা মুছলে তালিকাও মুছে যাবে।',
-          en: 'Your list lives only in this browser’s localStorage — nothing is sent to Eduvelto’s servers. It will not appear on another device or browser, and clearing browser data deletes it.',
+          bn: 'আপনার তালিকা শুধু এই ব্রাউজারের localStorage-এ থাকে। অন্য ডিভাইস বা ব্রাউজারে এটি দেখা যাবে না; ব্রাউজারের ডেটা মুছলে তালিকাও মুছে যাবে।',
+          en: 'Your list lives only in this browser’s localStorage. It will not appear on another device or browser, and clearing browser data deletes it.',
         })}
       </p>
     </section>
