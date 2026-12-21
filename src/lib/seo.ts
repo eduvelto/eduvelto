@@ -466,7 +466,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Circulars',
   },
   '/opportunities': {
-    title: 'সুযোগ হাব — যাচাইকৃত চাকরি, স্কলারশিপ | Eduvelto',
+    title: 'সুযোগ হাব — চাকরি, স্কলারশিপ ও সুযোগ | Eduvelto',
     description:
       'যাচাইকৃত সুযোগ — চাকরি, ফ্রিল্যান্সিং, ইন্টার্নশিপ, স্কলারশিপ। প্রতিটি সুযোগ অফিসিয়াল উৎস থেকে যাচাই করা; শেষ তারিখ না জানা থাকলে অনুমান করা হয় না।',
     crumb: 'সুযোগ হাব',
@@ -1068,10 +1068,10 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // /privacy URL 301-redirects to it (see langRouting.ts).
   '/privacy-policy': {
     title: 'গোপনীয়তা নীতি — Eduvelto',
-    description: 'Eduvelto-র গোপনীয়তা নীতি — আপনার তথ্য কীভাবে ব্যবহার হয়, তা জানুন।',
+    description: 'Eduvelto-র গোপনীয়তা নীতি — কোন তথ্য সংগ্রহ হয়, AI সেবায় কী পাঠানো হয়, কুকি ও বিজ্ঞাপন কীভাবে কাজ করে এবং আপনার তথ্য মুছে ফেলার অধিকার সম্পর্কে জানুন।',
     crumb: 'গোপনীয়তা নীতি',
     titleEn: 'Privacy Policy — Eduvelto',
-    descriptionEn: 'Eduvelto\'s privacy policy — learn how your information is used.',
+    descriptionEn: 'Eduvelto privacy policy — what data is collected, what is sent to AI services, how cookies and advertising work, and your right to have your data deleted.',
     crumbEn: 'Privacy Policy',
     // 5 Dec 2026 (locale-noindex build): real Spanish policy page
     // (PrivacyPage renders a full Spanish translation for lang=es).
@@ -1087,11 +1087,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/terms': {
     title: 'শর্তাবলী — Eduvelto',
     description:
-      'Eduvelto-র শর্তাবলী — সম্পূর্ণ বিনামূল্যের শিক্ষা প্ল্যাটফর্ম ব্যবহারের নিয়ম, অ্যাকাউন্ট ও লগইন, আর গোপনীয়তা।',
+      'Eduvelto-র শর্তাবলী — ফ্রি শিক্ষা প্ল্যাটফর্ম ও ডিজিটাল স্টোর ব্যবহারের নিয়ম, অ্যাকাউন্ট ও লগইন, পেমেন্ট এবং গোপনীয়তা সম্পর্কে জানুন।',
     crumb: 'শর্তাবলী',
     titleEn: 'Terms — Eduvelto',
     descriptionEn:
-      'Eduvelto\'s terms — the rules for using the Eduvelto education platform: accounts, login and privacy.',
+      'Eduvelto terms — the rules for using the free education platform and digital store: accounts, login, payments and privacy.',
     crumbEn: 'Terms',
   },
   // Trust pages (24 Nov 2026, brand-SEO wave 1, F-08): the four
@@ -1103,11 +1103,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/editorial-policy': {
     title: 'সম্পাদকীয় নীতি | Eduvelto',
     description:
-      'Eduvelto-র বিষয়বস্তু কীভাবে তৈরি, যাচাই ও সংশোধন করা হয় — তার নীতি।',
+      'Eduvelto-র সম্পাদকীয় নীতি — পাঠ, প্রশ্ন ও খবর কীভাবে তৈরি হয়, কোন উৎস ব্যবহার হয়, AI কোথায় ব্যবহৃত হয় এবং ভুল সংশোধনের প্রক্রিয়া সম্পর্কে জানুন।',
     crumb: 'সম্পাদকীয় নীতি',
     titleEn: 'Editorial Policy | Eduvelto',
     descriptionEn:
-      'Eduvelto’s policy on how content is created, reviewed and corrected.',
+      'Eduvelto editorial policy — how lessons, questions and news are prepared, which sources are used, where AI is used, and how errors are corrected.',
     crumbEn: 'Editorial Policy',
   },
   '/content-accuracy': {
@@ -4602,11 +4602,26 @@ export const NOINDEX_COMPOSITE_NEWS_PATHS = new Set([
   '/news/bangladesh-admission-deadlines-15-december-2026',
 ]);
 
+// Thin / weak-source answers noindexed 21 Dec 2026 (AdSense final
+// audit lane 4 sample: ~100-160 words, weak or missing source for
+// visa/finance claims). Pages stay live for readers; out of sitemap
+// until enriched with authoritative sources. Mirrors
+// scripts/prerender.mjs SITEMAP_EXCLUDE_PATHS + functions/[[path]].js.
+export const NOINDEX_THIN_ANSWER_PATHS = new Set([
+  '/answers/answer-tell-me-about-yourself-interview',
+  '/answers/apply-visa-visit-bangladesh',
+  '/answers/store-eggs-last-longer',
+  '/answers/bank-statement-need-show-uk-student-visa',
+  '/answers/find-job-bangladesh-fresher',
+  '/answers/open-bo-account-bangladesh-online',
+]);
+
 export function isNoindexThinClusterPath(path: string): boolean {
   return (
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(path) ||
     /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(path) ||
-    NOINDEX_COMPOSITE_NEWS_PATHS.has(path)
+    NOINDEX_COMPOSITE_NEWS_PATHS.has(path) ||
+    NOINDEX_THIN_ANSWER_PATHS.has(path)
   );
 }
 

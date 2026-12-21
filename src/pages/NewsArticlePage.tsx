@@ -137,7 +137,7 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
         </p>
         {data.additionalSources && data.additionalSources.length > 0 ? (
           <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.8 }}>
-            <strong>{viewLang === 'bn' ? 'আরও অফিসিয়াল সূত্র: ' : 'More official sources: '}</strong>
+            <strong>{viewLang === 'bn' ? 'আরও সূত্র: ' : 'More sources: '}</strong>
             {data.additionalSources.map((s, i) => (
               <span key={s.url}>
                 {i > 0 ? ' · ' : ''}

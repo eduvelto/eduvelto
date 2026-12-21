@@ -66,7 +66,10 @@ import { stripLangPrefix } from './langRouting';
  * IDs are set in deployment settings (see team/adsense-slot-ids-2026-11-23.md).
  * The IDs-empty gate in ./ads.ts stays as a second gate.
  */
-export const ADS_MASTER_ENABLED = true;
+// 21 Dec 2026 (AdSense final audit, owner rule): NO ad units until the
+// owner explicitly says so — master OFF. Only the verification meta +
+// deferred verification script remain; Auto ads stays OFF in dashboard.
+export const ADS_MASTER_ENABLED = false;
 
 /** Height (px) the content area reserves for the exam small banner. */
 export const BOTTOM_BANNER_SMALL_RESERVE_PX = 56;

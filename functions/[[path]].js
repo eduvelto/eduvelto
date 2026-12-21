@@ -1444,6 +1444,14 @@ export function isNoindexFollowPath(cleanPath) {
     // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.
     bare === '/news/government-circulars-mid-december-2026-roundup' ||
     bare === '/news/bangladesh-admission-deadlines-15-december-2026' ||
+    // Thin/weak-source answers noindexed 21 Dec 2026: mirrors
+    // NOINDEX_THIN_ANSWER_PATHS in src/lib/seo.ts.
+    bare === '/answers/answer-tell-me-about-yourself-interview' ||
+    bare === '/answers/apply-visa-visit-bangladesh' ||
+    bare === '/answers/store-eggs-last-longer' ||
+    bare === '/answers/bank-statement-need-show-uk-student-visa' ||
+    bare === '/answers/find-job-bangladesh-fresher' ||
+    bare === '/answers/open-bo-account-bangladesh-online' ||
     // Converter pairs outside the 74 sitemap subset
     // (20 Dec 2026, accel-v7 lane2): mirrors
     // isNoindexConvertPairPath in src/lib/seo.ts.

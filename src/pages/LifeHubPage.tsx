@@ -96,18 +96,6 @@ export default function LifeHubPage() {
           >
             {t({ bn: 'সব ফ্রি টুলস', en: 'All Free Tools' })}
           </h2>
-          <span
-            style={{
-              background: 'var(--teal-soft)',
-              color: 'var(--teal-text)',
-              fontWeight: 700,
-              fontSize: 13,
-              borderRadius: 999,
-              padding: '2px 10px',
-            }}
-          >
-            {t({ bn: `${toBnDigits(TOOLS_META.length)}টি`, en: `${TOOLS_META.length}` })}
-          </span>
         </div>
         <div aria-hidden="true" style={{ width: 48, height: 4, borderRadius: 2, background: 'linear-gradient(90deg, var(--teal), var(--teal-deep))', margin: '8px 0 6px' }} />
         <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>
@@ -128,18 +116,6 @@ export default function LifeHubPage() {
                 >
                   {t({ bn: category.titleBn, en: category.titleEn })}
                 </h3>
-                <span
-                  style={{
-                    background: 'var(--teal-softer)',
-                    color: 'var(--heading)',
-                    fontWeight: 700,
-                    fontSize: 13,
-                    borderRadius: 999,
-                    padding: '2px 10px',
-                  }}
-                >
-                  {t({ bn: `${toBnDigits(tools.length)}টি`, en: `${tools.length}` })}
-                </span>
               </div>
               <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 12px' }}>
                 {t({ bn: category.blurbBn, en: category.blurbEn })}

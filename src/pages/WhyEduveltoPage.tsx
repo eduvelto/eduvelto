@@ -43,8 +43,8 @@ export default function WhyEduveltoPage() {
       </h2>
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'আমাদের লক্ষ্য — বাংলাদেশের শিক্ষার্থীদের আস্থার শিক্ষা প্ল্যাটফর্ম হওয়া। এই লক্ষ্য পূরণ হবে যাচাই করা প্রশ্ন, বিনামূল্যে সুবিধা আর শিক্ষার্থীদের আস্থায় — কোনো দাবি বা পুরস্কার দিয়ে নয়। আমরা সেই পথে কাজ করছি, ধাপে ধাপে।',
-          en: 'Our goal is to become a platform Bangladeshi students trust. That goal will be earned through verified questions, free access and students’ trust — not through any claim or award. We are working towards it, step by step.',
+          bn: 'আমাদের লক্ষ্য — বাংলাদেশের শিক্ষার্থীদের আস্থার শিক্ষা প্ল্যাটফর্ম হওয়া। এই লক্ষ্য পূরণ হবে যত্নে তৈরি প্রশ্ন, বিনামূল্যে সুবিধা আর শিক্ষার্থীদের আস্থায় — কোনো দাবি বা পুরস্কার দিয়ে নয়। আমরা সেই পথে কাজ করছি, ধাপে ধাপে।',
+          en: 'Our goal is to become a platform Bangladeshi students trust. That goal will be earned through carefully prepared questions, free access and students’ trust — not through any claim or award. We are working towards it, step by step.',
         })}
       </p>
 

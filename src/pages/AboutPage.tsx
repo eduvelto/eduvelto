@@ -86,8 +86,8 @@ export default function AboutPage() {
           books, so they are not listed). */}
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
         {t({
-          bn: 'আজ Eduvelto-তে আছে ডিজিটাল লাইব্রেরি, বিসিএস ইংরেজি প্রশ্ন ও Opportunity Hub-এ যাচাইকৃত সুযোগের তালিকা। শ্রেণি ৯–১০ ও এইচএসসির বই লাইব্রেরিতে আছে। পরীক্ষা MCQ ও লিখিত — দুই ধরনেরই আছে। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
-          en: 'Eduvelto today: a digital library, BCS English questions and verified Opportunity Hub listings. Books for Class 9–10 and HSC are in the library. Exams are MCQ and written. Reading and taking exams needs a login; the library and information pages are open to everyone.',
+          bn: 'আজ Eduvelto-তে আছে ডিজিটাল লাইব্রেরি, বিসিএস ইংরেজি প্রশ্ন ও Opportunity Hub-এ অফিসিয়াল উৎসের লিংকসহ সুযোগের তালিকা। শ্রেণি ৯–১০ ও এইচএসসির বই লাইব্রেরিতে আছে। পরীক্ষা মূলত MCQ-ভিত্তিক। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
+          en: 'Eduvelto today: a digital library, BCS English questions and Opportunity Hub listings with official-source links. Books for Class 9–10 and HSC are in the library. Exams are mainly MCQ-based. Reading and taking exams needs a login; the library and information pages are open to everyone.',
         })}
       </p>
 
@@ -163,11 +163,6 @@ export default function AboutPage() {
           </h3>
           <p style={{ margin: '0 0 12px', color: 'var(--heading)', fontWeight: 600 }}>
             {t({ bn: 'প্রতিষ্ঠাতা ও CEO, Eduvelto', en: 'Founder & CEO, Eduvelto' })}
-          </p>
-          {/* DOB shown per the owner's 21 Nov 07:24 decision (factual date only, no age).
-              Birthplace is NOT shown — not approved for the public profile. */}
-          <p style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 14 }}>
-            {t({ bn: 'জন্ম: ২১ ফেব্রুয়ারি ২০০৫', en: 'Born: 21 February 2005' })}
           </p>
           {lang === 'bn' ? (
             <p style={{ lineHeight: 1.7, margin: 0 }}>

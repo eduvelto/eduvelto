@@ -1193,6 +1193,14 @@ export const SITEMAP_EXCLUDE_PATHS = new Set([
   // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.
   '/news/government-circulars-mid-december-2026-roundup',
   '/news/bangladesh-admission-deadlines-15-december-2026',
+  // Thin/weak-source answers noindexed 21 Dec 2026 (lane 4):
+  // mirrors NOINDEX_THIN_ANSWER_PATHS in src/lib/seo.ts.
+  '/answers/answer-tell-me-about-yourself-interview',
+  '/answers/apply-visa-visit-bangladesh',
+  '/answers/store-eggs-last-longer',
+  '/answers/bank-statement-need-show-uk-student-visa',
+  '/answers/find-job-bangladesh-fresher',
+  '/answers/open-bo-account-bangladesh-online',
 ]);
 /** Risky tools (owner decision 20 Dec 2026, AdSense Step 1
  *  section M) — plain-JS mirror of src/lib/riskyTools.ts (parity

@@ -1116,8 +1116,8 @@ export default function HomePage() {
           </div>
           <p className="ev-rd-sub">
             {t({
-              bn: 'যাচাইকৃত চাকরি, স্কলারশিপ, ইন্টার্নশিপ ও ফ্রিল্যান্সিং সুযোগ — প্রতিটি অফিসিয়াল উৎস থেকে যাচাই করা।',
-              en: 'Verified jobs, scholarships, internships and freelancing opportunities — each verified from its official source.',
+              bn: 'চাকরি, স্কলারশিপ, ইন্টার্নশিপ ও ফ্রিল্যান্সিং সুযোগ — প্রতিটির সঙ্গে অফিসিয়াল উৎসের লিংক ও তারিখ দেওয়া থাকে।',
+              en: 'Jobs, scholarships, internships and freelancing opportunities — each listed with its official-source link and date.',
             })}
           </p>
           <div className="ev-rd-opp-tiles">

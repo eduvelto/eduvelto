@@ -926,7 +926,7 @@ describe('resolveRouteSeo — public routes', () => {
     expect(seo).not.toBeNull();
     expect(seo!.title).toBe('শর্তাবলী — Eduvelto');
     expect(seo!.canonical).toBe(`${SITE_URL}/bn/terms`);
-    expect(seo!.description).toContain('বিনামূল্যের');
+    expect(seo!.description).toContain('ডিজিটাল স্টোর');
     expect(seo!.title).not.toMatch(FORBIDDEN_RANK_CLAIM);
     expect(seo!.description).not.toMatch(FORBIDDEN_RANK_CLAIM);
   });
