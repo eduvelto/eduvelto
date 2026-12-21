@@ -395,6 +395,11 @@ const NEWS_SLUGS = new Set([
   'unesco-273-million-out-of-school-2024',
   'mbbs-first-taskia-nusrat-ishra-2026',
   'police-clearance-certificate-fee-1725-vat-december-2026',
+  'imperial-presidents-phd-scholarships-2027',
+  'oxford-clarendon-scholarships-2027-entry',
+  'sweden-university-admissions-autumn-2027',
+  'leicester-great-scholarship-bangladesh-2027',
+  'mbbs-bds-admission-schedule-rescrutiny-2026-27',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity

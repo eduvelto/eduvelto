@@ -1962,7 +1962,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(45); // +5 opportunities 20 Dec 2026
+    expect(published.length).toBe(48); // +3 opportunities 21 Dec 2026
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(

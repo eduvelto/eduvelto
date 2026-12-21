@@ -14,7 +14,7 @@ import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
   it('has 58 stories with unique slugs and resolves every route', () => {
-    expect(NEWS_ITEMS.length).toBe(99); // 98 + police clearance fee news 21 Dec 2026
+    expect(NEWS_ITEMS.length).toBe(104); // 99 + 5 daily-update news 21 Dec 2026 (Imperial, Oxford Clarendon, Sweden admissions, Leicester GREAT, MBBS/BDS schedule)
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(NEWS_ROUTES).toContain('/news');

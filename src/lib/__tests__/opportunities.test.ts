@@ -307,9 +307,9 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(45);
+    expect(OPPORTUNITY_SEED).toHaveLength(48);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(45);
+    expect(rendered).toHaveLength(48);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'aalto-excellence-scholarship-2027',
       'adb-japan-scholarship',
@@ -342,6 +342,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'oxford-clarendon-2027',
       'paris-cite-smarts-up-2027',
       'queen-elizabeth-commonwealth-2027',
+      'radboud-scholarship-2027',
       'sfu-uses-2027',
       'si-global-professionals-2027',
       'si-pioneering-women-stem-2027',
@@ -354,8 +355,10 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'unfccc-remote-internship-2027',
       'unicef-writer-editor-2026',
       'unisq-shahjahan-khan-scholarship-2027',
+      'university-of-twente-scholarship-2027',
       'unsw-international-term2-2027',
       'upwork',
+      'vu-fellowship-programme-2027',
     ]);
   });
 

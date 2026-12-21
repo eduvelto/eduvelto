@@ -139,6 +139,18 @@ export function SignatureMakerTool() {
     }
   }
 
+
+  // Lane B easy fix (21 Dec 2026): typed/drawn signature users without a
+  // PDF had no download at all — offer the signature itself as PNG.
+  function downloadSignaturePng() {
+    const canvas = canvasRef.current;
+    if (!canvas || !hasDrawn) return;
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'signature.png';
+    a.click();
+  }
+
   async function signPdf() {
     const canvas = canvasRef.current;
     if (!canvas || !hasDrawn || !pdfBytes) return;
@@ -202,6 +214,9 @@ export function SignatureMakerTool() {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
           <button type="button" className="ev-btn ev-btn-outline" style={{ minHeight: 44 }} onClick={clearCanvas}>
             {t({ bn: 'মুছুন', en: 'Clear' })}
+          </button>
+          <button type="button" className="ev-btn ev-btn-primary" style={{ minHeight: 44 }} onClick={downloadSignaturePng} disabled={!hasDrawn}>
+            {t({ bn: 'স্বাক্ষর PNG ডাউনলোড', en: 'Download signature PNG' })}
           </button>
         </div>
         <p style={{ ...labelStyle, marginTop: 16 }}>{t({ bn: 'অথবা টাইপ করে স্বাক্ষর বানান', en: 'Or type to sign' })}</p>

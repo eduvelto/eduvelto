@@ -280,6 +280,18 @@ function setLink(rel: string, hreflang: string, href: string): void {
   el.setAttribute('href', href);
 }
 
+
+/** Cap a meta description at a word boundary (Lane C P-C2, 21 Dec 2026):
+ *  answers descriptions built from the first answer paragraph ran past
+ *  160 chars on 175 pages. Trim to <=155 chars, never mid-word. */
+export function capMetaDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).replace(/[।.,;:]+$/, '')}…`;
+}
+
 export function useSeo(seo: SeoData, lang: SupportedLang = 'bn'): void {
   useEffect(() => {
     document.title = seo.title;
@@ -5045,10 +5057,10 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         if (ans) {
           entry = {
             title: `${ans.questionBn} | Eduvelto`,
-            description: `${ans.answerBn[0]} উৎস: ${ans.sourceNameBn}।`,
+            description: capMetaDescription(`${ans.answerBn[0]} উৎস: ${ans.sourceNameBn}।`),
             crumb: ans.questionBn,
             titleEn: `${ans.questionEn} | Eduvelto`,
-            descriptionEn: `${ans.answerEn[0]} Source: ${ans.sourceNameEn}.`,
+            descriptionEn: capMetaDescription(`${ans.answerEn[0]} Source: ${ans.sourceNameEn}.`),
             crumbEn: ans.questionEn,
           };
           crumbs =

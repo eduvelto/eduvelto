@@ -1,0 +1,242 @@
+[
+  {
+    "w": "error",
+    "ex2": "Please correct the error in this sentence.",
+    "ex2Bn": "অনুগ্রহ করে এই বাক্যের ভুলটি ঠিক করুন।",
+    "usageBn": "error বলতে হিসাব, কথা বা কাজে হওয়া কোনো ভুল বোঝায়।"
+  },
+  {
+    "w": "even",
+    "ex2": "Even the teacher was surprised by her answer.",
+    "ex2Bn": "এমনকি শিক্ষকও তার উত্তরে অবাক হয়েছিলেন।",
+    "usageBn": "even দিয়ে অপ্রত্যাশিত বা বেশি কিছু জোর দিয়ে বোঝানো হয়।"
+  },
+  {
+    "w": "exploitation",
+    "ex2": "Workers protested against exploitation at the factory gate.",
+    "ex2Bn": "শ্রমিকরা কারখানার গেটে শোষণের বিরুদ্ধে প্রতিবাদ করেছিলেন।",
+    "usageBn": "exploitation বলতে নিজের সুবিধার জন্য অন্যায়ভাবে কাউকে ব্যবহার বোঝায়।"
+  },
+  {
+    "w": "extract",
+    "ex2": "The dentist will extract your damaged tooth tomorrow.",
+    "ex2Bn": "দন্তচিকিৎসক আগামীকাল আপনার ক্ষতিগ্রস্ত দাঁতটি তুলে ফেলবেন।",
+    "usageBn": "extract মানে জোর বা যত্ন করে ভেতর থেকে কিছু বের করা।"
+  },
+  {
+    "w": "fact",
+    "ex2": "This fact is known to every science student.",
+    "ex2Bn": "এই সত্যটি প্রতিটি বিজ্ঞান শিক্ষার্থীর জানা।",
+    "usageBn": "fact বলতে প্রমাণ করা যায় এমন সত্য তথ্য বা ঘটনা বোঝায়।"
+  },
+  {
+    "w": "fail",
+    "ex2": "Try again if you fail this time.",
+    "ex2Bn": "এবার ব্যর্থ হলে আবার চেষ্টা করো।",
+    "usageBn": "fail মানে সফল না হওয়া বা পরীক্ষায় অকৃতকার্য হওয়া।"
+  },
+  {
+    "w": "farm",
+    "ex2": "Vegetables grow well on their small farm.",
+    "ex2Bn": "তাদের ছোট খামারে শাকসবজি ভালো জন্মে।",
+    "usageBn": "farm হলো ফসল ও পশুপালনের জন্য ব্যবহৃত জমি ও সংশ্লিষ্ট ভবন।"
+  },
+  {
+    "w": "fashion",
+    "ex2": "Bright colours are in fashion this winter.",
+    "ex2Bn": "এই শীতে উজ্জ্বল রঙ চলতি ফ্যাশন।",
+    "usageBn": "fashion বলতে নির্দিষ্ট সময়ে জনপ্রিয় পোশাকের ধরন বোঝায়।"
+  },
+  {
+    "w": "find",
+    "ex2": "Can you find my notebook on the desk?",
+    "ex2Bn": "তুমি কি ডেস্কে আমার খাতাটি খুঁজে পেতে পারো?",
+    "usageBn": "find মানে খুঁজে বা হঠাৎ করে কোনো হারানো কিছু পাওয়া।"
+  },
+  {
+    "w": "fish",
+    "ex2": "We bought fresh fish from the market.",
+    "ex2Bn": "আমরা বাজার থেকে তাজা মাছ কিনলাম।",
+    "usageBn": "fish হলো পানিতে বসবাসকারী প্রাণী, যা খাবার হিসেবেও খাওয়া হয়।"
+  },
+  {
+    "w": "flood",
+    "ex2": "Heavy rain caused a flood in our village.",
+    "ex2Bn": "ভারী বৃষ্টিতে আমাদের গ্রামে বন্যা হয়েছিল।",
+    "usageBn": "flood মানে সাধারণত শুকনো জমিতে প্রচুর পানি জমে যাওয়া।"
+  },
+  {
+    "w": "flower",
+    "ex2": "She put a red flower in her hair.",
+    "ex2Bn": "সে তার চুলে একটি লাল ফুল গুঁজল।",
+    "usageBn": "flower হলো উদ্ভিদের রঙিন অংশ, যা থেকে বীজ তৈরি হয়।"
+  },
+  {
+    "w": "fly",
+    "ex2": "The plane will fly over the sea tonight.",
+    "ex2Bn": "বিমানটি আজ রাতে সাগরের উপর দিয়ে উড়বে।",
+    "usageBn": "fly মানে ডানা দিয়ে বা বিমানে আকাশে উড়ে চলাচল করা।"
+  },
+  {
+    "w": "for",
+    "ex2": "She bought a notebook for her younger brother.",
+    "ex2Bn": "সে তার ছোট ভাইয়ের জন্য একটি খাতা কিনল।",
+    "usageBn": "for দিয়ে উদ্দেশ্য, কারণ বা কার জন্য তা বোঝানো হয়।"
+  },
+  {
+    "w": "foundation",
+    "ex2": "The foundation built a library for village children.",
+    "ex2Bn": "ফাউন্ডেশনটি গ্রামের শিশুদের জন্য একটি পাঠাগার তৈরি করল।",
+    "usageBn": "foundation হলো নির্দিষ্ট উদ্দেশ্যে অর্থ দেওয়া দাতব্য প্রতিষ্ঠান।"
+  },
+  {
+    "w": "freedom",
+    "ex2": "Every citizen deserves freedom of speech here.",
+    "ex2Bn": "এখানে প্রতিটি নাগরিকের বাকস্বাধীনতা পাওয়া উচিত।",
+    "usageBn": "freedom মানে নিয়ন্ত্রণ ছাড়া নিজের ইচ্ছামতো কাজের অধিকার।"
+  },
+  {
+    "w": "frog",
+    "ex2": "A green frog sat beside the pond.",
+    "ex2Bn": "একটি সবুজ ব্যাঙ পুকুরের পাশে বসেছিল।",
+    "usageBn": "frog হলো পানির কাছাকাছি থাকা ছোট লাফাতে পারা প্রাণী।"
+  },
+  {
+    "w": "fully",
+    "ex2": "I fully understand your problem now, friend.",
+    "ex2Bn": "বন্ধু, আমি এখন তোমার সমস্যাটি সম্পূর্ণরূপে বুঝতে পারছি।",
+    "usageBn": "fully মানে সম্পূর্ণভাবে বা পুরোপুরি কোনো কিছু হওয়া।"
+  },
+  {
+    "w": "function",
+    "ex2": "The main function of roots is absorbing water.",
+    "ex2Bn": "শিকড়ের প্রধান কাজ হলো পানি শোষণ করা।",
+    "usageBn": "function বলতে কোনো জিনিস কী কাজ করে বা কেন ব্যবহৃত হয় তা বোঝায়।"
+  },
+  {
+    "w": "fund",
+    "ex2": "They raised a fund for flood victims.",
+    "ex2Bn": "তারা বন্যাকবলিতদের জন্য একটি তহবিল সংগ্রহ করল।",
+    "usageBn": "fund হলো নির্দিষ্ট উদ্দেশ্যে জমানো বা সংগ্রহ করা অর্থ।"
+  },
+  {
+    "w": "genre",
+    "ex2": "Detective stories belong to a popular literary genre.",
+    "ex2Bn": "গোয়েন্দা গল্প জনপ্রিয় সাহিত্য ধারার অন্তর্গত।",
+    "usageBn": "genre বলতে সাহিত্য বা শিল্পকর্মের একটি নির্দিষ্ট ধারা বোঝায়।"
+  },
+  {
+    "w": "geography",
+    "ex2": "We studied the geography of Bangladesh yesterday.",
+    "ex2Bn": "আমরা গতকাল বাংলাদেশের ভূগোল পড়েছিলাম।",
+    "usageBn": "geography হলো পৃথিবী, ভূমি ও মানুষ সম্পর্কে অধ্যয়ন।"
+  },
+  {
+    "w": "gig",
+    "ex2": "She got a singing gig last Friday night.",
+    "ex2Bn": "গত শুক্রবার রাতে সে গান গাওয়ার একটি কাজ পেল।",
+    "usageBn": "gig বলতে বিশেষ করে সংগীতশিল্পীর অনুষ্ঠান বা কাজ বোঝায়।"
+  },
+  {
+    "w": "guest",
+    "ex2": "Our guest arrived early in the morning.",
+    "ex2Bn": "আমাদের অতিথি সকালে তাড়াতাড়ি এসেছিলেন।",
+    "usageBn": "guest হলেন বাড়িতে বা অনুষ্ঠানে আমন্ত্রিত হয়ে আসা ব্যক্তি।"
+  },
+  {
+    "w": "guideline",
+    "ex2": "This guideline explains how to submit applications.",
+    "ex2Bn": "এই নির্দেশিকায় আবেদন জমা দেওয়ার পদ্ধতি ব্যাখ্যা করা হয়েছে।",
+    "usageBn": "guideline হলো কোনো কাজ কীভাবে করতে হবে তার নির্দেশনা।"
+  },
+  {
+    "w": "gym",
+    "ex2": "Students exercise at the gym after classes.",
+    "ex2Bn": "শিক্ষার্থীরা ক্লাসের পর জিমে ব্যায়াম করে।",
+    "usageBn": "gym হলো ওজন তোলা ও ব্যায়ামের জন্য বিশেষ ক্রীড়া কেন্দ্র।"
+  },
+  {
+    "w": "happiness",
+    "ex2": "Her smile showed pure happiness and relief.",
+    "ex2Bn": "তার হাসিতে খাঁটি সুখ ও স্বস্তি ফুটে উঠেছিল।",
+    "usageBn": "happiness মানে সন্তুষ্টি থেকে গভীর আনন্দ পর্যন্ত সুখের অবস্থা।"
+  },
+  {
+    "w": "headache",
+    "ex2": "Loud noise gave me a bad headache.",
+    "ex2Bn": "জোরে শব্দে আমার প্রচণ্ড মাথাব্যথা হয়েছিল।",
+    "usageBn": "headache বলতে মাথায় অনুভূত ব্যথা বা যন্ত্রণা বোঝায়।"
+  },
+  {
+    "w": "hide",
+    "ex2": "Children hide behind the big mango tree.",
+    "ex2Bn": "শিশুরা বড় আমগাছের পেছনে লুকিয়ে থাকে।",
+    "usageBn": "hide মানে এমন জায়গায় রাখা যেখানে অন্যরা দেখতে পায় না।"
+  },
+  {
+    "w": "hockey",
+    "ex2": "Our school team won the hockey match.",
+    "ex2Bn": "আমাদের স্কুল দল হকি ম্যাচে জিতেছে।",
+    "usageBn": "hockey হলো লাঠি ও ছোট বল দিয়ে মাঠে খেলা একটি খেলা।"
+  },
+  {
+    "w": "importance",
+    "ex2": "Teachers explained the importance of regular reading.",
+    "ex2Bn": "শিক্ষকরা নিয়মিত পড়ার গুরুত্ব ব্যাখ্যা করলেন।",
+    "usageBn": "importance বলতে কোনো কিছুর গুরুত্বপূর্ণ হওয়ার গুণ বোঝায়।"
+  },
+  {
+    "w": "impose",
+    "ex2": "Authorities may impose restrictions during emergencies here.",
+    "ex2Bn": "জরুরি অবস্থায় কর্তৃপক্ষ এখানে বিধিনিষেধ আরোপ করতে পারে।",
+    "usageBn": "impose মানে নিয়ম, কর বা শাস্তি জোর করে চাপিয়ে দেওয়া।"
+  },
+  {
+    "w": "indoor",
+    "ex2": "We played indoor games during heavy rain.",
+    "ex2Bn": "ভারী বৃষ্টির সময় আমরা ঘরের ভেতরের খেলা খেললাম।",
+    "usageBn": "indoor বলতে ভবনের ভেতরে থাকা বা অনুষ্ঠিত হওয়া বোঝায়।"
+  },
+  {
+    "w": "inherent",
+    "ex2": "Curiosity is an inherent quality of children.",
+    "ex2Bn": "কৌতূহল শিশুদের একটি সহজাত গুণ।",
+    "usageBn": "inherent মানে স্বাভাবিকভাবে কোনো কিছুর মৌলিক অংশ হিসেবে থাকা।"
+  },
+  {
+    "w": "internet",
+    "ex2": "Students use the internet for online classes.",
+    "ex2Bn": "শিক্ষার্থীরা অনলাইন ক্লাসের জন্য ইন্টারনেট ব্যবহার করে।",
+    "usageBn": "internet হলো বিশ্বজুড়ে কম্পিউটারগুলোর তথ্য আদান-প্রদানের ব্যবস্থা।"
+  },
+  {
+    "w": "interval",
+    "ex2": "We rested during the interval between lessons.",
+    "ex2Bn": "পাঠের মাঝখানের বিরতিতে আমরা বিশ্রাম নিলাম।",
+    "usageBn": "interval বলতে দুটি ঘটনার মাঝখানের নির্দিষ্ট সময়কাল বোঝায়।"
+  },
+  {
+    "w": "invite",
+    "ex2": "They will invite neighbours to the celebration.",
+    "ex2Bn": "তারা প্রতিবেশীদের অনুষ্ঠানে আমন্ত্রণ জানাবে।",
+    "usageBn": "invite মানে কাউকে কোনো জায়গা বা অনুষ্ঠানে আসতে বলা।"
+  },
+  {
+    "w": "iron",
+    "ex2": "Workers shaped hot iron with heavy hammers.",
+    "ex2Bn": "শ্রমিকরা ভারী হাতুড়ি দিয়ে গরম লোহাকে আকৃতি দিলেন।",
+    "usageBn": "iron হলো যন্ত্রপাতি তৈরিতে ব্যবহৃত শক্ত ধূসর ধাতু।"
+  },
+  {
+    "w": "jump",
+    "ex2": "The children jump over the small rope.",
+    "ex2Bn": "শিশুরা ছোট দড়িটির উপর দিয়ে লাফ দেয়।",
+    "usageBn": "jump মানে পা দিয়ে নিজেকে বাতাসে উপরে ঠেলে লাফ দেওয়া।"
+  },
+  {
+    "w": "key",
+    "ex2": "Please keep the key in your pocket.",
+    "ex2Bn": "অনুগ্রহ করে চাবিটি তোমার পকেটে রাখো।",
+    "usageBn": "key হলো তালা খোলার জন্য ব্যবহৃত ছোট ধাতব সরঞ্জাম বা চাবি।"
+  }
+]

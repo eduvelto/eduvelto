@@ -29,6 +29,24 @@ import BATCH_14 from '../dictionary/enrichment-batch-14.json';
 import BATCH_15 from '../dictionary/enrichment-batch-15.json';
 import BATCH_16 from '../dictionary/enrichment-batch-16.json';
 import BATCH_17 from '../dictionary/enrichment-batch-17.json';
+import BATCH_18 from '../dictionary/enrichment-batch-18.json';
+import BATCH_19 from '../dictionary/enrichment-batch-19.json';
+import BATCH_20 from '../dictionary/enrichment-batch-20.json';
+import BATCH_21 from '../dictionary/enrichment-batch-21.json';
+import BATCH_22 from '../dictionary/enrichment-batch-22.json';
+import BATCH_23 from '../dictionary/enrichment-batch-23.json';
+import BATCH_24 from '../dictionary/enrichment-batch-24.json';
+import BATCH_25 from '../dictionary/enrichment-batch-25.json';
+import BATCH_26 from '../dictionary/enrichment-batch-26.json';
+import BATCH_27 from '../dictionary/enrichment-batch-27.json';
+import BATCH_28 from '../dictionary/enrichment-batch-28.json';
+import BATCH_29 from '../dictionary/enrichment-batch-29.json';
+import BATCH_30 from '../dictionary/enrichment-batch-30.json';
+import BATCH_31 from '../dictionary/enrichment-batch-31.json';
+import BATCH_32 from '../dictionary/enrichment-batch-32.json';
+import BATCH_33 from '../dictionary/enrichment-batch-33.json';
+import BATCH_34 from '../dictionary/enrichment-batch-34.json';
+import BATCH_35 from '../dictionary/enrichment-batch-35.json';
 import { buildDictionaryEnrichment, buildDictionaryWordsData } from '../../../scripts/prerender.mjs';
 import { buildDictionaryWordPage } from '../../../functions/[[path]].js';
 
@@ -36,16 +54,19 @@ const ALL_BATCHES = [
   BATCH_01, BATCH_02, BATCH_03, BATCH_04, BATCH_05, BATCH_06, BATCH_07,
   BATCH_08, BATCH_09, BATCH_10, BATCH_11, BATCH_12, BATCH_13,
   BATCH_14, BATCH_15, BATCH_16, BATCH_17,
+  BATCH_18, BATCH_19, BATCH_20, BATCH_21, BATCH_22, BATCH_23,
+  BATCH_24, BATCH_25, BATCH_26, BATCH_27, BATCH_28, BATCH_29,
+  BATCH_30, BATCH_31, BATCH_32, BATCH_33, BATCH_34, BATCH_35,
 ];
 const ALL_WORDS = ALL_BATCHES.flatMap((b) =>
   b.map((r) => r.w.toLowerCase()),
 );
 
-describe('dictionary enrichment batches 01-17', () => {
-  it('covers exactly 510 words, all inside the indexable core', () => {
-    for (const batch of ALL_BATCHES) expect(batch).toHaveLength(30);
-    expect(ENRICHED_WORD_COUNT).toBe(510);
-    expect(new Set(ALL_WORDS).size).toBe(510);
+describe('dictionary enrichment batches 01-35', () => {
+  it('covers exactly 1110 words, all inside the indexable core', () => {
+    ALL_BATCHES.forEach((batch, i) => expect(batch).toHaveLength(i < 29 ? 30 : 40));
+    expect(ENRICHED_WORD_COUNT).toBe(1110);
+    expect(new Set(ALL_WORDS).size).toBe(1110);
     for (const w of ALL_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
       expect(INDEXABLE_DICTIONARY_WORDS.has(w), w).toBe(true);

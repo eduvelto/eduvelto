@@ -46,9 +46,7 @@ export default function VerifiedAnswerPage({ slug }: { slug: string }) {
           { label: lang === 'bn' ? data.categoryBn : data.categoryEn },
         ]}
       />
-      <h1 style={{ fontSize: 24, color: 'var(--heading)', margin: '0 0 16px', lineHeight: 1.5 }}>
-        {lang === 'bn' ? data.questionBn : data.questionEn}
-      </h1>
+      {/* PageShell already renders the question as the page H1 — a second identical H1 here duplicated it on every answers page (Lane C P-C1, 21 Dec 2026). */}
       {body.map((p, i) => (
         <p
           key={i}
