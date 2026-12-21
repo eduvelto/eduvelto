@@ -41,7 +41,7 @@ const BANKS: [StoreProductId, string, string | null, string | null, string][] = 
 
 describe('the 14 question banks (p12–p25)', () => {
   it('are listed in the approved order, ৳150 each, market ৳500', () => {
-    expect(STORE_PRODUCTS).toHaveLength(44);
+    expect(STORE_PRODUCTS).toHaveLength(48);
     const ids = STORE_PRODUCTS.map((p) => p.id);
     expect(ids.slice(7, 21)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
@@ -94,7 +94,7 @@ describe('the 14 question banks (p12–p25)', () => {
     const m = src.match(/STORE_DISPLAY_ORDER[^=]*=\s*\[([^\]]+)\]/);
     expect(m).not.toBeNull();
     const order = (m?.[1] ?? '').replace(/['\s]/g, '').split(',').filter(Boolean);
-    expect(order).toEqual(['p48', 'p46', 'p47', 'p34', 'p41', 'p42', 'p43', 'p44', 'p45', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8',
+    expect(order).toEqual(['p49', 'p50', 'p51', 'p52', 'p48', 'p46', 'p47', 'p34', 'p41', 'p42', 'p43', 'p44', 'p45', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8',
       'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20',
       'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30']);
   });

@@ -58,6 +58,10 @@ export const STORE_LANDING: Record<StoreProductId, StoreLandingMeta> = {
   p46: { slug: 'medical-last-minute-note', titleBn: 'মেডিকেল শেষ মুহূর্তের নোট MBBS/BDS', titleEn: 'Medical Last-Minute Note MBBS/BDS' },
   p47: { slug: 'bbs-recruitment-note', titleBn: 'পরিসংখ্যান ব্যুরো (BBS) নিয়োগ নোট', titleEn: 'BBS Recruitment Note' },
   p48: { slug: 'bwdb-work-assistant-note', titleBn: 'BWDB ওয়ার্ক অ্যাসিস্ট্যান্ট নোট', titleEn: 'BWDB Work Assistant Note' },
+  p49: { slug: 'dhaka-university-admission-question-bank-arts-law-social-sciences', titleBn: 'ঢাবি খ ইউনিট প্রশ্নব্যাংক', titleEn: 'DU Arts Unit Bank' },
+  p50: { slug: 'dhaka-university-admission-question-bank-business-studies', titleBn: 'ঢাবি গ ইউনিট প্রশ্নব্যাংক', titleEn: 'DU Business Unit Bank' },
+  p51: { slug: 'dhaka-university-admission-question-bank-fine-arts', titleBn: 'ঢাবি চারুকলা প্রশ্নব্যাংক', titleEn: 'DU Fine Arts Bank' },
+  p52: { slug: 'dhaka-university-admission-question-bank-iba', titleBn: 'ঢাবি IBA প্রশ্নব্যাংক', titleEn: 'DU IBA Bank' },
 };
 
 /** Bare landing path by product id (no language prefix). */
