@@ -197,15 +197,25 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     answerBn: [
       'মোট ১০০ নম্বর — MCQ ৬০ নম্বর + লিখিত ৪০ নম্বর। সময় ৯০ মিনিট (MCQ ৪৫ মিনিট + লিখিত ৪৫ মিনিট)। ভুল MCQ উত্তরে ০.২৫ নম্বর কাটা যায়।',
       'চূড়ান্ত মূল্যায়ন ১২০ নম্বরের — ভর্তি পরীক্ষা ১০০ + GPA ২০।',
+      'প্রস্তুতির কৌশল সাজানোর সময় MCQ ও লিখিত—দুই অংশকেই আলাদা গুরুত্ব দিন। MCQ অংশে দ্রুত সিদ্ধান্ত নেওয়ার অভ্যাস সবচেয়ে কাজে লাগে, কারণ ভুল উত্তরে নম্বর কাটা যায়। তাই মডেল টেস্টে নিজেকে একটি নিয়মে বাঁধুন: যে প্রশ্নে পুরোপুরি নিশ্চিত নন, সেটি প্রথম ধাপে ছেড়ে এগিয়ে যান, শেষে সময় থাকলে ফিরে আসুন। দুটি বিকল্পের মধ্যে দ্বিধা থাকলে যুক্তি দিয়ে একটি বাদ দিতে পারলে উত্তর দেওয়া লাভজনক হতে পারে, কিন্তু সম্পূর্ণ আন্দাজে দাগানো সাধারণত ক্ষতি করে। প্রতিটি মডেল টেস্টের পর ভুলগুলো খাতায় লিখে রাখুন—কোন অধ্যায় থেকে, কেন ভুল হলো, সঠিক যুক্তি কী—এই তালিকাই শেষ মাসের সবচেয়ে মূল্যবান রিভিশন উপকরণ।',
+      'লিখিত অংশের জন্য শুধু উত্তর জানলেই হয় না, অল্প জায়গায় পরিষ্কারভাবে উপস্থাপন করাও শিখতে হয়। গণিত ও পদার্থবিজ্ঞানের ক্ষেত্রে ধাপগুলো সংক্ষেপে কিন্তু ধারাবাহিকভাবে লিখুন, যাতে মাঝপথে হিসাব ভুল হলেও পদ্ধতির জন্য নম্বর পাওয়ার সুযোগ থাকে। রসায়ন ও জীববিজ্ঞানে সংজ্ঞা, সমীকরণ বা চিত্র যেখানে দরকার সেখানে নির্ভুলভাবে দিন, অপ্রয়োজনীয় লম্বা ব্যাখ্যা এড়িয়ে চলুন। সপ্তাহে অন্তত দুই দিন ঘড়ি ধরে লিখিত অনুশীলন করুন এবং নিজের খাতা নিজেই যাচাই করে দেখুন—হাতের লেখা পড়া যায় কি না, একক ও চিহ্ন ঠিক আছে কি না, শেষ লাইনে উত্তর আলাদা করে বোঝা যায় কি না।',
+      'সাধারণ প্রশ্ন: GPA কম থাকলে কি সুযোগ শেষ? না—GPA মোট মূল্যায়নের একটি অংশ মাত্র, ভর্তি পরীক্ষার নম্বরই বড় অংশ, তাই পরীক্ষায় ভালো করে অনেকটা পুষিয়ে নেওয়া যায়। আরেকটি প্রশ্ন: কোন বই পড়ব? মূল ভিত্তি HSC-র পাঠ্যবই, তার ওপর বিগত বছরের প্রশ্ন অনুশীলন। সতর্কতা: যোগ্যতা, আসন, বিষয়ভিত্তিক শর্ত ও আবেদনের নিয়ম প্রতি বছর বদলাতে পারে, তাই আবেদনের আগে চলতি বছরের অফিসিয়াল সার্কুলার মনোযোগ দিয়ে পড়ুন এবং অন্যের মুখে শোনা তথ্যের ওপর নির্ভর করবেন না। পরীক্ষার আগের দিন প্রবেশপত্র ও প্রয়োজনীয় কাগজ গুছিয়ে রাখুন, কেন্দ্রের অবস্থান আগে থেকে চিনে নিন।',
     ],
     answerEn: [
       '100 marks in total — MCQ 60 marks + written 40 marks. Time 90 minutes (MCQ 45 minutes + written 45 minutes). Each wrong MCQ answer deducts 0.25 marks.',
       'Final evaluation is out of 120 marks — admission test 100 + GPA 20.',
+      'When planning your preparation, treat the MCQ and written parts as two different skills. In the MCQ part, fast decision-making matters most because wrong answers carry a penalty. In mock tests, train yourself with one rule: skip any question you are not sure about on the first pass and return to it only if time remains. If you can eliminate options with reasoning until two remain, answering can be worthwhile, but pure guessing usually costs marks. After every mock test, write your mistakes in a notebook — which chapter they came from, why you went wrong, and what the correct reasoning is. That list becomes your most valuable revision material in the final month.',
+      'For the written part, knowing the answer is not enough; you must present it clearly in limited space. In mathematics and physics, write the steps briefly but in sequence, so that even if a calculation slips midway, the method can still earn marks. In chemistry and biology, give definitions, equations, or diagrams accurately where needed and avoid long unnecessary explanations. Practise timed writing at least twice a week and check your own script afterwards: is the handwriting readable, are units and symbols correct, and is the final answer easy to spot on the last line?',
+      'A common question is whether a weaker GPA ends your chances. It does not — GPA is only one part of the total evaluation, and the admission test carries the larger share, so a strong test performance can make up a lot. Another question is which books to read: the HSC textbooks are the foundation, with previous years\' questions practised on top. One caution: eligibility, seats, subject conditions, and application rules can change each year, so read the current official circular carefully before applying and do not rely on hearsay. The day before the exam, organise your admit card and documents and make sure you know where your centre is.',
     ],
     uncertaintyBn:
       'এটি ২০২৫–২৬ শিক্ষাবর্ষের ধরন। ২০২৬–২৭ শিক্ষাবর্ষের সার্কুলার ইতিমধ্যে প্রকাশিত হয়েছে (বিজ্ঞান ইউনিট পরীক্ষা ১২ ডিসেম্বর ২০২৬) — ধরন একই আছে, তবে আবেদন ফি বেড়ে ১,২০০ টাকা হয়েছে।',
     uncertaintyEn:
       'This is the 2025–26 session pattern. The 2026–27 circular is already published (Science unit exam 12 December 2026) — the pattern is unchanged, but the application fee has risen to ৳1,200.',
+    details: [
+      { labelBn: 'MCQ কৌশল', valueBn: 'অনিশ্চিত প্রশ্ন ছেড়ে এগোন, শেষে ফিরুন', labelEn: 'MCQ strategy', valueEn: 'Skip unsure questions, return later' },
+      { labelBn: 'লিখিত কৌশল', valueBn: 'ধাপে ধাপে সংক্ষিপ্ত ও পরিষ্কার উত্তর', labelEn: 'Written strategy', valueEn: 'Short, clear, step-by-step answers' },
+    ],
     sourceNameBn: 'ঢাকা বিশ্ববিদ্যালয়, কেন্দ্রীয় ভর্তি অফিস',
     sourceNameEn: 'University of Dhaka, Central Admission Office',
     sourceUrl: 'https://admission.eis.du.ac.bd',
@@ -254,10 +264,16 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     answerBn: [
       'BSc in Nursing: ১০০টি MCQ, ৭৫ মিনিট; পাস নম্বর ৪০। আবেদন ফি: BSc ৭০০ টাকা, ডিপ্লোমা কোর্স ৫০০ টাকা।',
       'মেধা মোট ১৫০ নম্বরের — SSC GPA × ৫ + HSC GPA × ৫ + MCQ ১০০।',
+      'প্রস্তুতির সময় ভাগ করার ক্ষেত্রে বিজ্ঞান অংশটিকে সবচেয়ে বেশি ওজন দিন, কারণ মোট প্রশ্নের বড় অংশ সেখান থেকেই আসে। জীববিজ্ঞানে মানবদেহ, কোষ, রোগ ও পুষ্টি-সংক্রান্ত অধ্যায়গুলো ভালোভাবে পড়ুন; রসায়ন ও পদার্থবিজ্ঞানে মৌলিক ধারণা ও সহজ হিসাবের প্রশ্নে নির্ভুল হওয়ার দিকে মন দিন। ইংরেজির জন্য প্রতিদিন নির্দিষ্ট সময়ে শব্দভান্ডার, ব্যাকরণের নিয়ম ও ছোট অনুচ্ছেদ পড়ার অভ্যাস করুন। বাংলা অংশে ব্যাকরণ ও সাহিত্যের পরিচিত বিষয়গুলো ঝালিয়ে নিন, আর সাধারণ জ্ঞানের জন্য বাংলাদেশের স্বাস্থ্য খাত, মুক্তিযুদ্ধ ও সাম্প্রতিক ঘটনাবলি নিয়মিত পড়ুন। কোনো একটি বিষয়ে দুর্বল হলে সেটিকে বাদ না দিয়ে প্রতিদিন অল্প অল্প করে এগোন।',
+      'পরীক্ষার হলে সময় ব্যবস্থাপনাই অনেকের ফল বদলে দেয়। প্রথম ধাপে সহজ প্রশ্নগুলো শেষ করুন, কঠিন প্রশ্নে আটকে থেকে সহজ প্রশ্নের সময় নষ্ট করবেন না। প্রতিটি প্রশ্নের সব বিকল্প পড়ে তারপর উত্তর বাছুন, কারণ অনেক সময় কাছাকাছি দুটি বিকল্পের মধ্যে সূক্ষ্ম পার্থক্য থাকে। সপ্তাহে অন্তত একটি পূর্ণ মডেল টেস্ট ঘড়ি ধরে দিন এবং শেষে ভুলের কারণ বিশ্লেষণ করুন—জ্ঞানের ঘাটতি, তাড়াহুড়া, নাকি প্রশ্ন ভুল পড়া। এই বিশ্লেষণ ছাড়া শুধু বেশি বেশি মডেল টেস্ট দিলে একই ভুল বারবার হবে।',
+      'সাধারণ প্রশ্ন: BSc আর ডিপ্লোমা কোর্সের মধ্যে কোনটি বেছে নেব? যোগ্যতা, কোর্সের মেয়াদ, আসন ও ভবিষ্যৎ সুযোগ বিবেচনা করে সিদ্ধান্ত নিন এবং দুই ক্ষেত্রেই চলতি সার্কুলারের শর্ত মিলিয়ে দেখুন। আরেকটি প্রশ্ন: GPA কতটা গুরুত্বপূর্ণ? মেধা তালিকায় GPA-র অংশ থাকলেও পরীক্ষার নম্বরই সবচেয়ে বড় অংশ, তাই দুটোকেই গুরুত্ব দিন। সতর্কতা: আবেদনের যোগ্যতা, ফি, তারিখ ও নিয়ম প্রতি বছর বদলাতে পারে—আবেদনের আগে চলতি বছরের অফিসিয়াল সার্কুলার পড়ুন, ভুয়া ওয়েবসাইট বা দালালের মাধ্যমে টাকা পাঠাবেন না, এবং আবেদনের তথ্য নিজে যাচাই করে জমা দিন।',
     ],
     answerEn: [
       'BSc in Nursing: 100 MCQs, 75 minutes; pass mark 40. Application fee: BSc ৳700, Diploma courses ৳500.',
       'Merit is out of 150 marks — SSC GPA × 5 + HSC GPA × 5 + MCQ 100.',
+      'When dividing your study time, give the science section the most weight, because it carries the largest share of the questions. In biology, study the human body, cells, disease, and nutrition chapters thoroughly; in chemistry and physics, focus on basic concepts and accuracy in simple calculations. For English, build a daily habit of vocabulary, grammar rules, and short passage reading. Revise familiar Bangla grammar and literature topics, and for general knowledge read regularly about Bangladesh\'s health sector, the Liberation War, and recent events. If you are weak in one subject, do not drop it — move forward a little every day instead.',
+      'In the exam hall, time management changes many candidates\' results. Finish the easy questions first and do not waste their time stuck on a hard one. Read every option before choosing, because two close options often differ only in a subtle detail. Take at least one full mock test a week under timed conditions, then analyse why each mistake happened — a knowledge gap, rushing, or misreading the question. Without that analysis, simply taking more mock tests repeats the same errors again and again.',
+      'A common question is whether to choose the BSc or a diploma course. Decide by considering eligibility, course length, seats, and future opportunities, and check the conditions in the current circular for both. Another question is how much GPA matters: it is part of the merit score, but the test mark is the largest part, so take both seriously. One caution: eligibility, fees, dates, and rules can change every year — read the current official circular before applying, never send money through fake websites or middlemen, and verify your application details yourself before submitting.',
     ],
     details: [
       { labelBn: 'বাংলা', valueBn: '১৫', labelEn: 'Bangla', valueEn: '15' },
@@ -265,6 +281,8 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       { labelBn: 'গণিত', valueBn: '১০', labelEn: 'Mathematics', valueEn: '10' },
       { labelBn: 'বিজ্ঞান (জীববিজ্ঞান, পদার্থবিজ্ঞান ও রসায়ন)', valueBn: '৪০', labelEn: 'Science (Biology, Physics and Chemistry)', valueEn: '40' },
       { labelBn: 'সাধারণ জ্ঞান', valueBn: '১৫', labelEn: 'General Knowledge', valueEn: '15' },
+      { labelBn: 'সবচেয়ে বেশি ওজন', valueBn: 'বিজ্ঞান অংশে বেশি সময় দিন', labelEn: 'Heaviest section', valueEn: 'Give science the most study time' },
+      { labelBn: 'আবেদনের আগে', valueBn: 'চলতি সার্কুলার পড়ে শর্ত মিলিয়ে নিন', labelEn: 'Before applying', valueEn: 'Read the current circular and check conditions' },
     ],
     uncertaintyBn:
       'এটি ২০২৫–২৬ শিক্ষাবর্ষের সার্কুলার অনুযায়ী (পরীক্ষা ২৭ ফেব্রুয়ারি ২০২৬, সকাল ১০:০০–১১:১৫)। ২০২৬–২৭ শিক্ষাবর্ষের সার্কুলার এখনো প্রকাশিত হয়নি।',
@@ -315,14 +333,22 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     answerBn: [
       'GPA = (৯টি আবশ্যিক বিষয়ের গ্রেড পয়েন্টের যোগফল + ৪র্থ বিষয়ের বোনাস) ÷ ৯; সর্বোচ্চ ৫.০০।',
       '৪র্থ বিষয় না থাকলে শুধু ৯টি আবশ্যিক বিষয়ের পয়েন্ট যোগ করে ৯ দিয়ে ভাগ করলেই হয়।',
+      'নিজে হিসাব মেলাতে চাইলে প্রথমে মার্কশিট থেকে প্রতিটি আবশ্যিক বিষয়ের গ্রেড পয়েন্ট আলাদা করে লিখুন। যেসব বিষয়ে দুটি পত্র আছে, সেখানে দুই পত্র মিলিয়ে যে সম্মিলিত গ্রেড পয়েন্ট এসেছে সেটিই ধরতে হবে, আলাদা আলাদা নয়। তারপর সব আবশ্যিক বিষয়ের পয়েন্ট যোগ করুন। এরপর চতুর্থ বিষয়ের গ্রেড পয়েন্ট থেকে দুই বিয়োগ করে বোনাস বের করুন—যদি ফল ঋণাত্মক হয়, বোনাস শূন্য ধরা হবে, অর্থাৎ চতুর্থ বিষয়ে খারাপ ফল আপনার GPA কমাবে না। সবশেষে যোগফলকে ভাজক দিয়ে ভাগ করুন এবং ফল পাঁচের বেশি হলে সর্বোচ্চ সীমা অনুযায়ী তা পাঁচই দেখানো হবে।',
+      'একটি উদাহরণ দেখুন। ধরুন একজন শিক্ষার্থীর আবশ্যিক বিষয়গুলোর পয়েন্টের যোগফল দাঁড়াল ৪২.৫০ এবং চতুর্থ বিষয়ে সে পেয়েছে ৪.০০ গ্রেড পয়েন্ট। তাহলে বোনাস হবে ৪.০০ বিয়োগ ২.০০ সমান ২.০০। মোট হবে ৪৪.৫০, ভাগ করলে GPA দাঁড়ায় প্রায় ৪.৯৪। লক্ষ্য করুন, চতুর্থ বিষয়ে ভালো ফল এখানে GPA অনেকটা টেনে তুলেছে, কিন্তু বোনাস ছাড়া হিসাব করলে ফল হতো কম। আবার চতুর্থ বিষয়ে যদি সে মাত্র ২.০০ বা তার কম পেত, বোনাস হতো শূন্য এবং GPA শুধু আবশ্যিক বিষয়ের ওপরই নির্ভর করত।',
+      'সাধারণ প্রশ্ন: একটি আবশ্যিক বিষয়ে ফেল করলে কী হবে? আবশ্যিক বিষয়ে অকৃতকার্য হলে সামগ্রিক ফলই অকৃতকার্য ধরা হয়, অন্য বিষয়ের ভালো পয়েন্ট দিয়ে তা পুষিয়ে নেওয়া যায় না। কিন্তু চতুর্থ বিষয়ে ফেল করলে সামগ্রিক ফল আটকে যায় না, শুধু বোনাস পাওয়া যায় না। আরেকটি প্রশ্ন: GPA আর মোট নম্বর কি একই জিনিস? না, একই GPA পাওয়া দুজন শিক্ষার্থীর মোট নম্বরে পার্থক্য থাকতে পারে। সতর্কতা: নিজের হিসাবের সঙ্গে অফিসিয়াল ফলে অমিল দেখলে আগে মার্কশিটের প্রতিটি পয়েন্ট আবার মিলিয়ে দেখুন, তারপর প্রয়োজনে বোর্ডের নিয়ম অনুযায়ী পুনঃনিরীক্ষণের আবেদন করুন—সেই আবেদনের সময়সীমা চলতি বিজ্ঞপ্তিতে দেখে নিন।',
     ],
     answerEn: [
       'GPA = (sum of grade points of the 9 compulsory subjects + 4th-subject bonus) ÷ 9; maximum 5.00.',
       'With no 4th subject, simply add the 9 compulsory subjects’ points and divide by 9.',
+      'To check the calculation yourself, first write down the grade point of each compulsory subject from your marksheet. For subjects with two papers, use the combined grade point of both papers, not each paper separately. Then add up all the compulsory subjects\' points. Next, work out the bonus by subtracting two from the fourth subject\'s grade point — if the result is negative, the bonus counts as zero, meaning a weak fourth-subject result never lowers your GPA. Finally, divide the total by the divisor; if the result exceeds five, it is capped and shown as five.',
+      'Consider an example. Suppose a student\'s compulsory subjects add up to 42.50 points and the fourth subject earned a grade point of 4.00. The bonus is then 4.00 minus 2.00, which equals 2.00. The total becomes 44.50, and dividing gives a GPA of about 4.94. Notice how a good fourth-subject result pulled the GPA up considerably; without the bonus the result would have been lower. If the fourth subject had earned only 2.00 or less, the bonus would be zero and the GPA would depend on the compulsory subjects alone.',
+      'A common question is what happens if you fail one compulsory subject. Failing a compulsory subject means failing overall — strong points elsewhere cannot compensate for it. Failing the fourth subject, however, does not block your result; you simply receive no bonus. Another question is whether GPA and total marks are the same thing. They are not: two students with the same GPA can have different total marks. One caution: if your own calculation disagrees with the official result, recheck every point on the marksheet first, then apply for re-scrutiny under board rules if needed, checking the deadline in the current notice.',
     ],
     details: [
       { labelBn: '৪র্থ বিষয়ের বোনাস', valueBn: 'সর্বোচ্চ (০, ৪র্থ বিষয়ের গ্রেড পয়েন্ট − ২.০০)', labelEn: '4th-subject bonus', valueEn: 'max(0, 4th-subject grade point − 2.00)' },
       { labelBn: 'উদাহরণ', valueBn: '(৩৯.৫০ + ৩.০০) ÷ ৯ = ৪.৭২', labelEn: 'Example', valueEn: '(39.50 + 3.00) ÷ 9 = 4.72' },
+      { labelBn: 'চতুর্থ বিষয়ে ফেল', valueBn: 'সামগ্রিক ফল আটকায় না, শুধু বোনাস মেলে না', labelEn: 'Failing the 4th subject', valueEn: 'Result stands; only the bonus is lost' },
+      { labelBn: 'আবশ্যিক বিষয়ে ফেল', valueBn: 'সামগ্রিক ফল অকৃতকার্য ধরা হয়', labelEn: 'Failing a compulsory subject', valueEn: 'Overall result is a fail' },
     ],
     uncertaintyBn:
       'এই হিসাব সাধারণ SSC-র জন্য; কিছু দাখিল ধারায় ভাজক ১০ হতে পারে।',
@@ -343,14 +369,22 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
     answerBn: [
       'GPA = (৬টি আবশ্যিক বিষয়ের গ্রেড পয়েন্টের যোগফল + ৪র্থ বিষয়ের বোনাস) ÷ ৬; সর্বোচ্চ ৫.০০।',
       '৬টি আবশ্যিক বিষয়: বাংলা, ইংরেজি, আইসিটি + গ্রুপের ৩টি বিষয় (দুই পত্রের বিষয় ২০০ নম্বরের সম্মিলিত গ্রেডে গণনা হয়)।',
+      'নিজে হিসাব মেলাতে প্রথমে মার্কশিট থেকে ছয়টি আবশ্যিক বিষয়ের গ্রেড পয়েন্ট লিখে নিন। বাংলা, ইংরেজি ও গ্রুপের বিষয়গুলোর ক্ষেত্রে দুই পত্রের সম্মিলিত গ্রেড পয়েন্টটিই ধরুন, প্রতিটি পত্র আলাদা করে নয়—এখানেই সবচেয়ে বেশি ভুল হয়। তারপর ছয়টি পয়েন্ট যোগ করুন। এরপর ঐচ্ছিক বা চতুর্থ বিষয়ের গ্রেড পয়েন্ট থেকে দুই বিয়োগ করে বোনাস বের করুন; ফল ঋণাত্মক হলে বোনাস শূন্য। যোগফল ও বোনাস মিলিয়ে ভাজক দিয়ে ভাগ করলেই GPA পাবেন, আর ফল পাঁচ ছাড়ালে তা সর্বোচ্চ সীমা অনুযায়ী পাঁচই দেখানো হবে।',
+      'একটি উদাহরণ দেখুন। ধরুন একজন শিক্ষার্থীর ছয়টি আবশ্যিক বিষয়ের পয়েন্টের যোগফল ২৭.০০ এবং চতুর্থ বিষয়ে সে পেয়েছে ৫.০০। বোনাস হবে ৫.০০ বিয়োগ ২.০০ সমান ৩.০০। মোট ৩০.০০ ভাগ করলে GPA দাঁড়ায় ৫.০০। অর্থাৎ আবশ্যিক বিষয়ে কিছুটা ঘাটতি থাকলেও চতুর্থ বিষয়ের পূর্ণ বোনাস তা পুষিয়ে দিতে পারে। কিন্তু চতুর্থ বিষয়ে মাত্র ৩.০০ পেলে বোনাস হতো ১.০০ এবং GPA দাঁড়াত প্রায় ৪.৬৭। তাই চতুর্থ বিষয়কে হালকাভাবে নেওয়া ঠিক নয়—এটি অনেক সময় GPA-র শেষ ধাপটি পার করে দেয়।',
+      'সাধারণ প্রশ্ন: একটি আবশ্যিক বিষয়ে ফেল করলে কী হবে? তখন সামগ্রিক ফল অকৃতকার্য ধরা হয়, অন্য বিষয়ের পয়েন্ট দিয়ে তা মেটানো যায় না। চতুর্থ বিষয়ে ফেল করলে ফল আটকায় না, শুধু বোনাস পাওয়া যায় না। আরেকটি প্রশ্ন: ভর্তির ক্ষেত্রে GPA কীভাবে কাজ করে? বিশ্ববিদ্যালয় ও মেডিকেল ভর্তিতে SSC ও HSC GPA আলাদা ওজনে যোগ হয়, তাই দুটোই গুরুত্বপূর্ণ—তবে ওজন প্রতি বছর সার্কুলার অনুযায়ী বদলাতে পারে। সতর্কতা: নিজের হিসাব অফিসিয়াল ফলের সঙ্গে না মিললে মার্কশিট আবার যাচাই করুন এবং প্রয়োজনে বোর্ডের পুনঃনিরীক্ষণের নিয়ম ও সময়সীমা চলতি বিজ্ঞপ্তিতে দেখে আবেদন করুন।',
     ],
     answerEn: [
       'GPA = (sum of grade points of the 6 compulsory subjects + 4th-subject bonus) ÷ 6; maximum 5.00.',
       'The 6 compulsory subjects are Bangla, English, ICT + 3 group subjects (two-paper subjects are graded on combined 200 marks).',
+      'To check the calculation yourself, first write down the grade points of the six compulsory subjects from your marksheet. For Bangla, English, and group subjects, use the combined grade point of both papers, not each paper separately — this is where most mistakes happen. Then add the six points together. Next, calculate the bonus by subtracting two from the optional or fourth subject\'s grade point; if the result is negative, the bonus is zero. Add the bonus to the total and divide by the divisor to get the GPA; if the result exceeds five, it is capped and shown as five.',
+      'Consider an example. Suppose a student\'s six compulsory subjects add up to 27.00 points and the fourth subject earned 5.00. The bonus is 5.00 minus 2.00, which equals 3.00. The total of 30.00 divided by the divisor gives a GPA of 5.00. In other words, a full bonus from the fourth subject can cover a small shortfall in the compulsory subjects. But with only 3.00 in the fourth subject, the bonus would be 1.00 and the GPA about 4.67. So do not treat the fourth subject lightly — it often carries you over the final step.',
+      'A common question is what happens if you fail a compulsory subject. The overall result is then a fail, and points from other subjects cannot compensate. Failing the fourth subject does not block your result; you simply get no bonus. Another question is how GPA works in admissions: SSC and HSC GPAs are added with separate weights for university and medical admission, so both matter — but the weights can change with each year\'s circular. One caution: if your calculation disagrees with the official result, recheck the marksheet and, if needed, apply for re-scrutiny following the board\'s rules and deadline in the current notice.',
     ],
     details: [
       { labelBn: '৪র্থ বিষয়ের বোনাস', valueBn: 'সর্বোচ্চ (০, ৪র্থ বিষয়ের গ্রেড পয়েন্ট − ২.০০)', labelEn: '4th-subject bonus', valueEn: 'max(0, 4th-subject grade point − 2.00)' },
       { labelBn: 'উদাহরণ', valueBn: '(২৫.০০ + ২.০০) ÷ ৬ = ৪.৫০', labelEn: 'Example', valueEn: '(25.00 + 2.00) ÷ 6 = 4.50' },
+      { labelBn: 'সবচেয়ে সাধারণ ভুল', valueBn: 'দুই পত্র আলাদা করে ধরা', labelEn: 'Most common mistake', valueEn: 'Counting two papers separately' },
+      { labelBn: 'চতুর্থ বিষয়ের ভূমিকা', valueBn: 'বোনাস দিয়ে ঘাটতি পুষিয়ে দিতে পারে', labelEn: 'Role of the 4th subject', valueEn: 'Its bonus can cover a shortfall' },
     ],
     sourceNameBn: 'বাংলাদেশ শিক্ষা বোর্ড (ফল প্রকাশ ব্যবস্থা)',
     sourceNameEn: 'Bangladesh Education Boards (Result Publication System)',

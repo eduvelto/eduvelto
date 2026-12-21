@@ -3719,7 +3719,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'caption-maker': {
     bn: {
       title: `ক্যাপশন মেকার`,
-      intro: `এই টুল দিয়ে নিজের ভিডিও ফাইল থেকে বাংলা, English, আরবি ও হিন্দি অটো ক্যাপশন বানানো যায় — ফাইলের কথা শুনে সময়সহ লাইন তৈরি হয়, মাইক লাগে না। প্রথমবার ক্যাপশন মডেল নামতে ইন্টারনেট লাগে, পরে cache থেকে চলে। পুরো লেখা বসিয়েও ক্যাপশন বানানো যায়, preview-তে শব্দে ক্লিক করে ভুল ঠিক করা যায়, অনেক স্টাইল, ফন্ট, রং, আকার, মোশন টাইটেল ও Brand Kit আছে। প্রতিটি লাইনের লেখা ও শুরু-শেষের সময় ঠিক করা যায়, চলমান শব্দ আলাদা রঙে জ্বলে। 9:16, 1:1, 4:5 ও 16:9 সাইজে preview দেখা যায়, safe area গাইডও থাকে। শেষে SRT, VTT বা ASS ফাইল, অথবা ক্যাপশন বসানো WebM ভিডিও ডাউনলোড করা যায়। নীরব অংশ খুঁজে auto-cut-এর তালিকাও পাওয়া যায়।`,
+      intro: `এই টুল দিয়ে নিজের ভিডিও ফাইল থেকে বাংলা, English, আরবি ও হিন্দি অটো ক্যাপশন বানানো যায় — ফাইলের কথা শুনে সময়সহ লাইন তৈরি হয়, মাইক লাগে না। প্রথমবার ক্যাপশন মডেল নামতে ইন্টারনেট লাগে, পরে cache থেকে চলে। পুরো লেখা বসিয়েও ক্যাপশন বানানো যায়, preview-তে শব্দে ক্লিক করে ভুল ঠিক করা যায়, অনেক স্টাইল, ফন্ট, রং, আকার, মোশন টাইটেল ও Brand Kit আছে। প্রতিটি লাইনের লেখা ও শুরু-শেষের সময় ঠিক করা যায়, চলমান শব্দ আলাদা রঙে জ্বলে। 9:16, 1:1, 4:5 ও 16:9 সাইজে preview দেখা যায়, safe area গাইডও থাকে। শেষে SRT, VTT বা ASS ফাইল, অথবা ক্যাপশন বসানো WebM ভিডিও ডাউনলোড করা যায়। নীরব অংশ খুঁজে auto-cut-এর তালিকাও পাওয়া যায়। তৈরি SRT/VTT ফাইল import করে overlap ও সময় ঠিক করে আবার export-ও করা যায়।`,
       howTo: [
         `ভিডিও ফাইল বেছে নিন এবং সাইজ (9:16, 1:1, 4:5 বা 16:9) ঠিক করুন।`,
         `ভাষা বেছে ভিডিও ফাইল থেকে অটো ক্যাপশন চাপুন, অথবা পুরো লেখা বসিয়ে ক্যাপশন বানান।`,
@@ -3737,7 +3737,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Caption Maker`,
-      intro: `This tool creates auto captions from your own video file in Bangla, English, Arabic and Hindi — it listens to the file speech and builds timed lines, no microphone needed. The caption model downloads on first use and then runs from cache. You can also paste a transcript, click any preview word to fix it, and use many styles, fonts, colours, sizes, motion titles and a Brand Kit. Every line's text and start/end time can be edited, and the current word lights up in a different colour. Preview in 9:16, 1:1, 4:5 or 16:9 with a safe-area guide, then download an SRT, VTT or ASS file, or a WebM video with captions burned in. Silent parts can also be listed for auto-cut.`,
+      intro: `This tool creates auto captions from your own video file in Bangla, English, Arabic and Hindi — it listens to the file speech and builds timed lines, no microphone needed. The caption model downloads on first use and then runs from cache. You can also paste a transcript, click any preview word to fix it, and use many styles, fonts, colours, sizes, motion titles and a Brand Kit. Every line's text and start/end time can be edited, and the current word lights up in a different colour. Preview in 9:16, 1:1, 4:5 or 16:9 with a safe-area guide, then download an SRT, VTT or ASS file, or a WebM video with captions burned in. Silent parts can also be listed for auto-cut. An existing SRT/VTT file can be imported, its overlaps and timing fixed, and re-exported.`,
       howTo: [
         `Choose a video file and pick the size (9:16, 1:1, 4:5 or 16:9).`,
         `Pick the language and press Auto caption from video file, or paste the transcript and build captions from text.`,

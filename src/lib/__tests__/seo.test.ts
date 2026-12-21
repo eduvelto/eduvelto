@@ -1113,7 +1113,7 @@ describe('resolveRouteSeo — public routes', () => {
     expect(article).toBeTruthy();
     expect(article.headline).toContain('এইচএসসি');
     expect(article.image).toEqual(['https://eduvelto.com/og-image.jpg']);
-    expect(article.datePublished).toBe('2026-12-02');
+    expect(article.datePublished).toBe('2026-12-21'); // verifiedDate, re-verified vs official board source 21 Dec
     expect(String(article.citation)).toMatch(/^https:\/\//);
     const va = resolveRouteSeo('/answers/bcs-preliminary-pattern')!;
     const faq = (va.jsonLd as Array<Record<string, any>>).find((o) => o['@type'] === 'FAQPage')!;

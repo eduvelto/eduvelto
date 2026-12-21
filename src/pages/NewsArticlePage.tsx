@@ -130,7 +130,7 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
         }}
       >
         <p style={{ margin: '0 0 6px', fontSize: 15, lineHeight: 1.8 }}>
-          <strong>{viewLang === 'bn' ? 'উৎস: ' : 'Source: '}</strong>
+          <strong>{viewLang === 'bn' ? 'সূত্র (উৎস): ' : 'Source: '}</strong>
           <a href={data.sourceUrl} target="_blank" rel="noreferrer">
             {viewLang === 'bn' ? data.sourceNameBn : data.sourceNameEn}
           </a>

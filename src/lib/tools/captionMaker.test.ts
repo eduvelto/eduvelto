@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   CAPTION_STYLES, activeCue, activeWordIndex, appendRecognizedCues, assignTimings,
-  detectSilences, formatSrtTime, mixToMono, silenceSavings, splitTranscript,
+  detectSilences, formatSrtTime, mixToMono, parseCaptionText, parseCaptionTime,
+  repairCues, shiftCues, silenceSavings, splitTranscript,
   toAss, toSrt, toVtt, validateCues, wordTimings, wrapCaptionWords,
 } from './captionMaker';
 
@@ -192,6 +193,39 @@ describe('caption all-features', () => {
     expect(remapTimeAfterCut(1, keep)).toBe(1);
     const cues = remapCuesAfterCut([{ id: 1, start: 4.5, end: 6, text: 'hi' }], keep);
     expect(cues[0]).toMatchObject({ start: 2.5, end: 4 });
+  });
+
+  it('imports SRT and VTT, stripping tags/settings/NOTE blocks', () => {
+    const srt = '1\n00:00:01,000 --> 00:00:03,500\nআসসালামু আলাইকুম\n\n2\n00:00:04,000 --> 00:00:06,000\n<b>Hello</b> world\n';
+    expect(parseCaptionText(srt)).toEqual([
+      { id: 1, start: 1, end: 3.5, text: 'আসসালামু আলাইকুম' },
+      { id: 2, start: 4, end: 6, text: 'Hello world' },
+    ]);
+    const vtt = 'WEBVTT\n\nNOTE skip me\n\n00:01.000 --> 00:03.000 align:start\n<c.gold>Hi</c> there\n';
+    expect(parseCaptionText(vtt)).toEqual([{ id: 1, start: 1, end: 3, text: 'Hi there' }]);
+    expect(parseCaptionText('not captions')).toEqual([]);
+    expect(parseCaptionTime('01:02,5')).toBe(62.5);
+    expect(parseCaptionTime('99:99.000')).toBeNull();
+  });
+
+  it('round-trips export -> import', () => {
+    const cues = assignTimings(['প্রথম লাইন', 'Second line here'], 8);
+    expect(parseCaptionText(toSrt(cues)).map((c) => c.text)).toEqual(cues.map((c) => c.text));
+    expect(parseCaptionText(toVtt(cues))).toHaveLength(2);
+  });
+
+  it('repairs overlaps/short cues and shifts safely', () => {
+    const report = repairCues([
+      { id: 9, start: 2, end: 2.2, text: 'short' },
+      { id: 8, start: 0, end: 5, text: 'long overlap' },
+      { id: 7, start: -1, end: 0, text: '' },
+    ]);
+    expect(report.dropped).toBe(1);
+    expect(report.cues).toHaveLength(2);
+    expect(report.cues[0].end).toBeLessThanOrEqual(report.cues[1].start);
+    for (const c of report.cues) expect(c.end - c.start).toBeGreaterThanOrEqual(0.799);
+    expect(shiftCues([{ id: 1, start: 0.2, end: 1, text: 'x' }], -0.5)[0].start).toBe(0);
+    expect(shiftCues([{ id: 1, start: 0.2, end: 1, text: 'x' }], 0.5)[0]).toMatchObject({ start: 0.7, end: 1.5 });
   });
 });
 

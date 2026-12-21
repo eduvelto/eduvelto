@@ -17,7 +17,7 @@
 // Progress is the learner's own (localStorage); signed-in
 // learners also get lesson completion in their Progress page.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
 import { Breadcrumb } from '../../components/Breadcrumb';
@@ -34,8 +34,10 @@ import {
   loadSpeakState,
   localDateString,
   setDailyGoal,
+  setReminder,
   type SpeakState,
 } from '../../lib/speakProgress';
+import { reminderMessage, shouldRemind } from '../../lib/speakReminder';
 import MithuMascot from '../../components/speak/MithuMascot';
 import SpeakStatsBar from '../../components/speak/SpeakStatsBar';
 
@@ -125,6 +127,71 @@ function FirstWinCard({
             </LinkButton>
           )}
         </div>
+      </div>
+    </Card>
+  );
+}
+
+/** Opt-in daily reminder card (on-device; fires while Eduvelto is open). */
+function ReminderCard({ state, onChanged }: { state: SpeakState; onChanged: (next: SpeakState) => void }) {
+  const { lang } = useLanguage();
+  const [notice, setNotice] = useState('');
+  const todayStr = localDateString(new Date());
+  const todayXp = state.todayDate === todayStr ? state.todayXp : 0;
+
+  useEffect(() => {
+    if (!state.reminderEnabled) return;
+    const check = () => {
+      const now = new Date();
+      const today = localDateString(now);
+      const xp = state.todayDate === today ? state.todayXp : 0;
+      if (!shouldRemind({
+        enabled: state.reminderEnabled, reminderTime: state.reminderTime,
+        lastRemindedDate: state.lastRemindedDate, lastActiveDate: state.lastActiveDate,
+        todayXp: xp, dailyGoalXp: state.dailyGoalXp, streak: state.streak,
+        now, todayStr: today,
+      })) return;
+      const msg = reminderMessage({ streak: state.streak, todayXp: xp, dailyGoalXp: state.dailyGoalXp });
+      setNotice(lang === 'bn' ? msg.bn : msg.en);
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          new Notification('Eduvelto Speak', { body: lang === 'bn' ? msg.bn : msg.en });
+        }
+      } catch { /* in-page notice already shown */ }
+      onChanged(setReminder(state, { lastRemindedDate: today }));
+    };
+    check();
+    const id = window.setInterval(check, 60000);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.reminderEnabled, state.reminderTime, state.lastRemindedDate, todayXp, lang]);
+
+  return (
+    <Card>
+      <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 6 }}>
+        {lang === 'bn' ? 'দৈনিক অনুশীলনের মনে-করানো' : 'Daily practice reminder'}
+      </div>
+      <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+        {lang === 'bn'
+          ? 'চালু করলে প্রতিদিন আপনার বেছে নেওয়া সময়ে, Eduvelto খোলা থাকলে, মিঠু মনে করিয়ে দেবে। লক্ষ্য পূরণ হয়ে গেলে বিরক্ত করবে না।'
+          : 'When on, Mithu reminds you at your chosen time while Eduvelto is open. No nagging once today\'s goal is met.'}
+      </p>
+      {notice ? <div className="ev-speak-banner" role="status" style={{ marginBottom: 10 }}>{notice}</div> : null}
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+        <label style={{ display: 'flex', gap: 6, alignItems: 'center', minHeight: 44 }}>
+          <input type="checkbox" checked={state.reminderEnabled}
+            onChange={(e) => onChanged(setReminder(state, { enabled: e.target.checked }))} />
+          {lang === 'bn' ? 'মনে করিয়ে দিন' : 'Remind me'}
+        </label>
+        <input type="time" value={state.reminderTime} aria-label={lang === 'bn' ? 'মনে-করানোর সময়' : 'Reminder time'}
+          onChange={(e) => { if (e.target.value) onChanged(setReminder(state, { time: e.target.value })); }}
+          style={{ minHeight: 44, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 15 }} />
+        {state.reminderEnabled && typeof Notification !== 'undefined' && Notification.permission === 'default' ? (
+          <button type="button" className="ev-speak-option" style={{ padding: '8px 12px' }}
+            onClick={() => { void Notification.requestPermission(); }}>
+            {lang === 'bn' ? 'Notification অনুমতি দিন' : 'Allow notifications'}
+          </button>
+        ) : null}
       </div>
     </Card>
   );
@@ -243,6 +310,10 @@ export default function SpeakHubPage() {
           </Card>
         );
       })()}
+
+      <div style={{ marginTop: 16 }}>
+        <ReminderCard state={state} onChanged={setState} />
+      </div>
 
       {showFirstWin && firstWinQ ? (
         <div style={{ marginTop: 16 }}>

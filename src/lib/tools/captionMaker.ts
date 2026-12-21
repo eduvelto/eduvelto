@@ -513,3 +513,85 @@ export function motionProgress(timeSec: number, startSec: number, durSec = 3.2):
   if (durSec <= 0) return 1;
   return Math.min(1, Math.max(0, (timeSec - startSec) / durSec));
 }
+
+/** Parse one SRT/VTT timestamp ("00:01:02,500" / "01:02.500") to seconds. */
+export function parseCaptionTime(raw: string): number | null {
+  const m = /^(?:(\d+):)?([0-5]?\d):([0-5]?\d)[.,](\d{1,3})$/.exec(raw.trim());
+  if (!m) return null;
+  const ms = Number(m[4].padEnd(3, '0'));
+  return round3(Number(m[1] ?? 0) * 3600 + Number(m[2]) * 60 + Number(m[3]) + ms / 1000);
+}
+
+/**
+ * Import existing subtitles: auto-detects SRT and WebVTT, strips VTT
+ * cue settings / NOTE blocks and inline tags (<b>, <c.class>, timestamps),
+ * and returns cues in file order. Invalid blocks are skipped, never guessed.
+ */
+export function parseCaptionText(content: string): CaptionCue[] {
+  const text = content.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const blocks = text.split(/\n{2,}/);
+  const cues: CaptionCue[] = [];
+  for (const block of blocks) {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length || lines[0] === 'WEBVTT' || lines[0].startsWith('NOTE')) continue;
+    const timingIdx = lines.findIndex((l) => l.includes('-->'));
+    if (timingIdx < 0) continue;
+    const [startRaw, endPart] = lines[timingIdx].split('-->');
+    const start = parseCaptionTime(startRaw);
+    const end = parseCaptionTime((endPart ?? '').trim().split(/\s+/)[0] ?? '');
+    if (start === null || end === null || end <= start) continue;
+    const cueText = lines.slice(timingIdx + 1).join(' ')
+      .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (!cueText) continue;
+    cues.push({ id: cues.length + 1, start, end, text: cueText });
+  }
+  return cues;
+}
+
+export interface CueRepairReport {
+  cues: CaptionCue[];
+  /** Cues whose timing changed (overlap trimmed, shifted, or extended). */
+  changed: number;
+  /** Empty/invalid cues dropped. */
+  dropped: number;
+}
+
+/**
+ * Make cue timings safe for export: sort by start, clamp to >= 0,
+ * give every cue at least minDurationSec, and remove overlaps by
+ * trimming the earlier cue's end (shifting it only if trimming would
+ * make it shorter than the minimum). Text is never altered.
+ */
+export function repairCues(cues: CaptionCue[], minDurationSec = 0.8): CueRepairReport {
+  const valid = cues.filter((c) => c.text.trim() && Number.isFinite(c.start) && Number.isFinite(c.end));
+  const sorted = [...valid].sort((a, b) => a.start - b.start || a.end - b.end);
+  const out: CaptionCue[] = [];
+  let changed = 0;
+  for (const cue of sorted) {
+    let start = Math.max(0, cue.start);
+    let end = Math.max(cue.end, start + minDurationSec);
+    const prev = out[out.length - 1];
+    if (prev && start < prev.end) {
+      const trimmedEnd = round3(start);
+      if (trimmedEnd - prev.start >= minDurationSec) {
+        if (prev.end !== trimmedEnd) { prev.end = trimmedEnd; changed += 1; }
+      } else {
+        start = round3(prev.end);
+        end = Math.max(end, start + minDurationSec);
+      }
+    }
+    const fixed: CaptionCue = { id: out.length + 1, start: round3(start), end: round3(end), text: cue.text.trim() };
+    if (fixed.start !== cue.start || fixed.end !== cue.end) changed += 1;
+    out.push(fixed);
+  }
+  return { cues: out, changed, dropped: cues.length - valid.length };
+}
+
+/** Shift every cue by offsetSec (negative = earlier), clamped at 0. */
+export function shiftCues(cues: CaptionCue[], offsetSec: number): CaptionCue[] {
+  return cues.map((c) => {
+    const start = Math.max(0, round3(c.start + offsetSec));
+    const end = Math.max(start + 0.1, round3(c.end + offsetSec));
+    return { ...c, start, end };
+  });
+}

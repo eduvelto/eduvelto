@@ -1,0 +1,242 @@
+[
+  {
+    "w": "means",
+    "ex2": "Honest work is the best means to success.",
+    "ex2Bn": "সৎ কাজ সাফল্যের সেরা উপায়।",
+    "usageBn": "means বিশেষ্য; কোনো কাজ সম্পন্ন করার উপায় বা সম্পদ বোঝায়।"
+  },
+  {
+    "w": "neck",
+    "ex2": "She wore a scarf around her neck today.",
+    "ex2Bn": "সে আজ তার ঘাড়ের চারপাশে একটি স্কার্ফ পরেছিল।",
+    "usageBn": "neck বিশেষ্য; মাথা ও ধড়ের মাঝখানের অংশ বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "north",
+    "ex2": "Cold winds blow from the north in winter.",
+    "ex2Bn": "শীতে উত্তর দিক থেকে ঠান্ডা বাতাস বয়।",
+    "usageBn": "north বিশেষ্য; চারটি প্রধান দিকের একটি, উত্তর দিক বোঝায়।"
+  },
+  {
+    "w": "painting",
+    "ex2": "This painting shows a river at sunset beautifully.",
+    "ex2Bn": "এই চিত্রকর্মে সূর্যাস্তের সময়ের একটি নদী সুন্দরভাবে দেখানো হয়েছে।",
+    "usageBn": "painting বিশেষ্য; রং দিয়ে আঁকা ছবি বা চিত্রকর্ম বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "passage",
+    "ex2": "Read this passage carefully before answering the questions.",
+    "ex2Bn": "প্রশ্নগুলোর উত্তর দেওয়ার আগে এই অনুচ্ছেদটি মনোযোগ দিয়ে পড়ো।",
+    "usageBn": "passage বিশেষ্য; বই বা লেখার একটি নির্দিষ্ট অংশ বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "pause",
+    "ex2": "There was a short pause before he answered.",
+    "ex2Bn": "সে উত্তর দেওয়ার আগে একটি ছোট বিরতি ছিল।",
+    "usageBn": "pause বিশেষ্য; কাজ বা কথার মাঝে সাময়িক থামা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "penalty",
+    "ex2": "He paid a heavy penalty for breaking rules.",
+    "ex2Bn": "নিয়ম ভাঙার জন্য তাকে ভারী জরিমানা দিতে হলো।",
+    "usageBn": "penalty বিশেষ্য; নিয়ম ভাঙার শাস্তি বা জরিমানা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "pencil",
+    "ex2": "Please write your name with a pencil here.",
+    "ex2Bn": "অনুগ্রহ করে এখানে পেনসিল দিয়ে তোমার নাম লেখো।",
+    "usageBn": "pencil বিশেষ্য; লেখা বা আঁকার জন্য ব্যবহৃত সরু সরঞ্জাম বোঝায়।"
+  },
+  {
+    "w": "personality",
+    "ex2": "Her friendly personality makes everyone feel welcome here.",
+    "ex2Bn": "তার বন্ধুসুলভ ব্যক্তিত্ব সবাইকে এখানে স্বাগত বোধ করায়।",
+    "usageBn": "personality বিশেষ্য; একজন মানুষের স্বভাব ও চরিত্রের বৈশিষ্ট্য বোঝায়।"
+  },
+  {
+    "w": "plan",
+    "ex2": "We made a plan for the school picnic.",
+    "ex2Bn": "আমরা স্কুলের বনভোজনের জন্য একটি পরিকল্পনা করলাম।",
+    "usageBn": "plan বিশেষ্য; ভবিষ্যৎ কাজের জন্য আগাম ভাবনা বা ব্যবস্থা বোঝায়।"
+  },
+  {
+    "w": "play",
+    "ex2": "Children play football in the field every afternoon.",
+    "ex2Bn": "শিশুরা প্রতিদিন বিকেলে মাঠে ফুটবল খেলে।",
+    "usageBn": "play ক্রিয়া; খেলাধুলা বা আনন্দের জন্য খেলা করা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "portion",
+    "ex2": "He ate a large portion of the cake.",
+    "ex2Bn": "সে কেকের একটি বড় অংশ খেল।",
+    "usageBn": "portion বিশেষ্য; কোনো জিনিসের একটি নির্দিষ্ট অংশ বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "possession",
+    "ex2": "This house is her most valuable possession now.",
+    "ex2Bn": "এই বাড়িটি এখন তার সবচেয়ে মূল্যবান সম্পত্তি।",
+    "usageBn": "possession বিশেষ্য; নিজের মালিকানায় থাকা সম্পত্তি বা জিনিস বোঝায়।"
+  },
+  {
+    "w": "print",
+    "ex2": "The print in this book is very clear.",
+    "ex2Bn": "এই বইয়ের ছাপা লেখা খুব স্পষ্ট।",
+    "usageBn": "print বিশেষ্য; বইয়ে ছাপা অক্ষর বা লেখা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "privilege",
+    "ex2": "Education is a privilege everyone should enjoy equally.",
+    "ex2Bn": "শিক্ষা এমন একটি বিশেষ অধিকার যা সবার সমানভাবে পাওয়া উচিত।",
+    "usageBn": "privilege বিশেষ্য; সবার না পাওয়া বিশেষ সুবিধা বা অধিকার বোঝায়।"
+  },
+  {
+    "w": "probe",
+    "ex2": "Police launched a probe into the bank fraud.",
+    "ex2Bn": "পুলিশ ব্যাংক জালিয়াতির বিষয়ে তদন্ত শুরু করল।",
+    "usageBn": "probe বিশেষ্য; কোনো বিষয়ে গভীর ও আনুষ্ঠানিক তদন্ত বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "professional",
+    "ex2": "She is a professional who respects every deadline.",
+    "ex2Bn": "তিনি একজন পেশাদার ব্যক্তি যিনি প্রতিটি সময়সীমা মেনে চলেন।",
+    "usageBn": "professional বিশেষ্য; দক্ষ ও অভিজ্ঞ পেশাদার ব্যক্তিকে বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "proportion",
+    "ex2": "The proportion of girls in class is increasing.",
+    "ex2Bn": "ক্লাসে মেয়েদের অনুপাত বাড়ছে।",
+    "usageBn": "proportion বিশেষ্য; দুটি পরিমাণের তুলনামূলক সম্পর্ক বা অনুপাত বোঝায়।"
+  },
+  {
+    "w": "queen",
+    "ex2": "The queen waved to people from the balcony.",
+    "ex2Bn": "রানী বারান্দা থেকে মানুষের দিকে হাত নাড়লেন।",
+    "usageBn": "queen বিশেষ্য; রাজ্যের নারী শাসক বা রাজার স্ত্রীকে বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "radar",
+    "ex2": "The ship uses radar to detect nearby vessels.",
+    "ex2Bn": "জাহাজটি কাছের জাহাজ শনাক্ত করতে রাডার ব্যবহার করে।",
+    "usageBn": "radar বিশেষ্য; বস্তুর অবস্থান শনাক্ত করার যন্ত্রব্যবস্থা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "radio",
+    "ex2": "We listen to news on the radio daily.",
+    "ex2Bn": "আমরা প্রতিদিন রেডিওতে সংবাদ শুনি।",
+    "usageBn": "radio বিশেষ্য; শব্দ সম্প্রচার শোনার যন্ত্র বা মাধ্যম বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "receipt",
+    "ex2": "Keep the receipt if you want a refund.",
+    "ex2Bn": "টাকা ফেরত চাইলে রসিদটি রেখে দাও।",
+    "usageBn": "receipt বিশেষ্য; টাকা পরিশোধের প্রমাণ হিসেবে দেওয়া কাগজ বোঝায়।"
+  },
+  {
+    "w": "regret",
+    "ex2": "His biggest regret is not studying harder earlier.",
+    "ex2Bn": "আগে আরও মন দিয়ে পড়াশোনা না করাই তার সবচেয়ে বড় অনুশোচনা।",
+    "usageBn": "regret বিশেষ্য; ভুল বা হারানো সুযোগ নিয়ে দুঃখবোধ বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "responsibility",
+    "ex2": "Taking care of parents is our responsibility always.",
+    "ex2Bn": "বাবা-মায়ের যত্ন নেওয়া সবসময় আমাদের দায়িত্ব।",
+    "usageBn": "responsibility বিশেষ্য; কোনো কাজের জন্য জবাবদিহি বা দায়িত্ব বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "retreat",
+    "ex2": "The army ordered a retreat before dark fell.",
+    "ex2Bn": "অন্ধকার নামার আগে সেনাবাহিনী পিছু হটার নির্দেশ দিল।",
+    "usageBn": "retreat বিশেষ্য; বিপদ থেকে পিছিয়ে যাওয়া বা পিছু হটা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "reward",
+    "ex2": "She received a reward for her honest work.",
+    "ex2Bn": "সৎ কাজের জন্য সে একটি পুরস্কার পেল।",
+    "usageBn": "reward বিশেষ্য; ভালো কাজের স্বীকৃতি হিসেবে দেওয়া পুরস্কার বোঝায়।"
+  },
+  {
+    "w": "ride",
+    "ex2": "They ride bicycles to school every morning together.",
+    "ex2Bn": "তারা প্রতিদিন সকালে একসঙ্গে সাইকেলে চড়ে স্কুলে যায়।",
+    "usageBn": "ride ক্রিয়া; যানবাহন বা পশুর পিঠে চড়ে যাওয়া বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "robot",
+    "ex2": "This robot can lift heavy boxes very quickly.",
+    "ex2Bn": "এই রোবটটি খুব দ্রুত ভারী বাক্স তুলতে পারে।",
+    "usageBn": "robot বিশেষ্য; মানুষের কাজ করতে সক্ষম যন্ত্রমানব বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "root",
+    "ex2": "The tree root spreads deep under the ground.",
+    "ex2Bn": "গাছের শিকড় মাটির গভীরে ছড়িয়ে পড়ে।",
+    "usageBn": "root বিশেষ্য; গাছের মাটির নিচের অংশ বা মূল কারণ বোঝায়।"
+  },
+  {
+    "w": "rule",
+    "ex2": "Every student must follow this rule without exception.",
+    "ex2Bn": "ব্যতিক্রম ছাড়া প্রতিটি শিক্ষার্থীকে এই নিয়ম মানতে হবে।",
+    "usageBn": "rule বিশেষ্য; আচরণ নিয়ন্ত্রণের জন্য নির্ধারিত নিয়ম বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "sand",
+    "ex2": "Children build castles with sand on the beach.",
+    "ex2Bn": "শিশুরা সৈকতে বালি দিয়ে দুর্গ বানায়।",
+    "usageBn": "sand বিশেষ্য; পাথর ক্ষয়ে তৈরি সূক্ষ্ম দানাদার বালি বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "seed",
+    "ex2": "Plant this seed in wet soil today please.",
+    "ex2Bn": "অনুগ্রহ করে আজ এই বীজটি ভেজা মাটিতে রোপণ করো।",
+    "usageBn": "seed বিশেষ্য; নতুন গাছ জন্মানোর উৎস হিসেবে বীজকে বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "segment",
+    "ex2": "This segment of the road needs urgent repair.",
+    "ex2Bn": "রাস্তার এই খণ্ডটির জরুরি মেরামত দরকার।",
+    "usageBn": "segment বিশেষ্য; কোনো বড় জিনিসের আলাদা খণ্ড বা অংশ বোঝায়।"
+  },
+  {
+    "w": "shirt",
+    "ex2": "He wore a white shirt to the office.",
+    "ex2Bn": "সে অফিসে একটি সাদা শার্ট পরে গেল।",
+    "usageBn": "shirt বিশেষ্য; শরীরের উপরের অংশে পরার পোশাক বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "shooting",
+    "ex2": "The shooting practice starts early in the morning.",
+    "ex2Bn": "শুটিং অনুশীলন সকালে তাড়াতাড়ি শুরু হয়।",
+    "usageBn": "shooting বিশেষ্য; বন্দুক দিয়ে গুলি ছোড়ার কাজ বা অনুশীলন বোঝায়।"
+  },
+  {
+    "w": "side",
+    "ex2": "Please sit on this side of the table.",
+    "ex2Bn": "অনুগ্রহ করে টেবিলের এই পাশে বসো।",
+    "usageBn": "side বিশেষ্য; কোনো বস্তুর এক পাশ বা দিক বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "specimen",
+    "ex2": "This specimen came from a rare mountain plant.",
+    "ex2Bn": "এই নমুনাটি একটি বিরল পাহাড়ি গাছ থেকে এসেছে।",
+    "usageBn": "specimen বিশেষ্য; পরীক্ষার জন্য রাখা প্রতিনিধিত্বমূলক নমুনা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "speculate",
+    "ex2": "Do not speculate about results without real evidence.",
+    "ex2Bn": "প্রকৃত প্রমাণ ছাড়া ফলাফল নিয়ে অনুমান করো না।",
+    "usageBn": "speculate ক্রিয়া; প্রমাণ ছাড়া কোনো বিষয়ে অনুমান করা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "spoon",
+    "ex2": "Use a spoon to eat your soup slowly.",
+    "ex2Bn": "ধীরে স্যুপ খেতে একটি চামচ ব্যবহার করো।",
+    "usageBn": "spoon বিশেষ্য; খাবার তোলা বা খাওয়ার জন্য ব্যবহৃত চামচ বোঝায়।"
+  },
+  {
+    "w": "spot",
+    "ex2": "A small spot appeared on the white wall.",
+    "ex2Bn": "সাদা দেয়ালে একটি ছোট দাগ দেখা গেল।",
+    "usageBn": "spot বিশেষ্য; ছোট দাগ বা নির্দিষ্ট জায়গা বোঝাতে ব্যবহৃত হয়।"
+  }
+]

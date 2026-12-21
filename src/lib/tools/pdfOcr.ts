@@ -103,8 +103,8 @@ export interface DefaultRecognizer {
 }
 
 export async function createDefaultRecognizer(language: string): Promise<DefaultRecognizer> {
-  const { createWorker } = await import('tesseract.js');
-  const worker = await createWorker(language);
+  const { createOcrWorker } = await import('./tesseractWorker');
+  const worker = await createOcrWorker(language);
   return {
     recognize: async (imageDataUrl: string) => {
       const { data } = await worker.recognize(imageDataUrl);
@@ -191,8 +191,8 @@ export function cleanOcrWord(
  * no top-level `data.words` in v7.
  */
 export async function createWordsRecognizer(language: string): Promise<WordsRecognizer> {
-  const { createWorker } = await import('tesseract.js');
-  const worker = await createWorker(language);
+  const { createOcrWorker } = await import('./tesseractWorker');
+  const worker = await createOcrWorker(language);
   return {
     recognizeWords: async (imageDataUrl: string) => {
       const { data } = await worker.recognize(imageDataUrl, {}, { blocks: true });

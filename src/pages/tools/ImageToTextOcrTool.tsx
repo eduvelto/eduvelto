@@ -98,9 +98,9 @@ export function ImageToTextOcrTool() {
     setProgress(0);
     setStatus(t({ bn: 'শুরু হচ্ছে…', en: 'Starting…' }));
     try {
-      const { createWorker } = await import('tesseract.js');
+      const { createOcrWorker } = await import('../../lib/tools/tesseractWorker');
       setStatus(t({ bn: 'ভাষার ডেটা নামানো হচ্ছে… (প্রথমবার ইন্টারনেট লাগবে)', en: 'Loading language data… (needs internet the first time)' }));
-      const worker = await createWorker(langCode, undefined, {
+      const worker = await createOcrWorker(langCode, {
         logger: (m: { status: string; progress: number }) => {
           if (m.status === 'recognizing text') {
             setProgress(Math.round((m.progress || 0) * 100));

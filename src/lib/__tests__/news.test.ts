@@ -14,7 +14,7 @@ import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
   it('has 58 stories with unique slugs and resolves every route', () => {
-    expect(NEWS_ITEMS.length).toBe(104); // 99 + 5 daily-update news 21 Dec 2026 (Imperial, Oxford Clarendon, Sweden admissions, Leicester GREAT, MBBS/BDS schedule)
+    expect(NEWS_ITEMS.length).toBe(105); // 99 + 5 daily-update news 21 Dec 2026 + ANSO-CAS-TWAS/UNESCO PhD scholarship 21 Dec
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(NEWS_ROUTES).toContain('/news');
@@ -139,15 +139,43 @@ describe('Eduvelto News data', () => {
   // source is a portal homepage must also list the other official
   // portals their facts come from, so no item rests on a bare homepage.
   it('homepage-only composite items carry additional official sources', () => {
+    // 21 Dec 2026 source-tier pass: 36 aggregator/media primaries were
+    // replaced with official portals. Teletalk/gov/university portals
+    // serve the circular itself at the root URL, so a root path there
+    // is the official notice page, not a bare homepage. Composite
+    // roundups on non-official roots still need additional sources.
+    const officialRoot = (host: string) =>
+      host.endsWith('.teletalk.com.bd') ||
+      host.endsWith('.gov.bd') ||
+      host.endsWith('.ac.bd') ||
+      host.endsWith('.edu.bd') ||
+      host.endsWith('.org.bd') ||
+      host === 'gstadmission.ac.bd' ||
+      host === 'cou-admission.com';
     const homepageOnly = NEWS_ITEMS.filter((n) => {
       const u = new URL(n.sourceUrl);
-      return u.pathname === '/' || u.pathname === '';
+      return (u.pathname === '/' || u.pathname === '') && !officialRoot(u.hostname);
     });
     expect(homepageOnly.map((n) => n.slug).sort()).toEqual([
       'bangladesh-admission-deadlines-15-december-2026',
-      'current-government-circulars-december-2026',
-      'government-circulars-mid-december-2026-roundup',
       'medical-du-admission-tests-17-19-december-2026',
+    ]);
+    // Aggregator hosts must never be a primary source again (the 5
+    // still-unverified items are pinned until official links land).
+    const aggregators = [
+      'students.bd', 'myresult.bd', 'newsblog.bd', 'khobordaily.com',
+      'bd-report.com', 'careerkhobor.com', 'shikkhaweb.com',
+      'bdgovernmentjobs.com', 'gsateletalkbd.com', 'eduhubadda.com',
+      'studentsterling.co.uk', 'edtechreview.in', 'dailymorningtimes.com',
+    ];
+    const aggregatorPrimaries = NEWS_ITEMS.filter((n) =>
+      aggregators.some((h) => new URL(n.sourceUrl).hostname.endsWith(h)),
+    ).map((n) => n.slug).sort();
+    expect(aggregatorPrimaries).toEqual([
+      'buet-admission-circular-2026-27',
+      'primary-teacher-vacancies-promotions-2026',
+      'stipend-programme-nearly-one-crore-students',
+      'university-applications-open-december-2026',
     ]);
     for (const n of homepageOnly) {
       expect(n.additionalSources?.length ?? 0, n.slug).toBeGreaterThan(0);

@@ -2,14 +2,14 @@
 // 20 Dec 2026, accel-v7 lane1 + Worker 1/5 batches 02–05 +
 // quality-v7 batches 06–09 +
 // accel-v8 lane1 batches 10–13 + night-v8 lane1 batches 14–17).
-// Batches 01–35 cover the 1,110 weakest indexable-core entries (by definition +
+// Batches 01–41 cover the 1,350 weakest indexable-core entries (by definition +
 // example word count): a second original example (ex2) with Bangla
 // translation (ex2Bn) and one genuine usage note (usageBn) per word.
 // Words without a record show nothing extra — never invented filler.
 // The indexation gate in scripts/generate-dictionary-thin-words.mjs
 // must NOT require these fields until a meaningful share of the core
-// carries them (1,110/1,811 today; requiring them now would noindex
-// 701 core pages).
+// carries them (1,350/1,811 today; requiring them now would noindex
+// 461 core pages).
 import ENRICHMENT_BATCH_01 from './dictionary/enrichment-batch-01.json';
 import ENRICHMENT_BATCH_02 from './dictionary/enrichment-batch-02.json';
 import ENRICHMENT_BATCH_03 from './dictionary/enrichment-batch-03.json';
@@ -45,6 +45,12 @@ import ENRICHMENT_BATCH_32 from './dictionary/enrichment-batch-32.json';
 import ENRICHMENT_BATCH_33 from './dictionary/enrichment-batch-33.json';
 import ENRICHMENT_BATCH_34 from './dictionary/enrichment-batch-34.json';
 import ENRICHMENT_BATCH_35 from './dictionary/enrichment-batch-35.json';
+import ENRICHMENT_BATCH_36 from './dictionary/enrichment-batch-36.json';
+import ENRICHMENT_BATCH_37 from './dictionary/enrichment-batch-37.json';
+import ENRICHMENT_BATCH_38 from './dictionary/enrichment-batch-38.json';
+import ENRICHMENT_BATCH_39 from './dictionary/enrichment-batch-39.json';
+import ENRICHMENT_BATCH_40 from './dictionary/enrichment-batch-40.json';
+import ENRICHMENT_BATCH_41 from './dictionary/enrichment-batch-41.json';
 
 export interface DictionaryEnrichment {
   w: string;
@@ -94,6 +100,12 @@ const ENRICHMENT_MAP: ReadonlyMap<string, DictionaryEnrichment> = new Map(
       ...ENRICHMENT_BATCH_33,
       ...ENRICHMENT_BATCH_34,
       ...ENRICHMENT_BATCH_35,
+      ...ENRICHMENT_BATCH_36,
+      ...ENRICHMENT_BATCH_37,
+      ...ENRICHMENT_BATCH_38,
+      ...ENRICHMENT_BATCH_39,
+      ...ENRICHMENT_BATCH_40,
+      ...ENRICHMENT_BATCH_41,
     ] as unknown as DictionaryEnrichment[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
@@ -104,5 +116,5 @@ export function enrichmentRecordFor(
   return ENRICHMENT_MAP.get(word.trim().toLowerCase());
 }
 
-/** Words carrying the full Stage A enrichment fields (batches 01–35: 1,110). */
+/** Words carrying the full Stage A enrichment fields (batches 01–41: 1,350). */
 export const ENRICHED_WORD_COUNT = ENRICHMENT_MAP.size;

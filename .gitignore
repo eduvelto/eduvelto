@@ -58,3 +58,6 @@ eduvelto-backup-*.json
 
 # Day 1 backup exports (gitignored: hold user data)
 backups/
+
+# Self-hosted OCR worker/core, copied at build time
+public/tesseract/

@@ -200,6 +200,8 @@ export function VideoCompressorTool() {
   const [targetMet, setTargetMet] = useState<boolean | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
+  const downloadRef = useRef<HTMLAnchorElement | null>(null);
 
   /** Any setting change invalidates the previous export (depth13). */
   function clearResult(): void {
@@ -296,6 +298,12 @@ export function VideoCompressorTool() {
         result.deliveredOriginal ? file.name : buildCompressedFilename(file.name, quality, result.format),
       );
       setResultUrl(URL.createObjectURL(result.blob));
+      // Bring the result + download into view: on mobile the result
+      // card renders below the fold and users miss the download.
+      window.setTimeout(() => {
+        resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        downloadRef.current?.focus({ preventScroll: true });
+      }, 50);
     } catch {
       setError('failed');
     } finally {
@@ -464,6 +472,11 @@ export function VideoCompressorTool() {
           {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
         </button>
       </div>
+      {busy ? (
+        <p style={noteStyle} role="status">
+          {t({ bn: 'ছোট করা হচ্ছে — ভিডিওটি চালিয়ে আবার রেকর্ড করা হয়, তাই প্রায় ভিডিওর দৈর্ঘ্যের সমান সময় লাগবে। শেষ হলে ডাউনলোড বোতামটি নিজে থেকে সামনে আসবে।', en: 'Compressing — the video is played and re-recorded, so it takes about as long as the video itself. The download button will be brought into view when done.' })}
+        </p>
+      ) : null}
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'bad-target'
@@ -479,7 +492,7 @@ export function VideoCompressorTool() {
         </p>
       ) : null}
       {resultUrl && resultDims ? (
-        <div style={resultStyle} role="status">
+        <div ref={resultRef} style={resultStyle} role="status">
           <p style={headlineStyle}>
             {savedPercent > 0
               ? `${t({ bn: 'সাশ্রয়: ', en: 'Saved: ' })}${savedPercent}%`
@@ -506,7 +519,7 @@ export function VideoCompressorTool() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
-            <a href={resultUrl} download={resultName} style={{ ...downloadStyle, marginTop: 0 }}>
+            <a ref={downloadRef} href={resultUrl} download={resultName} data-testid="video-compressor-download" style={{ ...downloadStyle, marginTop: 0 }}>
               {deliveredOriginal
                 ? t({ bn: 'আসল ভিডিও ডাউনলোড করুন', en: 'Download the original video' })
                 : t({

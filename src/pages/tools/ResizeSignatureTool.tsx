@@ -40,6 +40,7 @@ export function ResizeSignatureTool() {
   const [targetKbInput, setTargetKbInput] = useState('');
   const [resultTarget, setResultTarget] = useState<{ kb: number; met: boolean } | null>(null);
   const [resultExt, setResultExt] = useState<'png' | 'jpg' | null>(null);
+  const [autoJpgNotice, setAutoJpgNotice] = useState(false);
   const resultUrlRef = useRef<string | null>(null);
 
   function invalidateResult(): void {
@@ -70,7 +71,14 @@ export function ResizeSignatureTool() {
       return;
     }
     setFile(next);
-    setFormat(next.type === 'image/png' ? 'image/png' : 'image/jpeg');
+    // A KB limit already typed forces JPG (PNG quality cannot shrink).
+    if (targetKbInput.trim() !== '') {
+      setFormat('image/jpeg');
+      setAutoJpgNotice(next.type === 'image/png');
+    } else {
+      setFormat(next.type === 'image/png' ? 'image/png' : 'image/jpeg');
+      setAutoJpgNotice(false);
+    }
   }
 
   async function handleResize(): Promise<void> {
@@ -184,7 +192,7 @@ export function ResizeSignatureTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="sig-format">{t({ bn: 'ফরম্যাট', en: 'Format' })}</label>
-          <select id="sig-format" style={inputStyle} value={format} onChange={(e) => { invalidateResult(); setFormat(e.target.value as 'image/png' | 'image/jpeg'); }}>
+          <select id="sig-format" style={inputStyle} value={format} onChange={(e) => { invalidateResult(); setAutoJpgNotice(false); setFormat(e.target.value as 'image/png' | 'image/jpeg'); }}>
             <option value="image/png">PNG</option>
             <option value="image/jpeg">JPG</option>
           </select>
@@ -203,13 +211,28 @@ export function ResizeSignatureTool() {
         </label>
         <input id="sig-target-kb" style={inputStyle} type="text" inputMode="decimal" placeholder="60"
           value={targetKbInput}
-          onChange={(e) => { invalidateResult(); setTargetKbInput(e.target.value); }} />
+          onChange={(e) => {
+            invalidateResult();
+            setTargetKbInput(e.target.value);
+            // Auto-switch PNG -> JPG the moment a KB limit is entered,
+            // instead of failing later with 'target-needs-jpg'.
+            if (e.target.value.trim() !== '' && format === 'image/png') {
+              setFormat('image/jpeg');
+              setAutoJpgNotice(true);
+            }
+            if (e.target.value.trim() === '') setAutoJpgNotice(false);
+          }} />
         <p style={noteStyle}>
           {t({
             bn: 'অনেক আবেদনে স্বাক্ষর যেমন ৬০ KB-এর নিচে চায় — পিক্সেল মাপ ঠিক রেখে JPG মান কমিয়ে আকার সীমার নিচে আনা হবে (PNG-তে এই সীমা দেওয়া যায় না)। ফাঁকা রাখলে কোনো সীমা থাকবে না।',
             en: 'Many applications ask for a signature under e.g. 60 KB — the pixel size stays exact and the JPG quality is lowered to fit (this limit cannot be applied to PNG). Leave blank for no limit.',
           })}
         </p>
+        {autoJpgNotice ? (
+          <p style={noteStyle} role="status">
+            {t({ bn: 'KB সীমার জন্য ফরম্যাট নিজে থেকে JPG করা হয়েছে (PNG-তে সীমা দেওয়া যায় না)।', en: 'Format was switched to JPG automatically for the KB limit (PNG cannot take a size limit).' })}
+          </p>
+        ) : null}
       </div>
       <div style={{ marginTop: 14 }}>
         <Button onClick={() => void handleResize()} loading={busy} disabled={!file}>

@@ -82,6 +82,12 @@ export interface SpeakState {
   lastDailyDate: string;
   /** Learner-chosen daily XP goal (10/20/30; default 20). */
   dailyGoalXp: number;
+  /** Opt-in daily practice reminder (on-device; see speakReminder.ts). */
+  reminderEnabled: boolean;
+  /** Reminder time "HH:MM" local (default 19:00). */
+  reminderTime: string;
+  /** YYYY-MM-DD the reminder last fired ('' = never). */
+  lastRemindedDate: string;
 }
 
 export const SPEAK_DAILY_GOAL_CHOICES = [10, 20, 30] as const;
@@ -107,6 +113,9 @@ export const EMPTY_SPEAK_STATE: SpeakState = {
   perfectLessons: 0,
   lastDailyDate: '',
   dailyGoalXp: 20,
+  reminderEnabled: false,
+  reminderTime: '19:00',
+  lastRemindedDate: '',
 };
 
 export type SpeakStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -202,6 +211,12 @@ export function loadSpeakState(storage: SpeakStorage | null = defaultStorage()):
       dailyGoalXp: (SPEAK_DAILY_GOAL_CHOICES as readonly number[]).includes(p.dailyGoalXp as number)
         ? (p.dailyGoalXp as number)
         : 20,
+      reminderEnabled: p.reminderEnabled === true,
+      reminderTime:
+        typeof p.reminderTime === 'string' && /^([01]?\d|2[0-3]):[0-5]\d$/.test(p.reminderTime)
+          ? p.reminderTime
+          : '19:00',
+      lastRemindedDate: typeof p.lastRemindedDate === 'string' ? p.lastRemindedDate : '',
     };
   } catch {
     return { ...EMPTY_SPEAK_STATE, completedLessons: [], accessories: [], achievements: [] };
@@ -512,6 +527,25 @@ export function setDailyGoal(
 ): SpeakState {
   if (!(SPEAK_DAILY_GOAL_CHOICES as readonly number[]).includes(goalXp)) return state;
   const next = { ...state, dailyGoalXp: goalXp };
+  saveSpeakState(next, storage);
+  return next;
+}
+
+/** Save reminder preference (invalid time keeps the previous one). */
+export function setReminder(
+  state: SpeakState,
+  patch: { enabled?: boolean; time?: string; lastRemindedDate?: string },
+  storage: SpeakStorage | null = defaultStorage(),
+): SpeakState {
+  const next: SpeakState = {
+    ...state,
+    reminderEnabled: patch.enabled ?? state.reminderEnabled,
+    reminderTime:
+      patch.time !== undefined && /^([01]?\d|2[0-3]):[0-5]\d$/.test(patch.time)
+        ? patch.time
+        : state.reminderTime,
+    lastRemindedDate: patch.lastRemindedDate ?? state.lastRemindedDate,
+  };
   saveSpeakState(next, storage);
   return next;
 }

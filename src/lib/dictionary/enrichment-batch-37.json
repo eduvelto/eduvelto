@@ -1,0 +1,242 @@
+[
+  {
+    "w": "hospital",
+    "ex2": "The hospital opened a new emergency ward yesterday.",
+    "ex2Bn": "হাসপাতালটি গতকাল একটি নতুন জরুরি ওয়ার্ড খুলেছে।",
+    "usageBn": "hospital বিশেষ্য; চিকিৎসা ও রোগীসেবার প্রতিষ্ঠান বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "identification",
+    "ex2": "Please show identification at the main entrance gate.",
+    "ex2Bn": "অনুগ্রহ করে প্রধান প্রবেশদ্বারে শনাক্তকরণের প্রমাণ দেখান।",
+    "usageBn": "identification বিশেষ্য; পরিচয় যাচাই বা শনাক্ত করার প্রক্রিয়া বোঝায়।"
+  },
+  {
+    "w": "imagery",
+    "ex2": "The poem uses vivid imagery of rivers.",
+    "ex2Bn": "কবিতাটিতে নদীর জীবন্ত চিত্রকল্প ব্যবহার করা হয়েছে।",
+    "usageBn": "imagery বিশেষ্য; ভাষায় তৈরি মানসিক ছবি বা বর্ণনামূলক রূপক বোঝায়।"
+  },
+  {
+    "w": "improvement",
+    "ex2": "Regular practice brings steady improvement in speaking skills.",
+    "ex2Bn": "নিয়মিত অনুশীলনে বলার দক্ষতায় ধারাবাহিক উন্নতি আসে।",
+    "usageBn": "improvement বিশেষ্য; আগের চেয়ে ভালো হওয়া বা অগ্রগতি বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "input",
+    "ex2": "We need your input before making decisions.",
+    "ex2Bn": "সিদ্ধান্ত নেওয়ার আগে আমাদের আপনার মতামত প্রয়োজন।",
+    "usageBn": "input বিশেষ্য; মতামত, তথ্য বা অবদান অর্থে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "inquiry",
+    "ex2": "The inquiry revealed several serious administrative mistakes.",
+    "ex2Bn": "তদন্তে বেশ কয়েকটি গুরুতর প্রশাসনিক ভুল প্রকাশ পেয়েছে।",
+    "usageBn": "inquiry বিশেষ্য; তথ্য জানার চেষ্টা বা আনুষ্ঠানিক তদন্ত বোঝায়।"
+  },
+  {
+    "w": "instinct",
+    "ex2": "Birds follow instinct when migrating long distances.",
+    "ex2Bn": "পাখিরা দীর্ঘ দূরত্বে পরিযায়নের সময় প্রবৃত্তি অনুসরণ করে।",
+    "usageBn": "instinct বিশেষ্য; জন্মগত স্বাভাবিক আচরণ বা অন্তঃপ্রেরণা বোঝায়।"
+  },
+  {
+    "w": "integration",
+    "ex2": "Social integration helps newcomers feel accepted here.",
+    "ex2Bn": "সামাজিক সংহতি নতুনদের এখানে গৃহীত বোধ করতে সাহায্য করে।",
+    "usageBn": "integration বিশেষ্য; আলাদা অংশকে একীভূত করার প্রক্রিয়া বোঝায়।"
+  },
+  {
+    "w": "interest",
+    "ex2": "She shows great interest in local history.",
+    "ex2Bn": "তিনি স্থানীয় ইতিহাসে গভীর আগ্রহ দেখান।",
+    "usageBn": "interest বিশেষ্য; কোনো বিষয়ে আগ্রহ বা কৌতূহল বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "interpret",
+    "ex2": "Please interpret this paragraph in simple words.",
+    "ex2Bn": "অনুগ্রহ করে এই অনুচ্ছেদটি সহজ ভাষায় ব্যাখ্যা করুন।",
+    "usageBn": "interpret ক্রিয়া; অর্থ ব্যাখ্যা করা বা অনুবাদ করা বোঝায়।"
+  },
+  {
+    "w": "interpretation",
+    "ex2": "His interpretation of the poem seems convincing.",
+    "ex2Bn": "কবিতাটির তাঁর ব্যাখ্যা বিশ্বাসযোগ্য মনে হচ্ছে।",
+    "usageBn": "interpretation বিশেষ্য; কোনো বিষয়ের ব্যাখ্যা বা অর্থনির্ণয় বোঝায়।"
+  },
+  {
+    "w": "involved",
+    "ex2": "Several teachers were involved in the project.",
+    "ex2Bn": "বেশ কয়েকজন শিক্ষক প্রকল্পটিতে জড়িত ছিলেন।",
+    "usageBn": "involved বিশেষণ; কোনো কাজে জড়িত বা অংশগ্রহণকারী অর্থে ব্যবহৃত।"
+  },
+  {
+    "w": "justify",
+    "ex2": "Nothing can justify cruelty toward innocent animals.",
+    "ex2Bn": "নিরীহ প্রাণীদের প্রতি নিষ্ঠুরতাকে কোনো কিছুই ন্যায্য প্রমাণ করতে পারে না।",
+    "usageBn": "justify ক্রিয়া; কোনো কাজকে ন্যায্য বা যুক্তিসংগত প্রমাণ করা বোঝায়।"
+  },
+  {
+    "w": "laboratory",
+    "ex2": "Students conducted experiments in the science laboratory.",
+    "ex2Bn": "শিক্ষার্থীরা বিজ্ঞান পরীক্ষাগারে পরীক্ষা-নিরীক্ষা চালিয়েছে।",
+    "usageBn": "laboratory বিশেষ্য; বৈজ্ঞানিক পরীক্ষা-নিরীক্ষার বিশেষ কক্ষ বোঝায়।"
+  },
+  {
+    "w": "laser",
+    "ex2": "The laser beam cut through thick metal.",
+    "ex2Bn": "লেজার রশ্মি মোটা ধাতু কেটে ফেলেছিল।",
+    "usageBn": "laser বিশেষ্য; তীব্র একরঙা আলোকরশ্মি তৈরির যন্ত্র বা রশ্মি বোঝায়।"
+  },
+  {
+    "w": "latest",
+    "ex2": "Read the latest news before leaving home.",
+    "ex2Bn": "বাড়ি থেকে বের হওয়ার আগে সর্বশেষ খবর পড়ুন।",
+    "usageBn": "latest বিশেষণ; সবচেয়ে সাম্প্রতিক বা সর্বশেষ অর্থে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "leaf",
+    "ex2": "A green leaf fell onto the path.",
+    "ex2Bn": "একটি সবুজ পাতা পথের ওপর পড়েছিল।",
+    "usageBn": "leaf বিশেষ্য; গাছের পাতা অর্থে সাধারণত ব্যবহৃত হয়।"
+  },
+  {
+    "w": "lend",
+    "ex2": "Please lend me your notebook for tonight.",
+    "ex2Bn": "অনুগ্রহ করে আজ রাতের জন্য আপনার খাতাটি আমাকে ধার দিন।",
+    "usageBn": "lend ক্রিয়া; সাময়িকভাবে ধার দেওয়া অর্থে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "lip",
+    "ex2": "She bit her lip during the interview.",
+    "ex2Bn": "সাক্ষাৎকারের সময় তিনি তাঁর ঠোঁট কামড়েছিলেন।",
+    "usageBn": "lip বিশেষ্য; মুখের উপরের বা নিচের ঠোঁট বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "live",
+    "ex2": "They live in a small village nearby.",
+    "ex2Bn": "তাঁরা কাছের একটি ছোট গ্রামে বাস করেন।",
+    "usageBn": "live ক্রিয়া; কোথাও বাস করা বা জীবিত থাকা অর্থে বোঝায়।"
+  },
+  {
+    "w": "lorry",
+    "ex2": "A lorry carried bricks to the site.",
+    "ex2Bn": "একটি ট্রাক নির্মাণস্থলে ইট বহন করেছিল।",
+    "usageBn": "lorry বিশেষ্য; ব্রিটিশ ইংরেজিতে পণ্যবাহী ট্রাক বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "love",
+    "ex2": "Children love hearing stories about brave animals.",
+    "ex2Bn": "শিশুরা সাহসী প্রাণীদের গল্প শুনতে ভালোবাসে।",
+    "usageBn": "love ক্রিয়া; গভীর ভালোবাসা বা খুব পছন্দ করা বোঝায়।"
+  },
+  {
+    "w": "magazine",
+    "ex2": "This magazine publishes articles about science monthly.",
+    "ex2Bn": "এই ম্যাগাজিনটি প্রতি মাসে বিজ্ঞানবিষয়ক প্রবন্ধ প্রকাশ করে।",
+    "usageBn": "magazine বিশেষ্য; নিয়মিত প্রকাশিত সাময়িকী বা পত্রিকা বোঝায়।"
+  },
+  {
+    "w": "maintenance",
+    "ex2": "Regular maintenance keeps the machine working safely.",
+    "ex2Bn": "নিয়মিত রক্ষণাবেক্ষণ যন্ত্রটিকে নিরাপদে চালু রাখে।",
+    "usageBn": "maintenance বিশেষ্য; যন্ত্র বা ভবন ঠিক রাখার কাজ বোঝায়।"
+  },
+  {
+    "w": "map",
+    "ex2": "Check the map before starting your journey.",
+    "ex2Bn": "যাত্রা শুরু করার আগে মানচিত্রটি দেখে নিন।",
+    "usageBn": "map বিশেষ্য; কোনো এলাকার অবস্থান দেখানো মানচিত্র বোঝায়।"
+  },
+  {
+    "w": "message",
+    "ex2": "Send me a message after reaching home.",
+    "ex2Bn": "বাড়িতে পৌঁছানোর পর আমাকে একটি বার্তা পাঠান।",
+    "usageBn": "message বিশেষ্য; লিখিত বা মৌখিক বার্তা অর্থে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "observation",
+    "ex2": "Careful observation revealed a tiny crack there.",
+    "ex2Bn": "সতর্ক পর্যবেক্ষণে সেখানে একটি ছোট ফাটল ধরা পড়েছিল।",
+    "usageBn": "observation বিশেষ্য; মনোযোগ দিয়ে দেখা বা পর্যবেক্ষণ করা বোঝায়।"
+  },
+  {
+    "w": "operation",
+    "ex2": "The operation lasted nearly three hours today.",
+    "ex2Bn": "অস্ত্রোপচারটি আজ প্রায় তিন ঘণ্টা ধরে চলেছিল।",
+    "usageBn": "operation বিশেষ্য; অস্ত্রোপচার বা কোনো কার্যক্রম পরিচালনা বোঝায়।"
+  },
+  {
+    "w": "opposition",
+    "ex2": "Strong opposition delayed the proposed new law.",
+    "ex2Bn": "তীব্র বিরোধিতা প্রস্তাবিত নতুন আইনটিকে বিলম্বিত করেছিল।",
+    "usageBn": "opposition বিশেষ্য; কোনো প্রস্তাবের বিরোধিতা বা বিরোধী পক্ষ বোঝায়।"
+  },
+  {
+    "w": "organizer",
+    "ex2": "The organizer welcomed every guest warmly yesterday.",
+    "ex2Bn": "সংগঠক গতকাল প্রতিটি অতিথিকে উষ্ণভাবে স্বাগত জানিয়েছিলেন।",
+    "usageBn": "organizer বিশেষ্য; অনুষ্ঠান বা কাজের আয়োজক ব্যক্তি বোঝায়।"
+  },
+  {
+    "w": "overwhelm",
+    "ex2": "Too much work can overwhelm new employees.",
+    "ex2Bn": "অতিরিক্ত কাজ নতুন কর্মীদের অভিভূত করে ফেলতে পারে।",
+    "usageBn": "overwhelm ক্রিয়া; চাপ বা আবেগে সম্পূর্ণ অভিভূত করা বোঝায়।"
+  },
+  {
+    "w": "pad",
+    "ex2": "Write your notes on a small pad.",
+    "ex2Bn": "একটি ছোট প্যাডে আপনার নোট লিখুন।",
+    "usageBn": "pad বিশেষ্য; লেখার কাগজের প্যাড বা নরম আবরণ বোঝায়।"
+  },
+  {
+    "w": "pan",
+    "ex2": "Heat some oil in a wide pan.",
+    "ex2Bn": "একটি চওড়া কড়াইয়ে কিছু তেল গরম করুন।",
+    "usageBn": "pan বিশেষ্য; রান্নার কড়াই বা তাওয়া জাতীয় পাত্র বোঝায়।"
+  },
+  {
+    "w": "participant",
+    "ex2": "Every participant received a certificate after training.",
+    "ex2Bn": "প্রতিটি অংশগ্রহণকারী প্রশিক্ষণের পর একটি সনদ পেয়েছিলেন।",
+    "usageBn": "participant বিশেষ্য; কোনো অনুষ্ঠানে অংশগ্রহণকারী ব্যক্তি বোঝায়।"
+  },
+  {
+    "w": "passion",
+    "ex2": "Her passion for music inspires many students.",
+    "ex2Bn": "সংগীতের প্রতি তাঁর প্রবল আগ্রহ অনেক শিক্ষার্থীকে অনুপ্রাণিত করে।",
+    "usageBn": "passion বিশেষ্য; প্রবল আগ্রহ, ভালোবাসা বা আবেগ বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "pollution",
+    "ex2": "Air pollution harms children in crowded cities.",
+    "ex2Bn": "বায়ুদূষণ জনবহুল শহরের শিশুদের ক্ষতি করে।",
+    "usageBn": "pollution বিশেষ্য; পরিবেশের দূষণ বা ক্ষতিকর মিশ্রণ বোঝায়।"
+  },
+  {
+    "w": "pond",
+    "ex2": "Ducks swim across the quiet village pond.",
+    "ex2Bn": "হাঁসগুলো শান্ত গ্রামের পুকুরে সাঁতার কাটে।",
+    "usageBn": "pond বিশেষ্য; ছোট জলাশয় বা পুকুর অর্থে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "popularity",
+    "ex2": "The singer's popularity grew after that performance.",
+    "ex2Bn": "সেই পরিবেশনার পর গায়কটির জনপ্রিয়তা বেড়েছিল।",
+    "usageBn": "popularity বিশেষ্য; অনেকের কাছে পরিচিত ও পছন্দের হওয়া বোঝায়।"
+  },
+  {
+    "w": "previous",
+    "ex2": "We met during the previous school term.",
+    "ex2Bn": "পূর্ববর্তী শিক্ষা-মেয়াদে আমাদের দেখা হয়েছিল।",
+    "usageBn": "previous বিশেষণ; ঠিক আগের বা পূর্ববর্তী কিছু বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "priority",
+    "ex2": "Safety should remain our highest priority always.",
+    "ex2Bn": "নিরাপত্তা সবসময় আমাদের সর্বোচ্চ অগ্রাধিকার থাকা উচিত।",
+    "usageBn": "priority বিশেষ্য; সবচেয়ে গুরুত্বপূর্ণ বিষয় বা অগ্রাধিকার বোঝায়।"
+  }
+]

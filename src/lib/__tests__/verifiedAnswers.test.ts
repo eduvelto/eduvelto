@@ -77,7 +77,42 @@ describe('Verified Answers Hub data', () => {
       expect(a, slug).toBeDefined();
       expect(a!.answerBn.length, slug).toBeGreaterThanOrEqual(2);
       expect(a!.answerEn.length, slug).toBeGreaterThanOrEqual(2);
-      expect(a!.details?.length, slug).toBe(3);
+      expect(a!.details?.length ?? 0, slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('the 58 thin answers (21 Dec 2026 batch) carry depth in both languages', () => {
+    // Measured <150 main-content words live on 21 Dec 2026; each
+    // gained 3 original paragraphs per language + 2 detail rows.
+    const enriched = [
+      'du-ka-unit-pattern', 'nursing-admission-pattern', 'ssc-gpa-calculation',
+      'hsc-gpa-calculation', 'ip-address', 'take-screenshot-mac',
+      'delete-instagram-account', 'recover-gmail-account-forgot-password', 'free-up-storage-space-phone',
+      'phone-battery-draining-so-fast', 'fix-wi-fi-connected-but-has-no-internet', 'transfer-photos-phone-computer',
+      'check-sims-registered-nid-bangladesh', 'check-bkash-balance-mini-statement', 'speed-up-slow-computer',
+      'back-up-photos-contacts', 'connect-phone-screen-tv-cast-mirror', 'change-phone-s-language-bangla',
+      'ai', 'use-chatgpt', 'write-good-prompt-chatgpt',
+      'use-ai-summarise-text-article', 'chatgpt-free-free-plan-include', 'interview-strengths',
+      'interview-weaknesses', 'how-long-e-passport-takes', 'get-police-clearance-certificate-bangladesh',
+      'what-is-tin-certificate', 'apply-driving-licence-bangladesh', 'difference-e-passport-mrp',
+      'file-income-tax-return-online-bangladesh', 'tax-free-income-limit-bangladesh', 'pay-land-development-tax-online',
+      'check-land-record-khatian-online', 'apply-land-mutation-online', 'pay-government-fees-bkash',
+      'check-electricity-bill-online-bangladesh', 'check-nid-status-online', 'get-duplicate-nid-lost',
+      'last-date-income-tax-return-without-penalty', 'tie-a-tie', 'boil-an-egg',
+      'make-pancakes', 'make-french-toast', 'check-if-egg-fresh',
+      'save-money-everyday-expenses', 'what-causes-thunder-lightning', 'why-is-sea-salty',
+      'why-does-moon-change-shape', 'why-do-we-dream', 'why-does-ice-float-water',
+      'what-causes-day-night', 'why-is-there-leap-year', 'how-is-star-born',
+      'why-do-we-yawn', 'why-do-cats-purr', 'factorial-of-100',
+      'check-weather',
+    ];
+    expect(enriched).toHaveLength(58);
+    for (const slug of enriched) {
+      const a = verifiedAnswerBySlug(slug);
+      expect(a, slug).toBeDefined();
+      expect(a!.answerBn.length, slug).toBeGreaterThanOrEqual(4);
+      expect(a!.answerEn.length, slug).toBeGreaterThanOrEqual(4);
+      expect(a!.details?.length ?? 0, slug).toBeGreaterThanOrEqual(2);
     }
   });
 

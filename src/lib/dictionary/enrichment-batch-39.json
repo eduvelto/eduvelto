@@ -1,0 +1,242 @@
+[
+  {
+    "w": "visitor",
+    "ex2": "Every visitor signed the guest book today.",
+    "ex2Bn": "প্রত্যেক অতিথি আজ অতিথি-বইয়ে স্বাক্ষর করেছেন।",
+    "usageBn": "visitor বিশেষ্য; বেড়াতে বা কোনো কাজে আসা ব্যক্তিকে বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "water",
+    "ex2": "Please drink some water before starting work.",
+    "ex2Bn": "কাজ শুরু করার আগে অনুগ্রহ করে কিছু পানি পান করুন।",
+    "usageBn": "water বিশেষ্য; পানীয় ও দৈনন্দিন ব্যবহারের পানি বোঝাতে সাধারণ শব্দ।"
+  },
+  {
+    "w": "way",
+    "ex2": "This way leads directly to the station.",
+    "ex2Bn": "এই পথটি সরাসরি স্টেশনের দিকে গেছে।",
+    "usageBn": "way বিশেষ্য; পথ বোঝাতে এবং উপায় বা পদ্ধতি বোঝাতেও ব্যবহৃত হয়।"
+  },
+  {
+    "w": "weather",
+    "ex2": "The weather turned cold after heavy rain.",
+    "ex2Bn": "ভারী বৃষ্টির পর আবহাওয়া ঠান্ডা হয়ে গেল।",
+    "usageBn": "weather বিশেষ্য; কোনো সময়ের তাপ, বৃষ্টি ও বাতাসের অবস্থা বোঝায়।"
+  },
+  {
+    "w": "weed",
+    "ex2": "Farmers removed every weed from the field.",
+    "ex2Bn": "কৃষকেরা মাঠ থেকে প্রতিটি আগাছা তুলে ফেললেন।",
+    "usageBn": "weed বিশেষ্য; ফসলের ক্ষতি করে এমন অনাকাঙ্ক্ষিত গাছ বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "wheat",
+    "ex2": "Golden wheat covered the wide rural field.",
+    "ex2Bn": "সোনালি গম বিস্তীর্ণ গ্রাম্য মাঠটি ঢেকে রেখেছিল।",
+    "usageBn": "wheat বিশেষ্য; আটা ও রুটি তৈরিতে ব্যবহৃত প্রধান শস্য বোঝায়।"
+  },
+  {
+    "w": "wing",
+    "ex2": "The bird injured its left wing yesterday.",
+    "ex2Bn": "পাখিটি গতকাল তার বাম ডানায় আঘাত পেয়েছিল।",
+    "usageBn": "wing বিশেষ্য; পাখি বা পতঙ্গের ওড়ার অঙ্গ বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "worm",
+    "ex2": "A small worm moved through wet soil.",
+    "ex2Bn": "একটি ছোট কেঁচো ভেজা মাটির মধ্য দিয়ে চলল।",
+    "usageBn": "worm বিশেষ্য; লম্বা নরম দেহের ছোট প্রাণী, বিশেষত কেঁচো বোঝায়।"
+  },
+  {
+    "w": "abundance",
+    "ex2": "The garden produced vegetables in great abundance.",
+    "ex2Bn": "বাগানটিতে প্রচুর পরিমাণে সবজি উৎপন্ন হয়েছিল।",
+    "usageBn": "abundance বিশেষ্য; প্রয়োজনের চেয়ে অনেক বেশি পরিমাণ বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "actual",
+    "ex2": "The actual cost exceeded our first estimate.",
+    "ex2Bn": "প্রকৃত খরচ আমাদের প্রথম অনুমানের চেয়ে বেশি হয়েছিল।",
+    "usageBn": "actual বিশেষণ; অনুমান নয়, বাস্তবে যা আছে তা বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "adequate",
+    "ex2": "We have adequate time for careful revision.",
+    "ex2Bn": "সতর্কভাবে পুনরায় পড়ার জন্য আমাদের পর্যাপ্ত সময় আছে।",
+    "usageBn": "adequate বিশেষণ; প্রয়োজনের জন্য যথেষ্ট পরিমাণ বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "admission",
+    "ex2": "Her admission to college was confirmed yesterday.",
+    "ex2Bn": "গতকাল কলেজে তার ভর্তি নিশ্চিত হয়েছিল।",
+    "usageBn": "admission বিশেষ্য; শিক্ষাপ্রতিষ্ঠানে ভর্তি বা প্রবেশের অনুমতি বোঝায়।"
+  },
+  {
+    "w": "advertisement",
+    "ex2": "That advertisement appeared in yesterday's morning newspaper.",
+    "ex2Bn": "ওই বিজ্ঞাপনটি গতকালের সকালের সংবাদপত্রে প্রকাশিত হয়েছিল।",
+    "usageBn": "advertisement বিশেষ্য; পণ্য বা সেবার প্রচারের ঘোষণা বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "airline",
+    "ex2": "The airline delayed flights because of fog.",
+    "ex2Bn": "কুয়াশার কারণে বিমান সংস্থাটি ফ্লাইট বিলম্বিত করেছিল।",
+    "usageBn": "airline বিশেষ্য; যাত্রী পরিবহনকারী বিমান কোম্পানি বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "ambulance",
+    "ex2": "An ambulance arrived quickly at the hospital.",
+    "ex2Bn": "একটি অ্যাম্বুলেন্স দ্রুত হাসপাতালে পৌঁছেছিল।",
+    "usageBn": "ambulance বিশেষ্য; অসুস্থ বা আহত ব্যক্তি বহনের জরুরি যান বোঝায়।"
+  },
+  {
+    "w": "and",
+    "ex2": "Tea and biscuits were served to guests.",
+    "ex2Bn": "অতিথিদের চা এবং বিস্কুট পরিবেশন করা হয়েছিল।",
+    "usageBn": "and সংযোজক অব্যয়; দুটি শব্দ, বাক্যাংশ বা বাক্যকে যুক্ত করতে ব্যবহৃত।"
+  },
+  {
+    "w": "arena",
+    "ex2": "Thousands gathered inside the arena for finals.",
+    "ex2Bn": "ফাইনালের জন্য হাজার হাজার মানুষ ক্রীড়াঙ্গনের ভেতরে জড়ো হয়েছিল।",
+    "usageBn": "arena বিশেষ্য; খেলাধুলা বা অনুষ্ঠানের বড় উন্মুক্ত স্থান বোঝায়।"
+  },
+  {
+    "w": "arise",
+    "ex2": "Problems may arise during the long journey.",
+    "ex2Bn": "দীর্ঘ যাত্রার সময় সমস্যা দেখা দিতে পারে।",
+    "usageBn": "arise ক্রিয়া; সমস্যা বা প্রশ্ন হঠাৎ দেখা দেওয়া বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "arrest",
+    "ex2": "Police announced his arrest after the investigation.",
+    "ex2Bn": "তদন্তের পর পুলিশ তার গ্রেপ্তারের কথা ঘোষণা করেছিল।",
+    "usageBn": "arrest বিশেষ্য; আইন প্রয়োগকারী কর্তৃক আটক করার ঘটনা বোঝায়।"
+  },
+  {
+    "w": "arrival",
+    "ex2": "Her arrival surprised everyone at the station.",
+    "ex2Bn": "তার আগমন স্টেশনে সবাইকে অবাক করেছিল।",
+    "usageBn": "arrival বিশেষ্য; কোনো স্থানে পৌঁছানো বা আসার ঘটনা বোঝায়।"
+  },
+  {
+    "w": "assessment",
+    "ex2": "The assessment tested reading and writing skills.",
+    "ex2Bn": "মূল্যায়নটিতে পড়া ও লেখার দক্ষতা পরীক্ষা করা হয়েছিল।",
+    "usageBn": "assessment বিশেষ্য; দক্ষতা বা কাজের মান যাচাই করা বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "attain",
+    "ex2": "Students can attain success through regular practice.",
+    "ex2Bn": "শিক্ষার্থীরা নিয়মিত অনুশীলনের মাধ্যমে সাফল্য অর্জন করতে পারে।",
+    "usageBn": "attain ক্রিয়া; চেষ্টা করে লক্ষ্য বা সাফল্য অর্জন করা বোঝায়।"
+  },
+  {
+    "w": "authority",
+    "ex2": "The authority issued new rules for schools.",
+    "ex2Bn": "কর্তৃপক্ষ বিদ্যালয়গুলোর জন্য নতুন নিয়ম জারি করেছিল।",
+    "usageBn": "authority বিশেষ্য; সিদ্ধান্ত নেওয়ার ক্ষমতা বা কর্তৃপক্ষ বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "badge",
+    "ex2": "Each officer wore a shiny metal badge.",
+    "ex2Bn": "প্রত্যেক কর্মকর্তা একটি চকচকে ধাতব পরিচয়চিহ্ন পরেছিলেন।",
+    "usageBn": "badge বিশেষ্য; পরিচয় বা পদমর্যাদা বোঝানো ছোট চিহ্নকে বোঝায়।"
+  },
+  {
+    "w": "balanced",
+    "ex2": "A balanced diet keeps the body healthy.",
+    "ex2Bn": "সুষম খাদ্য শরীরকে সুস্থ রাখে।",
+    "usageBn": "balanced বিশেষণ; সব উপাদান যথাযথ অনুপাতে থাকা অবস্থা বোঝায়।"
+  },
+  {
+    "w": "bar",
+    "ex2": "He held the iron bar very tightly.",
+    "ex2Bn": "সে লোহার দণ্ডটি খুব শক্ত করে ধরেছিল।",
+    "usageBn": "bar বিশেষ্য; লম্বা শক্ত দণ্ড বা শিক বোঝাতে এখানে ব্যবহৃত হয়েছে।"
+  },
+  {
+    "w": "bat",
+    "ex2": "A bat flew silently across the evening sky.",
+    "ex2Bn": "একটি বাদুড় সন্ধ্যার আকাশ পেরিয়ে নীরবে উড়ে গেল।",
+    "usageBn": "bat বিশেষ্য; রাতে ওড়া স্তন্যপায়ী প্রাণী বাদুড় বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "between",
+    "ex2": "The shop sits between two tall buildings.",
+    "ex2Bn": "দোকানটি দুটি উঁচু ভবনের মাঝখানে অবস্থিত।",
+    "usageBn": "between পদান্বয়ী অব্যয়; দুটি ব্যক্তি বা বস্তুর মাঝখানে বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "box",
+    "ex2": "She placed old letters inside a box.",
+    "ex2Bn": "সে পুরোনো চিঠিগুলো একটি বাক্সের ভেতরে রেখেছিল।",
+    "usageBn": "box বিশেষ্য; জিনিস রাখার ঢাকনাযুক্ত পাত্র বা বাক্স বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "brand",
+    "ex2": "This brand sells reliable and affordable shoes.",
+    "ex2Bn": "এই ব্র্যান্ডটি নির্ভরযোগ্য ও সাশ্রয়ী জুতা বিক্রি করে।",
+    "usageBn": "brand বিশেষ্য; নির্দিষ্ট কোম্পানির পণ্যের পরিচিত নাম বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "bridge",
+    "ex2": "Workers repaired the bridge after the flood.",
+    "ex2Bn": "বন্যার পর শ্রমিকেরা সেতুটি মেরামত করেছিলেন।",
+    "usageBn": "bridge বিশেষ্য; নদী বা রাস্তা পার হওয়ার নির্মিত পথ বোঝায়।"
+  },
+  {
+    "w": "camp",
+    "ex2": "Students stayed at a camp near hills.",
+    "ex2Bn": "শিক্ষার্থীরা পাহাড়ের কাছে একটি শিবিরে ছিল।",
+    "usageBn": "camp বিশেষ্য; অস্থায়ীভাবে থাকার শিবির বা তাঁবুর স্থান বোঝায়।"
+  },
+  {
+    "w": "chest",
+    "ex2": "He felt pain in his chest suddenly.",
+    "ex2Bn": "সে হঠাৎ তার বুকে ব্যথা অনুভব করল।",
+    "usageBn": "chest বিশেষ্য; ঘাড় থেকে পেট পর্যন্ত শরীরের সামনের অংশ বোঝায়।"
+  },
+  {
+    "w": "chip",
+    "ex2": "A chip fell from the broken plate.",
+    "ex2Bn": "ভাঙা থালা থেকে একটি ছোট টুকরো পড়ে গেল।",
+    "usageBn": "chip বিশেষ্য; কোনো বস্তু থেকে ভেঙে যাওয়া ছোট টুকরো বোঝায়।"
+  },
+  {
+    "w": "client",
+    "ex2": "The client approved the final design today.",
+    "ex2Bn": "গ্রাহক আজ চূড়ান্ত নকশাটি অনুমোদন করেছেন।",
+    "usageBn": "client বিশেষ্য; সেবা গ্রহণকারী ব্যক্তি বা প্রতিষ্ঠান বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "cloud",
+    "ex2": "A dark cloud covered the bright sun.",
+    "ex2Bn": "একটি কালো মেঘ উজ্জ্বল সূর্যটিকে ঢেকে দিল।",
+    "usageBn": "cloud বিশেষ্য; আকাশে ভাসমান জলকণার সমষ্টি বা মেঘ বোঝাতে ব্যবহৃত।"
+  },
+  {
+    "w": "code",
+    "ex2": "Enter the code to unlock the door.",
+    "ex2Bn": "দরজা খুলতে সংকেতটি প্রবেশ করান।",
+    "usageBn": "code বিশেষ্য; গোপন বা নির্দিষ্ট অর্থের সংকেত বোঝাতে ব্যবহৃত হয়।"
+  },
+  {
+    "w": "colour",
+    "ex2": "Green is my favourite colour for clothes.",
+    "ex2Bn": "পোশাকের জন্য সবুজ আমার প্রিয় রং।",
+    "usageBn": "colour বিশেষ্য; লাল, সবুজ ইত্যাদি রং বোঝাতে ব্রিটিশ বানানে ব্যবহৃত।"
+  },
+  {
+    "w": "competence",
+    "ex2": "Her competence impressed everyone during the interview.",
+    "ex2Bn": "সাক্ষাৎকারের সময় তার যোগ্যতা সবাইকে মুগ্ধ করেছিল।",
+    "usageBn": "competence বিশেষ্য; কাজ ভালোভাবে করার দক্ষতা ও যোগ্যতা বোঝায়।"
+  },
+  {
+    "w": "connect",
+    "ex2": "Please connect the printer to this computer.",
+    "ex2Bn": "অনুগ্রহ করে প্রিন্টারটি এই কম্পিউটারের সঙ্গে যুক্ত করুন।",
+    "usageBn": "connect ক্রিয়া; দুটি বস্তু বা যন্ত্রকে পরস্পর যুক্ত করা বোঝায়।"
+  }
+]

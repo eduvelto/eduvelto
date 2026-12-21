@@ -13,7 +13,8 @@ import { ToolHero, ButtonRow, labelStyle, cardStyle, primaryButtonStyle, buttonS
 import {
   ASPECT_RATIOS, CAPTION_LANGUAGES, CAPTION_STYLES, MOTION_PRESETS, activeCue,
   activeWordIndex, appendRecognizedCues, assignTimings, cuesFromChunks,
-  detectSilences, keepSegments, mixToMono, motionProgress, remapCuesAfterCut,
+  detectSilences, keepSegments, mixToMono, motionProgress, parseCaptionText,
+  remapCuesAfterCut, repairCues, shiftCues,
   replaceWordInCue, silenceSavings, splitTranscript, toAss, toSrt, toVtt,
   validateCues, wrapCaptionWords,
   type CaptionCue, type CaptionStyle, type CueIssue, type SilenceSegment, type TranscriptChunk,
@@ -115,6 +116,32 @@ export function CaptionMakerTool() {
     setNotice(file.size > 200 * 1024 * 1024
       ? t({ bn: 'বড় ফাইল: নীরব অংশ খোঁজা ও ভিডিও export ধীর হতে পারে বা ব্যর্থ হতে পারে। SRT/VTT/ASS export ঠিক থাকবে।', en: 'Large file: silence analysis and video export may be slow or fail. SRT/VTT/ASS export still works.' })
       : '');
+  };
+
+  const importCaptionFile = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      const parsed = parseCaptionText(await file.text());
+      if (!parsed.length) {
+        setError(t({ bn: 'এই ফাইলে SRT/VTT ক্যাপশন পাওয়া যায়নি।', en: 'No SRT/VTT captions found in this file.' }));
+        return;
+      }
+      if (cues.length && !window.confirm(t({ bn: 'আগের ক্যাপশন লাইনগুলো বদলে import করা লাইন বসবে। চলবে?', en: 'This replaces the current caption lines with the imported ones. Continue?' }))) return;
+      setCues(parsed);
+      setError('');
+      setNotice(t({ bn: `${parsed.length}টি ক্যাপশন লাইন import হয়েছে। সময় মিলিয়ে ঠিক করুন।`, en: `Imported ${parsed.length} caption lines. Check the timings.` }));
+    } catch {
+      setError(t({ bn: 'ফাইলটি পড়া যায়নি।', en: 'Could not read that file.' }));
+    }
+  };
+
+  const fixTimings = () => {
+    const report = repairCues(cues);
+    setCues(report.cues);
+    setNotice(t({
+      bn: `সময় ঠিক হয়েছে: ${report.changed}টি লাইন বদলেছে${report.dropped ? `, ${report.dropped}টি বাদ গেছে` : ''}।`,
+      en: `Timing fixed: ${report.changed} line(s) changed${report.dropped ? `, ${report.dropped} dropped` : ''}.`,
+    }));
   };
 
   const buildFromTranscript = () => {
@@ -767,6 +794,10 @@ export function CaptionMakerTool() {
         </button>
       </ButtonRow>
 
+      <label style={labelStyle} htmlFor="cap-import">{t({ bn: 'অথবা তৈরি SRT/VTT ফাইল import করুন', en: 'Or import an existing SRT/VTT file' })}</label>
+      <input id="cap-import" type="file" accept=".srt,.vtt,text/plain"
+        onChange={(e) => { void importCaptionFile(e.target.files?.[0]); e.target.value = ''; }} />
+
       {silenceChecked && !silences.length ? (
         <p style={noteStyle}>{t({ bn: 'কোনো লম্বা নীরব অংশ পাওয়া যায়নি।', en: 'No long silent parts were found.' })}</p>
       ) : null}
@@ -835,6 +866,15 @@ export function CaptionMakerTool() {
             </div>
           ))}
           <ButtonRow>
+            <button type="button" style={buttonStyle} onClick={fixTimings}>
+              {t({ bn: 'Overlap/সময় ঠিক করুন', en: 'Fix overlaps & timing' })}
+            </button>
+            <button type="button" style={buttonStyle} onClick={() => setCues((prev) => shiftCues(prev, -0.5))}>
+              {t({ bn: 'সব ০.৫s আগে', en: 'Shift all -0.5s' })}
+            </button>
+            <button type="button" style={buttonStyle} onClick={() => setCues((prev) => shiftCues(prev, 0.5))}>
+              {t({ bn: 'সব ০.৫s পরে', en: 'Shift all +0.5s' })}
+            </button>
             <button type="button" style={buttonStyle} onClick={addCue}>{t({ bn: 'লাইন যোগ করুন', en: 'Add line' })}</button>
             <button type="button" style={primaryButtonStyle} onClick={() => downloadCaptions('eduvelto-captions.srt', toSrt(cues))}>SRT</button>
             <button type="button" style={buttonStyle} onClick={() => downloadCaptions('eduvelto-captions.vtt', toVtt(cues))}>VTT</button>

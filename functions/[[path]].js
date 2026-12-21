@@ -400,6 +400,7 @@ const NEWS_SLUGS = new Set([
   'sweden-university-admissions-autumn-2027',
   'leicester-great-scholarship-bangladesh-2027',
   'mbbs-bds-admission-schedule-rescrutiny-2026-27',
+  'anso-cas-twas-unesco-phd-scholarship-2027',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity
