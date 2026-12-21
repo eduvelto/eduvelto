@@ -394,6 +394,7 @@ const NEWS_SLUGS = new Set([
   'bank-cyber-threat-online-services-limited-december-2026',
   'unesco-273-million-out-of-school-2024',
   'mbbs-first-taskia-nusrat-ishra-2026',
+  'police-clearance-certificate-fee-1725-vat-december-2026',
 ]);
 // services/<slug> guide pages (App.tsx ServicesDetailPage routes,
 // 3 Dec 2026). MUST match src/lib/services.ts slugs — the parity

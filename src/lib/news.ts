@@ -2407,6 +2407,37 @@ export const NEWS_ITEMS: NewsItem[] = [
     additionalSources: [{ nameBn: 'ডেইলি স্টার বাংলা', nameEn: 'The Daily Star Bangla', url: 'https://bangla.thedailystar.net/health/news-3991856' }],
     verifiedDate: '2026-12-21',
   },
+  {
+    slug: 'police-clearance-certificate-fee-1725-vat-december-2026',
+    categoryBn: 'বাংলাদেশ সংবাদ', categoryEn: 'Bangladesh News', date: '2026-12-21',
+    headlineBn: 'পুলিশ ক্লিয়ারেন্স সনদের ফি বেড়ে ১ হাজার ৭২৫ টাকা, আজ থেকে কার্যকর',
+    headlineEn: 'Police Clearance Certificate Fee Rises to Tk 1,725 from Today',
+    seoTitleBn: 'পুলিশ ক্লিয়ারেন্স ফি বেড়ে ১,৭২৫ টাকা',
+    seoTitleEn: 'Police Clearance Fee Now Tk 1,725',
+    summaryBn: 'আজ ২১ ডিসেম্বর থেকে পুলিশ ক্লিয়ারেন্স সনদের আবেদন ফির সঙ্গে ১৫ শতাংশ ভ্যাট যোগ হয়েছে। ১ হাজার ৫০০ টাকার ফির সঙ্গে ২২৫ টাকা ভ্যাট মিলিয়ে এখন মোট ১ হাজার ৭২৫ টাকা দিতে হবে।',
+    summaryEn: 'From today, 21 December, a 15 per cent VAT has been added to the police clearance certificate application fee. With Tk 225 VAT on the Tk 1,500 fee, applicants now pay Tk 1,725 in total.',
+    storyBn: [
+      'ঢাকা, ২১ ডিসেম্বর ২০২৬: বিদেশে চাকরি, উচ্চশিক্ষা বা স্থায়ী বসবাসের জন্য পুলিশ ক্লিয়ারেন্স সনদ নিতে আজ সোমবার থেকে বাড়তি টাকা গুনতে হচ্ছে। আবেদন ফির সঙ্গে নতুন করে যুক্ত হয়েছে ১৫ শতাংশ মূল্য সংযোজন কর (মূসক) বা ভ্যাট। বাংলাদেশ পুলিশের অনলাইন পুলিশ ক্লিয়ারেন্স পোর্টালে রোববার প্রকাশিত এক বিজ্ঞপ্তিতে এ তথ্য জানানো হয়েছে।',
+      'এত দিন পুলিশ ক্লিয়ারেন্স সনদের আবেদন ফি ছিল ১ হাজার ৫০০ টাকা। এর সঙ্গে ১৫ শতাংশ হারে ২২৫ টাকা ভ্যাট যোগ হওয়ায় এখন থেকে আবেদনকারীদের মোট ১ হাজার ৭২৫ টাকা পরিশোধ করতে হবে। বিজ্ঞপ্তি অনুযায়ী, ২১ ডিসেম্বর থেকে এই নতুন ফি কার্যকর হয়েছে।',
+      'অনলাইনে এ-চালানের মাধ্যমে ফি পরিশোধের ক্ষেত্রে আবেদনকারীর নির্বাচিত ব্যাংক, ডেবিট বা ক্রেডিট কার্ড কিংবা মোবাইল আর্থিক সেবাদাতা প্রতিষ্ঠানের নির্ধারিত সার্ভিস চার্জও প্রযোজ্য হবে। অর্থাৎ অনলাইনে পেমেন্ট করলে ১ হাজার ৭২৫ টাকার বাইরেও কিছুটা বাড়তি খরচ হতে পারে, যার পরিমাণ নির্ভর করবে কোন মাধ্যমে টাকা দেওয়া হচ্ছে তার ওপর।',
+      'আবেদন করতে হবে বাংলাদেশ পুলিশের নির্ধারিত ওয়েবসাইট pcc.police.gov.bd-তে নিবন্ধন করে; নিবন্ধনের পর নিজের জন্য কিংবা অন্য কারও পক্ষেও আবেদন করা যায়। আবেদনকারীর পাসপোর্টের মেয়াদ কমপক্ষে তিন মাস থাকতে হবে। পুলিশ সদর দপ্তরের নাগরিক সনদ (সিটিজেন চার্টার) অনুযায়ী পুলিশ ক্লিয়ারেন্স সনদ দেওয়ার নির্ধারিত সময় তিন থেকে সাত দিন। আবেদনের সর্বশেষ অবস্থা জানতে মোবাইলের মেসেজ অপশনে ইংরেজিতে PCC S লিখে একটি স্পেস দিয়ে আবেদনের রেফারেন্স নম্বর লিখে ২৬৯৬৯ নম্বরে পাঠালে ফিরতি খুদে বার্তায় অবস্থা জানা যাবে।',
+    ],
+    storyEn: [
+      'Dhaka, 21 December 2026: Anyone who needs a police clearance certificate for a job abroad, higher education or permanent residence overseas will pay more from today, Monday, as a 15 per cent value added tax (VAT) has been added to the application fee. The revised charge was announced in a notice published on the Bangladesh Police online police clearance portal on Sunday.',
+      'The application fee was Tk 1,500. With Tk 225 in VAT added at 15 per cent, applicants must now pay Tk 1,725 in total. According to the notice, the new fee takes effect from 21 December.',
+      'Applicants paying online through e-challan will also have to cover any service charge set by their chosen bank, debit or credit card provider or mobile financial service. Online payment may therefore cost a little more than Tk 1,725, depending on the payment method used.',
+      'Applications are made by registering on the designated Bangladesh Police website, pcc.police.gov.bd; after registration, an application can be submitted for oneself or on behalf of someone else. The applicant’s passport must be valid for at least three months. According to the Police Headquarters citizen charter, the stipulated time for issuing a police clearance certificate is three to seven days. To check the latest status, send an SMS writing PCC S in English, followed by a space and the application reference number, to 26969; the status will arrive in a return message.',
+    ],
+    uncertaintyBn: 'অনলাইন পেমেন্টের সার্ভিস চার্জের পরিমাণ মাধ্যমভেদে আলাদা; পেমেন্টের আগে পোর্টালে মোট অঙ্ক দেখে নিন।',
+    uncertaintyEn: 'The online payment service charge varies by payment method; check the total amount on the portal before paying.',
+    sourceNameBn: 'প্রথম আলো', sourceNameEn: 'Prothom Alo',
+    sourceUrl: 'https://en.prothomalo.com/amp/story/bangladesh/kmz1vtbp16',
+    additionalSources: [
+      { nameBn: 'বিডিনিউজ২৪', nameEn: 'bdnews24', url: 'https://bdnews24.com/bangladesh/b0y1ugvri9' },
+      { nameBn: 'পুলিশ ক্লিয়ারেন্স পোর্টাল (অফিসিয়াল)', nameEn: 'Police Clearance portal (official)', url: 'https://pcc.police.gov.bd' },
+    ],
+    verifiedDate: '2026-12-21',
+  },
 
 ];
 
