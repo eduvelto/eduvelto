@@ -27,10 +27,6 @@ const TOOLS = [
 export default function LifeHubPage() {
   const { t, lang } = useLanguage();
 
-  function toBnDigits(n: number): string {
-    return String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
-  }
-
   return (
     <PageShell titleBn="দৈনন্দিন জীবনের সেবা" titleEn="Everyday Life Services" wide>
       <p>
