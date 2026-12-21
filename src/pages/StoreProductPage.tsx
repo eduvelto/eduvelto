@@ -28,6 +28,7 @@ import {
   storeLandingMeta,
   storeProductByLandingSlug,
 } from '../lib/storeLanding';
+import { relatedStoreProductIds } from '../lib/storeRelated';
 import {
   ComplaintModal,
   DISPLAY_PRODUCTS,
@@ -72,7 +73,13 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
       : `৳${product.marketPriceBdt}`
     : null;
   const kind = product.fileKind === 'zip' ? 'ZIP' : 'PDF';
-  const otherProducts = DISPLAY_PRODUCTS.filter((p) => p.id !== product.id);
+  const relatedIds = relatedStoreProductIds(product.id, DISPLAY_PRODUCTS.map((p) => p.id));
+  const relatedProducts = relatedIds
+    .map((id) => DISPLAY_PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is StoreProduct => Boolean(p));
+  const otherProducts = DISPLAY_PRODUCTS.filter(
+    (p) => p.id !== product.id && !relatedIds.includes(p.id),
+  );
 
   useEffect(() => {
     setReceipts(loadStoreReceipts().filter((r) => r.productId === product.id));
@@ -197,6 +204,42 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
               background: 'var(--surface, #fff)',
             }}
           />
+        </section>
+      ) : null}
+
+
+      {/* Related PDFs first (owner order 21 Dec 2026): same
+          institution/unit/exam recommendations right under the
+          sample, so a visitor from a PDF link sees the companion
+          PDFs (e.g. DU Science MCQ -> DU Ka written) before the
+          full store list. */}
+      {relatedProducts.length > 0 ? (
+        <section aria-label={t({ bn: 'সম্পর্কিত PDF', en: 'Related PDFs' })} style={{ marginBottom: 20 }}>
+          <h2 style={{ fontSize: 20 }}>
+            {t({ bn: 'সম্পর্কিত PDF — আপনার কাজে লাগতে পারে', en: 'Related PDFs you may need' })}
+          </h2>
+          <p style={{ lineHeight: 1.8 }}>
+            {t({
+              bn: 'একই বিশ্ববিদ্যালয়, ইউনিট বা পরীক্ষার সঙ্গে মিলিয়ে এই PDF গুলো আগে দেখুন। প্রতিটির ফ্রি নমুনা কেনার আগে দেখে নেওয়া যায়।',
+              en: 'These PDFs match the same university, unit or exam — see them first. Each free sample can be viewed before buying.',
+            })}
+          </p>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+              gap: 14,
+            }}
+          >
+            {relatedProducts.map((other) => (
+              <ProductCard
+                key={other.id}
+                product={other}
+                onBuy={setBuyProduct}
+                onComplaint={setComplaintProduct}
+              />
+            ))}
+          </div>
         </section>
       ) : null}
 

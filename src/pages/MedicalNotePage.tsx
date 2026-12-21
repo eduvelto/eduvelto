@@ -23,6 +23,7 @@ import {
   type StoreProduct,
   type StoreReceipt,
 } from '../lib/store';
+import { relatedStoreProductIds } from '../lib/storeRelated';
 import {
   ComplaintModal,
   DISPLAY_PRODUCTS,
@@ -34,7 +35,13 @@ import {
 
 const PRODUCT = storeProductById('p46');
 /** Every other store product, in the store's own display order. */
-const OTHER_PRODUCTS = DISPLAY_PRODUCTS.filter((p) => p.id !== PRODUCT.id);
+const RELATED_IDS = relatedStoreProductIds(PRODUCT.id, DISPLAY_PRODUCTS.map((p) => p.id));
+const RELATED_PRODUCTS = RELATED_IDS
+  .map((id) => DISPLAY_PRODUCTS.find((p) => p.id === id))
+  .filter((p): p is StoreProduct => Boolean(p));
+const OTHER_PRODUCTS = DISPLAY_PRODUCTS.filter(
+  (p) => p.id !== PRODUCT.id && !RELATED_IDS.includes(p.id),
+);
 
 const SUBJECTS: { bn: string; en: string; marksBn: string; marksEn: string; topicsBn: string; topicsEn: string }[] = [
   {
@@ -305,6 +312,19 @@ export default function MedicalNotePage() {
             {t({ bn: 'ডিজিটাল স্টোরের সব নোট', en: 'All notes in the Digital Store' })}
           </Link>
         </p>
+      </section>
+
+
+      {/* Related PDFs first (owner order 21 Dec 2026). */}
+      <section aria-label={t({ bn: 'সম্পর্কিত PDF', en: 'Related PDFs' })} style={{ marginBottom: 20 }}>
+        <h2 style={{ fontSize: 20 }}>
+          {t({ bn: 'সম্পর্কিত PDF — আপনার কাজে লাগতে পারে', en: 'Related PDFs you may need' })}
+        </h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 14 }}>
+          {RELATED_PRODUCTS.map((product) => (
+            <ProductCard key={product.id} product={product} onBuy={setBuyProduct} onComplaint={setComplaintProduct} />
+          ))}
+        </div>
       </section>
 
       {/* Every other PDF/note below the medical note (owner order

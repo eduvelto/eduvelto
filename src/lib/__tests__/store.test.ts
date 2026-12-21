@@ -86,8 +86,11 @@ describe('medical note page lists the other PDFs below (owner 14 Dec 2026)', () 
       resolve(__dirname, '../../pages/MedicalNotePage.tsx'),
       'utf8',
     );
+    // Related PDFs first (21 Dec 2026), then every remaining product.
+    expect(src).toContain('relatedStoreProductIds(PRODUCT.id');
+    expect(src).toContain('RELATED_PRODUCTS.map((product) => (');
     expect(src).toContain(
-      'DISPLAY_PRODUCTS.filter((p) => p.id !== PRODUCT.id)',
+      'p.id !== PRODUCT.id && !RELATED_IDS.includes(p.id)',
     );
     expect(src).toContain('OTHER_PRODUCTS.map((product) => (');
     expect(src).toContain('<ProductCard');
