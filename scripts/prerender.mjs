@@ -1010,6 +1010,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/uppsala-university-global-scholarship-2027',
   '/news/university-of-gothenburg-axel-adler-scholarship-2027',
   '/news/chittagong-university-admission-2026-27',
+  '/news/university-admission-test-dates-2026-27',
   '/news/mora-recruitment-10-posts-2026',
   '/news/mbbs-bds-result-within-two-days-2026',
   '/news/ciid-recruitment-108-posts-2026',

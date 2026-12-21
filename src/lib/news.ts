@@ -96,6 +96,38 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'university-admission-test-dates-2026-27',
+    categoryBn: 'ভর্তি',
+    categoryEn: 'Admissions',
+    date: '2026-12-21',
+    headlineBn: 'বিশ্ববিদ্যালয় ভর্তি পরীক্ষা ২০২৬-২৭: কোনটি কবে, এক নজরে সব তারিখ',
+    headlineEn: 'University Admission Tests 2026-27: All Exam Dates at a Glance',
+    seoTitleBn: 'ভর্তি পরীক্ষা ২০২৬-২৭: সব তারিখ এক নজরে',
+    seoTitleEn: 'Admission Tests 2026-27: All Dates',
+    summaryBn: 'ঢাকা বিশ্ববিদ্যালয়ের চারুকলা ২২ ডিসেম্বর ও ব্যবসায় শিক্ষা ২৬ ডিসেম্বর ২০২৬। জানুয়ারি ২০২৭-এ কৃষি গুচ্ছ, জগন্নাথ, KUET, জাহাঙ্গীরনগর, BUP, SUST, CUET, RUET, BUTEX ও চট্টগ্রাম; ফেব্রুয়ারিতে BUET, খুলনা, কুমিল্লা ও রাজশাহী; মার্চে GST গুচ্ছ। যেসব তারিখ এখনো অফিসিয়ালি ঘোষণা হয়নি, সেগুলো আলাদা করে বলা হয়েছে।',
+    summaryEn: 'DU Fine Arts is on 22 December and Business Studies on 26 December 2026. January 2027 brings the agriculture cluster, Jagannath, KUET, Jahangirnagar, BUP, SUST, CUET, RUET, BUTEX and Chittagong; February brings BUET, Khulna, Comilla and Rajshahi; GST follows in March. Dates not yet officially announced are marked separately.',
+    storyBn: [
+      '২০২৬-২৭ শিক্ষাবর্ষে ঢাকা বিশ্ববিদ্যালয় (DU): IBA ৫ ডিসেম্বর, বিজ্ঞান ১২ ডিসেম্বর, কলা/আইন/সামাজিক বিজ্ঞান ১৯ ডিসেম্বর ২০২৬ হয়ে গেছে; চারুকলা ২২ ডিসেম্বর ও ব্যবসায় শিক্ষা ২৬ ডিসেম্বর ২০২৬ বাকি। কৃষি গুচ্ছ (BAUসহ) ২ জানুয়ারি ২০২৭। জগন্নাথ (JnU): A ১ জানুয়ারি, E ৮ জানুয়ারি, B ১৫ জানুয়ারি, C ২২ জানুয়ারি, D ২৩ জানুয়ারি ২০২৭। KUET ৮ জানুয়ারি, জাহাঙ্গীরনগর (JU) ১০-২১ জানুয়ারি, BUP ১৬, ২২ ও ২৩ জানুয়ারি, SUST ১৭-১৮ জানুয়ারি ২০২৭।',
+      'CUET-এর সম্ভাব্য তারিখ ২৩ জানুয়ারি ২০২৭, তবে অফিসিয়াল বিজ্ঞপ্তিতে চূড়ান্ত তারিখ এখনো ঘোষণা হয়নি। RUET ২৮ জানুয়ারি, BUTEX ২৯ জানুয়ারি ২০২৭। চট্টগ্রাম (CU): C ২৯ জানুয়ারি, A ৩০ জানুয়ারি, B1 ৩ ফেব্রুয়ারি, B2 ৪ ফেব্রুয়ারি, B ৫ ফেব্রুয়ারি, D ৬ ফেব্রুয়ারি, D1 ৮ ফেব্রুয়ারি ২০২৭। BUET ১ ফেব্রুয়ারি, খুলনা (KU) ৪-৫ ফেব্রুয়ারি, কুমিল্লা (CoU) A ৫, B ৬, C ৭ ফেব্রুয়ারি, রাজশাহী (RU) ১২, ১৩ ও ২০ ফেব্রুয়ারি ২০২৭।',
+      'GST গুচ্ছের পরীক্ষা মার্চ ২০২৭-এ পরিকল্পিত (B ১৯, C/D ২০, A ২৭ মার্চ বলে প্রতিবেদন এসেছে), তবে অফিসিয়াল বিজ্ঞপ্তি ছাড়া এটিকে চূড়ান্ত ধরা যাবে না। MIST-এর তারিখ নিয়ে প্রতিবেদনে ভিন্ন তথ্য এসেছে, DUET, IUT ও জাতীয় বিশ্ববিদ্যালয় (NU)-এর ২০২৬-২৭ তারিখ এখনো অফিসিয়ালি ঘোষণা হয়নি। তারিখ বদলাতে পারে, তাই আবেদন ও পরীক্ষার আগে সংশ্লিষ্ট বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইটে শেষ বিজ্ঞপ্তি দেখে নিন।',
+    ],
+    storyEn: [
+      'For 2026-27, Dhaka University (DU) has held IBA on 5 December, Science on 12 December and Arts, Law and Social Sciences on 19 December 2026; Fine Arts on 22 December and Business Studies on 26 December 2026 remain. The agriculture cluster including BAU tests on 2 January 2027. Jagannath (JnU): A 1 January, E 8 January, B 15 January, C 22 January, D 23 January 2027. KUET 8 January, Jahangirnagar (JU) 10-21 January, BUP 16, 22 and 23 January, SUST 17-18 January 2027.',
+      'CUET has a probable date of 23 January 2027, but the final date is not yet in an official circular. RUET tests on 28 January and BUTEX on 29 January 2027. Chittagong (CU): C 29 January, A 30 January, B1 3 February, B2 4 February, B 5 February, D 6 February, D1 8 February 2027. BUET 1 February, Khulna (KU) 4-5 February, Comilla (CoU) A 5, B 6, C 7 February, Rajshahi (RU) 12, 13 and 20 February 2027.',
+      'GST cluster tests are planned for March 2027 (reported B 19, C/D 20, A 27 March), but they are not final without the official circular. Reports differ on MIST dates, and DUET, IUT and National University (NU) 2026-27 dates are not yet officially announced. Dates can change, so check the final notice on each university official website before applying or sitting the test.',
+    ],
+    uncertaintyBn: 'CUET, GST, MIST, DUET, IUT ও NU-এর তারিখ অফিসিয়াল বিজ্ঞপ্তিতে চূড়ান্ত হয়নি; অন্য তারিখও বিশ্ববিদ্যালয় বদলাতে পারে।',
+    uncertaintyEn: 'CUET, GST, MIST, DUET, IUT and NU dates are not final in official circulars; other dates may also change.',
+    sourceNameBn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি পোর্টাল ও বিশ্ববিদ্যালয় বিজ্ঞপ্তি',
+    sourceNameEn: 'University of Dhaka admission portal and university notices',
+    sourceUrl: 'https://admission.eis.du.ac.bd/en/408b7c8ad06e4d9954fa2d948a01f508',
+    additionalSources: [
+      { nameBn: 'প্রথম আলো — ভর্তি পরীক্ষার তারিখ এক নজরে', nameEn: 'Prothom Alo — admission dates at a glance', url: 'https://en.prothomalo.com/amp/story/youth/education/ioi7zp0zuk' },
+      { nameBn: 'ডেইলি ক্যাম্পাস — জানুয়ারির ভর্তি পরীক্ষা', nameEn: 'Daily Campus — January admission tests', url: 'https://english.thedailycampus.com/university-admission/3942' },
+    ],
+    verifiedDate: '2026-12-21',
+  },
+  {
     slug: 'hsc-supplementary-exams-begin-2026',
     categoryBn: 'পরীক্ষার ফল',
     categoryEn: 'Exam Results',
