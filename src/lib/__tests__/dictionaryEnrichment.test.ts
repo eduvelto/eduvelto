@@ -91,7 +91,7 @@ describe('dictionary enrichment batches 01-53', () => {
     for (const w of ALL_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
     }
-    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(346);
+    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(0);
   });
 
   it('every record is complete, unique and Bangla where required', () => {
@@ -139,7 +139,7 @@ describe('dictionary enrichment batches 01-53', () => {
     expect(legacyPage).toContain('asleep');
   });
 
-  it('every indexable core word carries a record (346/346)', () => {
+  it('every indexable core word carries a record (0/0 — depth floor)', () => {
     for (const w of INDEXABLE_DICTIONARY_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
     }

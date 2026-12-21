@@ -77,9 +77,12 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
   const relatedProducts = relatedIds
     .map((id) => DISPLAY_PRODUCTS.find((p) => p.id === id))
     .filter((p): p is StoreProduct => Boolean(p));
+  // Capped at 6 (21 Dec 2026 Low Value audit): rendering every
+  // remaining product made each landing page ~97.5% identical to
+  // every other. Related-first stays; the full catalogue is /store.
   const otherProducts = DISPLAY_PRODUCTS.filter(
     (p) => p.id !== product.id && !relatedIds.includes(p.id),
-  );
+  ).slice(0, 6);
 
   useEffect(() => {
     setReceipts(loadStoreReceipts().filter((r) => r.productId === product.id));
@@ -259,15 +262,14 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
         </p>
       </section>
 
-      {/* Every other PDF/note below this one — the same arrangement
-          the owner ordered for the medical page. Same cards as
-          /store, each linking to its own landing page. */}
+      {/* A few more PDFs below the related set; the full catalogue
+          lives on /store (capped 21 Dec 2026 — see otherProducts). */}
       <section aria-label={t({ bn: 'বাকি PDF ও নোট', en: 'More PDFs and notes' })} style={{ marginBottom: 20 }}>
         <h2 style={{ fontSize: 20 }}>{t({ bn: 'বাকি PDF ও নোট', en: 'More PDFs and notes' })}</h2>
         <p style={{ lineHeight: 1.8 }}>
           {t({
-            bn: 'ডিজিটাল স্টোরের বাকি সব PDF ও নোটও এখানে আছে — চাকরি, ভর্তি ও অন্যান্য প্রস্তুতির জন্য। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
-            en: 'Every other PDF and note from the Digital Store is listed here — for job, admission and other preparation. Where a free sample exists, view it before buying; each one can be bought with bKash/Nagad and downloaded right away.',
+            bn: 'আরও কিছু PDF ও নোট এখানে আছে — বাকি সব ডিজিটাল স্টোরে পাবেন। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
+            en: 'A few more PDFs and notes are listed here — the full catalogue is in the Digital Store. Where a free sample exists, view it before buying; each one can be bought with bKash/Nagad and downloaded right away.',
           })}
         </p>
         <div

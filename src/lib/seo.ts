@@ -4664,7 +4664,7 @@ export const NOINDEX_THIN_ANSWER_PATHS = new Set([
 export function isNoindexThinClusterPath(path: string): boolean {
   return (
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(path) ||
-    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(path) ||
+    /^\/english-course\/speak\/(lesson\/[^/]+|unit\/[^/]+|exam\/[^/]+|placement|daily|review|roleplay|shop|games\/[^/]+)$/.test(path) ||
     NOINDEX_COMPOSITE_NEWS_PATHS.has(path) ||
     NOINDEX_THIN_ANSWER_PATHS.has(path)
   );

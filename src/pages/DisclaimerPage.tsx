@@ -4,7 +4,7 @@
 // information only — not professional advice; verify official exam
 // dates, fees and deadlines against official sources. Fully bilingual
 // (24 Nov 2026 language system): headings + bodies in Bangla and
-// English. Last updated 24 November 2026.
+// English. Last updated 21 December 2026.
 // Contact: ahmmizan23@gmail.com.
 
 import { PageShell } from '../components/PageShell';
@@ -38,7 +38,7 @@ export default function DisclaimerPage() {
   return (
     <PageShell titleBn="দায়বর্জন" titleEn="Disclaimer — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
-        {t({ bn: 'সর্বশেষ হালনাগাদ: ২৪ নভেম্বর ২০২৬।', en: 'Last updated: 24 November 2026.' })}
+        {t({ bn: 'সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬।', en: 'Last updated: 21 December 2026.' })}
       </p>
 
       <Section
@@ -105,8 +105,28 @@ export default function DisclaimerPage() {
       </Section>
 
       <Section
-        bn="৫. সেবা “যেমন আছে” তেমনই"
-        en='5. Service provided "as is"'
+        bn="৫. AI-সহায়ক বিষয়বস্তু"
+        en="5. AI-assisted content"
+        childrenEn={
+          <p style={{ margin: 0 }}>
+            Some explanations, examples and practice material are prepared with AI assistance and
+            may contain errors. AI-assisted material is not presented as teacher-verified; check
+            important facts against the relevant textbook or official source, and report errors
+            through the contact page so they can be corrected.
+          </p>
+        }
+      >
+        <p style={{ margin: 0 }}>
+          কিছু ব্যাখ্যা, উদাহরণ ও অনুশীলনী AI-এর সহায়তায় তৈরি এবং তাতে ভুল থাকতে পারে।
+          AI-সহায়ক বিষয়বস্তুকে শিক্ষক-যাচাইকৃত হিসেবে উপস্থাপন করা হয় না; গুরুত্বপূর্ণ তথ্য
+          সংশ্লিষ্ট পাঠ্যবই বা অফিসিয়াল উৎসে যাচাই করুন এবং ভুল পেলে যোগাযোগের পাতা দিয়ে
+          জানান, যাতে তা সংশোধন করা যায়।
+        </p>
+      </Section>
+
+      <Section
+        bn="৬. সেবা “যেমন আছে” তেমনই"
+        en='6. Service provided "as is"'
         childrenEn={
           <p style={{ margin: 0 }}>
             The Eduvelto service is provided on an “as is” basis — there is no guarantee that the

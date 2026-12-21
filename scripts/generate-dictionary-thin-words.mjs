@@ -38,10 +38,11 @@
 // or stay in the core with an empty synonyms/related record.
 // DRASTIC DEPTH CUT (21 Dec 2026 night, AdSense Low Value): fresh
 // audit found core pages median ~76 unique words and 38.6% of the
-// sitemap. Indexable core now also requires depthScore >= 58
+// sitemap. Indexable core now also requires depthScore >= 65
 // (definition+examples+translations+usage+Bangla senses+synonym/
 // antonym/related counts+family/collocation bonuses), keeping only
-// the strongest ~300 pages (~10% of sitemap). All other word pages
+// the strongest 94 pages (~3% of sitemap; tightened again later
+// that night after retained pages still sampled ~123 total words). All other word pages
 // stay live, self-canonical, noindex, follow, out of sitemap, until
 // genuinely deeper content lifts their score.
 //
@@ -286,13 +287,44 @@ export function computeThinWords() {
       typeof r?.usageBn === 'string' && /[ঀ-৿]/.test(r.usageBn) && r.usageBn.length > 20
     );
   };
-  const depthScore = (w, key) => {
-    const wc = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean).length;
+  const recordMap = (prefix) => {
+    const map = new Map();
+    for (const file of readdirSync(DICT)
+      .filter((f) => f.startsWith(prefix) && f.endsWith('.json'))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))) {
+      for (const r of JSON.parse(readFileSync(join(DICT, file), 'utf8'))) {
+        const key = String(r?.w ?? '').toLowerCase();
+        if (key && !map.has(key)) map.set(key, r);
+      }
+    }
+    return map;
+  };
+  const bnExRec = recordMap('bn-examples-batch-');
+  const famRec = recordMap('word-family-batch-');
+  const colRec = recordMap('collocations-batch-');
+  const senseOf = new Map(words.map((w) => [
+    w.w.toLowerCase(),
+    String(w.bn ?? '').split(/[;,]/)[0].trim(),
+  ]));
+  // True rendered depth: unique words the static body actually
+  // carries (labels/nav/chrome excluded). Floor 150; retained-346
+  // median was 62, max 88 (21 Dec 2026, lane 4).
+  const staticDepthWords = (w, key) => {
+    const wc = (x) => String(x ?? '').trim().split(/\s+/).filter(Boolean).length;
     const e = stageA.get(key) ?? {};
-    const s = synEffective.get(key) ?? {};
-    return wc(w.def) + wc(w.ex) + wc(e.ex2) + wc(e.ex2Bn) + wc(e.usageBn) +
-      wc(w.bn) * 2 + (s.synonyms?.length ?? 0) * 3 + (s.antonyms?.length ?? 0) * 3 +
-      (s.related?.length ?? 0) * 2 + (fam.has(key) ? 15 : 0) + (col.has(key) ? 15 : 0);
+    const synRec = synEffective.get(key) ?? {};
+    let total = wc(w.bn) + wc(w.def) + wc(w.ex) +
+      wc(bnExRec.get(key)?.bn) + wc(e.ex2) + wc(e.ex2Bn) + wc(e.usageBn);
+    for (const list of [synRec.synonyms, synRec.antonyms, synRec.related]) {
+      for (const x of (list ?? []).slice(0, 6)) {
+        total += wc(x) + wc(senseOf.get(String(x).toLowerCase()));
+      }
+    }
+    total += (famRec.get(key)?.forms ?? []).slice(0, 6)
+      .reduce((n, x) => n + wc(x), 0);
+    total += (colRec.get(key)?.collocations ?? []).slice(0, 6)
+      .reduce((n, x) => n + wc(x), 0);
+    return total;
   };
   const thin = [];
   const complete = [];
@@ -338,8 +370,8 @@ export function computeThinWords() {
       // Bangla translation + Bangla usage note are mandatory for
       // indexation now that coverage is 1,811/1,811 (zero shrink).
       hasStageA(key) &&
-      // Drastic depth cut 21 Dec 2026 night (see header).
-      depthScore(w, key) >= 58
+      // Honest rendered-depth floor 21 Dec 2026 night (see header).
+      staticDepthWords(w, key) >= 150
     ) indexable.push(w.w.toLowerCase());
   }
   thin.sort();

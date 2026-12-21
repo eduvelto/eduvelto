@@ -173,12 +173,12 @@ describe('dictionary lib — lookup and routes', () => {
     // 6706 after word-family batch-03 (19 Dec 2026, +4 complete).
     // 6710 after cefr batch-03 + word-family batch-04 (19 Dec 2026, +4 complete).
     // 6782 after words batch-07 (+70 new complete) + whichever/thou lift (19 Dec 2026).
-    expect(prerendered).toHaveLength(346); // drastic depth cut 21 Dec 2026 night
+    expect(prerendered).toHaveLength(0); // drastic depth cut 21 Dec 2026 night
     expect(new Set(prerendered).size).toBe(prerendered.length);
     for (const route of prerendered) expect(routes).toContain(route);
     // Complete words (present >= 4 of the 6 enrichment fields, v2) are rendered.
     expect(prerendered).not.toContain('/dictionary/abandon'); // non-core
-    expect(prerendered).toContain('/dictionary/ability');
+    expect(prerendered).not.toContain('/dictionary/ability'); // below 150-word depth floor
     expect(prerendered).not.toContain('/dictionary/be'); // below depth gate, live noindex
     // Batch-03 words (ranking push, 7 Dec 2026) left the thin set.
     

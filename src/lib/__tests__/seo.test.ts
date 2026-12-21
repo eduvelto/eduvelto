@@ -1135,11 +1135,11 @@ describe('resolveRouteSeo — public routes', () => {
       (resolveRouteSeo(p)!.jsonLd as Array<Record<string, unknown>>).map((o) => o['@type']);
     // Owner indexation cut (19 Dec 2026): non-core words (thin 'the',
     // weak 'smartphone') stay live, own self-canonical, noindex, follow;
-    // core 'ability' stays indexable.
+    // 21 Dec depth floor: even former core 'ability' is below 150 true words.
     expect(resolveRouteSeo('/dictionary/the')!.robots).toBe('noindex, follow');
     expect(resolveRouteSeo('/dictionary/the')!.canonical).toContain('/dictionary/the');
     expect(resolveRouteSeo('/dictionary/smartphone')!.robots).toBe('noindex, follow');
-    expect(resolveRouteSeo('/dictionary/ability')!.robots).toBeUndefined();
+    expect(resolveRouteSeo('/dictionary/ability')!.robots).toBe('noindex, follow');
     // Owner decision 19 Dec 2026: EVERY en dictionary entry noindex,
     // follow (core included); en hub stays indexable.
     expect(resolveRouteSeo('/en/dictionary/ability', 'en')!.robots).toBe('noindex, follow');
@@ -1148,7 +1148,7 @@ describe('resolveRouteSeo — public routes', () => {
     );
     expect(resolveRouteSeo('/en/dictionary/the', 'en')!.robots).toBe('noindex, follow');
     expect(resolveRouteSeo('/en/dictionary', 'en')!.robots).toBeUndefined();
-    expect(typesOf('/dictionary/ability')).toContain('DefinedTerm');
+    expect(typesOf('/dictionary/ability')).not.toContain('DefinedTerm'); // below depth floor
     expect(typesOf('/dictionary/abandonment-xyz')).not.toContain('DefinedTerm');
   });
 
@@ -3134,21 +3134,20 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     }
   });
 
-  it('a core word page stays indexable in bn; en entry noindex (19 Dec 2026)', () => {
-    // 'ability' is core (depth-cut survivor). Owner decision 19 Dec 2026: every English
-    // dictionary entry is noindex, follow; bn core stays indexable.
-    expect(resolveRouteSeo('/bn/dictionary/ability')!.robots).toBeUndefined();
+  it('word pages below depth floor noindex in bn+en (21 Dec 2026)', () => {
+    // 'ability' is below the 150-word rendered-depth floor (21 Dec 2026).
+    expect(resolveRouteSeo('/bn/dictionary/ability')!.robots).toBe('noindex, follow');
     expect(resolveRouteSeo('/en/dictionary/ability')!.robots).toBe('noindex, follow');
   });
 
-  it('non-core word pages leave the sitemap, core stay (owner cut 19 Dec 2026)', () => {
+  it('all word pages below depth floor leave the sitemap (21 Dec 2026)', () => {
     const xml = readFileSync(
       fileURLToPath(new URL('../../../public/sitemap.xml', import.meta.url)),
       'utf8',
     );
     expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/abandon</loc>');
     expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/aah</loc>');
-    expect(xml).toContain('<loc>https://eduvelto.com/bn/dictionary/ability</loc>');
+    expect(xml).not.toContain('<loc>https://eduvelto.com/bn/dictionary/ability</loc>');
     // 19 Dec 2026: no en dictionary entry URL anywhere in the sitemap
     // (neither loc nor hreflang alternate); hub en alternate stays.
     expect(xml).not.toContain('https://eduvelto.com/en/dictionary/ability');

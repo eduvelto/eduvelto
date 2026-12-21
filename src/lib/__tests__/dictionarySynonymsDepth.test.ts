@@ -32,7 +32,7 @@ describe('dictionary synonyms depth batch 156', () => {
       expect(synonymRecordFor(r.w)?.synonyms, r.w).toEqual(r.synonyms);
       expect(synonymRecordFor(r.w)?.related, r.w).toEqual(r.related);
     }
-    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(346);
+    expect(INDEXABLE_DICTIONARY_WORDS.size).toBe(0);
   });
 
   it('56 genuine synonyms + 281 related-only; no core word left empty', () => {

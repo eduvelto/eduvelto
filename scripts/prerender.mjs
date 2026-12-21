@@ -1299,7 +1299,7 @@ export function isSitemapExcludedThinPath(barePath) {
   const toolMatch = barePath.match(/^\/tools\/([^/]+)$/);
   return (
     /^\/learn\/practice\/[^/]+\/[^/]+$/.test(barePath) ||
-    /^\/english-course\/speak\/(lesson\/[^/]+|placement|games\/[^/]+)$/.test(barePath) ||
+    /^\/english-course\/speak\/(lesson\/[^/]+|unit\/[^/]+|exam\/[^/]+|placement|daily|review|roleplay|shop|games\/[^/]+)$/.test(barePath) ||
     /^\/books\/[^/]+$/.test(barePath) ||
     (toolMatch !== null && RISKY_TOOL_SLUG_SET.has(toolMatch[1])) ||
     UNDER_150_WORD_NOINDEX_PATHS.includes(barePath) ||
