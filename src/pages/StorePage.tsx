@@ -60,6 +60,7 @@ import {
   type StoreReceipt,
 } from '../lib/store';
 import { storeLandingPath } from '../lib/storeLanding';
+import { STORE_CATEGORIES } from '../lib/storeCategories';
 
 export function bnNum(n: number): string {
   return String(n)
@@ -861,7 +862,7 @@ export function ProductCard({
  *  newest products (Batch 1, live 4 Dec 2026) first, then the older
  *  four. The canonical STORE_PRODUCTS array in lib/store.ts is
  *  untouched — only the page's display order changes. */
-const STORE_DISPLAY_ORDER: StoreProductId[] = ['p122', 'p121', 'p120', 'p119', 'p118', 'p117', 'p116', 'p115', 'p114', 'p113', 'p112', 'p111', 'p110', 'p109', 'p108', 'p107', 'p106', 'p105', 'p104', 'p103', 'p102', 'p101', 'p100', 'p99', 'p98', 'p97', 'p96', 'p95', 'p94', 'p93', 'p92', 'p91', 'p90', 'p89', 'p88', 'p87', 'p86', 'p85', 'p84', 'p83', 'p82', 'p81', 'p80', 'p79', 'p78', 'p77', 'p76', 'p75', 'p74', 'p73', 'p72', 'p71', 'p70', 'p69', 'p68', 'p67', 'p66', 'p65', 'p64', 'p63', 'p62', 'p61', 'p60', 'p59', 'p53', 'p54', 'p55', 'p56', 'p57', 'p58', 'p49', 'p50', 'p51', 'p52', 'p48', 'p46', 'p47', 'p34', 'p41', 'p42', 'p43', 'p44', 'p45', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
+const STORE_DISPLAY_ORDER: StoreProductId[] = ['p110', 'p109', 'p108', 'p107', 'p106', 'p105', 'p104', 'p103', 'p102', 'p101', 'p100', 'p99', 'p98', 'p97', 'p96', 'p95', 'p94', 'p93', 'p92', 'p91', 'p83', 'p82', 'p81', 'p80', 'p79', 'p78', 'p77', 'p76', 'p75', 'p74', 'p73', 'p72', 'p71', 'p70', 'p69', 'p68', 'p67', 'p66', 'p65', 'p64', 'p63', 'p62', 'p61', 'p60', 'p59', 'p53', 'p54', 'p55', 'p56', 'p57', 'p58', 'p49', 'p50', 'p51', 'p52', 'p48', 'p46', 'p47', 'p34', 'p41', 'p42', 'p43', 'p44', 'p45', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30'];
 export const DISPLAY_PRODUCTS: StoreProduct[] = STORE_DISPLAY_ORDER.map((id) => storeProductById(id));
 
 export default function StorePage() {
@@ -1051,22 +1052,37 @@ export default function StorePage() {
         </section>
       ) : null}
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-          gap: 16,
-        }}
-      >
-        {DISPLAY_PRODUCTS.map((p) => (
-          <ProductCard
-            key={p.id}
-            product={p}
-            onBuy={setBuyProduct}
-            onComplaint={setComplaintProduct}
-          />
+      {/* Category sections in the owner's final order (21 Dec 2026):
+          MBBS, BDS, DU, RU, CU, JU, JnU, GST one combined, agriculture
+          cluster one combined, BUET, CKRUET, other engineering, BUP,
+          NU, then the remaining sections. */}
+      <nav aria-label={t({ bn: 'স্টোরের বিভাগ', en: 'Store categories' })} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 24px' }}>
+        {STORE_CATEGORIES.map((cat) => (
+          <a key={cat.id} href={`#cat-${cat.id}`} style={{ border: '1px solid var(--line)', borderRadius: 999, padding: '6px 14px', fontSize: 14, fontWeight: 600, color: 'inherit', textDecoration: 'none' }}>
+            {t({ bn: cat.titleBn, en: cat.titleEn })}
+          </a>
         ))}
-      </div>
+      </nav>
+      {STORE_CATEGORIES.map((cat) => (
+        <section key={cat.id} id={`cat-${cat.id}`} aria-label={t({ bn: cat.titleBn, en: cat.titleEn })} style={{ marginBottom: 36, scrollMarginTop: 90 }}>
+          <h2 style={{ fontSize: 24, margin: '0 0 6px' }}>{t({ bn: cat.titleBn, en: cat.titleEn })}</h2>
+          {cat.noteBn ? (
+            <p style={{ lineHeight: 1.8, margin: '0 0 14px', color: 'var(--muted)' }}>
+              {t({ bn: cat.noteBn, en: cat.noteEn ?? cat.noteBn })}{' '}
+              {cat.id === 'dental-bds' ? (
+                <Link to="/store/medical-admission-question-bank" style={{ fontWeight: 700 }}>
+                  {t({ bn: 'মেডিকেল (MBBS/BDS) প্রশ্নব্যাংক দেখুন', en: 'View the Medical (MBBS/BDS) question bank' })}
+                </Link>
+              ) : null}
+            </p>
+          ) : null}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+            {cat.productIds.map((id) => (
+              <ProductCard key={id} product={storeProductById(id)} onBuy={setBuyProduct} onComplaint={setComplaintProduct} />
+            ))}
+          </div>
+        </section>
+      ))}
 
       {buyProduct ? (
         <PaymentModal

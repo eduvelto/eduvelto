@@ -661,10 +661,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/sust-b-unit-admission-question-bank" />
   </url>
   <url>
-    <loc>https://eduvelto.com/bn/store/bau-agriculture-cluster-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/bau-agriculture-cluster-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/bau-agriculture-cluster-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/bau-agriculture-cluster-admission-question-bank" />
+    <loc>https://eduvelto.com/bn/store/agriculture-cluster-admission-question-bank</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/agriculture-cluster-admission-question-bank" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/agriculture-cluster-admission-question-bank" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/agriculture-cluster-admission-question-bank" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/store/hstu-a-unit-admission-question-bank</loc>
@@ -695,48 +695,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/hstu-e-unit-admission-question-bank" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/hstu-e-unit-admission-question-bank" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/hstu-e-unit-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/pstu-gst-a-unit-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/pstu-gst-a-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/pstu-gst-a-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/pstu-gst-a-unit-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/pstu-gst-b-unit-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/pstu-gst-b-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/pstu-gst-b-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/pstu-gst-b-unit-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/pstu-gst-c-unit-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/pstu-gst-c-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/pstu-gst-c-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/pstu-gst-c-unit-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/pstu-agriculture-cluster-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/pstu-agriculture-cluster-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/pstu-agriculture-cluster-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/pstu-agriculture-cluster-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/mbstu-gst-a-unit-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/mbstu-gst-a-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/mbstu-gst-a-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/mbstu-gst-a-unit-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/mbstu-gst-b-unit-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/mbstu-gst-b-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/mbstu-gst-b-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/mbstu-gst-b-unit-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/mbstu-gst-c-unit-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/mbstu-gst-c-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/mbstu-gst-c-unit-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/mbstu-gst-c-unit-admission-question-bank" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/store/gst-unit-a-science-admission-question-bank</loc>
@@ -857,78 +815,6 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/iut-admission-question-bank" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/iut-admission-question-bank" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/iut-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/iu-unit-a-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/iu-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/iu-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/iu-unit-a-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/iu-unit-b-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/iu-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/iu-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/iu-unit-b-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/iu-unit-c-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/iu-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/iu-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/iu-unit-c-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/brur-unit-a-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/brur-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/brur-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/brur-unit-a-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/brur-unit-b-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/brur-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/brur-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/brur-unit-b-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/brur-unit-c-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/brur-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/brur-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/brur-unit-c-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/jkkniu-unit-a-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/jkkniu-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/jkkniu-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/jkkniu-unit-a-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/jkkniu-unit-b-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/jkkniu-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/jkkniu-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/jkkniu-unit-b-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/jkkniu-unit-c-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/jkkniu-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/jkkniu-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/jkkniu-unit-c-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/bsmrstu-unit-a-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/bsmrstu-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/bsmrstu-unit-a-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/bsmrstu-unit-a-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/bsmrstu-unit-b-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/bsmrstu-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/bsmrstu-unit-b-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/bsmrstu-unit-b-admission-question-bank" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/bn/store/bsmrstu-unit-c-admission-question-bank</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/store/bsmrstu-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/store/bsmrstu-unit-c-admission-question-bank" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/store/bsmrstu-unit-c-admission-question-bank" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/learn/bcs-english-tense</loc>
@@ -4544,6 +4430,13 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/news/chittagong-university-admission-2026-27" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/news/chittagong-university-admission-2026-27" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/news/chittagong-university-admission-2026-27" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/news/university-admission-test-dates-2026-27</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/news/university-admission-test-dates-2026-27" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/news/university-admission-test-dates-2026-27" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/news/university-admission-test-dates-2026-27" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/news/mora-recruitment-10-posts-2026</loc>
