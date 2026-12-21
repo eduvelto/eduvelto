@@ -3531,7 +3531,11 @@ async function main() {
   // only as a render check — it is not written to disk.
 
   // --- dist/index.html = the /bn home (root / 301s to /bn in firebase.json) ---
-  copyFileSync(join(distDir, 'bn/index.html'), join(distDir, 'index.html'));
+  // Slice runs: /bn home renders in only one slice; the other slice must
+  // not fail the whole build when the file is absent (21 Dec 2026).
+  if (existsSync(join(distDir, 'bn/index.html'))) {
+    copyFileSync(join(distDir, 'bn/index.html'), join(distDir, 'index.html'));
+  }
 
   // --- robots.txt + sitemap.xml ---
   writeFile(distDir, 'robots.txt', buildRobotsTxt());
