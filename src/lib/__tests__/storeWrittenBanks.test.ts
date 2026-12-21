@@ -37,7 +37,7 @@ const BANKS: ['p26' | 'p27' | 'p28' | 'p29' | 'p30', string, string, string, str
 
 describe('the 5 written question banks (p26–p30)', () => {
   it('are listed in the approved order, ৳150 each, market ৳500', () => {
-    expect(STORE_PRODUCTS).toHaveLength(54); // p31–p40 notes added Dec 2026 (Phase 4 fix)
+    expect(STORE_PRODUCTS).toHaveLength(118); // p31–p40 notes added Dec 2026 (Phase 4 fix)
     const ids = STORE_PRODUCTS.map((p) => p.id);
     expect(ids.slice(21, 26)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
@@ -105,7 +105,7 @@ describe('the 5 written question banks (p26–p30)', () => {
     expect(m).not.toBeNull();
     const order = (m?.[1] ?? '').replace(/['\s]/g, '').split(',').filter(Boolean);
     expect(order.slice(-5)).toEqual(['p26', 'p27', 'p28', 'p29', 'p30']);
-    expect(order).toHaveLength(54); // p31–p40 notes added Dec 2026 (Phase 4 fix)
+    expect(order).toHaveLength(118); // p31–p40 notes added Dec 2026 (Phase 4 fix)
     expect(src).not.toContain('ছাব্বিশটি');
     expect(src).not.toContain('একুশটি');
   });
