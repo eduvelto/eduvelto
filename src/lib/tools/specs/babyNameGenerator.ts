@@ -116,8 +116,8 @@ export const babyNameGeneratorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { gender: 'girl', letter: 'A' }, headline: 'Anisa' },
   compute: (inputs) => {
-    const gender = String(inputs.gender ?? 'any');
-    const rawLetter = String(inputs.letter ?? 'any');
+    const gender = typeof inputs.gender === 'string' ? inputs.gender : inputs.gender == null ? 'any' : '';
+    const rawLetter = typeof inputs.letter === 'string' ? inputs.letter : inputs.letter == null ? 'any' : '';
     const letter = rawLetter === 'any' ? 'any' : rawLetter.toUpperCase();
     if (!['girl', 'boy', 'any'].includes(gender) || (letter !== 'any' && !/^[A-Z]$/.test(letter))) {
       return {

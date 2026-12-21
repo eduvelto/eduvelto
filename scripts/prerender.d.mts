@@ -196,6 +196,8 @@ export type DictionaryEnrichment = [
   string?,
   string?,
   string?,
+  // Curated related words (synonyms batch 156, 21 Dec 2026).
+  Array<[string, string]>?,
 ];
 export function buildDictionaryWordsData(
   words: Array<{ w: string; pos?: string; def?: string; bn?: string; ex?: string; ipa?: string }>,

@@ -1230,8 +1230,21 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
   // files (scripts/prerender.mjs buildDictionaryEnrichment). It
   // renders into the raw HTML so crawlers see the same depth the
   // JS page shows - no filler, only recorded data.
-  const [cefr, synonyms, antonyms, bnExample, wordFamily, collocations, ex2, ex2Bn, usageBn] =
+  const [cefr, synonyms, antonyms, bnExample, wordFamily, collocations, ex2, ex2Bn, usageBn, curatedRelated] =
     Array.isArray(enrichment) ? enrichment : ['', [], [], '', [], []];
+  // Curated related words (synonyms batch 156, 21 Dec 2026) lead
+  // the related-words nav; derived neighbours fill the rest.
+  // Single section, capped at 8, self/duplicates skipped.
+  const mergedRelated = [];
+  for (const [w, sense] of Array.isArray(curatedRelated) ? curatedRelated : []) {
+    const s = String(w).toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    if (!s || s === slug || mergedRelated.some((r) => r.slug === s)) continue;
+    mergedRelated.push({ slug: s, word: w, bn: sense });
+  }
+  for (const r of related) {
+    if (mergedRelated.length >= 8) break;
+    if (!mergedRelated.some((m) => m.slug === r.slug)) mergedRelated.push(r);
+  }
   const posLabel = DICT_POS_LABELS[pos] ? DICT_POS_LABELS[pos][lang === 'bn' ? 0 : 1] : pos;
   const wordList = (pairs) =>
     `<ul>${pairs
@@ -1281,8 +1294,8 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
           .map((c) => `<li>${escapeHtml(c)}</li>`)
           .join('')}</ul>`
       : '',
-    related.length
-      ? `<nav aria-label="${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}"><h2>${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}</h2><ul>${related
+    mergedRelated.length
+      ? `<nav aria-label="${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}"><h2>${lang === 'bn' ? 'সম্পর্কিত শব্দ' : 'Related words'}</h2><ul>${mergedRelated
           .map((r) => {
             const sense = (String(r.bn || '').split(/[;,]/)[0] || '').trim();
             return `<li><a href="/${lang}/dictionary/${r.slug}">${escapeHtml(r.word)}</a>${sense ? ` — ${escapeHtml(sense)}` : ''}</li>`;

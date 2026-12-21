@@ -148,7 +148,7 @@ export const ndFilterExposureCalculatorSpec: GeneratedToolSpec = {
     headline: '1s',
   },
   compute: (inputs) => {
-    const baseSpeed = String(inputs.baseSpeed ?? '');
+    const baseSpeed = typeof inputs.baseSpeed === 'string' ? inputs.baseSpeed : '';
     const customSeconds = num(inputs.customSeconds);
     const stops = num(inputs.stops);
     if (!Number.isInteger(stops) || stops < 1 || stops > 16) {

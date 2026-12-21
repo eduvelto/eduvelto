@@ -70,7 +70,7 @@ export const leanBodyMassCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { sex: 'male', weight: 70, height: 170 }, headline: '54.68 kg' },
   compute: (inputs) => {
-    const sex = String(inputs.sex ?? '');
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : '';
     const weight = num(inputs.weight);
     const height = num(inputs.height);
     if (sex !== 'male' && sex !== 'female') {

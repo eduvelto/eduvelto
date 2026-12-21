@@ -83,7 +83,7 @@ export const internetDataUsageCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { hours: 2, quality: 'hd', days: 30 }, headline: '180 GB' },
   compute: (inputs) => {
     const hours = num(inputs.hours);
-    const quality = String(inputs.quality);
+    const quality = typeof inputs.quality === 'string' ? inputs.quality : '';
     const days = num(inputs.days);
     // Own-property check, not `in`: 'toString' in RATES is true via
     // the prototype and used to produce a NaN headline (depth17A).

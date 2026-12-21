@@ -4,6 +4,14 @@
 // Required tonnage = area / 120, rounded up to the nearest 0.5 ton;
 // the suggested size is the nearest standard size (1, 1.5, 2, 2.5, 3).
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1. */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -50,8 +58,8 @@ export const acTonnageCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { roomLengthFt: 15, roomWidthFt: 16 }, headline: '2 টন' },
   compute: (inputs) => {
-    const length = Number(inputs.roomLengthFt);
-    const width = Number(inputs.roomWidthFt);
+    const length = num(inputs.roomLengthFt);
+    const width = num(inputs.roomWidthFt);
     if (!Number.isFinite(length) || !Number.isFinite(width)) {
       return {
         ok: false,

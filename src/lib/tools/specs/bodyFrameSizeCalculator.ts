@@ -76,7 +76,7 @@ export const bodyFrameSizeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { gender: 'male', heightCm: 170, wristCm: 17 }, headline: 'মাঝারি' },
   compute: (inputs) => {
-    const gender = String(inputs.gender ?? '');
+    const gender = typeof inputs.gender === 'string' ? inputs.gender : '';
     const heightCm = num(inputs.heightCm);
     const wristCm = num(inputs.wristCm);
     if (gender !== 'male' && gender !== 'female') {

@@ -102,7 +102,7 @@ export const waterTankCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { shape: 'cylinder', diameter: 1, height: 1.5, length: 2, width: 1, dailyUsage: 200 }, headline: '1,178.1 L' },
   compute: (inputs) => {
-    const shape = String(inputs.shape);
+    const shape = typeof inputs.shape === 'string' ? inputs.shape : '';
     const diameter = num(inputs.diameter);
     const height = num(inputs.height);
     const length = num(inputs.length);

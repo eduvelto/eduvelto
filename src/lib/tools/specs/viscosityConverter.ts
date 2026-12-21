@@ -8,7 +8,9 @@ import { parseLocalizedNumber } from '../banglaDigits';
 
 /** Number field value, also accepting Bangla-digit strings (১.৫). */
 function num(v: unknown): number {
-  return typeof v === 'number' ? v : (parseLocalizedNumber(String(v ?? '')) ?? Number.NaN);
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') return parseLocalizedNumber(v) ?? Number.NaN;
+  return Number.NaN;
 }
 
 function fmt(n: number): string {

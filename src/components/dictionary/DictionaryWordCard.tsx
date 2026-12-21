@@ -369,6 +369,13 @@ export function DictionaryWordCard({
                 ),
               )}
             </div>
+          ) : record?.related && record.related.length > 0 ? (
+            <p className="ev-dict-note">
+              {t({
+                bn: 'এই শব্দের সরাসরি সমার্থক শব্দ নেই — নিচে সম্পর্কিত শব্দ দেওয়া হলো।',
+                en: 'This word has no direct synonym — related words are shown below.',
+              })}
+            </p>
           ) : (
             <p className="ev-dict-note">
               {t({
@@ -377,6 +384,26 @@ export function DictionaryWordCard({
               })}
             </p>
           )}
+          {record?.related && record.related.length > 0 ? (
+            <>
+              <p className="ev-dict-note" style={{ marginBottom: 8 }}>
+                <strong>
+                  {t({ bn: 'সম্পর্কিত শব্দ: ', en: 'Related words: ' })}
+                </strong>
+              </p>
+              <div className="ev-dict-related">
+                {record.related.map((w) =>
+                  dictionaryWordBySlug(w) ? (
+                    <Link key={w} to={langUrl(dictionaryWordPath(w), lang)}>
+                      {w}
+                    </Link>
+                  ) : (
+                    <span key={w}>{w}</span>
+                  ),
+                )}
+              </div>
+            </>
+          ) : null}
           {record?.status === 'ai-generated' ? (
             <p className="ev-dict-note">
               {t({

@@ -91,7 +91,7 @@ export const recipeScalerSpec: GeneratedToolSpec = {
     const original = num(inputs.originalServings);
     const target = num(inputs.targetServings);
     const amount = num(inputs.amount);
-    const unit = String(inputs.unit);
+    const unit = typeof inputs.unit === 'string' ? inputs.unit : '';
     if (!Number.isFinite(original) || !Number.isFinite(target) || !Number.isFinite(amount) || !['g', 'ml', 'pcs', 'tbsp'].includes(unit)) {
       return {
         ok: false,

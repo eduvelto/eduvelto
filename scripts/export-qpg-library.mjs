@@ -462,6 +462,28 @@ function main() {
   }
 
   addClass8(chunks, seen, stats);
+  // Cross-type duplicate stems are KEPT by design (the dedupe key
+  // above is type+text: an MCQ and a short question may share a
+  // stem, and each type-only selection needs its variant), but
+  // they must stay visible in the stats — the 21 Dec 2026 audit
+  // found 302 such MCQ+short pairs inside single subject files
+  // (exact-stem count; this normalised global count also catches
+  // punctuation variants and cross-file pairs, so it reads higher),
+  // masked by a test that only checked same-type duplicates.
+  // selectQpgQuestions dedupes them within one selection; pool
+  // deletion still needs the owner's keep-one rule.
+  const stemTypes = new Map();
+  stats.crossTypeDuplicateStem = 0;
+  for (const chunk of chunks.values()) {
+    for (const chapter of chunk.chapters.values()) {
+      for (const q of chapter.questions) {
+        const key = normText(q.questionText);
+        const firstType = stemTypes.get(key);
+        if (firstType === undefined) stemTypes.set(key, q.type);
+        else if (firstType !== q.type) stats.crossTypeDuplicateStem++;
+      }
+    }
+  }
   console.log('STATS', JSON.stringify(stats, null, 1));
   console.log('UNMAPPED general subjects:', [...unmappedSubjects].sort().join(', '));
   const chunkList = [...chunks.entries()]

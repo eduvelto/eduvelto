@@ -83,7 +83,7 @@ export const bloodAlcoholCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const drinks = num(inputs.standardDrinks);
     const weightKg = num(inputs.weightKg);
-    const gender = String(inputs.gender ?? 'male');
+    const gender = typeof inputs.gender === 'string' ? inputs.gender : inputs.gender == null ? 'male' : '';
     const hours = num(inputs.hoursSinceFirst);
     if (![drinks, weightKg, hours].every((v) => Number.isFinite(v))) {
       return {

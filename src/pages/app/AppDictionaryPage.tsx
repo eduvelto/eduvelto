@@ -365,6 +365,16 @@ export default function AppDictionaryPage() {
               </div>
             </div>
           ) : null}
+          {syn && syn.related && syn.related.length > 0 ? (
+            <div style={{ marginTop: 12 }}>
+              <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 0.5, color: APP_COLORS.muted }}>RELATED WORDS</div>
+              <div style={{ marginTop: 6, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {syn.related.map((s) => (
+                  <Link key={s} to={`/app/dictionary?w=${encodeURIComponent(s)}`} style={chipStyle}>{s}</Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
           {syn && syn.antonyms.length > 0 ? (
             <div style={{ marginTop: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 0.5, color: APP_COLORS.muted }}>ANTONYMS</div>

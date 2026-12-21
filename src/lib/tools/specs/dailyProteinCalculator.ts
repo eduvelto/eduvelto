@@ -5,6 +5,14 @@
 // the 2016 ACSM joint position stand, with ISSN 2017 giving 1.4–2.0 g/kg
 // for most exercising adults.
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1. */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -60,7 +68,7 @@ export const dailyProteinCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { weight: 70, activity: 'moderate' }, headline: '84-112 g' },
   compute: (inputs) => {
-    const weight = Number(inputs.weight);
+    const weight = num(inputs.weight);
     const activityKey = String(inputs.activity ?? '');
     const level = Object.prototype.hasOwnProperty.call(LEVELS, activityKey) ? LEVELS[activityKey] : undefined;
     if (!Number.isFinite(weight) || weight < 1 || weight > 500) {

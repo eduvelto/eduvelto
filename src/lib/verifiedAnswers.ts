@@ -314,11 +314,13 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
       'সর্বোচ্চ ৩২ বছর — সরাসরি নিয়োগের ক্ষেত্রে। আগে এই সীমা ৩০ বছর ছিল।',
       'বর্তমান আইন হলো সর্বোচ্চ বয়সসীমা (সরাসরি নিয়োগ) আইন, ২০২৬ (আইন নং ২, ২০২৬), যা ৫ এপ্রিল ২০২৬ পাস হয়। এই আইন ১৮ নভেম্বর ২০২৪-এর অধ্যাদেশটি প্রতিস্থাপন করেছে — সেই অধ্যাদেশেই সীমা ৩০ থেকে বাড়িয়ে ৩২ করা হয়েছিল।',
       'বিসিএসসহ সব সরকারি চাকরির সরাসরি নিয়োগে একই সীমা প্রযোজ্য।',
+      'অর্থাৎ সরাসরি নিয়োগে ৩২ বছরই সর্বোচ্চ সীমা, বিসিএসসহ সব সরকারি চাকরিতে একই নিয়ম; আগের ৩০ বছরের সীমা আর নেই। তবে প্রতিরক্ষা ও আইনশৃঙ্খলা বাহিনীর নিজস্ব নিয়ম আলাদা, আর যেসব পদের নিয়মে আগেই ৩২ বছরের বেশি বয়স অনুমোদিত ছিল, সেগুলোতে সেই বেশি সীমাই বহাল থাকে।',
     ],
     answerEn: [
       'Maximum 32 years — for direct recruitment. The limit was 30 years before.',
       'The current law is the Maximum Age Limit (Direct Recruitment) Act, 2026 (Act No. 2 of 2026), passed on 5 April 2026. It replaced the ordinance of 18 November 2024, which had raised the limit from 30 to 32.',
       'The same limit applies to direct recruitment for all government jobs, including BCS.',
+      'In other words, 32 years is the maximum limit for direct recruitment, and the same rule applies to all government jobs including BCS; the old 30-year limit no longer applies. However, defence and law-enforcement forces keep their own rules, and posts whose rules already allowed more than 32 years keep that higher limit.',
     ],
     details: [
       { labelBn: 'বর্তমান আইন', valueBn: 'সর্বোচ্চ বয়সসীমা (সরাসরি নিয়োগ) আইন, ২০২৬ (আইন নং ২, ২০২৬) — ৫ এপ্রিল ২০২৬ পাস হয়', labelEn: 'Current law', valueEn: 'Maximum Age Limit (Direct Recruitment) Act, 2026 (Act No. 2 of 2026) — passed 5 April 2026' },

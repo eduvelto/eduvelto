@@ -68,7 +68,7 @@ export const waistToHipRatioCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const waist = num(inputs.waistCm);
     const hip = num(inputs.hipCm);
-    const sex = String(inputs.sex ?? '');
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : '';
     if (sex !== 'male' && sex !== 'female') {
       return {
         ok: false,

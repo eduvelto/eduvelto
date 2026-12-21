@@ -62,7 +62,7 @@ export const colorPaletteGeneratorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { base: '#0a3d2c' }, headline: '#6C8B80' },
   compute: (inputs) => {
-    const base = parseHex(String(inputs.base ?? ''));
+    const base = parseHex(typeof inputs.base === 'string' ? inputs.base : '');
     if (!base) {
       return {
         ok: false,

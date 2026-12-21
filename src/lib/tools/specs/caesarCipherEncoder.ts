@@ -77,9 +77,9 @@ export const caesarCipherEncoderSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { text: 'Hello', shift: 3, mode: 'encode' }, headline: 'Khoor' },
   compute: (inputs) => {
-    const text = String(inputs.text ?? '');
+    const text = typeof inputs.text === 'string' ? inputs.text : '';
     const shift = num(inputs.shift);
-    const mode = String(inputs.mode ?? 'encode');
+    const mode = typeof inputs.mode === 'string' ? inputs.mode : inputs.mode == null ? 'encode' : '';
     if (text.trim().length === 0 || (mode !== 'encode' && mode !== 'decode')) {
       return {
         ok: false,

@@ -130,7 +130,7 @@ export const leaveAccrualCalculatorSpec: GeneratedToolSpec = {
   },
   compute: (inputs) => {
     const annual = num(inputs.annualLeaveDays);
-    const mode = String(inputs.mode ?? 'months');
+    const mode = typeof inputs.mode === 'string' ? inputs.mode : inputs.mode == null ? 'months' : '';
     const months = num(inputs.monthsWorked);
     const used = num(inputs.usedLeaveDays);
     if (!Number.isFinite(annual) || annual < 1 || annual > 365
@@ -147,8 +147,8 @@ export const leaveAccrualCalculatorSpec: GeneratedToolSpec = {
     let periodLabel: { bn: string; en: string };
     let periodValue: string;
     if (mode === 'dates') {
-      const start = parseDate(String(inputs.startDate ?? ''));
-      const end = parseDate(String(inputs.endDate ?? ''));
+      const start = parseDate(typeof inputs.startDate === 'string' ? inputs.startDate : '');
+      const end = parseDate(typeof inputs.endDate === 'string' ? inputs.endDate : '');
       if (start === undefined || end === undefined || end < start) {
         return {
           ok: false,

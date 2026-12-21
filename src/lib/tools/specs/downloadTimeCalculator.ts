@@ -83,7 +83,7 @@ export const downloadTimeCalculatorSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const size = num(inputs.size);
     const speed = num(inputs.speed);
-    const sizeUnit = String(inputs.sizeUnit ?? 'MB');
+    const sizeUnit = typeof inputs.sizeUnit === 'string' ? inputs.sizeUnit : inputs.sizeUnit == null ? 'MB' : '';
     if (!Number.isFinite(size) || !Number.isFinite(speed) || (sizeUnit !== 'MB' && sizeUnit !== 'GB')) {
       return {
         ok: false,

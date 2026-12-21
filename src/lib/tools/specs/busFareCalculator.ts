@@ -72,7 +72,7 @@ export const busFareCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { routeType: 'dhaka-city', distanceKm: 10 }, headline: '৳27' },
   compute: (inputs) => {
-    const route = String(inputs.routeType);
+    const route = typeof inputs.routeType === 'string' ? inputs.routeType : '';
     const km = num(inputs.distanceKm);
     const entry = Object.prototype.hasOwnProperty.call(BUS_RATES, route) ? BUS_RATES[route] : undefined;
     if (!entry || !Number.isFinite(km)) {

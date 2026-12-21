@@ -2851,7 +2851,8 @@ export function buildDictionaryWordsData(words, noindexSlugs, enrichment = null)
       // template. The Function now renders them into the static
       // body. Shape: [cefr, [[syn, bnSense], ...], [[ant, bnSense],
       // ...], bnExample, [familyForm, ...], [collocation, ...],
-      // ex2, ex2Bn, usageBn] — the last three are the Stage A
+      // ex2, ex2Bn, usageBn, [[related, bnSense], ...]] — ex2..usageBn
+      // are the Stage A
       // second example + Bangla translation + usage note from
       // enrichment-batch-*.json (quality-v7, 20 Dec 2026; before
       // this they rendered only in the React card, so no-JS
@@ -2873,17 +2874,22 @@ export function buildDictionaryWordsData(words, noindexSlugs, enrichment = null)
  *  empty sense. */
 export function buildDictionaryEnrichment(root, words) {
   const dictDir = join(root, 'src/lib/dictionary');
-  const load = (prefix) => {
+  const load = (prefix, lastWins = false) => {
     const map = new Map();
     for (const file of readdirSync(dictDir).filter((f) => f.startsWith(`${prefix}-batch-`) && f.endsWith('.json')).sort()) {
       for (const row of JSON.parse(readFileSync(join(dictDir, file), 'utf8'))) {
         const key = String(row?.w ?? '').toLowerCase();
-        if (key && !map.has(key)) map.set(key, row);
+        // Synonyms are last-wins (batch 156 depth overlay overrides
+        // the 337 empty core records, 21 Dec 2026) — mirrors the
+        // client Map in src/lib/dictionarySynonyms.ts so static
+        // HTML and the JS page agree. Other overlays stay
+        // first-wins (no duplicate records exist there).
+        if (key && (lastWins || !map.has(key))) map.set(key, row);
       }
     }
     return map;
   };
-  const syn = load('synonyms');
+  const syn = load('synonyms', true);
   const bnEx = load('bn-examples');
   const cefr = load('cefr');
   const fam = load('word-family');
@@ -2915,8 +2921,11 @@ export function buildDictionaryEnrichment(root, words) {
       typeof stageA.get(key)?.ex2 === 'string' ? stageA.get(key).ex2 : '',
       typeof stageA.get(key)?.ex2Bn === 'string' ? stageA.get(key).ex2Bn : '',
       typeof stageA.get(key)?.usageBn === 'string' ? stageA.get(key).usageBn : '',
+      // tuple[9] = curated related words (synonyms batch 156,
+      // 21 Dec 2026) for core words with no true synonym.
+      withSense(syn.get(key)?.related),
     ];
-    if (tuple[0] || tuple[1].length || tuple[2].length || tuple[3] || tuple[4].length || tuple[5].length || tuple[6] || tuple[8]) {
+    if (tuple[0] || tuple[1].length || tuple[2].length || tuple[3] || tuple[4].length || tuple[5].length || tuple[6] || tuple[8] || tuple[9].length) {
       enrichment.set(slug, tuple);
     }
   }

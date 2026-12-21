@@ -82,8 +82,8 @@ export const illuminanceConverterSpec: GeneratedToolSpec = {
     const value = num(inputs.value);
     // Own-property lookup only: 'constructor'/'__proto__' must not
     // resolve through the prototype chain to a truthy non-unit.
-    const fromKey = String(inputs.from ?? 'fc');
-    const toKey = String(inputs.to ?? 'lux');
+    const fromKey = typeof inputs.from === 'string' ? inputs.from : inputs.from == null ? 'fc' : '';
+    const toKey = typeof inputs.to === 'string' ? inputs.to : inputs.to == null ? 'lux' : '';
     const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
     const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {

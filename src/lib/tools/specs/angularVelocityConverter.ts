@@ -80,8 +80,8 @@ export const angularVelocityConverterSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const value = num(inputs.value);
     // Own keys only: 'toString'/'constructor' must not resolve via the prototype chain.
-    const fromKey = String(inputs.from ?? 'rpm');
-    const toKey = String(inputs.to ?? 'rad/s');
+    const fromKey = typeof inputs.from === 'string' ? inputs.from : inputs.from == null ? 'rpm' : '';
+    const toKey = typeof inputs.to === 'string' ? inputs.to : inputs.to == null ? 'rad/s' : '';
     const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
     const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {

@@ -64,7 +64,7 @@ export const vehicleTaxCalculatorSpec: GeneratedToolSpec = {
     // Bangla-digit band strings normalise to the option values;
     // Own-property check stops 'toString'/'constructor' resolving via
     // the prototype and producing a NaN headline (depth17A).
-    const bandKey = normalizeBanglaDigits(String(inputs.engineCC ?? ''));
+    const bandKey = normalizeBanglaDigits(typeof inputs.engineCC === 'string' ? inputs.engineCC : typeof inputs.engineCC === 'number' ? String(inputs.engineCC) : '');
     const band = Object.prototype.hasOwnProperty.call(AIT_BANDS, bandKey) ? AIT_BANDS[bandKey] : undefined;
     if (!band) {
       return {

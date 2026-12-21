@@ -38,7 +38,7 @@ export const ibanValidatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { iban: 'GB29 NWBK 6016 1331 9268 19' }, headline: 'Valid IBAN' },
   compute: (inputs) => {
-    const raw = normalizeBanglaDigits(String(inputs.iban ?? '')).trim().toUpperCase().replace(/[\s-]+/g, '');
+    const raw = normalizeBanglaDigits(typeof inputs.iban === 'string' ? inputs.iban : '').trim().toUpperCase().replace(/[\s-]+/g, '');
     if (!raw) {
       return {
         ok: false,

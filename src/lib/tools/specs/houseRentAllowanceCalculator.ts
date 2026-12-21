@@ -72,7 +72,7 @@ export const houseRentAllowanceCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { basicPay: 30000, area: 'dhaka' }, headline: '৳16,500' },
   compute: (inputs) => {
     const basic = num(inputs.basicPay);
-    const area = String(inputs.area);
+    const area = typeof inputs.area === 'string' ? inputs.area : '';
     const rate = Object.prototype.hasOwnProperty.call(HRA_RATES, area) ? HRA_RATES[area] : undefined;
     if (!Number.isFinite(basic) || rate === undefined) {
       return {

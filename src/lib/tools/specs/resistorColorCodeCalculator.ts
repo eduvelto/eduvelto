@@ -152,11 +152,11 @@ export const resistorColorCodeCalculatorSpec: GeneratedToolSpec = {
   },
   compute: (inputs) => {
     const bands = num(inputs.bands);
-    const d1 = colour(String(inputs.digit1 ?? ''));
-    const d2 = colour(String(inputs.digit2 ?? ''));
-    const d3 = colour(String(inputs.digit3 ?? ''));
-    const mult = colour(String(inputs.multiplier ?? ''));
-    const tol = colour(String(inputs.tolerance ?? ''));
+    const d1 = colour(typeof inputs.digit1 === 'string' ? inputs.digit1 : '');
+    const d2 = colour(typeof inputs.digit2 === 'string' ? inputs.digit2 : '');
+    const d3 = colour(typeof inputs.digit3 === 'string' ? inputs.digit3 : '');
+    const mult = colour(typeof inputs.multiplier === 'string' ? inputs.multiplier : '');
+    const tol = colour(typeof inputs.tolerance === 'string' ? inputs.tolerance : '');
     if ((bands !== 4 && bands !== 5) || !d1 || !d2 || !mult || !tol
       || d1.digit === undefined || d2.digit === undefined
       || mult.multiplier === undefined || tol.tolerance === undefined

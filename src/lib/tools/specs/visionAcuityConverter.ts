@@ -54,7 +54,7 @@ export const visionAcuityConverterSpec: GeneratedToolSpec = {
     const denom =
       typeof inputs.snellenDenominator === 'number'
         ? inputs.snellenDenominator
-        : (parseLocalizedNumber(String(inputs.snellenDenominator ?? '')) ?? Number.NaN);
+        : (parseLocalizedNumber(typeof inputs.snellenDenominator === 'string' ? inputs.snellenDenominator : '') ?? Number.NaN);
     const allowed = [20, 25, 30, 40, 50, 60, 70, 80, 100, 200];
     if (!Number.isFinite(denom) || !allowed.includes(denom)) {
       return {

@@ -68,7 +68,7 @@ export const restingHeartRateCheckerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { ageGroup: 'adult', bpm: 72 }, headline: 'স্বাভাবিক' },
   compute: (inputs) => {
-    const group = String(inputs.ageGroup ?? '');
+    const group = typeof inputs.ageGroup === 'string' ? inputs.ageGroup : '';
     const bpm = num(inputs.bpm);
     const range = Object.prototype.hasOwnProperty.call(RANGES, group) ? RANGES[group] : undefined;
     if (!range) {

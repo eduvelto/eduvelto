@@ -25,6 +25,8 @@ export type DictionaryEnrichmentTuple = [
   string?,
   string?,
   string?,
+  // Curated related words (synonyms batch 156, 21 Dec 2026).
+  Array<[string, string]>?,
 ];
 export function buildDictionaryWordPage(
   shell: string,

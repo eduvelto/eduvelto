@@ -43,7 +43,7 @@ export const characterFrequencyCounterSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { text: 'hello world' }, headline: 'l — 3 বার' },
   compute: (inputs) => {
-    const text = String(inputs.text ?? '');
+    const text = typeof inputs.text === 'string' ? inputs.text : '';
     const lowered = text.toLowerCase();
     // Intl.Segmenter is not in this project's TS lib yet; type it locally.
     const SegmenterCtor = (

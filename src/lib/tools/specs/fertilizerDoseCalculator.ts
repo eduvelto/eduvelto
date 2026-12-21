@@ -114,9 +114,9 @@ export const fertilizerDoseCalculatorSpec: GeneratedToolSpec = {
   },
   compute: (inputs) => {
     const dose = num(inputs.doseKg);
-    const doseUnit = String(inputs.doseUnit ?? '');
+    const doseUnit = typeof inputs.doseUnit === 'string' ? inputs.doseUnit : '';
     const area = num(inputs.areaValue);
-    const areaUnit = String(inputs.areaUnit ?? '');
+    const areaUnit = typeof inputs.areaUnit === 'string' ? inputs.areaUnit : '';
     const splits = num(inputs.splits);
     if (!DOSE_UNITS.has(doseUnit) || !AREA_UNITS.has(areaUnit)) {
       return {

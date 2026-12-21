@@ -78,7 +78,7 @@ export const bloodDonationEligibilityCheckerSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const age = num(inputs.age);
     const weight = num(inputs.weight);
-    const sex = String(inputs.sex ?? 'male');
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : inputs.sex == null ? 'male' : '';
     const daysSince = num(inputs.daysSince);
     // Blank daysSince previously became 0 = "never donated" -> Eligible.
     if (![age, weight, daysSince].every((v) => Number.isFinite(v) && v >= 0)

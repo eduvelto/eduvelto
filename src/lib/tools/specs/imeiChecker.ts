@@ -38,7 +38,7 @@ export const imeiCheckerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { imei: '490154203237518' }, headline: 'Valid IMEI' },
   compute: (inputs) => {
-    const raw = normalizeBanglaDigits(String(inputs.imei ?? '')).trim().replace(/[-\s]/g, '');
+    const raw = normalizeBanglaDigits(typeof inputs.imei === 'string' ? inputs.imei : '').trim().replace(/[-\s]/g, '');
     if (!raw) {
       return {
         ok: false,

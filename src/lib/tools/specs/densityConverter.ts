@@ -99,8 +99,8 @@ export const densityConverterSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const value = num(inputs.value);
     // Own keys only: 'toString'/'constructor' must not resolve via the prototype chain.
-    const fromKey = String(inputs.from ?? 'kg/m3');
-    const toKey = String(inputs.to ?? 'g/cm3');
+    const fromKey = typeof inputs.from === 'string' ? inputs.from : inputs.from == null ? 'kg/m3' : '';
+    const toKey = typeof inputs.to === 'string' ? inputs.to : inputs.to == null ? 'g/cm3' : '';
     const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
     const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {

@@ -82,7 +82,7 @@ export const calorieBurnCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { activity: 'running', weightKg: 70, durationMinutes: 30 }, headline: '343' },
   compute: (inputs) => {
-    const activity = String(inputs.activity ?? 'running');
+    const activity = typeof inputs.activity === 'string' ? inputs.activity : inputs.activity == null ? 'running' : '';
     // Own-property check: 'constructor'/'__proto__' previously resolved
     // through the prototype chain and headlined NaN with ok:true.
     const met = Object.prototype.hasOwnProperty.call(METS, activity) ? METS[activity] : undefined;

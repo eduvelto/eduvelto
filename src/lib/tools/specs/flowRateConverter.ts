@@ -101,8 +101,8 @@ export const flowRateConverterSpec: GeneratedToolSpec = {
   example: { inputs: { value: 100, from: 'L/min', to: 'm3/h' }, headline: '6' },
   compute: (inputs) => {
     const value = num(inputs.value);
-    const fromKey = String(inputs.from ?? 'L/min');
-    const toKey = String(inputs.to ?? 'm3/h');
+    const fromKey = typeof inputs.from === 'string' ? inputs.from : inputs.from == null ? 'L/min' : '';
+    const toKey = typeof inputs.to === 'string' ? inputs.to : inputs.to == null ? 'm3/h' : '';
     // Own-property check rejects prototype-chain values like 'constructor'/'toString' (depth19B).
     const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
     const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;

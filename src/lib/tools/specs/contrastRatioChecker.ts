@@ -72,8 +72,8 @@ export const contrastRatioCheckerSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { foreground: '#000000', background: '#FFFFFF' }, headline: '21' },
   compute: (inputs) => {
-    const fg = parseHex(String(inputs.foreground ?? ''));
-    const bg = parseHex(String(inputs.background ?? ''));
+    const fg = parseHex(typeof inputs.foreground === 'string' ? inputs.foreground : '');
+    const bg = parseHex(typeof inputs.background === 'string' ? inputs.background : '');
     if (!fg || !bg) {
       return {
         ok: false,

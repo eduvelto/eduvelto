@@ -73,7 +73,7 @@ describe('qpg library manifest', () => {
     }
   });
 
-  it('no duplicate question texts inside the library export', () => {
+  it('no duplicate question texts of the same type inside the library export', () => {
     const seen = new Set<string>();
     for (const c of QPG_LIBRARY_MANIFEST) {
       for (const q of loadChunkQuestions(c.chunk)) {
@@ -151,5 +151,35 @@ describe('qpg library picker wiring', () => {
     expect(sections).toHaveLength(1);
     expect(sections[0].type).toBe('short');
     expect(sections[0].marksPerQuestion).toBe(2);
+  });
+
+  it('selection never offers one stem under two types (302-pair audit)', () => {
+    // Class 9 physics chunk: 38 MCQ + 10 short + 8 written, and all
+    // 10 short stems duplicate an MCQ stem in the same file.
+    const chunk = QPG_LIBRARY_MANIFEST.find(
+      (c) => c.stream === 'general' && c.classId === 'class-9' && c.subjectId === 'physics',
+    )!;
+    const pool = loadChunkQuestions(chunk.chunk);
+    expect(pool).toHaveLength(56);
+    const chapterIds = chunk.chapters.map((ch) => ch.id);
+    const all = selectQpgQuestions(
+      { chapterIds, topicIds: [], type: 'all', difficulty: 'all', count: 1000 },
+      pool,
+    );
+    expect(all.available).toBe(46);
+    const stems = all.questions.map((q) => q.questionText);
+    expect(new Set(stems).size).toBe(stems.length);
+    // Type-only selections still see their own variant: nothing is
+    // deleted from the pool, only deduped within one selection.
+    const shortOnly = selectQpgQuestions(
+      { chapterIds, topicIds: [], type: 'short', difficulty: 'all', count: 1000 },
+      pool,
+    );
+    expect(shortOnly.available).toBe(10);
+    const mcqOnly = selectQpgQuestions(
+      { chapterIds, topicIds: [], type: 'mcq', difficulty: 'all', count: 1000 },
+      pool,
+    );
+    expect(mcqOnly.available).toBe(38);
   });
 });

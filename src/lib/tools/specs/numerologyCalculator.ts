@@ -20,7 +20,7 @@ import { normalizeBanglaDigits } from '../banglaDigits';
 function parseBirthDate(
   input: unknown,
 ): { raw: string; year: number; month: number; day: number } | 'shape' | 'impossible' {
-  const raw = normalizeBanglaDigits(String(input ?? '')).trim();
+  const raw = normalizeBanglaDigits(typeof input === 'string' ? input : '').trim();
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
   if (!match) return 'shape';
   const year = Number(match[1]);
@@ -107,7 +107,7 @@ export const numerologyCalculatorSpec: GeneratedToolSpec = {
         },
       };
     }
-    const name = String(inputs.fullName ?? '').trim();
+    const name = (typeof inputs.fullName === 'string' ? inputs.fullName : '').trim();
     // Accented letters count as their base letter (José -> JOSE).
     const letters = name
       .normalize('NFD')

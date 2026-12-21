@@ -83,7 +83,7 @@ export const landTaxCalculatorSpec: GeneratedToolSpec = {
     // Bangla-digit category strings normalise to the option values;
     // Own-property check stops 'toString'/'constructor' resolving via
     // the prototype and producing a NaN headline (depth17A).
-    const catKey = normalizeBanglaDigits(String(inputs.landCategory ?? ''));
+    const catKey = normalizeBanglaDigits(typeof inputs.landCategory === 'string' ? inputs.landCategory : '');
     const cat = Object.prototype.hasOwnProperty.call(LAND_RATES, catKey) ? LAND_RATES[catKey] : undefined;
     if (!Number.isFinite(area) || !cat) {
       return {

@@ -115,7 +115,7 @@ export const sharedElectricityBillSplitterSpec: GeneratedToolSpec = {
   },
   compute: (inputs) => {
     const totalBill = num(inputs.totalBill);
-    const mode = String(inputs.mode ?? 'units');
+    const mode = typeof inputs.mode === 'string' ? inputs.mode : inputs.mode == null ? 'units' : '';
     if (!Number.isFinite(totalBill) || totalBill <= 0 || totalBill > 10000000) {
       return {
         ok: false,

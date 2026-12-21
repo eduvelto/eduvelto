@@ -106,7 +106,7 @@ export const phCalculatorSpec: GeneratedToolSpec = {
     headline: 'pH 3',
   },
   compute: (inputs) => {
-    const mode = String(inputs.mode ?? '');
+    const mode = typeof inputs.mode === 'string' ? inputs.mode : '';
     let ph: number;
     if (mode === 'fromConcentration') {
       const concentration = num(inputs.concentration);

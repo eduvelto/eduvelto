@@ -4,6 +4,14 @@
 // 10% is the standard allowance for straight-lay rooms per Tile Council
 // of North America guidance (15% for diagonal, 15–20% for patterns).
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1. */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   // A 5×5 cm tile covers 0.0025 m² — at 2 decimals that printed
@@ -81,11 +89,11 @@ export const tileCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { length: 4, width: 3, tileLength: 60, tileWidth: 60, wastage: 10 }, headline: '37' },
   compute: (inputs) => {
-    const length = Number(inputs.length);
-    const width = Number(inputs.width);
-    const tileLength = Number(inputs.tileLength);
-    const tileWidth = Number(inputs.tileWidth);
-    const wastage = Number(inputs.wastage);
+    const length = num(inputs.length);
+    const width = num(inputs.width);
+    const tileLength = num(inputs.tileLength);
+    const tileWidth = num(inputs.tileWidth);
+    const wastage = num(inputs.wastage);
     if (
       ![length, width, tileLength, tileWidth, wastage].every((v) => Number.isFinite(v)) ||
       length < 0.1 || length > 100 || width < 0.1 || width > 100 ||

@@ -118,6 +118,18 @@ export default function DictionarySynonymsPage() {
                   <strong>{t({ bn: 'সমার্থক শব্দ: ', en: 'Synonyms: ' })}</strong>
                   {record.synonyms.length > 0 ? record.synonyms.map(wordLink) : t({ bn: 'নেই', en: 'none recorded' })}
                 </p>
+                {record.related && record.related.length > 0 ? (
+                  <p style={{ fontSize: 16, lineHeight: 1.7 }}>
+                    <strong>{t({ bn: 'সম্পর্কিত শব্দ: ', en: 'Related words: ' })}</strong>
+                    {record.related.map(wordLink)}
+                    {record.synonyms.length === 0
+                      ? t({
+                          bn: '(এই শব্দের সরাসরি সমার্থক শব্দ নেই)',
+                          en: '(this word has no direct synonym)',
+                        })
+                      : null}
+                  </p>
+                ) : null}
                 <p style={{ fontSize: 16, lineHeight: 1.7 }}>
                   <strong>{t({ bn: 'বিপরীত শব্দ: ', en: 'Antonyms: ' })}</strong>
                   {record.antonyms.length > 0 ? record.antonyms.map(wordLink) : t({ bn: 'নেই', en: 'none recorded' })}

@@ -85,7 +85,7 @@ export const smokingCostCalculatorSpec: GeneratedToolSpec = {
     const perDay = num(inputs.perDay);
     const price = num(inputs.price);
     const years = num(inputs.years);
-    const sex = String(inputs.sex);
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : '';
     if (!Number.isFinite(perDay) || !Number.isFinite(price) || !Number.isFinite(years)) {
       return {
         ok: false,

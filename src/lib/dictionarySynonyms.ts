@@ -1,5 +1,16 @@
 // Eduvelto — Synonyms & Antonyms lookup (Master Spec).
 //
+// Batch 156 (21 Dec 2026, AdSense dictionary-depth lane): depth
+// overlay for the 337 indexable-core words whose synonyms array
+// was empty. 56 gain genuine sense-matched synonyms; 281 (months,
+// weekdays, concrete nouns…) have no true synonym, so they carry
+// curated `related` words instead — never an invented synonym.
+// Antonyms are carried over unchanged. Status 'ai-generated'
+// (human verification pending), NOT counted as verified. The map
+// is last-wins, so batch 156 (spread last) overrides the empty
+// records; scripts/prerender.mjs mirrors this for synonyms so the
+// static HTML matches the client.
+//
 // Reads the verified overlays (synonyms-batch-01.json +
 // synonyms-batch-02.json). A word with no record returns undefined —
 // the page then shows the honest "not yet recorded" state. Synonyms
@@ -197,11 +208,15 @@ import SYNONYMS_BATCH_152 from './dictionary/synonyms-batch-152.json';
 import SYNONYMS_BATCH_153 from './dictionary/synonyms-batch-153.json';
 import SYNONYMS_BATCH_154 from './dictionary/synonyms-batch-154.json';
 import SYNONYMS_BATCH_155 from './dictionary/synonyms-batch-155.json';
+import SYNONYMS_BATCH_156 from './dictionary/synonyms-batch-156.json';
 
 export interface SynonymRecord {
   w: string;
   synonyms: string[];
   antonyms: string[];
+  /** Curated related words (batch 156) for words with no true
+   *  synonym — shown as সম্পর্কিত শব্দ, never as synonyms. */
+  related?: string[];
   /** Named standard reference the pair was checked against. */
   source: string;
   checkedAt: string;
@@ -368,6 +383,7 @@ const SYNONYM_MAP: ReadonlyMap<string, SynonymRecord> = new Map(
       ...SYNONYMS_BATCH_153,
       ...SYNONYMS_BATCH_154,
       ...SYNONYMS_BATCH_155,
+      ...SYNONYMS_BATCH_156,
     ] as unknown as SynonymRecord[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );

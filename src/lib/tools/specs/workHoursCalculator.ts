@@ -71,8 +71,8 @@ export const workHoursCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { start: '09:00', end: '18:00', breakMinutes: 60 }, headline: '8' },
   compute: (inputs) => {
-    const start = parseTime(String(inputs.start ?? ''));
-    const end = parseTime(String(inputs.end ?? ''));
+    const start = parseTime(typeof inputs.start === 'string' ? inputs.start : '');
+    const end = parseTime(typeof inputs.end === 'string' ? inputs.end : '');
     const breakMinutes = num(inputs.breakMinutes);
     if (start === null || end === null) {
       return {

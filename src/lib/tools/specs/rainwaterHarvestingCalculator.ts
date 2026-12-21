@@ -118,7 +118,7 @@ export const rainwaterHarvestingCalculatorSpec: GeneratedToolSpec = {
   },
   compute: (inputs) => {
     const roofArea = num(inputs.roofArea);
-    const areaUnit = String(inputs.areaUnit);
+    const areaUnit = typeof inputs.areaUnit === 'string' ? inputs.areaUnit : '';
     const rainfallMm = num(inputs.rainfallMm);
     const coefficient = num(inputs.runoffCoefficient);
     const tankSize = num(inputs.tankSizeLitres);

@@ -91,7 +91,7 @@ export const concreteCalculatorSpec: GeneratedToolSpec = {
     const width = num(inputs.width);
     const thickness = num(inputs.thickness);
     // Own keys only: 'toString' previously produced a NaN-bags headline (depth18C).
-    const mixKey = String(inputs.mix ?? '1:2:4');
+    const mixKey = typeof inputs.mix === 'string' ? inputs.mix : inputs.mix == null ? '1:2:4' : '';
     const mix = Object.prototype.hasOwnProperty.call(MIXES, mixKey) ? MIXES[mixKey] : undefined;
     if (
       ![length, width, thickness].every((v) => Number.isFinite(v) && v > 0) || !mix

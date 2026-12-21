@@ -95,7 +95,7 @@ export const onlineClassDataCalculatorSpec: GeneratedToolSpec = {
     const weeks = num(inputs.weeks);
     // Rate comes only from the allowlisted option values, so a
     // prototype-chain or boolean quality can never become a rate.
-    const qualityKey = String(inputs.quality ?? '');
+    const qualityKey = typeof inputs.quality === 'string' ? inputs.quality : '';
     const rateMB = QUALITY_OPTIONS.some((o) => o.value === qualityKey)
       ? Number(qualityKey)
       : Number.NaN;

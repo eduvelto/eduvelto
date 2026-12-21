@@ -135,8 +135,8 @@ export const childHeightPredictorSpec: GeneratedToolSpec = {
     headline: '174 cm',
   },
   compute: (inputs) => {
-    const unit = String(inputs.unit ?? 'cm');
-    const sex = String(inputs.sex ?? 'boy');
+    const unit = typeof inputs.unit === 'string' ? inputs.unit : inputs.unit == null ? 'cm' : '';
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : inputs.sex == null ? 'boy' : '';
     let fatherCm: number;
     let motherCm: number;
     if (unit === 'ftin') {

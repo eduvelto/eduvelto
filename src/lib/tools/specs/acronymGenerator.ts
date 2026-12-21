@@ -41,7 +41,7 @@ export const acronymGeneratorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { text: 'Bangladesh University of Engineering and Technology' }, headline: 'BUET' },
   compute: (inputs) => {
-    const text = String(inputs.text ?? '').trim();
+    const text = (typeof inputs.text === 'string' ? inputs.text : '').trim();
     const words = text.split(/\s+/).filter((w) => w.length > 0);
     if (words.length === 0) {
       return {

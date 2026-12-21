@@ -74,10 +74,10 @@ export const paperSizeConverterSpec: GeneratedToolSpec = {
   example: { inputs: { size: 'A4', unit: 'cm' }, headline: '21 × 29.7 cm' },
   compute: (inputs) => {
     const sizeKey = Object.keys(SIZES).find(
-      (k) => k.toLowerCase() === String(inputs.size ?? 'A4').trim().toLowerCase(),
+      (k) => k.toLowerCase() === (typeof inputs.size === 'string' ? inputs.size : inputs.size == null ? 'A4' : '').trim().toLowerCase(),
     );
     const size = sizeKey ? SIZES[sizeKey] : undefined;
-    const unitRaw = String(inputs.unit ?? 'cm').trim().toLowerCase();
+    const unitRaw = (typeof inputs.unit === 'string' ? inputs.unit : inputs.unit == null ? 'cm' : '').trim().toLowerCase();
     const unit = unitRaw === 'in' || unitRaw === 'inches' ? 'inch' : unitRaw;
     const divisor = Object.prototype.hasOwnProperty.call(UNIT_DIVISOR, unit) ? UNIT_DIVISOR[unit] : undefined;
     const symbol = Object.prototype.hasOwnProperty.call(UNIT_SYMBOL, unit) ? UNIT_SYMBOL[unit] : undefined;

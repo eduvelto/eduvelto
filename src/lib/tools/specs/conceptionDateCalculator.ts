@@ -76,7 +76,7 @@ export const conceptionDateCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { method: 'due-date', dueDate: '2026-10-08', lastPeriod: '2026-01-01' }, headline: '15 Jan 2026' },
   compute: (inputs) => {
-    const method = String(inputs.method ?? 'due-date');
+    const method = typeof inputs.method === 'string' ? inputs.method : inputs.method == null ? 'due-date' : '';
     // An unknown method previously fell through to the due-date branch.
     if (method !== 'due-date' && method !== 'last-period') {
       return {

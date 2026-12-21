@@ -1074,6 +1074,34 @@ export function selectQpgQuestions(
       );
     }
   }
+  // Cross-type duplicate stems (21 Dec 2026 audit: 302 MCQ+short
+  // pairs with identical stems inside single qpg-library subject
+  // files). Both variants stay in the pool — a short-only or
+  // MCQ-only selection still sees its own variant — but one
+  // selection must never offer the same stem twice under two
+  // types, or the auto-selected combined paper prints it twice
+  // (reviewQpgPaper only warns after the fact). Same-type repeats
+  // are kept: generic stems ("নিচের কোনটি সঠিক?") with different
+  // options are distinct questions. First occurrence wins, so
+  // pool order decides the kept variant (library chunks list MCQ
+  // units before short units). No question is deleted; removing
+  // a variant from the pool needs the owner's keep-one rule.
+  const stemFirstType = new Map<string, QpgQuestionType>();
+  filtered = filtered.filter((q) => {
+    const key = q.questionText
+      .replace(/\*\*/g, '')
+      .toLowerCase()
+      .replace(/[।.,;:!?'\"‘’“”()]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!key) return true;
+    const firstType = stemFirstType.get(key);
+    if (firstType === undefined) {
+      stemFirstType.set(key, q.type);
+      return true;
+    }
+    return firstType === q.type;
+  });
   const available = filtered.length;
   const requested = Number.isFinite(sel.count) ? Math.max(0, Math.floor(sel.count)) : 0;
   const questions = filtered.slice(0, requested);

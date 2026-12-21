@@ -135,9 +135,9 @@ export const diabetesRiskCalculatorSpec: GeneratedToolSpec = {
     const weight = num(inputs.weightKg);
     const height = num(inputs.heightCm);
     const waist = num(inputs.waistCm);
-    const sex = String(inputs.sex ?? 'male');
-    const activity = String(inputs.activity ?? 'no');
-    const family = String(inputs.familyHistory ?? 'none');
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : inputs.sex == null ? 'male' : '';
+    const activity = typeof inputs.activity === 'string' ? inputs.activity : inputs.activity == null ? 'no' : '';
+    const family = typeof inputs.familyHistory === 'string' ? inputs.familyHistory : inputs.familyHistory == null ? 'none' : '';
     const highGlucose = inputs.highGlucose === true;
     const bpMedicine = inputs.bpMedicine === true;
     if (

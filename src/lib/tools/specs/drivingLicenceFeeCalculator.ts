@@ -80,7 +80,7 @@ export const drivingLicenceFeeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { licenceType: 'new-non-professional', lateYears: 0 }, headline: '৳4,557' },
   compute: (inputs) => {
-    const typeKey = String(inputs.licenceType ?? '');
+    const typeKey = typeof inputs.licenceType === 'string' ? inputs.licenceType : '';
     // Own-property check rejects prototype-chain values like 'constructor'/'toString',
     // which would otherwise headline a NaN fee as ok (depth19B).
     const lic = Object.prototype.hasOwnProperty.call(LICENCE_FEES, typeKey) ? LICENCE_FEES[typeKey] : undefined;

@@ -30,10 +30,12 @@
 // core (or stay in it after a data edit) without a second original
 // example (>= 5 words), its Bangla translation and a Bangla usage
 // note (> 20 chars) — the same thresholds dictionaryEnrichment.test
-// pins. NOTE (measured 21 Dec 2026): 337 core words carry a
-// synonyms record with an EMPTY synonyms array (mostly function
-// words); requiring non-empty synonyms would noindex 337 core
-// pages at once, so that tightening is deliberately NOT done here.
+// pins. DEPTH LOCK (21 Dec 2026, batch 156): the 337 core words
+// whose synonyms array was empty now carry genuine synonyms (56)
+// or curated related words (281 with no true synonym), so the
+// gate additionally requires synonyms OR related non-empty —
+// zero-shrink (core stays 1,811), and no future word can enter
+// or stay in the core with an empty synonyms/related record.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write
@@ -220,8 +222,25 @@ export function computeThinWords() {
     'synonyms-batch-142.json',
     'synonyms-batch-143.json',
     'synonyms-batch-144.json',
-    'synonyms-batch-145.json', 'synonyms-batch-146.json', 'synonyms-batch-147.json', 'synonyms-batch-148.json', 'synonyms-batch-149.json', 'synonyms-batch-150.json', 'synonyms-batch-151.json', 'synonyms-batch-152.json', 'synonyms-batch-153.json', 'synonyms-batch-154.json', 'synonyms-batch-155.json',
+    'synonyms-batch-145.json', 'synonyms-batch-146.json', 'synonyms-batch-147.json', 'synonyms-batch-148.json', 'synonyms-batch-149.json', 'synonyms-batch-150.json', 'synonyms-batch-151.json', 'synonyms-batch-152.json', 'synonyms-batch-153.json', 'synonyms-batch-154.json', 'synonyms-batch-155.json', 'synonyms-batch-156.json',
   ]);
+  // Effective synonyms/related content per word (last record wins,
+  // batch 156 overlay) for the depth lock below.
+  const synContent = new Set();
+  {
+    const effective = new Map();
+    for (let i = 1; i <= 156; i += 1) {
+      const rows = readJson(`synonyms-batch-${String(i).padStart(2, '0')}.json`);
+      if (!rows) continue;
+      for (const r of rows) {
+        if (typeof r?.w === 'string') effective.set(r.w.toLowerCase(), r);
+      }
+    }
+    for (const [key, r] of effective) {
+      if ((Array.isArray(r.synonyms) && r.synonyms.length > 0) ||
+          (Array.isArray(r.related) && r.related.length > 0)) synContent.add(key);
+    }
+  }
   const cefrRows = [
     ...(readJson('cefr-batch-01.json') ?? []),
     ...(readJson('cefr-batch-02.json') ?? []),
@@ -287,6 +306,9 @@ export function computeThinWords() {
       cefr.has(key) &&
       bnEx.has(key) &&
       syn.has(key) &&
+      // Depth lock (21 Dec 2026): synonyms or curated related
+      // words must actually be present, not just a record shell.
+      synContent.has(key) &&
       typeof w.ipa === 'string' && w.ipa.trim() !== '' &&
       // Owner Stage A quality gate (20 Dec 2026): Bengali meaning in
       // Bengali script + part of speech are mandatory for indexation.

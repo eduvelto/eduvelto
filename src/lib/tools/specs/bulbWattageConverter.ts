@@ -83,7 +83,7 @@ export const bulbWattageConverterSpec: GeneratedToolSpec = {
   example: { inputs: { lumens: 800, type: 'incandescent' }, headline: '60 W' },
   compute: (inputs) => {
     const lumens = num(inputs.lumens);
-    const type = String(inputs.type);
+    const type = typeof inputs.type === 'string' ? inputs.type : '';
     if (!Number.isFinite(lumens) || !['incandescent', 'cfl', 'led'].includes(type)) {
       return {
         ok: false,

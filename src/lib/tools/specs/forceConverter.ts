@@ -100,8 +100,8 @@ export const forceConverterSpec: GeneratedToolSpec = {
   compute: (inputs) => {
     const value = num(inputs.value);
     // Own keys only: 'toString'/'constructor' must not resolve via the prototype chain.
-    const fromKey = String(inputs.from ?? 'N');
-    const toKey = String(inputs.to ?? 'lbf');
+    const fromKey = typeof inputs.from === 'string' ? inputs.from : inputs.from == null ? 'N' : '';
+    const toKey = typeof inputs.to === 'string' ? inputs.to : inputs.to == null ? 'lbf' : '';
     const from = Object.prototype.hasOwnProperty.call(UNITS, fromKey) ? UNITS[fromKey] : undefined;
     const to = Object.prototype.hasOwnProperty.call(UNITS, toKey) ? UNITS[toKey] : undefined;
     if (!Number.isFinite(value) || value < 0 || !from || !to) {

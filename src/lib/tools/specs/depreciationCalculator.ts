@@ -85,7 +85,7 @@ export const depreciationCalculatorSpec: GeneratedToolSpec = {
     const cost = num(inputs.cost);
     const salvage = num(inputs.salvage);
     const life = num(inputs.life);
-    const method = String(inputs.method ?? 'straight-line');
+    const method = typeof inputs.method === 'string' ? inputs.method : inputs.method == null ? 'straight-line' : '';
     if (![cost, salvage, life].every(Number.isFinite) || cost < 0 || cost > 1e12 || salvage < 0 || life < 1 || life > 100
       || (method !== 'straight-line' && method !== 'double-declining')) {
       return {

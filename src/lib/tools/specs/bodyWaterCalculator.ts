@@ -85,7 +85,7 @@ export const bodyWaterCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { sex: 'male', age: 30, height: 170, weight: 70 }, headline: '41.49 L' },
   compute: (inputs) => {
-    const sex = String(inputs.sex ?? '');
+    const sex = typeof inputs.sex === 'string' ? inputs.sex : '';
     const age = num(inputs.age);
     const height = num(inputs.height);
     const weight = num(inputs.weight);

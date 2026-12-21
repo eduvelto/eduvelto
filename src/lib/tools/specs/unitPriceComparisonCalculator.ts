@@ -112,7 +112,7 @@ export const unitPriceComparisonCalculatorSpec: GeneratedToolSpec = {
     const quantityB = num(inputs.quantityB);
     // Own keys only: 'constructor'/'toString' must not resolve through
     // the prototype chain into a fake unit (depth22B).
-    const unitKey = String(inputs.unit);
+    const unitKey = typeof inputs.unit === 'string' ? inputs.unit : '';
     const unit = Object.prototype.hasOwnProperty.call(UNIT_LABELS, unitKey)
       ? UNIT_LABELS[unitKey]
       : undefined;

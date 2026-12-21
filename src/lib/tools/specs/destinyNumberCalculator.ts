@@ -50,7 +50,7 @@ export const destinyNumberCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { fullName: 'Ali Hasan' }, headline: '2' },
   compute: (inputs) => {
-    const name = String(inputs.fullName ?? '').trim();
+    const name = (typeof inputs.fullName === 'string' ? inputs.fullName : '').trim();
     // Accented letters count as their base letter (José -> JOSE),
     // instead of being silently dropped from the sum.
     const letters = name

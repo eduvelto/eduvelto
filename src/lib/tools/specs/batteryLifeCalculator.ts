@@ -4,6 +4,14 @@
 // energy (Wh) = capacity (mAh) × voltage (V) ÷ 1000;
 // hours = energy × efficiency ÷ load (W).
 import type { GeneratedToolSpec } from './types';
+import { parseLocalizedNumber } from '../banglaDigits';
+
+/** Accept numbers and Bangla-digit strings; blank/boolean is invalid, never 0/1. */
+function num(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string') return parseLocalizedNumber(value) ?? Number.NaN;
+  return Number.NaN;
+}
 
 function fmt(n: number): string {
   // Small runtimes/energies must not round to a fake 0
@@ -71,10 +79,10 @@ export const batteryLifeCalculatorSpec: GeneratedToolSpec = {
   ],
   example: { inputs: { capacity: 10000, voltage: 3.7, load: 5, efficiency: 85 }, headline: '6.29 ঘণ্টা' },
   compute: (inputs) => {
-    const capacity = Number(inputs.capacity);
-    const voltage = Number(inputs.voltage);
-    const load = Number(inputs.load);
-    const efficiency = Number(inputs.efficiency);
+    const capacity = num(inputs.capacity);
+    const voltage = num(inputs.voltage);
+    const load = num(inputs.load);
+    const efficiency = num(inputs.efficiency);
     if (!Number.isFinite(capacity) || !Number.isFinite(voltage) || !Number.isFinite(load) || !Number.isFinite(efficiency)) {
       return {
         ok: false,
