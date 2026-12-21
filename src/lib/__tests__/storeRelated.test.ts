@@ -21,6 +21,15 @@ describe('store related recommendations', () => {
     expect(relatedStoreProductIds('p29', ALL)[0]).toBe('p17');
   });
 
+  it('CU units recommend other CU units first', () => {
+    const cu = ['p19', 'p53', 'p54', 'p55', 'p56', 'p57', 'p58'];
+    for (const id of cu) {
+      const related = relatedStoreProductIds(id as StoreProductId, ALL);
+      expect(related.slice(0, 6).every((r) => cu.includes(r))).toBe(true);
+      expect(storeInstitutionKey(id as StoreProductId)).toBe('chittagong-university');
+    }
+  });
+
   it('medical note recommends medical bank before unrelated notes', () => {
     const related = relatedStoreProductIds('p46', ALL);
     expect(related[0]).toBe('p23');

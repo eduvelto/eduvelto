@@ -31,13 +31,13 @@ const BANKS: ['p26' | 'p27' | 'p28' | 'p29' | 'p30', string, string, string, str
   ['p26', 'বিসিএস লিখিত প্রশ্নব্যাংক', 'ভাইভা ২০০', 'viva 200', 'p26-ac944da896e227f595e7.pdf'],
   ['p27', 'ব্যাংক লিখিত প্রশ্নব্যাংক', '২০০ নম্বর', '200 marks', 'p27-f8034094c9b9f27a5572.pdf'],
   ['p28', 'এনটিআরসিএ লিখিত প্রশ্নব্যাংক', '১০০ নম্বর', '100 marks', 'p28-7817e416b8b7e72d46ac.pdf'],
-  ['p29', 'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক', '৪০ নম্বর', '40 marks', 'p29-0ca280032567aa6918cf.pdf'],
+  ['p29', 'ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক', '৪০ নম্বর', '40 marks', 'p29-673caca81e0929e2eb7c.pdf'],
   ['p30', 'রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক', '৫০ নম্বর', '50 marks', 'p30-fc7a3674631173bd841b.pdf'],
 ];
 
 describe('the 5 written question banks (p26–p30)', () => {
   it('are listed in the approved order, ৳150 each, market ৳500', () => {
-    expect(STORE_PRODUCTS).toHaveLength(44); // p31–p40 notes added Dec 2026 (Phase 4 fix)
+    expect(STORE_PRODUCTS).toHaveLength(54); // p31–p40 notes added Dec 2026 (Phase 4 fix)
     const ids = STORE_PRODUCTS.map((p) => p.id);
     expect(ids.slice(21, 26)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
@@ -60,7 +60,7 @@ describe('the 5 written question banks (p26–p30)', () => {
       p26: 'ac944da896e227f595e73c3a6dcb4ab7',
       p27: 'f8034094c9b9f27a55722ee743ed1f53',
       p28: '7817e416b8b7e72d46acace999381db7',
-      p29: '0ca280032567aa6918cfe333155298d4',
+      p29: 'af26036f2810a9d25b8b4b4221b60d66',
       p30: 'fc7a3674631173bd841b05053ff1d0ad',
     };
     for (const [id, , , , file] of BANKS) {
@@ -105,7 +105,7 @@ describe('the 5 written question banks (p26–p30)', () => {
     expect(m).not.toBeNull();
     const order = (m?.[1] ?? '').replace(/['\s]/g, '').split(',').filter(Boolean);
     expect(order.slice(-5)).toEqual(['p26', 'p27', 'p28', 'p29', 'p30']);
-    expect(order).toHaveLength(44); // p31–p40 notes added Dec 2026 (Phase 4 fix)
+    expect(order).toHaveLength(54); // p31–p40 notes added Dec 2026 (Phase 4 fix)
     expect(src).not.toContain('ছাব্বিশটি');
     expect(src).not.toContain('একুশটি');
   });

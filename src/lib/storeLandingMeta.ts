@@ -62,6 +62,12 @@ export const STORE_LANDING: Record<StoreProductId, StoreLandingMeta> = {
   p50: { slug: 'dhaka-university-admission-question-bank-business-studies', titleBn: 'ঢাবি গ ইউনিট প্রশ্নব্যাংক', titleEn: 'DU Business Unit Bank' },
   p51: { slug: 'dhaka-university-admission-question-bank-fine-arts', titleBn: 'ঢাবি চারুকলা প্রশ্নব্যাংক', titleEn: 'DU Fine Arts Bank' },
   p52: { slug: 'dhaka-university-admission-question-bank-iba', titleBn: 'ঢাবি IBA প্রশ্নব্যাংক', titleEn: 'DU IBA Bank' },
+  p53: { slug: 'chittagong-university-admission-question-bank-unit-a', titleBn: 'চবি A ইউনিট প্রশ্নব্যাংক', titleEn: 'CU Unit A Bank' },
+  p54: { slug: 'chittagong-university-admission-question-bank-unit-b1', titleBn: 'চবি B1 ইউনিট প্রশ্নব্যাংক', titleEn: 'CU Unit B1 Bank' },
+  p55: { slug: 'chittagong-university-admission-question-bank-unit-b2', titleBn: 'চবি B2 ইউনিট প্রশ্নব্যাংক', titleEn: 'CU Unit B2 Bank' },
+  p56: { slug: 'chittagong-university-admission-question-bank-unit-c', titleBn: 'চবি C ইউনিট প্রশ্নব্যাংক', titleEn: 'CU Unit C Bank' },
+  p57: { slug: 'chittagong-university-admission-question-bank-unit-d', titleBn: 'চবি D ইউনিট প্রশ্নব্যাংক', titleEn: 'CU Unit D Bank' },
+  p58: { slug: 'chittagong-university-admission-question-bank-unit-d1', titleBn: 'চবি D1 ইউনিট প্রশ্নব্যাংক', titleEn: 'CU Unit D1 Bank' },
 };
 
 /** Bare landing path by product id (no language prefix). */

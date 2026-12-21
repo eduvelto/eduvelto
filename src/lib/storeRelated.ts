@@ -61,6 +61,12 @@ const TAGS: Partial<Record<StoreProductId, string[]>> = {
   p50: ['du', 'admission', 'business', 'mcq', 'written'],
   p51: ['du', 'admission', 'fine-arts', 'mcq'],
   p52: ['du', 'admission', 'iba', 'business', 'mcq', 'written'],
+  p53: ['cu', 'admission', 'science', 'mcq'],
+  p54: ['cu', 'admission', 'arts', 'mcq'],
+  p55: ['cu', 'admission', 'arts', 'mcq'],
+  p56: ['cu', 'admission', 'business', 'mcq'],
+  p57: ['cu', 'admission', 'arts', 'mcq'],
+  p58: ['cu', 'admission', 'mcq'],
 };
 
 /** Institution key from the landing slug, so future DU unit
@@ -79,6 +85,10 @@ export function storeProductTags(id: StoreProductId): string[] {
   const slug = STORE_LANDING[id]?.slug ?? '';
   if (slug.startsWith('dhaka-university')) {
     tags.add('du');
+    tags.add('admission');
+  }
+  if (slug.startsWith('chittagong-university')) {
+    tags.add('cu');
     tags.add('admission');
   }
   if (slug.includes('written')) tags.add('written');

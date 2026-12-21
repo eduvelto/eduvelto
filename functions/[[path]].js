@@ -187,7 +187,7 @@ const STORE_SLUGS = new Set([
   'acc-constable-office-support-note', 'sadharan-bima-office-assistant-note', 'brri-scientific-officer-audit-officer-note',
   'lged-surveyor-accountant-uda-note', 'ministry-of-land-surveyor-note', 'brri-circular-02-recruitment-note',
   'prime-ministers-office-directorate-recruitment-note', 'bepza-recruitment-note', 'postal-department-central-circle-recruitment-note',
-  'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note', 'bbs-recruitment-note', 'bwdb-work-assistant-note', 'dhaka-university-admission-question-bank-arts-law-social-sciences', 'dhaka-university-admission-question-bank-business-studies', 'dhaka-university-admission-question-bank-fine-arts', 'dhaka-university-admission-question-bank-iba',
+  'acc-recruitment-note-december-2026', 'bwdb-recruitment-note', 'medical-last-minute-note', 'bbs-recruitment-note', 'bwdb-work-assistant-note', 'dhaka-university-admission-question-bank-arts-law-social-sciences', 'dhaka-university-admission-question-bank-business-studies', 'dhaka-university-admission-question-bank-fine-arts', 'dhaka-university-admission-question-bank-iba', 'chittagong-university-admission-question-bank-unit-a', 'chittagong-university-admission-question-bank-unit-b1', 'chittagong-university-admission-question-bank-unit-b2', 'chittagong-university-admission-question-bank-unit-c', 'chittagong-university-admission-question-bank-unit-d', 'chittagong-university-admission-question-bank-unit-d1',
 ]);
 // answers/<slug> pages (renamed from verified-answers 19 Dec 2026) (App.tsx VerifiedAnswerPage routes,
 // Day 4 + Batch 01 expansion, 1 Dec 2026). MUST match
