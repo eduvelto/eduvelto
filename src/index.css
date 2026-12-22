@@ -1237,11 +1237,11 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   margin-top: 8px;
 }
 .ev-footer-inner {
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 28px 16px 20px;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.3fr 1.2fr 1fr 1.1fr;
   gap: 24px;
 }
 /* Audit m15 (24 Nov 2026): footer column headings are <p>, not
@@ -1271,11 +1271,29 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
 }
+@media (max-width: 900px) {
+  .ev-footer-inner { grid-template-columns: 1fr 1fr; }
+  .ev-footer-brand, .ev-footer-updates { grid-column: 1 / -1; }
+}
 @media (max-width: 640px) {
+  /* Owner 22 Dec 19:30: footer was one endless single column on
+     mobile (28 Learn + 17 Platform links). Compact: brand and
+     updates full width, each link group in a 2-column grid so
+     every link (incl. Privacy/Terms/trust) stays visible at
+     roughly half the height. No links removed or hidden. */
   .ev-footer-inner {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
+    padding: 20px 16px 14px;
   }
+  .ev-footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    align-content: start;
+  }
+  .ev-footer-links .ev-footer-heading { grid-column: 1 / -1; margin-bottom: 6px; }
+  .ev-footer-links a { padding: 5px 0; font-size: 13.5px; line-height: 1.35; }
 }
 
 /* ---- Reduced motion: respect the OS setting everywhere ---- */

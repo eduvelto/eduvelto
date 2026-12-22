@@ -121,7 +121,7 @@ export default function Footer() {
   return (
     <footer className="ev-footer">
       <div className="ev-footer-inner">
-        <div>
+        <div className="ev-footer-brand">
           <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }} aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
             <img src="/logo-white.png" alt="Eduvelto" width={108} height={36} loading="lazy" decoding="async" style={{ height: 36, width: 'auto', display: 'block' }} />
           </Link>
@@ -153,7 +153,7 @@ export default function Footer() {
             <img loading="lazy" decoding="async" alt="Eduvelto — free tools for Bangladesh, in Bangla & English | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1333943&theme=neutral&t=1795825706433" style={{ display: 'block', maxWidth: '100%', height: 'auto' }} />
           </a>
         </div>
-        <div>
+        <div className="ev-footer-links">
           <p className="ev-footer-heading">{t({ bn: 'শিখুন', en: 'Learn' })}</p>
           <Link to="/directory">{t({ bn: 'শিক্ষা নির্দেশিকা', en: 'Directory' })}</Link>
           <Link to="/library">{t({ bn: 'ডিজিটাল লাইব্রেরি', en: 'Library' })}</Link>
@@ -187,7 +187,7 @@ export default function Footer() {
           <Link to="/suggestions">{t({ bn: 'সাজেশন PDF', en: 'Suggestion PDFs' })}</Link>
           <Link to="/progress">{t({ bn: 'আমার অগ্রগতি', en: 'My Progress' })}</Link>
         </div>
-        <div>
+        <div className="ev-footer-links">
           <p className="ev-footer-heading">{t({ bn: 'প্ল্যাটফর্ম', en: 'Platform' })}</p>
           <Link to="/about">{t({ bn: 'আমাদের সম্পর্কে', en: 'About' })}</Link>
           <Link to="/why-eduvelto">{t({ bn: 'কেন Eduvelto', en: 'Why Eduvelto' })}</Link>
@@ -213,7 +213,7 @@ export default function Footer() {
               Assistant page, both honestly labelled as a demo. */}
           <Link to="/ai-assistant">{t({ bn: 'AI সহায়ক', en: 'AI Assistant' })}</Link>
         </div>
-        <div>
+        <div className="ev-footer-updates">
           <p className="ev-footer-heading">{t({ bn: 'আপডেট পান', en: 'Get Updates' })}</p>
           <p style={{ margin: '0 0 4px', fontSize: 14, lineHeight: 1.7 }}>
             {t({ bn: 'আপডেটের তালিকায় ইমেইল রাখুন — ইমেইল পাঠানো শুরু হলে নতুন সুযোগ ও আপডেটের খবর পাবেন।', en: 'Leave your email for updates — once email sending starts, you will get news of new opportunities and updates.' })}
