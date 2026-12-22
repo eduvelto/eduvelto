@@ -493,7 +493,7 @@ async function decodeImageToCanvas(
     colorSpace = first ? first.asString() : '';
   }
   if (colorSpace !== '/DeviceRGB' && colorSpace !== '/DeviceGray') return null;
-  const samples = decodePDFRawStream(obj).decode();
+  const samples = decodePDFRawStream(obj as never).decode();
   const expected = width * height * (colorSpace === '/DeviceRGB' ? 3 : 1);
   if (samples.length < expected) return null;
   const full = document.createElement('canvas');
