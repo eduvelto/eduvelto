@@ -60,8 +60,8 @@ export default function WhyEduveltoPage() {
           </Link>
           <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
             {t({
-              bn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA পরীক্ষার প্রস্তুতির কাঠামো তৈরি। বিষয়ভিত্তিক MCQ অনুশীলন ও মক টেস্টের কাজ চলছে।',
-              en: 'Preparation structure ready for BCS, Bank, Primary Teacher and NTRCA exams. Subject-wise MCQ practice and mock tests are being built.',
+              bn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA পরীক্ষার প্রস্তুতি — বিষয়ভিত্তিক MCQ অনুশীলন, সিলেবাস-ভিত্তিক মক টেস্ট, উত্তর ও ব্যাখ্যাসহ।',
+              en: 'Preparation for BCS, Bank, Primary Teacher and NTRCA exams — subject-wise MCQ practice and syllabus-based mock tests, with answers and explanations.',
             })}
           </p>
         </div>

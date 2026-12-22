@@ -160,6 +160,7 @@ export default function Footer() {
           <Link to="/dictionary">{t({ bn: 'ডিকশনারি', en: 'Dictionary' })}</Link>
           <Link to="/admissions">{t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
           <Link to="/jobs">{t({ bn: 'চাকরি', en: 'Jobs' })}</Link>
+          <Link to="/jobs/circulars">{t({ bn: 'চাকরির বিজ্ঞপ্তি', en: 'Job Circulars' })}</Link>
           <Link to="/opportunities">{t({ bn: 'সুযোগ হাব', en: 'Opportunity Hub' })}</Link>
           <Link to="/tools">{t({ bn: 'টুলস', en: 'Tools' })}</Link>
           {/* Phase 3.2 (18 Dec 2026): /holidays had no inbound internal

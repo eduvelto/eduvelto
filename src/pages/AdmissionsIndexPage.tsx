@@ -159,7 +159,7 @@ export default function AdmissionsIndexPage() {
           <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8, margin: '8px 0' }}>
             {t({
               bn: 'অনার্স ১ম বর্ষ ভর্তি — ১০০ MCQ, ১ ঘণ্টা, নেগেটিভ মার্কিং নেই। ভর্তি-তথ্য, আবেদনের ধাপ ও মেধা-হিসাব দেখুন।',
-              en: 'Honours 1st year admission — 100 MCQ, 1 hour, no negative marking. Content is being built — for now, see the verified admission information, application steps and merit calculation.',
+              en: 'Honours 1st year admission — 100 MCQ, 1 hour, no negative marking. See the admission information, application steps and merit calculation.',
             })}
           </p>
           <LinkButton to={NU_HUB_ROUTE} variant="accent">

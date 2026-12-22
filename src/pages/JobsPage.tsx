@@ -129,6 +129,19 @@ export default function JobsPage() {
         </Card>
         <Card>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
+            {t({ bn: 'চাকরির বিজ্ঞপ্তি ও নোটিশ', en: 'Job Circulars & Notices' })}
+          </div>
+          <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {t({ bn: 'চলমান সরকারি, ব্যাংক ও অন্যান্য নিয়োগ বিজ্ঞপ্তি — আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদন লিংকসহ।', en: 'Current government, bank and other recruitment circulars — with application deadlines and official apply links.' })}
+          </p>
+          <p style={{ margin: 0 }}>
+            <LinkButton to="/jobs/circulars" variant="accent">
+              {t({ bn: 'বিজ্ঞপ্তি দেখুন', en: 'See circulars' })}
+            </LinkButton>
+          </p>
+        </Card>
+        <Card>
+          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
             {t({ bn: 'সাম্প্রতিক ও বারবার আসা প্রশ্ন', en: 'Recent & Most Repeated Questions' })}
           </div>
           <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
