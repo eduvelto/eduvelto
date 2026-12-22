@@ -65,6 +65,30 @@ export function getNextTabId(tabs: HomeTabDef[], currentId: HomeTabId, direction
   return tabs[(at + direction + tabs.length) % tabs.length].id;
 }
 
+
+// Line icons (22 Dec 2026 list: emoji -> line icon). Simple stroke
+// SVGs, currentColor, aria-hidden; no icon library dependency.
+const TAB_ICON_PATHS: Record<HomeTabId, string> = {
+  tools: 'M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z',
+  store: 'M3 4h2l2.4 12.2A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  jobs: 'M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8zm6-2V5a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1M3 13h18',
+  admissions: 'M12 4L2 9l10 5 10-5-10-5zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5',
+  dictionary: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+  academy: 'M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z',
+  'question-maker': 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z',
+  education: 'M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 0 2 23.5v-18zM22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5A2.5 2.5 0 0 1 22 23.5v-18z',
+  news: 'M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9M8 7h8M8 11h8M8 15h5',
+  opportunities: 'M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8L12 3z',
+  services: 'M12 8V4M8 4h8M5 10h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM9 15h.01M15 15h.01',
+};
+function TabIcon({ id }: { id: HomeTabId }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={TAB_ICON_PATHS[id]} />
+    </svg>
+  );
+}
+
 export default function HomeTabs(props: {
   tabs: HomeTabDef[];
   activeId?: HomeTabId;
@@ -89,7 +113,7 @@ export default function HomeTabs(props: {
       <nav className="ev-home-tabbar" aria-label={t({ bn: 'প্রধান বিভাগ', en: 'Main sections' })}>
         {tabs.map((tab) => (
           <Link key={tab.id} to={tab.href} className="ev-home-tab" style={{ textDecoration: 'none' }}>
-            <span className="ev-home-tab-icon" aria-hidden="true">{tab.icon}</span>
+            <span className="ev-home-tab-icon" aria-hidden="true"><TabIcon id={tab.id} /></span>
             <span className="ev-home-tab-title">{t({ bn: tab.bn, en: tab.en })}</span>
             <span className="ev-home-tab-desc">{t({ bn: tab.descBn, en: tab.descEn })}</span>
           </Link>

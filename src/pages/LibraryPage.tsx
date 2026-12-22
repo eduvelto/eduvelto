@@ -85,9 +85,13 @@ const LABEL_BN: Record<string, string> = {
 function labelBn(v: string): string {
   return LABEL_BN[v] ?? v.replace(/([a-z])([A-Z])/g, '$1 $2');
 }
+// Language-aware label: English pages must not leak Bangla labels.
+function labelFor(v: string, lang: string): string {
+  return lang === 'bn' ? labelBn(v) : v.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
 
 export default function LibraryPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   // Deep links from the homepage (search box, subject + level chips) and
   // from class dashboards (?type= education type):
   // ?q= text search, ?type= education type, ?class= class/level, ?dept= department. Absent
@@ -322,11 +326,20 @@ export default function LibraryPage() {
   const searchFiltered = useMemo(() => {
     if (!searching) return [];
     const q = query.trim().toLowerCase();
+    // Search must respect the type/class/department filters too —
+    // before this fix searching ignored them entirely.
+    const levelClasses = classFilter.startsWith('level:')
+      ? (levelOfClassFilter(classFilter)?.classLevels ?? [])
+      : [];
     return (searchBooks ?? []).filter((b) => {
+      if (filters.educationType && b.type !== filters.educationType) return false;
+      if (filters.classLevel && b.classLevel !== filters.classLevel) return false;
+      if (levelClasses.length > 0 && !levelClasses.includes(b.classLevel)) return false;
+      if (filters.department && b.department !== filters.department) return false;
       const hay = `${b.title} ${b.paperCode} ${b.department} ${b.subject}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [searching, searchBooks, query]);
+  }, [searching, searchBooks, query, filters.educationType, filters.classLevel, filters.department, classFilter]);
 
   const searchPageCount = Math.max(1, Math.ceil(searchFiltered.length / SEARCH_PAGE_SIZE));
   const safeSearchPage = Math.min(searchPage, searchPageCount);
@@ -408,7 +421,7 @@ export default function LibraryPage() {
                 <option value="">{t({ bn: 'সব ধারা', en: 'All types' })}</option>
                 {EDUCATION_TYPES.map((t) => (
                   <option key={t} value={t}>
-                    {labelBn(t)}
+                    {labelFor(t, lang)}
                   </option>
                 ))}
               </select>
@@ -443,7 +456,7 @@ export default function LibraryPage() {
                 <option value="">{t({ bn: 'সব বিষয়', en: 'All subjects' })}</option>
                 {departments.map((d) => (
                   <option key={d} value={d}>
-                    {labelBn(d)}
+                    {labelFor(d, lang)}
                   </option>
                 ))}
               </select>
@@ -492,8 +505,8 @@ export default function LibraryPage() {
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
-                      <Chip>{labelBn(b.department)}</Chip>
-                      <Chip tone="outline">{labelBn(b.classLevel)}</Chip>
+                      <Chip>{labelFor(b.department, lang)}</Chip>
+                      <Chip tone="outline">{labelFor(b.classLevel, lang)}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
                   </Card>
@@ -523,8 +536,8 @@ export default function LibraryPage() {
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
-                      <Chip>{labelBn(b.department)}</Chip>
-                      <Chip tone="outline">{labelBn(b.classLevel)}</Chip>
+                      <Chip>{labelFor(b.department, lang)}</Chip>
+                      <Chip tone="outline">{labelFor(b.classLevel, lang)}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
                     {b.bilingual ? (
