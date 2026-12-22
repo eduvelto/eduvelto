@@ -11,6 +11,7 @@
 // rule 25 Nov 17:28).
 
 import { Link } from './LangLink';
+import HomeLineIcon from './HomeLineIcon';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getInitialData } from '../lib/questionMakerInitialData';
 import { QPG_CUSTOM_PAPER_BDT } from '../lib/qpgPricing';
@@ -25,7 +26,7 @@ export default function HomeQuestionMakerPanel() {
   return (
     <section className="ev-rd-section" aria-label={t({ bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' })}>
       <div className="ev-rd-head">
-        <h2>{t({ bn: '📝 প্রশ্নপত্র তৈরি', en: '📝 Question Maker' })}</h2>
+        <h2><HomeLineIcon name="pencil" /> {t({ bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' })}</h2>
         <Link to="/question-maker">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
       </div>
       <p className="ev-rd-sub">

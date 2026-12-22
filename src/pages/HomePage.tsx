@@ -99,6 +99,7 @@ import { JobsSection } from '../components/JobCards';
 import DailyQuizWidget from '../components/DailyQuizWidget';
 import HomeQuestionMakerPanel from '../components/HomeQuestionMakerPanel';
 import HomeTabs, { HOME_TABS, type HomeTabId } from '../components/HomeTabs';
+import HomeLineIcon, { type HomeIconName } from '../components/HomeLineIcon';
 import CurrentAffairsSection from '../components/CurrentAffairsSection';
 import { useLanguage } from '../i18n/LanguageContext';
 // Speed (15 Dec 2026): progress/content/opportunitiesData are only
@@ -143,24 +144,24 @@ function SearchIcon() {
 // calculator, Percentage is the percentage converter, PDF Tools is
 // the live /life/pdf-tools hub page (no single /tools/pdf-tools slug
 // exists). `to` overrides the default /tools/<slug> link.
-const USEFUL_TOOLS: { slug: string; to?: string; icon: string; bn: string; en: string }[] = [
-  { slug: 'ssc-hsc-gpa-calculator', icon: '🧮', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
-  { slug: 'word-counter', icon: '📝', bn: 'শব্দ গণনা', en: 'Word Counter' },
-  { slug: 'percentage-converter', icon: '💯', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
-  { slug: 'pdf-tools', to: '/life/pdf-tools', icon: '📕', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
-  { slug: 'age-calculator', icon: '🎂', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
-  { slug: 'unit-converter', icon: '🔄', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
+const USEFUL_TOOLS: { slug: string; to?: string; icon: HomeIconName; bn: string; en: string }[] = [
+  { slug: 'ssc-hsc-gpa-calculator', icon: 'calculator', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
+  { slug: 'word-counter', icon: 'pencil', bn: 'শব্দ গণনা', en: 'Word Counter' },
+  { slug: 'percentage-converter', icon: 'percent', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
+  { slug: 'pdf-tools', to: '/life/pdf-tools', icon: 'book', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
+  { slug: 'age-calculator', icon: 'cake', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
+  { slug: 'unit-converter', icon: 'convert', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
 ];
 
 // Why Eduvelto — the 6 reasons (verified per-page plan, Q1). Static
 // copy only; no user counts, ratings or testimonials (none exist).
-const WHY_EDUVELTO: { icon: string; bn: string; en: string; descBn: string; descEn: string }[] = [
-  { icon: '📖', bn: 'আসল ডেটা', en: 'Real Data', descBn: 'যা আছে, তা-ই দেখানো হয় — ভুয়া সংখ্যা নয়।', descEn: 'What exists is what you see — no invented numbers.' },
-  { icon: '🚫', bn: 'ভুয়া কনটেন্ট নয়', en: 'No Fake Content', descBn: 'ভুয়া প্রশ্ন, ভুয়া পরীক্ষা, ভুয়া পরিসংখ্যান — কিছুই নয়।', descEn: 'No fake questions, exams or statistics.' },
-  { icon: '🆓', bn: 'শেখা ফ্রি', en: 'Free Learning', descBn: 'শেখা ও অনুশীলন ফ্রি — বেশিরভাগ টুলে সাইন-আপও লাগে না। স্টোরের PDF আলাদা করে কিনতে হয়।', descEn: 'Learning and practice are free — most tools need no sign-up. Store PDFs are bought separately.' },
-  { icon: '🪜', bn: 'ধাপে ধাপে শেখা', en: 'Structured Learning', descBn: 'সহজ থেকে কঠিন — পরিষ্কার ধাপে সাজানো পাঠ।', descEn: 'Clear steps from basics to advanced.' },
-  { icon: '🎯', bn: 'পরীক্ষাকেন্দ্রিক অনুশীলন', en: 'Exam-Focused Practice', descBn: 'বাস্তব পরীক্ষার ধরন অনুযায়ী অনুশীলন।', descEn: 'Practice built around real exam patterns.' },
-  { icon: '📱', bn: 'মোবাইল-বান্ধব', en: 'Mobile Friendly', descBn: 'যেকোনো ফোনে, যেকোনো জায়গা থেকে শিখুন।', descEn: 'Learn from any phone, anywhere.' },
+const WHY_EDUVELTO: { icon: HomeIconName; bn: string; en: string; descBn: string; descEn: string }[] = [
+  { icon: 'book', bn: 'আসল ডেটা', en: 'Real Data', descBn: 'যা আছে, তা-ই দেখানো হয় — ভুয়া সংখ্যা নয়।', descEn: 'What exists is what you see — no invented numbers.' },
+  { icon: 'ban', bn: 'ভুয়া কনটেন্ট নয়', en: 'No Fake Content', descBn: 'ভুয়া প্রশ্ন, ভুয়া পরীক্ষা, ভুয়া পরিসংখ্যান — কিছুই নয়।', descEn: 'No fake questions, exams or statistics.' },
+  { icon: 'tag', bn: 'শেখা ফ্রি', en: 'Free Learning', descBn: 'শেখা ও অনুশীলন ফ্রি — বেশিরভাগ টুলে সাইন-আপও লাগে না। স্টোরের PDF আলাদা করে কিনতে হয়।', descEn: 'Learning and practice are free — most tools need no sign-up. Store PDFs are bought separately.' },
+  { icon: 'steps', bn: 'ধাপে ধাপে শেখা', en: 'Structured Learning', descBn: 'সহজ থেকে কঠিন — পরিষ্কার ধাপে সাজানো পাঠ।', descEn: 'Clear steps from basics to advanced.' },
+  { icon: 'target', bn: 'পরীক্ষাকেন্দ্রিক অনুশীলন', en: 'Exam-Focused Practice', descBn: 'বাস্তব পরীক্ষার ধরন অনুযায়ী অনুশীলন।', descEn: 'Practice built around real exam patterns.' },
+  { icon: 'phone', bn: 'মোবাইল-বান্ধব', en: 'Mobile Friendly', descBn: 'যেকোনো ফোনে, যেকোনো জায়গা থেকে শিখুন।', descEn: 'Learn from any phone, anywhere.' },
 ];
 
 // Feature strip (desktop) / quick access (mobile). ONLY live features
@@ -174,27 +175,27 @@ const WHY_EDUVELTO: { icon: string; bn: string; en: string; descBn: string; desc
 // Mobile quick access (mockup §9.2): every icon has a live destination.
 
 // Everyday life services — the 9 live /life tools (LifeHubPage TOOLS).
-const LIFE_TOOLS = [
-  { to: '/life/budget', icon: '৳', bn: 'বাজেট পরিকল্পনা', en: 'Budget Planner' },
-  { to: '/life/calculators', icon: '🧮', bn: 'ক্যালকুলেটর', en: 'Calculators' },
-  { to: '/life/converters', icon: '⇄', bn: 'কনভার্টার', en: 'Converters' },
-  { to: '/life/planner', icon: '🗓', bn: 'দৈনন্দিন পরিকল্পনা', en: 'Daily Planner' },
-  { to: '/life/pdf-tools', icon: '📄', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
-  { to: '/life/health', icon: '✚', bn: 'স্বাস্থ্য', en: 'Health' },
-  { to: '/life/government', icon: '🏛', bn: 'সরকারি সেবা', en: 'Government Services' },
-  { to: '/life/travel', icon: '✈', bn: 'ভ্রমণ', en: 'Travel' },
-  { to: '/life/services', icon: '🗂', bn: 'সেবা নির্দেশিকা', en: 'Services Directory' },
-  { to: '/services', icon: '🧾', bn: 'সেবা', en: 'Services' },
+const LIFE_TOOLS: { to: string; icon: HomeIconName; bn: string; en: string }[] = [
+  { to: '/life/budget', icon: 'wallet', bn: 'বাজেট পরিকল্পনা', en: 'Budget Planner' },
+  { to: '/life/calculators', icon: 'calculator', bn: 'ক্যালকুলেটর', en: 'Calculators' },
+  { to: '/life/converters', icon: 'convert', bn: 'কনভার্টার', en: 'Converters' },
+  { to: '/life/planner', icon: 'calendar', bn: 'দৈনন্দিন পরিকল্পনা', en: 'Daily Planner' },
+  { to: '/life/pdf-tools', icon: 'file', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
+  { to: '/life/health', icon: 'health', bn: 'স্বাস্থ্য', en: 'Health' },
+  { to: '/life/government', icon: 'landmark', bn: 'সরকারি সেবা', en: 'Government Services' },
+  { to: '/life/travel', icon: 'plane', bn: 'ভ্রমণ', en: 'Travel' },
+  { to: '/life/services', icon: 'folder', bn: 'সেবা নির্দেশিকা', en: 'Services Directory' },
+  { to: '/services', icon: 'receipt', bn: 'সেবা', en: 'Services' },
 ];
 
 // Opportunity tiles — every tile filters the live hub (?type= is
 // supported by OpportunityHubPage). Career guidance is a live guide.
-const OPP_TILES = [
-  { to: '/opportunities?type=job', icon: '💼', bn: 'চাকরি', en: 'Jobs' },
-  { to: '/opportunities?type=scholarship', icon: '🎓', bn: 'স্কলারশিপ', en: 'Scholarships' },
-  { to: '/opportunities?type=internship', icon: '🧑‍💼', bn: 'ইন্টার্নশিপ', en: 'Internships' },
-  { to: '/opportunities?type=freelance', icon: '💻', bn: 'ফ্রিল্যান্সিং', en: 'Freelancing' },
-  { to: '/opportunities/career-guidance', icon: '🧭', bn: 'ক্যারিয়ার গাইড', en: 'Career Guide' },
+const OPP_TILES: { to: string; icon: HomeIconName; bn: string; en: string }[] = [
+  { to: '/opportunities?type=job', icon: 'briefcase', bn: 'চাকরি', en: 'Jobs' },
+  { to: '/opportunities?type=scholarship', icon: 'grad', bn: 'স্কলারশিপ', en: 'Scholarships' },
+  { to: '/opportunities?type=internship', icon: 'user', bn: 'ইন্টার্নশিপ', en: 'Internships' },
+  { to: '/opportunities?type=freelance', icon: 'laptop', bn: 'ফ্রিল্যান্সিং', en: 'Freelancing' },
+  { to: '/opportunities/career-guidance', icon: 'compass', bn: 'ক্যারিয়ার গাইড', en: 'Career Guide' },
 ];
 
 const POPULAR = [
@@ -230,15 +231,17 @@ const STORE_NEW: { id: string; bn: string; en: string }[] = [
   { id: 'p33', bn: 'বাংলাদেশ ব্যাংক AD নোট', en: 'Bangladesh Bank AD Note' },
 ];
 
+const GAME_ICONS: Record<string, HomeIconName> = { wordle: 'letters', sudoku: 'grid', 'math-duel': 'divide', 'map-pin': 'pin' };
+
 // Admission tiles for the homepage ভর্তি প্রস্তুতি tab — the same real
 // /admissions destinations as POPULAR / POPULAR_MOBILE above; nothing
 // invented, every tile links to /admissions.
-const ADMISSION_TILES = [
-  { icon: '🎓', bn: 'DU ভর্তি', en: 'DU Admission', to: '/admissions' },
-  { icon: '🏥', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission', to: '/admissions' },
-  { icon: '⚙️', bn: 'ইঞ্জিনিয়ারিং', en: 'Engineering', to: '/admissions' },
-  { icon: '🌾', bn: 'কৃষি', en: 'Agriculture', to: '/admissions' },
-  { icon: '📚', bn: 'অন্যান্য ভর্তি', en: 'Other Admissions', to: '/admissions' },
+const ADMISSION_TILES: { icon: HomeIconName; bn: string; en: string; to: string }[] = [
+  { icon: 'grad', bn: 'DU ভর্তি', en: 'DU Admission', to: '/admissions' },
+  { icon: 'hospital', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission', to: '/admissions' },
+  { icon: 'gear', bn: 'ইঞ্জিনিয়ারিং', en: 'Engineering', to: '/admissions' },
+  { icon: 'leaf', bn: 'কৃষি', en: 'Agriculture', to: '/admissions' },
+  { icon: 'books', bn: 'অন্যান্য ভর্তি', en: 'Other Admissions', to: '/admissions' },
 ];
 
 // Category labels for the Latest Updates section — real published
@@ -456,7 +459,7 @@ export default function HomePage() {
 
   const EDU_TILES: {
     to: string;
-    icon: string;
+    icon: HomeIconName;
     bn: string;
     en: string;
     descBn: string;
@@ -464,12 +467,12 @@ export default function HomePage() {
     count: number | null;
     notReady: boolean;
   }[] = [
-    { to: '/library', icon: '📚', bn: 'সব বই', en: 'All Books', descBn: 'লাইব্রেরির সব বই এক জায়গায়', descEn: 'All library books in one place', count: null, notReady: false },
-    { to: '/library?type=Madrasa', icon: '🕌', bn: 'Madrasa', en: 'Madrasa', descBn: 'মাদ্রাসা শিক্ষার বই', descEn: 'Madrasa education books', count: countByType('Madrasa'), notReady: false },
-    { to: '/library?type=Technical', icon: '⚙️', bn: 'Technical', en: 'Technical', descBn: 'কারিগরি শিক্ষার বই', descEn: 'Technical education books', count: countByType('Technical'), notReady: false },
-    { to: '/library', icon: '📖', bn: 'Books', en: 'Books', descBn: 'ডিজিটাল লাইব্রেরি', descEn: 'Digital library', count: totalBooks, notReady: false },
-    { to: '/library', icon: '▶️', bn: 'Lessons', en: 'Lessons', descBn: 'বইয়ের ভেতরে পাঠ', descEn: 'Lessons inside the books', count: null, notReady: false },
-    { to: '/exam', icon: '📝', bn: 'Exams', en: 'Exams', descBn: 'মডেল টেস্ট ও MCQ পরীক্ষা', descEn: 'Model tests and MCQ exams', count: null, notReady: false },
+    { to: '/library', icon: 'books', bn: 'সব বই', en: 'All Books', descBn: 'লাইব্রেরির সব বই এক জায়গায়', descEn: 'All library books in one place', count: null, notReady: false },
+    { to: '/library?type=Madrasa', icon: 'mosque', bn: 'Madrasa', en: 'Madrasa', descBn: 'মাদ্রাসা শিক্ষার বই', descEn: 'Madrasa education books', count: countByType('Madrasa'), notReady: false },
+    { to: '/library?type=Technical', icon: 'gear', bn: 'Technical', en: 'Technical', descBn: 'কারিগরি শিক্ষার বই', descEn: 'Technical education books', count: countByType('Technical'), notReady: false },
+    { to: '/library', icon: 'book', bn: 'Books', en: 'Books', descBn: 'ডিজিটাল লাইব্রেরি', descEn: 'Digital library', count: totalBooks, notReady: false },
+    { to: '/library', icon: 'play', bn: 'Lessons', en: 'Lessons', descBn: 'বইয়ের ভেতরে পাঠ', descEn: 'Lessons inside the books', count: null, notReady: false },
+    { to: '/exam', icon: 'pencil', bn: 'Exams', en: 'Exams', descBn: 'মডেল টেস্ট ও MCQ পরীক্ষা', descEn: 'Model tests and MCQ exams', count: null, notReady: false },
   ];
 
   // Homepage tabs (owner 25 Nov 2026 17:40): the eight tab panels.
@@ -486,7 +489,7 @@ export default function HomePage() {
             not-ready state; no tile here claims stocked content. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'শিক্ষা কেন্দ্র', en: 'Education Hub' })}>
           <div className="ev-rd-head">
-            <h2>{t({ bn: '📖 শিক্ষা কেন্দ্র', en: '📖 Education Hub' })}</h2>
+            <h2><HomeLineIcon name="book" /> {t({ bn: 'শিক্ষা কেন্দ্র', en: 'Education Hub' })}</h2>
             <Link to="/library">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
           </div>
           <p className="ev-rd-sub">
@@ -499,7 +502,7 @@ export default function HomePage() {
             {EDU_TILES.map((tile) => (
               <Link key={tile.bn} to={tile.to} className="ev-rd-edu-tile">
                 <span className="ev-rd-edu-icon" aria-hidden="true">
-                  {tile.icon}
+                  <HomeLineIcon name={tile.icon} size={22} />
                 </span>
                 <strong>{t({ bn: tile.bn, en: tile.en })}</strong>
                 <span>{t({ bn: tile.descBn, en: tile.descEn })}</span>
@@ -517,7 +520,7 @@ export default function HomePage() {
             exist, so no fake covers are ever rendered. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'জনপ্রিয় বই', en: 'Popular Books' })}>
           <div className="ev-rd-head">
-            <h2>{t({ bn: '🔥 জনপ্রিয় বই', en: '🔥 Popular Books' })}</h2>
+            <h2><HomeLineIcon name="flame" /> {t({ bn: 'জনপ্রিয় বই', en: 'Popular Books' })}</h2>
             <Link to="/library">{t({ bn: 'সব বই →', en: 'All books →' })}</Link>
           </div>
           <p className="ev-rd-sub">
@@ -573,7 +576,7 @@ export default function HomePage() {
     tools: (
       <section className="ev-rd-section" aria-label={t({ bn: 'টুলস', en: 'Tools' })}>
         <div className="ev-rd-head">
-          <h2>{t({ bn: '🛠️ টুলস', en: '🛠️ Tools' })}</h2>
+          <h2><HomeLineIcon name="wrench" /> {t({ bn: 'টুলস', en: 'Tools' })}</h2>
           <Link to="/tools">{t({ bn: 'সব টুল দেখুন →', en: 'See all tools →' })}</Link>
         </div>
         <p className="ev-rd-sub">
@@ -585,20 +588,20 @@ export default function HomePage() {
         <div className="ev-rd-opp-tiles">
           {USEFUL_TOOLS.map((tool) => (
             <Link key={tool.slug} to={tool.to ?? `/tools/${tool.slug}`} className="ev-rd-opp-tile">
-              <span aria-hidden="true">{tool.icon}</span>
+              <span aria-hidden="true"><HomeLineIcon name={tool.icon} size={22} /></span>
               {t({ bn: tool.bn, en: tool.en })}
             </Link>
           ))}
           <Link to="/tools/pdf-compressor" className="ev-rd-opp-tile">
-            <span aria-hidden="true">📄</span>
+            <span aria-hidden="true"><HomeLineIcon name="file" size={22} /></span>
             {t({ bn: 'PDF ছোট করুন', en: 'PDF Compressor' })}
           </Link>
           <Link to="/tools/image-compressor" className="ev-rd-opp-tile">
-            <span aria-hidden="true">🖼️</span>
+            <span aria-hidden="true"><HomeLineIcon name="image" size={22} /></span>
             {t({ bn: 'ছবি ছোট করুন', en: 'Image Compressor' })}
           </Link>
           <Link to="/tools" className="ev-rd-opp-tile">
-            <span aria-hidden="true">🧰</span>
+            <span aria-hidden="true"><HomeLineIcon name="toolbox" size={22} /></span>
             {t({ bn: 'সব টুল', en: 'All Tools' })}
           </Link>
         </div>
@@ -607,7 +610,7 @@ export default function HomePage() {
     store: (
       <section className="ev-rd-section" aria-label={t({ bn: 'স্টোর', en: 'Store' })}>
         <div className="ev-rd-head">
-          <h2>{t({ bn: '🛒 ডিজিটাল স্টোর', en: '🛒 Digital Store' })}</h2>
+          <h2><HomeLineIcon name="cart" /> {t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</h2>
           <Link to="/store">{t({ bn: 'স্টোরে যান →', en: 'Go to Store →' })}</Link>
         </div>
         <p className="ev-rd-sub">
@@ -617,9 +620,9 @@ export default function HomePage() {
           })}
         </p>
         <div className="ev-rd-opp-tiles">
-          <Link to="/store" className="ev-rd-opp-tile"><span aria-hidden="true">🛒</span>{t({ bn: 'সব PDF', en: 'All PDFs' })}</Link>
-          <Link to="/admissions" className="ev-rd-opp-tile"><span aria-hidden="true">🎓</span>{t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
-          <Link to="/jobs" className="ev-rd-opp-tile"><span aria-hidden="true">💼</span>{t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}</Link>
+          <Link to="/store" className="ev-rd-opp-tile"><span aria-hidden="true"><HomeLineIcon name="cart" size={22} /></span>{t({ bn: 'সব PDF', en: 'All PDFs' })}</Link>
+          <Link to="/admissions" className="ev-rd-opp-tile"><span aria-hidden="true"><HomeLineIcon name="grad" size={22} /></span>{t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
+          <Link to="/jobs" className="ev-rd-opp-tile"><span aria-hidden="true"><HomeLineIcon name="briefcase" size={22} /></span>{t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}</Link>
         </div>
       </section>
     ),
@@ -633,7 +636,7 @@ export default function HomePage() {
       <>
         <section className="ev-rd-section" aria-label={t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}>
           <div className="ev-rd-head">
-            <h2>{t({ bn: '🎓 ভর্তি প্রস্তুতি', en: '🎓 Admission Preparation' })}</h2>
+            <h2><HomeLineIcon name="grad" /> {t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</h2>
             <Link to="/admissions">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
           </div>
           <p className="ev-rd-sub">
@@ -645,7 +648,7 @@ export default function HomePage() {
           <div className="ev-rd-opp-tiles">
             {ADMISSION_TILES.map((tile) => (
               <Link key={tile.bn} to={tile.to} className="ev-rd-opp-tile">
-                <span aria-hidden="true">{tile.icon}</span>
+                <span aria-hidden="true"><HomeLineIcon name={tile.icon} size={22} /></span>
                 {t({ bn: tile.bn, en: tile.en })}
               </Link>
             ))}
@@ -666,7 +669,7 @@ export default function HomePage() {
             circular is ever invented here. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub' })}>
           <div className="ev-rd-head">
-            <h2>{t({ bn: '💼 সুযোগ কেন্দ্র', en: '💼 Opportunity Hub' })}</h2>
+            <h2><HomeLineIcon name="briefcase" /> {t({ bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub' })}</h2>
             <Link to="/opportunities">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
           </div>
           <p className="ev-rd-sub">
@@ -678,7 +681,7 @@ export default function HomePage() {
           <div className="ev-rd-opp-tiles">
             {OPP_TILES.map((tile) => (
               <Link key={tile.bn} to={tile.to} className="ev-rd-opp-tile">
-                <span aria-hidden="true">{tile.icon}</span>
+                <span aria-hidden="true"><HomeLineIcon name={tile.icon} size={22} /></span>
                 {t({ bn: tile.bn, en: tile.en })}
               </Link>
             ))}
@@ -713,7 +716,7 @@ export default function HomePage() {
             budget — connected since 28 Nov 2026). No demo link here. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'AI টুলস ও সহায়তা', en: 'AI Tools & Assistance' })}>
           <div className="ev-rd-ai">
-            <h2>{t({ bn: '🤖 AI টুলস ও সহায়তা', en: '🤖 AI Tools & Assistance' })}</h2>
+            <h2><HomeLineIcon name="bot" /> {t({ bn: 'AI টুলস ও সহায়তা', en: 'AI Tools & Assistance' })}</h2>
             <p>
               {t({
                 bn: 'AI সহায়ক এখনই ব্যবহার করতে পারেন — হিসাব, চিঠি-আবেদন, সিভি, বাজেট ও দরকারি টুল।',
@@ -735,7 +738,7 @@ export default function HomePage() {
         {/* দৈনন্দিন সেবা সমূহ — the 9 live /life tools. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'দৈনন্দিন সেবা সমূহ', en: 'Everyday Services' })}>
           <div className="ev-rd-head">
-            <h2>{t({ bn: '🛠 দৈনন্দিন সেবা সমূহ', en: '🛠 Everyday Services' })}</h2>
+            <h2><HomeLineIcon name="wrench" /> {t({ bn: 'দৈনন্দিন সেবা সমূহ', en: 'Everyday Services' })}</h2>
             <Link to="/life">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
           </div>
           <p className="ev-rd-sub">
@@ -744,7 +747,7 @@ export default function HomePage() {
           <div className="ev-rd-life-grid">
             {LIFE_TOOLS.map((tool) => (
               <Link key={tool.to} to={tool.to} className="ev-rd-life-tile">
-                <span aria-hidden="true">{tool.icon}</span>
+                <span aria-hidden="true"><HomeLineIcon name={tool.icon} size={22} /></span>
                 {t({ bn: tool.bn, en: tool.en })}
               </Link>
             ))}
@@ -756,18 +759,18 @@ export default function HomePage() {
     ),
     dictionary: (
       <section className="ev-rd-section" aria-label={t({ bn: 'World Dictionary', en: 'World Dictionary' })}>
-        <div className="ev-rd-head"><h2>📖 World Dictionary</h2><Link to="/dictionary">{t({ bn: 'ডিকশনারি খুলুন →', en: 'Open dictionary →' })}</Link></div>
+        <div className="ev-rd-head"><h2><HomeLineIcon name="book" /> World Dictionary</h2><Link to="/dictionary">{t({ bn: 'ডিকশনারি খুলুন →', en: 'Open dictionary →' })}</Link></div>
         <p className="ev-rd-sub">{t({ bn: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি শব্দের বাংলা অর্থ, উচ্চারণ, উদাহরণ, সমার্থক ও বিপরীত শব্দ।', en: 'English to Bangla meanings, pronunciation, examples, synonyms and antonyms.' })}</p>
         <div className="ev-rd-opp-tiles">
-          <Link to="/dictionary" className="ev-rd-opp-tile"><span aria-hidden="true">🔍</span>{t({ bn: 'শব্দ খুঁজুন', en: 'Search a word' })}</Link>
-          <Link to="/dictionary/word-of-the-day" className="ev-rd-opp-tile"><span aria-hidden="true">🌅</span>{t({ bn: 'আজকের শব্দ', en: 'Word of the day' })}</Link>
-          <Link to="/dictionary/idioms" className="ev-rd-opp-tile"><span aria-hidden="true">💬</span>{t({ bn: 'ইডিয়ম', en: 'Idioms' })}</Link>
+          <Link to="/dictionary" className="ev-rd-opp-tile"><span aria-hidden="true"><HomeLineIcon name="search" size={22} /></span>{t({ bn: 'শব্দ খুঁজুন', en: 'Search a word' })}</Link>
+          <Link to="/dictionary/word-of-the-day" className="ev-rd-opp-tile"><span aria-hidden="true"><HomeLineIcon name="sunrise" size={22} /></span>{t({ bn: 'আজকের শব্দ', en: 'Word of the day' })}</Link>
+          <Link to="/dictionary/idioms" className="ev-rd-opp-tile"><span aria-hidden="true"><HomeLineIcon name="chat" size={22} /></span>{t({ bn: 'ইডিয়ম', en: 'Idioms' })}</Link>
         </div>
       </section>
     ),
     academy: (
       <section className="ev-rd-section" aria-label={t({ bn: 'Language Academy', en: 'Language Academy' })}>
-        <div className="ev-rd-head"><h2>🗣️ Language Academy</h2><Link to="/english-course">{t({ bn: 'সব কোর্স দেখুন →', en: 'See all courses →' })}</Link></div>
+        <div className="ev-rd-head"><h2><HomeLineIcon name="chat" /> Language Academy</h2><Link to="/english-course">{t({ bn: 'সব কোর্স দেখুন →', en: 'See all courses →' })}</Link></div>
         <div className="ev-home-courses">
           <Link to="/english-course" className="ev-home-course ev-home-course-green">
             <h3>{t({ bn: 'ইংরেজি কোর্স — Eduvelto Speak', en: 'English Course — Eduvelto Speak' })}</h3>
@@ -779,7 +782,7 @@ export default function HomePage() {
     ),
     news: (
       <section className="ev-rd-section" aria-label={t({ bn: 'শিক্ষার খবর', en: 'Education News' })}>
-        <div className="ev-rd-head"><h2>📰 {t({ bn: 'শিক্ষার খবর', en: 'Education News' })}</h2><Link to="/news">{t({ bn: 'সব খবর →', en: 'All news →' })}</Link></div>
+        <div className="ev-rd-head"><h2><HomeLineIcon name="newspaper" /> {t({ bn: 'শিক্ষার খবর', en: 'Education News' })}</h2><Link to="/news">{t({ bn: 'সব খবর →', en: 'All news →' })}</Link></div>
         <div className="ev-home-news">
           {HOME_NEWS.map((n) => (
             <Link key={n.slug} to={`/news/${n.slug}`} className="ev-home-news-item">
@@ -878,7 +881,7 @@ export default function HomePage() {
               onChange={(e) => setSearchText(e.target.value)}
               placeholder={t({ bn: 'বিষয় বা টুল খুঁজুন...', en: 'Search topics or tools...' })}
             />
-            <button type="submit">🔍 {t({ bn: 'খুঁজুন', en: 'Search' })}</button>
+            <button type="submit"><HomeLineIcon name="search" size={16} /> {t({ bn: 'খুঁজুন', en: 'Search' })}</button>
           </form>
           {suggestions.length === 0 && (<div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:14}}><Link to="/jobs" className="ev-btn ev-btn-gold">{t({bn:'ফ্রি অনুশীলন শুরু করুন',en:'Start free practice'})}</Link><Link to="/tools" className="ev-btn ev-btn-primary">{t({bn:'টুলস দেখুন',en:'Explore tools'})}</Link></div>)}
           {suggestions.length > 0 && (
@@ -900,7 +903,7 @@ export default function HomePage() {
             </ul>
           )}
           <div className="ev-hero3-popular">
-            <span className="ev-hero3-popular-label">★ {t({ bn: 'জনপ্রিয় বিষয়:', en: 'Popular topics:' })}</span>
+            <span className="ev-hero3-popular-label"><HomeLineIcon name="star" size={14} /> {t({ bn: 'জনপ্রিয় বিষয়:', en: 'Popular topics:' })}</span>
             {POPULAR_HERO.map((p) => (
               <Link key={p.to} to={p.to} className="ev-hero3-pill">
                 {t({ bn: p.bn, en: p.en })}
@@ -955,7 +958,7 @@ export default function HomePage() {
             Phase 4, 13 Dec 2026: tools and store above news). */}
         <section className="ev-rd-section" aria-label={t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}>
           <div className="ev-rd-head">
-            <h2>🛍️ {t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</h2>
+            <h2><HomeLineIcon name="bag" /> {t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</h2>
             <Link to="/store">{t({ bn: 'সব প্রোডাক্ট →', en: 'All products →' })}</Link>
           </div>
           <p className="ev-rd-sub">
@@ -988,7 +991,7 @@ export default function HomePage() {
             No counts (owner no-numbers rule). */}
         <section className="ev-rd-section" aria-label={t({ bn: 'ফ্রি পাঠ ও গাইড', en: 'Free Lessons and Guides' })}>
           <div className="ev-rd-head">
-            <h2>📚 {t({ bn: 'ফ্রি পাঠ ও গাইড — লগইন ছাড়াই পড়ুন', en: 'Free Lessons & Guides — Read Without Login' })}</h2>
+            <h2><HomeLineIcon name="books" /> {t({ bn: 'ফ্রি পাঠ ও গাইড — লগইন ছাড়াই পড়ুন', en: 'Free Lessons & Guides — Read Without Login' })}</h2>
             <Link to="/learn">{t({ bn: 'সব পাঠ ও গাইড →', en: 'All lessons & guides →' })}</Link>
           </div>
           <div className="ev-home-news">
@@ -1024,14 +1027,14 @@ export default function HomePage() {
             HOMEPAGE_GAMES is the allow-list; the hub is untouched. */}
         <section className="ev-rd-section" aria-label={t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}>
           <div className="ev-rd-head">
-            <h2>🎮 {t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}</h2>
+            <h2><HomeLineIcon name="gamepad" /> {t({ bn: 'Eduvelto গেমস', en: 'Eduvelto Games' })}</h2>
             <Link to="/games">{t({ bn: 'সব গেম →', en: 'All games →' })}</Link>
           </div>
           <div className="ev-home-games">
             {HOME_GAMES.map((g) => (
               <Link key={g.id} to={g.path} className="ev-home-game-item">
                 <span className="ev-home-game-icon" aria-hidden="true">
-                  {g.icon}
+                  <HomeLineIcon name={GAME_ICONS[g.id] ?? 'gamepad'} size={28} />
                 </span>
                 <span className="ev-home-game-title">{t({ bn: g.nameBn, en: g.nameEn })}</span>
                 <span className="ev-home-game-desc">{t({ bn: g.descBn, en: g.descEn })}</span>
@@ -1056,7 +1059,7 @@ export default function HomePage() {
           <div className="ev-home-why-grid">
             {WHY_EDUVELTO.map((reason) => (
               <article key={reason.en} className="ev-home-why-card">
-                <span className="ev-home-why-icon" aria-hidden="true">{reason.icon}</span>
+                <span className="ev-home-why-icon" aria-hidden="true"><HomeLineIcon name={reason.icon} size={22} /></span>
                 <h3>{t({ bn: reason.bn, en: reason.en })}</h3>
                 <p>{t({ bn: reason.descBn, en: reason.descEn })}</p>
               </article>
