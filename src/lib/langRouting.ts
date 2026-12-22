@@ -364,6 +364,12 @@ export const LEGACY_PUBLIC_SEGMENTS: readonly string[] = [
   'games', 'faq', 'accessibility', 'copyright-policy', 'convert',
   'services', 'sports', 'sheet-builder', 'smartboard', 'contribute',
   'my-orders',
+  // SEO internal-links audit (22 Dec 2026): /creator is a real
+  // lang-prefixed sitemap page and the edge 301s the bare URL, but
+  // this list omitted it — LangLink never prefixed /creator and the
+  // client LegacyRedirect fell back to /en home instead of
+  // /{lang}/creator.
+  'creator',
   // Phase 3.1 (18 Dec 2026): /holidays is a real lang-prefixed
   // content page (BD government holidays 2026).
   'holidays',

@@ -181,6 +181,12 @@ export default function Footer() {
           <Link to="/news">{t({ bn: 'শিক্ষা সংবাদ', en: 'Education News' })}</Link>
           <Link to="/store">{t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</Link>
           <Link to="/games">{t({ bn: 'গেমস', en: 'Games' })}</Link>
+          {/* SEO internal-links audit (22 Dec 2026): /creator and
+              /sports are sitemap pages with no hub/footer inbound
+              link (sports was only linked back from its own match
+              pages) — footer Learn column, both languages. */}
+          <Link to="/creator">{t({ bn: 'ক্রিয়েটর হাব', en: 'Creator Hub' })}</Link>
+          <Link to="/sports">{t({ bn: 'লাইভ স্কোর', en: 'Live Scores' })}</Link>
           <Link to="/english-course">{t({ bn: 'ল্যাঙ্গুয়েজ একাডেমি (স্পোকেন)', en: 'Language Academy (Spoken)' })}</Link>
           <Link to="/exam">{t({ bn: 'পরীক্ষা', en: 'Exams' })}</Link>
           <Link to="/question-maker">{t({ bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' })}</Link>
