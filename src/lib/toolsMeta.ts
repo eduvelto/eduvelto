@@ -140,6 +140,8 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert a PDF’s text into an editable Word (.docx) file — choose your own Bangla and English fonts.',
     crumbBn: 'পিডিএফ থেকে ওয়ার্ড',
     crumbEn: 'PDF to Word',
+    seoTitleBn: 'পিডিএফ থেকে ওয়ার্ড কনভার্টার অনলাইনে — ফ্রি',
+    seoTitleEn: 'PDF to Word Converter Online — Free',
     relatedSlugs: ['pdf-to-jpg', 'image-to-pdf', 'pdf-merger'],
     
   },

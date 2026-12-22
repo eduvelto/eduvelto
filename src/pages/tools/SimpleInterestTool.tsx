@@ -70,7 +70,7 @@ export function SimpleInterestTool() {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
-          <label style={labelStyle} htmlFor="si-principal">{t({ bn: 'মূলধন (টাকা)', en: 'Principal (taka)' })}</label>
+          <label style={labelStyle} htmlFor="si-principal">{t({ bn: 'মূলধন (টাকা)', en: 'Principal (dollars)' })}</label>
           <input id="si-principal" style={inputStyle} type="text" min="0" inputMode="decimal" value={principal} onChange={(e) => setPrincipal(e.target.value)} placeholder="10000" />
         </div>
         {mode === 'forward' ? (
@@ -80,7 +80,7 @@ export function SimpleInterestTool() {
           </div>
         ) : (
           <div>
-            <label style={labelStyle} htmlFor="si-target">{t({ bn: 'লক্ষ্য সুদ (টাকা)', en: 'Target interest (taka)' })}</label>
+            <label style={labelStyle} htmlFor="si-target">{t({ bn: 'লক্ষ্য সুদ (টাকা)', en: 'Target interest (dollars)' })}</label>
             <input id="si-target" style={inputStyle} type="text" min="0" inputMode="decimal" value={targetInterest} onChange={(e) => setTargetInterest(e.target.value)} placeholder="2000" />
           </div>
         )}
