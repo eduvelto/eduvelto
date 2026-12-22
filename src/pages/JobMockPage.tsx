@@ -28,7 +28,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { Link } from '../components/LangLink';
-import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, ProgressBar, Skeleton } from '../components/ui';
 import { useAuth } from '../lib/auth';
@@ -57,6 +56,7 @@ import { SMALL_BANK_NOTICE_BN } from '../lib/jobRepetition';
 import type { PracticeBundleWithId } from '../lib/jobPractice';
 import { useActiveClock } from '../lib/activeStudyTime';
 import QuestionReportButton from '../components/QuestionReportButton';
+import GuestFreeExamCard from '../components/GuestFreeExamCard';
 import { computeRemainingMillis, resolveExamClockOffsetMillis } from '../lib/mockTimer';
 
 type Phase = 'loading' | 'signed-out' | 'error' | 'intro' | 'ready' | 'expired';
@@ -75,7 +75,6 @@ export default function JobMockPage() {
   const { mockId = '' } = useParams<{ mockId: string }>();
   const location = useLocation();
   // Sections audit (24 Nov 2026): return here after sign-in.
-  const back = loginState(location.pathname + location.search);
   // Live Exam context (design §6 item 14): the Live Exam page
   // passes { liveExam: { variantId, overlap, smallBankNotice,
   // setKind } } when the student arrives from a variant card.
@@ -346,15 +345,15 @@ export default function JobMockPage() {
   }
 
   if (phase === 'signed-out') {
+    // Guest free model tests (owner order 22 Dec 2026). This saved
+    // mock's bundle+key are signed-in-only in firestore.rules;
+    // login saves answers/time/progress for it.
     return (
       <PageShell titleBn="মক টেস্ট" titleEn="Mock Test" wide>
-        <Card>
-          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'মক দিতে লগইন করুন', en: 'Log in to take the mock' })}</div>
-          <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: 'মক টেস্ট শুধু লগইন করা শিক্ষার্থীদের জন্য — আপনার উত্তর ও সময় সংরক্ষিত হয়।', en: 'Mock tests are only for logged-in students — your answers and time are saved.' })}
-          </p>
-          <Link to="/login" state={back} style={{ fontWeight: 600 }}>{t({ bn: 'লগইন করুন →', en: 'Log in →' })}</Link>
-        </Card>
+        <GuestFreeExamCard
+          noteBn="এই সংরক্ষিত মকে আপনার উত্তর, সময় ও অগ্রগতি অ্যাকাউন্টে থাকে — এটির জন্য লগইন করুন। লগইন ছাড়া উপরের ফ্রি মডেল টেস্ট এখনই দিতে পারবেন, নেগেটিভ মার্কিং ও ব্যাখ্যাসহ।"
+          noteEn="Your answers, time and progress in this saved mock live in your account — sign in for it. The free model test above can be taken right now without signing in, with negative marking and explanations."
+        />
       </PageShell>
     );
   }

@@ -176,7 +176,7 @@
       },
       {
         "source": "/class",
-        "destination": "/en/class",
+        "destination": "/en/admissions",
         "type": 301
       },
       {
@@ -326,7 +326,57 @@
       },
       {
         "source": "/class/:rest*",
-        "destination": "/en/class/:rest*",
+        "destination": "/en/admissions",
+        "type": 301
+      },
+      {
+        "source": "/bn/class",
+        "destination": "/bn/admissions",
+        "type": 301
+      },
+      {
+        "source": "/bn/class/:rest*",
+        "destination": "/bn/admissions",
+        "type": 301
+      },
+      {
+        "source": "/en/class",
+        "destination": "/en/admissions",
+        "type": 301
+      },
+      {
+        "source": "/en/class/:rest*",
+        "destination": "/en/admissions",
+        "type": 301
+      },
+      {
+        "source": "/learn/practice",
+        "destination": "/en/admissions",
+        "type": 301
+      },
+      {
+        "source": "/learn/practice/:rest*",
+        "destination": "/en/admissions",
+        "type": 301
+      },
+      {
+        "source": "/bn/learn/practice",
+        "destination": "/bn/admissions",
+        "type": 301
+      },
+      {
+        "source": "/bn/learn/practice/:rest*",
+        "destination": "/bn/admissions",
+        "type": 301
+      },
+      {
+        "source": "/en/learn/practice",
+        "destination": "/en/admissions",
+        "type": 301
+      },
+      {
+        "source": "/en/learn/practice/:rest*",
+        "destination": "/en/admissions",
         "type": 301
       },
       {

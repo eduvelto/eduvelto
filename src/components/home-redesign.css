@@ -317,6 +317,40 @@ html[data-theme="dark"] .ev-global-pillar-icon { background: var(--home-tint-gre
 html[data-theme="dark"] .ev-global-pillar-body h3 { color: #a7d8b5; }
 html[data-theme="dark"] .ev-global-pillar-cta { color: #a7d8b5; }
 
+/* ---------- homepage niche + core categories (owner brief, 22 Dec 2026) ---------- */
+/* Hero niche line + the four main category cards (Job Circular &
+   Notice / Admission Corner / Question Bank / Education & Exam
+   News) first below the hero. Eduvelto colours only: dark green
+   #0a3d2c, gold #d9a441, cream #f4f1e9, white cards — no orange,
+   no pastel. Mobile-first: one shrinkable column on phones,
+   two columns on small tablets, four on desktop. */
+.ev-hero3-niche { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 1.6; color: #0a3d2c; }
+html[data-theme="dark"] .ev-hero3-niche { color: #b9f2cd; }
+.ev-core-cats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; align-items: stretch; }
+.ev-core-cat { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 16px; border: 1px solid var(--line); border-top: 3px solid #d9a441; border-radius: var(--radius); background: #fff; color: var(--ink); }
+.ev-core-cat-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #f4f1e9; color: #0a3d2c; }
+.ev-core-cat-icon svg { width: 26px; height: 26px; }
+.ev-core-cat h3 { margin: 0; font-size: 17px; }
+.ev-core-cat h3 a { color: #0a3d2c; text-decoration: none; }
+.ev-core-cat h3 a:hover { text-decoration: underline; }
+.ev-core-cat p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted-ivory); }
+.ev-core-cat-links { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-core-cat-links a { display: inline-block; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #f4f1e9; color: #0a3d2c; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+.ev-core-cat-links a:hover { border-color: #d9a441; }
+.ev-core-cat-cta { margin-top: auto; padding-top: 8px; font-size: 13.5px; font-weight: 800; color: #0a3d2c; text-decoration: none; }
+.ev-core-cat-cta:hover { text-decoration: underline; }
+@media (min-width: 640px) {
+  .ev-core-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .ev-core-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+html[data-theme="dark"] .ev-core-cat { background: var(--card); }
+html[data-theme="dark"] .ev-core-cat-icon { background: var(--home-tint-green); color: #a7d8b5; }
+html[data-theme="dark"] .ev-core-cat h3 a { color: #a7d8b5; }
+html[data-theme="dark"] .ev-core-cat-links a { background: var(--home-tint-green); color: #a7d8b5; }
+html[data-theme="dark"] .ev-core-cat-cta { color: #a7d8b5; }
+
 /* ---------- education grid ---------- */
 .ev-rd-edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .ev-rd-edu-tile { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: 14px; text-decoration: none; color: var(--ink); transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }

@@ -24,7 +24,6 @@
 // book list the library already fetches. Results link only to routes
 // that exist; nothing invented, no counts that are not real.
 
-import { CLASS_LEVELS } from './classLevels';
 import { getAllPublishedBooksCached, type Book } from './content';
 import { JOB_EXAMS } from './jobExams';
 import { seedOpportunities } from './opportunitySeed';
@@ -149,19 +148,8 @@ export function buildStaticCatalogue(): SearchResult[] {
       metaEn: 'Job Preparation',
     });
   }
-  for (const c of CLASS_LEVELS) {
-    out.push({
-      id: `class-${c.slug}`,
-      kind: 'page',
-      titleBn: `${c.bn} — ${c.tagBn}`,
-      titleEn: `${c.en} — ${c.tagEn}`,
-      descBn: `${c.bn} শ্রেণির বই ও পাঠ`,
-      descEn: `${c.en} books and lessons`,
-      to: `/class/${c.slug}`,
-      metaBn: 'শিক্ষা কার্যক্রম',
-      metaEn: 'Academic Learning',
-    });
-  }
+  // Class pages removed (owner order 22 Dec 2026): no class entries
+  // in search — /class[...] 301s to admissions.
   for (const t of LIFE_TOOLS) {
     out.push({
       id: `life-${t.to.replace('/life/', '')}`,

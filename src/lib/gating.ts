@@ -1,11 +1,18 @@
-// Eduvelto — auth gating for exams + reading (owner instruction
-// 22 Nov 2026 ~10:33, BINDING).
+// Eduvelto — auth gating for exams + reading.
 //
-// THE GUEST RULE (decided by the owner; details below are Muse's,
-// recorded here so the owner can correct them):
-//   1. NO EXAM without login/registration. A signed-out visitor NEVER
-//      sees questions and NEVER submits — not even a demo or guest
-//      attempt. The exam entry shows the Bangla login wall.
+// GUEST EXAMS (owner order 22 Dec 2026, superseding the 22 Nov 2026
+// no-guest-exam rule): a signed-out visitor CAN take free model
+// tests / quizzes without login — see src/lib/guestExam.ts for the
+// runnable guest tests (static pools, instant result, negative
+// marking per pattern, per-question explanations). What still
+// needs login is only what firestore.rules makes signed-in-only
+// (quizzes, job bundles/keys, saved attempts/results/progress);
+// the rules are owner-only to change, so pages offer the guest
+// tests (GuestFreeExamCard) instead of a dead-end wall, and login
+// is presented as saving progress — never as the only way to test.
+//
+// THE OLD GUEST RULE (22 Nov 2026, kept for the reading parts):
+//   1. (SUPERSEDED for free tests, see above.)
 //   2. READING IS LIMITED for guests. Guests may see titles,
 //      descriptions and book info, and ONE preview chapter/lesson per
 //      book. Every other chapter/lesson requires login (same wall).
@@ -22,12 +29,11 @@
 //      readable at all for guests, list included.
 //   3. Books + directory metadata stay public (titles, descriptions,
 //      book info) — guests browse the library and see what exists.
-//   4. The academic exam LIST is also login-gated for guests. This is
-//      a data-model consequence, not a separate owner choice: a quiz
-//      document EMBEDS its questions, so any list read would send
-//      questions to a signed-out browser — which rule 1 forbids. (Job
-//      exam metadata stays public: jobExams docs carry no questions;
-//      see the Step 5 addendum for the Job/NU side.)
+//   4. The academic saved-exam LIST stays login-gated for guests —
+//      a rules consequence: quizzes read requires signedIn() in
+//      firestore.rules (owner-only to change). Guests take the
+//      free tests in guestExam.ts instead. (Job exam metadata
+//      stays public: jobExams docs carry no questions.)
 //
 // ENFORCEMENT IS TWO LAYERS, and the rules are the real one:
 //   - firestore.rules denies the reads (quizzes: signed-in only;
@@ -54,10 +60,10 @@ export function loginWallCopy(kind: LoginWallKind): LoginWallCopy {
   switch (kind) {
     case 'exam':
       return {
-        titleBn: 'পরীক্ষা দিতে লগইন করুন',
-        titleEn: 'Sign in to take the exam',
-        bodyBn: 'পরীক্ষা দিতে হলে লগইন বা রেজিস্ট্রেশন করতে হবে। লগইন ছাড়া পরীক্ষা দেওয়া যায় না — অতিথি হিসেবে পরীক্ষা দেওয়ার ব্যবস্থা নেই।',
-        bodyEn: 'You need to sign in or register to take an exam. Exams cannot be taken without signing in — there is no guest exam.',
+        titleBn: 'অগ্রগতি সংরক্ষণ করতে লগইন করুন',
+        titleEn: 'Sign in to save your progress',
+        bodyBn: 'লগইন ছাড়াই ফ্রি মডেল টেস্ট ও কুইজ দেওয়া যায় — সাথে সাথে ফলাফল ও ব্যাখ্যাসহ। এই সংরক্ষিত পরীক্ষাটি দিতে ও অগ্রগতি অ্যাকাউন্টে রাখতে লগইন করুন।',
+        bodyEn: 'Free model tests and quizzes can be taken without signing in — with an instant result and explanations. Sign in to take this saved exam and keep your progress in your account.',
       };
     case 'result':
       return {
@@ -68,10 +74,10 @@ export function loginWallCopy(kind: LoginWallKind): LoginWallCopy {
       };
     case 'practice':
       return {
-        titleBn: 'অনুশীলন করতে লগইন করুন',
-        titleEn: 'Sign in to practise',
-        bodyBn: 'অধ্যায়ভিত্তিক অনুশীলন করতে হলে লগইন বা রেজিস্ট্রেশন করতে হবে। শ্রেণি ও অধ্যায়ের তালিকা লগইন ছাড়াই দেখা যায়।',
-        bodyEn: 'You need to sign in or register for chapter practice. The class and chapter lists can be browsed without signing in.',
+        titleBn: 'অগ্রগতি সংরক্ষণ করতে লগইন করুন',
+        titleEn: 'Sign in to save your progress',
+        bodyBn: 'লগইন ছাড়াই অধ্যায়ভিত্তিক অনুশীলন ও কুইজ দেওয়া যায় — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন। অগ্রগতি অ্যাকাউন্টে সংরক্ষণ করতে লগইন করুন।',
+        bodyEn: 'Chapter practice and quizzes can be taken without signing in — the correct answer and explanation appear as soon as you answer. Sign in to save your progress to your account.',
       };
     case 'chapter':
     case 'lesson':

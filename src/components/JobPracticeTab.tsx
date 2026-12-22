@@ -3,26 +3,24 @@
 // Lists the exam's Published practice bundles (kind topic /
 // previous) with "অনুশীলন শুরু করুন" → /jobs/practice/:bundleId.
 // Empty bank ⇒ the same honest empty copy the hub showed before
-// (no fake readiness). Signed-out visitors see the honest copy
-// too — bundles are readable only when signed in (Step 7 rules).
+// (no fake readiness). Signed-out visitors take the FREE guest
+// practice/model tests (owner order 22 Dec 2026) — the bundles
+// themselves are readable only when signed in (firestore.rules),
+// so login is offered for saved progress, not as a wall.
 //
 // LANGUAGE: UI follows the selected language (24 Nov 2026 language system).
 
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { Link } from './LangLink';
-import { loginState } from '../lib/loginReturn';
 import { Card, LinkButton, Reveal } from './ui';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
+import GuestFreeExamCard from './GuestFreeExamCard';
 import { listPublishedPracticeBundles, type PracticeBundleWithId } from '../lib/jobPractice';
 import type { JobExamDef } from '../lib/jobExams';
 
 export default function JobPracticeTab({ def }: { def: JobExamDef }) {
   const { user } = useAuth();
-  const location = useLocation();
-  // Sections audit (24 Nov 2026): return here after sign-in.
-  const back = loginState(location.pathname + location.search);
   const { t, lang } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [bundles, setBundles] = useState<PracticeBundleWithId[]>([]);
@@ -58,29 +56,30 @@ export default function JobPracticeTab({ def }: { def: JobExamDef }) {
     );
   }
 
-  if (!user || bundles.length === 0) {
+  if (!user) {
+    return (
+      <Reveal>
+        <GuestFreeExamCard
+          noteBn="টপিকভিত্তিক সংরক্ষিত অনুশীলন সেট ও অগ্রগতি অ্যাকাউন্টে থাকে — সেগুলোর জন্য লগইন করুন। লগইন ছাড়া উপরের ফ্রি অনুশীলন ও মডেল টেস্ট এখনই দিতে পারবেন, উত্তর ও ব্যাখ্যাসহ।"
+          noteEn="Topic-wise saved practice sets and progress live in your account — sign in for those. The free practice and model tests above can be taken right now without signing in, with answers and explanations."
+        />
+      </Reveal>
+    );
+  }
+
+  if (bundles.length === 0) {
     return (
       <Reveal>
         <Card>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'টপিকভিত্তিক অনুশীলন', en: 'Topic-wise practice' })}</div>
           <p style={{ margin: '8px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-            {!user
-              ? t({ bn: 'টপিকভিত্তিক MCQ (উত্তর ও ব্যাখ্যাসহ) দেখতে লগইন করুন।', en: 'Log in to see topic-wise MCQs (with answers and explanations).' })
-              : t({ bn: 'এই পরীক্ষার কোনো টপিকভিত্তিক অনুশীলন সেট এখন নেই।', en: 'This exam has no topic-wise practice set right now.' })}
+            {t({ bn: 'এই পরীক্ষার কোনো টপিকভিত্তিক অনুশীলন সেট এখন নেই।', en: 'This exam has no topic-wise practice set right now.' })}
           </p>
-          {!user ? (
-            <p style={{ margin: 0 }}>
-              <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-                {t({ bn: 'লগইন করুন →', en: 'Log in →' })}
-              </Link>
-            </p>
-          ) : (
-            <p style={{ margin: 0 }}>
-              <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-                {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
-              </Link>
-            </p>
-          )}
+          <p style={{ margin: 0 }}>
+            <Link to="/jobs/common" style={{ fontWeight: 600 }}>
+              {t({ bn: 'কমন প্রস্তুতি দেখুন →', en: 'See common preparation →' })}
+            </Link>
+          </p>
         </Card>
       </Reveal>
     );

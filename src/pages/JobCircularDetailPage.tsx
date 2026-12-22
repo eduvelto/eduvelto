@@ -31,6 +31,8 @@ import {
   type JobCircular,
 } from '../lib/jobCirculars';
 import { loadPublishedCircular } from '../lib/jobCircularsData';
+import PdfDownloadButton from '../components/PdfDownloadButton';
+import { circularPdfText, pdfFileName } from '../lib/pagePdfText';
 import {
   CIRCULAR_REPORT_REASONS,
   createJobCorrection,
@@ -290,6 +292,92 @@ export default function JobCircularDetailPage() {
             >
               {t({ bn: 'বিজ্ঞপ্তি দেখুন ↗', en: 'See the circular ↗' })} · {circularDomain(circular.officialUrl)}
             </a>
+            {/* PDF download (22 Dec 2026, Lane D): built in-browser
+                from the same facts shown above, via the existing
+                buildTextPdf engine — not a stored/fabricated file. */}
+            <PdfDownloadButton
+              title={lang === 'bn' ? circular.postTitleBn : circular.postTitleEn}
+              fileName={pdfFileName(`eduvelto-circular-${circular.docId}`)}
+              getText={() =>
+                circularPdfText({
+                  title: lang === 'bn' ? circular.postTitleBn : circular.postTitleEn,
+                  rows: [
+                    {
+                      label: t({ bn: 'সার্কুলার নম্বর', en: 'Circular no.' }),
+                      value: circular.circularNumber ?? t({ bn: 'নম্বর দেওয়া হয়নি', en: 'Not given' }),
+                    },
+                    ...(circular.publishedDateMillis !== null
+                      ? [
+                          {
+                            label: t({ bn: 'প্রকাশিত', en: 'Published' }),
+                            value: formatDhakaDate(circular.publishedDateMillis, lang, false),
+                          },
+                        ]
+                      : []),
+                    {
+                      label: t({ bn: 'পদসংখ্যা', en: 'Posts' }),
+                      value:
+                        circular.totalPosts !== null
+                          ? t({ bn: `${circular.totalPosts}টি`, en: `${circular.totalPosts}` })
+                          : t({ bn: 'বিজ্ঞপ্তিতে উল্লেখ নেই', en: 'Not stated in the circular' }),
+                    },
+                    ...(circular.applicationStartDateMillis !== null
+                      ? [
+                          {
+                            label: t({ bn: 'আবেদন শুরু', en: 'Applications open' }),
+                            value: formatDhakaDate(circular.applicationStartDateMillis, lang, false),
+                          },
+                        ]
+                      : []),
+                    {
+                      label: t({ bn: 'আবেদনের শেষ তারিখ', en: 'Deadline' }),
+                      value:
+                        circular.applicationDeadlineMillis !== null
+                          ? formatDhakaDate(
+                              circular.applicationDeadlineMillis,
+                              lang,
+                              circular.deadlinePrecision === 'datetime',
+                            )
+                          : t({
+                              bn: 'সরকারি বিজ্ঞপ্তিতে আবেদনের শেষ তারিখ উল্লেখ নেই।',
+                              en: 'The official circular does not state an application deadline.',
+                            }),
+                    },
+                    {
+                      label: t({ bn: 'অবস্থা', en: 'Status' }),
+                      value:
+                        lang === 'bn'
+                          ? circularDeadlineLine(circular, nowMs).bn
+                          : circularDeadlineLine(circular, nowMs).en,
+                    },
+                    ...(circular.examDateMillis !== null
+                      ? [
+                          {
+                            label: t({ bn: 'পরীক্ষার তারিখ', en: 'Exam date' }),
+                            value: formatDhakaDate(circular.examDateMillis, lang, false),
+                          },
+                        ]
+                      : []),
+                  ],
+                  eligibilityHeading: t({ bn: 'যোগ্যতার সারাংশ', en: 'Eligibility summary' }),
+                  eligibility: lang === 'bn' ? circular.eligibilitySummaryBn : circular.eligibilitySummaryEn,
+                  excerptHeading: t({ bn: 'বিজ্ঞপ্তির মূল অংশ', en: 'Key part of the circular' }),
+                  excerpt: circular.copyStatus === 'stored' ? circular.copyTextExcerpt : null,
+                  verificationLine: isCircularVerified(circular)
+                    ? `${t({ bn: 'সরকারি উৎসে যাচাইকৃত', en: 'Verified from the official source' })}${
+                        circular.verifiedAtMillis !== null
+                          ? ` · ${t({ bn: 'যাচাইয়ের তারিখ', en: 'Verified on' })}: ${formatDhakaDate(circular.verifiedAtMillis, lang, false)}`
+                          : ''
+                      }`
+                    : t({
+                        bn: 'যাচাই করা হয়নি — সরকারি উৎস থেকে নিশ্চিত করা হয়নি। আবেদন করার আগে মূল বিজ্ঞপ্তিটি নিজে দেখুন।',
+                        en: 'Not verified — not yet confirmed from the official source. See the original circular yourself before applying.',
+                      }),
+                  officialUrl: circular.officialUrl,
+                  lang: lang === 'bn' ? 'bn' : 'en',
+                })
+              }
+            />
             {canShowApply(circular, nowMs) && circular.applyUrl ? (
               <a
                 href={circular.applyUrl}

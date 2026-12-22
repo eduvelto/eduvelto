@@ -458,8 +458,8 @@ export default function LibraryPage() {
                 {t({ bn: `${selectedLevel.bn}-এর কোনো বই লাইব্রেরিতে নেই।`, en: `No books for ${selectedLevel.en} are in the library.` })}
               </p>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                <Link to={`/class/${selectedLevel.slug}`} style={{ fontWeight: 600 }}>
-                  {t({ bn: `${selectedLevel.bn} ড্যাশবোর্ড →`, en: `${selectedLevel.en} dashboard →` })}
+                <Link to="/admissions" style={{ fontWeight: 600 }}>
+                  {t({ bn: 'ভর্তি প্রস্তুতি →', en: 'Admission preparation →' })}
                 </Link>
                 <Link
                   to="/library"

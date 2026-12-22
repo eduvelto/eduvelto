@@ -16,9 +16,12 @@
 //   /learn/practice/:classId/:subjectId/:chapterId (chapter — interactive practice)
 //
 // Static data only — zero Firestore reads. Hub + subject listings
-// stay public/crawlable; the chapter practice itself (questions,
-// answers, explanations = studying) requires login (Batch 3,
-// 18 Dec 2026, owner login-study rule — same wall as exams/lessons).
+// stay public/crawlable; the chapter practice itself is a FREE
+// GUEST QUIZ (owner order 22 Dec 2026: login chara free model
+// test/quiz) — guests answer, see the correct answer + explanation
+// instantly, and get a score with the board-MCQ negative marking
+// (none: deduction 0, via scoreGuestExam). Nothing is saved to an
+// account here, guest or signed-in — the page says so honestly.
 // A chapter exists only when it
 // holds practice questions; any other class/subject/chapter shows the
 // honest "প্রস্তুতি চলছে" empty state, never filler, never NEEDS-REVIEW
@@ -32,8 +35,9 @@ import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { useAuth } from '../lib/auth';
-import LoginWall from '../components/LoginWall';
+import { scoreGuestExam } from '../lib/guestExam';
+import PdfDownloadButton from '../components/PdfDownloadButton';
+import { pdfFileName, practicePdfText } from '../lib/pagePdfText';
 import {
   practiceRetryWrongAnswers,
   practiceWrongIds,
@@ -152,8 +156,8 @@ function PracticeHub() {
       />
       <p style={{ fontSize: 16, lineHeight: 1.75 }}>
         {lang === 'bn'
-          ? 'প্রতিটি অধ্যায়ের (Unit) অনুশীলন প্রশ্ন দিয়ে অনুশীলন করুন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন। প্রশ্নগুলো NCTB বইয়ের পাঠের সাথে মিলিয়ে একবার দেখা হয়েছে। অনুশীলন করতে লগইন করুন — রেজিস্ট্রেশন ফ্রি।'
-          : 'Practise with practice questions for every chapter (Unit) — see the correct answer and explanation as soon as you answer. Every question was checked once against its NCTB book lesson. Sign in to practise — registration is free.'}
+          ? 'প্রতিটি অধ্যায়ের (Unit) অনুশীলন প্রশ্ন দিয়ে লগইন ছাড়াই কুইজ দিন — উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন, শেষে সাথে সাথে ফলাফল। প্রশ্নগুলো NCTB বইয়ের পাঠের সাথে মিলিয়ে একবার দেখা হয়েছে।'
+          : 'Take a chapter (Unit) quiz without signing in — see the correct answer and explanation as soon as you answer, with your result right away at the end. Every question was checked once against its NCTB book lesson.'}
       </p>
       <p style={{ margin: '0 0 16px' }}>
         <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
@@ -379,7 +383,6 @@ function ChapterPractice({
   chapterId: string;
 }) {
   const { lang } = useLanguage();
-  const { user, loading: authLoading } = useAuth();
   const [answers, setAnswers] = useState<Record<string, PracticeLetter>>({});
   const questions = useMemo(
     () => publicAcademicQuestionsForChapter(chapterId),
@@ -393,6 +396,14 @@ function ChapterPractice({
   const wrongIds = practiceWrongIds(questions, answers);
   const answeredCount = questions.filter((q) => answers[q.id] !== undefined).length;
   const correctCount = questions.filter((q) => answers[q.id] === q.correctLetter).length;
+  // Guest quiz scoring (22 Dec 2026): board MCQ pattern has no
+  // negative marking, so the deduction is honestly 0.
+  const guestScore = scoreGuestExam({
+    correct: correctCount,
+    wrong: wrongIds.length,
+    unanswered: questions.length - answeredCount,
+    negativeMarking: 0,
+  });
   const allAnswered = questions.length > 0 && answeredCount === questions.length;
   const chapters = publicAcademicChaptersFor(classId, subjectId);
   const idx = chapters.findIndex((c) => c.id === chapterId);
@@ -425,41 +436,6 @@ function ChapterPractice({
     );
   }
 
-  // Login-study gate: signed-out visitors see the chapter title +
-  // wall only — never a question, option or explanation. While auth
-  // loads, show the same shell without questions (no flash of either
-  // the wall at a signed-in student or questions at a guest).
-  if (authLoading || !user) {
-    return (
-      <PageShell titleBn={`${chapter.name} — অনুশীলন`} titleEn={`${chapter.name} — Practice`} wide>
-        <Breadcrumb
-          items={[
-            { label: lang === 'bn' ? 'শিক্ষা কার্যক্রম' : 'Academic Learning', to: '/class' },
-            { label: lang === 'bn' ? 'অনুশীলন' : 'Practice', to: '/learn/practice' },
-            {
-              label: `${classLabel(classId, lang)} — ${subjectLabel(classId, subjectId, lang)}`,
-              to: `/learn/practice/${classId}/${subjectId}`,
-            },
-            { label: chapterLabel(chapter, lang) },
-          ]}
-        />
-        {lang === 'en' ? <PracticeLanguageNoteEn /> : null}
-        {authLoading ? (
-          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)' }}>
-            {lang === 'bn' ? 'লোড হচ্ছে…' : 'Loading…'}
-          </p>
-        ) : (
-          <LoginWall kind="practice" contextTitle={chapterLabel(chapter, lang)} />
-        )}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24 }}>
-          <LinkButton to={`/learn/practice/${classId}/${subjectId}`} variant="outline">
-            {lang === 'bn' ? '← অধ্যায়ের তালিকা' : '← Chapter list'}
-          </LinkButton>
-        </div>
-      </PageShell>
-    );
-  }
-
   const pct = Math.round((answeredCount / questions.length) * 100);
   return (
     <PageShell titleBn={`${chapter.name} — অনুশীলন`} titleEn={`${chapter.name} — Practice`} wide>
@@ -474,9 +450,33 @@ function ChapterPractice({
           { label: chapterLabel(chapter, lang) },
         ]}
       />
-      <p style={{ margin: '0 0 16px' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 8,
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          margin: '0 0 16px',
+        }}
+      >
         <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
-      </p>
+        {/* PDF download (22 Dec 2026, Lane D): this chapter's
+            questions as a printable sheet, answer key + explanations
+            at the end. Built in-browser via the existing
+            buildTextPdf engine from the questions shown here. */}
+        <PdfDownloadButton
+          title={`${chapterLabel(chapter, lang)} — ${lang === 'bn' ? 'অনুশীলন প্রশ্ন' : 'Practice questions'}`}
+          fileName={pdfFileName(`eduvelto-practice-${chapterId}`)}
+          getText={() =>
+            practicePdfText({
+              badge: lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN,
+              questions,
+              lang: lang === 'bn' ? 'bn' : 'en',
+            })
+          }
+        />
+      </div>
 
       {/* Progress — answered / total + score, live as the student answers. */}
       <Card style={{ marginBottom: 20 }}>
@@ -522,12 +522,12 @@ function ChapterPractice({
           <p style={{ fontSize: 16, lineHeight: 1.75, margin: '12px 0 0' }}>
             <strong>
               {lang === 'bn'
-                ? `আপনার স্কোর: ${toBnDigits(correctCount)}/${toBnDigits(questions.length)}`
-                : `Your score: ${correctCount}/${questions.length}`}
+                ? `আপনার স্কোর: ${toBnDigits(guestScore.score)}/${toBnDigits(guestScore.total)} (সঠিক ${toBnDigits(guestScore.correct)}টি · ভুল ${toBnDigits(guestScore.wrong)}টি · নেগেটিভ মার্কিংয়ে কাটা ${toBnDigits(guestScore.deduction)})`
+                : `Your score: ${guestScore.score}/${guestScore.total} (correct ${guestScore.correct} · wrong ${guestScore.wrong} · negative-marking deduction ${guestScore.deduction})`}
             </strong>{' '}
             {lang === 'bn'
-              ? '— ভুল উত্তরগুলোর ব্যাখ্যা উপরে দেখে নিন।'
-              : '— review the explanations above for the ones you missed.'}
+              ? '— বোর্ড MCQ ধরনে নেগেটিভ মার্কিং নেই। ভুল উত্তরগুলোর ব্যাখ্যা উপরে দেখে নিন। এই ফলাফল অ্যাকাউন্টে সংরক্ষিত হয়নি।'
+              : '— board MCQ has no negative marking. Review the explanations above for the ones you missed. This result is not saved to an account.'}
           </p>
         ) : null}
         {answeredCount > 0 ? (

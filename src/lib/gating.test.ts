@@ -25,9 +25,10 @@ describe('loginWallCopy', () => {
     expect(c.bodyBn).toContain('লগইন');
   });
 
-  it('exam wall says there is no guest exam', () => {
+  it('exam wall offers guest free tests, login only saves progress (22 Dec 2026)', () => {
     const c = loginWallCopy('exam');
-    expect(c.bodyBn).toContain('অতিথি হিসেবে পরীক্ষা দেওয়ার ব্যবস্থা নেই');
+    expect(c.bodyBn).toContain('লগইন ছাড়াই ফ্রি মডেল টেস্ট');
+    expect(c.bodyBn).not.toContain('অতিথি হিসেবে পরীক্ষা দেওয়ার ব্যবস্থা নেই');
   });
 
   it('chapter/lesson walls mention the free preview chapter', () => {

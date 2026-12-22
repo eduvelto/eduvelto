@@ -24,10 +24,15 @@
 // persists in localStorage via mockAttemptStore.ts so the hub can
 // show recent attempts on this device after a reload.
 //
-// LOGIN: exam-taking requires login (standing rule). Signed-out
-// visitors see the login wall; the hub list itself is only
-// fetched after sign-in (the bundle read is signed-in-only in
-// the rules, so a guest never even asks for it).
+// LOGIN: free model tests need NO login (owner order 22 Dec
+// 2026) — a signed-out visitor gets GuestFreeExamCard (timed BCS
+// model test with −0.50 negative marking, chapter quiz, free
+// quiz, practice — instant result + explanations). This page's
+// own bundles stay signed-in-only because jobQuestionBundles /
+// jobQuestionKeys are signed-in-only in firestore.rules
+// (owner-only to change); the hub list is only fetched after
+// sign-in, so a guest never even asks for it. Login = saved
+// progress, not permission to test.
 //
 // LANGUAGE: bilingual Bangla + English (useLanguage).
 
@@ -35,7 +40,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
-import LoginWall from '../components/LoginWall';
+import GuestFreeExamCard from '../components/GuestFreeExamCard';
 import { AlertBox, Button, Card, Chip, LinkButton, ProgressBar, SkeletonCards } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -107,6 +112,9 @@ export default function MockExamPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [result, setResult] = useState<JobAttemptResult | null>(null);
+  // Per-question explanations from the key, loaded only after
+  // submit, held in memory for the result view, never cached.
+  const [explanations, setExplanations] = useState<Record<number, string>>({});
   const [recentAttempts, setRecentAttempts] = useState<StoredMockAttempt[]>(() => loadMockAttempts());
 
   const questionStartRef = useRef<number>(0);
@@ -231,6 +239,7 @@ export default function MockExamPage() {
     timeMapRef.current = {};
     setCurrent(0);
     setResult(null);
+    setExplanations({});
     setSubmitError('');
     setStartedAtMillis(started);
     setDeadlineMillis(started + minutes * 60 * 1000);
@@ -269,6 +278,11 @@ export default function MockExamPage() {
         submittedAtMillis: submitMillis,
       });
       setResult(scored);
+      setExplanations(
+        Object.fromEntries(
+          key.answers.filter((a) => a.explanation).map((a) => [a.n, a.explanation]),
+        ),
+      );
       // Device-local persistence only (no Firestore, no key stored).
       if (meta) {
         setRecentAttempts(saveMockAttempt({
@@ -345,7 +359,10 @@ export default function MockExamPage() {
       ) : null}
 
       {!user && phase !== 'loading' && phase !== 'error' ? (
-        <LoginWall kind="exam" contextTitle={t({ bn: 'মক পরীক্ষা', en: 'Mock Exam' })} />
+        <GuestFreeExamCard
+          noteBn="এই পাতার সংরক্ষিত মক বান্ডলগুলো অ্যাকাউন্টে থাকে — সেগুলো দিতে লগইন করুন। লগইন ছাড়া উপরের ফ্রি মডেল টেস্ট ও কুইজ এখনই দিতে পারবেন।"
+          noteEn="This page's saved mock bundles live in your account — sign in to take those. The free model tests and quizzes above can be taken right now without signing in."
+        />
       ) : null}
 
       {/* ------------------------- HUB ------------------------- */}
@@ -732,6 +749,11 @@ export default function MockExamPage() {
                     </span>
                     {a.correctText ? ` · ${t({ bn: `সঠিক উত্তর: ${a.correctText}`, en: `Correct answer: ${a.correctText}` })}` : null}
                   </div>
+                  {explanations[a.n] ? (
+                    <div style={{ fontSize: 14, marginTop: 4, color: 'var(--muted)', lineHeight: 1.7 }}>
+                      {t({ bn: 'ব্যাখ্যা:', en: 'Explanation:' })} {explanations[a.n]}
+                    </div>
+                  ) : null}
                 </div>
               );
             })}

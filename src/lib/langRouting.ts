@@ -305,7 +305,9 @@ export function resolveRootLang(opts: {
 //  these redirects to /{lang}/<same rest>. /books and /library are
 //  special-cased below (book pages canonicalise to /books/:id). */
 export const LEGACY_PUBLIC_SEGMENTS: readonly string[] = [
-  'class',
+  // 'class' removed 22 Dec 2026 (owner order): class pages are gone;
+  // legacyRedirectTarget maps /class[...] + /learn/practice[...] to
+  // /{lang}/admissions instead of /{lang}/class[...].
   'skills',
   'admissions',
   'jobs',
@@ -425,6 +427,13 @@ export function legacyRedirectTarget(
   if (parseLangSegment(clean)) return null; // already lang-prefixed
   const alias = LEGACY_ALIASES[clean];
   if (alias) return withLangPrefix(alias, lang);
+  // Class pages removed (owner order 22 Dec 2026): bare class and
+  // class-wise practice URLs land on the admissions hub, mirroring
+  // the Pages Function 301 (classRedirectTarget).
+  if (clean === '/class' || clean.startsWith('/class/') ||
+      clean === '/learn/practice' || clean.startsWith('/learn/practice/')) {
+    return withLangPrefix('/admissions', lang);
+  }
   const seg = clean.split('/').filter(Boolean)[0] ?? '';
   if (NON_REDIRECT_SEGMENTS.includes(seg)) return null;
   if (!LEGACY_PUBLIC_SEGMENTS.includes(seg)) return null;

@@ -56,7 +56,11 @@ describe('firebase.json hosting', () => {
     expect(redirects).toContainEqual({ source: '/jobs/:rest*', destination: '/en/jobs/:rest*', type: 301 });
     expect(redirects).toContainEqual({ source: '/learn/:rest*', destination: '/en/learn/:rest*', type: 301 });
     expect(redirects).toContainEqual({ source: '/guides/:rest*', destination: '/en/guides/:rest*', type: 301 });
-    expect(redirects).toContainEqual({ source: '/class/:rest*', destination: '/en/class/:rest*', type: 301 });
+    // Class pages removed (owner order 22 Dec 2026): class URLs 301
+    // to admissions on the Firebase hosting fallback too.
+    expect(redirects).toContainEqual({ source: '/class/:rest*', destination: '/en/admissions', type: 301 });
+    expect(redirects).toContainEqual({ source: '/bn/class/:rest*', destination: '/bn/admissions', type: 301 });
+    expect(redirects).toContainEqual({ source: '/bn/learn/practice/:rest*', destination: '/bn/admissions', type: 301 });
   });
 
   it('301s the bare generator/pricing/OMR URLs to /en/... (23:00 check, 25 Nov 2026)', () => {

@@ -371,18 +371,16 @@ const MENUS: Menu[] = [
         items: [
           { to: '/study', bn: 'পড়াশোনা হাব', en: 'Study Hub' },
           { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
-          { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
-          { to: '/learn/practice', bn: 'অধ্যায়ভিত্তিক অনুশীলন', en: 'Chapter Practice' },
           { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
           { to: '/learn', bn: 'পাঠ ও গাইড', en: 'Lessons & Guides' },
           { to: '/guides', bn: 'স্টাডি গাইড', en: 'Study Guides' },
         ],
       },
       {
-        bn: 'ইংরেজি',
-        en: 'English',
+        bn: 'ল্যাঙ্গুয়েজ একাডেমি (স্পোকেন)',
+        en: 'Language Academy (Spoken)',
         items: [
-          { to: '/english-course', bn: 'ইংলিশ কোর্স', en: 'English Course' },
+          { to: '/english-course', bn: 'ল্যাঙ্গুয়েজ একাডেমি — স্পোকেন ইংলিশ', en: 'Language Academy — Spoken English' },
           { to: '/english-course/speak/lesson/alphabet-sounds-1', bn: 'প্রথম পাঠ — বর্ণমালা', en: 'First Lesson — Alphabet' },
         ],
       },
@@ -392,8 +390,8 @@ const MENUS: Menu[] = [
         // specialized-dictionary items were removed from the menu —
         // unfinished categories are not advertised in primary nav;
         // each returns only when it is a real page.
-        bn: 'ডিকশনারি',
-        en: 'Dictionary',
+        bn: 'ওয়ার্ল্ড ডিকশনারি',
+        en: 'World Dictionary',
         items: [
           { to: '/dictionary', bn: 'ইংরেজি থেকে বাংলা', en: 'English to Bangla' },
           { to: '/dictionary/translator', bn: 'বাংলা থেকে ইংরেজি', en: 'Bangla to English' },
@@ -454,6 +452,15 @@ const MENUS: Menu[] = [
           { to: '/life/pdf-tools', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
           { to: '/tools/age-calculator', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
           { to: '/tools/unit-converter', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
+          // Hybrid silo (22 Dec 2026): global tool categories get a
+          // clear nav place (same /{bn,en}/tools structure).
+          { to: '/tools/pdf-tools', bn: 'PDF টুলস', en: 'PDF Tools' },
+          { to: '/tools/image-tools', bn: 'ইমেজ টুলস', en: 'Image Tools' },
+          { to: '/tools/text-tools', bn: 'টেক্সট টুলস', en: 'Text Tools' },
+          { to: '/tools/developer-tools', bn: 'ডেভেলপার টুলস', en: 'Developer Tools' },
+          { to: '/tools/business-tools', bn: 'বিজনেস টুলস', en: 'Business Tools' },
+          { to: '/life/calculators', bn: 'ক্যালকুলেটর', en: 'Calculators' },
+          { to: '/life/converters', bn: 'কনভার্টার', en: 'Converters' },
         ],
       },
       {

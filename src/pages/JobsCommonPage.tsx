@@ -175,8 +175,8 @@ export default function JobsCommonPage() {
                   </LinkButton>
                 ) : (
                   <p style={{ margin: 0 }}>
-                    <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-                      {t({ bn: 'লগইন করে মক দিন →', en: 'Log in to take the mock →' })}
+                    <Link to="/jobs/syllabus-mock/bcs" style={{ fontWeight: 600 }}>
+                      {t({ bn: 'লগইন ছাড়া ফ্রি মডেল টেস্ট দিন →', en: 'Free model test — no login →' })}
                     </Link>
                   </p>
                 )}
@@ -223,8 +223,8 @@ export default function JobsCommonPage() {
                   </LinkButton>
                 ) : (
                   <p style={{ margin: 0 }}>
-                    <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-                      {t({ bn: 'লগইন করে মক দিন →', en: 'Log in to take the mock →' })}
+                    <Link to="/jobs/syllabus-mock/bcs" style={{ fontWeight: 600 }}>
+                      {t({ bn: 'লগইন ছাড়া ফ্রি মডেল টেস্ট দিন →', en: 'Free model test — no login →' })}
                     </Link>
                   </p>
                 )}

@@ -55,9 +55,9 @@ import { PUBLIC_GUIDE_BODIES } from '../publicGuideBodies';
 import { PUBLIC_GUIDE_META } from '../publicGuideMeta';
 
 describe('public guides — meta/body split (25 Nov 2026, entry-chunk budget)', () => {
-  it('meta + bodies cover the same 82 slugs as the joined PUBLIC_GUIDES', () => {
-    expect(PUBLIC_GUIDE_META).toHaveLength(90);
-    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(90);
+  it('meta + bodies cover the same 91 slugs as the joined PUBLIC_GUIDES', () => {
+    expect(PUBLIC_GUIDE_META).toHaveLength(91);
+    expect(Object.keys(PUBLIC_GUIDE_BODIES)).toHaveLength(91);
     const slugs = PUBLIC_GUIDES.map((g) => g.slug);
     expect(PUBLIC_GUIDE_META.map((m) => m.slug).sort()).toEqual([...slugs].sort());
     expect(Object.keys(PUBLIC_GUIDE_BODIES).sort()).toEqual([...slugs].sort());
@@ -244,6 +244,7 @@ const REAL_ROUTES = new Set([
   '/guides/land-measurement-bangladesh-guide',
   '/guides/govt-job-age-calculation-guide',
   '/guides/bcs-exam-pattern-strategy-guide',
+  '/guides/bcs-written-marks-distribution-guide',
   '/guides/safe-pdf-usage-guide',
   '/guides/loan-emi-calculation-guide',
   '/guides/bmi-healthy-weight-guide',
@@ -339,11 +340,11 @@ const REAL_ROUTES = new Set([
 ]);
 
 describe('public guides', () => {
-  it('has exactly the 82 guides, with unique slugs, paths and titles', () => {
-    expect(PUBLIC_GUIDES).toHaveLength(90);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(90);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(90);
-    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(90);
+  it('has exactly the 91 guides, with unique slugs, paths and titles', () => {
+    expect(PUBLIC_GUIDES).toHaveLength(91);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.slug)).size).toBe(91);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.path)).size).toBe(91);
+    expect(new Set(PUBLIC_GUIDES.map((g) => g.titleBn)).size).toBe(91);
     for (const g of PUBLIC_GUIDES) {
       // Old guides live at /learn/<slug>; Phase 2 Study Guides at /guides/<slug>.
       expect(g.path).toBe(
@@ -365,7 +366,7 @@ describe('public guides', () => {
   });
 
   it('Phase 2 Study Guides are 700+ words in Bangla AND English', () => {
-    expect(PHASE2_GUIDES).toHaveLength(49);
+    expect(PHASE2_GUIDES).toHaveLength(50);
     for (const g of PHASE2_GUIDES) {
       expect(publicGuideWordCount(g), `${g.slug} Bn words`).toBeGreaterThanOrEqual(700);
       expect(publicGuideWordCountEn(g), `${g.slug} En words`).toBeGreaterThanOrEqual(700);
@@ -588,11 +589,11 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     'bcs-science-ict-preparation',
   ];
 
-  it('has the planned distribution: BCS 5, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 14, Tools 10, Finance 3, Health 2, Government 1', () => {
+  it('has the planned distribution: BCS 6, Primary 3, Bank 2, NTRCA 2, Admission 4, NCTB 3, PDF 14, Tools 10, Finance 3, Health 2, Government 1', () => {
     const counts = new Map<string, number>();
     for (const g of PHASE2_GUIDES) counts.set(g.category!, (counts.get(g.category!) ?? 0) + 1);
     expect(Object.fromEntries(counts)).toEqual({
-      bcs: 5,
+      bcs: 6,
       primary: 3,
       bank: 2,
       ntrca: 2,
@@ -766,7 +767,7 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     const bcs = publicGuideBySlug('bcs-exam-pattern-strategy-guide')!;
     expect(bcs.bodyBn.join(' ')).toContain('বাংলা ভাষা ও সাহিত্য ৩০, ইংরেজি ভাষা ও সাহিত্য ৩০, বাংলাদেশ বিষয়াবলি ২৫, আন্তর্জাতিক বিষয়াবলি ২৫, ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা ১০, সাধারণ বিজ্ঞান ১৫, কম্পিউটার ও তথ্যপ্রযুক্তি ১৫, গাণিতিক যুক্তি ২০, মানসিক দক্ষতা ১৫, নৈতিকতা, মূল্যবোধ ও সুশাসন ১৫');
     expect(bcs.bodyBn.join(' ')).toContain('ভুল উত্তরের জন্য ০.৫০ নম্বর কাটা যায়');
-    expect(bcs.bodyBn.join(' ')).toContain('সাধারণ ক্যাডারের জন্য লিখিত পরীক্ষা মোট ৯০০ নম্বরের');
+    expect(bcs.bodyBn.join(' ')).toContain('দুই ক্ষেত্রেই লিখিত পরীক্ষা মোট ৯০০ নম্বরের'); // corrected 22 Dec 2026 (Lane E): technical is also 900, both cadres 1,200
     expect(bcs.bodyBn.join(' ')).toContain('মৌখিক পরীক্ষার নম্বর সম্পর্কে এই গাইডে কোনো সংখ্যা লেখা হয়নি');
     expect(bcs.bodyEn!.join(' ')).toContain('Bangla Language & Literature 30, English Language & Literature 30, Bangladesh Affairs 25, International Affairs 25, Geography, Environment and Disaster Management 10, General Science 15, Computer and ICT 15, Mathematical Reasoning 20, Mental Ability 15, Ethics, Values and Good Governance 15');
     expect(bcs.bodyEn!.join(' ')).toContain('No number for the Viva marks is written in this guide');
@@ -929,6 +930,28 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
     const cl = publicGuideBySlug('cover-letter-writing-guide')!;
     expect(cl.bodyBn.join(' ')).toContain('Dear Mr. Rahman');
     expect(cl.bodyEn!.join(' ')).toContain('Dear Mr. Rahman');
+  });
+
+  it('Lane E (22 Dec 2026): BCS written marks distribution states the official 50th schedule split', () => {
+    // Source: BPSC 50th BCS written schedule notices — compulsory
+    // subjects 18 Feb 2026, post-related subjects 2 Mar 2026
+    // (bpsc.gov.bd), read directly 22 Dec 2026. General 900,
+    // technical/professional 900, both cadres 1,200 of papers.
+    const g = publicGuideBySlug('bcs-written-marks-distribution-guide')!;
+    const bn = g.bodyBn.join(' ');
+    const en = g.bodyEn!.join(' ');
+    expect(bn).toContain('বাংলা (বিষয় কোড ০০২) ২০০ নম্বর, সময় ৪ ঘণ্টা');
+    expect(bn).toContain('বাংলা (বিষয় কোড ০০১) ১০০ নম্বর, সময় ৩ ঘণ্টা');
+    expect(bn).toContain('২০০+২০০+২০০+১০০+৫০+৫০+১০০ = ৯০০ নম্বর');
+    expect(bn).toContain('১০০+২০০+২০০+১০০+৫০+৫০+২০০ = ৯০০ নম্বর');
+    expect(bn).toContain('মোট ১,২০০ নম্বরের পত্রে বসেন');
+    expect(en).toContain('200+200+200+100+50+50+100 = 900 marks');
+    expect(en).toContain('papers totalling 1,200 marks');
+    // The pattern guide no longer carries the old wrong 1,100 total.
+    const pattern = publicGuideBySlug('bcs-exam-pattern-strategy-guide')!;
+    expect(pattern.bodyBn.join(' ')).not.toContain('টেকনিক্যাল বা প্রফেশনাল ক্যাডারের জন্য ১,১০০');
+    expect(pattern.bodyEn!.join(' ')).not.toContain('it is 1,100 marks');
+    expect(pattern.descriptionEn).not.toContain('900/1,100');
   });
 
   it('every guide route is known to the Pages Function matcher (parity, 7 Dec 2026, item G)', () => {

@@ -12,7 +12,6 @@ import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { CLASS_LEVELS } from '../lib/classLevels';
 import { PUBLIC_GUIDE_META } from '../lib/publicGuideMeta';
 
 const HUB_LINKS = [
@@ -45,11 +44,18 @@ const HUB_LINKS = [
     descEn: 'Learn and practise English step by step.',
   },
   {
-    to: '/learn/practice',
-    bn: 'অধ্যায়ভিত্তিক অনুশীলন',
-    en: 'Chapter Practice',
-    descBn: 'অধ্যায় অনুযায়ী অনুশীলন — লগইন করে উত্তর দিন, সঠিক উত্তর ও ব্যাখ্যা দেখুন।',
-    descEn: 'Practise chapter by chapter — sign in to answer and see the correct answer and explanation.',
+    to: '/admissions',
+    bn: 'ভর্তি প্রস্তুতি',
+    en: 'Admission Preparation',
+    descBn: 'বিশ্ববিদ্যালয়, মেডিকেল, ইঞ্জিনিয়ারিং ও কৃষি ভর্তি পরীক্ষার প্রস্তুতি এক জায়গায়।',
+    descEn: 'University, medical, engineering and agriculture admission preparation in one place.',
+  },
+  {
+    to: '/jobs',
+    bn: 'চাকরি প্রস্তুতি',
+    en: 'Job Preparation',
+    descBn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও অন্যান্য চাকরির পরীক্ষার প্রস্তুতি।',
+    descEn: 'BCS, bank, primary teacher and other job exam preparation.',
   },
   {
     to: '/exam',
@@ -85,8 +91,8 @@ export default function StudyHubPage() {
     <PageShell titleBn="পড়াশোনা" titleEn="Study" wide maxWidth={1240}>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', fontSize: 15, lineHeight: 1.7 }}>
         {t({
-          bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান। শ্রেণিভিত্তিক পড়াশোনা, বই, গাইড আর ইংরেজি কোর্স — Eduvelto-র পড়ার সব জায়গা এখান থেকে শুরু করুন, সম্পূর্ণ বিনামূল্যে।',
-          en: 'Learn Without Limits, Grow Beyond Horizons. Start here for class-wise study, books, guides and the English course — every Eduvelto study surface in one place, completely free.',
+          bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান। ভর্তি ও চাকরির প্রস্তুতি, বই, গাইড আর ইংরেজি কোর্স — Eduvelto-র পড়ার সব জায়গা এখান থেকে শুরু করুন, সম্পূর্ণ বিনামূল্যে।',
+          en: 'Learn Without Limits, Grow Beyond Horizons. Start here for admission and job preparation, books, guides and the English course — every Eduvelto study surface in one place, completely free.',
         })}
       </p>
 
@@ -96,27 +102,6 @@ export default function StudyHubPage() {
       <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{t({ bn: 'স্কুল বা কলেজের পড়ার জন্য প্রথমে নিজের শ্রেণি বেছে বইয়ের অধ্যায় ধরে এগোন, তারপর একই অধ্যায়ের অনুশীলনে নিজেকে যাচাই করুন। পরীক্ষার প্রস্তুতিতে স্টাডি গাইড দিয়ে বিষয়টি গুছিয়ে নিন, এরপর মডেল পরীক্ষায় সময় ধরে উত্তর দেওয়ার অভ্যাস করুন। ইংরেজিতে দুর্বল হলে ইংরেজি কোর্সের পাঠ ধাপে ধাপে শেষ করুন এবং অজানা শব্দ অভিধানে দেখে খাতায় লিখে রাখুন — প্রতিদিনের এই ছোট অভ্যাসই সবচেয়ে বেশি কাজ করে।', en: 'For school or college study, choose your class first and work through the book chapter by chapter, then test yourself with practice from the same chapter. For exam preparation, organise the topic with a study guide, then build timed answering habits with model tests. If English is your weak point, finish the English course lessons step by step and write unknown words from the dictionary in a notebook — that small daily habit does the most work.' })}</p>
       <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{t({ bn: 'শিক্ষকদের জন্য প্রশ্নপত্র তৈরি দিয়ে অধ্যায় অনুযায়ী পরীক্ষার পেপার বানানো যায়, আর শিক্ষার্থীদের জন্য অধ্যায়ভিত্তিক অনুশীলনে উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখা যায়। কোন জায়গা থেকে শুরু করবেন বুঝতে না পারলে নিজের সবচেয়ে কাছের পরীক্ষাটিকে লক্ষ্য ধরুন এবং সেই পরীক্ষার বিষয়গুলো দিয়েই শুরু করুন।', en: 'Teachers can build chapter-wise exam papers with the Question Maker, and students answering chapter practice see the correct answer and explanation right away. If you are unsure where to begin, take your nearest exam as the target and start with its subjects.' })}</p>
 
-      {CLASS_LEVELS.length > 0 ? (
-        <>
-          <h2 style={{ fontSize: 19, margin: '0 0 12px', color: 'var(--heading)' }}>
-            {t({ bn: 'শ্রেণি অনুযায়ী পড়ুন', en: 'Study by class' })}
-          </h2>
-          <div style={{ display: 'grid', gap: 12, marginBottom: 24 }}>
-            {CLASS_LEVELS.map((level) => (
-              <Card key={level.slug}>
-                <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
-                  <Link to={`/class/${level.slug}`} style={{ fontWeight: 700 }}>
-                    {lang === 'bn' ? level.bn : level.en}
-                  </Link>
-                </div>
-                <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-                  {lang === 'bn' ? level.tagBn : level.tagEn}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </>
-      ) : null}
 
       <h2 style={{ fontSize: 19, margin: '0 0 12px', color: 'var(--heading)' }}>
         {t({ bn: 'পড়ার জায়গা', en: 'Study places' })}

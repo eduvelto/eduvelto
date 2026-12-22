@@ -47,7 +47,11 @@ import { setupPushNotifications } from './lib/pushNotifications';
 // hubs and tools. Eager HomePage means the prerender carries the
 // real homepage content; every other route stays lazy.
 import HomePage from './pages/HomePage';
-const ClassIndexPage = lazy(() => import('./pages/ClassIndexPage'));
+// Class pages removed (owner order 22 Dec 2026) — ClassIndexPage /
+// ClassDashboardPage / ClassSubjectPage / AcademicPracticePage stay
+// in the repo as backup (git history too) but are no longer routed;
+// /class[...] and /learn/practice[...] 301 to admissions in the
+// Pages Function, with the Navigate fallbacks below for dev/preview.
 // Eduvelto app (10 Dec 2026, owner-sent mockups): the Android app's
 // own screens — NOT the website's pages/layout. Dedicated /app entry.
 const AppShell = lazy(() => import('./pages/app/AppShell'));
@@ -61,8 +65,6 @@ const AppFilesPage = lazy(() => import('./pages/app/AppFilesPage'));
 const AppStudioPage = lazy(() => import('./pages/app/AppStudioPage'));
 const AppStudyPage = lazy(() => import('./pages/app/AppStudyPage'));
 const AppAiArtPage = lazy(() => import('./pages/app/AppAiArtPage'));
-const ClassDashboardPage = lazy(() => import('./pages/ClassDashboardPage'));
-const ClassSubjectPage = lazy(() => import('./pages/ClassSubjectPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
 const JobHubPage = lazy(() => import('./pages/JobHubPage'));
 const JobSubjectPage = lazy(() => import('./pages/JobSubjectPage'));
@@ -99,7 +101,6 @@ const AdminJobExamsPage = lazy(() => import('./pages/AdminJobExamsPage'));
 /* AdSense Part 1 (public content, F1 fix): static BCS English practice
    + sample lessons, visible WITHOUT login. No Firestore reads. */
 const PublicBcsEnglishPage = lazy(() => import('./pages/PublicBcsEnglishPage'));
-const AcademicPracticePage = lazy(() => import('./pages/AcademicPracticePage'));
 /* Question Paper Generator (Milestone 2.5, MVP 25 Nov 2026): routing-
    agnostic page. Mounted at /question-paper-generator for now; the
    parallel SSG branch restructures public routes to /:lang — on merge,
@@ -779,13 +780,15 @@ export default function App() {
             page is deliberately NOT in seo.ts STATIC_ROUTES and is
             disallowed in robots.txt — search result pages are noindex. */}
         <Route path="search" element={<SearchPage />} />
-        {/* Four main sections (homepage redesign, 21 Nov 2026): /class is
-            the real class index; /skills redirects to the tools hub
-            (28 Nov 2026 completeness audit — the /skills section does
-            not exist yet and showed a "coming soon" page; the nav no
-            longer lists it). /admissions is now the hub index (NU-5)
-            — see the NU routes below. */}
-        <Route path="class" element={<ClassIndexPage />} />
+        {/* /skills redirects to the tools hub (28 Nov 2026 completeness
+            audit — the /skills section does not exist yet and showed a
+            "coming soon" page; the nav no longer lists it).
+            /admissions is now the hub index (NU-5) — see below.
+            Class pages removed 22 Dec 2026 (owner order): /class and
+            /class/* land on admissions (real 301 in the Pages
+            Function; this Navigate is the dev/preview fallback). */}
+        <Route path="class" element={<Navigate to="../admissions" replace />} />
+        <Route path="class/*" element={<Navigate to="../admissions" replace />} />
         <Route path="skills" element={<Navigate to="../tools" replace />} />
         {/* NU admission (NU-5, design §5): index → NU hub (8 tabs) →
             group pages → candidate dashboard. The dashboard and the
@@ -829,13 +832,6 @@ export default function App() {
         <Route path="admissions/national-university/:group/subjects/:subject" element={<NuSubjectPage />} />
         <Route path="admissions/national-university/:group/subjects/:subject/:topic" element={<NuTopicPage />} />
         <Route path="admissions/national-university/:tab" element={<NuHubPage />} />
-        {/* Class-wise navigation (stage 3): Select Class → Class Dashboard → Tab → Subject → Book → Chapter. */}
-        {/* Classes 1–5 were removed from the platform 27 Nov 2026
-            (owner order) — old links redirect to the class index. */}
-        <Route path="class/class-1-5/*" element={<Navigate to="../class" replace />} />
-        <Route path="class/:slug/subjects/:dept" element={<ClassSubjectPage />} />
-        <Route path="class/:slug/:tab" element={<ClassDashboardPage />} />
-        <Route path="class/:slug" element={<ClassDashboardPage />} />
         {/* Job Preparation (B-1.3): /jobs → hub index, /jobs/common, /jobs/dashboard, /jobs/:exam[/:tab]. /jobs/common and /jobs/dashboard must come before /jobs/:exam. Step 6 subject/topic pages are 4- and 5-segment routes (/jobs/:exam/subjects/:subject[/:topic]) — they cannot match the 3-segment /jobs/:exam/:tab route. */}
         <Route path="jobs" element={<JobsPage />} />
         {/* Job & Admission Prep (owner order 28 Nov 2026, 10:23):
@@ -943,17 +939,13 @@ export default function App() {
         {/* Study hub pilot (Phase 3.5, 18 Dec 2026): one entry point
             reusing class/library/guides/English surfaces. */}
         <Route path="study" element={<StudyHubPage />} />
-        {/* Academic chapter practice (Education Hub, 26 Nov 2026):
-            same verified bank as the Question Maker — hub, then one
-            subject's units, then one unit's interactive practice.
-            Params are validated inside AcademicPracticePage; an
-            unknown class/subject/chapter shows the honest empty state. */}
-        <Route path="learn/practice" element={<AcademicPracticePage />} />
-        <Route path="learn/practice/:classId/:subjectId" element={<AcademicPracticePage />} />
-        <Route
-          path="learn/practice/:classId/:subjectId/:chapterId"
-          element={<AcademicPracticePage />}
-        />
+        {/* Class-wise chapter practice removed 22 Dec 2026 (owner
+            order, with the class pages): /learn/practice[...] lands
+            on admissions (real 301 in the Pages Function; Navigate
+            fallback here). The question bank itself is untouched —
+            Question Maker / job / admission practice keep using it. */}
+        <Route path="learn/practice" element={<Navigate to="../admissions" replace />} />
+        <Route path="learn/practice/*" element={<Navigate to="../admissions" replace />} />
         <Route path="learn/bcs-english-tense" element={<PublicLessonPage lesson="tense" />} />
         <Route path="learn/bcs-english-preposition" element={<PublicLessonPage lesson="preposition" />} />
         {/* Brand-SEO wave 1 (24 Nov 2026) + wave 2 (24 Nov 2026) +
@@ -1661,6 +1653,10 @@ export default function App() {
         <Route path="guides/land-measurement-bangladesh-guide" element={<PublicGuidePage guide="land-measurement-bangladesh-guide" />} />
         <Route path="guides/govt-job-age-calculation-guide" element={<PublicGuidePage guide="govt-job-age-calculation-guide" />} />
         <Route path="guides/bcs-exam-pattern-strategy-guide" element={<PublicGuidePage guide="bcs-exam-pattern-strategy-guide" />} />
+        {/* Lane E (22 Dec 2026): BCS written marks distribution —
+            subject-wise split from BPSC's 50th BCS written schedule
+            notices; same explicit-route pattern as the guides above. */}
+        <Route path="guides/bcs-written-marks-distribution-guide" element={<PublicGuidePage guide="bcs-written-marks-distribution-guide" />} />
         <Route path="guides/safe-pdf-usage-guide" element={<PublicGuidePage guide="safe-pdf-usage-guide" />} />
         <Route path="guides/loan-emi-calculation-guide" element={<PublicGuidePage guide="loan-emi-calculation-guide" />} />
         <Route path="guides/bmi-healthy-weight-guide" element={<PublicGuidePage guide="bmi-healthy-weight-guide" />} />

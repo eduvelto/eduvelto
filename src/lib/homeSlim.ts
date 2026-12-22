@@ -36,12 +36,12 @@ export interface HomeGuideItem {
 
 /** Latest 6 guides by updatedAt (homepage Latest Updates merge). */
 export const HOME_GUIDES: HomeGuideItem[] = [
+  { slug: 'gst-admission-preparation', path: '/guides/gst-admission-preparation', titleBn: 'GST গুচ্ছ ভর্তি প্রস্তুতি গাইড', titleEn: 'GST Cluster Admission Preparation Guide', category: 'admission', updatedAt: '2026-12-22' },
+  { slug: 'du-admission-preparation', path: '/guides/du-admission-preparation', titleBn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি', titleEn: 'Dhaka University Admission Preparation', category: 'admission', updatedAt: '2026-12-22' },
+  { slug: 'bcs-written-marks-distribution-guide', path: '/guides/bcs-written-marks-distribution-guide', titleBn: 'বিসিএস লিখিত পরীক্ষার নম্বর বণ্টন — সাধারণ ও কারিগরি ক্যাডার', titleEn: 'BCS Written Exam Marks Distribution — General & Technical Cadres', category: 'bcs', updatedAt: '2026-12-22' },
   { slug: 'vwb-application-guide', path: '/guides/vwb-application-guide', titleBn: 'ভিডব্লিউবি কার্ডের আবেদন: ৩০ কেজি চাল পাওয়ার নিয়ম', titleEn: 'How to Apply for the VWB Card: 30 kg of Rice a Month', category: 'government', updatedAt: '2026-12-15' },
   { slug: 'pdf-merge-guide', path: '/guides/pdf-merge-guide', titleBn: 'PDF ফাইল একত্র করার নিয়ম', titleEn: 'How to Merge PDF Files', category: 'pdf', updatedAt: '2026-12-06' },
   { slug: 'pdf-split-guide', path: '/guides/pdf-split-guide', titleBn: 'PDF ভাগ করার নিয়ম', titleEn: 'How to Split a PDF File', category: 'pdf', updatedAt: '2026-12-06' },
-  { slug: 'pdf-to-word-guide', path: '/guides/pdf-to-word-guide', titleBn: 'PDF থেকে Word করার নিয়ম', titleEn: 'How to Convert PDF to Word', category: 'pdf', updatedAt: '2026-12-06' },
-  { slug: 'image-to-pdf-guide', path: '/guides/image-to-pdf-guide', titleBn: 'ছবি থেকে PDF বানানোর নিয়ম', titleEn: 'How to Turn Images into a PDF', category: 'pdf', updatedAt: '2026-12-06' },
-  { slug: 'pdf-to-jpg-guide', path: '/guides/pdf-to-jpg-guide', titleBn: 'PDF-এর পাতা JPG করার নিয়ম', titleEn: 'How to Convert PDF Pages to JPG', category: 'pdf', updatedAt: '2026-12-06' },
 ];
 
 export interface HomeJobCard {

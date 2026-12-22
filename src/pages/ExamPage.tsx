@@ -23,7 +23,7 @@ import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Card, Chip, LinkButton, SkeletonCards } from '../components/ui';
-import LoginWall from '../components/LoginWall';
+import GuestFreeExamCard from '../components/GuestFreeExamCard';
 import StudyEcosystemLinks from '../components/StudyEcosystemLinks';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -211,12 +211,18 @@ export default function ExamPage() {
     setPageIndex((i) => Math.max(0, i - 1));
   }
 
-  // Signed out (auth settled): the wall — the list was never fetched,
-  // so no questions reached the browser.
+  // Signed out (auth settled): guest free model tests / quizzes
+  // (owner order 22 Dec 2026). The saved-exam list itself is never
+  // fetched for a guest — quizzes are signed-in-only in
+  // firestore.rules (owner-only to change), so the guest gets real
+  // free tests with instant results instead of a dead-end wall.
   if (!authLoading && !user) {
     return (
       <PageShell titleBn="পরীক্ষা" titleEn="Exam" wide>
-        <LoginWall kind="exam" />
+        <GuestFreeExamCard
+          noteBn="বইভিত্তিক সংরক্ষিত পরীক্ষার তালিকা ও আপনার ফলাফল অ্যাকাউন্টে থাকে — সেগুলো দেখতে লগইন করুন। লগইন ছাড়া উপরের ফ্রি মডেল টেস্ট ও কুইজ এখনই দিতে পারবেন।"
+          noteEn="The book-wise saved exam list and your results live in your account — sign in to see those. The free model tests and quizzes above can be taken right now without signing in."
+        />
         <StudyEcosystemLinks exclude={['/exam']} />
       </PageShell>
     );
@@ -264,7 +270,7 @@ export default function ExamPage() {
                     </LinkButton>
                   ) : (
                     <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-                      {t({ bn: 'পরীক্ষা দিতে লগইন করুন', en: 'Log in to take the exam' })}
+                      {t({ bn: 'সংরক্ষিত পরীক্ষা দিতে লগইন করুন', en: 'Log in to take the saved exam' })}
                     </Link>
                   )}
                 </div>

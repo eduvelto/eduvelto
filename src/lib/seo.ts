@@ -442,7 +442,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'চাকরি প্রস্তুতি',
     titleEn: 'Job Preparation — BCS, Bank, NTRCA | Eduvelto',
     descriptionEn:
-      'BCS, Bank, Primary Teacher and NTRCA preparation — patterns, syllabuses, subject-wise practice and syllabus-based mock tests with answers and explanations. Free on Eduvelto.',
+      'BCS, Bank, Primary Teacher and NTRCA preparation — patterns, syllabuses, subject practice and syllabus-based mock tests with explanations. Free.',
     crumbEn: 'Job Preparation',
   },
   '/jobs/common': {
@@ -452,7 +452,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'কমন বিষয়',
     titleEn: 'Common Subjects — Job Preparation | Eduvelto',
     descriptionEn:
-      'Common job-exam subjects — Bangla, English, Mathematics and General Knowledge practice with answers and explanations, free for BCS, Bank, Primary and NTRCA candidates.',
+      'Common job-exam subjects — Bangla, English, Maths and General Knowledge practice with answers and explanations for BCS, Bank, Primary and NTRCA candidates.',
     crumbEn: 'Common Subjects',
   },
   '/jobs/circulars': {
@@ -4124,12 +4124,25 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/bcs-exam-pattern-strategy-guide': {
     title: 'বিসিএস পরীক্ষার ধরন ও প্রস্তুতির কৌশল — ৫০তম সিলেবাস | Eduvelto',
     description:
-      '৫০তম BCS সিলেবাসের পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০/১১০০ নম্বর ও প্রস্তুতির কৌশল।',
+      '৫০তম BCS সিলেবাসের পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০ নম্বর ও প্রস্তুতির কৌশল।',
     crumb: 'BCS ধরন',
     titleEn: 'BCS Examination Pattern & Strategy (Bangladesh) — 50th Syllabus | Eduvelto',
     descriptionEn:
-      'Bangladesh Civil Service (BCS) examination pattern — 50th syllabus: Preliminary 200, Written 900/1,100 marks.',
+      'Bangladesh Civil Service (BCS) examination pattern — 50th syllabus: Preliminary 200, Written 900 marks.',
     crumbEn: 'BCS Pattern',
+  },
+  // Lane E (22 Dec 2026): BCS written marks distribution — split
+  // from BPSC's 50th BCS written schedule notices (18 Feb + 2 Mar
+  // 2026). crumb must match crumbBn in publicGuideMeta.ts.
+  '/guides/bcs-written-marks-distribution-guide': {
+    title: 'বিসিএস লিখিত পরীক্ষার নম্বর বণ্টন — সাধারণ ও কারিগরি ক্যাডার | Eduvelto',
+    description:
+      'বিসিএস লিখিত পরীক্ষার বিষয়ভিত্তিক নম্বর বণ্টন — সাধারণ ক্যাডার ৯০০, কারিগরি/পেশাগত ক্যাডার ৯০০, উভয় ক্যাডারে কোন কোন পত্র দিতে হয়, ৫০তম বিসিএসের অফিসিয়াল সময়সূচি অনুযায়ী।',
+    crumb: 'BCS লিখিত নম্বর',
+    titleEn: 'BCS Written Exam Marks Distribution — General & Technical Cadres | Eduvelto',
+    descriptionEn:
+      'BCS written examination marks distribution by subject — general cadre 900, technical/professional cadre 900, and the papers for candidates choosing both, from the official 50th BCS schedule.',
+    crumbEn: 'BCS Written Marks',
   },
   '/guides/safe-pdf-usage-guide': {
     title: 'নিরাপদে PDF ব্যবহারের নিয়ম — পাসওয়ার্ড, ভাগ করা ও চাপা | Eduvelto',
@@ -5082,6 +5095,12 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
   // canonical tools — never present SEO for them if the Function
   // redirect is bypassed (dev/preview).
   if (path === '/jobs/grade-11-20/typing' || path === '/opportunities/cv-builder') return null;
+  // Class pages removed (owner order 22 Dec 2026): /class[...] and
+  // /learn/practice[...] 301 to admissions — never present SEO for
+  // them if the Function redirect is bypassed (dev/preview). The old
+  // STATIC_ROUTES class entries below stay as backup data only.
+  if (path === '/class' || path.startsWith('/class/') ||
+      path === '/learn/practice' || path.startsWith('/learn/practice/')) return null;
 
   let entry: RouteSeoEntry | null = STATIC_ROUTES[path] ?? null;
   let crumbs: string[] = [];
@@ -6534,20 +6553,27 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           url: `${SITE_URL}/${lang}/guides/vwb-application-guide`,
         },
         {
+          // Lane E (22 Dec 2026): BCS written marks distribution.
           '@type': 'ListItem',
           position: 91,
+          name: lang === 'bn' ? 'বিসিএস লিখিত পরীক্ষার নম্বর বণ্টন — সাধারণ ও কারিগরি ক্যাডার' : 'BCS Written Exam Marks Distribution — General & Technical Cadres',
+          url: `${SITE_URL}/${lang}/guides/bcs-written-marks-distribution-guide`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 92,
           name: lang === 'bn' ? 'টেন্স — পাঠ' : 'Tense — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-tense`,
         },
         {
           '@type': 'ListItem',
-          position: 92,
+          position: 93,
           name: lang === 'bn' ? 'প্রিপোজিশন — পাঠ' : 'Preposition — Lesson',
           url: `${SITE_URL}/${lang}/learn/bcs-english-preposition`,
         },
         {
           '@type': 'ListItem',
-          position: 92,
+          position: 94,
           name: lang === 'bn' ? 'বিসিএস ইংরেজি অনুশীলন' : 'BCS English Practice',
           url: `${SITE_URL}/${lang}/jobs/bcs/practice/english`,
         },

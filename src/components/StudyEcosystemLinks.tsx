@@ -1,7 +1,7 @@
 // Eduvelto — Education Ecosystem cross-links (Phase 3.6 batch 1,
 // 18 Dec 2026).
 //
-// One shared strip so every study surface (class, library, learn,
+// One shared strip so every study surface (library, learn,
 // guides, exam, question maker, dictionary) points at the others
 // instead of being a dead end. Static links only — no Firestore, no
 // counts, no new content. Reading/exam pages keep their own login
@@ -12,9 +12,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 
 export const STUDY_ECOSYSTEM_LINKS = [
   { to: '/study', bn: 'পড়াশোনা হাব', en: 'Study hub' },
-  { to: '/class', bn: 'শ্রেণিভিত্তিক পড়াশোনা', en: 'Study by class' },
   { to: '/library', bn: 'ডিজিটাল লাইব্রেরি', en: 'Digital Library' },
-  { to: '/learn/practice', bn: 'অধ্যায়ভিত্তিক অনুশীলন', en: 'Chapter practice' },
   { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
   { to: '/question-maker', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' },
   { to: '/learn', bn: 'পাঠ ও গাইড', en: 'Lessons and guides' },

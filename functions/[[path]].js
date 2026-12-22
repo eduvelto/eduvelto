@@ -41,7 +41,6 @@
 //    admissions/:institution/:unit, library/books/:bookId,
 //    books/:bookId/chapters/:chapterId, lessons/:lessonId,
 //    tools/:slug, convert/:pair, opportunities/:oppId,
-//    learn/practice/:classId/:subjectId[/:chapterId],
 //    smartboard/:boardId, verify/:id, admin/ceo + children).
 //    jobs/practice-drafts/:group and admissions/practice-drafts/:group
 //    are CLOSED sets (JOB/ADMISSION_PRACTICE_GROUP_SLUGS, Question SEO
@@ -49,15 +48,14 @@
 //    the shell. tools/:slug is likewise CLOSED (TOOL_SLUGS, 18 Dec
 //    2026) — an unknown tool slug 404s instead of soft-404ing.
 //    Params stay OPEN (any slug) — the page itself shows its honest
-//    "not built yet" / "not found" state — EXCEPT class/:slug, whose
-//    slugs are a closed enum (CLASS_LEVELS in src/lib/classLevels.ts):
-//    only class-6-8, class-9-10, hsc, technical, madrasa exist.
-//    honours-masters was deleted 30 Nov 2026 (owner order) and
-//    ClassDashboardPage renders "Class not found" for it, so it 404s.
-//    (class-6-8 has no books and no prerender file, but it IS a live
-//    route, so it stays 200.)
+//    "not built yet" / "not found" state.
+//  - Class pages removed (owner order 22 Dec 2026): /class, /class/*
+//    and the class-wise /learn/practice[/...] pages 301 to the
+//    admissions hub in the same language (bare -> visitor language,
+//    removed locale -> English) — see classRedirectTarget() and the
+//    block in handleRequest. They are NOT known routes any more.
 //  - A BARE (unprefixed) path is known when a top-level App.tsx route
-//    matches it: the LegacyRedirect families (/class/*, /admissions/*,
+//    matches it: the LegacyRedirect families (/admissions/*,
 //    /jobs/*, /learn/*, /opportunities/*, /library/*, /books/*,
 //    /lessons/*, /health/*, /life/*, /tools/* — any depth, the client
 //    redirects to /bn/...), the alias routes (/bcs, /bank, /primary,
@@ -104,16 +102,29 @@ export function normalizeCanonicalPath(pathname) {
   if (pathname === '/') return '/';
   return pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
 }
-// Live class levels (src/lib/classLevels.ts CLASS_LEVELS) — the only
-// slugs class/:slug, class/:slug/:tab and class/:slug/subjects/:dept
-// accept. honours-masters + class-1-5 are gone (30 Nov / 27 Nov 2026
-// owner orders); class/class-1-5/* is still a redirect route, handled
-// separately in isKnownLangPrefixed().
-const CLASS_SLUGS = new Set(['class-6-8', 'class-9-10', 'hsc', 'technical', 'madrasa']);
+/** Class-page removal (owner order 22 Dec 2026): every class URL —
+ *  /class, /class/<slug>[/<tab>|/subjects/<dept>], the old
+ *  class-1-5/honours-masters spellings, and the class-wise chapter
+ *  practice /learn/practice[/<classId>/<subjectId>[/<chapterId>]] —
+ *  301s to the admissions hub. bn stays bn, en stays en, a removed
+ *  locale lands on English, and a bare URL uses the visitor's
+ *  language (English by default). Pure + exported for unit tests.
+ *  Returns the target path or null when the path is not a class URL.
+ *  Deliberately NOT matched: /learn/asking-questions-class and
+ *  /guides/negative-sentences-class-3 (guide slugs, still live),
+ *  /tools/*class* tools, and /library + /books (book pages stay). */
+export function classRedirectTarget(cleanPath, defaultLang = 'en') {
+  const m = cleanPath.match(
+    /^(?:\/(bn|en|hi|ar|es|pt|fr|id|de|ja))?\/(?:class(?:\/.*)?|learn\/practice(?:\/.*)?)$/,
+  );
+  if (!m) return null;
+  const lang = m[1] === 'bn' || m[1] === 'en' ? m[1] : m[1] ? 'en' : defaultLang;
+  return `/${lang}/admissions`;
+}
 // Static lang-prefixed routes (App.tsx :lang children, bare paths).
 // Param routes are NOT listed here — see isKnownLangPrefixed().
 const LANG_EXACT = new Set([
-  'search', 'class', 'skills',
+  'search', 'skills',
   'admissions', 'admissions/practice-drafts', 'admissions/nursing/mock',
   'admissions/dashboard', 'admissions/national-university',
   'admissions/national-university/humanities', 'admissions/national-university/science',
@@ -124,7 +135,7 @@ const LANG_EXACT = new Set([
   'jobs/model-test', 'jobs/viva', 'jobs/career', 'jobs/cv', 'jobs/bcs/practice/english',
   'question-paper-generator', 'question-maker', 'pricing', 'omr-evaluator',
   'custom-paper', 'sheet-builder', 'smartboard', 'contribute', 'my-orders', 'whatsapp',
-  'learn', 'study', 'learn/practice', 'learn/bcs-english-tense', 'learn/bcs-english-preposition',
+  'learn', 'study', 'learn/bcs-english-tense', 'learn/bcs-english-preposition',
   'guides',
   'opportunities', 'opportunities/interview-prep',
   'opportunities/career-guidance', 'opportunities/entrepreneurship', 'opportunities/income',
@@ -170,7 +181,8 @@ const GUIDE_SLUGS = new Set([
   'nctb-books-study-method', 'nctb-revision-before-exams',
   'ssc-hsc-gpa-calculation-guide', 'nu-cgpa-calculation-guide',
   'land-measurement-bangladesh-guide', 'govt-job-age-calculation-guide',
-  'bcs-exam-pattern-strategy-guide', 'safe-pdf-usage-guide', 'loan-emi-calculation-guide',
+  'bcs-exam-pattern-strategy-guide', 'bcs-written-marks-distribution-guide',
+  'safe-pdf-usage-guide', 'loan-emi-calculation-guide',
   'bmi-healthy-weight-guide', 'age-calculation-guide', 'qr-code-image-tools-guide',
   'negative-sentences-class-3', 'pdf-compress-guide', 'cv-writing-freshers-guide',
   'cover-letter-writing-guide', 'typing-speed-improve-guide',
@@ -713,7 +725,7 @@ const BARE_EXACT = new Set([
 // First segments whose bare /x/* family always has a top-level
 // LegacyRedirect route (any depth redirects client-side to /bn/...).
 const BARE_WILDCARD_FAMILIES = new Set([
-  'class', 'admissions', 'jobs', 'learn', 'opportunities', 'library',
+  'admissions', 'jobs', 'learn', 'opportunities', 'library',
   'books', 'lessons', 'health', 'life', 'tools',
 ]);
 
@@ -848,13 +860,6 @@ function isKnownLangPrefixed(rest) {
   if (LANG_EXACT.has(rest.join('/'))) return true;
   const [a, b, c, d] = rest;
   switch (a) {
-    case 'class': {
-      if (b === 'class-1-5') return true; // redirect route, any depth
-      if (!CLASS_SLUGS.has(b)) return false;
-      if (rest.length === 2) return true; // class/:slug
-      if (rest.length === 3) return true; // class/:slug/:tab
-      return rest.length === 4 && c === 'subjects'; // class/:slug/subjects/:dept
-    }
     case 'admissions': {
       // Question SEO Phase B (4 Dec 2026): the practice-group pages
       // are a CLOSED slug set — a known group serves its prerendered
@@ -893,7 +898,8 @@ function isKnownLangPrefixed(rest) {
       return false;
     }
     case 'learn': {
-      if (b === 'practice') return rest.length === 4 || rest.length === 5;
+      // learn/practice[...] removed 22 Dec 2026 — 301s to admissions
+      // in handleRequest before the matcher runs; never a known route.
       return rest.length === 2 && LEARN_GUIDE_SLUGS.has(b);
     }
     case 'guides':
@@ -2090,6 +2096,16 @@ async function handleRequest(context) {
   // Every redirect block below keys off cleanPath, so a variant URL
   // still gets a SINGLE 301 straight to its final target.
   const cleanPath = normalizeCanonicalPath(path);
+  // Class pages removed (owner order 22 Dec 2026): /class[...] and
+  // /learn/practice[...] 301 to the admissions hub, single hop from
+  // bare / bn / en / removed-locale / trailing-slash / double-slash
+  // forms (cleanPath). Runs BEFORE the removed-locale block so
+  // /hi/class/hsc lands straight on /en/admissions. Query dropped:
+  // class filter params must not carry into the admissions URL.
+  const classTarget = classRedirectTarget(cleanPath, defaultLang);
+  if (classTarget) {
+    return Response.redirect(new URL(classTarget, url), 301);
+  }
   // Removed site locales (owner order 22 Dec 2026: Bangla + English
   // only): /es/tools -> /en/tools, /hi -> /en, in ONE 301. A tool
   // alias under a removed locale lands straight on the canonical

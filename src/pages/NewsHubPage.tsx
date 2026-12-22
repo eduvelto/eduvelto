@@ -16,6 +16,7 @@ import { Breadcrumb } from '../components/Breadcrumb';
 import { Card, Chip } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { newsPath, newsSorted } from '../lib/news';
+import CurrentAffairsSection from '../components/CurrentAffairsSection';
 
 function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
   return new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
@@ -46,6 +47,9 @@ export default function NewsHubPage() {
           বাংলা সংস্করণ: ইংরেজি মূল লেখা থেকে যন্ত্র-অনুবাদ করে যাচাই করা হয়েছে।
         </p>
       ) : null}
+      {/* Daily Current Affairs (22 Dec 2026, Lane D): dated bullet
+          list from src/lib/currentAffairs.ts, above the full feed. */}
+      <CurrentAffairsSection />
       <div style={{ display: 'grid', gap: 12 }}>
         {items.slice(0, visible).map((n) => (
           <Card key={n.slug}>

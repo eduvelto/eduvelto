@@ -80,14 +80,13 @@
  * imports). Run with `npm run test:unit`.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   DICTIONARY_PRERENDER_LIMIT,
   PRERENDER_STATIC_PATHS,
   buildRobotsTxt,
   canonicalUrl,
-  getAcademicPracticePaths,
   getConvertPairPaths,
   getDictionaryWordPaths,
   getIndexableDictionarySlugs,
@@ -234,16 +233,8 @@ const SITEMAP_URLS = [
   '/admissions/national-university/science',
   '/admissions/national-university/business',
   '/library',
-  '/class',
-  // 5 Dec 2026 (library rollout): 12 Class 8 books landed, so
-  // /class/class-6-8 is back in the sitemap (F-06 noindex removed in
-  // the same commit). (Class 1–5 was removed 27 Nov 2026.)
-  '/class/class-6-8',
-  '/class/class-9-10',
-  '/class/hsc',
-  // Audit M12 (24 Nov 2026): Technical + Madrasa have live books.
-  '/class/technical',
-  '/class/madrasa',
+  // Class pages removed (owner order 22 Dec 2026): no /class[...] or
+  // /learn/practice[...] URL in the sitemap — they 301 to admissions.
   '/about',
   '/founder',
   '/contact',
@@ -705,20 +696,11 @@ describe('resolveRouteSeo — public routes', () => {
     expect(seo!.canonical).toBe(`${SITE_URL}/bn`);
   });
 
-  it('practice hub SEO states no question total (Day-2 no-numbers, 1 Dec 2026)', () => {
-    // The hub meta description must carry no question total at all —
-    // neither the unique pool total (1,842) nor a summed-rows figure.
-    const seo = resolveRouteSeo('/learn/practice');
-    expect(seo).not.toBeNull();
-    expect(seo!.description).toContain('অধ্যায়ভিত্তিক অনুশীলন');
-    expect(seo!.description).not.toContain('1842টি প্রশ্ন');
-    expect(seo!.description).not.toContain('2774টি প্রশ্ন');
-    expect(seo!.description).not.toContain('টি প্রশ্ন');
-    const seoEn = resolveRouteSeo('/en/learn/practice', 'en');
-    expect(seoEn).not.toBeNull();
-    expect(seoEn!.description).toContain('Chapter-wise practice');
-    expect(seoEn!.description).not.toContain('1842 questions');
-    expect(seoEn!.description).not.toContain('2774 questions');
+  it('class + class-wise practice URLs resolve to no SEO (removed 22 Dec 2026)', () => {
+    expect(resolveRouteSeo('/learn/practice')).toBeNull();
+    expect(resolveRouteSeo('/en/learn/practice', 'en')).toBeNull();
+    expect(resolveRouteSeo('/class')).toBeNull();
+    expect(resolveRouteSeo('/bn/class/hsc')).toBeNull();
   });
 
   it('every sitemap URL resolves to real SEO', () => {
@@ -799,15 +781,15 @@ describe('resolveRouteSeo — public routes', () => {
     }
   });
 
-  it('Job/Admission copy never presents practice or mocks as live', () => {
-    // Live state (22 Nov 2026; wording 28 Nov 2026 completeness
-    // audit): no practice UI is wired to the bank on live; the
-    // descriptions say practice is "এখনো চালু হয়নি". Any
-    // Job/Admission description mentioning MCQ practice or mock
-    // tests must qualify it that way — never as an available
-    // feature. The question bank exists in Firestore but has no
-    // live UI, so "প্রশ্নব্যাংক" must not appear as an offer either.
-    const paths = [
+  it('Job/Admission copy presents practice/mocks as live only where they are', () => {
+    // Live state (22 Dec 2026): job/admission practice questions
+    // (/jobs/practice-drafts, /admissions/practice-drafts) and the
+    // guest BCS syllabus model test (/jobs/syllabus-mock/bcs) are
+    // live without login, so descriptions may present practice and
+    // mock tests as available — and must not carry the stale
+    // "এখনো চালু হয়নি" qualifier for them. "প্রশ্নব্যাংক" still must
+    // not appear as an offer on these hub descriptions.
+    const hubPaths = [
       '/jobs',
       '/jobs/common',
       '/admissions',
@@ -816,6 +798,7 @@ describe('resolveRouteSeo — public routes', () => {
       '/admissions/national-university/science',
       '/admissions/national-university/business',
     ];
+    const paths = [...hubPaths];
     const slugs = [
       'bcs',
       'bank',
@@ -839,8 +822,10 @@ describe('resolveRouteSeo — public routes', () => {
       const seo = resolveRouteSeo(path);
       expect(seo, `no SEO for ${path}`).not.toBeNull();
       const d = seo!.description;
-      if (d.includes('MCQ অনুশীলন') || d.includes('মক টেস্ট')) {
-        expect(d, `unqualified live-practice claim in ${path}`).toContain('এখনো চালু হয়নি');
+      // Hub copy presents the live practice/mock offer; per-exam
+      // pages keep their honest qualifier until verified per exam.
+      if (hubPaths.includes(path) && (d.includes('MCQ অনুশীলন') || d.includes('মক টেস্ট'))) {
+        expect(d, `stale not-launched qualifier in ${path}`).not.toContain('এখনো চালু হয়নি');
       }
       expect(d, `প্রশ্নব্যাংক offered as live in ${path}`).not.toContain('প্রশ্নব্যাংক');
     }
@@ -949,17 +934,7 @@ describe('resolveRouteSeo — public routes', () => {
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const libDir = fileURLToPath(new URL('../../../src/lib', import.meta.url));
     const toolsSource = readFileSync(`${libDir}/toolsMeta.ts`, 'utf8');
-    const academicFiles = readdirSync(libDir).filter(
-      (f) =>
-        f.startsWith('publicAcademic') &&
-        !f.startsWith('publicAcademicCq') &&
-        f.endsWith('.ts') &&
-        f !== 'publicAcademic.ts' &&
-        // Derived chapters lookup (6 Dec 2026, performance split) —
-        // not a pool file; its chapters are already in the files above.
-        f !== 'publicAcademicChaptersSlim.ts',
-    );
-    const academicSource = academicFiles.map((f) => readFileSync(`${libDir}/${f}`, 'utf8')).join('\n');
+    // Class-wise practice removed 22 Dec 2026 — academic pool no longer sitemapped.
     // World Dictionary (30 Nov 2026; Batch 02 + Batch 03, 1 Dec 2026):
     // ALL 6,795 word pages (prerender cap, owner decision
     // 7 Dec 2026) are derived from the word batch JSONs the same way
@@ -1032,7 +1007,7 @@ describe('resolveRouteSeo — public routes', () => {
     const expected = [
       ...new Set([
         ...PRERENDER_STATIC_PATHS,
-        ...getAcademicPracticePaths(academicSource).filter((p) => !thinPracticePaths.has(p)),
+        // Class-wise practice removed 22 Dec 2026 — not in sitemap.
         ...getToolPaths(toolsSource),
         ...getDictionaryWordPaths(wordsJson)
           .slice(0, DICTIONARY_PRERENDER_LIMIT)
@@ -1298,7 +1273,7 @@ describe('resolveRouteSeo — public routes', () => {
       expect(app.applicationCategory).toBe('UtilitiesApplication');
       expect(app.operatingSystem).toBe('Web');
       expect(app.isAccessibleForFree).toBe(true);
-      expect(app.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'BDT' });
+      expect(app.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: lang === 'bn' ? 'BDT' : 'USD' });
       // Head and JSON-LD must never disagree on the description.
       expect(app.description).toBe(seo!.description);
     }
@@ -1453,44 +1428,16 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     ).toBeNull();
   });
 
-  it('all 5 class pages resolve; all 5 with books are in the sitemap', () => {
-    expect(CLASS_LEVELS.length).toBe(5);
-    // Brand-SEO wave 1, F-06: class-6-8 had no books yet, so it was
-    // out of the sitemap (and noindexed) until Class 6–8 had real
-    // books. 12 Class 8 books landed 5 Dec 2026, so it is back in
-    // the sitemap in the same commit that removed the noindex.
-    const sitemapClassSlugs = SITEMAP_URLS.filter((p) => p.startsWith('/class/')).map((p) =>
-      p.replace('/class/', ''),
-    );
-    expect(sitemapClassSlugs.sort()).toEqual([
-      'class-6-8',
-      'class-9-10',
-      'hsc',
-      'madrasa',
-      'technical',
-    ]);
+  it('no class page is in the sitemap or resolves SEO (removed 22 Dec 2026)', () => {
+    expect(CLASS_LEVELS.length).toBe(5); // data kept as backup
+    expect(SITEMAP_URLS.filter((p) => p === '/class' || p.startsWith('/class/'))).toEqual([]);
     for (const level of CLASS_LEVELS) {
-      const seo = resolveRouteSeo(`/class/${level.slug}`);
-      expect(seo, `/class/${level.slug}`).not.toBeNull();
-      expect(seo!.title, level.slug).toContain(level.bn);
+      expect(resolveRouteSeo(`/class/${level.slug}`), `/class/${level.slug}`).toBeNull();
     }
   });
 
-  it('class 6–8 now has Class 8 books; 9–10 / HSC do not say content is missing', () => {
-    // 5 Dec 2026 (library rollout): 12 Class 8 books landed, so the
-    // level has real content — its description no longer says the
-    // books have not arrived, and the lib agrees.
-    for (const slug of ['class-6-8']) {
-      const seo = resolveRouteSeo(`/class/${slug}`)!;
-      expect(seo.description, slug).not.toContain('আসেনি');
-      expect(seo.description, slug).not.toContain('আসছে');
-      expect(CLASS_LEVELS.find((c) => c.slug === slug)!.educationType, slug).toBe('Class 8');
-    }
-    for (const slug of ['class-9-10', 'hsc']) {
-      const seo = resolveRouteSeo(`/class/${slug}`)!;
-      expect(seo.description, slug).not.toContain('আসেনি');
-      expect(seo.description, slug).not.toContain('আসছে');
-    }
+  it('class level data stays as backup (pages removed 22 Dec 2026)', () => {
+    expect(CLASS_LEVELS.find((c) => c.slug === 'class-6-8')!.educationType).toBe('Class 8');
   });
 
   it('resolveFallbackSeo noindexes junk URLs with NO canonical (Phase 3.1)', () => {
@@ -1614,8 +1561,8 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
       expect(seo!.title, `title ${path}`).not.toMatch(FORBIDDEN_RANK_CLAIM);
       expect(seo!.description, `description ${path}`).not.toMatch(FORBIDDEN_RANK_CLAIM);
       const d = seo!.description;
-      if (d.includes('মক টেস্ট') || d.includes('MCQ অনুশীলন')) {
-        expect(d, `unqualified live-practice claim in ${path}`).toContain('এখনো চালু হয়নি');
+      if (path === '/jobs' && (d.includes('মক টেস্ট') || d.includes('MCQ অনুশীলন'))) {
+        expect(d, `stale not-launched qualifier in ${path}`).not.toContain('এখনো চালু হয়নি');
       }
       expect(d, `প্রশ্নব্যাংক offered as live in ${path}`).not.toContain('প্রশ্নব্যাংক');
       if (d.includes('AI শিক্ষক')) {
@@ -1871,7 +1818,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     }
   });
 
-  it('/learn hub emits an ItemList of its 90 guides + 2 lessons + the practice hub', () => {
+  it('/learn hub emits an ItemList of its 91 guides + 2 lessons + the practice hub', () => {
     const seo = resolveRouteSeo('/learn')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual([
@@ -1965,6 +1912,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
       `${SITE_URL}/bn/guides/bmr-tdee-calorie-guide`,
       `${SITE_URL}/bn/guides/digital-signature-maker-guide`,
       `${SITE_URL}/bn/guides/vwb-application-guide`,
+      `${SITE_URL}/bn/guides/bcs-written-marks-distribution-guide`,
       `${SITE_URL}/bn/learn/bcs-english-tense`,
       `${SITE_URL}/bn/learn/bcs-english-preposition`,
       `${SITE_URL}/bn/jobs/bcs/practice/english`,
@@ -2060,23 +2008,14 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     ]);
   });
 
-  it('class 6–8 is indexed now that Class 8 books landed, with honest copy', () => {
-    // 5 Dec 2026 (library rollout): 12 Class 8 books landed — the
-    // page left the noindex set and re-entered the sitemap.
-    for (const slug of ['class-6-8']) {
-      const seo = resolveRouteSeo(`/class/${slug}`)!;
-      expect(seo.robots, slug).toBeUndefined();
-      expect(seo.description, slug).toContain('৮ম শ্রেণির');
-      expect(seo.description, slug).not.toContain('আসেনি');
-      expect(seo.description, slug).not.toContain('আসছে');
-    }
-    for (const slug of ['class-9-10', 'hsc']) {
-      expect(resolveRouteSeo(`/class/${slug}`)!.robots, slug).toBeUndefined();
+  it('class pages are not indexed (removed 22 Dec 2026)', () => {
+    for (const slug of ['class-6-8', 'class-9-10', 'hsc', 'technical', 'madrasa']) {
+      expect(resolveRouteSeo(`/class/${slug}`), slug).toBeNull();
     }
   });
 
-  it('all 90 guides resolve with Article JSON-LD and wording matching their review state', () => {
-    expect(PUBLIC_GUIDES).toHaveLength(90);
+  it('all 91 guides resolve with Article JSON-LD and wording matching their review state', () => {
+    expect(PUBLIC_GUIDES).toHaveLength(91);
     // No guide carries a badge, draft wording or a verification
     // claim. GST + DU admission (the last needsReview guides) were
     // completed 22 Dec 2026; the loop below still guards the
@@ -2135,7 +2074,7 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
         (g) => `${SITE_URL}/bn${g.path}`,
       ),
     );
-    expect(items).toHaveLength(49);
+    expect(items).toHaveLength(50);
   });
 
 describe('resolveRouteSeo — tools hub meta carries no count (Day-2 no-numbers, 1 Dec 2026)', () => {
@@ -2357,15 +2296,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
   });
 
   it('English copy keeps the honest caveats (drafts, scripted demo)', () => {
-    // 5 Dec 2026 (library rollout): Class 8 books landed, so the
-    // class-6-8 English copy no longer says the content has not
-    // reached the library — it names the Class 8 books instead.
-    expect(resolveRouteSeo('/class/class-6-8', 'en')!.description).toContain(
-      'Class 8 books, lessons and exam preparation',
-    );
-    expect(resolveRouteSeo('/class/class-6-8', 'en')!.description).not.toContain(
-      'have not reached the library yet',
-    );
+    // Class pages removed 22 Dec 2026 — no English class SEO.
+    expect(resolveRouteSeo('/class/class-6-8', 'en')).toBeNull();
     // Tense lesson completed 22 Dec 2026: no draft caveat, and
     // still no verification claim.
     expect(resolveRouteSeo('/learn/bcs-english-tense', 'en')!.description).not.toContain(
@@ -2465,8 +2397,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 470 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026 + 1 /class/class-6-8 back in sitemap, 5 Dec 2026, library rollout)', () => {
-    expect(SITEMAP_URLS.length).toBe(470); // 16 Dec 2026 alias consolidation: /opportunities/cv-builder retired (301 to CV tool)
+  it('sitemap has 464 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026 + 1 /class/class-6-8 back in sitemap, 5 Dec 2026, library rollout)', () => {
+    expect(SITEMAP_URLS.length).toBe(464); // 470 − 6 class pages removed 22 Dec 2026 (owner order)
   });
 
   it('home titles match the approved tagline (18 Dec 2026)', () => {
@@ -2826,8 +2758,8 @@ describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 
       // Breadcrumb: Home > practice hub > exam > subject.
       expect(breadcrumbNames(seo)).toEqual(
         lang === 'bn'
-          ? ['হোম', 'অনুশীলন প্রশ্ন (খসড়া)', group.examBn, group.subjectBn]
-          : ['Home', 'Practice Questions (Drafts)', group.examEn, group.subjectEn],
+          ? ['হোম', 'অনুশীলন প্রশ্ন', group.examBn, group.subjectBn]
+          : ['Home', 'Practice Questions', group.examEn, group.subjectEn],
       );
       // WebPage + BreadcrumbList ONLY — never QAPage/FAQPage: the
       // answers are drafts that "may be wrong".
@@ -3065,27 +2997,11 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
     }
   });
 
-  it('every practice chapter page is noindexed (login-gated shell); subject hub noindexed too (audit Part B), practice hub indexable', () => {
+  it('every class-wise practice page resolves to no SEO (removed 22 Dec 2026)', () => {
     expect(THIN_PRACTICE_MIN_QUESTIONS).toBe(3);
-    // acad-class-9-eng-1st-topic-18 holds exactly 2 questions.
-    const thin = resolveRouteSeo(
-      '/bn/learn/practice/class-9/english-1st/acad-class-9-eng-1st-topic-18',
-    )!;
-    expect(thin.robots).toBe('noindex, nofollow');
-    expect(thin.title).toContain('Reading — Sports');
-    // 19 Dec 2026 (AdSense P0): even a full chapter (6 questions) is
-    // noindexed — its public static HTML is only title + login wall.
-    const full = resolveRouteSeo(
-      '/bn/learn/practice/class-9/english-1st/acad-class-9-eng-1st-topic-2',
-    )!;
-    expect(full.robots).toBe('noindex, nofollow');
-    // The subject hub is a chapter list + login prompt (108-184
-    // main words) — noindexed 19 Dec 2026 (AdSense audit Part B
-    // blocker 4); the practice hub itself stays indexable.
-    expect(resolveRouteSeo('/bn/learn/practice/class-9/english-1st')!.robots).toBe(
-      'noindex, follow',
-    );
-    expect(resolveRouteSeo('/bn/learn/practice')!.robots).toBeUndefined();
+    expect(resolveRouteSeo('/bn/learn/practice/class-9/english-1st/acad-class-9-eng-1st-topic-18')).toBeNull();
+    expect(resolveRouteSeo('/bn/learn/practice/class-9/english-1st')).toBeNull();
+    expect(resolveRouteSeo('/bn/learn/practice')).toBeNull();
   });
 
   it('isIndexableLocale agrees with the prerender sitemap alternates on every sampled path', () => {

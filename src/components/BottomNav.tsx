@@ -104,7 +104,6 @@ const MENU_SECTIONS: {
   {
     titleBn: 'শিক্ষা কার্যক্রম', titleEn: 'Academic Learning',
     links: [
-      { to: '/class', bn: 'শ্রেণি বেছে নিন', en: 'Choose Your Class' },
       { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
       { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
     ],

@@ -30,9 +30,8 @@
 // its source language — it is data, not UI strings.
 
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams, useLocation } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
-import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button, Card, Chip, ProgressBar, Skeleton } from '../components/ui';
 import { useAuth } from '../lib/auth';
@@ -60,6 +59,7 @@ import type { JobQuestionKey } from '../lib/jobQuestions';
 import { useJobMode } from '../lib/jobMode';
 import { useActiveClock } from '../lib/activeStudyTime';
 import QuestionReportButton from '../components/QuestionReportButton';
+import GuestFreeExamCard from '../components/GuestFreeExamCard';
 
 type Phase = 'loading' | 'signed-out' | 'error' | 'ready';
 type SaveState = 'saved' | 'saving' | 'error';
@@ -72,9 +72,7 @@ const MARKED = '#8A6100';
 export default function JobPracticePage() {
   const { scope = '' } = useParams<{ scope: string }>();
   const { user } = useAuth();
-  const location = useLocation();
   // Sections audit (24 Nov 2026): return here after sign-in.
-  const back = loginState(location.pathname + location.search);
   const { t, lang } = useLanguage();
   // Step 8 fold-in (finding 3): the mode decides the stored
   // question order at session start (beginner easy-first,
@@ -238,15 +236,15 @@ export default function JobPracticePage() {
   }
 
   if (phase === 'signed-out') {
+    // Guest free practice/model tests (owner order 22 Dec 2026).
+    // This saved set's bundle+key are signed-in-only in
+    // firestore.rules; login saves answers/progress for it.
     return (
       <PageShell titleBn="অনুশীলন" titleEn="Practice" wide>
-        <Card>
-          <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{t({ bn: 'অনুশীলন করতে লগইন করুন', en: 'Log in to practise' })}</div>
-          <p style={{ margin: '8px 0 12px', color: MUTED, fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: 'অনুশীলন শুধু লগইন করা শিক্ষার্থীদের জন্য — আপনার উত্তর ও অগ্রগতি সংরক্ষিত হয়।', en: 'Practice is only for logged-in students — your answers and progress are saved.' })}
-          </p>
-          <Link to="/login" state={back} style={{ fontWeight: 600 }}>{t({ bn: 'লগইন করুন →', en: 'Log in →' })}</Link>
-        </Card>
+        <GuestFreeExamCard
+          noteBn="এই সংরক্ষিত অনুশীলন সেটে আপনার উত্তর ও অগ্রগতি অ্যাকাউন্টে থাকে — এটির জন্য লগইন করুন। লগইন ছাড়া উপরের ফ্রি অনুশীলন ও মডেল টেস্ট এখনই দিতে পারবেন।"
+          noteEn="Your answers and progress in this saved practice set live in your account — sign in for it. The free practice and model tests above can be taken right now without signing in."
+        />
       </PageShell>
     );
   }

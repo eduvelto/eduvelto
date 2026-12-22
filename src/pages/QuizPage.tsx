@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { AlertBox, Button, Card, ProgressBar, Skeleton } from '../components/ui';
-import LoginWall from '../components/LoginWall';
+import GuestFreeExamCard from '../components/GuestFreeExamCard';
 import { useAuth } from '../lib/auth';
 import QuestionReportButton from '../components/QuestionReportButton';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -99,14 +99,21 @@ export default function QuizPage() {
     return () => clearTimeout(t);
   }, [secondsLeft]);
 
-  // Signed out (auth settled): the wall — the quiz was never fetched,
-  // so there is nothing to hide. Signed in mid-exam (sign-out) shows
-  // the wall too; the timer cannot submit without a user (doSubmit
-  // guards on user).
+  // Signed out (auth settled): this saved quiz was never fetched —
+  // quizzes + quizKeys are signed-in-only in firestore.rules
+  // (owner-only to change), so a guest cannot read its questions or
+  // key. Instead of a dead-end wall the guest gets free model
+  // tests / quizzes they can take right now (owner order
+  // 22 Dec 2026); login saves progress for this saved exam.
+  // Signed out mid-exam lands here too; the timer cannot submit
+  // without a user (doSubmit guards on user).
   if (!loading && !user) {
     return (
       <PageShell titleBn="পরীক্ষা" titleEn="Exam">
-        <LoginWall kind="exam" />
+        <GuestFreeExamCard
+          noteBn="এই সংরক্ষিত পরীক্ষাটি অ্যাকাউন্টে জমা হয় — এটি দিতে লগইন করুন। লগইন ছাড়া উপরের ফ্রি মডেল টেস্ট ও কুইজ এখনই দিতে পারবেন, সাথে সাথে ফলাফল ও ব্যাখ্যাসহ।"
+          noteEn="This saved exam is submitted to your account — sign in to take it. The free model tests and quizzes above can be taken right now without signing in, with an instant result and explanations."
+        />
       </PageShell>
     );
   }

@@ -814,18 +814,17 @@ export default function JobHubPage() {
                   </Card>
                 </Reveal>
               </div>
-              {/* Timed mocks and model tests run behind sign-in — guests
-                  meet the login wall on the mocks tab, so this hint
-                  tells them up front instead of letting the cards
-                  promise a test they cannot take yet. */}
+              {/* Free model tests need no login (owner order
+                  22 Dec 2026): guests take them from the practice /
+                  mocks tabs; login only saves progress. */}
               {!user ? (
                 <p style={{ margin: '0 0 20px', color: 'var(--muted)', fontSize: 14 }}>
                   {t({
-                    bn: 'সময়ভিত্তিক মক ও মডেল টেস্ট দিতে লগইন করতে হবে — ',
-                    en: 'You need to sign in to take timed mocks and model tests — ',
+                    bn: 'লগইন ছাড়াই ফ্রি মডেল টেস্ট ও অনুশীলন দিতে পারবেন — অনুশীলন ও মক ট্যাব থেকে শুরু করুন। অগ্রগতি সংরক্ষণ করতে ',
+                    en: 'Free model tests and practice need no login — start from the Practice and Mock Tests tabs. To save progress, ',
                   })}
                   <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-                    {t({ bn: 'লগইন করুন', en: 'Sign in' })}
+                    {t({ bn: 'লগইন করুন', en: 'sign in' })}
                   </Link>
                 </p>
               ) : null}
@@ -1016,12 +1015,12 @@ export default function JobHubPage() {
           </Reveal>
         </>
         )
-      ) : !user && (activeTab === 'practice' || activeTab === 'mocks' || activeTab === 'results' || activeTab === 'progress') ? (
-        // Exam data lives behind sign-in (auth-gating, live since
-        // 22 Nov 2026): guests see the login wall here, never the
-        // empty state — so the moment practice/mocks ship, guests
-        // cannot reach them through these tabs.
-        <LoginWall kind="exam" />
+      ) : !user && (activeTab === 'results' || activeTab === 'progress') ? (
+        // Only SAVED results/progress need an account. Practice and
+        // mocks are free for guests (owner order 22 Dec 2026) — the
+        // tabs below offer the guest tests; the Firestore bundles
+        // behind them stay signed-in-only in the rules.
+        <LoginWall kind="result" />
       ) : activeTab === 'practice' ? (
         <JobPracticeTab def={def} />
       ) : activeTab === 'mocks' ? (

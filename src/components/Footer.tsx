@@ -157,12 +157,19 @@ export default function Footer() {
           <p className="ev-footer-heading">{t({ bn: 'শিখুন', en: 'Learn' })}</p>
           <Link to="/directory">{t({ bn: 'শিক্ষা নির্দেশিকা', en: 'Directory' })}</Link>
           <Link to="/library">{t({ bn: 'ডিজিটাল লাইব্রেরি', en: 'Library' })}</Link>
-          <Link to="/dictionary">{t({ bn: 'ডিকশনারি', en: 'Dictionary' })}</Link>
+          <Link to="/dictionary">{t({ bn: 'ওয়ার্ল্ড ডিকশনারি', en: 'World Dictionary' })}</Link>
           <Link to="/admissions">{t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
           <Link to="/jobs">{t({ bn: 'চাকরি', en: 'Jobs' })}</Link>
           <Link to="/jobs/circulars">{t({ bn: 'চাকরির বিজ্ঞপ্তি', en: 'Job Circulars' })}</Link>
           <Link to="/opportunities">{t({ bn: 'সুযোগ হাব', en: 'Opportunity Hub' })}</Link>
           <Link to="/tools">{t({ bn: 'টুলস', en: 'Tools' })}</Link>
+          <Link to="/tools/pdf-tools">{t({ bn: 'PDF টুলস', en: 'PDF Tools' })}</Link>
+          <Link to="/tools/image-tools">{t({ bn: 'ইমেজ টুলস', en: 'Image Tools' })}</Link>
+          <Link to="/tools/text-tools">{t({ bn: 'টেক্সট টুলস', en: 'Text Tools' })}</Link>
+          <Link to="/tools/developer-tools">{t({ bn: 'ডেভেলপার টুলস', en: 'Developer Tools' })}</Link>
+          <Link to="/tools/business-tools">{t({ bn: 'বিজনেস টুলস', en: 'Business Tools' })}</Link>
+          <Link to="/life/calculators">{t({ bn: 'ক্যালকুলেটর', en: 'Calculators' })}</Link>
+          <Link to="/life/converters">{t({ bn: 'কনভার্টার', en: 'Converters' })}</Link>
           {/* Phase 3.2 (18 Dec 2026): /holidays had no inbound internal
               link (sitemap only) — footer Learn column, both languages
               via LangLink (/bn/holidays, /en/holidays). */}
@@ -174,10 +181,8 @@ export default function Footer() {
           <Link to="/news">{t({ bn: 'শিক্ষা সংবাদ', en: 'Education News' })}</Link>
           <Link to="/store">{t({ bn: 'ডিজিটাল স্টোর', en: 'Digital Store' })}</Link>
           <Link to="/games">{t({ bn: 'গেমস', en: 'Games' })}</Link>
-          <Link to="/english-course">{t({ bn: 'ইংরেজি কোর্স', en: 'English Course' })}</Link>
-          <Link to="/class">{t({ bn: 'শ্রেণিভিত্তিক পড়াশোনা', en: 'Study by Class' })}</Link>
+          <Link to="/english-course">{t({ bn: 'ল্যাঙ্গুয়েজ একাডেমি (স্পোকেন)', en: 'Language Academy (Spoken)' })}</Link>
           <Link to="/exam">{t({ bn: 'পরীক্ষা', en: 'Exams' })}</Link>
-          <Link to="/learn/practice">{t({ bn: 'অধ্যায়ভিত্তিক অনুশীলন', en: 'Chapter Practice' })}</Link>
           <Link to="/question-maker">{t({ bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker' })}</Link>
           <Link to="/suggestions">{t({ bn: 'সাজেশন PDF', en: 'Suggestion PDFs' })}</Link>
           <Link to="/progress">{t({ bn: 'আমার অগ্রগতি', en: 'My Progress' })}</Link>

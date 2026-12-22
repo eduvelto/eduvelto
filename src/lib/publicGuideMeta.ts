@@ -1166,9 +1166,9 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     crumbBn: 'BCS ধরন',
     category: 'bcs',
     descriptionBn:
-      '৫০তম BCS সিলেবাসের যাচাইকৃত পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০/১১০০ নম্বর ও প্রস্তুতির কৌশল।',
+      '৫০তম BCS সিলেবাসের যাচাইকৃত পরীক্ষার ধরন — প্রিলিমিনারি ২০০ নম্বর, লিখিত ৯০০ নম্বর ও প্রস্তুতির কৌশল।',
     descriptionEn:
-      'The Bangladesh Civil Service (BCS) examination pattern — verified 50th syllabus: Preliminary 200 marks, Written 900/1,100 marks, and how to prepare.',
+      'The Bangladesh Civil Service (BCS) examination pattern — verified 50th syllabus: Preliminary 200 marks, Written 900 marks, and how to prepare.',
     readTimeMinutes: 6,
     updatedAt: '2026-11-28',
     needsReview: [],
@@ -1180,6 +1180,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/guides/bcs-english-preparation', bn: 'বিসিএস ইংরেজি প্রস্তুতি', en: 'BCS English Preparation' },
       { to: '/guides/bcs-math-mental-ability', bn: 'বিসিএস গণিত ও মানসিক দক্ষতা', en: 'BCS Maths & Mental Ability' },
       { to: '/learn/bcs-preparation-guide', bn: 'বিসিএস প্রিলিমিনারি প্রস্তুতি গাইড', en: 'BCS Preliminary Preparation Guide' },
+      { to: '/guides/bcs-written-marks-distribution-guide', bn: 'বিসিএস লিখিত পরীক্ষার নম্বর বণ্টন', en: 'BCS Written Exam Marks Distribution' },
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },
@@ -1901,6 +1902,38 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
       { to: '/tools/pdf-merger', bn: 'PDF একত্র করা', en: 'PDF Merger' },
       { to: '/tools/image-resizer', bn: 'ছবির আকার বদলানো', en: 'Image Resizer' },
       { to: '/guides/image-compress-resize-guide', bn: 'ছবি ছোট ও resize করার নিয়ম', en: 'How to Compress & Resize Images' },
+      { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
+    ],
+  },
+  {
+    // Lane E (22 Dec 2026): BCS written marks distribution — the
+    // subject-wise split the pattern guide did not carry. Every
+    // paper/marks/time figure is from BPSC's own 50th BCS written
+    // schedule notices (compulsory subjects 18 Feb 2026,
+    // post-related subjects 2 Mar 2026, bpsc.gov.bd), read directly
+    // 22 Dec 2026. No pass rule, viva marks, dates or fees are
+    // asserted — those were not in the official notices read.
+    slug: 'bcs-written-marks-distribution-guide',
+    path: '/guides/bcs-written-marks-distribution-guide',
+    titleBn: 'বিসিএস লিখিত পরীক্ষার নম্বর বণ্টন — সাধারণ ও কারিগরি ক্যাডার',
+    titleEn: 'BCS Written Exam Marks Distribution — General & Technical Cadres',
+    crumbBn: 'BCS লিখিত নম্বর',
+    category: 'bcs',
+    descriptionBn:
+      'বিসিএস লিখিত পরীক্ষার বিষয়ভিত্তিক নম্বর বণ্টন — সাধারণ ক্যাডার ৯০০, কারিগরি/পেশাগত ক্যাডার ৯০০, উভয় ক্যাডারে কোন কোন পত্র দিতে হয়, ৫০তম বিসিএসের অফিসিয়াল সময়সূচি অনুযায়ী।',
+    descriptionEn:
+      'BCS written examination marks distribution by subject — general cadre 900, technical/professional cadre 900, and the papers for candidates choosing both, from the official 50th BCS schedule.',
+    readTimeMinutes: 6,
+    updatedAt: '2026-12-22',
+    needsReview: [],
+    links: [
+      { to: '/guides/bcs-exam-pattern-strategy-guide', bn: 'বিসিএস পরীক্ষার ধরন ও কৌশল', en: 'BCS Examination Pattern & Strategy' },
+      { to: '/learn/bcs-preparation-guide', bn: 'বিসিএস প্রিলিমিনারি প্রস্তুতি গাইড', en: 'BCS Preliminary Preparation Guide' },
+      { to: '/guides/bcs-bangla-preparation', bn: 'বিসিএস বাংলা প্রস্তুতি', en: 'BCS Bangla Preparation' },
+      { to: '/guides/bcs-english-preparation', bn: 'বিসিএস ইংরেজি প্রস্তুতি', en: 'BCS English Preparation' },
+      { to: '/guides/bcs-math-mental-ability', bn: 'বিসিএস গণিত ও মানসিক দক্ষতা', en: 'BCS Maths & Mental Ability' },
+      { to: '/jobs/bcs', bn: 'বিসিএস প্রস্তুতি হাব', en: 'BCS preparation hub' },
+      { to: '/tools/bcs-marks-calculator', bn: 'BCS নম্বর ক্যালকুলেটর', en: 'BCS Marks Calculator' },
       { to: '/guides', bn: 'সব গাইড', en: 'All guides' },
     ],
   },

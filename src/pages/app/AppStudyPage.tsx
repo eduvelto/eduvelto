@@ -37,13 +37,11 @@ const LINKS: Array<{
   desc: Record<AppStudyLang, string>;
 }> = [
   { path: '/study', label: { en: 'Study hub', bn: 'পড়াশোনার হাব' }, desc: { en: 'Class study, books, guides and English — one starting point.', bn: 'শ্রেণির পড়া, বই, গাইড আর ইংরেজি — এক জায়গা থেকে শুরু।' } },
-  { path: '/class', label: { en: 'Study by class', bn: 'শ্রেণি অনুযায়ী পড়ুন' }, desc: { en: 'Pick your class level and start reading.', bn: 'নিজের শ্রেণি বেছে পড়া শুরু করুন।' } },
   { path: '/library', label: { en: 'Digital Library', bn: 'ডিজিটাল লাইব্রেরি' }, desc: { en: 'Read books by class and subject.', bn: 'শ্রেণি ও বিষয় অনুযায়ী বই পড়ুন।' } },
   { path: '/guides', label: { en: 'Study Guides', bn: 'স্টাডি গাইড' }, desc: { en: 'In-depth guides by topic.', bn: 'বিষয়ভিত্তিক বিস্তারিত গাইড।' } },
   { path: '/learn', label: { en: 'Lessons and Guides', bn: 'পাঠ ও গাইড' }, desc: { en: 'Preparation guides and lessons.', bn: 'প্রস্তুতির গাইড আর পাঠ।' } },
   { path: '/english-course', label: { en: 'English Course', bn: 'ইংরেজি কোর্স' }, desc: { en: 'Learn and practise English step by step.', bn: 'ধাপে ধাপে ইংরেজি শিখুন ও অনুশীলন করুন।' } },
   { path: '/dictionary', label: { en: 'Dictionary', bn: 'অভিধান' }, desc: { en: 'Word meanings, pronunciation and examples.', bn: 'শব্দের অর্থ, উচ্চারণ আর উদাহরণ।' } },
-  { path: '/learn/practice', label: { en: 'Chapter Practice', bn: 'অধ্যায়ভিত্তিক অনুশীলন' }, desc: { en: 'Practise chapter by chapter with explanations.', bn: 'ব্যাখ্যাসহ অধ্যায় ধরে অনুশীলন করুন।' } },
   { path: '/exam', label: { en: 'Exams', bn: 'পরীক্ষা' }, desc: { en: 'Model tests and MCQ exams — log in to take an exam.', bn: 'মডেল টেস্ট আর MCQ পরীক্ষা — পরীক্ষা দিতে লগইন করুন।' } },
   { path: '/question-maker', label: { en: 'Question Maker', bn: 'Question Maker' }, desc: { en: 'Build chapter-wise question papers.', bn: 'অধ্যায়ভিত্তিক প্রশ্নপত্র বানান।' } },
 ];

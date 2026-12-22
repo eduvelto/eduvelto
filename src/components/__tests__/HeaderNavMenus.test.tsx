@@ -30,10 +30,10 @@ describe('header nav menus', () => {
     expect(ids).toEqual(['learn', 'career', 'tools', 'discover', 'more']);
   });
 
-  it('learn menu holds library, class, English and dictionary', () => {
+  it('learn menu holds library, English and dictionary (class removed 22 Dec 2026)', () => {
     const entry = menusBlock().match(/id: 'learn',([\s\S]*?)\n  \},\n  \{/);
     expect(entry).not.toBeNull();
-    for (const to of ['/library', '/class', '/english-course', '/dictionary']) {
+    for (const to of ['/library', '/english-course', '/dictionary']) {
       expect(entry![1]).toContain(`to: '${to}'`);
     }
     expect(entry![1]).toContain("en: 'Learn'");
@@ -76,8 +76,9 @@ describe('header nav menus', () => {
     const soonCount = (text.match(/soon: true/g) ?? []).length;
     expect(soonCount).toBe(0);
     expect(text).not.toContain("to: '/dictionary/specialized-dictionaries'");
-    expect(text).toContain("bn: 'ডিকশনারি'");
-    expect(text).toContain("en: 'Dictionary'");
+    expect(text).toContain("bn: 'ওয়ার্ল্ড ডিকশনারি'");
+    expect(text).toContain("en: 'World Dictionary'");
+    expect(text).toContain("en: 'Language Academy (Spoken)'");
   });
 
   it('menus show the gold active state on their own section', () => {

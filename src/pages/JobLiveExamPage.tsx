@@ -27,9 +27,8 @@
 // LANGUAGE: UI text is Bangla + English via useLanguage().
 
 import { useEffect, useMemo, useState } from 'react';
-import { useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
-import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Card, LinkButton, Reveal } from '../components/ui';
 import { useAuth } from '../lib/auth';
@@ -73,10 +72,8 @@ export interface JobLiveExamLocationState {
 export default function JobLiveExamPage() {
   const { exam } = useParams<{ exam: string }>();
   const [searchParams] = useSearchParams();
-  const location = useLocation();
   const { user } = useAuth();
   const { t, lang } = useLanguage();
-  const back = loginState(location.pathname + location.search);
   const examSlug = exam ?? '';
   const def = jobExamBySlug(examSlug);
   const postParam = searchParams.get('post');
@@ -302,8 +299,8 @@ export default function JobLiveExamPage() {
                       {t({ bn: 'মক শুরু করুন →', en: 'Start the mock →' })}
                     </LinkButton>
                   ) : (
-                    <LinkButton to="/login" state={back} variant="accent">
-                      {t({ bn: 'লগইন করে মক দিন →', en: 'Log in to take the mock →' })}
+                    <LinkButton to="/jobs/syllabus-mock/bcs" variant="accent">
+                      {t({ bn: 'লগইন ছাড়া ফ্রি মডেল টেস্ট দিন →', en: 'Free model test — no login →' })}
                     </LinkButton>
                   )}
                 </Card>

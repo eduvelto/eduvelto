@@ -78,16 +78,15 @@ async function renderPractice(pathname: string): Promise<string> {
 }
 
 describe('Academic practice routes (App.tsx + ClassIndexPage)', () => {
-  it('mounts the practice page under /learn/practice (hub, subject, chapter)', () => {
+  it('practice routes are removed and redirect to admissions (22 Dec 2026)', () => {
     const app = read('../../App.tsx');
     expect(app).toContain(
-      '<Route path="learn/practice" element={<AcademicPracticePage />} />',
+      '<Route path="learn/practice" element={<Navigate to="../admissions" replace />} />',
     );
     expect(app).toContain(
-      '<Route path="learn/practice/:classId/:subjectId" element={<AcademicPracticePage />} />',
+      '<Route path="learn/practice/*" element={<Navigate to="../admissions" replace />} />',
     );
-    expect(app).toContain('learn/practice/:classId/:subjectId/:chapterId');
-    expect(app).toContain("lazy(() => import('./pages/AcademicPracticePage'))");
+    expect(app).not.toContain('<AcademicPracticePage />}');
   });
 
   it('the Education Hub (/class) links to the practice hub', () => {
@@ -99,74 +98,12 @@ describe('Academic practice routes (App.tsx + ClassIndexPage)', () => {
 });
 
 describe('Academic practice SEO (resolveRouteSeo)', () => {
-  it('hub + subject + chapter resolve with titles, unknown slugs resolve to null', () => {
+  it('hub + subject + chapter resolve to no SEO (removed 22 Dec 2026)', () => {
     for (const lang of ['bn', 'en'] as const) {
-      const hub = resolveRouteSeo('/learn/practice', lang);
-      expect(hub, `hub (${lang})`).not.toBeNull();
-      expect(hub!.title.length).toBeGreaterThan(10);
-      expect(hub!.canonical).toBe(`https://eduvelto.com/${lang}/learn/practice`);
-      // Classes 3–5 were removed 27 Nov 2026 — the SEO examples
-      // now use Class 6. Titles carry no question counts
-      // (owner no-numbers rule, 1 Dec 2026).
-      const subj = resolveRouteSeo('/learn/practice/class-6/english', lang);
-      expect(subj, `subject (${lang})`).not.toBeNull();
-      expect(subj!.title).toContain('English');
-      expect(subj!.title).not.toContain('28');
-      const ch = resolveRouteSeo(
-        '/learn/practice/class-6/english/acad-class-6-eng-lesson-1',
-        lang,
-      );
-      expect(ch, `chapter (${lang})`).not.toBeNull();
-      expect(ch!.title).toContain('Lesson 1');
-      // Non-English subjects resolve too now (26 Nov 2026: twelve subjects).
-      const mathSubj = resolveRouteSeo('/learn/practice/class-6/math', lang);
-      expect(mathSubj, `math subject (${lang})`).not.toBeNull();
-      expect(mathSubj!.title).not.toContain('28');
-      const banCh = resolveRouteSeo(
-        '/learn/practice/class-6/bangla/acad-class-6-ban-lesson-1',
-        lang,
-      );
-      expect(banCh, `bangla chapter (${lang})`).not.toBeNull();
-      // Class 6 is live now (26 Nov 2026) — its subjects resolve,
-      // including the new depth subjects.
-      const c6Math = resolveRouteSeo('/learn/practice/class-6/math', lang);
-      expect(c6Math, `class-6 math (${lang})`).not.toBeNull();
-      expect(c6Math!.title).not.toContain('28');
-      const c6Depth = resolveRouteSeo(
-        '/learn/practice/class-6/math-depth/acad-class-6-mat-depth-chapter-1',
-        lang,
-      );
-      expect(c6Depth, `class-6 math-depth chapter (${lang})`).not.toBeNull();
-      expect(c6Depth!.title).toContain('স্বাভাবিক সংখ্যা');
-      // Class 7 is live now (26 Nov 2026) — its subjects resolve too.
-      const c7Math = resolveRouteSeo('/learn/practice/class-7/math', lang);
-      expect(c7Math, `class-7 math (${lang})`).not.toBeNull();
-      expect(c7Math!.title).not.toContain('27');
-      // Class 8 is live now (26 Nov 2026) — its subjects resolve too.
-      const c8Math = resolveRouteSeo('/learn/practice/class-8/math', lang);
-      expect(c8Math, `class-8 math (${lang})`).not.toBeNull();
-      expect(c8Math!.title).not.toContain('22');
-      // Class 9 is live now (26 Nov 2026) — its subjects resolve too,
-      // and Class 10 shares the Class 9 pool, so it resolves as well.
-      const c9Math = resolveRouteSeo('/learn/practice/class-9/math', lang);
-      expect(c9Math, `class-9 math (${lang})`).not.toBeNull();
-      expect(c9Math!.title).not.toContain('22');
-      const c9Ban1st = resolveRouteSeo('/learn/practice/class-9/bangla-1st', lang);
-      expect(c9Ban1st, `class-9 bangla-1st (${lang})`).not.toBeNull();
-      expect(c9Ban1st!.title).not.toContain('21');
-      const c10Math = resolveRouteSeo('/learn/practice/class-10/math', lang);
-      expect(c10Math, `class-10 math (${lang})`).not.toBeNull();
-      expect(c10Math!.title).not.toContain('22');
-      // Unknown slugs are not pages — never indexable. Class 9 has no
-      // single 'english' subject (it is English 1st/2nd Paper).
-      expect(resolveRouteSeo('/learn/practice/class-9/english', lang)).toBeNull();
-      expect(resolveRouteSeo('/learn/practice/class-10/english', lang)).toBeNull();
-      expect(resolveRouteSeo('/learn/practice/class-11/math', lang)).toBeNull();
-      // Removed classes resolve to nothing — never indexable.
-      expect(resolveRouteSeo('/learn/practice/class-3/english', lang)).toBeNull();
-      expect(resolveRouteSeo('/learn/practice/class-5/math', lang)).toBeNull();
+      expect(resolveRouteSeo('/learn/practice', lang)).toBeNull();
+      expect(resolveRouteSeo('/learn/practice/class-6/english', lang)).toBeNull();
       expect(
-        resolveRouteSeo('/learn/practice/class-6/english/acad-class-6-eng-lesson-99', lang),
+        resolveRouteSeo('/learn/practice/class-6/english/acad-class-6-eng-lesson-1', lang),
       ).toBeNull();
     }
   });
@@ -214,15 +151,14 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('১টি প্রশ্ন');
   });
 
-  it('chapter page is login-gated signed-out: wall, never questions (Batch 3)', async () => {
+  it('chapter page is a free guest quiz signed-out: questions, no wall (22 Dec 2026)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/english/acad-class-6-eng-lesson-1',
     );
     expect(html).toContain('Lesson 1: Going to a New School');
-    expect(html).toContain('অনুশীলন করতে লগইন করুন');
-    expect(html).not.toContain('What should we do at a new school?');
-    expect(html).not.toContain('Introduce ourselves to new friends and teachers');
-    expect(html).not.toContain('অগ্রগতি');
+    expect(html).not.toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).toContain('What should we do at a new school?');
+    expect(html).toContain('অগ্রগতি');
   });
 
   it('unknown chapter shows the honest empty state, never questions', async () => {
@@ -241,13 +177,13 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('৪টি প্রশ্ন');
   });
 
-  it('a non-English chapter page is login-gated signed-out (Batch 3)', async () => {
+  it('a non-English chapter page is a free guest quiz signed-out (22 Dec 2026)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/math/acad-class-6-mat-chapter-1',
     );
     expect(html).toContain('১. স্বাভাবিক সংখ্যা ও ভগ্নাংশ');
-    expect(html).toContain('অনুশীলন করতে লগইন করুন');
-    expect(html).not.toContain('অগ্রগতি');
+    expect(html).not.toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).toContain('অগ্রগতি');
   });
 
   it('unknown subject shows the honest empty state', async () => {
@@ -263,14 +199,14 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('২টি প্রশ্ন');
   });
 
-  it('a Class 9 chapter page is login-gated signed-out (Batch 3)', async () => {
+  it('a Class 9 chapter page is a free guest quiz signed-out (22 Dec 2026)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-9/math/acad-class-9-mat-chapter-1',
     );
     expect(html).toContain('অধ্যায় ১: বাস্তব সংখ্যা');
-    expect(html).toContain('অনুশীলন করতে লগইন করুন');
-    expect(html).not.toContain('√2 কোন ধরনের সংখ্যা?');
-    expect(html).not.toContain('অগ্রগতি');
+    expect(html).not.toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).toContain('√2 কোন ধরনের সংখ্যা?');
+    expect(html).toContain('অগ্রগতি');
   });
 
   it('a Class 10 subject page lists the same chapters as Class 9', async () => {
@@ -289,13 +225,13 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).toContain('/learn/practice/class-11/physics/acad-class-11-phy-p2-chapter-1');
   });
 
-  it('a Class 11 chapter page is login-gated signed-out (Batch 3)', async () => {
+  it('a Class 11 chapter page is a free guest quiz signed-out (22 Dec 2026)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-11/physics/acad-class-11-phy-p1-chapter-2',
     );
     expect(html).toContain('অধ্যায় ২: ভেক্টর (১ম পত্র)');
-    expect(html).toContain('অনুশীলন করতে লগইন করুন');
-    expect(html).not.toContain('অগ্রগতি');
+    expect(html).not.toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).toContain('অগ্রগতি');
   });
 
   it('a Class 12 subject page lists the same chapters as Class 11', async () => {
@@ -312,14 +248,14 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('২টি প্রশ্ন');
   });
 
-  it('a Class 8 chapter page is login-gated signed-out (Batch 3)', async () => {
+  it('a Class 8 chapter page is a free guest quiz signed-out (22 Dec 2026)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-8/math/acad-class-8-mat-chapter-1',
     );
     expect(html).toContain('১. প্যাটার্ন');
-    expect(html).toContain('অনুশীলন করতে লগইন করুন');
-    expect(html).not.toContain('১, ৩, ৫, ৭, ... ধারার পরের সংখ্যা কোনটি?');
-    expect(html).not.toContain('অগ্রগতি');
+    expect(html).not.toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).toContain('১, ৩, ৫, ৭, ... ধারার পরের সংখ্যা কোনটি?');
+    expect(html).toContain('অগ্রগতি');
   });
 
   it('a Class 7 subject page lists its chapters without counts', async () => {
@@ -336,12 +272,12 @@ describe('Academic practice first paint (renderToString)', () => {
     expect(html).not.toContain('৪টি প্রশ্ন');
   });
 
-  it('a Class 6 depth chapter page is login-gated signed-out (Batch 3)', async () => {
+  it('a Class 6 depth chapter page is a free guest quiz signed-out (22 Dec 2026)', async () => {
     const html = await renderPractice(
       '/bn/learn/practice/class-6/math-depth/acad-class-6-mat-depth-chapter-1',
     );
     expect(html).toContain('১. স্বাভাবিক সংখ্যা ও ভগ্নাংশ');
-    expect(html).toContain('অনুশীলন করতে লগইন করুন');
-    expect(html).not.toContain('অগ্রগতি');
+    expect(html).not.toContain('অনুশীলন করতে লগইন করুন');
+    expect(html).toContain('অগ্রগতি');
   });
 });

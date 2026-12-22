@@ -100,6 +100,7 @@ import { JobsSection } from '../components/JobCards';
 import DailyQuizWidget from '../components/DailyQuizWidget';
 import HomeQuestionMakerPanel from '../components/HomeQuestionMakerPanel';
 import HomeTabs, { HOME_TABS, type HomeTabId } from '../components/HomeTabs';
+import CurrentAffairsSection from '../components/CurrentAffairsSection';
 import { useLanguage } from '../i18n/LanguageContext';
 // Speed (15 Dec 2026): progress/content/opportunitiesData are only
 // used inside effects below, so they dynamic-import there — the
@@ -257,9 +258,11 @@ const QPG_CLEAN_PRICE_BDT = QPG_PRO_PER_PAPER_BDT; // ৳49
 // (tool / lesson / question / word / book totals) was removed with
 // the rendered stat strings — counts are no longer displayed here.
 
-// The four sections — preserved verbatim from the 21 Nov redesign
-// (Job + Admission Preparation are live since 22 Nov 2026; /class
-// is real; only /skills still lands on the shared Coming Soon page).
+// The section cards — Job + Admission Preparation (live since
+// 22 Nov 2026). The class card was removed 22 Dec 2026 (owner
+// order: class pages unrouted, /class 301s to admissions); the
+// library question bank stays reachable via the Explore row and
+// the education tab tiles below.
 const SECTIONS = [
   {
     id: 'jobs',
@@ -296,23 +299,6 @@ const SECTIONS = [
     statEn: ``,
     ctaBn: 'ভর্তি প্রস্তুতি নিন',
     ctaEn: 'Prepare for Admission',
-  },
-  {
-    id: 'academic',
-    to: '/class',
-    tint: 'ev-home-card-academic',
-    icon: <BookIcon />,
-    badgeBn: '',
-    badgeEn: '',
-    badgeMobileOnly: false,
-    titleBn: 'শিক্ষা কার্যক্রম',
-    titleEn: 'Academic Learning',
-    descBn: 'Class 8, 9–10, HSC, Madrasa, Technical',
-    descEn: 'Class 8, 9–10, HSC, Madrasa, Technical',
-    statBn: `লাইব্রেরির বই · Class 8, 9–10, HSC`,
-    statEn: `Library books · Class 8, 9–10, HSC`,
-    ctaBn: 'পড়া শুরু করুন',
-    ctaEn: 'Start Learning',
   },
   // 28 Nov 2026 (completeness audit): the Professional Skills card
   // is hidden — the /skills section does not exist yet and the card
@@ -474,6 +460,93 @@ const GLOBAL_PILLARS = [
     descEn: 'Word, number and logic games to keep your mind sharp.',
     ctaBn: 'গেম খেলুন →',
     ctaEn: 'Play games →',
+  },
+];
+
+// Core categories (owner brief, 22 Dec 2026 — homepage niche):
+// Eduvelto's four main categories, shown first below the hero —
+// Job Circular & Notice, Admission Corner, Question Bank and
+// Education & Exam News. Every destination is a live route
+// (verified in src/App.tsx, 22 Dec 2026): /jobs/circulars,
+// /admissions, the job/admission practice-drafts banks (there is
+// no standalone question-bank hub route — /library carries the
+// library question banks) and /news. Admission sub-links go to
+// the real unit pages (/admissions/du/ka, /admissions/medical/mbbs,
+// /admissions/engineering/buet, /admissions/gst/a — profiles in
+// src/lib/admissionUnitData.ts; DU/Medical/GST unit pages carry
+// the verified marks pattern, BUET's profile has no marks table
+// yet) plus the two existing pattern answer pages (DU Ka,
+// Medical). No dedicated guideline/suggestion pages exist for
+// DU/Medical/Engineering/GST admission — nothing is invented
+// here; the gap is reported, not papered over. Store, tools and
+// dictionary stay on the homepage below this section.
+const CORE_CATEGORIES = [
+  {
+    id: 'job-circular-notice',
+    to: '/jobs/circulars',
+    icon: <BriefcaseIcon />,
+    titleBn: 'চাকরি সার্কুলার ও নোটিশ',
+    titleEn: 'Job Circular & Notice',
+    descBn: 'সরকারি ও বেসরকারি চাকরির সার্কুলার, নোটিশ আর আবেদনের তথ্য।',
+    descEn: 'Government and private job circulars, notices and application information.',
+    ctaBn: 'সার্কুলার দেখুন →',
+    ctaEn: 'See circulars →',
+    links: [
+      { to: '/jobs/circulars', bn: 'সব সার্কুলার', en: 'All circulars' },
+      { to: '/jobs', bn: 'চাকরি প্রস্তুতি', en: 'Job preparation' },
+      { to: '/jobs/calendar', bn: 'চাকরির ক্যালেন্ডার', en: 'Job calendar' },
+    ],
+  },
+  {
+    id: 'admission-corner',
+    to: '/admissions',
+    icon: <CapIcon />,
+    titleBn: 'ভর্তি কর্নার',
+    titleEn: 'Admission Corner',
+    descBn: 'ঢাকা বিশ্ববিদ্যালয়, মেডিকেল, ইঞ্জিনিয়ারিং ও GST — ইউনিট পেজে পরীক্ষার ধরন ও প্রস্তুতি।',
+    descEn: 'University of Dhaka, Medical, Engineering and GST — exam pattern and preparation on each unit page.',
+    ctaBn: 'ভর্তি কর্নারে যান →',
+    ctaEn: 'Go to Admission Corner →',
+    links: [
+      { to: '/admissions/du/ka', bn: 'ঢাকা বিশ্ববিদ্যালয় (ক ইউনিট)', en: 'University of Dhaka (Ka Unit)' },
+      { to: '/admissions/medical/mbbs', bn: 'মেডিকেল (MBBS)', en: 'Medical (MBBS)' },
+      { to: '/admissions/engineering/buet', bn: 'ইঞ্জিনিয়ারিং (BUET)', en: 'Engineering (BUET)' },
+      { to: '/admissions/gst/a', bn: 'GST (এ ইউনিট)', en: 'GST (A Unit)' },
+      { to: '/answers/du-ka-unit-pattern', bn: 'DU ক ইউনিটের মানবণ্টন', en: 'DU Ka Unit marks pattern' },
+      { to: '/answers/medical-admission-pattern', bn: 'মেডিকেল ভর্তির মানবণ্টন', en: 'Medical admission marks pattern' },
+    ],
+  },
+  {
+    id: 'question-bank',
+    to: '/library',
+    icon: <BookIcon />,
+    titleBn: 'প্রশ্ন ব্যাংক',
+    titleEn: 'Question Bank',
+    descBn: 'চাকরি ও ভর্তি পরীক্ষার প্রশ্ন অনুশীলন, সঙ্গে লাইব্রেরির প্রশ্নব্যাংক।',
+    descEn: 'Question practice for job and admission exams, plus the library question banks.',
+    ctaBn: 'প্রশ্ন ব্যাংক খুলুন →',
+    ctaEn: 'Open the question bank →',
+    links: [
+      { to: '/jobs/practice-drafts', bn: 'চাকরির প্রশ্ন অনুশীলন', en: 'Job question practice' },
+      { to: '/admissions/practice-drafts', bn: 'ভর্তির প্রশ্ন অনুশীলন', en: 'Admission question practice' },
+      { to: '/library', bn: 'লাইব্রেরি প্রশ্নব্যাংক', en: 'Library question bank' },
+    ],
+  },
+  {
+    id: 'education-exam-news',
+    to: '/news',
+    icon: <DocIcon />,
+    titleBn: 'শিক্ষা ও পরীক্ষার খবর',
+    titleEn: 'Education & Exam News',
+    descBn: 'শিক্ষা, ভর্তি ও পরীক্ষার খবর — উৎস ও তারিখসহ।',
+    descEn: 'Education, admission and exam news — with source and date.',
+    ctaBn: 'খবর পড়ুন →',
+    ctaEn: 'Read the news →',
+    links: [
+      { to: '/news', bn: 'সব শিক্ষা ও পরীক্ষার খবর', en: 'All education & exam news' },
+      { to: '/jobs/circulars', bn: 'চাকরি সার্কুলার', en: 'Job circulars' },
+      { to: '/admissions', bn: 'ভর্তি কর্নার', en: 'Admission Corner' },
+    ],
   },
 ];
 
@@ -962,7 +1035,7 @@ export default function HomePage() {
     count: number | null;
     notReady: boolean;
   }[] = [
-    { to: '/class', icon: '📚', bn: 'সব শ্রেণি', en: 'All Classes', descBn: 'সব শ্রেণি এক জায়গায়', descEn: 'All classes in one place', count: null, notReady: false },
+    { to: '/library', icon: '📚', bn: 'সব বই', en: 'All Books', descBn: 'লাইব্রেরির সব বই এক জায়গায়', descEn: 'All library books in one place', count: null, notReady: false },
     { to: '/library?type=Madrasa', icon: '🕌', bn: 'Madrasa', en: 'Madrasa', descBn: 'মাদ্রাসা শিক্ষার বই', descEn: 'Madrasa education books', count: countByType('Madrasa'), notReady: false },
     { to: '/library?type=Technical', icon: '⚙️', bn: 'Technical', en: 'Technical', descBn: 'কারিগরি শিক্ষার বই', descEn: 'Technical education books', count: countByType('Technical'), notReady: false },
     { to: '/library', icon: '📖', bn: 'Books', en: 'Books', descBn: 'ডিজিটাল লাইব্রেরি', descEn: 'Digital library', count: totalBooks, notReady: false },
@@ -985,7 +1058,7 @@ export default function HomePage() {
         <section className="ev-rd-section" aria-label={t({ bn: 'শিক্ষা কেন্দ্র', en: 'Education Hub' })}>
           <div className="ev-rd-head">
             <h2>{t({ bn: '📖 শিক্ষা কেন্দ্র', en: '📖 Education Hub' })}</h2>
-            <Link to="/class">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
+            <Link to="/library">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
           </div>
           <p className="ev-rd-sub">
             {t({
@@ -1263,14 +1336,17 @@ export default function HomePage() {
             <span className="ev-hero3-tagline">
               {t({ bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান', en: 'Learn Without Limits, Grow Beyond Horizons' })}
             </span>
-            {/* Direct answer (12 Dec 2026): one factual sentence
-                saying what Eduvelto is — the hero previously never
-                stated it, so neither visitors nor search snippets
-                got a plain definition from the homepage. */}
-            <span style={{ display: 'block', marginTop: 8, fontSize: 15, fontWeight: 500, lineHeight: 1.6 }}>
+            {/* Niche statement (owner brief, 22 Dec 2026): the
+                homepage opens by saying plainly what Eduvelto is —
+                Bangladesh's free platform for university admission
+                and government & private job preparation. The four
+                core categories below the hero carry the same
+                niche; store, tools and dictionary remain on the
+                homepage after them. */}
+            <span className="ev-hero3-niche">
               {t({
-                bn: 'Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য ফ্রি অনলাইন শিক্ষা প্ল্যাটফর্ম — বই ও পাঠ, পরীক্ষা ও ভর্তি প্রস্তুতি, ডিকশনারি আর দরকারি অনলাইন টুল এক জায়গায়।',
-                en: 'Eduvelto is a free online education platform for students in Bangladesh — books and lessons, exam and admission preparation, a dictionary and useful online tools in one place.',
+                bn: 'Eduvelto — বাংলাদেশে বিশ্ববিদ্যালয় ভর্তি ও সরকারি-বেসরকারি চাকরির প্রস্তুতির ফ্রি প্ল্যাটফর্ম। সঙ্গে প্রশ্ন ব্যাংক, শিক্ষা ও পরীক্ষার খবর, স্টোর, টুলস, ওয়ার্ল্ড ডিকশনারি ও ল্যাঙ্গুয়েজ একাডেমি (স্পোকেন ইংলিশ)।',
+                en: 'Eduvelto — a free platform in Bangladesh for university admission and government & private job preparation, with a question bank, education & exam news, a store, tools, the World Dictionary and the Language Academy (Spoken English).',
               })}
             </span>
           </p>
@@ -1334,6 +1410,70 @@ export default function HomePage() {
         <AnnouncementTicker />
       </Suspense>
       <PageShell titleBn="হোম" titleEn="Home" wide hideHomeLink hideTitle maxWidth={1240}>
+
+        {/* Core categories (owner brief, 22 Dec 2026): the four
+            main categories of the homepage niche — Job Circular
+            & Notice, Admission Corner, Question Bank, Education
+            & Exam News — first below the hero, each linking to
+            its real existing page with real sub-links. Store,
+            tools and dictionary follow below (Explore row,
+            Digital Store, trio) — nothing is removed. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'মূল বিভাগ', en: 'Main categories' })}>
+          <div className="ev-rd-head">
+            <h2>{t({ bn: 'মূল বিভাগ', en: 'Main Categories' })}</h2>
+          </div>
+          <div className="ev-core-cats">
+            {CORE_CATEGORIES.map((c) => (
+              <div key={c.id} className="ev-core-cat">
+                <span className="ev-core-cat-icon" aria-hidden="true">
+                  {c.icon}
+                </span>
+                <h3>
+                  <Link to={c.to}>{t({ bn: c.titleBn, en: c.titleEn })}</Link>
+                </h3>
+                <p>{t({ bn: c.descBn, en: c.descEn })}</p>
+                <ul className="ev-core-cat-links">
+                  {c.links.map((l) => (
+                    <li key={l.to + l.en}>
+                      <Link to={l.to}>{t({ bn: l.bn, en: l.en })}</Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link to={c.to} className="ev-core-cat-cta">
+                  {t({ bn: c.ctaBn, en: c.ctaEn })}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Daily Current Affairs (22 Dec 2026): dated, sourced list
+            right after the four core categories; same component as
+            the News hub, slim static data (no news-bank import). */}
+        <CurrentAffairsSection />
+
+        {/* World Dictionary + Language Academy (owner order 22 Dec
+            2026): both keep a clear, named place on the homepage —
+            explicit cards with the exact English names in both
+            languages, linking to the existing /dictionary and
+            /english-course (Eduvelto Speak) pages. No URL change,
+            nothing deleted or redirected. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'World Dictionary ও Language Academy', en: 'World Dictionary and Language Academy' })}>
+          <div className="ev-core-cats">
+            <div className="ev-core-cat">
+              <span className="ev-core-cat-icon" aria-hidden="true"><BookIcon /></span>
+              <h3><Link to="/dictionary">World Dictionary</Link></h3>
+              <p>{t({ bn: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি শব্দের বাংলা অর্থ, উদাহরণ, সমার্থক ও বিপরীত শব্দ।', en: 'English to Bangla meanings, examples, synonyms and antonyms.' })}</p>
+              <Link to="/dictionary" className="ev-core-cat-cta">{t({ bn: 'World Dictionary খুলুন →', en: 'Open World Dictionary →' })}</Link>
+            </div>
+            <div className="ev-core-cat">
+              <span className="ev-core-cat-icon" aria-hidden="true"><ChatIcon /></span>
+              <h3><Link to="/english-course">Language Academy</Link></h3>
+              <p>{t({ bn: 'ল্যাঙ্গুয়েজ একাডেমি — স্পোকেন ইংলিশ (Eduvelto Speak), ধাপে ধাপে ইংরেজি শিখুন।', en: 'Spoken English (Eduvelto Speak) — learn English step by step.' })}</p>
+              <Link to="/english-course" className="ev-core-cat-cta">{t({ bn: 'Language Academy খুলুন →', en: 'Open Language Academy →' })}</Link>
+            </div>
+          </div>
+        </section>
 
         {/* Explore Eduvelto — the eight REAL pillar cards (owner
             mockup 3, 30 Nov 2026 + Verified Answers, Day 4, 1 Dec 2026): the mockup's pastel row, bilingual

@@ -4,16 +4,16 @@
 // with "মক শুরু করুন" → /jobs/mock/:docId. Empty bank ⇒ the
 // same honest empty copy the hub showed before (no fake
 // readiness). Signed-out visitors see the LIST too — published
-// definitions are readable without sign-in (Step 9 rules) — with
-// "লগইন করে মক দিন" buttons instead of start buttons (D2).
+// definitions are readable without sign-in — and take the FREE
+// guest model test instead (owner order 22 Dec 2026: login chara
+// free model test); the saved mock itself stays signed-in-only
+// in firestore.rules, so login is for saved progress.
 //
 // LANGUAGE: UI text is Bangla + English via useLanguage(). Mock
 // titles and pattern lines come from the lib's En variants.
 
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { Link } from './LangLink';
-import { loginState } from '../lib/loginReturn';
 import { Card, LinkButton, Reveal } from './ui';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -24,9 +24,6 @@ import { BANK_POST_OPTIONS } from '../lib/jobLiveExam';
 
 export default function JobMockTab({ def }: { def: JobExamDef }) {
   const { user } = useAuth();
-  const location = useLocation();
-  // Sections audit (24 Nov 2026): return here after sign-in.
-  const back = loginState(location.pathname + location.search);
   const { t, lang } = useLanguage();
   const [loading, setLoading] = useState(true);
   const [mocks, setMocks] = useState<JobMockWithId[]>([]);
@@ -101,8 +98,8 @@ export default function JobMockTab({ def }: { def: JobExamDef }) {
           </p>
           {!user ? (
             <p style={{ margin: 0 }}>
-              <Link to="/login" state={back} style={{ fontWeight: 600 }}>
-                {t({ bn: 'লগইন করুন →', en: 'Log in →' })}
+              <Link to="/jobs/syllabus-mock/bcs" style={{ fontWeight: 600 }}>
+                {t({ bn: 'লগইন ছাড়া ফ্রি মডেল টেস্ট দিন →', en: 'Take the free model test — no login →' })}
               </Link>
             </p>
           ) : (
@@ -135,8 +132,8 @@ export default function JobMockTab({ def }: { def: JobExamDef }) {
                   {t({ bn: 'মক শুরু করুন →', en: 'Start the mock →' })}
                 </LinkButton>
               ) : (
-                <LinkButton to="/login" state={back} variant="accent">
-                  {t({ bn: 'লগইন করে মক দিন →', en: 'Log in to take the mock →' })}
+                <LinkButton to="/jobs/syllabus-mock/bcs" variant="accent">
+                  {t({ bn: 'লগইন ছাড়া ফ্রি মডেল টেস্ট দিন →', en: 'Free model test — no login →' })}
                 </LinkButton>
               )}
             </Card>

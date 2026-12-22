@@ -56,7 +56,7 @@ describe('homepage pillar cards', () => {
       ['job-preparation', '/jobs', 'Prepare for your dream job with expert resources.'],
       ['admission-preparation', '/admissions', 'Get ready for university and higher studies.'],
       ['useful-tools', '/tools', 'Boost productivity with powerful online tools.'],
-      ['library', '/library', 'NCTB books, lessons and exams — for every class.'],
+      ['library', '/library', 'Question banks, lessons and exams — Class 8, 9–10, HSC, Madrasa and Technical.'],
       ['question-maker', '/question-paper-generator', 'Build chapter-wise question papers — in simple steps.'],
       ['answers', '/answers', 'Answers to hard questions — with source links.'],
     ];
@@ -406,6 +406,101 @@ describe('global homepage pillars + tagline (owner brief, 17 Dec 2026)', () => {
     // 390px: single shrinkable column; three columns on desktop.
     expect(block).toContain('grid-template-columns: minmax(0, 1fr)');
     expect(block).toContain('grid-template-columns: repeat(3, minmax(0, 1fr))');
+    expect(block).toContain('min-width: 0');
+  });
+});
+
+describe('homepage niche + four core categories (owner brief, 22 Dec 2026)', () => {
+  function coreBlock(): string {
+    const m = PAGE_SRC.match(/const CORE_CATEGORIES = \[([\s\S]*?)\n\];/);
+    expect(m, 'CORE_CATEGORIES array not found in HomePage.tsx').not.toBeNull();
+    return m![1];
+  }
+
+  it('hero opens with the niche statement in Bangla and English', () => {
+    expect(PAGE_SRC).toContain('className="ev-hero3-niche"');
+    expect(PAGE_SRC).toContain('বাংলাদেশে বিশ্ববিদ্যালয় ভর্তি ও সরকারি-বেসরকারি চাকরির প্রস্তুতির ফ্রি প্ল্যাটফর্ম');
+    expect(PAGE_SRC).toContain('a free platform in Bangladesh for university admission and government & private job preparation');
+    // Niche sits inside the hero, above the search form.
+    const niche = PAGE_SRC.indexOf('ev-hero3-niche');
+    expect(niche).toBeGreaterThan(PAGE_SRC.indexOf('className="ev-hero3-title"'));
+    expect(niche).toBeLessThan(PAGE_SRC.indexOf('className="ev-hero3-search"'));
+  });
+
+  it('four categories in brief order, each to its real existing page', () => {
+    const block = coreBlock();
+    const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
+    expect(ids).toEqual(['job-circular-notice', 'admission-corner', 'question-bank', 'education-exam-news']);
+    const expected: [string, string, string, string][] = [
+      ['job-circular-notice', '/jobs/circulars', 'Job Circular & Notice', 'চাকরি সার্কুলার ও নোটিশ'],
+      ['admission-corner', '/admissions', 'Admission Corner', 'ভর্তি কর্নার'],
+      ['question-bank', '/library', 'Question Bank', 'প্রশ্ন ব্যাংক'],
+      ['education-exam-news', '/news', 'Education & Exam News', 'শিক্ষা ও পরীক্ষার খবর'],
+    ];
+    for (const [id, to, titleEn, titleBn] of expected) {
+      const entry = block.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
+      expect(entry, `${id} category entry not found`).not.toBeNull();
+      expect(entry![1]).toContain(`to: '${to}'`);
+      expect(entry![1]).toContain(`titleEn: '${titleEn}'`);
+      expect(entry![1]).toContain(`titleBn: '${titleBn}'`);
+      expect(entry![1]).toContain("descBn: '");
+      expect(entry![1]).toContain("descEn: '");
+    }
+  });
+
+  it('sub-links are real routes only — admission units, practice banks, circulars, news', () => {
+    const block = coreBlock();
+    for (const to of [
+      '/jobs/circulars',
+      '/jobs',
+      '/jobs/calendar',
+      '/admissions/du/ka',
+      '/admissions/medical/mbbs',
+      '/admissions/engineering/buet',
+      '/admissions/gst/a',
+      '/answers/du-ka-unit-pattern',
+      '/answers/medical-admission-pattern',
+      '/jobs/practice-drafts',
+      '/admissions/practice-drafts',
+      '/library',
+      '/news',
+    ]) {
+      expect(block).toContain(`to: '${to}'`);
+    }
+    // No invented guideline/suggestion destinations.
+    expect(block).not.toContain('guideline');
+    expect(block).not.toContain('/suggestions');
+  });
+
+  it('categories render first below the hero; store, tools and dictionary stay below', () => {
+    expect(PAGE_SRC).toContain('className="ev-core-cats"');
+    expect(PAGE_SRC).toContain('{CORE_CATEGORIES.map((c) => (');
+    const order = [
+      PAGE_SRC.indexOf('className="ev-core-cats"'),
+      PAGE_SRC.indexOf('className="ev-rd-hubs"'),
+      PAGE_SRC.indexOf("en: 'Digital Store' })"),
+      PAGE_SRC.indexOf('className="ev-home-trio"'),
+    ];
+    expect(order.every((i) => i > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    // Tools + dictionary pillars are still on the homepage.
+    const pillars = pillarsBlock();
+    expect(pillars).toContain("to: '/tools'");
+    expect(pillars).toContain("to: '/dictionary'");
+  });
+
+  it('category styles use Eduvelto colours and cannot overflow mobile', () => {
+    const start = CSS_SRC.indexOf('.ev-hero3-niche');
+    const end = CSS_SRC.indexOf('/* ---------- education grid ---------- */');
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const block = CSS_SRC.slice(start, end);
+    expect(block).toContain('#0a3d2c');
+    expect(block).toContain('#d9a441');
+    expect(block).toContain('#f4f1e9');
+    expect(block).toContain('background: #fff');
+    expect(block).toContain('grid-template-columns: minmax(0, 1fr)');
+    expect(block).toContain('grid-template-columns: repeat(4, minmax(0, 1fr))');
     expect(block).toContain('min-width: 0');
   });
 });
