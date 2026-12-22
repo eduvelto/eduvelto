@@ -79,7 +79,7 @@ export default function DirectoryPage() {
       return s as CascadeSelection['stream'];
     }
     const type = searchParams.get('type') ?? '';
-    if (type === 'SSC' || type === 'HSC') return 'general';
+    if (type === 'SSC' || type === 'HSC' || type === 'Class 8') return 'general';
     if (type === 'Madrasa') return 'madrasa';
     if (type === 'Technical') return 'technical';
     return '';
@@ -89,6 +89,7 @@ export default function DirectoryPage() {
     const l = searchParams.get('level') ?? '';
     if (s && l && cascadeStreamDef(s)?.levels.some((d) => d.value === l)) return l;
     const type = searchParams.get('type') ?? '';
+    if (type === 'Class 8') return 'Lower Secondary';
     if (type === 'SSC') return 'Secondary';
     if (type === 'HSC') return 'Higher Secondary';
     return '';
