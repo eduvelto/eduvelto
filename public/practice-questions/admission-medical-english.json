@@ -758,8 +758,8 @@
           "text": "He proposed to see a doctor"
         }
       ],
-      "correctLetter": "B",
-      "explanation": "“had better” পরামর্শ বোঝায়, তাই indirect রূপে advised ব্যবহৃত হয়।",
+      "correctLetter": "A",
+      "explanation": "“had better” পরামর্শ বোঝায়, তাই indirect রূপ: He advised me to see a doctor।",
       "topic": "ভয়েস, ন্যারেশন ও রূপান্তর",
       "difficulty": "medium",
       "source": ""
@@ -1067,7 +1067,7 @@
       "options": [
         {
           "letter": "A",
-          "text": "gave a good speech"
+          "text": "spoke a good speech"
         },
         {
           "letter": "B",
@@ -1083,7 +1083,7 @@
         }
       ],
       "correctLetter": "D",
-      "explanation": "বক্তৃতা দেওয়ার ক্ষেত্রে সঠিক collocation হলো make a speech।",
+      "explanation": "বক্তৃতা দেওয়ার সঠিক collocation হলো make a speech (give a speech-ও হয়)।",
       "topic": "ইডিয়ম ও ফ্রেজ",
       "difficulty": "medium",
       "source": ""

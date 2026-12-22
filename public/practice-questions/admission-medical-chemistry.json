@@ -1252,7 +1252,7 @@
     },
     {
       "id": "PYQ-MED-165",
-      "questionText": "NTP তে 2.24 L গ্যাসে কয়টি CO2 অণু থাকে?",
+      "questionText": "STP-তে (0°C, 1 atm) 2.24 L গ্যাসে কয়টি CO₂ অণু থাকে?",
       "options": [
         {
           "letter": "A",
@@ -1272,14 +1272,14 @@
         }
       ],
       "correctLetter": "B",
-      "explanation": "NTP-তে ২.২৪ L গ্যাসে থাকে ০.১ মোল অণু, অর্থাৎ ৬.০২৩ × ১০²²টি CO2 অণু।",
+      "explanation": "STP-তে ২২.৪ L গ্যাস = ১ মোল। তাই ২.২৪ L = ০.১ মোল = ০.১ × ৬.০২৩ × ১০²³ = ৬.০২৩ × ১০²²টি CO₂ অণু।",
       "topic": "পরিমাণগত রসায়ন",
       "difficulty": "medium",
       "source": ""
     },
     {
       "id": "PYQ-MED-166",
-      "questionText": "বরফ গঠনে একটি অক্সিজেন পরমাণু কয়টি H-বন্ধন বিদ্যমান?",
+      "questionText": "বরফের কেলাসে প্রতিটি পানির অণু কয়টি হাইড্রোজেন বন্ধনে অংশ নেয়?",
       "options": [
         {
           "letter": "A",
@@ -1298,8 +1298,8 @@
           "text": "5"
         }
       ],
-      "correctLetter": "B",
-      "explanation": "বরফের কেলাসে প্রতিটি অক্সিজেন পরমাণু দুটি হাইড্রোজেন পরমাণুর সঙ্গে সরাসরি যুক্ত থাকে।",
+      "correctLetter": "C",
+      "explanation": "বরফে প্রতিটি পানির অণু ৪টি হাইড্রোজেন বন্ধনে অংশ নেয় — নিজের দুটি H দিয়ে দুটি এবং অক্সিজেনের দুটি নিঃসঙ্গ জোড় দিয়ে আরও দুটি। তাই বরফের গঠন খোলা ও ঘনত্ব পানির চেয়ে কম।",
       "topic": "পর্যায় ধর্ম ও বন্ধন",
       "difficulty": "medium",
       "source": ""
@@ -1796,7 +1796,7 @@
       "options": [
         {
           "letter": "A",
-          "text": "H₂S + SO₂ → 2H₂O + 3 S"
+          "text": "2H₂S + SO₂ → 2H₂O + 3S"
         },
         {
           "letter": "B",
@@ -1804,15 +1804,15 @@
         },
         {
           "letter": "C",
-          "text": "NaOH + HCl → NaCl + H₂"
+          "text": "NaOH + HCl → NaCl + H₂O"
         },
         {
           "letter": "D",
-          "text": "CaF₂ + 2AgNO₃ → 2 AgF + Ca(NO₃)₂"
+          "text": "CaF₂ + 2AgNO₃ → 2AgF + Ca(NO₃)₂"
         }
       ],
       "correctLetter": "A",
-      "explanation": "এই বিক্রিয়ায় সালফার একই সঙ্গে জারিত ও বিজারিত হয়, তাই এটি redox বিক্রিয়া।",
+      "explanation": "এই বিক্রিয়ায় H₂S-এর সালফার (−২) জারিত হয়ে ও SO₂-এর সালফার (+৪) বিজারিত হয়ে দুটোই ০ জারণ অবস্থার S-এ পরিণত হয় — তাই এটি redox বিক্রিয়া।",
       "topic": "তড়িৎ রসায়ন",
       "difficulty": "medium",
       "source": ""
@@ -1846,7 +1846,7 @@
     },
     {
       "id": "PYQ-MED-061",
-      "questionText": "10% Na₂CO₃ দ্রবণের মোলারিটি কত?",
+      "questionText": "10% (w/v) Na₂CO₃ দ্রবণের মোলারিটি কত?",
       "options": [
         {
           "letter": "A",
@@ -1866,7 +1866,7 @@
         }
       ],
       "correctLetter": "D",
-      "explanation": "১০% Na₂CO₃ দ্রবণের মোলারিটি = (১০ × ১০)/১০৬ ≈ ০.৯৪ M।",
+      "explanation": "10% (w/v) মানে ১০০ mL দ্রবণে ১০ g Na₂CO₃, অর্থাৎ ১ L-এ ১০০ g। মোলারিটি = ১০০/১০৬ ≈ ০.৯৪ M।",
       "topic": "পরিমাণগত রসায়ন",
       "difficulty": "medium",
       "source": ""
