@@ -54,8 +54,6 @@ import { SYLLABUS_MOCK_HUB_GUIDE } from '../lib/thinLane4bGuides';
 import { SYLLABUS_MOCK_BUFFER_GUIDES } from '../lib/thin300Lane4Guides';
 import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS } from '../lib/publicBcsEnglish';
 import {
-  BANK_STATE,
-  RECENT_REPEATED_COUNT,
   SYLLABUS_MOCK_EXAMS,
   bnDigits,
   syllabusMockPlan,
@@ -558,7 +556,7 @@ export default function SyllabusMockPage() {
                     {t({ bn: 'নম্বর', en: 'Marks' })}
                   </th>
                   <th style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
-                    {t({ bn: 'প্রশ্ন', en: 'Questions' })}
+                    {t({ bn: 'অনুশীলন', en: 'Practice' })}
                   </th>
                 </tr>
               </thead>
@@ -572,7 +570,7 @@ export default function SyllabusMockPage() {
                     <td style={{ textAlign: 'right', borderBottom: '1px solid var(--hatch-widget-border)', padding: '6px 4px' }}>
                       {s.hasNoVerifiedQuestions
                         ? t({ bn: 'এই বিষয়ে প্রশ্ন এখনো নেই', en: 'No questions for this subject yet' })
-                        : lang === 'bn' ? bnDigits(s.verifiedAvailable) : s.verifiedAvailable}
+                        : t({ bn: 'অনুশীলন করা যাবে', en: 'Available to practise' })}
                     </td>
                   </tr>
                 ))}
@@ -583,8 +581,8 @@ export default function SyllabusMockPage() {
           {plan.fullMockPossible ? null : (
             <AlertBox tone="info">
               {t({
-                bn: `পূর্ণ মক এখনো দেওয়া যাচ্ছে না — সব বিষয়ে প্রশ্ন যথেষ্ট নেই। এই পরীক্ষার পূর্ণ মকের জন্য আরও ${bnDigits(plan.fullMockShortfall)}টি প্রশ্ন লাগবে। ব্যাংকে প্রশ্ন ${bnDigits(BANK_STATE.jobVerified)}টি, কিন্তু পাবলিক বান্ডেলে এখন ${bnDigits(RECENT_REPEATED_COUNT)}টি প্রশ্ন আছে (বিসিএস ইংরেজি ব্যাচ ১-এর ৩৫টি + ৪৬তম বিসিএস প্রিলিমিনারি PYQ ১৭৩টি) — সব বিষয়ে পূর্ণ মকের জন্য যথেষ্ট নয়।`,
-                en: `A full mock is not available yet — not every subject has enough questions. A full mock for this exam needs ${plan.fullMockShortfall} more questions. The bank holds ${BANK_STATE.jobVerified} questions, but the public bundle now has ${RECENT_REPEATED_COUNT} questions (35 BCS English Batch 1 + 173 46th BCS Preliminary PYQs) — not enough in every subject for a full mock.`,
+                bn: 'পূর্ণ মক এখনো দেওয়া যাচ্ছে না — সব বিষয়ে প্রশ্ন যথেষ্ট নেই। নিচের বিষয়ভিত্তিক মক ও অনুশীলন দিয়ে প্রস্তুতি চালিয়ে যান; সব বিষয়ে প্রশ্ন তৈরি হলেই পূর্ণ মক চালু হবে।',
+                en: 'A full mock is not available yet — not every subject has enough questions. Keep preparing with the section mocks and practice below; the full mock will open once every subject is ready.',
               })}
             </AlertBox>
           )}
@@ -703,6 +701,29 @@ export default function SyllabusMockPage() {
               </p>
             </Card>
           )}
+
+          <Card style={{ marginTop: 12 }}>
+            <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+              {t({ bn: 'আরও অনুশীলন করুন', en: 'Keep Practising' })}
+            </h2>
+            <p style={{ margin: '0 0 10px', lineHeight: 1.8 }}>
+              {t({
+                bn: 'এই পরীক্ষার বিষয়ভিত্তিক অনুশীলন ও কমন প্রস্তুতি থেকে প্রতিদিন অনুশীলন করুন।',
+                en: 'Practise daily from this exam’s subject practice and the common preparation hub.',
+              })}
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <LinkButton to={`/jobs/${examSlug}`} variant="primary">
+                {t({ bn: 'এই পরীক্ষার প্রস্তুতি পাতা', en: 'This exam’s preparation page' })}
+              </LinkButton>
+              <LinkButton to="/jobs/common" variant="outline">
+                {t({ bn: 'কমন প্রস্তুতি', en: 'Common preparation' })}
+              </LinkButton>
+              <LinkButton to="/jobs/circulars" variant="outline">
+                {t({ bn: 'চলমান বিজ্ঞপ্তি', en: 'Running circulars' })}
+              </LinkButton>
+            </div>
+          </Card>
 
           <Card style={{ marginTop: 12 }}>
             <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
@@ -848,8 +869,8 @@ export default function SyllabusMockPage() {
             {liveMode && liveBySubject.length > 0 ? (
               <p style={{ margin: '6px 0 0', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
                 {t({
-                  bn: `এই পেপার ${bnDigits(livePoolSize)}টি প্রশ্ন থেকে নেওয়া — ${liveBySubject.map((s) => `${s.bn} ${bnDigits(s.count)}`).join(' · ')}। একই তারিখে সবাই একই পেপার পায়।`,
-                  en: `This paper was drawn from ${livePoolSize} questions — ${liveBySubject.map((s) => `${s.en} ${s.count}`).join(' · ')}. Everyone on the same date gets the same paper.`,
+                  bn: `এই পেপারে বিষয় অনুযায়ী প্রশ্ন এসেছে — ${liveBySubject.map((s) => s.bn).join(' · ')}। একই তারিখে সবাই একই পেপার পায়।`,
+                  en: `This paper draws questions by subject — ${liveBySubject.map((s) => s.en).join(' · ')}. Everyone on the same date gets the same paper.`,
                 })}
               </p>
             ) : null}

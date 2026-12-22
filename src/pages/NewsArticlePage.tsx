@@ -205,6 +205,7 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
       data.slug === 'postal-central-circle-recruitment-490-posts-2026' ||
       data.slug === 'acc-recruitment-159-posts-2026' ||
       data.slug === 'bwdb-recruitment-879-posts-2026' ||
+      data.slug === 'bangladesh-bank-assistant-director-recruitment-2026' ||
       data.slug === 'bbs-recruitment-196-posts-2026' ? (
         <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
           <Link
@@ -234,7 +235,9 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
                                   : data.slug === 'acc-recruitment-159-posts-2026'
                                     ? '/store/acc-recruitment-note-december-2026'
                                     : data.slug === 'bwdb-recruitment-879-posts-2026'
-                                      ? '/store/bwdb-work-assistant-note'
+                                      ? '/store/bwdb-recruitment-note'
+                                      : data.slug === 'bangladesh-bank-assistant-director-recruitment-2026'
+                                        ? '/store/bangladesh-bank-assistant-director-note'
                                       : data.slug === 'bbs-recruitment-196-posts-2026'
                                         ? '/store/bbs-recruitment-note'
                                       : '/store/medical-last-minute-note'
