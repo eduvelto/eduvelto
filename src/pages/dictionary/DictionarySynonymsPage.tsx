@@ -81,8 +81,8 @@ export default function DictionarySynonymsPage() {
       </section>
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: `শুরুর সংস্করণ — কিছু শব্দের সমার্থক/বিপরীত শব্দ রেকর্ড করা আছে। বাকিগুলোর জন্য “এখনো রেকর্ড করা হয়নি” দেখানো হয়।`,
-          en: `Starter version — verified synonyms/antonyms exist for some words; some synonyms are AI-generated and labelled human-verification-pending. Other words show “not yet recorded”.`,
+          bn: `শব্দ খুঁজলে তার সমার্থক ও বিপরীত শব্দ দেখা যায়। কোনো শব্দের সমার্থক তালিকায় না থাকলে মূল অভিধানে শব্দটির অর্থ ও উদাহরণ দেখুন।`,
+          en: `Search a word to see its synonyms and antonyms. If a word has no synonym list here, open its main dictionary entry for meaning and examples.`,
         })}
       </p>
       <label htmlFor="synonyms-query" style={{ display: 'block', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>

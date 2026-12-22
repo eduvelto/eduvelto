@@ -105,7 +105,7 @@ export default function AdmissionsIndexPage() {
             the full Admission draft bank (977) as PRACTICE — login-free,
             never Verified. */}
         <LinkButton to="/admissions/practice-drafts" variant="primary">
-          {t({ bn: 'অনুশীলন প্রশ্ন (খসড়া)', en: 'Practice questions (drafts)' })}
+          {t({ bn: 'অনুশীলনী প্রশ্ন', en: 'Practice questions' })}
         </LinkButton>
       </p>
 

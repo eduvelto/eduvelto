@@ -66,8 +66,8 @@ export default function CertificatePolicyPage() {
               academic certificate.
             </li>
             <li>
-              <strong>Eduvelto Speak course-completion certificate:</strong> Eduvelto&rsquo;s
-              official course-completion certificate, issued when a learner finishes all lessons
+              <strong>Eduvelto Speak course-completion certificate:</strong> Eduvelto&rsquo;s own
+              course-completion certificate, issued when a learner finishes all lessons
               of a Speak unit and scores 70% or more in the unit&rsquo;s final test. It is
               Eduvelto&rsquo;s own certificate — it is <strong>not</strong> a government
               certificate and <strong>not</strong> an academic credential.
@@ -91,7 +91,7 @@ export default function CertificatePolicyPage() {
             বা তার বেশি নম্বর পেলে দেওয়া হয়। এটি কোনো অফিসিয়াল বা একাডেমিক সার্টিফিকেট নয়।
           </li>
           <li>
-            <strong>Eduvelto Speak কোর্স-সমাপনী সার্টিফিকেট:</strong> Eduvelto-র অফিসিয়াল
+            <strong>Eduvelto Speak কোর্স-সমাপনী সার্টিফিকেট:</strong> Eduvelto-র নিজের
             কোর্স-সমাপনী সার্টিফিকেট — কোনো Speak ইউনিটের সব পাঠ শেষ করে চূড়ান্ত পরীক্ষায়
             ৭০% বা তার বেশি নম্বর পেলে দেওয়া হয়। এটি Eduvelto-র নিজের সার্টিফিকেট — এটি{' '}
             <strong>কোনো সরকারি সার্টিফিকেট নয়</strong> এবং <strong>কোনো একাডেমিক যোগ্যতাও

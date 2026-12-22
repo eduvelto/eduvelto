@@ -73,8 +73,8 @@ export default function JobsPage() {
       </p>
       <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 20px' }}>
         {t({
-          bn: 'শুরু করতে প্রথমে আপনার মোড বেছে নিন — নতুন হলে বিগিনার, অভিজ্ঞ হলে অ্যাডভান্সড। তারপর বিষয় ধরে অনুশীলন করুন, মক টেস্ট দিন, আর ভুল প্রশ্নগুলো ভুলের খাতায় জমা রেখে দুর্বল জায়গা ঠিক করুন। অনুশীলনের প্রশ্নগুলো খসড়া — মানুষের যাচাই চলছে, তাই ভুল থাকলে জানাবেন।',
-          en: 'To start, pick your mode — Beginner if you are new, Advanced if you are experienced. Then practise by subject, take mock tests, and save your mistakes in the mistake bank to fix your weak areas. The practice questions are drafts — human verification is in progress, so please report any mistake you find.',
+          bn: 'শুরু করতে প্রথমে আপনার মোড বেছে নিন — নতুন হলে বিগিনার, অভিজ্ঞ হলে অ্যাডভান্সড। তারপর বিষয় ধরে অনুশীলন করুন, মক টেস্ট দিন, আর ভুল প্রশ্নগুলো ভুলের খাতায় জমা রেখে দুর্বল জায়গা ঠিক করুন। কোনো প্রশ্নে ভুল চোখে পড়লে জানাবেন — সংশোধন করে দেওয়া হবে।',
+          en: 'To start, pick your mode — Beginner if you are new, Advanced if you are experienced. Then practise by subject, take mock tests, and save your mistakes in the mistake bank to fix your weak areas. If you spot a mistake in any question, please report it — it will be corrected.',
         })}
       </p>
 
@@ -158,10 +158,10 @@ export default function JobsPage() {
             its exam hub page (JobHubPage). */}
         <Card>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
-            {t({ bn: 'খসড়া প্রশ্নে অনুশীলন', en: 'Practice with Draft Questions' })}
+            {t({ bn: 'অনুশীলনী প্রশ্নে অনুশীলন', en: 'Practice Questions' })}
           </div>
           <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: 'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী।', en: 'Draft questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject.' })}
+            {t({ bn: 'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলনী প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী।', en: 'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject.' })}
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/practice-drafts" variant="accent">

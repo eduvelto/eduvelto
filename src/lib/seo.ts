@@ -3355,7 +3355,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'সার্টিফিকেট',
     titleEn: 'Spoken Certificate — Eduvelto Speak | Eduvelto',
     descriptionEn:
-      'Eduvelto Speak official course-completion certificate — finish all lessons and score 70% in the final test. Not a government or academic credential. Eduvelto.',
+      'Eduvelto Speak course-completion certificate — finish all lessons and score 70% in the final test. Not a government or academic credential. Eduvelto.',
     crumbEn: 'Certificate',
   },
   // Eduvelto Speak Phase B (1 Dec 2026): Daily Challenge, roleplay,

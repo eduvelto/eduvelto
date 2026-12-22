@@ -872,8 +872,8 @@ export default function JobSeekerDashboardPage() {
               <>
                 <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                   {t({
-                    bn: 'প্রতিদিন ভিন্ন কমন টপিক — আজকের মক এখনো প্রকাশিত হয়নি।',
-                    en: 'A different common topic every day — today’s mock is not published yet.',
+                    bn: 'প্রতিদিন ভিন্ন কমন টপিক — আজ কমন প্রস্তুতির অনুশীলন দিয়ে শুরু করুন।',
+                    en: 'A different common topic every day — start today with common-preparation practice.',
                   })}
                 </p>
                 <LinkButton to="/jobs/common" variant="outline">
@@ -890,7 +890,7 @@ export default function JobSeekerDashboardPage() {
               {t({ bn: 'সাপ্তাহিক পূর্ণ মক', en: 'Weekly full mock' })}
             </div>
             <p style={{ margin: '8px 0 10px', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.7 }}>
-              {t({ bn: 'পরিকল্পনা: প্রতি সপ্তাহে ১টি পূর্ণ মক — চক্রাকারে:', en: 'Plan: one full mock every week — rotating:' })}            </p>
+              {t({ bn: 'প্রতি সপ্তাহে পূর্ণ মক — পরীক্ষা চক্রাকারে বদলায়:', en: 'A full mock every week — the exam rotates:' })}            </p>
             <p style={{ margin: '0 0 10px', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.9 }}>
               {cycle.map((def, i) => (
                 <span key={def.slug}>
@@ -916,8 +916,8 @@ export default function JobSeekerDashboardPage() {
               <>
                 <p style={{ margin: '0 0 10px', color: '#68747B', fontSize: 14, lineHeight: 1.7 }}>
                   {t({
-                    bn: 'এই সপ্তাহের মক এখনো প্রকাশিত হয়নি।',
-                    en: 'This week’s mock is not published yet.',
+                    bn: 'কমন প্রস্তুতির পাতা থেকে সিলেবাসভিত্তিক মক ও অনুশীলন করুন।',
+                    en: 'Take a syllabus-based mock and practise from the common-preparation page.',
                   })}
                 </p>
                 <LinkButton to="/jobs/common" variant="outline">

@@ -690,12 +690,12 @@ export default function JobHubPage() {
                   <Card>
                     <span className="ev-step-num" aria-hidden="true">{t({ bn: '৪', en: '4' })}</span>
                     <div style={{ fontWeight: 700, color: 'var(--heading)', marginTop: 10 }}>
-                      {t({ bn: 'খসড়া প্রশ্নে অনুশীলন', en: 'Practice with draft questions' })}
+                      {t({ bn: 'অনুশীলনী প্রশ্নে অনুশীলন', en: 'Practice questions' })}
                     </div>
                     <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                       {t({
-                        bn: `খসড়া প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া। এগুলোর মানুষের যাচাই চলছে; উত্তর ভুল হতে পারে।`,
-                        en: `Draft questions — with answers and explanations, no login. Human verification is in progress; answers may be wrong.`,
+                        bn: `অনুশীলনী প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া অনুশীলন করা যায়।`,
+                        en: `Practice questions — with answers and explanations, practise without logging in.`,
                       })}
                     </p>
                     {/* Highlighted buttons (5 Dec 2026, owner order):

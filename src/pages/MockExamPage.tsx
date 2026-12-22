@@ -420,12 +420,8 @@ export default function MockExamPage() {
                     </p>
                     <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
                       {t({
-                        bn: cat.category === 'admission'
-                          ? 'ভর্তির খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।'
-                          : 'খসড়া প্রশ্ন আছে — এখানে শুধু প্রকাশিত প্রশ্ন দেখানো হয়।',
-                        en: cat.category === 'admission'
-                          ? 'Admission draft questions exist — only published questions are shown here.'
-                          : 'Draft questions exist — only published questions are shown here.',
+                        bn: 'অনুশীলনী প্রশ্ন দিয়ে প্রস্তুতি চালিয়ে যান।',
+                        en: 'Keep preparing with the practice questions.',
                       })}
                     </p>
                   </>

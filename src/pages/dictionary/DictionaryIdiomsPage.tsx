@@ -40,7 +40,7 @@ export default function DictionaryIdiomsPage() {
   );
 
   return (
-    <PageShell titleBn="বাগধারা ও বাক্যাংশ — শুরুর সংস্করণ" titleEn="Idioms & Phrases — Starter Set" wide>
+    <PageShell titleBn="বাগধারা ও বাক্যাংশ" titleEn="Idioms & Phrases" wide>
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'অভিধান' : 'Dictionary', to: '/dictionary' },
@@ -50,8 +50,8 @@ export default function DictionaryIdiomsPage() {
       <DictionaryTabs active="idioms" />
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: `শুরুর সংস্করণ — বহুল ব্যবহৃত বাগধারা, সহজ ইংরেজি ব্যাখ্যা ও বাংলা অর্থসহ। পূর্ণাঙ্গ বাগধারা অভিধান পরে আসবে।`,
-          en: `Starter version — widely-used idioms with plain-English explanations and Bangla meanings. The full Idioms dictionary comes later.`,
+          bn: `বহুল ব্যবহৃত বাগধারা — সহজ ইংরেজি ব্যাখ্যা, বাংলা অর্থ ও উদাহরণ বাক্যসহ। খুঁজে দেখুন, তারপর নিজের বাক্যে ব্যবহার করে অনুশীলন করুন।`,
+          en: `Widely-used idioms with plain-English explanations, Bangla meanings and example sentences. Search one, then practise it in a sentence of your own.`,
         })}
       </p>
       <label htmlFor="idioms-query" style={{ display: 'block', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
@@ -69,8 +69,8 @@ export default function DictionaryIdiomsPage() {
       {shown.length === 0 ? (
         <p style={{ fontSize: 15, marginTop: 16 }}>
           {t({
-            bn: 'এই বাগধারাটি শুরুর সংস্করণে নেই। পূর্ণাঙ্গ তালিকা এলে এখানে খোঁজা যাবে।',
-            en: 'This idiom is not in the starter set. It will be searchable here when the full list arrives.',
+            bn: 'এই বাগধারাটি এই তালিকায় নেই। অন্য শব্দ দিয়ে খুঁজুন, অথবা মূল অভিধানে শব্দটির অর্থ দেখুন।',
+            en: 'This idiom is not in this list. Try another search word, or look the word up in the main dictionary.',
           })}
         </p>
       ) : (

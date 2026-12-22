@@ -40,7 +40,6 @@ import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   COMMON_TOPICS,
-  COMMON_TOPIC_QUESTION_TARGET,
   DAILY_MOCK,
   WEEKLY_MOCK_CYCLE,
   jobExamBySlug,
@@ -139,8 +138,8 @@ export default function JobsCommonPage() {
         </h1>
         <p style={{ margin: 0, color: 'rgba(255,255,255,0.92)', fontSize: 15, lineHeight: 1.7 }}>
           {t({
-            bn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA — এই পরীক্ষাগুলোয় যে টপিকগুলো কমন, সেগুলোর অনুশীলন ও নিয়মিত মক টেস্ট এখানে থাকবে।',
-            en: 'BCS, Bank, Primary Teacher and NTRCA — practice and regular mock tests for the topics common to these exams will live here.',
+            bn: 'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA — এই পরীক্ষাগুলোয় যে টপিকগুলো কমন, সেগুলো একসঙ্গে অনুশীলন করুন এবং নিয়মিত মক টেস্ট দিন।',
+            en: 'BCS, Bank, Primary Teacher and NTRCA — practise the topics common to these exams together and take regular mock tests.',
           })}
         </p>
       </section>
@@ -159,8 +158,8 @@ export default function JobsCommonPage() {
                 // D5: the Bank day was omitted from the negative-marking
                 // sentence, and the rotation is ~9 days for 9 topics,
                 // not "in a week" (front-ends audit, same finding).
-                bn: 'প্রতিদিন ভিন্ন টপিক — ৯টি কমন টপিক প্রায় ৯ দিনে ঘুরে আসে। নেগেটিভ মার্কিং ওই দিনের চক্রের পরীক্ষার নিয়মে হবে (BCS-র দিনে −০.৫০, ব্যাংক/প্রাথমিক/NTRCA-র দিনে −০.২৫)। প্রকাশের সময় এখনো ঠিক হয়নি।',
-                en: 'A different topic every day — the 9 common topics rotate through in about 9 days. Negative marking follows that day’s cycle exam (BCS day −0.50, Bank/Primary/NTRCA day −0.25). The publish time is not decided yet.',
+                bn: 'প্রতিদিন ভিন্ন টপিক — কমন টপিকগুলো চক্রাকারে ঘুরে আসে। নেগেটিভ মার্কিং ওই দিনের চক্রের পরীক্ষার নিয়মে হবে (BCS-র দিনে −০.৫০, ব্যাংক/প্রাথমিক/NTRCA-র দিনে −০.২৫)।',
+                en: 'A different topic every day — the common topics rotate in a cycle. Negative marking follows that day’s cycle exam (BCS day −0.50, Bank/Primary/NTRCA day −0.25).',
               })}
             </p>
             {!mocksLoaded ? (
@@ -183,7 +182,14 @@ export default function JobsCommonPage() {
                 )}
               </>
             ) : (
-              <Chip tone="gold">{t({ bn: 'আজকের মক এখনো প্রকাশিত হয়নি', en: "Today's mock is not published yet" })}</Chip>
+              <>
+                <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+                  {t({ bn: 'আজ কমন টপিকের অনুশীলনী প্রশ্ন দিয়ে শুরু করুন — উত্তর ও ব্যাখ্যাসহ।', en: 'Start today with common-topic practice questions — with answers and explanations.' })}
+                </p>
+                <LinkButton to="/jobs/practice-drafts" variant="accent">
+                  {t({ bn: 'অনুশীলন শুরু করুন →', en: 'Start practice →' })}
+                </LinkButton>
+              </>
             )}
           </Card>
         </Reveal>
@@ -195,7 +201,7 @@ export default function JobsCommonPage() {
               {t({ bn: 'সাপ্তাহিক পূর্ণ মক', en: 'Weekly full mock' })}
             </div>
             <p style={{ margin: '8px 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.7 }}>
-              {t({ bn: 'পরিকল্পনা: প্রতি সপ্তাহে ১টি পূর্ণ মক — চক্রাকারে:', en: 'Plan: one full mock every week — rotating:' })}
+              {t({ bn: 'প্রতি সপ্তাহে পূর্ণ মক — পরীক্ষা চক্রাকারে বদলায়:', en: 'A full mock every week — the exam rotates:' })}
             </p>
             <ul style={{ margin: '0', paddingLeft: 20, color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.9 }}>              {cycle.map((def) => (
                 <li key={def.slug}>
@@ -224,7 +230,14 @@ export default function JobsCommonPage() {
                 )}
               </>
             ) : (
-              <Chip tone="gold">{t({ bn: 'এই সপ্তাহের মক এখন প্রকাশিত নয়', en: "This week's mock is not published right now" })}</Chip>
+              <>
+                <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+                  {t({ bn: 'সিলেবাসভিত্তিক মক টেস্টে নিজের প্রস্তুতি যাচাই করুন — অফিসিয়াল ধরন ও নেগেটিভ মার্কিংসহ।', en: 'Check your preparation with a syllabus-based mock test — official pattern and negative marking included.' })}
+                </p>
+                <LinkButton to="/jobs/syllabus-mock" variant="accent">
+                  {t({ bn: 'মক টেস্ট দিন →', en: 'Take a mock test →' })}
+                </LinkButton>
+              </>
             )}
           </Card>
         </Reveal>
@@ -284,8 +297,8 @@ export default function JobsCommonPage() {
       </Reveal>
       <p style={{ color: 'var(--muted-ivory)', margin: '-8px 0 14px', fontSize: 14, lineHeight: 1.7 }}>
         {t({
-          bn: 'পরীক্ষাগুলোর অফিসিয়াল সিলেবাসের ভিত্তিতে সাজানো তালিকা। কমন টপিকের কোনো প্রশ্ন এখন প্রকাশিত নয়।',
-          en: 'A list arranged against the exams’ official syllabuses. No common-topic questions are published right now.',
+          bn: 'পরীক্ষাগুলোর অফিসিয়াল সিলেবাসের ভিত্তিতে সাজানো তালিকা। প্রতিটি টপিক ধরে অনুশীলন করলে এক প্রস্তুতিতেই একাধিক পরীক্ষায় কাজে লাগে।',
+          en: 'A list arranged against the exams’ official syllabuses. Practising topic by topic lets one preparation serve several exams.',
         })}
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 20 }}>
@@ -302,11 +315,7 @@ export default function JobsCommonPage() {
                 </p>
               ) : null}
               <p style={{ margin: '10px 0 0' }}>
-                <Chip>{t({ bn: 'প্রাথমিক তালিকা', en: 'Preliminary list' })}</Chip>{' '}
-                <Chip tone="gold">
-                  {t({ bn: `লক্ষ্য: ~${COMMON_TOPIC_QUESTION_TARGET}টি প্রশ্ন`, en: `Target: ~${COMMON_TOPIC_QUESTION_TARGET} questions` })}
-                </Chip>{' '}
-                <Chip>{t({ bn: '০টি প্রকাশিত', en: '0 published' })}</Chip>
+                <Chip tone="gold">{t({ bn: 'কমন টপিক', en: 'Common topic' })}</Chip>
               </p>
             </Card>
           </Reveal>
@@ -317,8 +326,8 @@ export default function JobsCommonPage() {
         <Card>
           <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {t({
-              bn: 'কমন টপিকের প্রশ্ন যাচাই করে প্রকাশ করা হয়। প্রতিটি প্রশ্নে ট্যাগ থাকে — কোন কোন পরীক্ষায় প্রযোজ্য।',
-              en: 'Common-topic questions are published after review. Every question is tagged with the exams it applies to.',
+              bn: 'প্রতিটি অনুশীলনী প্রশ্নে উত্তর ও ব্যাখ্যা আছে, যাতে ভুল হলে কারণটাও বোঝা যায়।',
+              en: 'Every practice question carries its answer and explanation, so a mistake also teaches you why.',
             })}
           </p>
           <p style={{ margin: '12px 0 0' }}>

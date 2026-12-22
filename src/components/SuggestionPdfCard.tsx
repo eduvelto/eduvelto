@@ -223,6 +223,9 @@ export default function SuggestionPdfCard({ examName, available }: { examName?: 
   // Only an available product is purchasable: the flag alone never
   // enables a card whose PDF does not exist yet.
   const salesOn = SUGGESTION_PDF_SALES_ENABLED && available === true;
+  // 22 Dec 2026 (AdSense audit): a card whose PDF is not on sale is
+  // not shown at all — no unavailable-product placeholder.
+  if (!salesOn) return null;
   // NOTE (25 Nov 2026): the data-suggestion-pdf-card marker sits on
   // this plain div, NOT on <Card> — Card (ui.tsx) does not forward
   // unknown props to the DOM, so a marker on <Card> never reaches
@@ -252,22 +255,13 @@ export default function SuggestionPdfCard({ examName, available }: { examName?: 
         </p>
       ) : null}
       <p style={{ margin: '0 0 12px', lineHeight: 1.7, color: 'var(--muted)' }}>
-        {salesOn
-          ? t({
-              bn: 'পরীক্ষার আগের শেষ প্রস্তুতির জন্য সাজেশন ও মডেল টেস্ট — বিকাশ/নগদে পেমেন্ট করে TrxID দিয়ে অর্ডার করুন।',
-              en: 'Suggestion and model tests for last-minute exam preparation — pay via bKash/Nagad and order with the TrxID.',
-            })
-          : t({
-              // 28 Nov 2026 (completeness audit): honest status, no
-              // "coming soon" wording.
-              bn: 'বিষয়বস্তু যাচাই চলছে, তাই এখনো বিক্রি শুরু হয়নি। যাচাই শেষ হলে এখান থেকেই অর্ডার করা যাবে।',
-              en: 'Content is being verified, so sales have not started yet. You will be able to order from here once verification is done.',
-            })}
+        {t({
+          bn: 'পরীক্ষার আগের শেষ প্রস্তুতির জন্য সাজেশন ও মডেল টেস্ট — বিকাশ/নগদে পেমেন্ট করে TrxID দিয়ে অর্ডার করুন।',
+          en: 'Suggestion and model tests for last-minute exam preparation — pay via bKash/Nagad and order with the TrxID.',
+        })}
       </p>
-      <Button disabled={!salesOn} onClick={() => setModalOpen(true)}>
-        {salesOn
-          ? t({ bn: 'অর্ডার করুন — ৳১৪৯', en: 'Order — ৳149' })
-          : t({ bn: 'যাচাই চলছে', en: 'Verification in progress' })}
+      <Button onClick={() => setModalOpen(true)}>
+        {t({ bn: 'অর্ডার করুন — ৳১৪৯', en: 'Order — ৳149' })}
       </Button>
       {modalOpen && salesOn ? <OrderModal onClose={() => setModalOpen(false)} /> : null}
     </Card>

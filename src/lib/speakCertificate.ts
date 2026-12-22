@@ -182,6 +182,6 @@ export async function getSpeakCertificate(
  *  course-completion certificate — never a government or
  *  academic credential. */
 export const SPEAK_CERTIFICATE_OFFICIAL_LINE_BN =
-  'এটি Eduvelto-র দেওয়া একটি অফিসিয়াল কোর্স-সমাপনী সার্টিফিকেট — এটি কোনো সরকারি বা প্রাতিষ্ঠানিক (একাডেমিক) সার্টিফিকেট নয়।';
+  'এটি Eduvelto-র দেওয়া কোর্স-সমাপনী সার্টিফিকেট — এটি কোনো সরকারি বা প্রাতিষ্ঠানিক (একাডেমিক) সার্টিফিকেট নয়।';
 export const SPEAK_CERTIFICATE_OFFICIAL_LINE_EN =
-  'This is an official course-completion certificate issued by Eduvelto — it is not a government or academic credential.';
+  'This is a course-completion certificate issued by Eduvelto — it is not a government or academic credential.';

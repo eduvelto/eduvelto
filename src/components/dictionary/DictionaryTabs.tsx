@@ -30,7 +30,7 @@ import {
 
 const STATUS_DOT: Record<string, { bg: string; labelEn: string; labelBn: string }> = {
   live: { bg: '#1E7D32', labelEn: 'Live', labelBn: 'চালু' },
-  starter: { bg: '#D9A441', labelEn: 'Starter', labelBn: 'শুরু' },
+  starter: { bg: '#D9A441', labelEn: 'Themed', labelBn: 'বিষয়ভিত্তিক' },
   coming: { bg: '#9E9E9E', labelEn: 'Coming', labelBn: 'আসছে' },
 };
 
@@ -74,8 +74,8 @@ export function DictionaryTabLegend() {
   return (
     <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 16px', lineHeight: 1.6 }}>
       {lang === 'bn'
-        ? 'সবুজ বিন্দু = চালু, সোনালি = শুরুর সংস্করণ।'
-        : 'Green dot = live, gold = starter version.'}
+        ? 'সবুজ বিন্দু = সাধারণ অভিধান, সোনালি = বিষয়ভিত্তিক অভিধান।'
+        : 'Green dot = general dictionary, gold = themed dictionary.'}
     </p>
   );
 }

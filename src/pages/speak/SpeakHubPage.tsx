@@ -518,8 +518,8 @@ export default function SpeakHubPage() {
           </div>
           <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
             {lang === 'bn'
-              ? 'ইউনিটের সব পাঠ শেষ করে চূড়ান্ত পরীক্ষায় ৭০% পেলেই Eduvelto-র অফিসিয়াল কোর্স-সমাপনী সার্টিফিকেট পাবেন।'
-              : 'Finish all lessons of a unit and score 70% in its final test to earn Eduvelto’s official course-completion certificate.'}
+              ? 'ইউনিটের সব পাঠ শেষ করে চূড়ান্ত পরীক্ষায় ৭০% পেলেই Eduvelto-র কোর্স-সমাপনী সার্টিফিকেট পাবেন। এটি সরকারি বা একাডেমিক যোগ্যতা নয়।'
+              : 'Finish all lessons of a unit and score 70% in its final test to earn Eduvelto’s course-completion certificate. It is not a government or academic credential.'}
           </p>
           <LinkButton to="/english-course/speak/certificate" variant="outline">
             {lang === 'bn' ? 'সার্টিফিকেট দেখুন' : 'See the certificate'}

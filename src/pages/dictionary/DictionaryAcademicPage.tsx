@@ -23,7 +23,7 @@ import { dictCardStyle } from '../../components/dictionary/dictionaryStyles';
 export default function DictionaryAcademicPage() {
   const { lang, t } = useLanguage();
   return (
-    <PageShell titleBn="একাডেমিক অভিধান — শুরুর সংস্করণ" titleEn="Academic Dictionary — Starter Set" wide>
+    <PageShell titleBn="একাডেমিক অভিধান" titleEn="Academic Dictionary" wide>
       <Breadcrumb
         items={[
           { label: lang === 'bn' ? 'অভিধান' : 'Dictionary', to: '/dictionary' },
@@ -42,8 +42,8 @@ export default function DictionaryAcademicPage() {
       </section>
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
-          bn: `শুরুর সংস্করণ — পড়াশোনা ও পরীক্ষার কাজে লাগে এমন শব্দ, দলে সাজানো। প্রতিটি শব্দ তার নিজের ভুক্তি পাতায় যায় — সেখানে যাচাইকৃত CEFR স্তর দেখা যায়। একাডেমিক সংজ্ঞা ও শব্দ-জোট (collocation) এখনো যোগ হয়নি — তথ্য যাচাই হলে যোগ হবে।`,
-          en: `Starter version — words useful for study and exams, grouped by theme. Every word links to its own entry page — where its verified CEFR level is shown. Academic definitions and collocations are not added yet — they will be added once verified.`,
+          bn: `পড়াশোনা ও পরীক্ষার কাজে লাগে এমন শব্দ, বিষয় অনুযায়ী দলে সাজানো। প্রতিটি শব্দে ক্লিক করলে তার নিজের ভুক্তি পাতায় অর্থ, উদাহরণ ও CEFR স্তর দেখা যায়।`,
+          en: `Words useful for study and exams, grouped by theme. Click any word to open its entry page with meaning, examples and CEFR level.`,
         })}
       </p>
       {ACADEMIC_WORD_GROUPS.map((group) => (

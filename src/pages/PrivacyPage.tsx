@@ -12,8 +12,8 @@
 // (truthful script-loading disclosure: the deferred adsbygoogle.js
 // loader in src/main.tsx is described as it behaves, the
 // non-personalised wording is reconciled with Google's required
-// prior-visits disclosure, and the EEA/UK CMP status stays stated
-// as not yet in place until the owner publishes it in AdSense).
+// prior-visits disclosure; EEA/UK/Switzerland CMP consent message
+// published by the owner in AdSense on 22 Dec 2026).
 // NOTE: no ad unit renders yet (ADS_MASTER_ENABLED is false), but
 // adsbygoogle.js itself loads deferred on public pages — first
 // scroll/touch/click after load, or about 10 seconds after load —
@@ -680,38 +680,31 @@ export default function PrivacyPage() {
             <>
               <strong>কুকি ব্যানার ও EEA/UK সম্মতি:</strong> সাইটে প্রথমবার এলে একটি কুকি
               ব্যানার দেখা যায়; &ldquo;গ্রহণ করুন&rdquo; চাপলে আপনার পছন্দ ব্রাউজারে সংরক্ষিত
-              থাকে। সত্যি কথা হলো — এই ব্যানারে শুধু &ldquo;গ্রহণ করুন&rdquo; আছে,
-              &ldquo;সম্মতি দিচ্ছি না&rdquo; বিকল্প নেই; এটি Google AdSense-এর স্ক্রিপ্ট
-              বা Microsoft Clarity লোড হওয়া আটকায় না, এবং সাইটে এখনো
-              Google-সার্টিফাইড কোনো consent management platform
-              (CMP) বা EEA/UK-র জন্য Google-এর সম্মতি-বার্তা চালু নেই। বিজ্ঞাপন এখনো চালু
-              হয়নি; EEA/UK দর্শকদের বিজ্ঞাপন দেখানোর আগে প্রয়োজনীয় সম্মতি-ব্যবস্থা চালু
-              করতে হবে — ততদিন এই সীমাবদ্ধতাটি এখানে স্পষ্টভাবে জানিয়ে রাখা হলো।
+              থাকে। এই ব্যানারটি Google AdSense-এর স্ক্রিপ্ট বা Microsoft Clarity লোড হওয়া
+              আটকায় না। EEA, UK ও Switzerland-এর দর্শকদের জন্য Google-সার্টিফাইড
+              consent management platform (CMP)-এর সম্মতি-বার্তা চালু আছে — সেখানে
+              &ldquo;সম্মতি দিচ্ছি না&rdquo; (Do not consent) বিকল্পসহ নিজের পছন্দ জানানো যায়।
+              অন্য অঞ্চলের দর্শকদের এই বার্তাটি নাও দেখাতে পারে।
             </>
           ) : lang === 'es' ? (
             <>
               <strong>Banner de cookies y consentimiento EEA/Reino Unido:</strong> en su primera
               visita aparece un banner de cookies; al pulsar &ldquo;Aceptar&rdquo;, su elección se
-              guarda en el navegador. Para ser claros: este banner solo tiene
-              &ldquo;Aceptar&rdquo;, sin opción de no consentir; no impide que se carguen el
-              script de Google AdSense ni Microsoft Clarity, y el sitio aún no tiene una plataforma
-              de gestión del consentimiento (CMP) certificada por Google ni el mensaje de
-              consentimiento de Google para el EEA/Reino Unido. Los anuncios aún no han comenzado;
-              antes de mostrar anuncios a visitantes del EEA/Reino Unido habrá que activar el
-              mecanismo de consentimiento necesario — hasta entonces, esta limitación queda
-              indicada aquí con claridad.
+              guarda en el navegador. Este banner no impide que se carguen el script de Google
+              AdSense ni Microsoft Clarity. Para visitantes del EEA, el Reino Unido y Suiza está
+              activo el mensaje de consentimiento de la plataforma de gestión del consentimiento
+              (CMP) certificada por Google, con opción de no consentir. Es posible que los
+              visitantes de otras regiones no vean ese mensaje.
             </>
           ) : (
             <>
               <strong>Cookie banner and EEA/UK consent:</strong> on your first visit a cookie
-              banner appears; pressing &ldquo;Accept&rdquo; saves your choice in the browser. To
-              be clear: this banner has only &ldquo;Accept&rdquo;, with no
-              &ldquo;do not consent&rdquo; option; it does not stop the Google AdSense
-              script or Microsoft Clarity from loading, and the site does not yet have a
-              Google-certified consent management
-              platform (CMP) or Google&apos;s EEA/UK consent message in place. Ads have not
-              started yet; before ads are shown to EEA/UK visitors, the required consent
-              mechanism must be put in place — until then, this limitation is stated here openly.
+              banner appears; pressing &ldquo;Accept&rdquo; saves your choice in the browser. This
+              banner does not stop the Google AdSense script or Microsoft Clarity from loading.
+              For visitors in the EEA, the UK and Switzerland, Google&apos;s certified consent
+              management platform (CMP) consent message is in place, including a
+              &ldquo;Do not consent&rdquo; option. Visitors in other regions may not see that
+              message.
             </>
           )}
         </p>

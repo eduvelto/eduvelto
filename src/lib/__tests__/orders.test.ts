@@ -4,9 +4,9 @@
 // Guards the sales gate and the order shape: the gate is ON for the
 // Ministries PDF only (verified 400-question PDF, owner approved the
 // sale in writing 5 Dec 2026 10:22) — SUGGESTION_PDF_SALES_ENABLED
-// must stay true, and the card must keep its "যাচাই চলছে" branch
-// for every exam whose PDF does not exist yet (28 Nov 2026
-// completeness audit — was "শীঘ্রই আসছে" before).
+// must stay true, and the card stays hidden for every exam whose
+// PDF does not exist yet (22 Dec 2026 AdSense audit — no
+// sales-not-started placeholder).
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -34,9 +34,11 @@ describe('suggestion-PDF sales gate', () => {
     expect(SUGGESTION_PDF_PRICE).toBe(149);
   });
 
-  it('the card keeps the "যাচাই চলছে" branch for exams without a PDF yet', () => {
+  it('the card is hidden for exams without a PDF yet (no sales-not-started placeholder)', () => {
     const src = readFileSync(resolve(__dirname, '../../components/SuggestionPdfCard.tsx'), 'utf8');
-    expect(src).toContain('যাচাই চলছে');
+    expect(src).toContain('if (!salesOn) return null;');
+    expect(src).not.toContain('sales have not started');
+    expect(src).not.toContain('বিক্রি শুরু হয়নি');
     expect(src).toContain('SUGGESTION_PDF_SALES_ENABLED');
     // The card never claims a PDF is ready to download.
     expect(src).not.toContain('ডাউনলোড করুন');

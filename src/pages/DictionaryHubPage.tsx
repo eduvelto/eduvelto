@@ -386,7 +386,7 @@ export default function DictionaryHubPage() {
                         {lang === 'bn' ? cat.bn : cat.en}
                       </span>
                       {cat.status === 'starter' ? (
-                        <span className="ev-dict-soon">{t({ bn: 'শুরু', en: 'Starter' })}</span>
+                        <span className="ev-dict-soon">{t({ bn: 'বিষয়ভিত্তিক', en: 'Themed' })}</span>
                       ) : (
                         <span className="ev-dict-live-dot" aria-hidden="true" />
                       )}
