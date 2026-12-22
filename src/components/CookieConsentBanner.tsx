@@ -44,7 +44,8 @@ export default function CookieConsentBanner({
 
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(COOKIE_CONSENT_KEY) !== 'accepted') {
+      const saved = window.localStorage.getItem(COOKIE_CONSENT_KEY);
+      if (saved !== 'accepted' && saved !== 'rejected') {
         setVisible(true);
       }
     } catch {
@@ -73,9 +74,9 @@ export default function CookieConsentBanner({
 
   if (!visible) return null;
 
-  const accept = () => {
+  const choose = (value: 'accepted' | 'rejected') => {
     try {
-      window.localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
+      window.localStorage.setItem(COOKIE_CONSENT_KEY, value);
     } catch {
       // Storage blocked — hiding for this visit is the best we can do.
     }
@@ -99,7 +100,10 @@ export default function CookieConsentBanner({
         </Link>
         {lang === 'bn' ? 'তে।' : '.'}
       </p>
-      <button type="button" className="ev-cookie-banner-accept" onClick={accept}>
+      <button type="button" className="ev-cookie-banner-reject" onClick={() => choose('rejected')}>
+        {t({ bn: 'প্রত্যাখ্যান', en: 'Reject' })}
+      </button>
+      <button type="button" className="ev-cookie-banner-accept" onClick={() => choose('accepted')}>
         {t({ bn: 'গ্রহণ করুন', en: 'Accept' })}
       </button>
     </div>

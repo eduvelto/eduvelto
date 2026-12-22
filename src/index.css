@@ -1367,6 +1367,18 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   font-weight: 700;
   text-decoration: underline;
 }
+.ev-cookie-banner-reject {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
 .ev-cookie-banner-accept {
   flex-shrink: 0;
   min-height: 44px;
