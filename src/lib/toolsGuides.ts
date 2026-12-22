@@ -5304,9 +5304,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Optionally see the price with VAT — the VAT rate can be changed.`,
       ],
       formula: `Rule: margin % = (selling price − cost) ÷ selling price × 100. Selling price = cost ÷ (1 − margin ÷ 100). Markup is different: markup % = profit ÷ cost × 100.`,
-      example: `Example: cost ৳800 and selling price ৳1,000 give a profit of ৳200 and a margin of 20%. In reverse: cost ৳800 with a 20% margin gives a selling price of ৳1,000.`,
+      example: `Example: cost $800 and selling price $1,000 give a profit of $200 and a margin of 20%. In reverse: cost $800 with a 20% margin gives a selling price of $1,000.`,
       faq: [
-        { q: `Are margin and markup the same?`, a: `No. Margin is calculated on the selling price, markup on the cost. Buying at ৳800 and selling at ৳1,000 gives a 20% margin but a 25% markup.` },
+        { q: `Are margin and markup the same?`, a: `No. Margin is calculated on the selling price, markup on the cost. Buying at $800 and selling at $1,000 gives a 20% margin but a 25% markup.` },
         { q: `Can margin be 100%?`, a: `No, margin must be between 0% and 100%. A 100% margin would mean zero cost, which is not possible.` },
         { q: `Is the VAT rate exactly 15%?`, a: `No, 15% is only an example. The real VAT rate varies by product and rule — enter your own rate.` },
         { q: `Can the result be downloaded?`, a: `Yes, the result can be copied.` },
@@ -5344,7 +5344,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `For the reverse, enter a target interest to find the rate.`,
       ],
       formula: `Rule: simple interest = principal × rate × time ÷ 100. Total payment = principal + interest. Compound interest also charges interest on interest, so it is higher at the same rate.`,
-      example: `Example: principal ৳10,000, rate 10%, time 2 years gives simple interest = 10,000 × 10 × 2 ÷ 100 = ৳2,000, total payment ৳12,000. The same figures give compound interest of ৳2,100.`,
+      example: `Example: principal $10,000, rate 10%, time 2 years gives simple interest = 10,000 × 10 × 2 ÷ 100 = $2,000, total payment $12,000. The same figures give compound interest of $2,100.`,
       faq: [
         { q: `What is the difference between simple and compound interest?`, a: `Simple interest is charged on the principal only. Compound interest charges interest on interest too, so it grows more over time.` },
         { q: `Can time be entered in months?`, a: `Yes — put whole years in the years box and the remaining 0 to 11 months in the months box. For example, 1 year 6 months is calculated as 1.5 years.` },
@@ -5384,7 +5384,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `See how much to save each month.`,
       ],
       formula: `Rule: with 0% interest, monthly saving = (target − saved) ÷ months. With interest, the future-value formula is used. The monthly saving is always rounded UP to the next taka — so the goal is reached.`,
-      example: `Example: target ৳120,000, time 12 months, saved ৳0, interest 0% gives a monthly saving of 120,000 ÷ 12 = ৳10,000. With ৳20,000 already saved, the monthly saving is ৳8,334 (rounded up).`,
+      example: `Example: target $120,000, time 12 months, saved $0, interest 0% gives a monthly saving of 120,000 ÷ 12 = $10,000. With $20,000 already saved, the monthly saving is $8,334 (rounded up).`,
       faq: [
         { q: `Why does the interest rate default to 0?`, a: `No specific DPS or savings rate can be guaranteed — rates differ by bank. Enter your own bank rate.` },
         { q: `Why is the monthly saving rounded up?`, a: `It is rounded up to the next taka so the goal is reached. Rounding down would leave you short.` },
@@ -6130,7 +6130,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Copy the result.`,
       ],
       formula: `Rule: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where P = principal, r = monthly rate (annual rate ÷ 12 ÷ 100), n = number of months. At 0% interest, EMI = principal ÷ months.`,
-      example: `Example: a loan of ৳100,000 at 12% annual interest over 12 months gives a monthly EMI of about ৳8,885. Total payment is about ৳106,618 and total interest about ৳6,618.`,
+      example: `Example: a loan of $100,000 at 12% annual interest over 12 months gives a monthly EMI of about $8,885. Total payment is about $106,618 and total interest about $6,618.`,
       faq: [
         { q: `Will the EMI match the bank actual instalment?`, a: `Almost, but processing fees, insurance or other charges can make it differ. Check the bank terms.` },
         { q: `Why does a longer term lower the EMI?`, a: `A longer term spreads the same loan over more months, so the monthly EMI falls — but total interest rises.` },
@@ -10566,7 +10566,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the total or base price, with the VAT amount shown separately.`,
       ],
       formula: `Formulas: when adding, VAT = base × rate ÷ 100 and total = base + VAT. When removing, base = total ÷ (1 + rate ÷ 100) and VAT = total − base.`,
-      example: `Example: 15% VAT on a base of ৳1,000 is ৳150, so the total is ৳1,150. Working backwards, removing VAT from ৳1,150 gives the same ৳1,000 base.`,
+      example: `Example: 15% VAT on a base of $1,000 is $150, so the total is $1,150. Working backwards, removing VAT from $1,150 gives the same $1,000 base.`,
       faq: [
         { q: `Can I just subtract 15% from a VAT-inclusive price?`, a: `No. VAT is charged on the base price, not on the total. Divide the total by 1.15 instead; subtracting 15% directly gives the wrong answer.` },
         { q: `Is the rate 15% on everything?`, a: `No, 15% is the standard rate. Reduced rates apply to some goods and services, so enter the rate from your receipt or seller.` },
@@ -11217,7 +11217,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the yearly salary together with monthly and weekly pay.`,
       ],
       formula: `Formulas: yearly salary = hourly rate × hours per week × weeks per year. Monthly salary = yearly salary ÷ 12. Weekly salary = hourly rate × hours per week. All figures are gross pay before tax.`,
-      example: `Example: at ৳500 per hour, 40 hours a week and 52 weeks a year, yearly salary = 500 × 40 × 52 = ৳1,040,000. Monthly salary is about ৳86,666.67 and weekly salary is ৳20,000.`,
+      example: `Example: at $500 per hour, 40 hours a week and 52 weeks a year, yearly salary = 500 × 40 × 52 = $1,040,000. Monthly salary is about $86,666.67 and weekly salary is $20,000.`,
       faq: [
         { q: `How do I allow for holiday weeks?`, a: `If leave is unpaid, use fewer than 52 weeks. For four weeks of leave, enter 48 weeks.` },
         { q: `Is this take-home pay after tax?`, a: `No, it is gross pay before tax. Take-home pay depends on tax on total income.` },
@@ -11293,7 +11293,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the future value and the interest earned.`,
       ],
       formula: `Formula: future value = present value × (1 + rate)^years, with the rate as a decimal; 8% means 0.08. Interest earned = future value − present value. The rate must be 0% to 30% and years 1 to 40.`,
-      example: `Example: with a present value of ৳100,000, an 8% annual rate and 5 years, future value = 100,000 × 1.08^5 = about ৳146,932.81. Interest earned is about ৳46,932.81.`,
+      example: `Example: with a present value of $100,000, an 8% annual rate and 5 years, future value = 100,000 × 1.08^5 = about $146,932.81. Interest earned is about $46,932.81.`,
       faq: [
         { q: `How is compound interest different from simple interest?`, a: `Simple interest is paid only on the principal each year. With compounding, earlier interest joins the principal and also earns interest, so the result is larger.` },
         { q: `Can monthly deposits be included?`, a: `No, this is a one-time amount. Regular monthly deposits need a savings-goal or instalment-based calculator.` },
@@ -11331,7 +11331,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read today's value and the discount amount.`,
       ],
       formula: `Formula: present value = future value ÷ (1 + rate)^years, with the rate as a decimal. Discount amount = future value − present value. The rate must be 0% to 30% and years 1 to 40.`,
-      example: `Example: receiving ৳200,000 in 5 years at an 8% discount rate gives a present value of 200,000 ÷ 1.08^5 = about ৳136,116.64. The discount amount is about ৳63,883.36.`,
+      example: `Example: receiving $200,000 in 5 years at an 8% discount rate gives a present value of 200,000 ÷ 1.08^5 = about $136,116.64. The discount amount is about $63,883.36.`,
       faq: [
         { q: `How do I choose the discount rate?`, a: `It is usually the yearly return you expect from putting money to work. A higher rate gives a lower value today.` },
         { q: `How is this related to future value?`, a: `The two calculations reverse each other. Growing the present value at the same rate gives the future value back.` },
@@ -11369,7 +11369,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the CAGR with total growth and the growth factor.`,
       ],
       formula: `Formula: CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1, multiplied by 100 to show a percentage. Both values must be greater than zero, and the number of years must also be greater than zero.`,
-      example: `Example: from ৳10,000 to ৳18,000 over 6 years, CAGR = (18,000 ÷ 10,000)^(1 ÷ 6) − 1 = about 10.29%. Total growth is 80% and the growth factor is 1.8.`,
+      example: `Example: from $10,000 to $18,000 over 6 years, CAGR = (18,000 ÷ 10,000)^(1 ÷ 6) − 1 = about 10.29%. Total growth is 80% and the growth factor is 1.8.`,
       faq: [
         { q: `Is CAGR the same as a simple average growth?`, a: `No. CAGR compounds, so each year's growth builds on the previous year's value. A simple average does not do that.` },
         { q: `Does it work when the value falls?`, a: `Yes. If the ending value is below the starting value, CAGR is negative, showing the average yearly fall.` },
@@ -11521,7 +11521,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Add the interest rate and the tenure in whole years (1–30) to see the maximum eligible loan.`,
       ],
       formula: `Rule: EMI limit = monthly income × maximum share ÷ 100 − existing EMIs. The EMI formula is then reversed to find the principal: loan = EMI × ((1+monthly rate)^months − 1) ÷ (monthly rate × (1+monthly rate)^months).`,
-      example: `Example: with income of ৳60,000, existing EMIs of ৳5,000 and a 50% maximum share, the EMI limit is ৳25,000. At 12% a year over 5 years, the maximum loan is about ৳1,123,875.96.`,
+      example: `Example: with income of $60,000, existing EMIs of $5,000 and a 50% maximum share, the EMI limit is $25,000. At 12% a year over 5 years, the maximum loan is about $1,123,875.96.`,
       faq: [
         { q: `Will the bank lend exactly this amount?`, a: `No. Banks decide under their own limits, credit history checks and policies, so the amount may differ.` },
         { q: `What EMI share should I choose?`, a: `If a large share of income goes to EMIs, monthly expenses become hard to meet. Choose a cautious share against your own spending.` },
@@ -11559,7 +11559,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the monthly increase, annual increase and new annual salary.`,
       ],
       formula: `Formula: new salary = current salary × (1 + increment rate ÷ 100). Monthly increase = new salary − current salary. Annual increase = monthly increase × 12. This is pure arithmetic; no external rates are used.`,
-      example: `Example: with a current salary of ৳50,000 and a 10% increment, the new salary = 50,000 × 1.10 = ৳55,000. The monthly increase is ৳5,000 and the annual increase is ৳60,000.`,
+      example: `Example: with a current salary of $50,000 and a 10% increment, the new salary = 50,000 × 1.10 = $55,000. The monthly increase is $5,000 and the annual increase is $60,000.`,
       faq: [
         { q: `Will take-home pay rise by exactly this much?`, a: `No. After tax, provident fund and other deductions, the rise in hand may be somewhat smaller.` },
         { q: `Can it calculate a pay cut?`, a: `Yes, enter a negative rate to see the reduced salary. The rate must stay above −100%.` },
@@ -11597,7 +11597,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the monthly saving needed to reach it in twelve months.`,
       ],
       formula: `Formula: emergency fund = monthly essential expenses × months of cover. Monthly saving over twelve months = fund ÷ 12. More cover is wise when income is uncertain or one earner supports the household.`,
-      example: `Example: with monthly essential expenses of ৳40,000 and six months of cover, the target = 40,000 × 6 = ৳240,000. Saving over twelve months means putting aside ৳20,000 a month.`,
+      example: `Example: with monthly essential expenses of $40,000 and six months of cover, the target = 40,000 × 6 = $240,000. Saving over twelve months means putting aside $20,000 a month.`,
       faq: [
         { q: `What counts as essential expenses?`, a: `Rent, food, bills, transport and instalments that cannot be skipped; leave out luxuries.` },
         { q: `How many months of cover is enough?`, a: `The usual advice is three to six months. With uncertain income, up to nine months is safer.` },
@@ -11635,7 +11635,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Compare monthly savings with the amount at the twenty percent target.`,
       ],
       formula: `Formula: savings rate = (income − expenses) ÷ income × 100. The 50/30/20 rule suggests fifty percent of income for needs, thirty percent for wants and twenty percent for savings. A negative rate means spending is more than income.`,
-      example: `Example: with monthly income of ৳60,000 and expenses of ৳45,000, savings are ৳15,000. Rate = 15,000 ÷ 60,000 × 100 = 25%, above the twenty percent target. Savings at the target would be ৳12,000.`,
+      example: `Example: with monthly income of $60,000 and expenses of $45,000, savings are $15,000. Rate = 15,000 ÷ 60,000 × 100 = 25%, above the twenty percent target. Savings at the target would be $12,000.`,
       faq: [
         { q: `Should income be gross or take-home?`, a: `Use the income you actually spend from, so the rate reflects reality. Calculate the same way every month.` },
         { q: `Do loan instalments count as expenses?`, a: `Yes, include all monthly spending including instalments, otherwise the rate looks better than it is.` },
@@ -11673,7 +11673,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check whether the status is positive, negative or zero — equal assets and liabilities give a net worth of zero.`,
       ],
       formula: `Formula: net worth = total assets − total liabilities. A positive result means what you own is more than what you owe; a negative result means debts are larger than assets. If asset values change, the result changes too.`,
-      example: `Example: with total assets of ৳2,500,000 and total liabilities of ৳800,000, net worth = 2,500,000 − 800,000 = ৳1,700,000, a positive position.`,
+      example: `Example: with total assets of $2,500,000 and total liabilities of $800,000, net worth = 2,500,000 − 800,000 = $1,700,000, a positive position.`,
       faq: [
         { q: `What should count as assets?`, a: `Cash, bank savings, land and property, vehicles and investments at their current value.` },
         { q: `What should count as liabilities?`, a: `Outstanding bank loans, instalments, credit-card balances and personal borrowings, all together.` },
@@ -11711,7 +11711,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check whether the assessment is healthy, borderline or high.`,
       ],
       formula: `Formula: debt-to-income ratio = monthly debt payments ÷ gross monthly income × 100. Guidance: thirty-six percent or less is generally considered good, and many lenders accept up to forty-three percent. Above that, new borrowing gets hard.`,
-      example: `Example: with monthly debt payments of ৳15,000 and gross income of ৳60,000, the ratio = 15,000 ÷ 60,000 × 100 = 25%, within the healthy range.`,
+      example: `Example: with monthly debt payments of $15,000 and gross income of $60,000, the ratio = 15,000 ÷ 60,000 × 100 = 25%, within the healthy range.`,
       faq: [
         { q: `What counts as debt payments?`, a: `All loan instalments together, including minimum credit-card payments. Rent is not usually included.` },
         { q: `Which income figure should I enter?`, a: `Gross monthly income before tax and deductions, since lenders generally look at that figure.` },
@@ -11749,7 +11749,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose how often interest compounds — yearly, half-yearly, quarterly or monthly — then read the maturity value and total interest.`,
       ],
       formula: `Formula: maturity value = P × (1 + r/n)^(n×t), where P is the deposit, r the annual rate as a decimal, n the number of times interest compounds per year and t the tenure in years. This is compound interest, so interest itself earns interest.`,
-      example: `Example: a deposit of ৳100,000 at 8% for 3 years, compounded quarterly, gives 100,000 × (1 + 0.08/4)^(4×3) = ৳126,824.18 at maturity. Total interest is ৳26,824.18.`,
+      example: `Example: a deposit of $100,000 at 8% for 3 years, compounded quarterly, gives 100,000 × (1 + 0.08/4)^(4×3) = $126,824.18 at maturity. Total interest is $26,824.18.`,
       faq: [
         { q: `What happens with more frequent compounding?`, a: `The more often interest compounds, the higher the maturity value, because interest earns interest. At the same rate, monthly compounding pays more than yearly.` },
         { q: `Will I receive exactly this amount?`, a: `Your bank may deduct source tax on the interest, so what you receive may be a little less. Tax is not included in this tool.` },
@@ -11787,7 +11787,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the maturity value, total deposited and total interest.`,
       ],
       formula: `Rule: each monthly instalment earns interest for its remaining tenure at quarterly compounding, and the maturity values of all instalments are added together. Deposits are assumed at the start of each month, so the earliest instalments earn the most interest.`,
-      example: `Example: ৳5,000 a month at 7% for 12 months means ৳60,000 deposited in total. With quarterly compounding the maturity value is ৳62,310.66, so total interest is ৳2,310.66.`,
+      example: `Example: $5,000 a month at 7% for 12 months means $60,000 deposited in total. With quarterly compounding the maturity value is $62,310.66, so total interest is $2,310.66.`,
       faq: [
         { q: `How is this different from a DPS?`, a: `The idea is the same — a fixed deposit every month. In a bank DPS the bank sets the rate and rules; here you enter the rate yourself.` },
         { q: `What if I deposit at the end of the month?`, a: `This tool assumes deposits at the start of each month. Depositing at the end earns slightly less interest, so treat the result as an estimate.` },
@@ -11863,7 +11863,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the monthly EMI, total paid and total interest.`,
       ],
       formula: `Formula: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r the monthly rate (annual rate ÷ 12 ÷ 100) and n the number of instalments. This is the reducing-balance method — interest is charged on the amount still owed.`,
-      example: `Example: a loan of ৳3,000,000 at 9.5% over 20 years (240 instalments) gives a monthly EMI of ৳27,963.94. Total paid is about ৳6,711,344.55, so total interest is about ৳3,711,344.55.`,
+      example: `Example: a loan of $3,000,000 at 9.5% over 20 years (240 instalments) gives a monthly EMI of $27,963.94. Total paid is about $6,711,344.55, so total interest is about $3,711,344.55.`,
       faq: [
         { q: `Why does a longer tenure raise total interest?`, a: `A longer tenure lowers each monthly payment, but interest is paid over more months, so the total interest grows.` },
         { q: `Will the EMI change if the rate changes?`, a: `Many home loans have a floating rate. If it changes, the bank may reset the EMI or tenure; this estimate assumes a fixed rate.` },
@@ -11901,7 +11901,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the maturity value, total invested and estimated returns.`,
       ],
       formula: `Formula: FV = P × ((1+i)^n − 1) ÷ i × (1+i), where P is the monthly instalment, i the monthly return (annual rate ÷ 12 ÷ 100) and n the number of months. Instalments are assumed at the start of each month, hence the final (1+i).`,
-      example: `Example: ৳5,000 a month at an expected 12% return for 10 years (120 months) means ৳600,000 invested. The estimated maturity value is ৳1,161,695.38, so estimated returns are ৳561,695.38.`,
+      example: `Example: $5,000 a month at an expected 12% return for 10 years (120 months) means $600,000 invested. The estimated maturity value is $1,161,695.38, so estimated returns are $561,695.38.`,
       faq: [
         { q: `Is the return guaranteed?`, a: `No, market returns go up and down. The rate you enter is an assumption, and the actual result may be lower or higher.` },
         { q: `What if I raise the instalment?`, a: `A higher instalment raises both the total invested and the maturity value. Small increases as income grows make a big long-term difference.` },
@@ -11939,7 +11939,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the extra amount you would pay each month, then read the time and interest saved.`,
       ],
       formula: `Rule: first the monthly EMI comes from the standard formula — EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1). Then the payoff time for a fixed monthly payment is solved twice: once with the EMI alone, and once with EMI plus the extra payment. The difference in months and total interest is your saving.`,
-      example: `Example: a loan of ৳1,000,000 at 12% over 60 months has an EMI of ৳22,244.45. Paying an extra ৳5,000 every month clears it in 46 months — 14 months sooner — and saves about ৳82,391.50 in interest.`,
+      example: `Example: a loan of $1,000,000 at 12% over 60 months has an EMI of $22,244.45. Paying an extra $5,000 every month clears it in 46 months — 14 months sooner — and saves about $82,391.50 in interest.`,
       faq: [
         { q: `Why does paying extra save interest?`, a: `The extra payment cuts the principal directly. A smaller principal means less interest in every later month, so total interest falls.` },
         { q: `Can the bank charge a prepayment fee?`, a: `Yes, many banks charge for early or extra repayment. If a fee applies, subtract it from the saving and check the terms first.` },
@@ -11977,7 +11977,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the gross pension, monthly pension and one-time gratuity.`,
       ],
       formula: `Rule: gross pension = last basic pay × pension rate. Half of it is surrendered for a one-time gratuity, and the other half is paid monthly for life. The gratuity rate per taka depends on service: under 10 years 265, 10–15 years 260, 15–20 years 245, 20 years or more 230.`,
-      example: `Example: last basic pay ৳50,000, 25 years of service and a 90% rate give a gross pension of ৳45,000. Surrendering half leaves a monthly pension of ৳22,500, and the one-time gratuity is 22,500 × 230 = ৳5,175,000.`,
+      example: `Example: last basic pay $50,000, 25 years of service and a 90% rate give a gross pension of $45,000. Surrendering half leaves a monthly pension of $22,500, and the one-time gratuity is 22,500 × 230 = $5,175,000.`,
       faq: [
         { q: `What pension rate should I enter?`, a: `Use the pension-table rate for your service length. For 25 or more years it is generally 90%; shorter service means a lower rate.` },
         { q: `What does surrendering half mean?`, a: `Half the gross pension is exchanged for a large one-time gratuity, while the other half continues as a monthly pension for life.` },
@@ -12015,7 +12015,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the gross salary, total deductions and net pay.`,
       ],
       formula: `Rule: gross salary = basic pay + house rent + medical allowance + conveyance allowance + other allowances. Net pay = gross salary − (tax deduction + provident fund deduction). Enter zero for any item you do not have.`,
-      example: `Example: basic pay ৳30,000, house rent ৳15,000, medical ৳1,500 and conveyance ৳1,000 give a gross salary of ৳47,500. With no deductions, net pay is also ৳47,500.`,
+      example: `Example: basic pay $30,000, house rent $15,000, medical $1,500 and conveyance $1,000 give a gross salary of $47,500. With no deductions, net pay is also $47,500.`,
       faq: [
         { q: `What is the difference between gross and net pay?`, a: `Gross salary is the full amount including all allowances. After deductions are taken off, what remains is net, or take-home, pay.` },
         { q: `What if I do not get an allowance?`, a: `Enter zero in that box. That item then adds nothing, and the rest of the calculation stays correct.` },
@@ -12129,7 +12129,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter your billable hours per year and read the hourly and day rates.`,
       ],
       formula: `Rule: hourly rate = ((goal ÷ (1 − tax rate) + costs + withdrawal charges) ÷ (1 − platform fee)) ÷ billable hours per year. Day rate = hourly rate × 8. The comparison uses a 20% fee for Fiverr and a 10% example fee for Upwork.`,
-      example: `Example: a goal of ৳1,200,000, tax 10%, costs ৳120,000, a 20% Fiverr fee and 1,000 billable hours a year give an hourly rate of about ৳1,816.67 and a day rate of about ৳14,533.36.`,
+      example: `Example: a goal of $1,200,000, tax 10%, costs $120,000, a 20% Fiverr fee and 1,000 billable hours a year give an hourly rate of about $1,816.67 and a day rate of about $14,533.36.`,
       faq: [
         { q: `Is the goal before or after tax?`, a: `It is the income you want after tax. The tool grosses it up for tax.` },
         { q: `How should I estimate billable hours?`, a: `Count hours spent directly on client work; leave out holidays and admin time.` },
@@ -12166,8 +12166,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the term in years (such as 5 or 5.5).`,
         `Compare the EMI, total interest and total cost to find the cheaper loan.`,
       ],
-      formula: `Rule: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where r is the monthly rate and n the number of months. Total interest = EMI × n − principal. If no processing fee is entered, the Bangladesh Bank cap is used: up to 0.50% (maximum ৳15,000) for loans up to ৳50 lakh, and 0.30% (maximum ৳20,000) above that.`,
-      example: `Example: a ৳1,000,000 loan over 60 months at 12% has an EMI of about ৳22,244.45 and total interest of about ৳334,666.86. The same loan at 10% has an EMI of about ৳21,247.04 and total interest of about ৳274,822.68.`,
+      formula: `Rule: EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where r is the monthly rate and n the number of months. Total interest = EMI × n − principal. If no processing fee is entered, the Bangladesh Bank cap is used: up to 0.50% (maximum $15,000) for loans up to $50 lakh, and 0.30% (maximum $20,000) above that.`,
+      example: `Example: a $1,000,000 loan over 60 months at 12% has an EMI of about $22,244.45 and total interest of about $334,666.86. The same loan at 10% has an EMI of about $21,247.04 and total interest of about $274,822.68.`,
       faq: [
         { q: `Does the lowest EMI mean the cheapest loan?`, a: `No. A longer term lowers the EMI but can raise total interest. Compare total cost.` },
         { q: `How is a flat rate different from reducing balance?`, a: `A flat rate charges interest on the full principal for the whole term, so it costs more at the same rate.` },
@@ -12281,7 +12281,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the weight in grams and bhori, and the estimated value.`,
       ],
       formula: `Rule: 1 bhori = 11.664 grams = 16 ana; 1 ana = 0.729 grams. Value = weight (bhori) × rate per bhori × karat/24. For 22 karat, the purity factor is 22/24. A blank weight box counts as zero, but the total weight must be above zero; Bangla digits are accepted.`,
-      example: `Example: 2 bhori of 22-karat gold at an entered rate of ৳150,000 per bhori is worth 2 × 150,000 × 22/24 = ৳275,000. That rate is only an example, not a market price.`,
+      example: `Example: 2 bhori of 22-karat gold at an entered rate of $150,000 per bhori is worth 2 × 150,000 × 22/24 = $275,000. That rate is only an example, not a market price.`,
       faq: [
         { q: `Does the tool fetch the gold rate?`, a: `No, you always enter the per-bhori rate. Use the jewellers' association or shop rate.` },
         { q: `Why does karat change the value?`, a: `Lower karat means a smaller share of pure gold, so the same weight is worth less.` },
@@ -12509,7 +12509,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the monthly EMI, total interest, total repayment and number of instalments.`,
       ],
       formula: `Formula: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r the monthly rate (annual rate ÷ 12 ÷ 100) and n the total number of instalments. This is the reducing-balance method — interest is charged on the balance still owed.`,
-      example: `Example: a loan of ৳1,200,000 at 11% for 5 years (60 instalments) gives a monthly EMI of ৳26,090.91. Total repayment is ৳1,565,454.46, so total interest is ৳365,454.46.`,
+      example: `Example: a loan of $1,200,000 at 11% for 5 years (60 instalments) gives a monthly EMI of $26,090.91. Total repayment is $1,565,454.46, so total interest is $365,454.46.`,
       faq: [
         { q: `What happens with a bigger down payment?`, a: `The loan amount falls, so both the monthly EMI and total interest fall. Banks usually lend up to a share of the car's price.` },
         { q: `Why does a longer tenure lower the EMI?`, a: `The loan is spread over more instalments, so each payment is smaller, but interest runs for longer, so total interest rises.` },
@@ -12661,7 +12661,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter how far you ride in a month, then read the mileage, cost per kilometre and monthly cost.`,
       ],
       formula: `Rule: mileage = distance travelled ÷ fuel used. Cost per kilometre = fuel price ÷ mileage. Monthly fuel = monthly distance ÷ mileage, and monthly cost = monthly fuel × price. The most reliable measure is filling the tank, riding, then refilling to the same level.`,
-      example: `Example: travelling 180 km on 4 litres gives mileage = 180 ÷ 4 = 45 km/litre. At an example price of ৳120 per litre, cost per kilometre is ৳2.67, and riding 900 km a month needs 20 litres, costing ৳2,400.`,
+      example: `Example: travelling 180 km on 4 litres gives mileage = 180 ÷ 4 = 45 km/litre. At an example price of $120 per litre, cost per kilometre is $2.67, and riding 900 km a month needs 20 litres, costing $2,400.`,
       faq: [
         { q: `How do I measure mileage accurately?`, a: `Fill the tank and note the odometer, ride for a while, then refill to the same level. The second fill is the fuel used, and the odometer difference is the distance.` },
         { q: `When does mileage drop?`, a: `Slow traffic, sudden acceleration, heavy loads and low tyre pressure all reduce mileage. The same bike gives different mileage on different roads.` },
@@ -12699,7 +12699,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Add the binding charge per copy if needed, then read the total cost and cost per copy.`,
       ],
       formula: `Rule: cost per copy = pages × price per page + binding charge. Total cost = cost per copy × number of copies. Double-sided printing halves the sheets, but many shops still charge per printed side — ask before printing.`,
-      example: `Example: a 120-page note, 2 copies, ৳3 per page and ৳50 binding per copy gives per copy = 120 × 3 + 50 = ৳410. Total cost is 410 × 2 = ৳820, with 240 pages printed in all.`,
+      example: `Example: a 120-page note, 2 copies, $3 per page and $50 binding per copy gives per copy = 120 × 3 + 50 = $410. Total cost is 410 × 2 = $820, with 240 pages printed in all.`,
       faq: [
         { q: `What if I need no binding?`, a: `Leave the binding charge at zero. Then only the printing cost is counted.` },
         { q: `Does double-sided printing halve the cost?`, a: `It halves the paper, but if the shop charges per printed side the cost does not fall. Ask whether the price is per side or per sheet.` },
@@ -12737,7 +12737,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the cheaper pack, both unit prices and the saving percentage.`,
       ],
       formula: `Rule: price per unit = pack price ÷ quantity. The pack with the lower unit price is cheaper. Saving percentage = difference between the unit prices ÷ the higher unit price × 100. If the quantities are not in the same unit, the comparison is wrong.`,
-      example: `Example: pack A is 500 grams for ৳450, so ৳0.90 per gram. Pack B is 1000 grams for ৳800, so ৳0.80 per gram. Pack B is cheaper, saving (0.90 − 0.80) ÷ 0.90 × 100 = 11.11%.`,
+      example: `Example: pack A is 500 grams for $450, so $0.90 per gram. Pack B is 1000 grams for $800, so $0.80 per gram. Pack B is cheaper, saving (0.90 − 0.80) ÷ 0.90 × 100 = 11.11%.`,
       faq: [
         { q: `Is the bigger pack always cheaper?`, a: `No, a bigger pack sometimes has a higher price per unit than the smaller one. The calculation shows it.` },
         { q: `What if the units differ?`, a: `Convert both quantities to the same unit — for example 1 kg is 1000 grams, and 1 litre is 1000 millilitres.` },
@@ -14583,12 +14583,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the total fine in the result.`,
       ],
       formula: `Formula: fine = overdue days × daily rate. If a maximum cap is set and the calculated fine goes above it, the fine stops at the cap. A cap of 0 means there is no cap.`,
-      example: `Example: a book is 10 days overdue and the library charges 5 taka per day, with no maximum cap. Calculation: 10 × 5 = 50, so the total fine is ৳50.`,
+      example: `Example: a book is 10 days overdue and the library charges 5 taka per day, with no maximum cap. Calculation: 10 × 5 = 50, so the total fine is $50.`,
       faq: [
-        { q: `How does the maximum cap work?`, a: `Say a book is 30 days late at 5 taka a day: 30 × 5 = 150 taka. But with a cap of 100 taka entered, the fine stops at ৳100.` },
+        { q: `How does the maximum cap work?`, a: `Say a book is 30 days late at 5 taka a day: 30 × 5 = 150 taka. But with a cap of 100 taka entered, the fine stops at $100.` },
         { q: `Where do I find the daily rate?`, a: `The rate follows your own library's rules, so check its notice or desk and enter that rate.` },
         { q: `What if several books are overdue?`, a: `Calculate each book separately and add the fines together, since the overdue days may differ from book to book.` },
-        { q: `What happens with 0 overdue days?`, a: `The fine shows as ৳0, because 0 × the daily rate = 0. Returning on time means no fine.` },
+        { q: `What happens with 0 overdue days?`, a: `The fine shows as $0, because 0 × the daily rate = 0. Returning on time means no fine.` },
       ],
     },
   },
@@ -14849,7 +14849,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the monthly EMI, total interest, total repayment and number of instalments.`,
       ],
       formula: `Formula (reducing balance): EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r = annual rate ÷ 12 ÷ 100, and n is the tenure in months. Total interest = EMI × n − P. At a 0% rate, EMI = P ÷ n.`,
-      example: `Example: a loan of ৳180,000 at 13% a year for 3 years (36 months). r = 13 ÷ 1200 ≈ 0.010833. EMI = 180000 × 0.010833 × (1.010833)^36 ÷ ((1.010833)^36 − 1) ≈ ৳6,064.91. Total repayment is 6,064.91 × 36 ≈ ৳218,336.81, so total interest is about ৳38,336.81.`,
+      example: `Example: a loan of $180,000 at 13% a year for 3 years (36 months). r = 13 ÷ 1200 ≈ 0.010833. EMI = 180000 × 0.010833 × (1.010833)^36 ÷ ((1.010833)^36 − 1) ≈ $6,064.91. Total repayment is 6,064.91 × 36 ≈ $218,336.81, so total interest is about $38,336.81.`,
       faq: [
         { q: `What does a bigger down payment do?`, a: `A bigger down payment means a smaller loan, so both the monthly EMI and the total interest go down.` },
         { q: `Are registration and insurance part of the loan?`, a: `Usually not — budget for registration and insurance on top of the bike's price.` },
@@ -14887,7 +14887,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the monthly instalment, total payment and total interest.`,
       ],
       formula: `Formula (reducing balance): EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the purchase amount, r = annual rate ÷ 1200, and n is the tenure in months. Total interest = EMI × n − P. At a 0% rate there is no interest — EMI = P ÷ n.`,
-      example: `Example: a purchase of ৳50,000 at 24% a year over 12 months. r = 24 ÷ 1200 = 0.02. EMI = 50000 × 0.02 × (1.02)^12 ÷ ((1.02)^12 − 1) ≈ ৳4,727.98. Total payment is 4,727.98 × 12 ≈ ৳56,735.76, so total interest is about ৳6,735.76.`,
+      example: `Example: a purchase of $50,000 at 24% a year over 12 months. r = 24 ÷ 1200 = 0.02. EMI = 50000 × 0.02 × (1.02)^12 ÷ ((1.02)^12 − 1) ≈ $4,727.98. Total payment is 4,727.98 × 12 ≈ $56,735.76, so total interest is about $6,735.76.`,
       faq: [
         { q: `What does reducing balance mean?`, a: `Each instalment repays part of the principal, so the next month's interest is charged on a smaller balance and falls over time.` },
         { q: `Why does a longer tenure cost more overall?`, a: `The monthly instalment drops, but interest is paid for more months, so total interest rises.` },
@@ -15155,7 +15155,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose the method — straight-line or double-declining-balance — and read the result.`,
       ],
       formula: `Straight-line: yearly depreciation = (cost − salvage value) ÷ useful life, the same every year. Double-declining-balance, year 1: depreciation = (2 ÷ useful life) × cost; the salvage value is ignored in the first year, but the book value never falls below it.`,
-      example: `Example: a machine costing ৳100,000, salvage value ৳10,000, life 5 years. Straight-line gives (100,000 − 10,000) ÷ 5 = ৳18,000 a year, and a book value of ৳82,000 after year 1. Double-declining gives (2 ÷ 5) × 100,000 = ৳40,000 in the first year alone.`,
+      example: `Example: a machine costing $100,000, salvage value $10,000, life 5 years. Straight-line gives (100,000 − 10,000) ÷ 5 = $18,000 a year, and a book value of $82,000 after year 1. Double-declining gives (2 ÷ 5) × 100,000 = $40,000 in the first year alone.`,
       faq: [
         { q: `Which method should I choose?`, a: `Straight-line is simple and spreads the cost evenly. Double-declining charges more in the early years — choose according to your accounting policy.` },
         { q: `What if the salvage value is more than the cost?`, a: `An error appears — salvage value cannot be more than the asset cost.` },
@@ -15193,7 +15193,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the dividend yield and the annual dividend income.`,
       ],
       formula: `Formula: dividend yield = (annual dividend per share ÷ current share price) × 100. Annual income = dividend per share × number of shares. A price of zero cannot be divided by, so an error message appears instead.`,
-      example: `Example: with a dividend of ৳2 per share per year and a share price of ৳50, the yield is (2 ÷ 50) × 100 = 4%. If you hold 100 shares, your yearly dividend income is 2 × 100 = ৳200.`,
+      example: `Example: with a dividend of $2 per share per year and a share price of $50, the yield is (2 ÷ 50) × 100 = 4%. If you hold 100 shares, your yearly dividend income is 2 × 100 = $200.`,
       faq: [
         { q: `Does a high yield mean a good share?`, a: `Not always. The yield rises when the price falls, even if the payout never changes — so never decide on the yield alone.` },
         { q: `Will I get the same dividend next year?`, a: `There is no guarantee. A past dividend does not guarantee a future one; the company can change it.` },
@@ -15269,7 +15269,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the gold value and the maximum loan in the result.`,
       ],
       formula: `Formula: gold value = weight (grams) × price per gram; maximum loan = gold value × LTV ÷ 100. Gold prices change daily, so you enter the price yourself — no fixed price is built into the tool.`,
-      example: `Example: 1 bhori of gold is 11.664 grams. At ৳12,000 per gram the value is 11.664 × 12,000 = ৳139,968. At 70% LTV the maximum loan is 139,968 × 70 ÷ 100 = ৳97,977.60. If the gold price moves, this amount moves too.`,
+      example: `Example: 1 bhori of gold is 11.664 grams. At $12,000 per gram the value is 11.664 × 12,000 = $139,968. At 70% LTV the maximum loan is 139,968 × 70 ÷ 100 = $97,977.60. If the gold price moves, this amount moves too.`,
       faq: [
         { q: `What does LTV mean?`, a: `Loan-to-value — what percentage of the gold's value will be lent. The lender sets this ratio, so ask them and enter that figure.` },
         { q: `Is interest included here?`, a: `No — this tool only works out the maximum loan amount. Ask the lender about interest, tenure and other terms.` },
@@ -15345,7 +15345,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the affordable EMI and the maximum loan in the result.`,
       ],
       formula: `First, affordable EMI = monthly income × ratio ÷ 100. The maximum loan is the present value of that EMI: EMI × ((1+r)^n − 1) ÷ (r(1+r)^n), where r = annual rate ÷ 1200 and n = years × 12.`,
-      example: `Example: with a monthly income of ৳60,000 and a 40% ratio, the affordable EMI is ৳24,000. At 10% interest over 20 years (240 instalments), the maximum loan works out to about ৳2,486,990.85. A shorter tenure lowers the loan that the same EMI can support.`,
+      example: `Example: with a monthly income of $60,000 and a 40% ratio, the affordable EMI is $24,000. At 10% interest over 20 years (240 instalments), the maximum loan works out to about $2,486,990.85. A shorter tenure lowers the loan that the same EMI can support.`,
       faq: [
         { q: `Why is 40% used as the ratio?`, a: `It is only a common lender guideline, not a guarantee — the loan a bank actually offers depends on its own checks, your income and your credit history.` },
         { q: `What if I already have another loan?`, a: `Lower the ratio, because the total instalment burden should stay within that share of your income.` },
@@ -15383,7 +15383,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the monthly EMI and total interest in the result.`,
       ],
       formula: `The reducing-balance formula: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the loan amount, r = annual rate ÷ 12 ÷ 100, and n is the tenure in months. At a zero rate, EMI = amount ÷ months.`,
-      example: `Example: a loan of ৳500,000 at 14% for 3 years (36 instalments). The monthly EMI is about ৳17,088.81 and the total repayment about ৳615,197.34 — so the total interest is about ৳115,197.34. A shorter tenure raises the EMI but cuts the total interest a lot.`,
+      example: `Example: a loan of $500,000 at 14% for 3 years (36 instalments). The monthly EMI is about $17,088.81 and the total repayment about $615,197.34 — so the total interest is about $115,197.34. A shorter tenure raises the EMI but cuts the total interest a lot.`,
       faq: [
         { q: `Why is personal loan interest higher?`, a: `No collateral is taken, so the rate is usually higher than for a home or car loan.` },
         { q: `Are processing fees included?`, a: `No — fees and other charges are not included. Ask the bank for all charges before borrowing.` },
@@ -15421,7 +15421,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Use the increase amount to work out the extra cost over a year.`,
       ],
       formula: `Formula: increase amount = current rent × increase rate ÷ 100; new rent = current rent + increase amount. The rate comes from your agreement — no fixed rate is built into the tool.`,
-      example: `Example: with a current rent of ৳10,000 and a 10% increase, the increase is 10,000 × 10 ÷ 100 = ৳1,000, so the new rent is ৳11,000. Over a year that is 1,000 × 12 = ৳12,000 extra — worth allowing for in your budget.`,
+      example: `Example: with a current rent of $10,000 and a 10% increase, the increase is 10,000 × 10 ÷ 100 = $1,000, so the new rent is $11,000. Over a year that is 1,000 × 12 = $12,000 extra — worth allowing for in your budget.`,
       faq: [
         { q: `What should the increase rate be?`, a: `It is written in the agreement. Check the terms before the new rent takes effect; this tool only does the arithmetic.` },
         { q: `How do I calculate two increases in a row?`, a: `Run the calculation again using the new rent as the current rent — the percentage always applies to the rent at that time.` },
@@ -15459,7 +15459,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the total cost and average buying price in the result.`,
       ],
       formula: `Formula: total cost = the sum of (shares × price) for each lot; average price = total cost ÷ total shares. It is a share-weighted average, not a plain average of the prices. Every lot holding shares needs its price. Brokerage and tax are not included.`,
-      example: `Example: lot 1 is 10 shares at ৳100 = ৳1,000; lot 2 is 5 shares at ৳120 = ৳600. Total cost is ৳1,600 for 15 shares, so the average price is 1,600 ÷ 15 ≈ ৳106.67. That differs from the plain average of the prices (110) because the first lot holds more shares.`,
+      example: `Example: lot 1 is 10 shares at $100 = $1,000; lot 2 is 5 shares at $120 = $600. Total cost is $1,600 for 15 shares, so the average price is 1,600 ÷ 15 ≈ $106.67. That differs from the plain average of the prices (110) because the first lot holds more shares.`,
       faq: [
         { q: `What if I have more than three lots?`, a: `Combine earlier lots into one entry — as long as total shares and total cost are right, the average stays the same.` },
         { q: `Is brokerage included?`, a: `No — brokerage, commission and tax are not included. Add them to the total cost for your true average cost.` },
@@ -15991,7 +15991,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Choose your sex, then read the total spent, total cigarettes and life lost.`,
       ],
       formula: `Total cigarettes = per day × 365 × years. Total spent = total cigarettes × price per stick. Life lost assumes each cigarette costs on average 17 minutes of life for men and 22 for women (Jackson, Jarvis & West, 2025); total minutes are divided by 1440 to give days.`,
-      example: `Example: a man smoking 10 cigarettes a day at ৳12 each for 5 years. Total cigarettes = 10 × 365 × 5 = 18,250. Total spent = 18,250 × 12 = ৳219,000 (৳43,800 a year). Life lost = 18,250 × 17 minutes = 310,250 minutes ≈ 215.45 days.`,
+      example: `Example: a man smoking 10 cigarettes a day at $12 each for 5 years. Total cigarettes = 10 × 365 × 5 = 18,250. Total spent = 18,250 × 12 = $219,000 ($43,800 a year). Life lost = 18,250 × 17 minutes = 310,250 minutes ≈ 215.45 days.`,
       faq: [
         { q: `How accurate is the life-lost figure?`, a: `It is an estimate from research averages — one person's real harm may be less or more than this.` },
         { q: `What if the price has changed over the years?`, a: `Enter the current price; if it was cheaper in the past, the total will come out somewhat high, because one price is applied to all years.` },
@@ -21691,9 +21691,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter how many payments are already made, then read the balance, the monthly payment and the principal repaid.`,
       ],
       formula: `Formula: balance B = P·[(1+r)^n − (1+r)^k] ÷ [(1+r)^n − 1], where P is principal, r the monthly rate, n total payments and k payments made. At 0% the principal falls evenly.`,
-      example: `Example: a ৳1,000,000 loan at 12% a year over 60 payments, after 24 payments, leaves about ৳669,724.82, with a monthly payment of about ৳22,244.45.`,
+      example: `Example: a $1,000,000 loan at 12% a year over 60 payments, after 24 payments, leaves about $669,724.82, with a monthly payment of about $22,244.45.`,
       faq: [
-        { q: `Does paying half the instalments repay half the loan?`, a: `No, early payments carry more interest, so principal falls slowly; in the example only about ৳330,275 of principal is repaid after 24 payments.` },
+        { q: `Does paying half the instalments repay half the loan?`, a: `No, early payments carry more interest, so principal falls slowly; in the example only about $330,275 of principal is repaid after 24 payments.` },
         { q: `Is this the amount to settle the loan today?`, a: `Not necessarily; early settlement can add interest or fees, so get a settlement figure from the lender.` },
         { q: `What if I made extra payments?`, a: `Your real balance will be lower than shown; extra payments are not included here.` },
         { q: `What if the rate changes?`, a: `For a variable-rate loan this calculation will not match; the lender's statement is the real record.` },
@@ -22699,11 +22699,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the fuel price per litre; total fuel is shown large, total cost below.`,
       ],
       formula: `Rule: total energy in kWh = load × hours. Fuel in litres = kWh × consumption rate. Cost = fuel × price per litre. Typical diesel gensets use about 0.20–0.30 litres/kWh.`,
-      example: `Example: a 5 kW load for 8 hours at 0.30 litres/kWh makes 40 kWh, uses 12 litres, and at ৳100 a litre costs ৳1,200; that is 1.5 litres per hour.`,
+      example: `Example: a 5 kW load for 8 hours at 0.30 litres/kWh makes 40 kWh, uses 12 litres, and at $100 a litre costs $1,200; that is 1.5 litres per hour.`,
       faq: [
         { q: `Where do I find the consumption rate?`, a: `In the generator manual or datasheet; if you cannot find it, keep the 0.30 starting value as a cautious estimate.` },
         { q: `Why is light-load use higher than this?`, a: `Fuel per kWh rises at light load; running at 50–80% load is more economical.` },
-        { q: `What if I enter 0 as the price?`, a: `The fuel quantity still shows; only the total cost reads ৳0.` },
+        { q: `What if I enter 0 as the price?`, a: `The fuel quantity still shows; only the total cost reads $0.` },
         { q: `Does it work for a petrol generator?`, a: `The formula is the same; enter that generator's own consumption rate, not a diesel one.` },
       ],
     },
@@ -22851,7 +22851,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Check the monthly spending and the multiple of yearly spending below.`,
       ],
       formula: `Rule: corpus = yearly spending ÷ withdrawal rate. At 4%, the corpus is 25 times yearly spending. The rule comes from Bengen (1994) and the Trinity study (1998), tested on US market data for a 30-year retirement.`,
-      example: `Example: spending of ৳600,000 a year at a 4% withdrawal rate needs 600,000 ÷ 0.04 = ৳15,000,000, which is 25 times yearly spending for ৳50,000 a month.`,
+      example: `Example: spending of $600,000 a year at a 4% withdrawal rate needs 600,000 ÷ 0.04 = $15,000,000, which is 25 times yearly spending for $50,000 a month.`,
       faq: [
         { q: `Does the 4% rule always work?`, a: `No, it is a rule of thumb; poor market returns can exhaust a corpus early.` },
         { q: `What does a lower rate do?`, a: `It makes the corpus bigger — at 3%, about 33 times yearly spending — a more cautious target.` },
@@ -22889,7 +22889,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Enter the repayment tenure in months, 6 to 360; the EMI is shown large.`,
       ],
       formula: `Rule: monthly rate r = annual rate ÷ 12 ÷ 100. Simple interest during the moratorium makes the principal at repayment loan × (1 + r × moratorium months). Then EMI = principal × r × (1 + r)^tenure ÷ ((1 + r)^tenure − 1).`,
-      example: `Example: a ৳500,000 loan at 10%, a 12-month moratorium and a 60-month tenure gives ৳50,000 of moratorium interest, a principal of ৳550,000 at repayment, and an EMI of about ৳11,685.87.`,
+      example: `Example: a $500,000 loan at 10%, a 12-month moratorium and a 60-month tenure gives $50,000 of moratorium interest, a principal of $550,000 at repayment, and an EMI of about $11,685.87.`,
       faq: [
         { q: `What if I pay the interest during the moratorium?`, a: `The principal does not grow, so the EMI is lower; this tool assumes the interest is added to the principal.` },
         { q: `What if the moratorium is 0?`, a: `It becomes an ordinary loan EMI calculation, with no built-up interest.` },
@@ -22927,7 +22927,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the future monthly salary large, with the increase and yearly salary then below.`,
       ],
       formula: `Rule: future salary = current salary × (1 + increment rate ÷ 100)^years. Each year's rise applies to the previous year's larger salary, so it compounds rather than simply adding.`,
-      example: `Example: a ৳50,000 salary rising 8% a year becomes 50,000 × 1.08^5 ≈ ৳73,466.40 after 5 years, a total growth of about 46.93%.`,
+      example: `Example: a $50,000 salary rising 8% a year becomes 50,000 × 1.08^5 ≈ $73,466.40 after 5 years, a total growth of about 46.93%.`,
       faq: [
         { q: `Will it really rise at the same rate every year?`, a: `The tool assumes so; in practice promotions or a job change can alter the rate.` },
         { q: `What is it worth after inflation?`, a: `Inflation is not counted here, so purchasing power needs a separate reckoning.` },
@@ -22998,15 +22998,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `Enter who paid, who received, the amount, the date and the purpose, and this tool writes a neat receipt you can copy into a ledger or print. It does not check that the details are true; exactly what you type is what appears.`,
       howTo: [
         `Write the names of the payer and the receiver.`,
-        `Enter the amount; at least ৳1, to the paisa (at most 2 decimal places).`,
+        `Enter the amount; at least $1, to the paisa (at most 2 decimal places).`,
         `Pick the date and write what the payment was for.`,
         `See the receipt amount shown large, and copy the full text with the copy button.`,
       ],
       formula: `Rule: there is no calculation — your names, amount, date and purpose are arranged in a fixed layout: RECEIPT, Received from, Amount, Date, Purpose, Received by. An empty field shows a dash (—).`,
-      example: `Example: payer Ali Hasan, receiver Eduvelto, amount 5,000 taka, date 2026-12-03 and purpose tuition fee gives a headline of ৳5,000, with all six lines in the copied text.`,
+      example: `Example: payer Ali Hasan, receiver Eduvelto, amount 5,000 taka, date 2026-12-03 and purpose tuition fee gives a headline of $5,000, with all six lines in the copied text.`,
       faq: [
         { q: `Is this receipt legally enough?`, a: `It is only formatted text; for large payments, keep a signature on the receipt.` },
-        { q: `What if a field is left empty?`, a: `A dash appears there and nothing stops; only an amount under ৳1 prevents the receipt.` },
+        { q: `What if a field is left empty?`, a: `A dash appears there and nothing stops; only an amount under $1 prevents the receipt.` },
         { q: `Is the amount written in words?`, a: `No, it stays in figures; add the words yourself to the copied text if needed.` },
         { q: `Can I print it?`, a: `Paste the copied text anywhere and print it; the tool does not make a separate file.` },
       ],
@@ -23037,15 +23037,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       howTo: [
         `Write the tenant's and landlord's names.`,
         `Write the rent month, for example December 2026.`,
-        `Enter the monthly rent; at least ৳1, to the paisa (at most 2 decimal places).`,
+        `Enter the monthly rent; at least $1, to the paisa (at most 2 decimal places).`,
         `Pick the date, then copy the full receipt text with the copy button.`,
       ],
       formula: `Rule: there is no calculation — your names, month, amount and date are arranged in a fixed layout: HOUSE RENT RECEIPT, Received from, Amount, Rent for the month of, Date, Received by. An empty field shows a dash (—).`,
-      example: `Example: tenant Rahim Uddin, landlord Karim Mia, month December 2026, rent 12,000 taka and date 2026-12-03 gives a headline of ৳12,000, with every detail in the copied text.`,
+      example: `Example: tenant Rahim Uddin, landlord Karim Mia, month December 2026, rent 12,000 taka and date 2026-12-03 gives a headline of $12,000, with every detail in the copied text.`,
       faq: [
         { q: `Does it need the landlord's signature?`, a: `A signature makes the receipt stronger; the tool only formats the text.` },
         { q: `Can it cover several months at once?`, a: `One month at a time; the month field shows exactly what you type, so keeping each month separate is better.` },
-        { q: `What if the rent is zero?`, a: `No receipt is made; the rent must be at least ৳1.` },
+        { q: `What if the rent is zero?`, a: `No receipt is made; the rent must be at least $1.` },
         { q: `Can I add the house address?`, a: `There is no address field; add it to the copied text yourself if needed.` },
       ],
     },
@@ -24605,7 +24605,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the EOQ, orders per year, days between orders and total annual cost.`,
       ],
       formula: `Formula: EOQ = √(2 × annual demand × order cost ÷ holding cost). Orders per year = demand ÷ EOQ, and days between orders = 365 ÷ orders per year. At the EOQ, annual ordering cost equals annual holding cost and the total cost is at its lowest. Because units are whole, the nearest whole number of units to order is shown as well.`,
-      example: `Example: annual demand of 10,000 units, an order cost of ৳500 and holding cost of ৳10 per unit per year gives EOQ = √(2 × 10,000 × 500 ÷ 10) = 1,000 units. That is 10 orders a year, one every 36.5 days, with ordering plus holding costing ৳10,000 a year in total.`,
+      example: `Example: annual demand of 10,000 units, an order cost of $500 and holding cost of $10 per unit per year gives EOQ = √(2 × 10,000 × 500 ÷ 10) = 1,000 units. That is 10 orders a year, one every 36.5 days, with ordering plus holding costing $10,000 a year in total.`,
       faq: [
         { q: `What counts in holding cost?`, a: `A share of warehouse rent, interest on money tied up in stock, insurance and spoilage risk — enter your estimate of keeping one unit for a year.` },
         { q: `What if demand changes by season?`, a: `The EOQ model assumes fairly steady demand all year. For seasonal goods, treat the result as a starting point and hold more stock in the busy season.` },

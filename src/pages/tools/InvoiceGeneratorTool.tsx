@@ -8,18 +8,37 @@
 //
 // Design polish (batch 2): hero band, polished live preview (forest
 // header bar, teal table header, highlighted grand-total row),
-// headline grand total + tiles, copy-total button, a "Taka in
-// words" line (BD invoices often need the amount in words), a
-// one-tap example, and a formula with the user's own numbers.
-// BDT-first throughout. Per-line VAT % and a watermark-free/ad
-// PDF split were skipped — they need a product decision and a
-// rework of the finished PDF flow (noted in the batch report).
+// headline grand total + tiles, copy-total button, an amount-in-
+// words line (invoices often need the amount in words), a one-tap
+// example, and a formula with the user's own numbers. Per-line
+// VAT % and a watermark-free/ad PDF split were skipped — they need
+// a product decision and a rework of the finished PDF flow (noted
+// in the batch report).
+//
+// Currency (22 Dec 2026, live batch 4): a selector over the shared
+// ISO list (src/lib/tools/currencies.ts) — short list first, then
+// every currency. Default follows the page language (bn → BDT,
+// en → USD) until the user picks one. The symbol is a label only:
+// amounts are never converted. Amount-in-words keeps the lakh/
+// crore taka form for BDT; other currencies use generic English
+// words (million grouping) + the currency name, never "taka".
 
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { calculateInvoice, lineTotal, type InvoiceItem } from '../../lib/tools/invoice';
 import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
+import { CURRENCIES, currencyByCode } from '../../lib/tools/currencies';
 import RewardedAdButton from '../../components/RewardedAdButton';
+
+/** Common invoice currencies, shown before the full ISO list. */
+export const SHORT_CURRENCY_CODES = [
+  'BDT', 'USD', 'EUR', 'GBP', 'INR', 'AED', 'SAR', 'MYR', 'SGD', 'AUD', 'CAD',
+] as const;
+
+/** Default currency before the user picks one: Bangla → taka, else dollars. */
+export function defaultInvoiceCurrency(lang: string): string {
+  return lang === 'bn' ? 'BDT' : 'USD';
+}
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -191,8 +210,23 @@ function parseAmount(raw: string): number | null {
   return parseLocalizedNumber(raw);
 }
 
-function fmtMoney(n: number): string {
-  return n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+function fmtMoney(n: number, currencyCode: string): string {
+  // Lakh grouping for taka/rupee invoices, thousand grouping else.
+  // The amount itself never changes — only its digit grouping.
+  const locale = currencyCode === 'BDT' || currencyCode === 'INR' ? 'en-IN' : 'en-US';
+  return n.toLocaleString(locale, { maximumFractionDigits: 2 });
+}
+
+/**
+ * Symbol as the PDF's standard Helvetica can draw it: ৳ becomes
+ * "Tk." (the sibling document tools' convention), $, €, £, ¥ and
+ * plain-ASCII symbols print as-is, anything else falls back to the
+ * ISO code so the amount is never mislabelled.
+ */
+export function invoicePdfSymbol(currencyCode: string): string {
+  if (currencyCode === 'BDT') return 'Tk. ';
+  const symbol = currencyByCode(currencyCode)?.symbol ?? currencyCode;
+  return /^[\x20-\x7E€£¥]+$/.test(symbol) ? symbol : `${currencyCode} `;
 }
 
 // Taka in words (English words, lakh/crore grouping — the form BD
@@ -243,6 +277,36 @@ function takaInWords(amount: number): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+const SCALES = ['', ' thousand', ' million', ' billion', ' trillion', ' quadrillion'];
+
+/**
+ * Amount in words for the chosen currency. BDT keeps the lakh/crore
+ * taka form; every other currency gets generic English words with
+ * thousand/million grouping and its own name — a USD invoice must
+ * never say "taka". The fractional part is written as n/100 rather
+ * than inventing a subunit name for each currency in the list.
+ */
+export function amountInWords(amount: number, currencyCode: string): string {
+  if (currencyCode === 'BDT') return takaInWords(amount);
+  const name = currencyByCode(currencyCode)?.name ?? currencyCode;
+  const whole = Math.floor(amount);
+  const cents = Math.round((amount - whole) * 100);
+  const groups: string[] = [];
+  let rest = whole;
+  let scale = 0;
+  while (rest > 0 && scale < SCALES.length) {
+    const group = rest % 1000;
+    if (group > 0) groups.unshift(`${underThousand(group)}${SCALES[scale]}`);
+    rest = Math.floor(rest / 1000);
+    scale += 1;
+  }
+  let words = groups.length > 0 ? groups.join(' ') : 'zero';
+  words += ` ${name}`;
+  if (cents > 0) words += ` and ${cents}/100`;
+  words += ' only';
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 interface ItemRow {
   description: string;
   qty: string;
@@ -261,6 +325,14 @@ export function InvoiceGeneratorTool() {
   const [pdfError, setPdfError] = useState('');
   const [invoiceBlob, setInvoiceBlob] = useState<Blob | null>(null);
   const [copied, setCopied] = useState(false);
+  // Null until the user picks — before that the currency follows
+  // the page language (bn → BDT, en → USD), including live switches.
+  const [currencyChoice, setCurrencyChoice] = useState<string | null>(null);
+  const currencyCode = currencyChoice ?? defaultInvoiceCurrency(lang);
+  const symbol = currencyByCode(currencyCode)?.symbol ?? currencyCode;
+  const money = (n: number): string => `${symbol}${fmtMoney(n, currencyCode)}`;
+  const pdfMoney = (n: number): string =>
+    `${invoicePdfSymbol(currencyCode)}${fmtMoney(n, currencyCode)}`;
 
   const taxV = parseAmount(taxPercent);
   const parsedItems: (InvoiceItem | null)[] = items.map((row) => {
@@ -295,7 +367,7 @@ export function InvoiceGeneratorTool() {
   useEffect(() => {
     setInvoiceBlob(null);
     setPdfError('');
-  }, [businessName, clientName, items, taxPercent]);
+  }, [businessName, clientName, items, taxPercent, currencyCode]);
 
   function setItem(index: number, patch: Partial<ItemRow>): void {
     setItems((prev) => prev.map((row, i) => (i === index ? { ...row, ...patch } : row)));
@@ -305,7 +377,7 @@ export function InvoiceGeneratorTool() {
     if (!result) return;
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(`৳${fmtMoney(result.grandTotal)}`);
+        await navigator.clipboard.writeText(money(result.grandTotal));
         setCopied(true);
         window.setTimeout(() => setCopied(false), 2000);
       }
@@ -351,19 +423,19 @@ export function InvoiceGeneratorTool() {
       y += 4;
       filledItems.forEach((item, i) => {
         doc.text(
-          `${item.description || `Item ${i + 1}`} — ${item.quantity} x ${fmtMoney(item.unitPrice)} = ${fmtMoney(result.lineTotals[i])}`,
+          `${item.description || `Item ${i + 1}`} — ${item.quantity} x ${pdfMoney(item.unitPrice)} = ${pdfMoney(result.lineTotals[i])}`,
           14,
           y,
         );
         y += 7;
       });
       y += 4;
-      doc.text(`Subtotal: ${fmtMoney(result.subtotal)}`, 14, y);
+      doc.text(`Subtotal: ${pdfMoney(result.subtotal)}`, 14, y);
       y += 7;
-      doc.text(`Tax (${taxV ?? 0}%): ${fmtMoney(result.tax)}`, 14, y);
+      doc.text(`Tax (${taxV ?? 0}%): ${pdfMoney(result.tax)}`, 14, y);
       y += 7;
-      doc.text(`Grand total: ${fmtMoney(result.grandTotal)}`, 14, y);
-      doc.text(takaInWords(result.grandTotal), 14, y + 7);
+      doc.text(`Grand total: ${pdfMoney(result.grandTotal)}`, 14, y);
+      doc.text(amountInWords(result.grandTotal, currencyCode), 14, y + 7);
       setInvoiceBlob(doc.output('blob'));
     } catch {
       setPdfError(
@@ -427,6 +499,37 @@ export function InvoiceGeneratorTool() {
             onChange={(e) => setTaxPercent(e.target.value)}
           />
         </div>
+        <div>
+          <label style={labelStyle} htmlFor="invoice-currency">
+            {t({ bn: 'মুদ্রা', en: 'Currency' })}
+          </label>
+          <select
+            id="invoice-currency"
+            style={inputStyle}
+            value={currencyCode}
+            onChange={(e) => setCurrencyChoice(e.target.value)}
+          >
+            <optgroup label={t({ bn: 'সাধারণ মুদ্রা', en: 'Common currencies' })}>
+              {SHORT_CURRENCY_CODES.map((code) => {
+                const info = currencyByCode(code);
+                return (
+                  <option key={code} value={code}>
+                    {code} — {info?.name} ({info?.symbol})
+                  </option>
+                );
+              })}
+            </optgroup>
+            <optgroup label={t({ bn: 'সব মুদ্রা', en: 'All currencies' })}>
+              {CURRENCIES.filter(
+                (info) => !(SHORT_CURRENCY_CODES as readonly string[]).includes(info.code),
+              ).map((info) => (
+                <option key={info.code} value={info.code}>
+                  {info.code} — {info.name} ({info.symbol})
+                </option>
+              ))}
+            </optgroup>
+          </select>
+        </div>
       </div>
       <div style={{ marginTop: 14 }}>
         {items.map((row, i) => (
@@ -488,7 +591,7 @@ export function InvoiceGeneratorTool() {
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'সর্বমোট', en: 'Grand total' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(result.grandTotal)}</p>
+          <p style={headlineStyle}>{money(result.grandTotal)}</p>
           <div style={buttonRowStyle}>
             <button type="button" className="ev-btn-outline" onClick={() => void copyTotal()}>
               {copied
@@ -515,11 +618,11 @@ export function InvoiceGeneratorTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'উপমোট', en: 'Subtotal' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.subtotal)}</p>
+              <p style={tileValueStyle}>{money(result.subtotal)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'কর', en: 'Tax' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.tax)}</p>
+              <p style={tileValueStyle}>{money(result.tax)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'আইটেম', en: 'Items' })}</p>
@@ -528,7 +631,7 @@ export function InvoiceGeneratorTool() {
           </div>
           <p style={{ fontSize: 15, margin: '14px 0 0', fontStyle: 'italic' }}>
             {t({ bn: 'কথায়: ', en: 'In words: ' })}
-            {takaInWords(result.grandTotal)}
+            {amountInWords(result.grandTotal, currencyCode)}
           </p>
           <div style={previewStyle}>
             <div style={previewHeaderStyle}>
@@ -556,23 +659,23 @@ export function InvoiceGeneratorTool() {
                   <tr key={i}>
                     <td style={cellStyle}>{item.description || `Item ${i + 1}`}</td>
                     <td style={cellStyle}>{item.quantity}</td>
-                    <td style={cellStyle}>৳{fmtMoney(item.unitPrice)}</td>
-                    <td style={cellStyle}>৳{fmtMoney(lineTotal(item))}</td>
+                    <td style={cellStyle}>{money(item.unitPrice)}</td>
+                    <td style={cellStyle}>{money(lineTotal(item))}</td>
                   </tr>
                 ))}
                 <tr>
                   <td style={{ ...cellStyle, ...totalRowStyle }} colSpan={3}>
                     {t({ bn: 'সর্বমোট', en: 'Grand total' })}
                   </td>
-                  <td style={{ ...cellStyle, ...totalRowStyle }}>৳{fmtMoney(result.grandTotal)}</td>
+                  <td style={{ ...cellStyle, ...totalRowStyle }}>{money(result.grandTotal)}</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: উপমোট = ৳${fmtMoney(result.subtotal)}; কর = ৳${fmtMoney(result.subtotal)} × ${taxV ?? 0}% ÷ ১০০ = ৳${fmtMoney(result.tax)}; সর্বমোট = ৳${fmtMoney(result.subtotal)} + ৳${fmtMoney(result.tax)}।`,
-              en: `Formula: subtotal = ৳${fmtMoney(result.subtotal)}; tax = ৳${fmtMoney(result.subtotal)} × ${taxV ?? 0}% ÷ 100 = ৳${fmtMoney(result.tax)}; grand total = ৳${fmtMoney(result.subtotal)} + ৳${fmtMoney(result.tax)}.`,
+              bn: `সূত্র: উপমোট = ${money(result.subtotal)}; কর = ${money(result.subtotal)} × ${taxV ?? 0}% ÷ ১০০ = ${money(result.tax)}; সর্বমোট = ${money(result.subtotal)} + ${money(result.tax)}।`,
+              en: `Formula: subtotal = ${money(result.subtotal)}; tax = ${money(result.subtotal)} × ${taxV ?? 0}% ÷ 100 = ${money(result.tax)}; grand total = ${money(result.subtotal)} + ${money(result.tax)}.`,
             })}
           </p>
         </div>

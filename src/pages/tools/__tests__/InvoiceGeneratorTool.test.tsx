@@ -76,4 +76,67 @@ describe('InvoiceGeneratorTool rendered HTML', () => {
     expect(html).not.toContain('role="status"');
     expect(html).not.toContain('role="alert"');
   });
+
+  // Currency selector (22 Dec 2026, live batch 4): default follows
+  // the page language, short list first, then every ISO currency.
+  it('Bangla defaults the currency selector to BDT', async () => {
+    const html = await renderTool();
+    expect(html).toContain('id="invoice-currency"');
+    expect(html).toContain('মুদ্রা');
+    expect(html).toMatch(/<option[^>]*value="BDT"[^>]*selected/);
+    expect(html).not.toMatch(/<option[^>]*value="USD"[^>]*selected/);
+  });
+
+  it('English defaults the currency selector to USD, all currencies listed', async () => {
+    const html = await renderTool('en');
+    expect(html).toContain('Currency');
+    expect(html).toMatch(/<option[^>]*value="USD"[^>]*selected/);
+    expect(html).toContain('Common currencies');
+    expect(html).toContain('All currencies');
+    // Every ISO currency in the shared list, each exactly once
+    // across the two groups.
+    const { CURRENCIES } = await import('../../../lib/tools/currencies');
+    expect(html.match(/<option/g)).toHaveLength(CURRENCIES.length);
+    expect(html).toContain('value="EUR"');
+    expect(html).toContain('Euro');
+    expect(html).toContain('€');
+    expect(html).toContain('Bangladeshi Taka');
+    expect(html).toContain('৳');
+  });
+});
+
+describe('invoice currency helpers', () => {
+  it('default currency follows language', async () => {
+    const { defaultInvoiceCurrency } = await import('../InvoiceGeneratorTool');
+    expect(defaultInvoiceCurrency('bn')).toBe('BDT');
+    expect(defaultInvoiceCurrency('en')).toBe('USD');
+  });
+
+  it('BDT amount in words keeps lakh/crore taka form', async () => {
+    const { amountInWords } = await import('../InvoiceGeneratorTool');
+    expect(amountInWords(1000, 'BDT')).toBe('One thousand taka only');
+    expect(amountInWords(150000, 'BDT')).toBe('One lakh fifty thousand taka only');
+  });
+
+  it('non-BDT amount in words is generic and never says taka', async () => {
+    const { amountInWords } = await import('../InvoiceGeneratorTool');
+    expect(amountInWords(1000, 'USD')).toBe('One thousand US Dollar only');
+    expect(amountInWords(1234567.5, 'USD')).toBe(
+      'One million two hundred thirty four thousand five hundred sixty seven US Dollar and 50/100 only',
+    );
+    expect(amountInWords(500, 'EUR')).toBe('Five hundred Euro only');
+    for (const code of ['USD', 'EUR', 'GBP', 'INR', 'AED']) {
+      expect(amountInWords(999, code).toLowerCase()).not.toContain('taka');
+    }
+  });
+
+  it('PDF symbol is Helvetica-safe (taka prints as Tk.)', async () => {
+    const { invoicePdfSymbol } = await import('../InvoiceGeneratorTool');
+    expect(invoicePdfSymbol('BDT')).toBe('Tk. ');
+    expect(invoicePdfSymbol('USD')).toBe('$');
+    expect(invoicePdfSymbol('EUR')).toBe('€');
+    expect(invoicePdfSymbol('GBP')).toBe('£');
+    // Arabic-script symbol cannot print — ISO code instead.
+    expect(invoicePdfSymbol('AED')).toBe('AED ');
+  });
 });
