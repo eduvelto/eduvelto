@@ -21,6 +21,7 @@ import { VERIFIED_ANSWERS_BATCH01 } from './verifiedAnswers-batch01';
 import { ANSWER_DEPTH_LANE2 } from './verifiedAnswersLane2';
 import { ANSWER_DEPTH_300 } from './verifiedAnswersDepth300';
 import { ANSWER_DEPTH_400 } from './verifiedAnswersDepth400';
+import { ANSWER_DEPTH_350 } from './verifiedAnswersDepth350';
 
 export interface VerifiedAnswerDetail {
   labelBn: string;
@@ -460,8 +461,11 @@ function applyDepth(
 
 export const VERIFIED_ANSWERS: VerifiedAnswer[] = VERIFIED_ANSWERS_BASE.map((a) =>
   applyDepth(
-    applyDepth(applyDepth(a, ANSWER_DEPTH_LANE2[a.slug]), ANSWER_DEPTH_300[a.slug]),
-    ANSWER_DEPTH_400[a.slug],
+    applyDepth(
+      applyDepth(applyDepth(a, ANSWER_DEPTH_LANE2[a.slug]), ANSWER_DEPTH_300[a.slug]),
+      ANSWER_DEPTH_400[a.slug],
+    ),
+    ANSWER_DEPTH_350[a.slug],
   ),
 );
 
