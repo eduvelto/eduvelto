@@ -583,6 +583,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কোন ছবির ফরম্যাট চলে?`, a: `JPG, PNG ও WebP চলে। অন্য ফরম্যাটের ছবি JPEG-এ বদলে নেওয়া হয়, তাই বেশিরভাগ ছবিই কাজ করবে।` },
         { q: `এক ছবির সর্বোচ্চ আকার কত?`, a: `প্রতিটি ছবি ১০ MB-এর মধ্যে হতে হবে। এর বেশি হলে ছোট করে নিন, তারপর বাছুন।` },
         { q: `৫টির বেশি ছবি হলে কী হয়?`, a: `৫টির বেশি ছবি হলেও একইভাবে PDF তৈরি হয় — প্রতিটি ছবি একটি পাতা হয়, তারপর তৈরি ফাইলটি ডাউনলোড করুন।` },
+        { q: `ডাউনলোড করতে কি বিজ্ঞাপন দেখতে হবে?`, a: `না। কনভার্সন ও ডাউনলোড সম্পূর্ণ ফ্রি। টুল ব্যবহার বা ফাইল ডাউনলোড করতে কখনোই বিজ্ঞাপন দেখা বা ক্লিক করা লাগবে না।` },
       ],
     },
     en:     {
@@ -600,6 +601,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Which image formats work?`, a: `JPG, PNG and WebP work. Other formats are converted to JPEG first, so most images will work.` },
         { q: `What is the maximum size of one image?`, a: `Each image must be within 10 MB. If one is bigger, shrink it first, then choose it.` },
         { q: `What if I add more than 5 images?`, a: `More than 5 images work the same way — each image becomes one page, then download the finished PDF.` },
+        { q: `Do I have to watch an ad to download?`, a: `No. Conversion and download are completely free. You never need to watch or click an ad to use this tool or download your file. Ads, when shown, appear separately on the page and do not affect your download.` },
       ],
     },
   },
@@ -731,6 +733,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `আমার Word-এ বাছা ফন্ট না থাকলে কী হবে?`, a: `ফাইলে ফন্টের নাম লেখা থাকে; আপনার Word-এ সেই ফন্ট না থাকলে Word নিজে থেকে অন্য একটি ফন্টে দেখাবে। লেখা হারাবে না, শুধু চেহারা বদলাবে।` },
         { q: `স্ক্যান করা পিডিএফ কি রূপান্তর করা যায়?`, a: `না, স্ক্যান করা বা ছবির পিডিএফে পড়ার মতো লেখা থাকে না, তাই রূপান্তর করা যায় না। এমন ফাইল বাছলে পরিষ্কার সতর্কবার্তা দেখানো হয়, খালি ফাইল দেওয়া হয় না।` },
         { q: `ডাউনলোড করতে কি টাকা লাগে?`, a: `না, রূপান্তর ও ডাউনলোড বিনামূল্যে। ডাউনলোডের আগের প্রিভিউতে “Eduvelto” ওয়াটারমার্ক থাকে, আর ডাউনলোড করা ফাইলে কোনো ওয়াটারমার্ক থাকে না।` },
+        { q: `ডাউনলোড করতে কি বিজ্ঞাপন দেখতে হবে?`, a: `না। কনভার্সন ও ডাউনলোড সম্পূর্ণ ফ্রি। টুল ব্যবহার বা ফাইল ডাউনলোড করতে কখনোই বিজ্ঞাপন দেখা বা ক্লিক করা লাগবে না।` },
       ],
     },
     en:     {
@@ -748,6 +751,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `What if my Word does not have the font I picked?`, a: `The font name is stored in the file; if your Word does not have that font, Word will show another font instead. No text is lost, only the look changes.` },
         { q: `Can I convert a scanned PDF?`, a: `No, a scanned or image PDF has no readable text, so it cannot be converted. Choosing such a file shows a clear warning instead of an empty file.` },
         { q: `Does downloading cost anything?`, a: `No, conversion and download are free. The preview before download carries an “Eduvelto” watermark; the downloaded file has no watermark.` },
+        { q: `Do I have to watch an ad to download?`, a: `No. Conversion and download are completely free. You never need to watch or click an ad to use this tool or download your file. Ads, when shown, appear separately on the page and do not affect your download.` },
       ],
     },
   },
@@ -2379,6 +2383,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `PDF ছাড়া কি সরাসরি ছাপা যাবে?`, a: `PDF ডাউনলোড করে ছাপাতে হয়। ব্রাউজার থেকে সরাসরি ছাপানো যায় না।` },
         { q: `ছাপার সময় কোন সেটিংটি খেয়াল রাখব?`, a: `প্রিন্টারের সেটিংয়ে “Actual size” বা ১০০% বেছে নিন। “Fit to page” দিলে কাগজটি ছোট-বড় হয়ে লাইনের ফাঁক বদলে যায়, ফলে ৮ মিমি ফাঁক আর ঠিক ৮ মিমি থাকে না।` },
         { q: `কোন ধরনের কাগজ কোন কাজে ভালো?`, a: `হাতের লেখা অনুশীলন ও নোটের জন্য লাইনযুক্ত কাগজ, অঙ্কের লেখচিত্র ও নকশার জন্য গ্রাফ কাগজ, আর বুলেট জার্নাল বা ডায়াগ্রামের জন্য ডট-গ্রিড সুবিধাজনক — ডটগুলো গাইডের কাজ করে কিন্তু লেখায় বাধা দেয় না।` },
+        { q: `ডাউনলোড করতে কি বিজ্ঞাপন দেখতে হবে?`, a: `না। কনভার্সন ও ডাউনলোড সম্পূর্ণ ফ্রি। টুল ব্যবহার বা ফাইল ডাউনলোড করতে কখনোই বিজ্ঞাপন দেখা বা ক্লিক করা লাগবে না।` },
       ],
     },
     en: {
@@ -2399,6 +2404,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Can I print directly without a PDF?`, a: `No, download the PDF and print it. Direct printing from the browser is not offered.` },
         { q: `Which print setting should I watch?`, a: `Choose “Actual size” or 100% in the printer settings. “Fit to page” scales the sheet and changes the line spacing, so an 8 mm gap is no longer exactly 8 mm.` },
         { q: `Which paper type suits which job?`, a: `Lined paper for handwriting practice and notes, graph paper for maths charts and drawings, and dot-grid for bullet journals or diagrams — the dots guide you without getting in the way of writing.` },
+        { q: `Do I have to watch an ad to download?`, a: `No. Conversion and download are completely free. You never need to watch or click an ad to use this tool or download your file. Ads, when shown, appear separately on the page and do not affect your download.` },
       ],
     },
   },

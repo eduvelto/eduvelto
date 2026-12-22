@@ -13,11 +13,9 @@
 // that font installed falls back; layout is best-effort, text is
 // preserved; scanned/image PDFs (no text layer) are refused.
 //
-// ADS (owner 27 Nov 17:18): conversion is FREE; the .docx download
-// goes through <RewardedAdButton> (same pattern as Certificate
-// Maker) — a 30-second rewarded ad once AdSense is approved. AdSense
-// is still in review, so the placeholder reports unavailable and the
-// Free Download path stays live with honest copy; NEVER a fake timer.
+// ADS: conversion and the .docx download are always FREE — no ad
+// view/click, timer or unlock step ever gates the download
+// (AdSense checklist Priority 1, 22 Dec 2026).
 // The page also carries the standard display slots (<AdSlot>
 // in-content below the hero + in-content-2 at the end, the tool-page
 // placement in lib/adsConfig.ts).

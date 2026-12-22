@@ -1,71 +1,30 @@
-// Eduvelto — "Watch Ad to Unlock" (Rewarded Ad) PLACEHOLDER.
+// Eduvelto — free-download copy (AdSense checklist Priority 1,
+// 22 Dec 2026).
 //
-// This file is a PLACEHOLDER ONLY. It does NOT call any real ad API,
-// does NOT trigger any ad, and does NOT use a fake timer or countdown.
+// Downloads are ALWAYS free: no ad view, ad click, timer or unlock
+// step may ever gate a download on Eduvelto. The former disabled
+// "Unlock" placeholder was removed entirely so no page suggests a
+// download is, or will become, conditional on watching an ad. Ads,
+// when shown, are passive page placements only (see AdSlot).
 //
-// Why a placeholder: AdSense is still in review ("Getting ready"), so
-// the real Rewarded Ad can only activate after approval. Until then
-// every premium output (watermark-free PDF, bulk >5 files, HD video
-// output) stays on the Free Download path — free, with watermark —
-// and the Unlock option is shown as disabled / coming soon, with
-// honest copy saying so.
-//
-// When AdSense is approved, replace `useRewardedAd` with the real
-// OFFICIAL AdSense/GPT Rewarded Ad API call — NEVER with a fake
-// timer, countdown, or simulated "ad watched" state. A fake timer
-// would risk an AdSense suspension. No timer mechanism and no
-// ad-network call may ever be added to this file;
-// src/lib/__tests__/rewardedAd.test.ts enforces that.
+// The file/component names are kept for now to avoid a 198-file
+// rename during the AdSense review; they are internal identifiers,
+// never rendered. Rename to freeDownload.ts / FreeDownloadButton
+// after the review if desired.
 
 import type { Lang } from '../i18n/strings';
 
-export const REWARDED_AD_STATUS = 'not-available' as const;
-
-export type RewardedAdReason = 'adsense-review';
-
-export interface RewardedAdState {
-  available: false;
-  reason: RewardedAdReason;
-}
-
-/**
- * Placeholder rewarded-ad state. Always reports unavailable while
- * AdSense is under review. Written as a hook-shaped function so the
- * real implementation (official AdSense/GPT Rewarded Ad API, only
- * after AdSense approval) can replace this body without changing
- * callers — never by adding a fake timer.
- */
-export function useRewardedAd(): RewardedAdState {
-  return { available: false, reason: 'adsense-review' };
-}
-
-export const REWARDED_AD_COPY = {
+export const FREE_DOWNLOAD_COPY = {
   freeDownload: { bn: 'ফ্রি ডাউনলোড', en: 'Free Download' },
-  unlock: { bn: 'আনলক করুন', en: 'Unlock' },
-  /**
-   * 15-second variant for lighter outputs (image downloads, small
-   * text/data exports — ads rollout, 27 Nov 2026). Durations are
-   * COPY-LEVEL ONLY until the real rewarded API lands: the placeholder
-   * never triggers an ad and never uses a timer; the real AdSense/GPT
-   * Rewarded Ad API enforces the real duration later. The intended
-   * duration per place is recorded in fast-program/ads-rollout-audit.md.
-   */
-  unlock15: { bn: 'আনলক করুন', en: 'Unlock' },
-  comingSoon: {
-    bn: 'আনলক এখনো চালু হয়নি — ফ্রি ডাউনলোড ব্যবহার করুন',
-    en: 'Unlock is not available yet — use Free Download',
-  },
 } as const;
 
-// Widened to the 8 live languages (28 Nov 2026 phased rollout);
-// RewardedAdButton narrows to bn/en internally via bnEn().
+// Widened to the 8 live languages; RewardedAdButton narrows to
+// bn/en internally via bnEn().
 export type RewardedAdLang = Lang;
 
 /**
- * Intended rewarded-ad duration for a download action (ads rollout,
- * 27 Nov 2026): 30s for high-value take-away files (PDF / video /
- * audio / .docx), 15s for lighter outputs (image downloads, small
- * text/data exports). Copy-level only until the real rewarded API
- * lands — see REWARDED_AD_COPY.unlock15.
+ * Legacy prop type kept so existing callers compile unchanged.
+ * It no longer selects any copy or behaviour — every download is
+ * the same free download.
  */
 export type RewardedAdDuration = 15 | 30;

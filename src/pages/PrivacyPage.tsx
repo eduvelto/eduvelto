@@ -8,13 +8,17 @@
 // a free education platform for Bangladesh. It states what is collected (account +
 // learning progress), that student data is NEVER sold, the child-safety
 // and guardian rules, and that ads are non-personalised only.
-// Contact: ahmmizan23@gmail.com. Last updated 20 December 2026
-// (AI/translation third-party disclosure + EEA/UK consent status;
-// payment passages unchanged: core platform free, store PDFs paid ৳49–৳150).
-// NOTE: ads are NOT active on the site yet — the AdSense verification
-// script loads (index.html), but no ad unit renders until activation is
-// separately approved (Launch step 6). This policy already covers how ads
-// will work when they launch, so no policy change is needed at launch.
+// Contact: ahmmizan23@gmail.com. Last updated 22 December 2026
+// (truthful script-loading disclosure: the deferred adsbygoogle.js
+// loader in src/main.tsx is described as it behaves, the
+// non-personalised wording is reconciled with Google's required
+// prior-visits disclosure, and the EEA/UK CMP status stays stated
+// as not yet in place until the owner publishes it in AdSense).
+// NOTE: no ad unit renders yet (ADS_MASTER_ENABLED is false), but
+// adsbygoogle.js itself loads deferred on public pages — first
+// scroll/touch/click after load, or about 10 seconds after load —
+// and that load is NOT gated by the cookie banner. Do not describe
+// this as "only a verification code".
 // EXAM ADS (binding, Hybrid Ad Strategy — owner brief 23 Nov 2026
 // 21:52): NO ads during exams — the 22 Nov small-banner rule is
 // superseded. Ads appear only AFTER a quiz/exam ends (result page
@@ -41,11 +45,11 @@ export default function PrivacyPage() {
     <PageShell titleBn="গোপনীয়তা নীতি" titleEn="Privacy Policy — Eduvelto" titleEs="Política de privacidad — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {lang === 'es' ? (
-          'Última actualización: 20 de diciembre de 2026. Eduvelto es una plataforma educativa para estudiantes de Bangladesh — las lecciones, los exámenes y la biblioteca son completamente gratuitos; los PDF de bancos de preguntas de la tienda se pueden comprar por separado (৳49–৳150). Esta política explica qué datos recopilamos, por qué los recopilamos y cómo se protege su información.'
+          'Última actualización: 22 de diciembre de 2026. Eduvelto es una plataforma educativa para estudiantes de Bangladesh — las lecciones, los exámenes y la biblioteca son completamente gratuitos; los PDF de bancos de preguntas de la tienda se pueden comprar por separado (৳49–৳399). Esta política explica qué datos recopilamos, por qué los recopilamos y cómo se protege su información.'
         ) : (
           t({
-            bn: 'সর্বশেষ হালনাগাদ: ২০ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
-            en: 'Last updated: 20 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳150). This policy explains what data we collect, why we collect it, and how your data stays protected.',
+            bn: 'সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳৩৯৯)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
+            en: 'Last updated: 22 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳399). This policy explains what data we collect, why we collect it, and how your data stays protected.',
           })
         )}
       </p>
@@ -133,7 +137,9 @@ export default function PrivacyPage() {
               <li>প্ল্যাটফর্মটি আরও ভালো করা।</li>
             </ul>
             <p style={{ margin: '10px 0 0' }}>
-              আপনার তথ্য কখনো বিজ্ঞাপনের টার্গেটিংয়ের জন্য ব্যবহার করা হয় না।
+              Eduvelto আপনার অ্যাকাউন্ট বা শেখার তথ্য বিজ্ঞাপনের টার্গেটিংয়ের জন্য
+              ব্যবহার করে না। Google-এর স্ক্রিপ্ট ও কুকি সম্পর্কে নিচের ৮ নম্বর অংশে
+              আলাদা করে বলা আছে।
             </p>
           </>
         ) : lang === 'es' ? (
@@ -145,7 +151,9 @@ export default function PrivacyPage() {
               <li>Mejorar la plataforma.</li>
             </ul>
             <p style={{ margin: '10px 0 0' }}>
-              Sus datos nunca se usan para la segmentación publicitaria.
+              Eduvelto no usa los datos de su cuenta ni de su aprendizaje para la
+              segmentación publicitaria. El script y las cookies de Google se explican
+              por separado en la sección 8.
             </p>
           </>
         ) : (
@@ -157,7 +165,9 @@ export default function PrivacyPage() {
               <li>Making the platform better.</li>
             </ul>
             <p style={{ margin: '10px 0 0' }}>
-              Your data is never used for advertising targeting.
+              Eduvelto does not use your account or learning data for advertising
+              targeting. Google&apos;s script and cookies are explained separately in
+              section 8 below.
             </p>
           </>
         )}
@@ -265,10 +275,16 @@ export default function PrivacyPage() {
           <>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
               <li>
-                <strong>শুধু নন-পার্সোনালাইজড (অ-ব্যক্তিগত) বিজ্ঞাপন:</strong> শিশুদের জন্য নিরাপদ,
-                পরিবার-উপযোগী বিজ্ঞাপনই শুধু দেখানো হবে। কোনো টার্গেটেড/ব্যক্তিগত বিজ্ঞাপন নয়।
+                <strong>শুধু নন-পার্সোনালাইজড (অ-ব্যক্তিগত) বিজ্ঞাপন:</strong> বিজ্ঞাপন-ইউনিট
+                চালু হলে Eduvelto-র কোড শুধু নন-পার্সোনালাইজড, শিশুদের জন্য নিরাপদ ও
+                পরিবার-উপযোগী বিজ্ঞাপন অনুরোধ করবে; আমাদের কোড পার্সোনালাইজড বা
+                টার্গেটেড বিজ্ঞাপন অনুরোধ করে না।
               </li>
-              <li>বিজ্ঞাপনের জন্য শিক্ষার্থীদের আলাদাভাবে ট্র্যাক করা হয় না।</li>
+              <li>
+                Eduvelto শিক্ষার্থীদের বিজ্ঞাপনের জন্য আলাদাভাবে ট্র্যাক করে না; তবে
+                Google-এর স্ক্রিপ্ট লোড হলে Google তার নিজস্ব নীতি অনুযায়ী কারিগরি তথ্য
+                প্রক্রিয়া করতে পারে — বিস্তারিত ৮ নম্বর অংশে।
+              </li>
               <li>
                 <strong>পরীক্ষা চলাকালীন কোনো বিজ্ঞাপন নয়:</strong> পরীক্ষা বা কুইজ চলার সময়
                 কোনো বিজ্ঞাপন দেখানো হয় না — প্রশ্নের মাঝখানে কখনো নয়। পরীক্ষা শেষ হওয়ার
@@ -290,9 +306,13 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <em>
-                দ্রষ্টব্য: সাইটে এখনো বিজ্ঞাপন চালু হয়নি — শুধু Google AdSense-এর যাচাইকরণ কোড
-                ও ads.txt ফাইল আছে, কোনো বিজ্ঞাপন দেখানো হয় না, আর পার্সোনালাইজড বিজ্ঞাপন বন্ধ রাখা আছে। বিজ্ঞাপন চালু হলেও এই নীতিই
-                প্রযোজ্য থাকবে।
+                দ্রষ্টব্য: সাইটে এখনো কোনো বিজ্ঞাপন-ইউনিট দেখানো হয় না। তবে শুধু
+                যাচাইকরণ কোড নয় — পাবলিক পাতায় পেজ লোডের পর প্রথম স্ক্রল, স্পর্শ বা
+                ক্লিকের সময়, অথবা প্রায় ১০ সেকেন্ড পর, Google AdSense-এর
+                adsbygoogle.js স্ক্রিপ্ট লোড হয় (অ্যাডমিন, লগইন ও স্টোরের পাতায় হয়
+                না), আর ads.txt ফাইলও আছে। এই স্ক্রিপ্ট লোড কুকি ব্যানারের
+                &ldquo;গ্রহণ করুন&rdquo; বোতামের উপর নির্ভর করে না। বিজ্ঞাপন-ইউনিট চালু
+                হলেও এই নীতিই প্রযোজ্য থাকবে।
               </em>
             </p>
           </>
@@ -300,10 +320,16 @@ export default function PrivacyPage() {
           <>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
               <li>
-                <strong>Solo anuncios no personalizados:</strong> solo se mostrarán anuncios
-                seguros y aptos para toda la familia. Sin anuncios dirigidos ni personales.
+                <strong>Solo anuncios no personalizados:</strong> cuando se activen las
+                unidades publicitarias, el código de Eduvelto solo solicitará anuncios no
+                personalizados, seguros y aptos para toda la familia; nuestro código no
+                solicita anuncios personalizados ni dirigidos.
               </li>
-              <li>Los estudiantes no se rastrean por separado para la publicidad.</li>
+              <li>
+                Eduvelto no rastrea a los estudiantes por separado para la publicidad; sin
+                embargo, cuando se carga el script de Google, Google puede procesar datos
+                técnicos según sus propias políticas — véase la sección 8.
+              </li>
               <li>
                 <strong>Sin anuncios durante los exámenes:</strong> no se muestra ningún anuncio
                 mientras se realiza un examen o cuestionario, nunca en medio de las preguntas.
@@ -328,9 +354,14 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <em>
-                Nota: los anuncios aún no han comenzado en el sitio: solo están presentes el código de verificación
-                de Google AdSense y el archivo ads.txt, no se muestra ningún anuncio, y la publicidad personalizada está desactivada. Cuando
-                comiencen los anuncios, se aplicará esta misma política.
+                Nota: aún no se muestra ninguna unidad publicitaria en el sitio. Pero no es
+                solo un código de verificación: en las páginas públicas, el script
+                adsbygoogle.js de Google AdSense se carga con el primer desplazamiento,
+                toque o clic después de cargar la página, o unos 10 segundos después (no en
+                las páginas de administración, inicio de sesión ni tienda), y también existe
+                el archivo ads.txt. Esta carga no depende del botón &ldquo;Aceptar&rdquo; del
+                banner de cookies. Cuando comiencen los anuncios, se aplicará esta misma
+                política.
               </em>
             </p>
           </>
@@ -338,10 +369,15 @@ export default function PrivacyPage() {
           <>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
               <li>
-                <strong>Only non-personalised ads:</strong> only safe, family-friendly ads for
-                children will be shown. No targeted or personal ads.
+                <strong>Only non-personalised ads:</strong> when ad units are switched on,
+                Eduvelto&apos;s code will request only non-personalised, safe,
+                family-friendly ads; our code does not request personalised or targeted ads.
               </li>
-              <li>Students are not separately tracked for ads.</li>
+              <li>
+                Eduvelto does not separately track students for ads; however, when
+                Google&apos;s script loads, Google may process technical data under its own
+                policies — see section 8.
+              </li>
               <li>
                 <strong>No ads during exams:</strong> no ads are shown while an exam or quiz is
                 running — never in the middle of questions. After the exam ends, a bottom
@@ -362,9 +398,12 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <em>
-                Note: ads have not started on the site yet — only the Google AdSense verification
-                code and the ads.txt file are present, no ad is shown, and personalised ads are switched off. When ads start, this same policy will
-                apply.
+                Note: no ad unit is shown on the site yet. But it is not only a verification
+                code — on public pages, Google AdSense&apos;s adsbygoogle.js script loads on
+                your first scroll, touch or click after the page loads, or about 10 seconds
+                after load (not on admin, login or store pages), and the ads.txt file is
+                present too. This script load does not depend on the cookie banner&apos;s
+                &ldquo;Accept&rdquo; button. When ads start, this same policy will apply.
               </em>
             </p>
           </>
@@ -508,25 +547,31 @@ export default function PrivacyPage() {
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
-              সাইটটি শুধু লগইন সেশন ও আপনার পছন্দ (যেমন ভাষা ও থিম) সংরক্ষণের জন্য কুকি
-              ও লোকাল স্টোরেজ ব্যবহার করে। Google AdSense-এর যাচাইকরণ কোড সাইটে লোড
-              হয়, কিন্তু এখনো কোনো বিজ্ঞাপন দেখানো হয় না, তাই বিজ্ঞাপন-কুকি দিয়ে
-              আপনাকে ট্র্যাক করা হয় না। বিজ্ঞাপন চালু হলে Google AdSense কুকি ব্যবহার
-              করতে পারে — তবে বিজ্ঞাপন হবে নন-পার্সোনালাইজড, আপনার তথ্য দিয়ে টার্গেট
-              করা হবে না। সাইট কীভাবে ব্যবহার হয় তা বুঝতে Microsoft Clarity
-              ব্যবহার করা হয় — এটি বেনামি ব্যবহারের তথ্য (কোন পেজে ক্লিক ও
-              স্ক্রল হয়) সংগ্রহ করে এবং কুকি বসাতে পারে; আপনার নাম, ইমেইল বা
-              পাসওয়ার্ড Clarity-তে পাঠানো হয় না।
+              Eduvelto লগইন সেশন ও আপনার পছন্দ (যেমন ভাষা ও থিম) সংরক্ষণের জন্য কুকি
+              ও লোকাল স্টোরেজ ব্যবহার করে। এর পাশাপাশি দুটি তৃতীয় পক্ষের স্ক্রিপ্ট লোড
+              হয়। প্রথমত, পাবলিক পাতায় Google AdSense-এর adsbygoogle.js স্ক্রিপ্ট
+              লোড হয় (উপরের ৫ নম্বর অংশে বলা সময়ে); এখনো কোনো বিজ্ঞাপন-ইউনিট
+              দেখানো হয় না, তবু স্ক্রিপ্টটি লোড হলে Google তার নিজস্ব নীতি অনুযায়ী
+              কারিগরি তথ্য (যেমন IP ঠিকানা, ডিভাইস ও ব্রাউজারের তথ্য) প্রক্রিয়া করতে
+              এবং কুকি বসাতে বা পড়তে পারে — তাই আমরা দাবি করি না যে বিজ্ঞাপন-কুকি
+              দিয়ে কোনো প্রক্রিয়াকরণ হয় না। বিজ্ঞাপন-ইউনিট চালু হলে আমাদের কোড
+              শুধু নন-পার্সোনালাইজড বিজ্ঞাপন অনুরোধ করবে, আর আপনার অ্যাকাউন্ট বা
+              শেখার তথ্য দিয়ে টার্গেট করা হবে না। দ্বিতীয়ত, সাইট কীভাবে ব্যবহার হয়
+              তা বুঝতে Microsoft Clarity ব্যবহার করা হয় — এটি বেনামি ব্যবহারের তথ্য
+              (কোন পেজে ক্লিক ও স্ক্রল হয়) সংগ্রহ করে এবং কুকি বসাতে পারে; আপনার
+              নাম, ইমেইল বা পাসওয়ার্ড Clarity-তে পাঠানো হয় না।
             </p>
             <p style={{ margin: '10px 0 0' }}>
-              <strong>DoubleClick DART কুকি:</strong> Google-এর বিজ্ঞাপন নেটওয়ার্ক
+              <strong>Google-এর বাধ্যতামূলক প্রকাশনা (DoubleClick DART কুকি):</strong>{' '}
+              Eduvelto-র কোড পার্সোনালাইজড বিজ্ঞাপন অনুরোধ করে না — তবু Google-এর
+              নিয়ম অনুযায়ী এই তথ্যটি জানানো হচ্ছে। Google-এর বিজ্ঞাপন নেটওয়ার্ক
               DoubleClick DART কুকি ব্যবহার করে — এই কুকির মাধ্যমে Google ও তার অংশীদাররা এই
               সাইটে বা অন্য সাইটে আপনার আগের ভিজিটের ভিত্তিতে বিজ্ঞাপন দেখাতে পারে। আপনি{' '}
               <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
                 Google Ads Settings
               </a>{' '}
               থেকে DART কুকির মাধ্যমে পার্সোনালাইজড বিজ্ঞাপন বন্ধ (opt out) করতে পারেন।
-              বিজ্ঞাপন চালু হলে বিজ্ঞাপন-কুকি সম্পর্কে এই তিনটি কথা প্রযোজ্য হবে: (১)
+              Google-এর এই প্রকাশনা অনুযায়ী বিজ্ঞাপন-কুকি সম্পর্কে তিনটি কথা হলো: (১)
               Google-সহ তৃতীয় পক্ষের বিজ্ঞাপনদাতারা এই সাইটে বা অন্য সাইটে আপনার আগের
               ভিজিটের ভিত্তিতে বিজ্ঞাপন দেখাতে কুকি ব্যবহার করে; (২) Google-এর
               বিজ্ঞাপন-কুকির ব্যবহারের ফলে Google ও তার অংশীদাররা এই সাইট ও/অথবা অন্য
@@ -544,23 +589,33 @@ export default function PrivacyPage() {
         ) : lang === 'es' ? (
           <>
             <p style={{ margin: 0 }}>
-              El sitio usa cookies y almacenamiento local solo para guardar su sesión de inicio
-              de sesión y sus preferencias (como el idioma y el tema). El código de verificación
-              de Google AdSense se carga en el sitio, pero aún no se muestra ningún anuncio, por
-              lo que no se le rastrea con cookies publicitarias. Cuando comiencen los anuncios,
-              Google AdSense podrá usar cookies, pero los anuncios serán no personalizados, no
-              dirigidos con sus datos.
+              Eduvelto usa cookies y almacenamiento local para guardar su sesión de inicio
+              de sesión y sus preferencias (como el idioma y el tema). Además se cargan dos
+              scripts de terceros. Primero, en las páginas públicas se carga el script
+              adsbygoogle.js de Google AdSense (en el momento indicado en la sección 5);
+              aún no se muestra ninguna unidad publicitaria, pero cuando el script se
+              carga, Google puede procesar datos técnicos (como la dirección IP y datos del
+              dispositivo y del navegador) y colocar o leer cookies según sus propias
+              políticas — por eso no afirmamos que no haya ningún procesamiento con cookies
+              publicitarias. Cuando se activen las unidades publicitarias, nuestro código
+              solo solicitará anuncios no personalizados, sin segmentación con los datos de
+              su cuenta o aprendizaje. Segundo, se usa Microsoft Clarity para entender cómo
+              se usa el sitio: recoge información anónima de uso (qué páginas se pulsan y se
+              desplazan) y puede colocar cookies; su nombre, correo electrónico y contraseña
+              nunca se envían a Clarity.
             </p>
             <p style={{ margin: '10px 0 0' }}>
-              <strong>Cookie DoubleClick DART:</strong> la red publicitaria de Google usa la
+              <strong>Divulgación obligatoria de Google (cookie DoubleClick DART):</strong>{' '}
+              el código de Eduvelto no solicita anuncios personalizados; aun así, esta
+              información se ofrece porque Google lo exige. La red publicitaria de Google usa la
               cookie DoubleClick DART — a través de esta cookie, Google y sus socios pueden
               mostrar anuncios basados en sus visitas anteriores a este sitio o a otros sitios.
               Puede desactivar la publicidad personalizada mediante la cookie DART en{' '}
               <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
                 Google Ads Settings
               </a>
-              . Cuando comiencen los anuncios, se aplicarán estos tres puntos sobre las cookies
-              publicitarias: (1) los proveedores externos, incluido Google, usan cookies para
+              . Según esta divulgación de Google, los tres puntos sobre las cookies
+              publicitarias son: (1) los proveedores externos, incluido Google, usan cookies para
               mostrar anuncios basados en las visitas anteriores del usuario a este sitio o a
               otros sitios; (2) el uso de las cookies publicitarias por parte de Google permite
               que Google y sus socios muestren anuncios basados en las visitas a este sitio y/u
@@ -578,17 +633,23 @@ export default function PrivacyPage() {
         ) : (
           <>
             <p style={{ margin: 0 }}>
-              The site uses cookies and local storage only to save your login session and your
-              preferences (such as language and theme). The Google AdSense verification code
-              loads on the site, but no ad is shown yet, so you are not tracked with
-              advertising cookies. When ads start, Google AdSense may use cookies — but the
-              ads will be non-personalised, not targeted with your data. Microsoft Clarity
-              is used to understand how the site is used — it collects anonymous usage
-              information (which pages are clicked and scrolled) and may set cookies; your
-              name, email or password is never sent to Clarity.
+              Eduvelto uses cookies and local storage to save your login session and your
+              preferences (such as language and theme). Two third-party scripts load as
+              well. First, on public pages Google AdSense&apos;s adsbygoogle.js script
+              loads (at the time described in section 5); no ad unit is shown yet, but when
+              the script loads Google may process technical data (such as IP address and
+              device and browser information) and set or read cookies under its own
+              policies — so we do not claim that no advertising-cookie processing happens.
+              When ad units are switched on, our code will request only non-personalised
+              ads, with no targeting using your account or learning data. Second, Microsoft
+              Clarity is used to understand how the site is used — it collects anonymous
+              usage information (which pages are clicked and scrolled) and may set cookies;
+              your name, email or password is never sent to Clarity.
             </p>
             <p style={{ margin: '10px 0 0' }}>
-              <strong>DoubleClick DART cookie:</strong> Google&apos;s advertising network
+              <strong>Google&apos;s required disclosure (DoubleClick DART cookie):</strong>{' '}
+              Eduvelto&apos;s code does not request personalised ads — this disclosure is
+              still given because Google requires it. Google&apos;s advertising network
               uses the DoubleClick DART cookie — through this cookie, Google and its
               partners can serve ads based on your prior visits to this site or other
               sites. You can opt out of personalised advertising via the DART cookie
@@ -596,7 +657,8 @@ export default function PrivacyPage() {
               <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
                 Google Ads Settings
               </a>
-              . When ads start, these three points about advertising cookies will apply: (1)
+              . Under this Google disclosure, the three points about advertising cookies
+              are: (1)
               third-party vendors, including Google, use cookies to serve ads based on a
               user's prior visits to this site or other sites; (2) Google's use of
               advertising cookies enables it and its partners to serve ads based on visits
@@ -618,8 +680,10 @@ export default function PrivacyPage() {
             <>
               <strong>কুকি ব্যানার ও EEA/UK সম্মতি:</strong> সাইটে প্রথমবার এলে একটি কুকি
               ব্যানার দেখা যায়; &ldquo;গ্রহণ করুন&rdquo; চাপলে আপনার পছন্দ ব্রাউজারে সংরক্ষিত
-              থাকে। সত্যি কথা হলো — এই ব্যানারটি এখনো Google AdSense-এর যাচাইকরণ কোড লোড হওয়া
-              আটকায় না, এবং সাইটে এখনো Google-সার্টিফাইড কোনো consent management platform
+              থাকে। সত্যি কথা হলো — এই ব্যানারে শুধু &ldquo;গ্রহণ করুন&rdquo; আছে,
+              &ldquo;সম্মতি দিচ্ছি না&rdquo; বিকল্প নেই; এটি Google AdSense-এর স্ক্রিপ্ট
+              বা Microsoft Clarity লোড হওয়া আটকায় না, এবং সাইটে এখনো
+              Google-সার্টিফাইড কোনো consent management platform
               (CMP) বা EEA/UK-র জন্য Google-এর সম্মতি-বার্তা চালু নেই। বিজ্ঞাপন এখনো চালু
               হয়নি; EEA/UK দর্শকদের বিজ্ঞাপন দেখানোর আগে প্রয়োজনীয় সম্মতি-ব্যবস্থা চালু
               করতে হবে — ততদিন এই সীমাবদ্ধতাটি এখানে স্পষ্টভাবে জানিয়ে রাখা হলো।
@@ -628,8 +692,9 @@ export default function PrivacyPage() {
             <>
               <strong>Banner de cookies y consentimiento EEA/Reino Unido:</strong> en su primera
               visita aparece un banner de cookies; al pulsar &ldquo;Aceptar&rdquo;, su elección se
-              guarda en el navegador. Para ser claros: este banner todavía no impide que se cargue
-              el código de verificación de Google AdSense, y el sitio aún no tiene una plataforma
+              guarda en el navegador. Para ser claros: este banner solo tiene
+              &ldquo;Aceptar&rdquo;, sin opción de no consentir; no impide que se carguen el
+              script de Google AdSense ni Microsoft Clarity, y el sitio aún no tiene una plataforma
               de gestión del consentimiento (CMP) certificada por Google ni el mensaje de
               consentimiento de Google para el EEA/Reino Unido. Los anuncios aún no han comenzado;
               antes de mostrar anuncios a visitantes del EEA/Reino Unido habrá que activar el
@@ -640,51 +705,15 @@ export default function PrivacyPage() {
             <>
               <strong>Cookie banner and EEA/UK consent:</strong> on your first visit a cookie
               banner appears; pressing &ldquo;Accept&rdquo; saves your choice in the browser. To
-              be clear: this banner does not yet stop the Google AdSense verification code from
-              loading, and the site does not yet have a Google-certified consent management
+              be clear: this banner has only &ldquo;Accept&rdquo;, with no
+              &ldquo;do not consent&rdquo; option; it does not stop the Google AdSense
+              script or Microsoft Clarity from loading, and the site does not yet have a
+              Google-certified consent management
               platform (CMP) or Google&apos;s EEA/UK consent message in place. Ads have not
               started yet; before ads are shown to EEA/UK visitors, the required consent
               mechanism must be put in place — until then, this limitation is stated here openly.
             </>
           )}
-        </p>
-        <p style={{ margin: '10px 0 0' }}>
-          <em>
-            {lang === 'es' ? (
-              <>
-                En español, cuando se muestren anuncios: (1) los proveedores externos,
-                incluido Google, usan cookies para mostrar anuncios basados en las visitas
-                anteriores del usuario a este sitio o a otros sitios; (2) el uso de las
-                cookies publicitarias por parte de Google permite que Google y sus socios
-                muestren anuncios basados en las visitas a este sitio y/u otros sitios;
-                (3) los usuarios pueden desactivar la publicidad personalizada en{' '}
-                <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
-                  Google Ads Settings
-                </a>{' '}
-                y{' '}
-                <a href="https://www.aboutads.info" target="_blank" rel="noreferrer">
-                  www.aboutads.info
-                </a>
-                .
-              </>
-            ) : (
-              <>
-                In English — when ads run: (1) third-party vendors, including Google, use
-                cookies to serve ads based on a user&apos;s prior visits to this site or
-                other sites; (2) Google&apos;s use of advertising cookies enables it and
-                its partners to serve ads based on visits to this site and/or other sites;
-                (3) users may opt out of personalised advertising via{' '}
-                <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">
-                  Google Ads Settings
-                </a>{' '}
-                and{' '}
-                <a href="https://www.aboutads.info" target="_blank" rel="noreferrer">
-                  www.aboutads.info
-                </a>
-                .
-              </>
-            )}
-          </em>
         </p>
       </Section>
 

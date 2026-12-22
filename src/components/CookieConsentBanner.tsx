@@ -91,8 +91,8 @@ export default function CookieConsentBanner({
     >
       <p className="ev-cookie-banner-text">
         {t({
-          bn: 'Eduvelto কুকি ব্যবহার করে — আপনার লগইন সেশন ও পছন্দ মনে রাখতে এবং বিজ্ঞাপন দেখাতে। বিস্তারিত জানুন আমাদের ',
-          en: 'Eduvelto uses cookies — to remember your login session and preferences, and to show ads. Read our ',
+          bn: 'Eduvelto কুকি ব্যবহার করে — আপনার লগইন সেশন ও পছন্দ মনে রাখতে; Google AdSense ও Microsoft Clarity-র স্ক্রিপ্টও লোড হয়। বিস্তারিত জানুন আমাদের ',
+          en: 'Eduvelto uses cookies — to remember your login session and preferences; Google AdSense and Microsoft Clarity scripts also load. Read our ',
         })}
         <Link to="/privacy-policy" className="ev-cookie-banner-link">
           {t({ bn: 'গোপনীয়তা নীতি', en: 'Privacy Policy' })}

@@ -350,6 +350,18 @@ export default function LibraryPage() {
           en: 'Use the questions for practice — matching them to your own exam syllabus gives the best result.',
         })}
       </AlertBox>
+      {/* Source note (AdSense checklist Priority 2, 22 Dec 2026):
+          whose books these are, in one strip, before the list. */}
+      <p style={{ margin: '0 0 16px', fontSize: 14, lineHeight: 1.7, color: 'var(--muted)' }}>
+        {t({
+          bn: 'এই লাইব্রেরির প্রশ্নব্যাংকগুলো Eduvelto-র নিজের তৈরি — কোনো বোর্ডের প্রশ্নপত্র নয়। NCTB পাঠ্যবই Eduvelto-র নয়; কোনো NCTB বই তালিকায় থাকলে তা শুধু বইয়ের তথ্য ও NCTB-র অফিসিয়াল লিংক হিসেবে থাকে, বইটি এখানে হোস্ট করা হয় না। বিস্তারিত: ',
+          en: 'The question banks in this library are Eduvelto’s own work — not any board’s question papers. NCTB textbooks are not Eduvelto’s; if an NCTB book is listed, it appears only as book information with a link to NCTB’s official source, and the book itself is not hosted here. Details: ',
+        })}
+        <Link to="/copyright-policy" style={{ fontWeight: 600 }}>
+          {t({ bn: 'কপিরাইট নীতি', en: 'Copyright Policy' })}
+        </Link>
+        {t({ bn: '। স্বত্বাধিকারীর যোগাযোগ: ahmmizan23@gmail.com।', en: '. Rights-holder contact: ahmmizan23@gmail.com.' })}
+      </p>
       {/* 5 Dec 2026 (library rollout): the 28 Nov sentence saying
           Class 6–8 books had not arrived was removed — 12 Class 8
           books are live in the library now. */}

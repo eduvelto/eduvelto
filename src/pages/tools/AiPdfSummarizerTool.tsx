@@ -9,10 +9,9 @@
 // answer is not in the text instead of guessing. Scanned/image PDFs are
 // refused with the same honest wording as PDF to Word.
 //
-// The summary can be downloaded as a .txt — through <RewardedAdButton>
-// (same pattern as PDF to Word): a 30-second rewarded ad once AdSense
-// is approved; while AdSense is in review the free-download path stays
-// live, never a fake timer. Renders inside ToolsDetailPage's PageShell
+// The summary can be downloaded as a .txt — always free, with no ad
+// or timer (AdSense checklist Priority 1, 22 Dec 2026). Renders
+// inside ToolsDetailPage's PageShell
 // (no own h1). AI failures show a clear bn/en message + retry guidance;
 // nothing canned is ever shown as if the AI produced it.
 import { useEffect, useRef, useState } from 'react';
@@ -43,7 +42,6 @@ import {
 } from '../../lib/tools/pdfToWord';
 import { isPdfFile } from '../../lib/tools/pdfToJpg';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { useRewardedAd } from '../../lib/rewardedAd';
 import {
   ToolHero, CopyButton, ButtonRow, ClearButton, ExampleButton,
   AiLimitLine, AiQuotaNotice,
@@ -58,7 +56,6 @@ export function AiPdfSummarizerTool() {
   // AI prompts + RewardedAdButton only take bn|en: any other UI
   // language falls back to English (same fallback as t()).
   const aiLang: 'bn' | 'en' = lang === 'bn' ? 'bn' : 'en';
-  const { available: rewardedAdAvailable } = useRewardedAd();
   const connected = getProviderStatus() === 'ready';
   const [file, setFile] = useState<File | null>(null);
   const [extracted, setExtracted] = useState<ExtractedPdfText | null>(null);
@@ -334,15 +331,10 @@ export function AiPdfSummarizerTool() {
           <div style={{ marginTop: 12 }}>
             <RewardedAdButton lang={aiLang} onFreeDownload={handleDownloadSummary} />
             <p style={noteStyle}>
-              {rewardedAdAvailable
-                ? t({
-                  bn: 'সারাংশ সরাসরি ডাউনলোড করুন।',
-                  en: 'Download the summary directly.',
-                })
-                : t({
-                  bn: 'সারাংশ সরাসরি ডাউনলোড করুন — কোনো বিজ্ঞাপন বা টাইমার নেই।',
-                  en: 'Download the summary directly — no ad or timer.',
-                })}
+              {t({
+                bn: 'সারাংশ সরাসরি ডাউনলোড করুন — কোনো বিজ্ঞাপন বা টাইমার নেই।',
+                en: 'Download the summary directly — no ad or timer.',
+              })}
             </p>
           </div>
         </div>

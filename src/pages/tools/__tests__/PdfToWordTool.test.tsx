@@ -207,10 +207,8 @@ describe('PdfToWordResult (download flow)', () => {
     // Free Download is the live action…
     expect(html).toContain('ফ্রি ডাউনলোড');
     expect(html).not.toMatch(/<button[^>]*disabled[^>]*>ফ্রি ডাউনলোড/);
-    // …the 30s-ad unlock is present but disabled, with honest copy…
-    expect(html).toContain('আনলক করুন');
-    expect(html).toMatch(/<button[^>]*disabled[^>]*>আনলক করুন/);
-    expect(html).toContain('আনলক এখনো চালু হয়নি');
+    // …and there is NO unlock/ad option at all (Priority 1).
+    expect(html).not.toContain('আনলক করুন');
     // …and the note says the download is free for now, no fake timer.
     expect(html).toContain('ফ্রি ডাউনলোড বোতামে');
     expect(html).not.toContain('বিজ্ঞাপন');
@@ -233,9 +231,7 @@ describe('PdfToWordResult (download flow)', () => {
     expect(html).toContain('Word file created');
     expect(html).toContain('Free Download');
     expect(html).not.toMatch(/<button[^>]*disabled[^>]*>Free Download/);
-    expect(html).toContain('Unlock');
-    expect(html).toMatch(/<button[^>]*disabled[^>]*>Unlock</);
-    expect(html).toContain('Unlock is not available yet');
+    expect(html).not.toContain('Unlock');
     expect(html).not.toContain('AdSense');
   });
 });

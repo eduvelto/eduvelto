@@ -65,7 +65,7 @@ export default function AboutPage() {
         </div>
         <div className="ev-card ev-card-hover">
           <Link to="/library" style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'ডিজিটাল লাইব্রেরি', en: 'Digital Library' })}</Link>
-          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'বই, প্রশ্নোত্তর ও সহজ ব্যাখ্যাসহ পরীক্ষার প্রস্তুতি (শ্রেণি ৯–১০, এইচএসসি)।', en: 'Exam preparation with books, Q&A and simple explanations (Class 9–10, HSC).' })}</p>        </div>
+          <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'বই, প্রশ্নোত্তর ও সহজ ব্যাখ্যাসহ পরীক্ষার প্রস্তুতি (শ্রেণি ৮, ৯–১০, এইচএসসি, মাদ্রাসা ও কারিগরি)।', en: 'Exam preparation with books, Q&A and simple explanations (Class 8, 9–10, HSC, Madrasa and Technical).' })}</p>        </div>
         <div className="ev-card ev-card-hover">
           <Link to="/directory" style={{ fontWeight: 700, color: 'var(--heading)' }}>{t({ bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' })}</Link>
           <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>{t({ bn: 'ধাপে ধাপে বিষয় ও বই খুঁজুন: শিক্ষার ধারা → বোর্ড → প্রোগ্রাম → শ্রেণি → বিষয়।', en: 'Find subjects and books step by step: education stream → board → programme → class → subject.' })}</p>
@@ -86,8 +86,8 @@ export default function AboutPage() {
           books, so they are not listed). */}
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
         {t({
-          bn: 'আজ Eduvelto-তে আছে ডিজিটাল লাইব্রেরি, বিসিএস ইংরেজি প্রশ্ন ও Opportunity Hub-এ অফিসিয়াল উৎসের লিংকসহ সুযোগের তালিকা। শ্রেণি ৯–১০ ও এইচএসসির বই লাইব্রেরিতে আছে। পরীক্ষা মূলত MCQ-ভিত্তিক। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
-          en: 'Eduvelto today: a digital library, BCS English questions and Opportunity Hub listings with official-source links. Books for Class 9–10 and HSC are in the library. Exams are mainly MCQ-based. Reading and taking exams needs a login; the library and information pages are open to everyone.',
+          bn: 'আজ Eduvelto-তে আছে ডিজিটাল লাইব্রেরি, বিসিএস ইংরেজি প্রশ্ন ও Opportunity Hub-এ অফিসিয়াল উৎসের লিংকসহ সুযোগের তালিকা। শ্রেণি ৮, ৯–১০, এইচএসসি, মাদ্রাসা ও কারিগরি ধারার বই লাইব্রেরিতে আছে; এগুলো Eduvelto-র নিজের তৈরি প্রশ্নব্যাংক। NCTB পাঠ্যবই Eduvelto-র নয় — লাইব্রেরিতে কোনো NCTB বই থাকলে তা শুধু বইয়ের তথ্য ও NCTB-র অফিসিয়াল লিংক হিসেবে থাকে, বইটি এখানে হোস্ট করা হয় না। পরীক্ষা মূলত MCQ-ভিত্তিক। পড়া ও পরীক্ষা দেওয়ার জন্য লগইন করতে হয়; লাইব্রেরি ও তথ্যভিত্তিক পাতা সবার জন্য উন্মুক্ত।',
+          en: 'Eduvelto today: a digital library, BCS English questions and Opportunity Hub listings with official-source links. Books for Class 8, 9–10, HSC, Madrasa and Technical streams are in the library; these are Eduvelto’s own question banks. NCTB textbooks are not Eduvelto’s — if an NCTB book is listed in the library, it appears only as book information with a link to NCTB’s official source, and the book itself is not hosted here. Exams are mainly MCQ-based. Reading and taking exams needs a login; the library and information pages are open to everyone.',
         })}
       </p>
 
@@ -96,7 +96,7 @@ export default function AboutPage() {
         <li>{t({ bn: 'Eduvelto কোনো বিশ্ববিদ্যালয়, কলেজ বা শিক্ষা প্রতিষ্ঠান নয়।', en: 'Eduvelto is not a university, college or educational institution.' })}</li>
         <li>{t({ bn: 'Eduvelto কোনো পরীক্ষা কর্তৃপক্ষের (BCS/BPSC, NTRCA, ব্যাংক বা জাতীয় বিশ্ববিদ্যালয়) সঙ্গে সম্পৃক্ত নয় — এটি শুধু পরীক্ষার প্রস্তুতিতে সাহায্য করে।', en: 'Eduvelto is not affiliated with any exam authority (BCS/BPSC, NTRCA, banks or National University) — it only helps with exam preparation.' })}</li>
         <li>{t({ bn: 'Eduvelto কোনো সার্টিফিকেট, ডিপ্লোমা বা স্বীকৃত যোগ্যতা দেয় না। অনুশীলন পরীক্ষার নম্বর শুধু নিজের মূল্যায়নের জন্য।', en: 'Eduvelto issues no certificate, diploma or recognised qualification. Practice test scores are only for self-assessment.' })} <Link to="/certificate-policy" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t({ bn: 'সার্টিফিকেট নীতি', en: 'Certificate policy' })}</Link></li>
-        <li>{t({ bn: 'পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে — কোনো ফি বা সাবস্ক্রিপশন নেই। ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)।', en: 'Lessons, exams and the library are completely free — no fees, no subscription. Digital question-bank PDFs in the store can be bought separately (৳49–৳150).' })}</li>
+        <li>{t({ bn: 'পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে — কোনো ফি বা সাবস্ক্রিপশন নেই। ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳৩৯৯)।', en: 'Lessons, exams and the library are completely free — no fees, no subscription. Digital question-bank PDFs in the store can be bought separately (৳49–৳399).' })}</li>
       </ul>
 
       <h2 style={{ fontFamily: "'EduDigits','Poppins','Hind Siliguri',system-ui,sans-serif", fontSize: 20, color: 'var(--heading)', margin: '28px 0 12px' }}>{t({ bn: 'Eduvelto কীভাবে তৈরি ও পরিচালিত হয়', en: 'How Eduvelto is made and maintained' })}</h2>

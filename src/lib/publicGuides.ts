@@ -23,11 +23,13 @@
 // NOT copied from any textbook, guide or question bank, and it
 // contains no library book text. Review state (28 Nov 2026):
 // the visible draft label was REMOVED by owner order (AdSense
-// cleanup 5277853) and every guide page now carries the
-// owner-ordered editorial badge "যাচাইকৃত: Eduvelto শিক্ষা ও
-// গবেষণা টিম"; the SEO meta matches the badge — except GST +
-// DU admission, whose needsReview passages are still recorded
-// in publicGuideMeta.ts and keep draft wording in meta. The
+// cleanup 5277853). The editorial team badge added then was
+// REMOVED 16 Dec 2026 (owner rule: no verification-status label
+// or author byline anywhere public — see EditorialBadge.tsx);
+// no guide page carries a team/verified claim. GST + DU
+// admission still record needsReview passages in
+// publicGuideMeta.ts and keep the honest draft notice + draft
+// wording in meta until teacher review. The
 // advice itself has NOT had individual teacher review; factual
 // claims are either verified or general advice (empty
 // needsReview), or explicitly recorded as review-needed.

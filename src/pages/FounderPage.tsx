@@ -313,7 +313,7 @@ export default function FounderPage() {
           </li>
           <li>
             <Link to="/health">{t({ bn: 'স্বাস্থ্য পাতা (ওষুধ, রোগ, সুবিধা)', en: 'Health pages (medicines, diseases, facilities)' })}</Link>{' '}
-            <StatusChip label={t({ bn: 'উপলব্ধ এখন — সব কনটেন্ট পর্যালোচনাধীন', en: 'Available now — all content under review' })} kind="review" />
+            <StatusChip label={t({ bn: 'উপলব্ধ এখন — সাধারণ তথ্য, চিকিৎসা পরামর্শ নয়', en: 'Available now — general information, not medical advice' })} kind="live" />
           </li>
         </ul>
 

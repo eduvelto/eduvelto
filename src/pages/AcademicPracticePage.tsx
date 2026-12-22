@@ -127,6 +127,13 @@ function PracticeHub() {
       <p style={{ margin: '0 0 16px' }}>
         <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
       </p>
+      {lang === 'en' ? (
+        <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 16px', color: 'var(--muted)' }}>
+          Class and subject names below are in English. Chapter names are shown in
+          Bangla, exactly as printed in the NCTB textbooks, so students can match
+          them with their books.
+        </p>
+      ) : null}
       <h2 style={{ fontSize: 20, margin: '24px 0 12px' }}>
         {lang === 'bn' ? 'যে শ্রেণিতে অনুশীলন আছে' : 'Classes with practice'}
       </h2>

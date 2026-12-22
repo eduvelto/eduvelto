@@ -144,20 +144,44 @@ export default function BookPage() {
             <p style={{ margin: '12px 0 0', fontSize: 15, lineHeight: 1.7 }}>
               {buildBookSummary(book, lang)}
             </p>
+            {/* Source note for Eduvelto's own books (Priority 2,
+                22 Dec 2026): own-work claim ONLY when the row says
+                sourceType 'original-eduvelto'; an unlabelled row
+                gets a neutral note with no ownership claim. */}
+            {!isNctbBook(book) ? (
+              <p style={{ margin: '12px 0 0', fontSize: 14, lineHeight: 1.7, color: 'var(--muted)' }}>
+                {book.sourceType === 'original-eduvelto'
+                  ? t({
+                      bn: 'উৎস: এটি Eduvelto-র নিজের তৈরি প্রশ্নব্যাংক/অনুশীলনী বই — কোনো বোর্ডের প্রশ্নপত্র বা NCTB পাঠ্যবই নয়। অতিথি হিসেবে প্রাকদর্শন পড়া যায়; সম্পূর্ণ বই ফ্রি অ্যাকাউন্টে লগইন করে বিনামূল্যে পড়ুন। স্বত্ব নিয়ে কোনো প্রশ্ন থাকলে লিখুন: ahmmizan23@gmail.com।',
+                      en: 'Source: this is Eduvelto’s own question bank / practice book — not a board question paper and not an NCTB textbook. Guests can read a preview; the full book is free to read with a free account sign-in. Questions about rights: ahmmizan23@gmail.com.',
+                    })
+                  : t({
+                      bn: 'উৎস: এই বইয়ের প্রকাশক সম্পর্কে নিশ্চিত তথ্য এই পাতায় নেই, তাই Eduvelto এর মালিকানা দাবি করে না। আপনি স্বত্বাধিকারী হলে লিখুন: ahmmizan23@gmail.com।',
+                      en: 'Source: confirmed publisher information for this book is not shown on this page, so Eduvelto does not claim ownership of it. If you are the rights holder, contact us: ahmmizan23@gmail.com.',
+                    })}
+              </p>
+            ) : null}
             {isNctbBook(book) ? (
               <Card style={{ marginTop: 16, borderTop: '4px solid #D9A441' }}>
                 <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
                   {t({ bn: 'অফিসিয়াল NCTB PDF', en: 'Official NCTB PDF' })}
                 </p>
+                {/* Source note (AdSense checklist Priority 2, 22 Dec
+                    2026): publisher ownership + metadata-only +
+                    rights-holder contact. The official link renders
+                    ONLY when the stored sourceUrl is on the official
+                    NCTB host — never a constructed or third-party URL. */}
                 <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.7 }}>
                   {t({
-                    bn: 'এই পাঠ্যবইটি Eduvelto-তে পড়া যায় না — PDF ফাইলটি অনেক বড়। NCTB-র অফিসিয়াল ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।',
-                    en: 'This textbook cannot be read inside Eduvelto — the PDF file is too large. Download it free from NCTB’s official website.',
+                    bn: 'উৎস: এই পাঠ্যবইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) প্রকাশনা। Eduvelto এই বইয়ের মালিকানা দাবি করে না এবং বইটি এখানে হোস্ট করা হয়নি — এই পাতায় শুধু বইয়ের তথ্য ও অফিসিয়াল উৎসের লিংক দেওয়া আছে, যেখান থেকে বইটি বিনামূল্যে ডাউনলোড করা যায়। আপনি স্বত্বাধিকারী হলে এবং এই তালিকা বদলাতে বা সরাতে চাইলে লিখুন: ahmmizan23@gmail.com।',
+                    en: 'Source: this textbook is published by the National Curriculum and Textbook Board (NCTB). Eduvelto does not claim ownership of this book and does not host it — this page lists only the book’s information with a link to the official source, where the book can be downloaded free. If you are the rights holder and want this listing changed or removed, contact us: ahmmizan23@gmail.com.',
                   })}
                 </p>
-                <a href={book.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
-                  {t({ bn: 'nctb.gov.bd থেকে ডাউনলোড করুন ↗', en: 'Download from nctb.gov.bd ↗' })}
-                </a>
+                {/^https:\/\/(www\.)?nctb\.gov\.bd\//.test(book.sourceUrl) ? (
+                  <a href={book.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+                    {t({ bn: 'nctb.gov.bd থেকে ডাউনলোড করুন ↗', en: 'Download from nctb.gov.bd ↗' })}
+                  </a>
+                ) : null}
               </Card>
             ) : null}
           </Card>

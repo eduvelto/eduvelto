@@ -1,47 +1,37 @@
-// Eduvelto — unit tests for the Rewarded Ad placeholder
-// (src/lib/rewardedAd.ts + src/components/RewardedAdButton.tsx).
-//
-// The placeholder must stay honest: unavailable while AdSense is in
-// review ("Getting ready"), no real ad API called, and no fake timer
-// or countdown anywhere in the placeholder sources. The last check
-// reads the two source files and fails if a timer mechanism or an
-// ad-network call ever appears in them.
-
+// Eduvelto — free-download guard (AdSense checklist Priority 1,
+// 22 Dec 2026): downloads are always free; no unlock/ad option may
+// ever render, and no timer or ad-network call may appear in the
+// download-button sources.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import React from 'react';
-import { REWARDED_AD_COPY, REWARDED_AD_STATUS, useRewardedAd } from '../rewardedAd';
+import { FREE_DOWNLOAD_COPY } from '../rewardedAd';
 import RewardedAdButton from '../../components/RewardedAdButton';
 
-describe('rewardedAd placeholder', () => {
-  it('reports not-available', () => {
-    expect(REWARDED_AD_STATUS).toBe('not-available');
-  });
-
-  it('useRewardedAd returns unavailable with the adsense-review reason', () => {
-    expect(useRewardedAd()).toEqual({ available: false, reason: 'adsense-review' });
-  });
-
-  it('renders the Free Download action live and Unlock disabled, in bn and en', () => {
+describe('free download (no ad gate)', () => {
+  it('renders only the live Free Download action, in bn and en', () => {
     for (const lang of ['bn', 'en'] as const) {
       const html = renderToString(
         React.createElement(RewardedAdButton, { lang, onFreeDownload: () => {} }),
       );
-      expect(html).toContain(REWARDED_AD_COPY.freeDownload[lang]);
-      expect(html).toContain(REWARDED_AD_COPY.unlock[lang]);
-      expect(html).toContain(REWARDED_AD_COPY.comingSoon[lang]);
-      // The unlock button is the disabled one; the free download is live.
-      expect(html).toMatch(/disabled/);
+      expect(html).toContain(FREE_DOWNLOAD_COPY.freeDownload[lang]);
+      expect(html).not.toMatch(/disabled/);
+      expect(html).not.toContain('Unlock');
+      expect(html).not.toContain('আনলক');
     }
-    const en = renderToString(React.createElement(RewardedAdButton, { lang: 'en', onFreeDownload: () => {} }));
-    expect(en).toContain('Unlock is not available yet — use Free Download');
-    const bn = renderToString(React.createElement(RewardedAdButton, { lang: 'bn', onFreeDownload: () => {} }));
-    expect(bn).toContain('আনলক এখনো চালু হয়নি — ফ্রি ডাউনলোড ব্যবহার করুন');
   });
 
-  it('references no timer mechanism and no ad-network API in the placeholder sources', () => {
+  it('legacy durationSeconds prop changes nothing', () => {
+    const html = renderToString(
+      React.createElement(RewardedAdButton, { lang: 'en', durationSeconds: 15, onFreeDownload: () => {} }),
+    );
+    expect(html).toContain('Free Download');
+    expect(html).not.toContain('Unlock');
+  });
+
+  it('references no timer mechanism and no ad-network API', () => {
     const sources = [
       join(__dirname, '../rewardedAd.ts'),
       join(__dirname, '../../components/RewardedAdButton.tsx'),
@@ -52,25 +42,6 @@ describe('rewardedAd placeholder', () => {
       for (const token of forbidden) {
         expect(text, `${file} must not reference ${token}`).not.toContain(token);
       }
-    }
-  });
-
-  it('durationSeconds=15 renders the same neutral unlock copy (bn and en)', () => {
-    for (const lang of ['bn', 'en'] as const) {
-      const html = renderToString(
-        React.createElement(RewardedAdButton, { lang, durationSeconds: 15, onFreeDownload: () => {} }),
-      );
-      expect(html).toContain(REWARDED_AD_COPY.unlock15[lang]);
-      expect(html).toContain(REWARDED_AD_COPY.freeDownload[lang]);
-    }
-  });
-
-  it('default duration renders the neutral unlock copy', () => {
-    for (const lang of ['bn', 'en'] as const) {
-      const html = renderToString(
-        React.createElement(RewardedAdButton, { lang, onFreeDownload: () => {} }),
-      );
-      expect(html).toContain(REWARDED_AD_COPY.unlock[lang]);
     }
   });
 

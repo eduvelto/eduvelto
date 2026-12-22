@@ -100,6 +100,12 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
       <p style={{ lineHeight: 1.8, fontSize: 17 }}>
         {t({ bn: product.lineBn, en: product.lineEn })}
       </p>
+      <p style={{ lineHeight: 1.8, fontSize: 14, color: 'var(--muted)', marginTop: 0 }}>
+        {t({
+          bn: 'Eduvelto-র নিজের তৈরি ডিজিটাল পণ্য — কোনো বোর্ড, বিশ্ববিদ্যালয় বা সরকারি কর্তৃপক্ষের প্রকাশনা নয়।',
+          en: 'Eduvelto’s own digital product — not a publication of any board, university or government authority.',
+        })}
+      </p>
 
       {receipts.length > 0 ? (
         <ReceiptCard receipt={receipts[0]} onComplaint={setComplaintProduct} />

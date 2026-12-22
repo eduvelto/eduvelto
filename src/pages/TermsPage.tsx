@@ -2,7 +2,7 @@
 //
 // A real page (route /terms, linked from the footer). Honest terms for
 // Eduvelto — the core platform (lessons, exams, library) is free;
-// digital store products are paid (৳49–৳150, bKash/Nagad Send Money).
+// digital store products are paid (৳49–৳399, bKash/Nagad Send Money).
 // Mirrors PrivacyPage's tone + structure (PageShell + Card + Section,
 // bilingual Bangla + English throughout — 24 Nov 2026 language system).
 // Contact: ahmmizan23@gmail.com. Dated 23 November 2026; payment
@@ -60,8 +60,8 @@ export default function TermsPage() {
     <PageShell titleBn="শর্তাবলী" titleEn="Terms & Conditions — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳১৫০) ও প্রশ্নপত্র জেনারেটরের Pro সুবিধা আলাদা করে কেনা যায়। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, পেইড পণ্য ও ফেরতের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
-          en: 'Last updated: 21 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store (৳49–৳150) and the Question Paper Generator Pro features can be bought separately. These terms explain the rules of using Eduvelto, the rules for paid products and refunds, your responsibilities, and what we can and cannot provide.',
+          bn: 'সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳৩৯৯) ও প্রশ্নপত্র জেনারেটরের Pro সুবিধা আলাদা করে কেনা যায়। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, পেইড পণ্য ও ফেরতের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
+          en: 'Last updated: 22 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store (৳49–৳399) and the Question Paper Generator Pro features can be bought separately. These terms explain the rules of using Eduvelto, the rules for paid products and refunds, your responsibilities, and what we can and cannot provide.',
         })}
       </p>
 
@@ -74,7 +74,7 @@ export default function TermsPage() {
             </p>
             <p style={{ margin: '10px 0 0' }}>
               পাঠ পড়া, পরীক্ষা দেওয়া ও লাইব্রেরি ব্যবহার সম্পূর্ণ বিনামূল্যে — এর জন্য কোনো
-              ফি নেই। পেইড জিনিস শুধু এগুলো: ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳১৫০),
+              ফি নেই। পেইড জিনিস শুধু এগুলো: ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳৩৯৯),
               প্রশ্নপত্র জেনারেটরের Pro সুবিধা ও কাস্টম প্রশ্নপত্র সেবা — বিস্তারিত পরের
               অংশে। পেমেন্ট বিকাশ/নগদ Send Money-তে হয়, আর প্রমাণ হিসেবে TrxID জমা দিতে
               হয়। আমরা কার্ডের তথ্য সংগ্রহ করি না, আর কোনো পেমেন্ট স্বয়ংক্রিয়ভাবে
@@ -90,7 +90,7 @@ export default function TermsPage() {
             <p style={{ margin: '10px 0 0' }}>
               Reading lessons, taking exams and using the library are completely free —
               there is no fee for them. The only paid things are: digital question-bank
-              PDFs in the store (৳49–৳150), the Question Paper Generator Pro features,
+              PDFs in the store (৳49–৳399), the Question Paper Generator Pro features,
               and the custom question-paper service — details in the next section.
               Payment is by bKash/Nagad Send Money, with the TrxID submitted as proof.
               We do not collect card information, and no payment renews automatically.
@@ -103,7 +103,7 @@ export default function TermsPage() {
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
-              <strong>কী কী পেইড:</strong> (ক) স্টোরের ডিজিটাল প্রশ্নব্যাংক PDF (৳৪৯–৳১৫০);
+              <strong>কী কী পেইড:</strong> (ক) স্টোরের ডিজিটাল প্রশ্নব্যাংক PDF (৳৪৯–৳৩৯৯);
               (খ) প্রশ্নপত্র জেনারেটরের Pro সুবিধা — জলছাপ ছাড়া পরিষ্কার PDF, প্রতিষ্ঠানের
               লোগো ও Answer Key শিট (প্রতি পেপার ৳৪৯, Teacher Monthly ৳১৯৯/মাস, আর
               শ্রেণি/বিষয়/বান্ডেলভিত্তিক বার্ষিক প্যাকেজ — মূল্য ও মেয়াদ{' '}
@@ -154,7 +154,7 @@ export default function TermsPage() {
           <>
             <p style={{ margin: 0 }}>
               <strong>What is paid:</strong> (a) digital question-bank PDFs in the store
-              (৳49–৳150); (b) the Question Paper Generator Pro features — a clean PDF
+              (৳49–৳399); (b) the Question Paper Generator Pro features — a clean PDF
               without watermark, your institution&apos;s logo and an Answer Key sheet
               (৳49 per paper, Teacher Monthly ৳199/month, and annual class / subject /
               bundle packages — prices and durations are on the{' '}
@@ -347,9 +347,12 @@ export default function TermsPage() {
               নেই, আর অপব্যবহার ঠেকাতে দৈনিক ব্যবহারের সীমা প্রযোজ্য হতে পারে।
             </p>
             <p style={{ margin: '10px 0 0' }}>
-              বিজ্ঞাপন: সাইটে এখনো বিজ্ঞাপন চালু হয়নি — শুধু Google AdSense-এর যাচাইকরণ কোড
-              ও ads.txt ফাইল আছে। বিজ্ঞাপন চালু হলে শুধু নন-পার্সোনালাইজড বিজ্ঞাপন দেখানো হবে;
-              পরীক্ষা চলাকালীন কোনো বিজ্ঞাপন দেখানো হবে না।
+              বিজ্ঞাপন: সাইটে এখনো কোনো বিজ্ঞাপন-ইউনিট দেখানো হয় না। তবে পাবলিক পাতায়
+              Google AdSense-এর adsbygoogle.js স্ক্রিপ্ট লোড হয় (পেজ লোডের পর প্রথম
+              স্ক্রল/স্পর্শ/ক্লিকে, অথবা প্রায় ১০ সেকেন্ড পর) এবং ads.txt ফাইল আছে —
+              বিস্তারিত গোপনীয়তা নীতির ৫ ও ৮ নম্বর অংশে। বিজ্ঞাপন-ইউনিট চালু হলে
+              আমাদের কোড শুধু নন-পার্সোনালাইজড বিজ্ঞাপন অনুরোধ করবে; পরীক্ষা চলাকালীন
+              কোনো বিজ্ঞাপন দেখানো হবে না।
             </p>
           </>
         ) : (
@@ -369,9 +372,12 @@ export default function TermsPage() {
               to be available at all times, and a daily usage limit may apply to prevent misuse.
             </p>
             <p style={{ margin: '10px 0 0' }}>
-              Advertising: ads have not started on the site yet — only the Google AdSense
-              verification code and the ads.txt file are present. When ads start, only
-              non-personalised ads will be shown; no ads will be shown during exams.
+              Advertising: no ad unit is shown on the site yet. However, on public pages
+              Google AdSense&apos;s adsbygoogle.js script loads (on your first scroll,
+              touch or click after the page loads, or about 10 seconds after load) and the
+              ads.txt file is present — see sections 5 and 8 of the Privacy Policy. When ad
+              units are switched on, our code will request only non-personalised ads; no
+              ads will be shown during exams.
             </p>
           </>
         )}

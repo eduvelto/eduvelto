@@ -2131,10 +2131,18 @@ export function buildBookHead(book, lang) {
   if (book.board) parts.push(book.board);
   if (book.program) parts.push(book.program);
   if (book.paperCode) parts.push(`Code ${book.paperCode}`);
+  // Mirror of bookSeoData() in src/lib/seo.ts, including the NCTB
+  // branch (22 Dec 2026 Lane 2: this head previously had no NCTB
+  // branch, so an NCTB listing's prerendered meta claimed a free
+  // Eduvelto library book).
   const description =
-    lang === 'bn'
-      ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — সম্পূর্ণ ফ্রি।`
-      : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}A book in the Eduvelto digital library — completely free.`;
+    book.sourceType === 'nctb-official'
+      ? lang === 'bn'
+        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}NCTB পাঠ্যবই — অফিসিয়াল PDF NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।`
+        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}An NCTB textbook — download the official PDF free from NCTB’s website.`
+      : lang === 'bn'
+        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — বিনামূল্যে পড়ুন (সম্পূর্ণ বই ফ্রি লগইনে)।`
+        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}A book in the Eduvelto digital library — free to read (full book with a free sign-in).`;
   const ogLocale = lang === 'bn' ? 'bn_BD' : 'en_US';
   const ogAlt = lang === 'bn' ? 'en_US' : 'bn_BD';
   const jsonLd = [
@@ -2216,10 +2224,10 @@ export function buildBookSummary(book, lang) {
   }
   if (lang === 'bn') {
     const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
-    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।`;
+    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে বিনামূল্যে পড়ুন — অতিথি প্রাকদর্শন, সম্পূর্ণ বই ফ্রি লগইনে।`;
   }
   const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}. ` : `${book.title}. `;
-  return `${lead}Read this book completely free in the Eduvelto digital library.`;
+  return `${lead}Read this book free in the Eduvelto digital library — guest preview, full book with a free sign-in.`;
 }
 
 /** Visible book summary prepended to the prerendered book page

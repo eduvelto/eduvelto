@@ -2011,10 +2011,9 @@ export default function QuestionPaperGeneratorPage() {
           প্রস্তুত পেপার — Class 8 স্কলারশিপ বান্ডল (১০০ নম্বর · ৩ ঘণ্টা)
         </h2>
         <p style={{ fontSize: 13, color: 'var(--muted)', margin: '0 0 12px' }}>
-          পুরো বান্ডল একবারে — সেকশন বাদ দিতে পারবেন (টিক উঠিয়ে দিন)। প্রতিটি সেকশনে অনুশীলন
-          প্রশ্নের সংখ্যা দেখানো হচ্ছে; বান্ডল থেকে সরাসরি পেপার বানানো যায় — প্রিভিউ, নম্বর
-          সম্পাদনা ও বিনামূল্যে PDF ডাউনলোড সহ। যে সেকশনে এখনো প্রশ্ন নেই, সেটি পেপারে শিরোনামসহ
-          ছাপা হবে এবং 'এখনো তৈরি হয়নি' লেখা থাকবে।
+          পুরো বান্ডল একবারে — সেকশন বাদ দিতে পারবেন (টিক উঠিয়ে দিন)। বান্ডল থেকে সরাসরি
+          পেপার বানানো যায় — প্রিভিউ, নম্বর সম্পাদনা ও বিনামূল্যে PDF ডাউনলোড সহ। যে
+          সেকশনের প্রশ্ন এখনো প্রস্তুত নয়, সেটি বাদ দিয়ে পেপার বানানো যাবে।
         </p>
         {QPG_COMBINED_PAPERS.map((bundle) => {
           const dropped = droppedSections[bundle.id] ?? [];
@@ -2045,8 +2044,10 @@ export default function QuestionPaperGeneratorPage() {
                         }))
                       }
                     />{' '}
-                    {sec.headingBn} — {sec.marks} নম্বর · অনুশীলন {available}টি প্রশ্ন
-                    {available === 0 ? ' — এখনো তৈরি হয়নি' : ''}
+                    {sec.headingBn} — {sec.marks} নম্বর
+                    {available === 0
+                      ? ' · এই সেকশনের প্রশ্ন এখনো প্রস্তুত নয়'
+                      : ' · প্রশ্ন প্রস্তুত'}
                   </label>
                 );
               })}
@@ -2061,14 +2062,14 @@ export default function QuestionPaperGeneratorPage() {
                 </Button>{' '}
                 {!qpgCombinedPaperGeneratable(bundle, dropped) ? (
                   <span style={{ fontSize: 12, color: 'var(--muted)' }}>
-                    রাখা কোনো সেকশনেই এখনো প্রশ্ন নেই — প্রশ্ন এলে তৈরি করা যাবে। প্রশ্ন
-                    বানিয়ে ঘাটতি পূরণ করা হবে না।
+                    রাখা সেকশনগুলোর প্রশ্ন এখনো প্রস্তুত নয় — প্রশ্ন এলে তৈরি করা যাবে।
+                    প্রশ্ন বানিয়ে ঘাটতি পূরণ করা হবে না।
                   </span>
                 ) : !ready ? (
                   <span style={{ fontSize: 12, color: 'var(--muted)' }}>
-                    কিছু সেকশনে এখনো প্রশ্ন নেই — সেগুলো পেপারে শিরোনামসহ ছাপা হবে, 'এখনো
-                    তৈরি হয়নি' লেখাসহ। পেপারের মোট নম্বর হবে আসল প্রশ্নের নম্বর (১০০
-                    নম্বরের লক্ষ্য নয়)।
+                    কিছু সেকশনের প্রশ্ন এখনো প্রস্তুত নয় — টিক উঠিয়ে সেগুলো বাদ দিতে
+                    পারবেন; না বাদ দিলে সেগুলো পেপারে শিরোনামসহ ছাপা হবে এবং পেপারের
+                    মোট নম্বর হবে আসল প্রশ্নের নম্বর (১০০ নম্বরের লক্ষ্য নয়)।
                   </span>
                 ) : (
                   <span style={{ fontSize: 12, color: 'var(--muted)' }}>
@@ -2709,10 +2710,9 @@ export default function QuestionPaperGeneratorPage() {
                 </label>
               </div>
               <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 10px' }}>
-                স্মার্ট ফিল্টার: বোর্ড/টেস্ট/পুনরাবৃত্ত বোর্ড/একাধিক স্কুলের প্রশ্নের ফিল্টার বন্ধ আছে —
-                বোর্ড প্রশ্ন এখনো ০টি, তাই কোনো প্রশ্নকে বোর্ড প্রশ্ন বলে দেখানো হয় না। পাঠ্যবই
-                (Textbook-only) ও গাইড (Guide-only) ফিল্টারও বন্ধ — পাঠ্যবই/গাইড প্রশ্ন এখনো ০টি।
-                জ্ঞানের স্তর ও ধরন এখনো ট্যাগ করা হয়নি — ট্যাগ এলে এই ফিল্টারগুলো চালু হবে।
+                স্মার্ট ফিল্টার: বোর্ড/টেস্ট/পুনরাবৃত্ত ও পাঠ্যবই/গাইড ফিল্টার এখনো চালু
+                হয়নি — তাই কোনো প্রশ্নকে বোর্ড প্রশ্ন বলে দেখানো হয় না। জ্ঞানের স্তর ও
+                ধরন ট্যাগ এলে এই ফিল্টারগুলো চালু হবে।
               </p>
               {selection.reasonsBn.map((r) => (
                 <AlertBox key={r} tone="info">
@@ -3162,7 +3162,13 @@ export default function QuestionPaperGeneratorPage() {
               </label>
             </div>
             <p style={{ fontSize: 13, margin: '10px 0' }}>
-              পূর্ণমান (স্বয়ংক্রিয়): <strong>{qpgStructureTotalMarks(structure)}</strong>
+              {qpgStructureTotalMarks(structure) > 0 ? (
+                <>
+                  পূর্ণমান (স্বয়ংক্রিয়): <strong>{qpgStructureTotalMarks(structure)}</strong>
+                </>
+              ) : (
+                'কাঠামো বেছে নিলে এখানে পূর্ণমান দেখাবে।'
+              )}
               {structure.cqAnswerCount > 0 && structure.cqAnswerCount < structure.cqCount
                 ? ` — সৃজনশীল ${structure.cqCount}টির মধ্যে ${structure.cqAnswerCount}টির নম্বর ধরা হয়েছে`
                 : ''}

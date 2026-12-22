@@ -307,10 +307,10 @@ const SECTIONS = [
     badgeMobileOnly: false,
     titleBn: 'শিক্ষা কার্যক্রম',
     titleEn: 'Academic Learning',
-    descBn: 'Class 9–10, HSC, Madrasa, Technical',
-    descEn: 'Class 9–10, HSC, Madrasa, Technical',
-    statBn: `NCTB বই · Class 6–12`,
-    statEn: `NCTB books · Classes 6–12`,
+    descBn: 'Class 8, 9–10, HSC, Madrasa, Technical',
+    descEn: 'Class 8, 9–10, HSC, Madrasa, Technical',
+    statBn: `লাইব্রেরির বই · Class 8, 9–10, HSC`,
+    statEn: `Library books · Class 8, 9–10, HSC`,
     ctaBn: 'পড়া শুরু করুন',
     ctaEn: 'Start Learning',
   },
@@ -401,10 +401,10 @@ const PILLARS = [
     icon: <BookIcon />,
     titleBn: 'লাইব্রেরি',
     titleEn: 'Library',
-    descBn: 'NCTB বই, পাঠ আর পরীক্ষা — সব শ্রেণির জন্য।',
-    descEn: 'NCTB books, lessons and exams — for every class.',
-    statBn: `NCTB বই · Class 6–12`,
-    statEn: `NCTB books · Classes 6–12`,
+    descBn: 'প্রশ্নব্যাংক, পাঠ আর পরীক্ষা — Class 8, 9–10, HSC, মাদ্রাসা ও কারিগরি।',
+    descEn: 'Question banks, lessons and exams — Class 8, 9–10, HSC, Madrasa and Technical.',
+    statBn: `লাইব্রেরির বই · Class 8, 9–10, HSC`,
+    statEn: `Library books · Class 8, 9–10, HSC`,
   },
   {
     id: 'question-maker',
@@ -1530,6 +1530,41 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Free public lessons/guides (AdSense checklist Priority 3,
+            22 Dec 2026): direct homepage links to original articles a
+            logged-out reader can open in full — the homepage already
+            linked news + tool guides, but no lesson/article. Bangla
+            links the indexable /bn/learn articles; English links the
+            indexable English guides/answers (en/learn article bodies
+            are Bangla and noindexed, so they are not linked here).
+            No counts (owner no-numbers rule). */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'ফ্রি পাঠ ও গাইড', en: 'Free Lessons and Guides' })}>
+          <div className="ev-rd-head">
+            <h2>📚 {t({ bn: 'ফ্রি পাঠ ও গাইড — লগইন ছাড়াই পড়ুন', en: 'Free Lessons & Guides — Read Without Login' })}</h2>
+            <Link to="/learn">{t({ bn: 'সব পাঠ ও গাইড →', en: 'All lessons & guides →' })}</Link>
+          </div>
+          <div className="ev-home-news">
+            {(lang === 'bn'
+              ? [
+                  { to: '/learn/bcs-english-tense', title: 'বিসিএস ইংরেজি টেন্স — পাঠ' },
+                  { to: '/learn/english-grammar-basics', title: 'ইংরেজি ব্যাকরণ — Parts of Speech ও Tense' },
+                  { to: '/learn/bcs-preparation-guide', title: 'বিসিএস প্রিলিমিনারি প্রস্তুতি গাইড' },
+                  { to: '/learn/exam-day-strategy', title: 'পরীক্ষার দিনের কৌশল' },
+                ]
+              : [
+                  { to: '/guides/bcs-exam-pattern-strategy-guide', title: 'BCS Examination Pattern & Strategy' },
+                  { to: '/answers/bank-job-exam-pattern', title: 'Bank Job Exam Pattern' },
+                  { to: '/guides/nctb-books-study-method', title: 'How to Study NCTB Books' },
+                  { to: '/learn', title: 'Lessons & Guides — Free Preparation' },
+                ]
+            ).map((item) => (
+              <Link key={item.to} to={item.to} className="ev-home-news-item">
+                <span className="ev-home-news-title">{item.title}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Dictionary & News card (13 Dec 2026, owner: live-score
             strip removed — feed unreliable; same card slot/design,
             dictionary + education news instead). */}
@@ -1758,8 +1793,8 @@ export default function HomePage() {
             </div>
             <p className="ev-rd-sub">
               {t({
-                bn: `NCTB বই — Class 6–12, সম্পূর্ণ ফ্রি।`,
-                en: `NCTB books — Classes 6–12, completely free.`,
+                bn: `লাইব্রেরির প্রশ্নব্যাংক — Class 8, 9–10 ও HSC, বিনামূল্যে (সম্পূর্ণ বই ফ্রি লগইনে)।`,
+                en: `Library question banks — Class 8, 9–10 and HSC, free to read (full book with a free sign-in).`,
               })}
             </p>
             <div className="ev-home-lib-classes">

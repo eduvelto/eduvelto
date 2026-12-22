@@ -2242,29 +2242,29 @@ describe('buildBookSummary (Phase 2, 25 Nov 2026)', () => {
 
   it('builds the paragraph in both languages from real metadata, with no counts', () => {
     expect(buildBookSummary(BOOK, 'bn')).toBe(
-      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।',
+      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে বিনামূল্যে পড়ুন — অতিথি প্রাকদর্শন, সম্পূর্ণ বই ফ্রি লগইনে।',
     );
     expect(buildBookSummary(BOOK, 'en')).toBe(
-      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla. Read this book completely free in the Eduvelto digital library.',
+      'History and Culture of Bangladesh and Bengalees (From Ancients to 2000 AD) — Bangla. Read this book free in the Eduvelto digital library — guest preview, full book with a free sign-in.',
     );
   });
 
   it('never states chapter/question counts, even when the data has them', () => {
     const bare = { id: 'x-1', title: 'Bare Book' };
     expect(buildBookSummary(bare, 'bn')).toBe(
-      'Bare Book। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।',
+      'Bare Book। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে বিনামূল্যে পড়ুন — অতিথি প্রাকদর্শন, সম্পূর্ণ বই ফ্রি লগইনে।',
     );
     expect(buildBookSummary(bare, 'en')).toBe(
-      'Bare Book. Read this book completely free in the Eduvelto digital library.',
+      'Bare Book. Read this book free in the Eduvelto digital library — guest preview, full book with a free sign-in.',
     );
     const chaptersOnly = { ...bare, chapterCount: 5 };
     expect(buildBookSummary(chaptersOnly, 'bn')).toBe(
-      'Bare Book। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।',
+      'Bare Book। এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে বিনামূল্যে পড়ুন — অতিথি প্রাকদর্শন, সম্পূর্ণ বই ফ্রি লগইনে।',
     );
     expect(buildBookSummary(chaptersOnly, 'bn')).not.toContain('প্রশ্ন');
     const questionsOnly = { ...bare, questionCount: 40 };
     expect(buildBookSummary(questionsOnly, 'en')).toBe(
-      'Bare Book. Read this book completely free in the Eduvelto digital library.',
+      'Bare Book. Read this book free in the Eduvelto digital library — guest preview, full book with a free sign-in.',
     );
     expect(buildBookSummary(questionsOnly, 'en')).not.toContain('chapters');
   });
@@ -3367,8 +3367,8 @@ describe('NCTB textbook SEO (Dec 2026)', () => {
 
   it('a question-bank book keeps the existing summary/description', () => {
     const qb = { ...nctbBook, id: 'ssc-x', sourceType: 'original-eduvelto' };
-    expect(buildBookSummary(qb, 'bn')).toContain('সম্পূর্ণ ফ্রিতে পড়ুন');
-    expect(bookSeoData(qb, 'bn').description).toContain('সম্পূর্ণ ফ্রি');
+    expect(buildBookSummary(qb, 'bn')).toContain('বিনামূল্যে পড়ুন');
+    expect(bookSeoData(qb, 'bn').description).toContain('বিনামূল্যে পড়ুন');
   });
 });
 

@@ -3480,12 +3480,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   },
   // Public guides (24 Nov 2026, brand-SEO wave 1; EXTENDED wave 2
   // and wave 3: 23 original static guides, no login, zero Firestore
-  // reads (see src/lib/publicGuides.ts). The guides are published
-  // articles carrying the owner-ordered editorial badge
-  // ("যাচাইকৃত: Eduvelto শিক্ষা ও গবেষণা টিম", 28 Nov 2026), so
-  // the description matches the badge — except the two guides
-  // whose metadata records review-needed passages (GST + DU
-  // admission, needsReview), which keep the draft wording.
+  // reads (see src/lib/publicGuides.ts). No guide carries a
+  // team/verified badge (removed 16 Dec 2026, owner rule: no
+  // verification-status label or author byline anywhere public).
+  // The two guides whose metadata records review-needed passages
+  // (GST + DU admission, needsReview) keep the draft wording.
   // The two BCS English lessons above are different: no badge,
   // no teacher review — their draft wording stays.
   '/learn/bcs-preparation-guide': {
@@ -6716,6 +6715,16 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         },
         {
           '@type': 'Question',
+          name: lang === 'bn' ? 'এটি কার তৈরি?' : 'Who made this?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'এটি Eduvelto-র নিজের তৈরি ডিজিটাল পণ্য — কোনো বোর্ড, বিশ্ববিদ্যালয় বা সরকারি কর্তৃপক্ষের প্রকাশনা নয় এবং Eduvelto তাদের সঙ্গে সম্পৃক্ত নয়।' : 'This is Eduvelto’s own digital product — not a publication of any board, university or government authority, and Eduvelto is not affiliated with them.' },
+        },
+        {
+          '@type': 'Question',
+          name: lang === 'bn' ? 'ফেরত পাওয়া যাবে?' : 'Can I get a refund?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ফেরতের বিষয়টি মালিক যাচাই করে সিদ্ধান্ত জানাবেন। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।' : 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the owner will review and decide on a refund. Refunds are not given for a change of mind after a digital file has been downloaded.' },
+        },
+        {
+          '@type': 'Question',
           name: lang === 'bn' ? 'ডাউনলোডে সমস্যা হলে কী করবো?' : 'What if the download fails?',
           acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'এই পেজের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান অথবা WhatsApp-এ মেসেজ করুন — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে।' : 'Use the “File a Complaint” button on this page with payment proof, or message us on WhatsApp — after checking, we will provide the correct file again.' },
         },
@@ -6902,8 +6911,8 @@ export function bookSeoData(
         ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}NCTB পাঠ্যবই — অফিসিয়াল PDF NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।`
         : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}An NCTB textbook — download the official PDF free from NCTB’s website.`
       : lang === 'bn'
-        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — সম্পূর্ণ ফ্রি।`
-        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}A book in the Eduvelto digital library — completely free.`;
+        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — বিনামূল্যে পড়ুন (সম্পূর্ণ বই ফ্রি লগইনে)।`
+        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}A book in the Eduvelto digital library — free to read (full book with a free sign-in).`;
   const canonical = canonicalUrl(path, lang);
   const jsonLd: unknown[] = [
     ORGANIZATION_JSON_LD,
@@ -6976,8 +6985,8 @@ export function buildBookSummary(book: BookSeoDoc, lang: SupportedLang = 'bn'): 
   // No chapter/question counts (owner no-numbers rule, 1 Dec 2026).
   if (lang === 'bn') {
     const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
-    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে সম্পূর্ণ ফ্রিতে পড়ুন।`;
+    return `${lead}এই বইটি Eduvelto ডিজিটাল লাইব্রেরিতে বিনামূল্যে পড়ুন — অতিথি প্রাকদর্শন, সম্পূর্ণ বই ফ্রি লগইনে।`;
   }
   const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}. ` : `${book.title}. `;
-  return `${lead}Read this book completely free in the Eduvelto digital library.`;
+  return `${lead}Read this book free in the Eduvelto digital library — guest preview, full book with a free sign-in.`;
 }

@@ -140,6 +140,25 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
       },
     },
   ];
+  // Own-work + refund clarity on every product page (AdSense
+  // checklist Priority 2, 22 Dec 2026). Refund wording mirrors the
+  // /store 'Support and refunds' section — same promise, no new one.
+  faq.push(
+    {
+      q: { bn: 'এটি কার তৈরি?', en: 'Who made this?' },
+      a: {
+        bn: 'এটি Eduvelto-র নিজের তৈরি ডিজিটাল পণ্য — কোনো বোর্ড, বিশ্ববিদ্যালয় বা সরকারি কর্তৃপক্ষের প্রকাশনা নয় এবং Eduvelto তাদের সঙ্গে সম্পৃক্ত নয়।',
+        en: 'This is Eduvelto’s own digital product — not a publication of any board, university or government authority, and Eduvelto is not affiliated with them.',
+      },
+    },
+    {
+      q: { bn: 'ফেরত পাওয়া যাবে?', en: 'Can I get a refund?' },
+      a: {
+        bn: 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ফেরতের বিষয়টি মালিক যাচাই করে সিদ্ধান্ত জানাবেন। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।',
+        en: 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the owner will review and decide on a refund. Refunds are not given for a change of mind after a digital file has been downloaded.',
+      },
+    },
+  );
   if (product.gumroadUrl && product.priceUsd) {
     faq.push({
       q: { bn: 'বাংলাদেশের বাইরে থেকে কেনা যাবে?', en: 'Can I buy from outside Bangladesh?' },
