@@ -1,12 +1,14 @@
-// Phased 8-language rollout (owner order 28 Nov 2026): bn, en, es, ar,
-// hi, pt, fr, id have content (phased pages + top-20 tools). de/ja stay
-// NOT ready; Korean (/ko) is a separate 11th language, LATER — do not
-// add it here.
+// Owner order 22 Dec 2026: the site runs in Bangla + English ONLY.
+// The phased locales (es, ar, hi, pt, fr, id) and the never-live
+// de/ja are removed as site languages: contentReady false keeps them
+// out of the selector and every live-language list, and their old
+// URLs 301 to the English page (functions/[[path]].js). The registry
+// entries stay only so old stored choices resolve safely to English.
 
 export type Lang =
   | 'bn' | 'en' | 'es' | 'ar' | 'hi' | 'pt' | 'fr' | 'de' | 'id' | 'ja';
 
-/** The languages live today (content exists) — the 8 phased codes. */
+/** Type-level union kept for dormant phased data; live = bn/en only. */
 export type LiveLang = Exclude<Lang, 'de' | 'ja'>;
 
 export interface LanguageDef {
@@ -23,13 +25,13 @@ export interface LanguageDef {
 export const SUPPORTED_LANGS: LanguageDef[] = [
   { code: 'bn', nameEn: 'Bengali', nameNative: 'বাংলা', rtl: false, locale: 'bn-BD', contentReady: true },
   { code: 'en', nameEn: 'English', nameNative: 'English', rtl: false, locale: 'en-US', contentReady: true },
-  { code: 'es', nameEn: 'Spanish', nameNative: 'Español', rtl: false, locale: 'es-ES', contentReady: true },
-  { code: 'ar', nameEn: 'Arabic', nameNative: 'العربية', rtl: true, locale: 'ar-EG', contentReady: true },
-  { code: 'hi', nameEn: 'Hindi', nameNative: 'हिन्दी', rtl: false, locale: 'hi-IN', contentReady: true },
-  { code: 'pt', nameEn: 'Portuguese', nameNative: 'Português', rtl: false, locale: 'pt-BR', contentReady: true },
-  { code: 'fr', nameEn: 'French', nameNative: 'Français', rtl: false, locale: 'fr-FR', contentReady: true },
+  { code: 'es', nameEn: 'Spanish', nameNative: 'Español', rtl: false, locale: 'es-ES', contentReady: false },
+  { code: 'ar', nameEn: 'Arabic', nameNative: 'العربية', rtl: true, locale: 'ar-EG', contentReady: false },
+  { code: 'hi', nameEn: 'Hindi', nameNative: 'हिन्दी', rtl: false, locale: 'hi-IN', contentReady: false },
+  { code: 'pt', nameEn: 'Portuguese', nameNative: 'Português', rtl: false, locale: 'pt-BR', contentReady: false },
+  { code: 'fr', nameEn: 'French', nameNative: 'Français', rtl: false, locale: 'fr-FR', contentReady: false },
   { code: 'de', nameEn: 'German', nameNative: 'Deutsch', rtl: false, locale: 'de-DE', contentReady: false },
-  { code: 'id', nameEn: 'Indonesian', nameNative: 'Bahasa Indonesia', rtl: false, locale: 'id-ID', contentReady: true },
+  { code: 'id', nameEn: 'Indonesian', nameNative: 'Bahasa Indonesia', rtl: false, locale: 'id-ID', contentReady: false },
   { code: 'ja', nameEn: 'Japanese', nameNative: '日本語', rtl: false, locale: 'ja-JP', contentReady: false },
 ];
 
@@ -38,8 +40,8 @@ export const SUPPORTED_LANGS: LanguageDef[] = [
 export const DEFAULT_LANG: Lang = 'en';
 
 /** Languages a user may actually pick today (content exists). The cast
- * is safe by construction: exactly the 8 contentReady entries have a
- * LiveLang code (de/ja are contentReady: false) — see the registry above. */
+ * is safe by construction: exactly the bn/en entries are contentReady
+ * (owner order 22 Dec 2026) — see the registry above. */
 export const LIVE_LANGS: LiveLang[] = SUPPORTED_LANGS.filter((l) => l.contentReady).map(
   (l) => l.code as LiveLang,
 );

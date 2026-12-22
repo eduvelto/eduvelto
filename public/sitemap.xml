@@ -2871,21 +2871,12 @@
     <loc>https://eduvelto.com/bn/privacy-policy</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/privacy-policy" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://eduvelto.com/es/privacy-policy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/privacy-policy" />
   </url>
   <url>
     <loc>https://eduvelto.com/en/privacy-policy</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/privacy-policy" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://eduvelto.com/es/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/privacy-policy" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/es/privacy-policy</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://eduvelto.com/es/privacy-policy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/privacy-policy" />
   </url>
   <url>
@@ -8519,21 +8510,12 @@
     <loc>https://eduvelto.com/bn/tools</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://eduvelto.com/es/tools" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools" />
   </url>
   <url>
     <loc>https://eduvelto.com/en/tools</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://eduvelto.com/es/tools" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools" />
-  </url>
-  <url>
-    <loc>https://eduvelto.com/es/tools</loc>
-    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://eduvelto.com/es/tools" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools" />
   </url>
   <url>

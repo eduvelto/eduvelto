@@ -21,31 +21,39 @@ import {
   langsForBarePath,
   legacyRedirectTarget,
   parseLangSegment,
+  removedLangRedirectTarget,
   resolveRootLang,
   stripLangPrefix,
   withLangPrefix,
   withoutLangParam,
 } from '../langRouting';
 
-describe('SUPPORTED_LANGS — phased 8-language rollout (28 Nov 2026)', () => {
-  it('is exactly the 8 live codes, in order', () => {
-    expect([...SUPPORTED_LANGS]).toEqual(['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']);
+describe('SUPPORTED_LANGS — bn/en only (owner order 22 Dec 2026)', () => {
+  it('is exactly bn + en, in order', () => {
+    expect([...SUPPORTED_LANGS]).toEqual(['bn', 'en']);
   });
 
-  it('accepts the 6 new languages as path segments, not de/ja/ko', () => {
-    for (const code of ['hi', 'ar', 'es', 'pt', 'fr', 'id']) {
-      expect(isSupportedLang(code)).toBe(true);
-      expect(parseLangSegment(`/${code}/tools`)).toBe(code);
-    }
-    for (const code of ['de', 'ja', 'ko', 'xx']) {
+  it('removed locales are not supported path segments', () => {
+    for (const code of ['hi', 'ar', 'es', 'pt', 'fr', 'id', 'de', 'ja', 'ko', 'xx']) {
       expect(isSupportedLang(code)).toBe(false);
       expect(parseLangSegment(`/${code}/tools`)).toBeNull();
     }
+    expect(parseLangSegment('/bn/tools')).toBe('bn');
+    expect(parseLangSegment('/en/tools')).toBe('en');
   });
 
-  it('switches a page to a new language under the same path', () => {
-    expect(langSwitchTarget('/bn/tools/pdf-merger', 'hi')).toBe('/hi/tools/pdf-merger');
-    expect(langSwitchTarget('/en/about', 'ar')).toBe('/ar/about');
+  it('removed-locale URLs map to the English equivalent', () => {
+    expect(removedLangRedirectTarget('/es/tools')).toBe('/en/tools');
+    expect(removedLangRedirectTarget('/hi')).toBe('/en');
+    expect(removedLangRedirectTarget('/ar/tools/pdf-merger')).toBe('/en/tools/pdf-merger');
+    expect(removedLangRedirectTarget('/bn/tools')).toBeNull();
+    expect(removedLangRedirectTarget('/en/tools')).toBeNull();
+    expect(removedLangRedirectTarget('/tools')).toBeNull();
+  });
+
+  it('switches a page between bn and en under the same path', () => {
+    expect(langSwitchTarget('/bn/tools/pdf-merger', 'en')).toBe('/en/tools/pdf-merger');
+    expect(langSwitchTarget('/en/about', 'bn')).toBe('/bn/about');
   });
 });
 
@@ -78,16 +86,13 @@ describe('withLangPrefix / canonicalUrl / hreflangUrls', () => {
     expect(canonicalUrl('/', 'en')).toBe('https://eduvelto.com/en');
   });
 
-  it('emits reciprocal hreflang for all 8 languages with x-default -> en', () => {
+  it('emits reciprocal hreflang bn/en only with x-default -> en', () => {
     const h = hreflangUrls('/jobs/bcs', 'en');
     expect(h.bn).toBe('https://eduvelto.com/bn/jobs/bcs');
     expect(h.en).toBe('https://eduvelto.com/en/jobs/bcs');
-    expect(h.hi).toBe('https://eduvelto.com/hi/jobs/bcs');
-    expect(h.ar).toBe('https://eduvelto.com/ar/jobs/bcs');
-    expect(h.es).toBe('https://eduvelto.com/es/jobs/bcs');
-    expect(h.pt).toBe('https://eduvelto.com/pt/jobs/bcs');
-    expect(h.fr).toBe('https://eduvelto.com/fr/jobs/bcs');
-    expect(h.id).toBe('https://eduvelto.com/id/jobs/bcs');
+    for (const code of ['hi', 'ar', 'es', 'pt', 'fr', 'id']) {
+      expect(code in h).toBe(false);
+    }
     expect(h.xDefault).toBe('https://eduvelto.com/en/jobs/bcs');
   });
 
@@ -106,8 +111,8 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
     expect([...langsForBarePath('/')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/tools/bmi-calculator')]).toEqual(['bn', 'en']);
     expect([...langsForBarePath('/free-quiz')]).toEqual(['bn', 'en']);
-    expect([...langsForBarePath('/privacy-policy')]).toEqual(['bn', 'en', 'es']);
-    expect([...langsForBarePath('/tools')]).toEqual(['bn', 'en', 'es']);
+    expect([...langsForBarePath('/privacy-policy')]).toEqual(['bn', 'en']);
+    expect([...langsForBarePath('/tools')]).toEqual(['bn', 'en']);
     const h = hreflangUrlsForPage('/tools/bmi-calculator', 'bn');
     expect('hi' in h).toBe(false);
     expect('ar' in h).toBe(false);
@@ -115,9 +120,9 @@ describe('langsForBarePath / hreflangUrlsForPage (30 Nov 2026, GSC duplicate-can
     expect(h.en).toBe('https://eduvelto.com/en/tools/bmi-calculator');
     expect(h.xDefault).toBe('https://eduvelto.com/en/tools/bmi-calculator');
     const hp = hreflangUrlsForPage('/privacy-policy', 'bn');
-    expect(hp.es).toBe('https://eduvelto.com/es/privacy-policy');
-    const ht = hreflangUrlsForPage('/tools', 'es');
-    expect(ht.es).toBe('https://eduvelto.com/es/tools');
+    expect('es' in hp).toBe(false);
+    const ht = hreflangUrlsForPage('/tools', 'en');
+    expect('es' in ht).toBe(false);
     expect(ht.bn).toBe('https://eduvelto.com/bn/tools');
     expect(ht.en).toBe('https://eduvelto.com/en/tools');
     expect(hp.xDefault).toBe('https://eduvelto.com/en/privacy-policy');

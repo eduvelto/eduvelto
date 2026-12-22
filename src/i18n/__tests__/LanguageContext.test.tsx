@@ -132,11 +132,16 @@ describe('LanguageContext — full-site language (24 Nov 2026 brief)', () => {
     expect(html).toContain('data-lang="en"');
   });
 
-  it('?lang=hi adopts Hindi and renders the phased translation', async () => {
+  it('?lang=hi is ignored — bn/en only (owner order 22 Dec 2026)', async () => {
     const { html } = await renderProbe({ bn: 'হোম', en: 'Home' }, { search: '?lang=hi' });
-    expect(html).toContain('data-lang="hi"');
-    // 'Home' is in the phased dictionary (216 keys) — Hindi, not English.
-    expect(html).toContain('होम');
+    expect(html).toContain('data-lang="en"');
+    expect(html).toContain('Home');
+    expect(html).not.toContain('होम');
+  });
+
+  it('a stored removed-locale choice falls back to English', async () => {
+    const { html } = await renderProbe({ bn: 'হোম', en: 'Home' }, { stored: 'es' });
+    expect(html).toContain('data-lang="en"');
   });
 
   it('tabLang stays an alias of lang', async () => {

@@ -66,19 +66,16 @@ export function onPhasedStringsLoaded(cb: () => void): () => void {
   };
 }
 
-const LOADERS: Record<PhasedLang, () => Promise<{ default: Record<string, string> }>> = {
-  hi: () => import('./phased/hi'),
-  ar: () => import('./phased/ar'),
-  es: () => import('./phased/es'),
-  pt: () => import('./phased/pt'),
-  fr: () => import('./phased/fr'),
-  id: () => import('./phased/id'),
-};
+// Removed locales (owner order 22 Dec 2026, bn/en only): no phased
+// table is ever loaded again, so the six tables ship in no bundle.
+// The data files stay in the repo (dormant, unreferenced) — deleting
+// them is a separate cleanup, not needed for the site to be bn/en.
+const LOADERS: Partial<Record<PhasedLang, () => Promise<{ default: Record<string, string> }>>> = {};
 
 /** Load one language's table (no-op for bn/en or when already loaded). */
 export function loadPhasedStrings(lang: string): Promise<void> {
-  if (!isPhasedLang(lang) || cache[lang]) return Promise.resolve();
-  pending[lang] ??= LOADERS[lang]()
+  if (!isPhasedLang(lang) || cache[lang] || !LOADERS[lang]) return Promise.resolve();
+  pending[lang] ??= LOADERS[lang]!()
     .then((m) => {
       cache[lang] = m.default;
       for (const cb of listeners) cb();

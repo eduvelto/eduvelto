@@ -160,7 +160,7 @@ export const WEBSITE_JSON_LD = {
   alternateName: 'এডুভেল্টো',
   url: SITE_URL,
   description: 'A Smarter World of Learning — a free digital education platform from Bangladesh.',
-  inLanguage: ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'],
+  inLanguage: ['bn', 'en'], // bn/en only (owner order 22 Dec 2026)
   publisher: { '@id': 'https://eduvelto.com#organization' },
 };
 
@@ -4493,14 +4493,13 @@ const BANGLA_ONLY_PATHS = new Set([
   '/question-maker',
   '/omr-evaluator',
 ]);
-const SPANISH_INDEXABLE_PATHS = new Set(['/privacy-policy', '/tools']);
 
 /** True when the page at this bare path is genuinely written in the
  *  URL's language and may be indexed in it. */
 export function isIndexableLocale(path: string, lang: SupportedLang): boolean {
   if (lang === 'bn') return true;
   if (lang === 'en') return !BANGLA_ONLY_PATHS.has(path);
-  if (lang === 'es') return SPANISH_INDEXABLE_PATHS.has(path);
+  // Removed locales (22 Dec 2026): never indexable, URLs 301 to /en.
   return false;
 }
 

@@ -42,8 +42,8 @@ describe('isNoindexPath', () => {
   });
 
   it.each([
-    '/', '/bn', '/en', '/bn/tools', '/en/tools', '/es/tools',
-    '/es/privacy-policy', '/bn/privacy-policy', '/en/holidays',
+    '/', '/bn', '/en', '/bn/tools', '/en/tools',
+    '/bn/privacy-policy', '/en/holidays',
     '/bn/dictionary/time', '/en/jobs/bcs', '/bn/store',
     '/en/tools/whatsapp-link-generator', '/embed/pdf-merger',
     '/bn/free-quiz', '/en/question-maker',
@@ -199,7 +199,7 @@ describe('onRequest integration (mock ASSETS = home shell)', () => {
       },
     }) as any;
 
-  it.each(['/login', '/en/login', '/bn/login', '/admin', '/hi/holidays'])(
+  it.each(['/login', '/en/login', '/bn/login', '/admin'])(
     '%s serves 200 + noindex header/meta, no home canonical',
     async (path) => {
       const res = await onRequest(ctx(`https://eduvelto.com${path}`));
@@ -212,6 +212,26 @@ describe('onRequest integration (mock ASSETS = home shell)', () => {
       expect(body).not.toContain('hreflang=');
     },
   );
+
+  it('removed locales 301 to the English equivalent (22 Dec 2026, bn/en only)', async () => {
+    const cases: Array<[string, string]> = [
+      ['/es/tools', '/en/tools'],
+      ['/hi', '/en'],
+      ['/ar/tools/pdf-merger', '/en/tools/pdf-merger'],
+      ['/de/tools', '/en/tools'],
+      ['/ja/about', '/en/about'],
+      // Tool alias under a removed locale: one hop to canonical.
+      ['/es/tools/base64', '/en/tools/base64-encoder-decoder'],
+      // Unknown rest path: /en, not a 404 chain.
+      ['/fr/this-route-does-not-exist-xyz123', '/en'],
+      ['/pt/tools?lang=pt&a=1', '/en/tools?a=1'],
+    ];
+    for (const [path, target] of cases) {
+      const res = await onRequest(ctx(`https://eduvelto.com${path}`));
+      expect(res.status, path).toBe(301);
+      expect(new URL(res.headers.get('Location')!).pathname + new URL(res.headers.get('Location')!).search, path).toBe(target);
+    }
+  });
 
   it('unknown route 404 carries HSTS + frame + noindex headers', async () => {
     const res = await onRequest(ctx('https://eduvelto.com/this-route-does-not-exist-xyz123'));
@@ -230,16 +250,13 @@ describe('hreflang on noindex pages', () => {
       robots: 'noindex, nofollow',
     });
     expect(phased.hreflang).toBeNull();
+    // Removed locale (22 Dec 2026): no hreflang alternates at all —
+    // the URL 301s to /en/tools at the edge.
     const esTools = seoHeadData({
       title: 'T', description: 'D',
       canonical: 'https://eduvelto.com/es/tools', lang: 'es',
     });
-    expect(esTools.hreflang).toMatchObject({
-      bn: 'https://eduvelto.com/bn/tools',
-      en: 'https://eduvelto.com/en/tools',
-      es: 'https://eduvelto.com/es/tools',
-      xDefault: 'https://eduvelto.com/en/tools',
-    });
+    expect(esTools.hreflang).toBeNull();
   });
 
   it('dictionary: en entry always noindex (19 Dec owner decision), bn core bn-only hreflang', () => {

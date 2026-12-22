@@ -2153,20 +2153,16 @@ describe('resolveRouteSeo — tools hub meta carries no count (Day-2 no-numbers,
     expect(en.description.endsWith('preparation. Eduvelto.')).toBe(true);
   });
 
-  it('phased-language /tools hub meta has no 141 count and no browser/no-upload claim', () => {
+  it('removed-locale /tools URLs have no SEO — they 301 to /en (22 Dec 2026)', () => {
     for (const lang of ['hi', 'ar', 'es', 'pt', 'fr', 'id']) {
-      const seo = resolveRouteSeo(`/${lang}/tools`)!;
-      expect(seo.description, lang).not.toContain('141');
-      expect(seo.description.toLowerCase(), lang).not.toMatch(
-        /browser|navegador|navigateur|ब्राउज़र|متصفح/,
-      );
+      expect(resolveRouteSeo(`/${lang}/tools`), lang).toBeNull();
     }
   });
 
   it('tool meta description suffix carries no double terminal punctuation', () => {
     // Phase 3 SEO (18 Dec 2026): "...preparation. — a free Eduvelto
     // tool." became "...preparation — a free Eduvelto tool.".
-    for (const path of ['/bn/tools/pdf-merger', '/en/tools/pdf-merger', '/es/tools/pdf-merger']) {
+    for (const path of ['/bn/tools/pdf-merger', '/en/tools/pdf-merger']) {
       const seo = resolveRouteSeo(path)!;
       expect(seo.description, path).not.toMatch(/[.।] —/);
     }
@@ -3061,27 +3057,11 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
     }
   });
 
-  it('/es/privacy-policy and /es/tools are indexable with Spanish titles; every other /es/ page is noindexed', () => {
-    const es = resolveRouteSeo('/es/privacy-policy')!;
-    expect(es.robots).toBeUndefined();
-    expect(es.title).toBe('Política de privacidad — Eduvelto');
-    expect(es.canonical).toBe(`${SITE_URL}/es/privacy-policy`);
-    const esTools = resolveRouteSeo('/es/tools')!;
-    expect(esTools.robots).toBeUndefined();
-    expect(esTools.title).toContain('Herramientas gratis');
-    expect(esTools.description).not.toContain('141');
-    expect(esTools.canonical).toBe(`${SITE_URL}/es/tools`);
-    for (const path of ['/tools/printable-paper-generator', '/', '/about', '/support', '/terms']) {
-      expect(resolveRouteSeo(`/es${path}`)!.robots, path).toBe('noindex, nofollow');
-    }
-  });
-
-  it('the other phased languages have no complete page yet — all noindexed', () => {
-    for (const lang of ['hi', 'ar', 'pt', 'fr', 'id']) {
-      expect(resolveRouteSeo(`/${lang}/privacy-policy`)!.robots, lang).toBe('noindex, nofollow');
-      expect(resolveRouteSeo(`/${lang}/tools/printable-paper-generator`)!.robots, lang).toBe(
-        'noindex, nofollow',
-      );
+  it('removed locales have no SEO at all — bn/en only (22 Dec 2026)', () => {
+    for (const lang of ['hi', 'ar', 'es', 'pt', 'fr', 'id']) {
+      expect(resolveRouteSeo(`/${lang}/privacy-policy`), lang).toBeNull();
+      expect(resolveRouteSeo(`/${lang}/tools`), lang).toBeNull();
+      expect(isIndexableLocale('/tools', lang as never), lang).toBe(false);
     }
   });
 
@@ -3125,9 +3105,8 @@ describe('resolveRouteSeo — locale noindex + Spanish privacy policy (5 Dec 202
           `${path} in ${lang}`,
         ).toBe(sitemapLangs.includes(lang));
       }
-      // The prerender still renders the page in every locale it
-      // serves users in — noindex only removes the sitemap alternate.
-      expect(langsForPath('/privacy-policy')).toContain('es');
+      // bn/en only (22 Dec 2026): no removed locale is prerendered.
+      expect(langsForPath('/privacy-policy')).toEqual(['bn', 'en']);
     }
   });
 });

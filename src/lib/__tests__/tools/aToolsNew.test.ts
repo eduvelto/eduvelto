@@ -61,11 +61,11 @@ describe('bgRemoverOnnx pure math', () => {
 });
 
 describe('languages registry (spec-09 architecture)', () => {
-  it('lists 10 languages with 8 live (bn/en + 6 phased) and de/ja not ready', () => {
+  it('lists 10 registry languages with only bn/en live (22 Dec 2026)', () => {
     expect(SUPPORTED_LANGS).toHaveLength(10);
-    // 28 Nov 2026 phased rollout (owner order): es, ar, hi, pt, fr,
-    // id went live; de/ja stay not ready.
-    expect(LIVE_LANGS).toEqual(['bn', 'en', 'es', 'ar', 'hi', 'pt', 'fr', 'id']);
+    // Owner order 22 Dec 2026: Bangla + English only; the phased
+    // locales and de/ja are all not live.
+    expect(LIVE_LANGS).toEqual(['bn', 'en']);
     expect(isSupportedLang('es')).toBe(true);
     expect(isSupportedLang('ko')).toBe(false);
   });

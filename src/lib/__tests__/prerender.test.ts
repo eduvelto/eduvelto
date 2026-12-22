@@ -556,9 +556,9 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
   });
 });
 
-describe('phased 8-language prerender (28 Nov 2026)', () => {
-  it('PHASED_LANGS is exactly the 8 live codes', () => {
-    expect([...PHASED_LANGS]).toEqual(['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']);
+describe('bn/en-only prerender (owner order 22 Dec 2026)', () => {
+  it('PHASED_LANGS is exactly bn + en', () => {
+    expect([...PHASED_LANGS]).toEqual(['bn', 'en']);
   });
 
   it('PHASED_BARE_PATHS is the 6 core pages + the top-20 tools (26 paths)', () => {
@@ -572,7 +572,7 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
     }
   });
 
-  it('langsForPath gives 8 languages to phased paths, bn/en to everything else', () => {
+  it('langsForPath gives bn/en to every path, no removed locale', () => {
     expect(langsForPath('/')).toEqual(PHASED_LANGS);
     expect(langsForPath('/tools/pdf-merger')).toEqual(PHASED_LANGS);
     expect(langsForPath('/free-quiz')).toEqual(PHASED_LANGS);
@@ -582,13 +582,11 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
     expect(isPhasedPath('/tools/sql-formatter')).toBe(false);
     expect(langsForPath('/jobs/bcs')).toEqual(['bn', 'en']);
     expect(langsForPath('/tools/sql-formatter')).toEqual(['bn', 'en']);
-    // 5 Dec 2026 (locale-noindex build): /privacy-policy renders in
-    // Spanish too — it has a real Spanish translation.
-    expect(langsForPath('/privacy-policy')).toEqual(['bn', 'en', 'es']);
-    // 16 Dec 2026: Bijoy converters prerender ar/pt/es (real overlay
-    // head, still noindex) so crawlers never get the homepage shell.
-    expect(langsForPath('/tools/unicode-to-bijoy-converter')).toEqual(['bn', 'en', 'ar', 'pt', 'es']);
-    expect(langsForPath('/tools/bijoy-to-unicode-converter')).toEqual(['bn', 'en', 'ar', 'pt', 'es']);
+    // 22 Dec 2026: Spanish/Arabic/Portuguese extras removed with the
+    // locales themselves; those URLs 301 to /en at the edge.
+    expect(langsForPath('/privacy-policy')).toEqual(['bn', 'en']);
+    expect(langsForPath('/tools/unicode-to-bijoy-converter')).toEqual(['bn', 'en']);
+    expect(langsForPath('/tools/bijoy-to-unicode-converter')).toEqual(['bn', 'en']);
     expect(indexableLangsForPath('/tools/unicode-to-bijoy-converter')).toEqual(['bn', 'en']);
   });
 
@@ -598,8 +596,8 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
     // the other phased languages have no complete page yet.
     expect(indexableLangsForPath('/')).toEqual(['bn', 'en']);
     expect(indexableLangsForPath('/tools/printable-paper-generator')).toEqual(['bn', 'en']);
-    expect(indexableLangsForPath('/privacy-policy')).toEqual(['bn', 'en', 'es']);
-    expect(indexableLangsForPath('/tools')).toEqual(['bn', 'en', 'es']);
+    expect(indexableLangsForPath('/privacy-policy')).toEqual(['bn', 'en']);
+    expect(indexableLangsForPath('/tools')).toEqual(['bn', 'en']);
     for (const p of [
       '/custom-paper',
       '/pricing',
@@ -612,7 +610,7 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
     expect(indexableLangsForPath('/store')).toEqual(['bn', 'en']);
   });
 
-  it('buildSitemapXml emits all 8 alternates for a phased URL, bn/en for the rest', () => {
+  it('buildSitemapXml emits bn/en alternates only, never a removed locale', () => {
     const xml = buildSitemapXml([
       {
         loc: 'https://eduvelto.com/bn/free-quiz',
@@ -627,8 +625,11 @@ describe('phased 8-language prerender (28 Nov 2026)', () => {
       },
       { loc: 'https://eduvelto.com/bn/jobs/bcs', bn: 'https://eduvelto.com/bn/jobs/bcs', en: 'https://eduvelto.com/en/jobs/bcs' },
     ]);
-    for (const lang of ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']) {
+    for (const lang of ['bn', 'en']) {
       expect(xml).toContain(`hreflang="${lang}" href="https://eduvelto.com/${lang}/free-quiz"`);
+    }
+    for (const lang of ['hi', 'ar', 'es', 'pt', 'fr', 'id']) {
+      expect(xml).not.toContain(`hreflang="${lang}"`);
     }
     expect(xml).toContain('hreflang="x-default" href="https://eduvelto.com/en/free-quiz"');
     // The bn/en-only URL must NOT gain phased alternates.

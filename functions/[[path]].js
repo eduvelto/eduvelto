@@ -86,7 +86,11 @@
 // accepted trade-off: a DIRECT .html URL on www/pages.dev no
 // longer 301s to the apex host (nobody links .html URLs —
 // canonical URLs are extensionless and still redirect).
-const SUPPORTED_LANGS = new Set(['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id']);
+const SUPPORTED_LANGS = new Set(['bn', 'en']);
+// Site locales removed by owner order 22 Dec 2026 (Bangla + English
+// only): old /hi, /ar, /es, /pt, /fr, /id URLs (and the never-live
+// /de, /ja) 301 to the English equivalent — see handleRequest.
+const REMOVED_LANGS = new Set(['hi', 'ar', 'es', 'pt', 'fr', 'id', 'de', 'ja']);
 
 /** Canonical pathname form (19 Dec 2026 checklist P2, completed
  *  21 Dec 2026 lane E): collapse duplicate slashes anywhere in the
@@ -1081,7 +1085,7 @@ const DICT_WEBSITE_JSON_LD = {
   '@id': 'https://eduvelto.com#website', name: 'Eduvelto',
   alternateName: 'এডুভেল্টো', url: 'https://eduvelto.com',
   description: 'A Smarter World of Learning — a free digital education platform from Bangladesh.',
-  inLanguage: ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'],
+  inLanguage: ['bn', 'en'], // bn/en only (owner order 22 Dec 2026)
   publisher: { '@id': 'https://eduvelto.com#organization' },
 };
 // Related-word links for the static word-page body (19 Dec 2026):
@@ -1448,6 +1452,8 @@ const NOINDEX_FIRST_SEGMENTS = new Set([
  *  form (bare, /bn/…, /en/…, phased). */
 export function isNoindexPath(cleanPath) {
   const segs = cleanPath.split('/').filter(Boolean);
+  // Removed locales 301 to /en before serving; defence in depth.
+  if (segs.length > 0 && REMOVED_LANGS.has(segs[0])) return true;
   let rest = segs;
   if (segs.length > 0 && SUPPORTED_LANGS.has(segs[0])) {
     const lang = segs[0];
@@ -2084,6 +2090,29 @@ async function handleRequest(context) {
   // Every redirect block below keys off cleanPath, so a variant URL
   // still gets a SINGLE 301 straight to its final target.
   const cleanPath = normalizeCanonicalPath(path);
+  // Removed site locales (owner order 22 Dec 2026: Bangla + English
+  // only): /es/tools -> /en/tools, /hi -> /en, in ONE 301. A tool
+  // alias under a removed locale lands straight on the canonical
+  // English tool (TOOL_REDIRECTS target re-prefixed); an unknown
+  // rest path goes to /en instead of a 404. Query preserved minus
+  // the legacy lang param. bn/en URLs are untouched.
+  {
+    const segs = cleanPath.split('/').filter(Boolean);
+    if (segs.length > 0 && REMOVED_LANGS.has(segs[0])) {
+      const rest = segs.slice(1).join('/');
+      let target = rest ? `/en/${rest}` : '/en';
+      const alias = TOOL_REDIRECTS[cleanPath];
+      if (alias) {
+        target = alias.replace(/^\/(bn|en|hi|ar|es|pt|fr|id)(?=\/|$)/, '/en');
+      } else if (rest && !isKnownRoute(target)) {
+        target = '/en';
+      }
+      const params = new URLSearchParams(url.search);
+      params.delete('lang');
+      const suffix = params.toString() ? `?${params.toString()}` : '';
+      return Response.redirect(new URL(`${target}${suffix}`, url), 301);
+    }
+  }
   // Unpublished health tools (owner decision 20 Dec 2026):
   // medicine-dosage / lab-test-result / blood-alcohol are
   // unpublished until safe wording/sources exist. Temporary 302

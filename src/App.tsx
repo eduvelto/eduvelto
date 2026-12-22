@@ -30,7 +30,7 @@ import { RouteSeo } from './components/RouteSeo';
 import { VisitCounter } from './components/VisitCounter';
 import { NuQuestionWorkbenchGuard } from './components/NuQuestionWorkbenchGuard';
 import { T, getStoredLanguage, useLanguage } from './i18n/LanguageContext';
-import { isSupportedLang, legacyRedirectTarget, resolveRootLang } from './lib/langRouting';
+import { isSupportedLang, legacyRedirectTarget, removedLangRedirectTarget, resolveRootLang } from './lib/langRouting';
 import { isNativeApp } from './lib/isNativeApp';
 import { TOOL_CATEGORY_HUB_SLUGS } from './lib/toolCategoryHubSlugs';
 import { setupNativeBackButton } from './lib/nativeBackButton';
@@ -489,6 +489,16 @@ function LangLayout() {
       ? `${location.pathname}${suffix}`
       : (legacyRedirectTarget(location.pathname) ?? `/en${location.pathname}`) + suffix;
     return <Navigate to={target} replace />;
+  }
+  const removedTarget = removedLangRedirectTarget(location.pathname);
+  if (removedTarget) {
+    // Removed site locale (owner order 22 Dec 2026, bn/en only):
+    // /es/tools -> /en/tools. The Pages Function 301s this on a full
+    // load; this covers client-side navigation to an old link.
+    const p2 = new URLSearchParams(location.search);
+    p2.delete('lang');
+    const s2 = p2.toString() ? `?${p2.toString()}` : '';
+    return <Navigate to={`${removedTarget}${s2}`} replace />;
   }
   if (!isSupportedLang(lang)) {
     // A non-language first segment reached the :lang route (a legacy

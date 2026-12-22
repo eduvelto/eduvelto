@@ -30,7 +30,22 @@ export type SupportedLang = 'bn' | 'en' | 'hi' | 'ar' | 'es' | 'pt' | 'fr' | 'id
 
 /** The 8 live languages (owner order 28 Nov 2026): bn + en + the six
  *  phased languages. de/ja stay NOT ready; ko stays out entirely. */
-export const SUPPORTED_LANGS: readonly SupportedLang[] = ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'];
+export const SUPPORTED_LANGS: readonly SupportedLang[] = ['bn', 'en'];
+/** Site locales removed by owner order 22 Dec 2026 (Bangla + English
+ *  only). Their old /:lang URLs 301 to the English equivalent in
+ *  functions/[[path]].js; LangLayout mirrors it client-side. de/ja
+ *  were registered but never live — same redirect, no dead end. */
+export const REMOVED_LANGS: readonly string[] = ['hi', 'ar', 'es', 'pt', 'fr', 'id', 'de', 'ja'];
+export function isRemovedLang(value: unknown): boolean {
+  return typeof value === 'string' && REMOVED_LANGS.includes(value);
+}
+/** /es/tools -> /en/tools, /hi -> /en; null for non-removed paths. */
+export function removedLangRedirectTarget(pathname: string): string | null {
+  const segs = pathname.split('/').filter(Boolean);
+  if (segs.length === 0 || !isRemovedLang(segs[0])) return null;
+  const rest = segs.slice(1).join('/');
+  return rest ? `/en/${rest}` : '/en';
+}
 /** Owner order 17 Dec 2026: English is the default language. */
 export const DEFAULT_LANG: SupportedLang = 'en';
 
@@ -206,7 +221,6 @@ export function langsForBarePath(barePath: string): readonly SupportedLang[] {
   }
   // en/learn article bodies are Bangla duplicates (21 Dec 2026 audit).
   if (/^\/learn\/(?!practice$)[^/]+$/.test(clean)) return ['bn'] as const;
-  if (clean === '/privacy-policy' || clean === '/tools') return ['bn', 'en', 'es'] as const;
   return ['bn', 'en'] as const;
 }
 

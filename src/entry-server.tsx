@@ -36,11 +36,9 @@ import { resolveFallbackSeo, resolveRouteSeo } from './lib/seo';
 import { registerSeoResolvers } from './lib/seoCore';
 import { registerDictionaryBnLookupForSeo } from './lib/dictionary';
 import { setServerInitialData } from './lib/initialData';
-import { registerPhasedStrings } from './i18n/phasedStrings';
 import { registerToolContent } from './lib/toolContentRegistry';
 import { toolMetaFull } from './lib/toolsMetaDetails';
 import { toolGuideBySlug, toolGuideSectionsBySlug } from './lib/toolsGuides';
-import { PHASED_STRINGS } from './i18n/phased/all';
 
 // Entry-chunk refactor (12 Dec 2026): RouteSeo lazy-loads lib/seo
 // on the client; SSR registers the resolvers synchronously so
@@ -54,10 +52,8 @@ registerSeoResolvers({ resolveRouteSeo, resolveFallbackSeo });
 // chunk loads, keeping the word data out of the seo chunk.
 registerDictionaryBnLookupForSeo();
 
-// Speed split (15 Dec 2026): client loads phased tables on demand;
-// SSR registers all six synchronously so prerendered /es, /ar, …
-// pages keep translated chrome in static HTML.
-registerPhasedStrings(PHASED_STRINGS);
+// bn/en only (owner order 22 Dec 2026): no phased locale tables are
+// registered or prerendered; removed-locale URLs 301 to /en.
 
 // Phase 3.1 (18 Dec 2026): register the heavy tool prose
 // (toolsMetaDetails + toolsGuides) synchronously so prerendered
