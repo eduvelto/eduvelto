@@ -5,6 +5,8 @@
 // src/lib/qpgPricing.ts via __INITIAL_DATA__.
 import { useEffect } from 'react';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { PRICING_BORDERLINE_GUIDE } from '../lib/thinBorderline20261222';
 import { AlertBox, Card, LinkButton } from '../components/ui';
 import {
   getInitialData,
@@ -126,6 +128,7 @@ export default function PricingPage() {
           WhatsApp-এ মেসেজ করুন — {QPG_WHATSAPP_USERNAME}
         </a>
       </Card>
+      <ThinGuideSection guide={PRICING_BORDERLINE_GUIDE} />
       <LinkButton to="/question-paper-generator">প্রশ্নপত্র তৈরি শুরু করুন — ফ্রি</LinkButton>
     </PageShell>
   );

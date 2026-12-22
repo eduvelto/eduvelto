@@ -20,6 +20,7 @@
 import { VERIFIED_ANSWERS_BATCH01 } from './verifiedAnswers-batch01';
 import { ANSWER_DEPTH_LANE2 } from './verifiedAnswersLane2';
 import { ANSWER_DEPTH_300 } from './verifiedAnswersDepth300';
+import { ANSWER_DEPTH_400 } from './verifiedAnswersDepth400';
 
 export interface VerifiedAnswerDetail {
   labelBn: string;
@@ -458,7 +459,10 @@ function applyDepth(
 }
 
 export const VERIFIED_ANSWERS: VerifiedAnswer[] = VERIFIED_ANSWERS_BASE.map((a) =>
-  applyDepth(applyDepth(a, ANSWER_DEPTH_LANE2[a.slug]), ANSWER_DEPTH_300[a.slug]),
+  applyDepth(
+    applyDepth(applyDepth(a, ANSWER_DEPTH_LANE2[a.slug]), ANSWER_DEPTH_300[a.slug]),
+    ANSWER_DEPTH_400[a.slug],
+  ),
 );
 
 /** Every public route this hub adds (bn/en share the same path —

@@ -32,6 +32,7 @@ import { loadPublishedOpportunity } from '../lib/opportunitiesData';
 import { seedOpportunities } from '../lib/opportunitySeed';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { OPPORTUNITY_GUIDES } from '../lib/thinRemainingLane3Guides';
+import { OPPORTUNITY_BORDERLINE_GUIDES } from '../lib/thinBorderline20261222';
 
 export default function OpportunityDetailPage() {
   const { t, lang } = useLanguage();
@@ -230,6 +231,10 @@ export default function OpportunityDetailPage() {
 
       {OPPORTUNITY_GUIDES[o.docId] ? (
         <ThinGuideSection guide={OPPORTUNITY_GUIDES[o.docId]} />
+      ) : null}
+
+      {OPPORTUNITY_BORDERLINE_GUIDES[o.docId] ? (
+        <ThinGuideSection guide={OPPORTUNITY_BORDERLINE_GUIDES[o.docId]} />
       ) : null}
 
       {status === 'closed' ? (
