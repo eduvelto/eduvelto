@@ -98,7 +98,7 @@
 .ev-hero3 { position: relative; overflow: hidden; }
 .ev-hero3-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .ev-hero3-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 78, 59, 0.28) 0%, rgba(6, 78, 59, 0.14) 45%, rgba(6, 78, 59, 0) 75%, rgba(6, 78, 59, 0) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0.08) 75%, rgba(255, 255, 255, 0) 100%); }
-.ev-hero3-inner { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 44px 20px 60px; display: flex; flex-direction: column; align-items: flex-start; }
+.ev-hero3-inner { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 28px 20px 32px; display: flex; flex-direction: column; align-items: flex-start; }
 .ev-hero3-title { margin: 0 0 18px; max-width: 640px; font-size: 30px; line-height: 1.12; font-family: var(--font-head); font-weight: 800; }
 .ev-hero3-title-green { color: #0a3d2c; }
 /* inline-block (not inline): an inline span's box is 83px tall here
@@ -109,7 +109,7 @@
    subtitle. */
 .ev-hero3-title-blue { display: inline-block; position: relative; color: #1d4ed8; white-space: nowrap; }
 .ev-hero3-title-blue::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 5px; border-radius: 999px; background: linear-gradient(90deg, #d9a441, #e5b45a); transform: rotate(-1deg); }
-.ev-hero3-sub { margin: 0 0 22px; max-width: 600px; font-size: 18px; line-height: 1.5; font-weight: 600; color: #142b3b; }
+.ev-hero3-sub { margin: 0 0 16px; max-width: 600px; font-size: 18px; line-height: 1.5; font-weight: 600; color: #142b3b; }
 .ev-hero3-search { display: flex; align-items: center; gap: 0; width: min(620px, 100%); background: #fff; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 4px 4px 16px; box-shadow: var(--shadow-md); }
 .ev-hero3-search > svg { flex: none; color: #0a3d2c; }
 .ev-hero3-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 15px; font-family: inherit; padding: 8px 10px; }
@@ -791,3 +791,7 @@ html[data-theme="dark"] .ev-hero3-pill { background: var(--card); }
   .ev-hero3-swoosh-left, .ev-hero3-swoosh-right { height: 46px; bottom: -26px; }
   .ev-hero3-swoosh-left-gold, .ev-hero3-swoosh-right-gold { bottom: 14px; }
 }
+
+/* Redesign preview 22 Dec: section spacing + bottom-nav clearance */
+.ev-rd-section{margin-top:36px}
+@media (max-width:768px){body{padding-bottom:76px}.ev-hero3-inner{padding:20px 16px 24px}}

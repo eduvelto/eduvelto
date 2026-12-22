@@ -962,16 +962,12 @@ export default function HomePage() {
         <span className="ev-hero3-swoosh ev-hero3-swoosh-right-gold" aria-hidden="true" />
         <div className="ev-hero3-inner">
           <h1 className="ev-hero3-title">
-            <span className="ev-hero3-title-green">{t({ bn: 'সীমা ছাড়িয়ে শিখুন,', en: 'Learn Without Limits,' })}</span>{' '}
-            <span className="ev-hero3-title-blue">{t({ bn: 'দিগন্ত পেরিয়ে এগিয়ে যান।', en: 'Grow Beyond Horizons.' })}</span>
+            <span className="ev-hero3-title-green">{t({ bn: 'ফ্রি বিসিএস, ব্যাংক ও বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি', en: 'Free Online Tools & Learning' })}</span>
           </h1>
           <p className="ev-hero3-sub">
             {/* Brand tagline (owner brief, 17 Dec 2026) as the hero
                 subheading, under the owner's headline. */}
-            <span className="ev-hero3-tagline">
-              {t({ bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান', en: 'Learn Without Limits, Grow Beyond Horizons' })}
-            </span>
-            {/* Niche statement (owner brief, 22 Dec 2026): the
+                        {/* Niche statement (owner brief, 22 Dec 2026): the
                 homepage opens by saying plainly what Eduvelto is —
                 Bangladesh's free platform for university admission
                 and government & private job preparation. The four
@@ -980,8 +976,8 @@ export default function HomePage() {
                 homepage after them. */}
             <span className="ev-hero3-niche">
               {t({
-                bn: 'Eduvelto — বাংলাদেশে বিশ্ববিদ্যালয় ভর্তি ও সরকারি-বেসরকারি চাকরির প্রস্তুতির ফ্রি প্ল্যাটফর্ম। সঙ্গে প্রশ্ন ব্যাংক, শিক্ষা ও পরীক্ষার খবর, স্টোর, টুলস, ওয়ার্ল্ড ডিকশনারি ও ল্যাঙ্গুয়েজ একাডেমি (স্পোকেন ইংলিশ)।',
-                en: 'Eduvelto — a free platform in Bangladesh for university admission and government & private job preparation, with a question bank, education & exam news, a store, tools, the World Dictionary and the Language Academy (Spoken English).',
+                bn: 'অনুশীলন ও টুলস ফ্রি · ঐচ্ছিক PDF নোট ৳৪৯–৩৯৯। প্রশ্ন ব্যাংক, খবর, স্টোর, টুলস, World Dictionary ও Language Academy এক জায়গায়।',
+                en: 'Practice & tools free · Optional PDF notes ৳49–399. Admission, jobs, question bank, news, store, dictionary and spoken English in one place.',
               })}
             </span>
           </p>
@@ -995,10 +991,11 @@ export default function HomePage() {
               type="search"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder={t({ bn: 'যে কোনো বিষয়, টপিক বা সার্ভিস খুঁজুন...', en: 'Search any subject, topic or service...' })}
+              placeholder={t({ bn: 'বিষয় বা টুল খুঁজুন...', en: 'Search topics or tools...' })}
             />
             <button type="submit">🔍 {t({ bn: 'খুঁজুন', en: 'Search' })}</button>
           </form>
+          {suggestions.length === 0 && (<div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:14}}><Link to="/jobs" className="ev-btn ev-btn-gold">{t({bn:'ফ্রি অনুশীলন শুরু করুন',en:'Start free practice'})}</Link><Link to="/tools" className="ev-btn ev-btn-primary">{t({bn:'টুলস দেখুন',en:'Explore tools'})}</Link></div>)}
           {suggestions.length > 0 && (
             <ul
               aria-label={t({ bn: 'খোঁজার পরামর্শ', en: 'Search suggestions' })}
@@ -1049,6 +1046,20 @@ export default function HomePage() {
             right after the four core categories; same component as
             the News hub, slim static data (no news-bank import). */}
         <CurrentAffairsSection />
+        {/* Phase 4: Daily 5-Question Free Quiz — no login. Draws
+            ONLY from the 35 verified public BCS English questions
+            (see src/lib/dailyQuiz.ts); never a real exam or a mock. */}
+        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 320 }} />}>
+          <DailyQuizWidget />
+        </Suspense>
+
+
+
+        <section className="ev-rd-section" aria-label={t({ bn: 'জনপ্রিয় টুলস', en: 'Popular Tools' })}>
+          <div className="ev-rd-head"><h2>{t({ bn: 'জনপ্রিয় টুলস', en: 'Popular Tools' })}</h2><Link to="/tools">{t({ bn: 'সব টুলস →', en: 'All tools →' })}</Link></div>
+          <div className="ev-home-games">{USEFUL_TOOLS.map((tool)=>(<Link key={tool.slug} to={tool.to ?? `/tools/${tool.slug}`} className="ev-home-game-item"><span className="ev-home-game-title">{t({bn:tool.bn,en:tool.en})}</span><span className="ev-home-game-cta">{t({bn:'খুলুন →',en:'Open →'})}</span></Link>))}</div>
+          <div className="ev-home-popular-grid" style={{marginTop:14}}>{POPULAR.map((p)=>(<Link key={p.bn} to={p.to} className="ev-home-popular-tile">{t({bn:p.bn,en:p.en ?? p.bn})}</Link>))}</div>
+        </section>
 
         {/* Digital Store (owner 4 Dec 2026, "store ta highlight
             korp"): a store section everyone can see, like the News
@@ -1152,81 +1163,6 @@ export default function HomePage() {
           <AdSlot placement="top-banner" />
         </Suspense>
 
-        {/* Feature strip (desktop) / quick access (mobile). */}
-        <section className="ev-rd-section" aria-label={t({ bn: 'ফিচার', en: 'Features' })}>
-          <div className="ev-home-strip">
-            {FEATURES.map((f) => (
-              <div key={f.bn} className="ev-home-strip-item">
-                <Link to={f.to} className="ev-home-strip-link">
-                  <span aria-hidden="true">{f.icon}</span>
-                  <span>{t({ bn: f.bn, en: f.en })}</span>
-                </Link>
-              </div>
-            ))}
-            <div className="ev-home-strip-item ev-home-strip-more">
-              <Link to="/about" className="ev-home-strip-link">
-                <span>{t({ bn: 'আরও ফিচার দেখুন →', en: 'See more features →' })}</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="ev-home-quick">
-            <div className="ev-home-panel-head">
-              <h2>{t({ bn: 'দ্রুত অ্যাক্সেস', en: 'Quick Access' })}</h2>
-              <Link to="/about">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
-            </div>
-            <div className="ev-home-quick-grid">
-              {QUICK.map((f) => (
-                <div key={`${f.bn}-${f.to}`} className="ev-home-quick-tile">
-                  <Link to={f.to} className="ev-home-quick-link">
-                    <span aria-hidden="true">{f.icon}</span>
-                    <span>{t({ bn: f.bn, en: f.en })}</span>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Phase 4: Daily 5-Question Free Quiz — no login. Draws
-            ONLY from the 35 verified public BCS English questions
-            (see src/lib/dailyQuiz.ts); never a real exam or a mock. */}
-        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 320 }} />}>
-          <DailyQuizWidget />
-        </Suspense>
-
-        {/* Library Highlights (verified per-page plan, Q8) — class
-            selector. The featured-books grid was removed 12 Dec 2026:
-            it re-rendered a subset of the Popular Books titles
-            already shown above on the same page. Class 6–8 has no
-            books yet: its chip says so honestly and links to its
-            dashboard's not-ready state. */}
-        {booksLoaded && popularBooks.length > 0 ? (
-          <section className="ev-rd-section" aria-label={t({ bn: 'লাইব্রেরি হাইলাইটস', en: 'Library Highlights' })}>
-            <div className="ev-rd-head">
-              <h2>{t({ bn: '📚 লাইব্রেরি হাইলাইটস', en: '📚 Library Highlights' })}</h2>
-              <Link to="/library">{t({ bn: 'সব বই দেখুন →', en: 'See all books →' })}</Link>
-            </div>
-            <p className="ev-rd-sub">
-              {t({
-                bn: `লাইব্রেরির প্রশ্নব্যাংক — Class 8, 9–10 ও HSC, বিনামূল্যে (সম্পূর্ণ বই ফ্রি লগইনে)।`,
-                en: `Library question banks — Class 8, 9–10 and HSC, free to read (full book with a free sign-in).`,
-              })}
-            </p>
-            <div className="ev-home-lib-classes">
-              {/* Empty class levels are hidden, not shown as
-                  "coming soon" (AdSense final audit 19 Dec 2026). */}
-              {levelCounts
-                .filter((level) => level.count > 0)
-                .map((level) => (
-                  <Link key={level.slug} to={`/class/${level.slug}`} className="ev-home-lib-class">
-                    <strong>{t({ bn: level.bn, en: level.en })}</strong>
-                  </Link>
-                ))}
-            </div>
-          </section>
-        ) : null}
-
         {/* Why Eduvelto (verified per-page plan, Q1) — 6 reasons.
             Static copy only; no user counts, ratings or
             testimonials (none exist). */}
@@ -1240,107 +1176,6 @@ export default function HomePage() {
                 <p>{t({ bn: reason.descBn, en: reason.descEn })}</p>
               </article>
             ))}
-          </div>
-        </section>
-
-        {/* Two panels (desktop) / stacked panels (mobile). The old
-            standalone Latest Updates section lived here — it moved
-            into the 3-card row below the pillar row (owner mockup 3,
-            30 Nov 2026: same real data, max 3 shown there). */}
-        <section className="ev-home-panels ev-rd-section" aria-label={t({ bn: 'অগ্রগতি ও জনপ্রিয়', en: 'Progress and popular' })}>
-          {/* আপনার পড়াশোনার অগ্রগতি — real data only. */}
-          <div className="ev-home-panel">
-            <div className="ev-home-panel-head">
-              <h2>{t({ bn: 'আপনার পড়াশোনার অগ্রগতি', en: 'Your Study Progress' })}</h2>
-              {user && hasProgress ? <Link to="/progress">{t({ bn: 'বিস্তারিত →', en: 'Details →' })}</Link> : null}
-            </div>
-            {/* Audit fix (5 Dec 2026): while auth is still resolving,
-                `user` is null, so this showed the login prompt to a
-                signed-in user. Show the loading line until auth settles;
-                the login prompt appears only when nobody is signed in.
-                Server render (12 Dec 2026): auth never resolves during
-                prerender, so the static HTML shipped a stuck
-                "loading progress…" line to crawlers/no-JS. SSR renders
-                the signed-out prompt (real content); the client still
-                shows the loading line while auth settles. */}
-            {authLoading && typeof window !== 'undefined' ? (
-              <p style={{ color: 'var(--muted-ivory)', margin: '6px 0 0', fontSize: 14 }}>{t({ bn: 'অগ্রগতি লোড হচ্ছে…', en: 'Loading progress…' })}</p>
-            ) : !user ? (
-              <div>
-                <p style={{ color: 'var(--muted-ivory)', margin: '6px 0 12px', fontSize: 14, lineHeight: 1.7 }}>
-                  {t({ bn: 'লগইন করলে আপনার পড়াশোনার অগ্রগতি এখানে দেখা যাবে।', en: 'Log in to see your study progress here.' })}
-                </p>
-                <Link to="/login" state={back} className="ev-btn ev-btn-primary ev-btn-sm">
-                  {t({ bn: 'লগইন করুন', en: 'Log in' })}
-                </Link>
-              </div>
-            ) : progressLoading ? (
-              <p style={{ color: 'var(--muted-ivory)', margin: '6px 0 0', fontSize: 14 }}>{t({ bn: 'অগ্রগতি লোড হচ্ছে…', en: 'Loading progress…' })}</p>
-            ) : progressError ? (
-              <p style={{ color: 'var(--error)', margin: '6px 0 0', fontSize: 14 }}>
-                {t({ bn: 'অগ্রগতি লোড করা যায়নি — পাতাটি রিফ্রেশ করে আবার চেষ্টা করুন।', en: 'Could not load progress — please refresh and try again.' })}
-              </p>
-            ) : !hasProgress ? (
-              <div>
-                <p style={{ color: 'var(--muted-ivory)', margin: '6px 0 12px', fontSize: 14, lineHeight: 1.7 }}>
-                  {t({ bn: 'এখনো কোনো অগ্রগতি নেই — পাঠ পড়ে বা কুইজ দিয়ে শুরু করুন।', en: 'No progress yet — start by reading a lesson or taking a quiz.' })}
-                </p>
-                <Link to="/library" className="ev-btn ev-btn-primary ev-btn-sm">
-                  {t({ bn: 'লাইব্রেরি দেখুন', en: 'Browse library' })}
-                </Link>
-              </div>
-            ) : (
-              <div className="ev-home-progress-body">
-                {accuracy !== null ? (
-                  <ProgressRing percent={accuracy} label={t({ bn: 'অনুশীলন প্রশ্নের সঠিক হার', en: 'Practice accuracy' })} />
-                ) : null}
-                <ul className="ev-home-progress-rows">
-                  <li>
-                    <span>{t({ bn: 'পাঠ সম্পন্ন', en: 'Lessons completed' })}</span>
-                    <strong>
-                      {lang === 'bn' ? `${progress.lessons}টি` : `${progress.lessons}`}
-                    </strong>
-                  </li>
-                  <li>
-                    <span>{t({ bn: 'প্রশ্নের উত্তর', en: 'Questions answered' })}</span>
-                    <strong>
-                      {lang === 'bn' ? `${progress.attempted}টি` : `${progress.attempted}`}
-                      {progress.attempted > 0 ? ` (${t({ bn: 'সঠিক', en: 'correct' })} ${progress.correct})` : ''}
-                    </strong>
-                  </li>
-                  <li>
-                    <span>{t({ bn: 'কুইজ প্রচেষ্টা', en: 'Quiz attempts' })}</span>
-                    <strong>
-                      {lang === 'bn' ? `${progress.quizAttempts}টি` : `${progress.quizAttempts}`}
-                      {progress.avgQuiz !== null ? ` · ${t({ bn: 'গড়', en: 'avg' })} ${Math.round(progress.avgQuiz)}%` : ''}
-                    </strong>
-                  </li>
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* জনপ্রিয় বিভাগ (desktop) / জনপ্রিয় পরীক্ষা (mobile). */}
-          <div className="ev-home-panel">
-            <div className="ev-home-panel-head">
-              <h2 className="ev-home-popular-desktop">{t({ bn: 'জনপ্রিয় বিভাগ', en: 'Popular Categories' })}</h2>
-              <h2 className="ev-home-popular-mobile">{t({ bn: 'জনপ্রিয় পরীক্ষা', en: 'Popular Exams' })}</h2>
-              <Link to="/exam">{t({ bn: 'সব দেখুন →', en: 'See all →' })}</Link>
-            </div>
-            <div className="ev-home-popular-grid">
-              {POPULAR.map((p) => (
-                <Link key={p.bn} to={p.to} className="ev-home-popular-tile">
-                  {t({ bn: p.bn, en: p.en ?? p.bn })}
-                </Link>
-              ))}
-            </div>
-            <div className="ev-home-popular-row">
-              {POPULAR_MOBILE.map((p) => (
-                <Link key={p.bn} to={p.to} className="ev-home-popular-tile">
-                  {t({ bn: p.bn, en: p.en ?? p.bn })}
-                </Link>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -1373,8 +1208,8 @@ export default function HomePage() {
             <h2 style={{ margin: '0 0 8px', fontSize: 20 }}>{t({ bn: 'প্রতিষ্ঠাতার বার্তা', en: "Founder's message" })}</h2>
             <p style={{ lineHeight: 1.7, margin: 0 }}>
               {t({
-                bn: 'আমি Eduvelto গড়েছি একটাই বিশ্বাস থেকে — মানসম্মত শিক্ষা বাংলাদেশের প্রত্যেক শিক্ষার্থীর জন্য বিনামূল্যে পৌঁছে দেওয়া উচিত। আমি নিজে একজন শিক্ষক ও শিক্ষার্থী — আমি জানি, ভালো পড়ার সুযোগ পেতে অনেকের কত কষ্ট হয়। তাই পাঠ, পরীক্ষা, ডিজিটাল লাইব্রেরি আর পড়ার পরিকল্পনা — সব এক জায়গায়, সম্পূর্ণ বিনামূল্যে। সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান।',
-                en: 'I built Eduvelto from a single belief: quality education should be free and within reach of every student in Bangladesh. I am a teacher and a student myself — I know how hard it can be to get a fair chance to learn. So lessons, exams, a digital library and smart study planning — all in one place, completely free. Learn Without Limits, Grow Beyond Horizons.',
+                bn: 'আমি Eduvelto গড়েছি একটাই বিশ্বাস থেকে — মানসম্মত শিক্ষা বাংলাদেশের প্রত্যেক শিক্ষার্থীর জন্য বিনামূল্যে পৌঁছে দেওয়া উচিত। আমি নিজে একজন শিক্ষক ও শিক্ষার্থী — আমি জানি, ভালো পড়ার সুযোগ পেতে অনেকের কত কষ্ট হয়। তাই পাঠ, পরীক্ষা, ডিজিটাল লাইব্রেরি আর পড়ার পরিকল্পনা — সব এক জায়গায়। শেখা ও অনুশীলন ফ্রি; স্টোরের PDF আলাদা করে কিনতে হয়।',
+                en: 'I built Eduvelto from a single belief: quality education should be free and within reach of every student in Bangladesh. I am a teacher and a student myself — I know how hard it can be to get a fair chance to learn. So lessons, exams, a digital library and smart study planning — all in one place. Learning and practice are free; store PDFs are sold separately.',
               })}
             </p>
             <p style={{ margin: '12px 0 0', fontWeight: 600 }}>
@@ -1386,28 +1221,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Green strip (owner mockup 30 Nov 2026). */}
-        <section className="ev-home-strip" aria-label={t({ bn: 'Eduvelto', en: 'Eduvelto' })}>
-          <span>🌍 {t({ bn: 'নিজের গতিতে শিখুন', en: 'Learn at your pace' })}</span>
-          <span aria-hidden="true" className="ev-home-strip-sep">|</span>
-          <span>⭐ {t({ bn: 'দরকারি টুল', en: 'Useful tools' })}</span>
-          <span aria-hidden="true" className="ev-home-strip-sep">|</span>
-          <span>👥 {t({ bn: 'সবার জন্য তৈরি', en: 'Built for everyone' })}</span>
-        </section>
-
-        {/* Footer banner (mockup). */}
-        <section className="ev-home-banner" aria-label={t({ bn: 'Eduvelto', en: 'Eduvelto' })}>
-          <span aria-hidden="true" style={{ color: 'var(--amber)' }}>
-            <TrophyIcon size={34} />
-          </span>
-          <div>
-            <h2>{t({ bn: 'Eduvelto — একটি প্ল্যাটফর্ম, অসীম সম্ভাবনা!', en: 'Eduvelto — one platform, endless possibilities!' })}</h2>
-            <p>{t({ bn: 'শিক্ষা হোক সহজ, প্রস্তুতি হোক স্মার্ট, সফলতা হোক নিশ্চিত।', en: 'Make learning easy, preparation smart, success certain.' })}</p>
-          </div>
-          <Link to={user ? '/dashboard' : '/register'} className="ev-btn ev-btn-gold ev-home-banner-cta">
-            {t({ bn: 'এখনই শুরু করুন →', en: 'Start now →' })}
-          </Link>
-        </section>
       </PageShell>
     </>
   );
