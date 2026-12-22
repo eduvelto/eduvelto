@@ -30,3 +30,31 @@ describe('AdSense no-reject fixes 22 Dec 2026', () => {
     expect(read('src/pages/HomePage.tsx')).not.toContain('No Fake Content');
   });
 });
+
+import { withSecurityHeaders } from '../../../functions/[[path]].js';
+
+describe('SPA shell duplicate guard', () => {
+  const shell = () =>
+    new Response(
+      '<html><head><title>Home</title><link rel="canonical" href="https://eduvelto.com/bn" /></head><body>home</body></html>',
+      { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+    );
+
+  it('non-home shell route gets noindex, follow and loses home canonical', async () => {
+    const res = await withSecurityHeaders(shell(), '/bn/jobs/autonomous/practice');
+    expect(res.headers.get('X-Robots-Tag')).toBe('noindex, follow');
+    const body = await res.text();
+    expect(body).toContain('content="noindex, follow"');
+    expect(body).not.toContain('rel="canonical"');
+  });
+
+  it('prerendered self-canonical page passes unchanged', async () => {
+    const page = new Response(
+      '<html><head><title>News</title><link rel="canonical" href="https://eduvelto.com/bn/news" /></head><body>n</body></html>',
+      { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+    );
+    const res = await withSecurityHeaders(page, '/bn/news');
+    expect(res.headers.get('X-Robots-Tag')).toBeNull();
+    expect(await res.text()).toContain('rel="canonical" href="https://eduvelto.com/bn/news"');
+  });
+});
