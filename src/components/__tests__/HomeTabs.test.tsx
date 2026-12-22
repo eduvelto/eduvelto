@@ -46,6 +46,7 @@ async function renderTabs(stored: string | null, activeId: HomeTabId): Promise<s
   vi.resetModules();
   const { LanguageProvider } = await import('../../i18n/LanguageContext');
   const { default: HomeTabs, HOME_TABS } = await import('../HomeTabs');
+  const { MemoryRouter } = await import('react-router-dom');
   const panels = {
     education: React.createElement('div', null, 'EDU PANEL'),
     'question-maker': React.createElement('div', null, 'QM PANEL'),
@@ -61,9 +62,13 @@ async function renderTabs(stored: string | null, activeId: HomeTabId): Promise<s
   };
   return renderToString(
     React.createElement(
-      LanguageProvider,
+      MemoryRouter,
       null,
-      React.createElement(HomeTabs, { tabs: HOME_TABS, activeId, onActiveChange: () => undefined, panels }),
+      React.createElement(
+        LanguageProvider,
+        null,
+        React.createElement(HomeTabs, { tabs: HOME_TABS, activeId, onActiveChange: () => undefined, panels }),
+      ),
     ),
   );
 }
@@ -88,14 +93,13 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
     expect(html).toContain('বই, পাঠ ও বিষয়');
     expect(html).toContain('প্রশ্নপত্র তৈরি করুন');
     expect(html).not.toContain('→');
-    // Browser render (faked window): only the ACTIVE panel mounts;
-    // the other five tabpanels exist but stay empty + hidden until
-    // their tab is first opened.
-    expect(html).toContain('EDU PANEL');
-    for (const panel of ['QM PANEL', 'JOBS PANEL', 'ADMISSIONS PANEL', 'OPPORTUNITIES PANEL', 'SERVICES PANEL', 'TOOLS PANEL', 'STORE PANEL', 'DICTIONARY PANEL', 'ACADEMY PANEL', 'NEWS PANEL']) {
-      expect(html).not.toContain(panel);
+    // Owner 22 Dec 18:57: tab click goes to a NEW separate page,
+    // no panel. Every card is a direct lang-prefixed link.
+    for (const href of ['/bn/tools','/bn/store','/bn/jobs','/bn/admissions','/bn/dictionary','/bn/english-course','/bn/question-maker','/bn/library','/bn/news','/bn/opportunities','/bn/services']) {
+      expect(html).toContain(`href="${href}"`);
     }
-    expect(html.match(/role="tabpanel"/g)).toHaveLength(11);
+    expect(html).not.toContain('role="tabpanel"');
+    expect(html).not.toContain('PANEL');
   });
 
   it('places all tabs in owner order at the top', async () => {
@@ -133,52 +137,16 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
     expect(html).toContain('Everything in one place');
   });
 
-  it('defaults to the education tab: only it is selected and visible', async () => {
-    const html = await renderTabs('bn', 'education');
-    expect(html).toContain('id="ev-home-tab-education"');
-    expect(html).toMatch(/id="ev-home-tab-education"[^>]*aria-selected="true"/);
-    for (const id of ['question-maker', 'tools', 'store', 'jobs', 'admissions', 'opportunities', 'services', 'dictionary', 'academy', 'news']) {
-      expect(html).toMatch(new RegExp(`id="ev-home-tab-${id}"[^>]*aria-selected="false"`));
+  it('en mode cards link to en pages, no panel (owner 22 Dec 18:57)', async () => {
+    const html = await renderTabs('en', 'education');
+    for (const href of ['/en/tools','/en/store','/en/jobs','/en/admissions','/en/dictionary','/en/english-course','/en/question-maker','/en/library','/en/news','/en/opportunities','/en/services']) {
+      expect(html).toContain(`href="${href}"`);
     }
-    // Education panel has no hidden attribute; the other seven do.
-    expect(html).not.toMatch(/id="ev-home-panel-education"[^>]*hidden/);
-    for (const id of ['question-maker', 'tools', 'store', 'jobs', 'admissions', 'opportunities', 'services', 'dictionary', 'academy', 'news']) {
-      expect(html).toMatch(new RegExp(`id="ev-home-panel-${id}"[^>]*hidden`));
-    }
-  });
-
-  it('controlled activeId switches to the question-maker tab and its panel', async () => {
-    const html = await renderTabs('bn', 'question-maker');
-    expect(html).toMatch(/id="ev-home-tab-question-maker"[^>]*aria-selected="true"/);
-    expect(html).toMatch(/id="ev-home-tab-education"[^>]*aria-selected="false"/);
-    expect(html).not.toMatch(/id="ev-home-panel-question-maker"[^>]*hidden/);
-    expect(html).toMatch(/id="ev-home-panel-education"[^>]*hidden/);
-    expect(html).toContain('QM PANEL');
-  });
-
-  it('controlled activeId switches the selected tab and the visible panel', async () => {
-    const html = await renderTabs('bn', 'jobs');
-    expect(html).toMatch(/id="ev-home-tab-jobs"[^>]*aria-selected="true"/);
-    expect(html).toMatch(/id="ev-home-tab-education"[^>]*aria-selected="false"/);
-    expect(html).not.toMatch(/id="ev-home-panel-jobs"[^>]*hidden/);
-    expect(html).toMatch(/id="ev-home-panel-education"[^>]*hidden/);
-  });
-
-  it('wires tabs to panels; click scrolls panel into view (owner 22 Dec 18:13)', async () => {
-    const html = await renderTabs('bn', 'education');
-    expect(html).toContain('role="tablist"');
-    expect(html.match(/role="tab"/g)?.length).toBe(11);
-    expect(html.match(/role="tabpanel"/g)?.length).toBe(11);
-    for (const id of ['education', 'question-maker', 'tools', 'store', 'jobs', 'admissions', 'opportunities', 'services', 'dictionary', 'academy', 'news']) {
-      expect(html).toContain(`aria-controls="ev-home-panel-${id}"`);
-      expect(html).toContain(`aria-labelledby="ev-home-tab-${id}"`);
-    }
-    expect(html.match(/tabindex="0"/g)?.length).toBe(1);
-    expect(html.match(/tabindex="-1"/g)?.length).toBe(10);
+    expect(html).not.toContain('role="tab"');
+    expect(html).not.toContain('role="tabpanel"');
     const src = readFileSync(resolve(__dirname, '../HomeTabs.tsx'), 'utf8');
-    expect(src).toContain('window.scrollTo');
-    expect(src).toContain("behavior: reduced ? 'auto' : 'smooth'");
-    expect(src).toContain('prefers-reduced-motion');
+    expect(src).toContain('to={tab.href}');
+    expect(src).not.toContain('window.scrollTo');
   });
 
   it('never names a competitor in the tab labels or heading', async () => {
