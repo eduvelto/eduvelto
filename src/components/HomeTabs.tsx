@@ -25,7 +25,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' | 'opportunities' | 'services' | 'tools' | 'store';
+export type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' | 'opportunities' | 'services' | 'tools' | 'store' | 'dictionary' | 'academy' | 'news';
 
 export type HomeTabDef = {
   id: HomeTabId;
@@ -43,14 +43,17 @@ export type HomeTabDef = {
 // sits right after Education — the generator is the core education
 // tool — and links into the full generator at /question-maker.
 export const HOME_TABS: HomeTabDef[] = [
-  { id: 'education', icon: '📖', bn: 'শিক্ষা', en: 'Education', descBn: 'শ্রেণি, বই ও বিষয়', descEn: 'Classes, books & subjects' },
-  { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers' },
   { id: 'tools', icon: '🛠️', bn: 'টুলস', en: 'Tools', descBn: 'PDF, ছবি ও হিসাবের টুল', descEn: 'PDF, image & calculator tools' },
   { id: 'store', icon: '🛒', bn: 'স্টোর', en: 'Store', descBn: 'নোট ও প্রশ্নব্যাংক PDF', descEn: 'Notes & question bank PDFs' },
   { id: 'jobs', icon: '💼', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', descBn: 'চাকরির পরীক্ষার প্রস্তুতি', descEn: 'Job exam preparation' },
   { id: 'admissions', icon: '🎓', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', descBn: 'ভর্তি পরীক্ষার প্রস্তুতি', descEn: 'Admission test preparation' },
+  { id: 'dictionary', icon: '📖', bn: 'World Dictionary', en: 'World Dictionary', descBn: 'ইংরেজি শব্দের বাংলা অর্থ', descEn: 'English to Bangla meanings' },
+  { id: 'academy', icon: '🗣️', bn: 'Language Academy', en: 'Language Academy', descBn: 'স্পোকেন ইংলিশ ধাপে ধাপে', descEn: 'Spoken English step by step' },
+  { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers' },
+  { id: 'education', icon: '📚', bn: 'লাইব্রেরি', en: 'Library', descBn: 'বই, পাঠ ও বিষয়', descEn: 'Books, lessons & subjects' },
+  { id: 'news', icon: '📰', bn: 'খবর', en: 'News', descBn: 'শিক্ষা ও পরীক্ষার খবর', descEn: 'Education & exam news' },
   { id: 'opportunities', icon: '🌟', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more' },
-  { id: 'services', icon: '🤖', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'টুলস ও AI সেবা', descEn: 'Tools & AI services' },
+  { id: 'services', icon: '🤖', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'AI সহায়ক ও দৈনন্দিন সেবা', descEn: 'AI assistant & everyday services' },
 ];
 
 /** Pure arrow-key navigation over the tab list (wrap-around). */
@@ -102,8 +105,8 @@ export default function HomeTabs(props: {
       </div>
       <p className="ev-rd-sub">
         {t({
-          bn: 'শিক্ষা, প্রশ্নপত্র তৈরি, টুলস, স্টোর, চাকরি প্রস্তুতি, ভর্তি, সুযোগ আর সেবা — ট্যাবে ট্যাবে ঘুরে দেখুন।',
-          en: 'Education, question papers, tools, store, job preparation, admission, opportunities and services — browse them tab by tab.',
+          bn: 'টুলস, স্টোর, চাকরি, ভর্তি, World Dictionary, Language Academy, প্রশ্নপত্র, লাইব্রেরি আর খবর — সব ট্যাব উপরে, এক জায়গায়।',
+          en: 'Tools, store, jobs, admission, World Dictionary, Language Academy, question maker, library and news — every tab at the top, in one place.',
         })}
       </p>
       <div className="ev-home-tabbar" role="tablist" aria-label={t({ bn: 'প্রধান বিভাগ', en: 'Main sections' })}>
