@@ -59,6 +59,7 @@ import {
   type JobTabSlug,
 } from '../lib/jobExams';
 import { jobSubjectsForExam } from '../lib/jobContent';
+import { jobHubLessons } from '../lib/jobHubLessons';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { JOB_SUBJECT_GUIDES } from '../lib/thinLane4Guides';
 import { JOB_SUBJECT_EXTRA_GUIDES } from '../lib/thinRemainingLane3Guides';
@@ -543,6 +544,57 @@ export default function JobHubPage() {
           stays untouched. */}
       {activeTab === 'home' ? (
         <JobTemplate slug={def.slug} examBn={def.bn} examEn={def.en} />
+      ) : null}
+
+      {/* Hub lessons (job prep audit 22 Dec 2026): the 8 hubs with no
+          own prep content (bpsc-non-cadre, cag, bfsa, others, defence,
+          autonomous, private-ngo, it-professional) now carry genuine
+          lessons from lib/jobHubLessons.ts. The 7 hubs with existing
+          prep content render nothing here, so nothing is duplicated.
+          No invented pattern/marks/counts — the basis line says the
+          circular governs. */}
+      {activeTab === 'home' && jobHubLessons(def.slug) ? (
+        <Card style={{ marginBottom: 20 }}>
+          <h2 className="ev-section-h2" style={{ marginTop: 0 }}>
+            {t({ bn: 'পাঠ — ধাপে ধাপে শিখুন', en: 'Lessons — learn step by step' })}
+          </h2>
+          <p style={{ margin: '8px 0 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
+            {t({
+              bn: jobHubLessons(def.slug)!.introBn,
+              en: jobHubLessons(def.slug)!.introEn,
+            })}
+          </p>
+          <p style={{ margin: '8px 0 16px', color: 'var(--muted-ivory)', fontSize: 13, lineHeight: 1.7 }}>
+            {t({
+              bn: jobHubLessons(def.slug)!.basisBn,
+              en: jobHubLessons(def.slug)!.basisEn,
+            })}
+          </p>
+          {jobHubLessons(def.slug)!.lessons.map((lesson) => (
+            <details key={lesson.slug} style={{ marginBottom: 12 }}>
+              <summary style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 15, cursor: 'pointer' }}>
+                {t({ bn: lesson.titleBn, en: lesson.titleEn })}
+              </summary>
+              {(lang === 'en' ? lesson.bodyEn : lesson.bodyBn).map((para, i) => (
+                <p
+                  key={i}
+                  style={{ margin: '8px 0 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}
+                >
+                  {para}
+                </p>
+              ))}
+              <ul style={{ margin: '10px 0 0', paddingLeft: 20, color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
+                {(lang === 'en' ? lesson.pointsEn : lesson.pointsBn).map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p style={{ margin: '10px 0 0', color: 'var(--heading)', fontSize: 14, lineHeight: 1.8 }}>
+                <strong>{t({ bn: 'আজকের কাজ: ', en: 'Today’s task: ' })}</strong>
+                {t({ bn: lesson.taskBn, en: lesson.taskEn })}
+              </p>
+            </details>
+          ))}
+        </Card>
       ) : null}
 
       {activeTab === 'home' ? (
