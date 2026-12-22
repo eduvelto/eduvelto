@@ -3350,7 +3350,11 @@ a.ev-home-strip-link:hover {
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   text-align: center;
-  color: var(--heading);
+  /* Tile backgrounds are fixed light pastels (inline in CeoHomePage),
+     so the label must stay dark even in dark mode — var(--heading)
+     turns near-white there and the text vanished (owner screenshot
+     22 Dec 2026). */
+  color: #142b3b;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .ev-ceo-tile:hover {
@@ -3366,6 +3370,7 @@ a.ev-home-strip-link:hover {
 .ev-ceo-tile-label {
   font-weight: 700;
   font-size: 15px;
+  color: #142b3b;
 }
 .ev-ceo-note {
   font-size: 13px;
@@ -3422,7 +3427,9 @@ a.ev-home-strip-link:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--heading);
+  /* Icon chip backgrounds are fixed light pastels — keep the glyph
+     dark in dark mode too (same fix as .ev-ceo-tile). */
+  color: #142b3b;
   margin-bottom: 8px;
 }
 .ev-ceo-stat-value {
