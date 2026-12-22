@@ -27,9 +27,10 @@
 // REMOVED 16 Dec 2026 (owner rule: no verification-status label
 // or author byline anywhere public — see EditorialBadge.tsx);
 // no guide page carries a team/verified claim. GST + DU
-// admission still record needsReview passages in
-// publicGuideMeta.ts and keep the honest draft notice + draft
-// wording in meta until teacher review. The
+// admission were completed 22 Dec 2026 (circular checklist +
+// routine/error-notebook sections; the no-dates/fees/marks
+// warning box stays) — their needsReview is now empty and the
+// draft notice + draft meta wording are gone. The
 // advice itself has NOT had individual teacher review; factual
 // claims are either verified or general advice (empty
 // needsReview), or explicitly recorded as review-needed.

@@ -14,7 +14,9 @@ import {
   RISKY_TOOL_SLUGS,
   UNPUBLISHED_TOOL_SLUGS,
   UNDER_150_WORD_NOINDEX_PATHS,
+  HUB_DELISTED_TOOL_SLUGS,
   isRiskyToolSlug,
+  isHubDelistedToolSlug,
 } from '../riskyTools';
 import { resolveRouteSeo } from '../seo';
 import { toolBySlug } from '../toolsMeta';
@@ -206,6 +208,29 @@ describe('Cloudflare Function agreement', () => {
     expect(body).toContain(
       'rel="canonical" href="https://eduvelto.com/bn/tools/daily-horoscope"',
     );
+  });
+});
+
+describe('hub-delisted zodiac (22 Dec 2026, AdSense lane E)', () => {
+  it('zodiac-sign-calculator is delisted from listings but NOT risky-listed', () => {
+    // Same astrology family as chinese-zodiac/daily-horoscope, but
+    // the owner-decided risky list stays exactly 13 — delisting
+    // only removes it from hub/category/life/ticker/related
+    // listings; the direct URL stays live and indexable until the
+    // owner decides on noindex.
+    expect([...HUB_DELISTED_TOOL_SLUGS]).toEqual(['zodiac-sign-calculator']);
+    expect(isHubDelistedToolSlug('zodiac-sign-calculator')).toBe(true);
+    expect(isRiskyToolSlug('zodiac-sign-calculator')).toBe(false);
+    expect(toolBySlug('zodiac-sign-calculator')).toBeDefined();
+    for (const lang of ['bn', 'en'] as const) {
+      expect(resolveRouteSeo('/tools/zodiac-sign-calculator', lang)!.robots).toBeUndefined();
+    }
+    const hrefs = ANNOUNCEMENT_TICKER_ITEMS.flatMap((i) =>
+      i.kind === 'ayat' ? [] : [i.href],
+    );
+    expect(hrefs).not.toContain('/tools/zodiac-sign-calculator');
+    expect(hrefs).not.toContain('/tools/daily-horoscope');
+    expect(hrefs).not.toContain('/tools/love-compatibility-calculator');
   });
 });
 

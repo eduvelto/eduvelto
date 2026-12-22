@@ -5,8 +5,8 @@
 // A–D, exactly one correct letter matching an option), the category
 // split (20 grammar / 12 vocabulary / 3 reading), no empty text, and
 // every topicId being one of the 13 known topics. The two sample
-// lessons are also guarded: 400–700 words each, with the draft label
-// intact (never "verified"/"approved").
+// lessons are also guarded: 400–700 words each (completed
+// 22 Dec 2026; never "verified"/"approved").
 
 import { describe, expect, it } from 'vitest';
 import {

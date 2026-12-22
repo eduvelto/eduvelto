@@ -3,9 +3,11 @@
 // medical note gets its OWN link; clicking it shows THIS note only,
 // not the whole store with every product).
 //
-// The medical note (store p46) comes first: what is inside, the
-// free 2-page sample previewed on the page, exam information, and
-// the same bKash/Nagad buy flow as the Digital Store. Below it,
+// The medical note (store p46) was made for the 18 Dec 2026
+// MBBS/BDS test and was WITHDRAWN from sale on 22 Dec 2026, after
+// the test: this page stays live and honest (exam date passed, no
+// longer sold, no price or buy flow for the note itself; past
+// buyers keep receipt + complaint). Below it,
 // every other store PDF/note is listed too (owner, later the same
 // day: "ai page ar niche baki ki ki pdf ache agola o rhako") —
 // reusing StorePage's ProductCard + DISPLAY_PRODUCTS order so the
@@ -18,7 +20,6 @@ import { PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   loadStoreReceipts,
-  STORE_BDT,
   storeProductById,
   type StoreProduct,
   type StoreReceipt,
@@ -30,7 +31,6 @@ import {
   PaymentModal,
   ProductCard,
   ReceiptCard,
-  bnNum,
 } from './StorePage';
 
 const PRODUCT = storeProductById('p46');
@@ -87,17 +87,11 @@ const SUBJECTS: { bn: string; en: string; marksBn: string; marksEn: string; topi
 ];
 
 export default function MedicalNotePage() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const [receipts, setReceipts] = useState<StoreReceipt[]>([]);
   const [buyProduct, setBuyProduct] = useState<StoreProduct | null>(null);
   const [complaintProduct, setComplaintProduct] = useState<StoreProduct | null>(null);
-  const priceBdt = STORE_BDT[PRODUCT.id];
-  const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
-  const marketShown = PRODUCT.marketPriceBdt
-    ? lang === 'bn'
-      ? `৳${bnNum(PRODUCT.marketPriceBdt)}`
-      : `৳${PRODUCT.marketPriceBdt}`
-    : null;
+  // Withdrawn 22 Dec 2026 — no price is shown for this note.
 
   useEffect(() => {
     setReceipts(loadStoreReceipts().filter((r) => r.productId === PRODUCT.id));
@@ -116,8 +110,8 @@ export default function MedicalNotePage() {
     >
       <p style={{ lineHeight: 1.8 }}>
         {t({
-          bn: 'পরীক্ষা ১৮ ডিসেম্বর ২০২৬, সকাল ১০টা–১১টা ১৫ মিনিট। শেষ মুহূর্তে নতুন অধ্যায় নয় — বিগত বছরের ধারায় বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন অনুশীলন করুন, প্রতিটির উত্তর ও ব্যাখ্যাসহ। নোটটি অফিসিয়াল মানবণ্টন অনুযায়ী সাজানো, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য। কোনো প্রশ্ন কমন পড়ার গ্যারান্টি দেওয়া হয় না — এটি শেষ মুহূর্তের গোছানো অনুশীলনের জন্য।',
-          en: 'The test is on 18 December 2026, 10:00–11:15 am. In the last days, practise selected questions from the most-tested chapters instead of starting new ones — every question with its answer and explanation. The note follows the official marks distribution and includes quick notes and exam information. No question is guaranteed to appear in the test — this is organised last-minute practice.',
+          bn: 'এই নোটটি ১৮ ডিসেম্বর ২০২৬, সকাল ১০টা–১১টা ১৫ মিনিটের MBBS ও BDS ভর্তি পরীক্ষার জন্য তৈরি হয়েছিল। সেই পরীক্ষা শেষ হয়ে গেছে, তাই নোটটি আর বিক্রি হয় না। নোটে ছিল বিগত বছরের ধারায় বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন, প্রতিটির উত্তর ও ব্যাখ্যাসহ, অফিসিয়াল মানবণ্টন অনুযায়ী সাজানো, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য। কোনো প্রশ্ন কমন পড়ার গ্যারান্টি কখনোই দেওয়া হয়নি।',
+          en: 'This note was made for the MBBS and BDS admission test held on 18 December 2026, 10:00–11:15 am. That test is over, so the note is no longer sold. It contained selected questions from the most-tested chapters, every question with its answer and explanation, arranged by the official marks distribution, with quick notes and exam information. No question was ever guaranteed to appear in the test.',
         })}
       </p>
 
@@ -125,11 +119,13 @@ export default function MedicalNotePage() {
         <ReceiptCard receipt={receipts[0]} onComplaint={setComplaintProduct} />
       ) : null}
 
-      {/* Price + buy + sample — the whole point of this page: this
-          one note, its price, and the buy button, without the rest
-          of the store around it. */}
+      {/* Withdrawn notice — the exam date has passed and the note
+          is no longer sold. No price, no buy button. The free
+          sample stays viewable and past buyers keep the complaint
+          route. */}
       <section
-        aria-label={t({ bn: 'দাম ও কেনা', en: 'Price and buying' })}
+        aria-label={t({ bn: 'বিক্রি বন্ধ', en: 'No longer sold' })}
+        data-withdrawn={PRODUCT.id}
         style={{
           border: '2px solid var(--teal)',
           borderRadius: 14,
@@ -138,29 +134,20 @@ export default function MedicalNotePage() {
           background: 'var(--teal-soft)',
         }}
       >
-        <p style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>
-          {priceShown}
-          {marketShown ? (
-            <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
-              {' '}
-              {t({ bn: 'বাজার মূল্য', en: 'Market price' })}{' '}
-              <span style={{ textDecoration: 'line-through' }}>{marketShown}</span>
-            </span>
-          ) : null}
-          <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
-            {t({ bn: ' — PDF ডাউনলোড', en: ' — PDF download' })}
-          </span>
+        <p style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>
+          {t({ bn: 'আর বিক্রি হয় না', en: 'No longer sold' })}
+        </p>
+        <p style={{ margin: '8px 0 0', lineHeight: 1.8, fontSize: 15 }}>
+          {t({
+            bn: '১৮ ডিসেম্বর ২০২৬-এর পরীক্ষা শেষ হয়ে যাওয়ায় এই নোটটি বিক্রি থেকে তুলে নেওয়া হয়েছে। আগে যাঁরা কিনেছেন, তাঁদের রিসিপ্ট ও ডাউনলোড আগের মতোই থাকবে; সমস্যা হলে “অভিযোগ করুন” বোতামে জানান অথবা ',
+            en: 'The 18 December 2026 test has been held, so this note has been withdrawn from sale. Past buyers keep their receipt and download; if anything goes wrong, use the “File a Complaint” button or ',
+          })}
+          <Link to="/whatsapp" style={{ fontWeight: 700 }}>
+            {t({ bn: 'WhatsApp-এ মেসেজ করুন', en: 'message us on WhatsApp' })}
+          </Link>
+          {t({ bn: '।', en: '.' })}
         </p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
-          <button
-            type="button"
-            className="ev-btn"
-            data-buy={PRODUCT.id}
-            onClick={() => setBuyProduct(PRODUCT)}
-            style={{ fontWeight: 700 }}
-          >
-            {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
-          </button>
           {PRODUCT.samplePath ? (
             <a
               className="ev-btn ev-btn-sm"
@@ -181,16 +168,6 @@ export default function MedicalNotePage() {
             {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
           </button>
         </div>
-        <p style={{ margin: '12px 0 0', lineHeight: 1.8, fontSize: 15 }}>
-          {t({
-            bn: 'কেনার ধাপ: “বিকাশ/নগদে কিনুন” চাপুন — পেমেন্টের নম্বর দেখাবে; Send Money করে TrxID দিন — যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করুন। সমস্যা হলে ',
-            en: 'How to buy: tap “Buy with bKash/Nagad” — it shows the payment number; send the money and enter the TrxID — download the PDF right after the check. If anything goes wrong, ',
-          })}
-          <Link to="/whatsapp" style={{ fontWeight: 700 }}>
-            {t({ bn: 'WhatsApp-এ মেসেজ করুন', en: 'message us on WhatsApp' })}
-          </Link>
-          {t({ bn: '।', en: '.' })}
-        </p>
       </section>
 
       {/* Free sample previewed on the page itself (owner: clicking
@@ -201,8 +178,8 @@ export default function MedicalNotePage() {
           <h2 style={{ fontSize: 20 }}>{t({ bn: 'ফ্রি নমুনা — নোটের প্রথম পৃষ্ঠাগুলো', en: 'Free sample — the first pages of the note' })}</h2>
           <p style={{ lineHeight: 1.8 }}>
             {t({
-              bn: 'কেনার আগে নোটের নমুনা পৃষ্ঠা এখানেই দেখে নিন। পুরো নোটে একইভাবে প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যা আছে, বিষয় অনুযায়ী সাজানো।',
-              en: 'See the sample pages right here before buying. The full note carries every question with its answer and explanation in the same way, arranged by subject.',
+              bn: 'নোটের নমুনা পৃষ্ঠা এখানেই দেখা যাচ্ছে। পুরো নোটে একইভাবে প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যা ছিল, বিষয় অনুযায়ী সাজানো।',
+              en: 'The sample pages are shown right here. The full note carried every question with its answer and explanation in the same way, arranged by subject.',
             })}
           </p>
           <iframe
@@ -220,7 +197,7 @@ export default function MedicalNotePage() {
       ) : null}
 
       <section aria-label={t({ bn: 'নোটে কী আছে', en: 'What is inside' })} style={{ marginBottom: 20 }}>
-        <h2 style={{ fontSize: 20 }}>{t({ bn: 'নোটে কী আছে — অফিসিয়াল মানবণ্টন অনুযায়ী', en: 'What is inside — by the official marks distribution' })}</h2>
+        <h2 style={{ fontSize: 20 }}>{t({ bn: 'নোটে কী ছিল — অফিসিয়াল মানবণ্টন অনুযায়ী', en: 'What was inside — by the official marks distribution' })}</h2>
         <div style={{ display: 'grid', gap: 10 }}>
           {SUBJECTS.map((s) => (
             <article
@@ -246,8 +223,8 @@ export default function MedicalNotePage() {
         </div>
         <p style={{ lineHeight: 1.8 }}>
           {t({
-            bn: 'প্রতিটি প্রশ্নের উত্তর ও সংক্ষিপ্ত ব্যাখ্যা আছে, সঙ্গে বিষয়ভিত্তিক দ্রুত নোট, পরীক্ষার তথ্য ও শেষ মুহূর্তের কৌশল। কেনা PDF-এর প্রতিটি পৃষ্ঠায় eduvelto.com ওয়াটারমার্ক থাকবে।',
-            en: 'Every question carries its answer and a short explanation, with subject quick notes, exam information and last-minute strategy. Every page of the purchased PDF carries an eduvelto.com watermark.',
+            bn: 'প্রতিটি প্রশ্নের উত্তর ও সংক্ষিপ্ত ব্যাখ্যা ছিল, সঙ্গে বিষয়ভিত্তিক দ্রুত নোট, পরীক্ষার তথ্য ও শেষ মুহূর্তের কৌশল। কেনা PDF-এর প্রতিটি পৃষ্ঠায় eduvelto.com ওয়াটারমার্ক আছে।',
+            en: 'Every question carried its answer and a short explanation, with subject quick notes, exam information and last-minute strategy. Every page of the purchased PDF carries an eduvelto.com watermark.',
           })}
         </p>
       </section>
@@ -266,10 +243,8 @@ export default function MedicalNotePage() {
       >
         <h2 style={{ fontSize: 20, marginTop: 0 }}>{t({ bn: 'পরীক্ষার তথ্য', en: 'Exam information' })}</h2>
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>{t({ bn: 'MBBS ও BDS — একই প্রশ্নপত্র, ১৮ ডিসেম্বর ২০২৬, সকাল ১০টা–১১টা ১৫ মিনিট।', en: 'MBBS and BDS — one question paper, 18 December 2026, 10:00–11:15 am.' })}</li>
-          <li>{t({ bn: '১০০টি MCQ, ১০০ নম্বর, ৭৫ মিনিট; ভুল উত্তরে −০.২৫, পাস নম্বর ৪০।', en: '100 MCQs, 100 marks, 75 minutes; −0.25 for each wrong answer, pass mark 40.' })}</li>
-          <li>{t({ bn: 'প্রবেশপত্র ১৪–১৭ ডিসেম্বর dgme.teletalk.com.bd থেকে রঙিন প্রিন্ট করুন।', en: 'Download and colour-print the admit card from dgme.teletalk.com.bd between 14 and 17 December.' })}</li>
-          <li>{t({ bn: 'পরীক্ষার দিন সকাল ৯টা ৩০-এর আগেই কেন্দ্রে ঢুকুন।', en: 'Enter your centre before 9:30 am on the test day.' })}</li>
+          <li>{t({ bn: 'MBBS ও BDS — একই প্রশ্নপত্রে পরীক্ষা হয়েছিল ১৮ ডিসেম্বর ২০২৬, সকাল ১০টা–১১টা ১৫ মিনিটে।', en: 'MBBS and BDS — the test was held on one question paper on 18 December 2026, 10:00–11:15 am.' })}</li>
+          <li>{t({ bn: '১০০টি MCQ, ১০০ নম্বর, ৭৫ মিনিট ছিল; ভুল উত্তরে −০.২৫, পাস নম্বর ৪০।', en: 'It had 100 MCQs, 100 marks, 75 minutes; −0.25 for each wrong answer, pass mark 40.' })}</li>
         </ul>
       </section>
 
@@ -277,16 +252,16 @@ export default function MedicalNotePage() {
         <h2 style={{ fontSize: 20 }}>{t({ bn: 'সাধারণ প্রশ্ন', en: 'Frequently asked questions' })}</h2>
         {[
           {
-            q: { bn: 'নোটটির দাম কত এবং কীভাবে পাবো?', en: 'How much does the note cost and how do I get it?' },
-            a: { bn: 'দাম ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'It costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+            q: { bn: 'নোটটি কি এখন কেনা যাবে?', en: 'Can I still buy this note?' },
+            a: { bn: 'না। নোটটি ১৮ ডিসেম্বর ২০২৬-এর পরীক্ষার জন্য তৈরি হয়েছিল; পরীক্ষা শেষ হয়ে যাওয়ায় এটি আর বিক্রি হয় না। ফ্রি নমুনা পৃষ্ঠা এই পেজে দেখা যাচ্ছে।', en: 'No. The note was made for the 18 December 2026 test; that test has been held, so it is no longer sold. The free sample pages are shown on this page.' },
           },
           {
-            q: { bn: 'কেনার আগে নোটটি দেখা যাবে?', en: 'Can I see the note before buying?' },
+            q: { bn: 'নোটটির নমুনা দেখা যাবে?', en: 'Can I see a sample of the note?' },
             a: { bn: 'হ্যাঁ — এই পেজেই ফ্রি নমুনা পৃষ্ঠা দেখা যাচ্ছে, “ফ্রি নমুনা দেখুন” বোতামে আলাদাভাবেও খোলা যায়।', en: 'Yes — the free sample pages are shown on this page, and the “View free sample” button opens them separately.' },
           },
           {
-            q: { bn: 'প্রশ্নগুলো কি পরীক্ষায় কমন পড়বে?', en: 'Will these questions appear in the test?' },
-            a: { bn: 'কমন পড়ার গ্যারান্টি কেউ দিতে পারে না। নোটের প্রশ্ন বিগত বছরের ধারায় বেশি-আসা অধ্যায় থেকে বাছাই করা, যাতে শেষ মুহূর্তের অনুশীলন সবচেয়ে কাজের জায়গায় হয়।', en: 'Nobody can guarantee that. The questions are selected from the chapters that have appeared most in past years, so last-minute practice goes where it helps most.' },
+            q: { bn: 'প্রশ্নগুলো কি পরীক্ষায় কমন পড়েছিল?', en: 'Did these questions appear in the test?' },
+            a: { bn: 'কমন পড়ার গ্যারান্টি কেউ দিতে পারে না, আমরাও দিইনি। নোটের প্রশ্ন বিগত বছরের ধারায় বেশি-আসা অধ্যায় থেকে বাছাই করা হয়েছিল, যাতে শেষ মুহূর্তের অনুশীলন সবচেয়ে কাজের জায়গায় হয়।', en: 'Nobody can guarantee that, and we never did. The questions were selected from the chapters that had appeared most in past years, so last-minute practice went where it helped most.' },
           },
           {
             q: { bn: 'এটি কার তৈরি?', en: 'Who made this?' },
@@ -345,8 +320,8 @@ export default function MedicalNotePage() {
         </h2>
         <p style={{ lineHeight: 1.8 }}>
           {t({
-            bn: 'মেডিকেল নোটের পাশাপাশি ডিজিটাল স্টোরের বাকি সব PDF ও নোটও এখানে আছে — চাকরি, ভর্তি ও অন্যান্য প্রস্তুতির জন্য। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
-            en: 'Alongside the medical note, every other PDF and note from the Digital Store is listed here — for job, admission and other preparation. Where a free sample exists, view it before buying; each one can be bought with bKash/Nagad and downloaded right away.',
+            bn: 'ডিজিটাল স্টোরের বাকি PDF ও নোট এখানে আছে — চাকরি, ভর্তি ও অন্যান্য প্রস্তুতির জন্য। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; বিক্রি চলমান প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
+            en: 'The other PDFs and notes from the Digital Store are listed here — for job, admission and other preparation. Where a free sample exists, view it before buying; each one still on sale can be bought with bKash/Nagad and downloaded right away.',
           })}
         </p>
         <div

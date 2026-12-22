@@ -67,7 +67,7 @@
 import type { Lang } from '../i18n/strings';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TOOLS_META } from '../lib/toolsMeta';
-import { isRiskyToolSlug } from '../lib/riskyTools';
+import { isHubDelistedToolSlug } from '../lib/riskyTools';
 import { langAwareTo } from './LangLink';
 
 /** Ayat — Arabic ONLY (owner 25 Nov 18:01). Verbatim from the owner
@@ -93,7 +93,7 @@ export type AnnouncementTickerItem =
 export const TICKER_TOOL_ITEMS: Extract<
   AnnouncementTickerItem,
   { kind: 'feature' }
->[] = TOOLS_META.filter((t) => !isRiskyToolSlug(t.slug)).map((t) => ({
+>[] = TOOLS_META.filter((t) => !isHubDelistedToolSlug(t.slug)).map((t) => ({
   id: `tool-${t.slug}`,
   kind: 'feature',
   bn: t.titleBn,

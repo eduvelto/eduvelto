@@ -33,7 +33,7 @@ import { toolDisplayName } from './tools/toolPageShell';
 import { langUrl } from '../lib/langRouting';
 import { readRecentTools } from '../lib/recentTools';
 import { toolCategoryHubPath } from '../lib/toolCategoryHubSlugs';
-import { isRiskyToolSlug } from '../lib/riskyTools';
+import { isHubDelistedToolSlug } from '../lib/riskyTools';
 
 // Category order follows the order in toolsMeta.ts (10 categories
 // x 10 tools + 5 video/music tools).
@@ -123,7 +123,7 @@ export default function ToolsHubPage() {
     .map((slug) => TOOLS_META.find((tool) => tool.slug === slug))
     .filter(
       (tool): tool is (typeof TOOLS_META)[number] =>
-        Boolean(tool) && !isRiskyToolSlug(tool!.slug),
+        Boolean(tool) && !isHubDelistedToolSlug(tool!.slug),
     );
 
   // Client-side filter over the same TOOLS_META list, matching the
@@ -136,7 +136,7 @@ export default function ToolsHubPage() {
         tools: TOOLS_META.filter(
           (tool) =>
             tool.category === category.key &&
-            !isRiskyToolSlug(tool.slug) &&
+            !isHubDelistedToolSlug(tool.slug) &&
             toolMatchesHubQuery(tool, lang, q),
         ),
       })).filter((section) => section.tools.length > 0),

@@ -8,9 +8,9 @@
 // so no user input can become a title.
 //
 // Static data only (src/lib/publicLessons.ts) — zero Firestore reads,
-// no login. Present tense only (28 Nov 2026 AdSense cleanup): no
-// draft label on the page. (The SEO meta descriptions in lib/seo.ts
-// still carry the draft wording — test-guarded honesty policy.)
+// no login. No draft label on the page, and none in the SEO meta
+// either: both lessons were completed 22 Dec 2026 (Present Perfect
+// and by/with/from/of sections added). No verification claim.
 
 import { Link } from '../components/LangLink';
 import { PageShell, EmptyState } from '../components/PageShell';

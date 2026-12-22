@@ -4,11 +4,14 @@
 // Static data ONLY — zero Firestore reads. The prose is ORIGINAL,
 // written in the site's own words for this page. It is NOT copied from
 // any textbook, guide or question bank, and it contains no library
-// book text. Each lesson is labelled on the page as an AI-drafted
-// draft awaiting teacher review — never "verified" or "approved".
+// book text. Completed 22 Dec 2026 (AdSense draft-label cleanup):
+// the tense lesson gained its missing Present Perfect section and
+// the preposition lesson a by/with/from/of section, so neither
+// lesson is labelled a draft any more — and neither claims to be
+// "verified" or "approved" either (owner rule, 16 Dec 2026).
 //
-// Word counts (publicLessonWordCount, all prose fields): tense 537,
-// preposition 475 — inside the required 400–700 range, asserted in
+// Word counts (publicLessonWordCount, all prose fields) stay inside
+// the required 400–700 range, asserted in
 // src/lib/__tests__/publicBcsEnglish.test.ts.
 
 export interface PublicLessonExample {
@@ -69,6 +72,19 @@ export const PUBLIC_LESSONS: PublicLesson[] = [
         ],
       },
       {
+        headingBn: 'Present Perfect — সদ্য শেষ হওয়া কাজ ও অভিজ্ঞতা',
+        headingEn: 'Present Perfect — just finished, and experience',
+        bodyBn: [
+          'কাজটি শেষ হয়েছে কিন্তু ফল এখনো আছে — এমন অর্থে Present Perfect, has/have + past participle। I have just finished my homework — হোমওয়ার্ক শেষ, এখন আমি মুক্ত। অভিজ্ঞতা বোঝাতেও এই tense: I have visited Cox’s Bazar twice। just, already, yet, ever, never দেখলে সাধারণত Present Perfect বসে।',
+          'বড় ফাঁদ: নির্দিষ্ট অতীত সময়ের সঙ্গে Present Perfect বসানো। yesterday, last night, in 2020 থাকলে Past Simple: I saw him yesterday — I have seen him yesterday নয়।',
+        ],
+        examples: [
+          { en: 'I have just finished my homework.', bn: 'আমি এইমাত্র হোমওয়ার্ক শেষ করেছি।' },
+          { en: 'Have you ever visited Cox’s Bazar?', bn: 'তুমি কি কখনো কক্সবাজার গিয়েছ?' },
+          { en: 'I saw him yesterday.', bn: 'আমি গতকাল তাকে দেখেছিলাম।' },
+        ],
+      },
+      {
         headingBn: 'Past Simple ও Past Perfect',
         headingEn: 'Past Simple and Past Perfect',
         bodyBn: [
@@ -97,6 +113,7 @@ export const PUBLIC_LESSONS: PublicLesson[] = [
       'She is living here since 2015 — ভুল। since থাকলে has been living লিখতে হয়।',
       'By the time you arrive, I will finish — ভুল। কাজটি আগেই শেষ হবে, তাই will have finished।',
       'I am knowing the answer — ভুল। know-এর মতো কিছু verb-এর continuous রূপ হয় না; I know the answer লিখুন।',
+      'I have seen him yesterday — ভুল। yesterday-এর মতো নির্দিষ্ট অতীত সময় থাকলে Past Simple: I saw him yesterday।',
     ],
   },
   {
@@ -146,6 +163,18 @@ export const PUBLIC_LESSONS: PublicLesson[] = [
         ],
       },
       {
+        headingBn: 'by, with, from, of — কার দ্বারা, কী দিয়ে, কোথা থেকে',
+        headingEn: 'by, with, from, of — agent, instrument, source',
+        bodyBn: [
+          'কে কাজটি করেছে বোঝাতে by, কী দিয়ে করেছে বোঝাতে with: The letter was written by her; He cut the rope with a knife। উৎস বা শুরু বোঝাতে from: He comes from Chattogram; She is suffering from fever। উপাদান বোঝাতে of — জিনিসটি যে উপাদানে তৈরি, উপাদানটি চোখে দেখা যায়: The table is made of wood। উপাদান বদলে গিয়ে নতুন জিনিস হলে made from: Paper is made from wood। এই made of / made from জোড়াটি পরীক্ষায় ঘুরেফিরে আসে।',
+        ],
+        examples: [
+          { en: 'The letter was written by her.', bn: 'চিঠিটি তার দ্বারা লেখা হয়েছিল।' },
+          { en: 'He cut the rope with a knife.', bn: 'সে ছুরি দিয়ে দড়িটি কেটেছিল।' },
+          { en: 'The table is made of wood, but paper is made from wood.', bn: 'টেবিলটি কাঠের তৈরি, কিন্তু কাগজ কাঠ থেকে তৈরি হয়।' },
+        ],
+      },
+      {
         headingBn: 'on time বনাম in time',
         headingEn: 'on time vs in time',
         bodyBn: [
@@ -162,6 +191,7 @@ export const PUBLIC_LESSONS: PublicLesson[] = [
       'He died from cholera — ভুল। রোগে মারা যাওয়া বোঝাতে died of।',
       'I will meet you in 5 o’clock — ভুল। ঘড়ির সময়ের আগে at বসে।',
       'The book is in the table — ভুল। টেবিলের ওপরে কিছু থাকলে on the table।',
+      'She is married with a doctor — ভুল। married-এর পর to বসে: married to a doctor।',
     ],
   },
 ];

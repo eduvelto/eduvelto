@@ -74,9 +74,9 @@ describe('old Primary landing URL 301s to the p10 landing page', () => {
 });
 
 describe('p10 is untouched: still the 720-MCQ PDF at ৳150', () => {
-  it('price 150, market 500 (70% rule), new non-guessable file', () => {
+  it('price 150, no market price, new non-guessable file', () => {
     expect(STORE_BDT.p10).toBe(150);
-    expect(P10.marketPriceBdt).toBe(500);
+    expect(P10).not.toHaveProperty('marketPriceBdt');
     expect(P10.pdfPath).toBe('/products/p10-660519be89b805556ad9.pdf');
     expect(P10.pdfFilename).toBe('Primary-Teacher-Question-Bank.pdf');
   });

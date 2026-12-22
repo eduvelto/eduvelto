@@ -13,7 +13,7 @@
 // about a product is restated here except its URL and short title.
 // No question counts, no verification labels, no guarantees.
 
-import { STORE_PRODUCTS, type StoreProduct } from './store';
+import { isStoreProductOnSale, STORE_PRODUCTS, type StoreProduct } from './store';
 import { STORE_BDT, type StoreProductId } from './storePrices';
 import {
   STORE_LANDING,
@@ -66,6 +66,10 @@ function truncateAtWord(text: string, max: number): string {
  *  (pinned by test for every product, both languages). */
 export function storeLandingSeoTitle(product: StoreProduct, lang: 'bn' | 'en'): string {
   const meta = STORE_LANDING[product.id];
+  // Withdrawn: no price in the title — it is not for sale.
+  if (!isStoreProductOnSale(product)) {
+    return lang === 'bn' ? `${meta.titleBn} | Eduvelto` : `${meta.titleEn} | Eduvelto`;
+  }
   const price = STORE_BDT[product.id];
   return lang === 'bn'
     ? `${meta.titleBn} ৳${bnDigits(price)} | Eduvelto`
@@ -82,8 +86,12 @@ export function storeLandingSeoDescription(
 ): string {
   const price = STORE_BDT[product.id];
   const kind = product.fileKind === 'zip' ? 'ZIP' : 'PDF';
-  const suffix =
-    lang === 'bn'
+  // Withdrawn: say so plainly — no price, no download offer.
+  const suffix = !isStoreProductOnSale(product)
+    ? lang === 'bn'
+      ? ' এই প্রোডাক্টটি আর বিক্রি হয় না।'
+      : ' This product is no longer sold.'
+    : lang === 'bn'
       ? product.samplePath
         ? ` ফ্রি নমুনা দেখে ৳${bnDigits(price)}-এ ${kind} ডাউনলোড করুন।`
         : ` ৳${bnDigits(price)}-এ বিকাশ/নগদে ${kind} ডাউনলোড করুন।`
@@ -109,17 +117,28 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
   const price = STORE_BDT[product.id];
   const priceBn = `৳${bnDigits(price)}`;
   const kind = product.fileKind === 'zip' ? 'ZIP' : 'PDF';
+  const onSale = isStoreProductOnSale(product);
   const faq: StoreLandingFaq[] = [
-    {
-      q: { bn: 'দাম কত এবং কীভাবে পাবো?', en: 'How much does it cost and how do I get it?' },
-      a: {
-        bn: `দাম ${priceBn}। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে ${kind} ফাইল তৎক্ষণাৎ ডাউনলোড করা যায়।`,
-        en: `It costs ৳${price}. Send the money with bKash/Nagad, enter the TrxID, and the ${kind} file downloads right after the check.`,
-      },
-    },
+    onSale
+      ? {
+          q: { bn: 'দাম কত এবং কীভাবে পাবো?', en: 'How much does it cost and how do I get it?' },
+          a: {
+            bn: `দাম ${priceBn}। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে ${kind} ফাইল তৎক্ষণাৎ ডাউনলোড করা যায়।`,
+            en: `It costs ৳${price}. Send the money with bKash/Nagad, enter the TrxID, and the ${kind} file downloads right after the check.`,
+          },
+        }
+      : {
+          q: { bn: 'এটি কি এখন কেনা যাবে?', en: 'Can I still buy this?' },
+          a: {
+            bn: 'না — এই প্রোডাক্টটি আর বিক্রি হয় না। আগে যাঁরা কিনেছেন, তাঁদের রিসিপ্ট ও ডাউনলোড আগের মতোই থাকবে।',
+            en: 'No — this product is no longer sold. Past buyers keep their receipt and download.',
+          },
+        },
     product.samplePath
       ? {
-          q: { bn: 'কেনার আগে দেখা যাবে?', en: 'Can I see it before buying?' },
+          q: onSale
+            ? { bn: 'কেনার আগে দেখা যাবে?', en: 'Can I see it before buying?' }
+            : { bn: 'নমুনা দেখা যাবে?', en: 'Can I see a sample?' },
           a: {
             bn: 'হ্যাঁ — এই পেজেই ফ্রি নমুনা পৃষ্ঠা দেখা যাচ্ছে, “ফ্রি নমুনা দেখুন” বোতামে আলাদাভাবেও খোলা যায়।',
             en: 'Yes — the free sample pages are shown on this page, and the “View free sample” button opens them separately.',
@@ -128,8 +147,12 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
       : {
           q: { bn: 'কেনার আগে দেখা যাবে?', en: 'Can I see it before buying?' },
           a: {
-            bn: 'এই প্রোডাক্টের ফ্রি নমুনা এখনো নেই। পেজে যা যা আছে তা উপরে লেখা আছে; কোনো প্রশ্ন থাকলে কেনার আগে WhatsApp-এ জিজ্ঞেস করুন।',
-            en: 'There is no free sample for this product yet. What is inside is written above; if you have a question, ask on WhatsApp before buying.',
+            bn: onSale
+              ? 'এই প্রোডাক্টের ফ্রি নমুনা এখনো নেই। পেজে যা যা আছে তা উপরে লেখা আছে; কোনো প্রশ্ন থাকলে কেনার আগে WhatsApp-এ জিজ্ঞেস করুন।'
+              : 'এই প্রোডাক্টের ফ্রি নমুনা নেই। পেজে যা যা ছিল তা উপরে লেখা আছে।',
+            en: onSale
+              ? 'There is no free sample for this product yet. What is inside is written above; if you have a question, ask on WhatsApp before buying.'
+              : 'There is no free sample for this product. What was inside is written above.',
           },
         },
     {
@@ -159,7 +182,7 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
       },
     },
   );
-  if (product.gumroadUrl && product.priceUsd) {
+  if (onSale && product.gumroadUrl && product.priceUsd) {
     faq.push({
       q: { bn: 'বাংলাদেশের বাইরে থেকে কেনা যাবে?', en: 'Can I buy from outside Bangladesh?' },
       a: {

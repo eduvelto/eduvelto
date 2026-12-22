@@ -6,10 +6,10 @@
 //
 // Static data only (src/lib/publicGuides.ts) — zero Firestore reads,
 // no login. Present tense only (28 Nov 2026 AdSense cleanup): no
-// draft label on verified pages. Guides with review-needed passages
-// (needsReview — GST + DU admission) carry the honest under-review
-// badge instead of the verified one (29 Nov 2026 fix), matching
-// their draft-worded SEO meta descriptions.
+// draft label. A guide whose metadata records review-needed
+// passages (needsReview) would carry the honest under-review
+// badge (29 Nov 2026 fix) — since GST + DU admission were
+// completed 22 Dec 2026, no guide currently does.
 // The NU guide additionally carries its prominent warning (the
 // 2026–27 circular is not published yet) in an alert box.
 //
@@ -130,12 +130,10 @@ export default function PublicGuidePage({ guide }: { guide: string }) {
             : 'BCS English practice (login required)'}
         </Link>
       </p>
-      {/* Editorial verification badge (owner order 28 Nov 2026):
-          article pages only — never on question banks, books or
-          exam pages. Guides whose metadata records review-needed
-          passages (needsReview — GST + DU admission, 29 Nov 2026
-          fix) carry the honest under-review badge instead: the
-          page must not claim verification its meta does not. */}
+      {/* Under-review badge (29 Nov 2026 fix): only a guide whose
+          metadata records review-needed passages (needsReview)
+          carries it — none does since 22 Dec 2026. Never a
+          verification claim. */}
       {(data.needsReview?.length ?? 0) > 0 ? <EditorialReviewBadge /> : null}
     </PageShell>
   );

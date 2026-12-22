@@ -22,6 +22,7 @@ import {
   isValidComplaintTrxId,
   isValidStoreMobile,
   isValidStoreTrxId,
+  isStoreProductOnSale,
   loadStoreReceipts,
   normalizeStoreTrxId,
   saveStoreReceipt,
@@ -71,12 +72,58 @@ describe('store prices + products', () => {
       const copy = p.nameEn + p.lineBn + p.lineEn;
       expect(copy).not.toMatch(/[০-৯]+\s*(টি\s*)?(প্রশ্ন|MCQ|ব্যাংক|প্রোডাক্ট)/);
       expect(copy).not.toMatch(/[0-9]+\s*(MCQs?|questions?|banks?|products?|papers?|sets?)/i);
-      // 70% rule: our price is ~30% of the বাজার মূল্য (nearest ৳10).
-      if (p.marketPriceBdt) {
-        expect(p.marketPriceBdt).toBeGreaterThan(STORE_BDT[p.id]);
-        expect(Math.abs(STORE_BDT[p.id] - p.marketPriceBdt * 0.3)).toBeLessThanOrEqual(5);
-      }
+      // No reference/market price anywhere (22 Dec 2026 trust
+      // fix): only the real selling price is ever shown.
+      expect(p).not.toHaveProperty('marketPriceBdt');
     }
+  });
+});
+
+describe('withdrawn medical note (22 Dec 2026 trust fix)', () => {
+  it('p46 is withdrawn, every other product is on sale, URL stays', () => {
+    const p46 = STORE_PRODUCTS.find((p) => p.id === 'p46')!;
+    expect(p46.saleStatus).toBe('withdrawn');
+    expect(isStoreProductOnSale(p46)).toBe(false);
+    for (const p of STORE_PRODUCTS) {
+      if (p.id !== 'p46') expect(isStoreProductOnSale(p), p.id).toBe(true);
+    }
+    // Landing URL + path unchanged (no 404); no price in SEO/FAQ.
+    expect(STORE_LANDING.p46.slug).toBe('medical-last-minute-note');
+    for (const lang of ['bn', 'en'] as const) {
+      expect(storeLandingSeoTitle(p46, lang)).not.toContain('150');
+      expect(storeLandingSeoTitle(p46, lang)).not.toContain('১৫০');
+      expect(storeLandingSeoDescription(p46, lang)).not.toContain('150');
+      expect(storeLandingSeoDescription(p46, lang)).not.toContain('১৫০');
+    }
+    expect(storeLandingSeoDescription(p46, 'bn')).toContain('আর বিক্রি হয় না');
+    expect(storeLandingSeoDescription(p46, 'en')).toContain('no longer sold');
+    const faqText = JSON.stringify(storeLandingFaq(p46));
+    expect(faqText).not.toContain('150');
+    expect(faqText).toContain('no longer sold');
+    // Past-tense product line, exam date passed.
+    expect(p46.lineEn).toContain('no longer sold');
+    expect(p46.lineBn).toContain('আর বিক্রি হয় না');
+  });
+
+  it('no store surface renders a market/reference price', () => {
+    for (const rel of [
+      '../../pages/StorePage.tsx',
+      '../../pages/StoreProductPage.tsx',
+      '../../pages/MedicalNotePage.tsx',
+      '../store.ts',
+      '../storeLanding.ts',
+    ]) {
+      const src = readFileSync(resolve(__dirname, rel), 'utf8');
+      expect(src, rel).not.toContain('marketPriceBdt');
+      expect(src, rel).not.toContain('বাজার মূল্য');
+      expect(src, rel).not.toContain('Market price');
+    }
+    const medical = readFileSync(
+      resolve(__dirname, '../../pages/MedicalNotePage.tsx'),
+      'utf8',
+    );
+    expect(medical).not.toContain('data-buy={PRODUCT.id}');
+    expect(medical).toContain('আর বিক্রি হয় না');
   });
 });
 

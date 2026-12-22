@@ -1,10 +1,11 @@
 // Eduvelto — guide review badge tests (29 Nov 2026, fix batch).
 //
 // Guides whose metadata records review-needed passages
-// (needsReview — GST + DU admission) must NOT carry the
-// unconditional "verified" editorial badge their meta contradicts:
-// they carry the honest under-review badge instead. Verified
-// guides keep the verified badge.
+// (needsReview) carry the honest under-review badge and never a
+// "verified" claim. GST + DU admission were the last two; they
+// were completed 22 Dec 2026 (circular checklist + routine /
+// error-notebook sections, warning box kept), so no guide carries
+// the badge now — and none claims verification either.
 //
 // renderToString in plain node (no jsdom — the repo has none), same
 // pattern as aliasHubEditorialBadge.test.tsx: window/document are
@@ -60,23 +61,26 @@ async function renderGuide(guide: string, lang: 'bn' | 'en'): Promise<string> {
   );
 }
 
-describe('guides with needsReview carry the under-review badge, not the verified one (29 Nov 2026)', () => {
+describe('completed admission guides carry no badge (22 Dec 2026)', () => {
   const reviewGuides = ['gst-admission-preparation', 'du-admission-preparation'];
   for (const guide of reviewGuides) {
-    it(`${guide} shows the review badge in Bangla`, async () => {
+    it(`${guide} shows no badge in Bangla`, async () => {
       const html = await renderGuide(guide, 'bn');
-      expect(html).toContain(EDITORIAL_REVIEW_BADGE_BN);
-      expect(html).toContain('খসড়া পাঠ');
-      expect(html).toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
+      expect(html).not.toContain(EDITORIAL_REVIEW_BADGE_BN);
+      expect(html).not.toContain('খসড়া পাঠ');
+      expect(html).not.toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
       expect(html).not.toContain('যাচাইকৃত: Eduvelto');
       expect(html).not.toContain('যাচাইকৃত');
+      // The honest warning box stays: no dates/fees/marks asserted.
+      expect(html).toContain('কোনো নির্দিষ্ট তারিখ, ফি বা নম্বর-বণ্টন দেওয়া হয়নি');
     });
 
-    it(`${guide} shows the review badge in English`, async () => {
+    it(`${guide} shows no badge in English`, async () => {
       const html = await renderGuide(guide, 'en');
-      expect(html).toContain(EDITORIAL_REVIEW_BADGE_EN.replace('&', '&amp;'));
-      expect(html).toContain('awaiting teacher review');
+      expect(html).not.toContain(EDITORIAL_REVIEW_BADGE_EN.replace('&', '&amp;'));
+      expect(html).not.toContain('awaiting teacher review');
       expect(html).not.toContain('Verified: Eduvelto Education');
+      expect(html).toContain('no specific dates, fees or marks distribution');
     });
   }
 });

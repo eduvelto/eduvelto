@@ -971,10 +971,8 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     descriptionEn:
       'Preparing for admission to GST cluster universities — a guide to textbook study and time planning.',
     readTimeMinutes: 6,
-    updatedAt: '2026-11-25',
-    needsReview: [
-      'গুচ্ছ পদ্ধতির বর্ণনা: এই গাইডে ইউনিট ভাগ, নম্বর-বণ্টন, তারিখ বা ফি সম্পর্কে কোনো নির্দিষ্ট তথ্য দেওয়া হয়নি — কোনো নির্দিষ্ট তথ্য যোগ করার আগে অফিসিয়াল বিজ্ঞপ্তি থেকে যাচাই করে নিতে হবে।',
-    ],
+    updatedAt: '2026-12-22',
+    needsReview: [],
     links: [
       { to: '/learn/nu-admission-guide', bn: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি গাইড', en: 'National University Admission Guide' },
       { to: '/guides/du-admission-preparation', bn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি', en: 'Dhaka University Admission Preparation' },
@@ -998,10 +996,8 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     descriptionEn:
       'Preparing for admission to the University of Dhaka — a guide to textbook study and time planning.',
     readTimeMinutes: 6,
-    updatedAt: '2026-11-25',
-    needsReview: [
-      'ভর্তি পরীক্ষার কাঠামোর বর্ণনা: এই গাইডে ইউনিট ভাগ, নম্বর-বণ্টন, তারিখ বা ফি সম্পর্কে কোনো নির্দিষ্ট তথ্য দেওয়া হয়নি — কোনো নির্দিষ্ট তথ্য যোগ করার আগে অফিসিয়াল বিজ্ঞপ্তি থেকে যাচাই করে নিতে হবে।',
-    ],
+    updatedAt: '2026-12-22',
+    needsReview: [],
     links: [
       { to: '/learn/nu-admission-guide', bn: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি গাইড', en: 'National University Admission Guide' },
       { to: '/guides/gst-admission-preparation', bn: 'GST গুচ্ছ ভর্তি প্রস্তুতি গাইড', en: 'GST Cluster Admission Preparation Guide' },

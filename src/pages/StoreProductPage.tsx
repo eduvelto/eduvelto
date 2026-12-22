@@ -18,6 +18,7 @@ import { Link } from '../components/LangLink';
 import { EmptyState, PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
+  isStoreProductOnSale,
   loadStoreReceipts,
   STORE_BDT,
   type StoreProduct,
@@ -67,11 +68,7 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
   const meta = storeLandingMeta(product);
   const priceBdt = STORE_BDT[product.id];
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
-  const marketShown = product.marketPriceBdt
-    ? lang === 'bn'
-      ? `৳${bnNum(product.marketPriceBdt)}`
-      : `৳${product.marketPriceBdt}`
-    : null;
+  const onSale = isStoreProductOnSale(product);
   const kind = product.fileKind === 'zip' ? 'ZIP' : 'PDF';
   const relatedIds = relatedStoreProductIds(product.id, DISPLAY_PRODUCTS.map((p) => p.id));
   const relatedProducts = relatedIds
@@ -114,7 +111,7 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
       {/* Price + buy + sample — this one product, its price, and the
           buy button, without the rest of the store around it. */}
       <section
-        aria-label={t({ bn: 'দাম ও কেনা', en: 'Price and buying' })}
+        aria-label={onSale ? t({ bn: 'দাম ও কেনা', en: 'Price and buying' }) : t({ bn: 'বিক্রি বন্ধ', en: 'No longer sold' })}
         style={{
           border: '2px solid var(--teal)',
           borderRadius: 14,
@@ -123,29 +120,30 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
           background: 'var(--teal-soft)',
         }}
       >
-        <p style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>
-          {priceShown}
-          {marketShown ? (
+        {onSale ? (
+          <p style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>
+            {priceShown}
             <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
-              {' '}
-              {t({ bn: 'বাজার মূল্য', en: 'Market price' })}{' '}
-              <span style={{ textDecoration: 'line-through' }}>{marketShown}</span>
+              {t({ bn: ` — ${kind} ডাউনলোড`, en: ` — ${kind} download` })}
             </span>
-          ) : null}
-          <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
-            {t({ bn: ` — ${kind} ডাউনলোড`, en: ` — ${kind} download` })}
-          </span>
-        </p>
+          </p>
+        ) : (
+          <p data-withdrawn={product.id} style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>
+            {t({ bn: 'এই প্রোডাক্টটি আর বিক্রি হয় না।', en: 'This product is no longer sold.' })}
+          </p>
+        )}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
-          <button
-            type="button"
-            className="ev-btn"
-            data-buy={product.id}
-            onClick={() => setBuyProduct(product)}
-            style={{ fontWeight: 700 }}
-          >
-            {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
-          </button>
+          {onSale ? (
+            <button
+              type="button"
+              className="ev-btn"
+              data-buy={product.id}
+              onClick={() => setBuyProduct(product)}
+              style={{ fontWeight: 700 }}
+            >
+              {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
+            </button>
+          ) : null}
           {product.samplePath ? (
             <a
               className="ev-btn ev-btn-sm"
@@ -166,6 +164,7 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
             {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
           </button>
         </div>
+        {onSale ? (
         <p style={{ margin: '12px 0 0', lineHeight: 1.8, fontSize: 15 }}>
           {t({
             bn: `কেনার ধাপ: “বিকাশ/নগদে কিনুন” চাপুন — পেমেন্টের নম্বর দেখাবে; Send Money করে TrxID দিন — যাচাই শেষে ${kind} তৎক্ষণাৎ ডাউনলোড করুন। সমস্যা হলে `,
@@ -176,7 +175,8 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
           </Link>
           {t({ bn: '।', en: '.' })}
         </p>
-        {product.gumroadUrl && product.priceUsd ? (
+        ) : null}
+        {onSale && product.gumroadUrl && product.priceUsd ? (
           <p style={{ margin: '8px 0 0', fontSize: 15 }}>
             <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
               {t({
@@ -198,10 +198,15 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
             {t({ bn: 'ফ্রি নমুনা — প্রথম পৃষ্ঠাগুলো', en: 'Free sample — the first pages' })}
           </h2>
           <p style={{ lineHeight: 1.8 }}>
-            {t({
-              bn: 'কেনার আগে নমুনা পৃষ্ঠা এখানেই দেখে নিন। পুরো ফাইলে একইভাবে সাজানো আছে।',
-              en: 'See the sample pages right here before buying. The full file is arranged the same way.',
-            })}
+            {onSale
+              ? t({
+                  bn: 'কেনার আগে নমুনা পৃষ্ঠা এখানেই দেখে নিন। পুরো ফাইলে একইভাবে সাজানো আছে।',
+                  en: 'See the sample pages right here before buying. The full file is arranged the same way.',
+                })
+              : t({
+                  bn: 'নমুনা পৃষ্ঠাগুলো এখানেই দেখা যাচ্ছে। পুরো ফাইলে একইভাবে সাজানো ছিল।',
+                  en: 'The sample pages are shown here. The full file was arranged the same way.',
+                })}
           </p>
           <iframe
             title={t({ bn: `${meta.titleBn} — ফ্রি নমুনা`, en: `${meta.titleEn} — free sample` })}

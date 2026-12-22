@@ -1853,11 +1853,13 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     return list!;
   }
 
-  it('lesson pages say plainly they are drafts awaiting teacher review, and carry Article JSON-LD', () => {
+  it('lesson pages carry no draft wording and no verification claim, and carry Article JSON-LD', () => {
+    // Completed 22 Dec 2026 (Present Perfect + by/with/from/of
+    // sections added): draft meta wording removed, no verified claim.
     for (const path of ['/learn/bcs-english-tense', '/learn/bcs-english-preposition']) {
       const seo = resolveRouteSeo(path)!;
-      expect(seo.description, path).toContain('খসড়া পাঠ');
-      expect(seo.description, path).toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
+      expect(seo.description, path).not.toContain('খসড়া পাঠ');
+      expect(seo.description, path).not.toContain('শিক্ষক যাচাইয়ের অপেক্ষায়');
       expect(seo.description, path).not.toContain('যাচাইকৃত');
       expect(jsonLdTypes(seo)).toContain('Article');
       const article = (seo.jsonLd as Array<Record<string, unknown>>).find(
@@ -2075,11 +2077,11 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
 
   it('all 90 guides resolve with Article JSON-LD and wording matching their review state', () => {
     expect(PUBLIC_GUIDES).toHaveLength(90);
-    // 28 Nov 2026 (SEO/meta batch): published guides carry the
-    // owner-ordered editorial badge, so the meta matches the badge
-    // — except the guides whose metadata records review-needed
-    // passages (needsReview: GST + DU admission), which keep the
-    // honest draft wording and never claim verification.
+    // No guide carries a badge, draft wording or a verification
+    // claim. GST + DU admission (the last needsReview guides) were
+    // completed 22 Dec 2026; the loop below still guards the
+    // needsReview branch so a future draft guide must word its
+    // meta honestly.
     let draftCount = 0;
     for (const guide of PUBLIC_GUIDES) {
       const seo = resolveRouteSeo(guide.path);
@@ -2117,8 +2119,8 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
       const hub = guide.path.startsWith('/guides/') ? 'গাইড' : 'পাঠ';
       expect(breadcrumbNames(seo!)).toEqual(['হোম', hub, guide.crumbBn]);
     }
-    // Only GST + DU admission record review-needed passages.
-    expect(draftCount).toBe(2);
+    // No guide records review-needed passages (22 Dec 2026).
+    expect(draftCount).toBe(0);
   });
 
   it('/guides hub emits an ItemList of its 49 Study Guides', () => {
@@ -2368,8 +2370,13 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
     expect(resolveRouteSeo('/class/class-6-8', 'en')!.description).not.toContain(
       'have not reached the library yet',
     );
-    expect(resolveRouteSeo('/learn/bcs-english-tense', 'en')!.description).toContain(
+    // Tense lesson completed 22 Dec 2026: no draft caveat, and
+    // still no verification claim.
+    expect(resolveRouteSeo('/learn/bcs-english-tense', 'en')!.description).not.toContain(
       'awaiting teacher review',
+    );
+    expect(resolveRouteSeo('/learn/bcs-english-tense', 'en')!.description).not.toContain(
+      'Verified',
     );
     expect(resolveRouteSeo('/ai-teacher', 'en')!.description).toContain('not live AI');
     expect(resolveRouteSeo('/health/doctors', 'en')!.description).toContain('nobody is listed yet');
@@ -2954,12 +2961,17 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         expect(p['image']).toBe(OG_IMAGE_URL);
         expect(p['brand']).toEqual({ '@type': 'Brand', name: 'Eduvelto' });
         expect(p['sku']).toBe(product.id);
-        const offer = p['offers'] as Record<string, unknown>;
-        expect(offer['@type']).toBe('Offer');
-        expect(offer['priceCurrency']).toBe('BDT');
-        expect(offer['price']).toBe(STORE_BDT[product.id]);
-        expect(offer['availability']).toBe('https://schema.org/InStock');
-        expect(offer['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
+        if (product.id === 'p46') {
+          // Withdrawn 22 Dec 2026: no offer, no InStock, no price.
+          expect(p['offers']).toBeUndefined();
+        } else {
+          const offer = p['offers'] as Record<string, unknown>;
+          expect(offer['@type']).toBe('Offer');
+          expect(offer['priceCurrency']).toBe('BDT');
+          expect(offer['price']).toBe(STORE_BDT[product.id]);
+          expect(offer['availability']).toBe('https://schema.org/InStock');
+          expect(offer['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
+        }
       });
       // Spot-check the listed prices: the older products keep
       // their own prices; every bank is ৳150.
@@ -2972,7 +2984,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     }
   });
 
-  it('medical note landing page (14 Dec 2026) resolves bn+en with one Product (p46, ৳150) and FAQ', () => {
+  it('medical note landing page resolves bn+en withdrawn: Product p46, no offer/price, FAQ says no longer sold', () => {
     for (const lang of ['bn', 'en'] as const) {
       const seo = resolveRouteSeo(`/${lang}/store/medical-last-minute-note`, lang)!;
       expect(seo.title.length).toBeLessThanOrEqual(60);
@@ -2985,9 +2997,17 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       expect(products).toHaveLength(1);
       expect(products[0]['sku']).toBe('p46');
       expect(products[0]['url']).toBe(seo.canonical);
-      const offer = products[0]['offers'] as Record<string, unknown>;
-      expect(offer['price']).toBe(150);
-      expect(offer['priceCurrency']).toBe('BDT');
+      // Withdrawn 22 Dec 2026 (18 Dec test held): URL stays live,
+      // but no offer/InStock/price in markup, title or description.
+      expect(products[0]['offers']).toBeUndefined();
+      expect(seo.title).not.toContain('150');
+      expect(seo.title).not.toContain('১৫০');
+      expect(seo.description).not.toContain('150');
+      expect(seo.description).not.toContain('১৫০');
+      expect(JSON.stringify(seo.jsonLd)).not.toContain('InStock');
+      expect(JSON.stringify(seo.jsonLd)).toContain(
+        lang === 'bn' ? 'আর বিক্রি হয় না' : 'no longer sold',
+      );
       expect(jsonLdTypes(seo)).toContain('FAQPage');
     }
     expect(STORE_LANDING.p46.slug).toBe('medical-last-minute-note');
@@ -3009,9 +3029,13 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         expect(products).toHaveLength(1);
         expect(products[0]['sku']).toBe(product.id);
         expect(products[0]['url']).toBe(seo.canonical);
-        const offer = products[0]['offers'] as Record<string, unknown>;
-        expect(offer['price']).toBe(STORE_BDT[product.id]);
-        expect(offer['priceCurrency']).toBe('BDT');
+        if (product.id === 'p46') {
+          expect(products[0]['offers']).toBeUndefined();
+        } else {
+          const offer = products[0]['offers'] as Record<string, unknown>;
+          expect(offer['price']).toBe(STORE_BDT[product.id]);
+          expect(offer['priceCurrency']).toBe('BDT');
+        }
         expect(jsonLdTypes(seo)).toContain('FAQPage');
       }
     }

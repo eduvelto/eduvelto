@@ -639,17 +639,15 @@ describe('Phase 2 Study Guides (25 Nov 2026)', () => {
       expect(g.descriptionEn!.length).toBeGreaterThan(40);
       expect(g.readTimeMinutes).toBe(6);
       // Phase 2 wave (25 Nov 2026) + trust/content batch (28 Nov 2026)
-      // + PDF guides (6 Dec 2026) + VWB application guide (13 Dec 2026).
-      expect(['2026-11-25', '2026-11-28', '2026-12-06', '2026-12-13', '2026-12-15']).toContain(g.updatedAt);
+      // + PDF guides (6 Dec 2026) + VWB application guide (13 Dec 2026)
+      // + GST/DU admission completion (22 Dec 2026).
+      expect(['2026-11-25', '2026-11-28', '2026-12-06', '2026-12-13', '2026-12-15', '2026-12-22']).toContain(g.updatedAt);
       expect(Array.isArray(g.needsReview)).toBe(true);
-      // Only the GST/DU articles rest on a deliberate omission
-      // (no verifiable dates/fees/marks split); the other 13 are
-      // fully verified against the patterns in the Phase 2 brief.
-      if (g.slug === 'gst-admission-preparation' || g.slug === 'du-admission-preparation') {
-        expect(g.needsReview!.length).toBeGreaterThan(0);
-      } else {
-        expect(g.needsReview).toEqual([]);
-      }
+      // No article records review-needed passages any more: GST/DU
+      // rest on a deliberate, warning-boxed omission (no dates/fees/
+      // marks split asserted) and were completed 22 Dec 2026 with a
+      // circular checklist + routine/error-notebook sections.
+      expect(g.needsReview).toEqual([]);
     }
   });
 

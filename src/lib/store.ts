@@ -98,11 +98,13 @@ export interface StoreProduct {
    *  and the buy modal show "PDF ডাউনলোড" or "ZIP ডাউনলোড" from
    *  this. Absent = 'pdf'. */
   fileKind?: 'pdf' | 'zip';
-  /** Reference price, labelled "বাজার মূল্য" on the card (owner's
-   *  70% rule: our price ≈ 30% of this, nearest ৳10). ABSENT for
-   *  the Gumroad products — no market equivalent is known for
-   *  them, and none is invented. */
-  marketPriceBdt?: number;
+  /** Sale status. ABSENT = on sale. 'withdrawn' = no longer sold
+   *  (e.g. p46, made for the 18 Dec 2026 medical test, withdrawn
+   *  22 Dec 2026 after the test): the landing URL stays live and
+   *  honest about it, but no price, buy button, order or InStock
+   *  offer is shown anywhere. No reference/market price is shown
+   *  for any product — only the real selling price (STORE_BDT). */
+  saleStatus?: 'on-sale' | 'withdrawn';
   samplePath?: string;
   lineBn: string;
   lineEn: string;
@@ -117,10 +119,10 @@ export interface StoreProduct {
  *  and the 720-MCQ file (161 pp, md5-verified) is sold at ৳150.
  *  p12–p25 copied 4 Dec 2026 from the Batch 1 dir the same way
  *  (owner order "14 ta store a tule"): all 14 watermarked on every
- *  page, md5-verified, ৳150 each (বাজার মূল্য ৳500).
+ *  page, md5-verified, ৳150 each.
  *  p26–p30 copied 4 Dec 2026 from the Written Banks dir the same
  *  way (owner order, "ok" to the review): all 5 watermarked on
- *  every page, md5-verified, ৳150 each (বাজার মূল্য ৳500). */
+ *  every page, md5-verified, ৳150 each. */
 export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'p3',
@@ -178,7 +180,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p9',
     nameEn: 'Bangla Excel Hisab Template Pack — Family Budget, Shop Khata & Study Cost Planner',
     fileKind: 'zip',
-    marketPriceBdt: 290,
     pdfPath: '/products/p9-9b9bb278af5d6b75cad7.zip',
     pdfFilename: 'Excel-Hisab-Template-Pack.zip',
     lineBn:
@@ -190,7 +191,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p10',
     samplePath: '/samples/p10-sample.pdf',
     nameEn: 'Primary Teacher Recruitment Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p10-660519be89b805556ad9.pdf',
     pdfFilename: 'Primary-Teacher-Question-Bank.pdf',
     lineBn:
@@ -202,7 +202,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p11',
     nameEn: 'CV Template Pack — Fresh Graduate, Experienced Teacher & General Job',
     fileKind: 'zip',
-    marketPriceBdt: 300,
     pdfPath: '/products/p11-296bcacdda2d0de55c09.zip',
     pdfFilename: 'CV-Template-Pack.zip',
     lineBn:
@@ -211,7 +210,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       '3 editable CV templates — fresh graduate, experienced teacher and general job; each with a PDF preview.',
   },
   // The 14 question banks (owner order 4 Dec 2026, "14 ta store a
-  // tule"): every one ৳150 (বাজার মূল্য ৳500, the 70% rule, exact),
+  // tule"): every one ৳150,
   // every question with a 1–2 line simple Bangla explanation, every
   // page watermarked eduvelto.com. lineBn opens with the exact Bangla
   // bank title from the bank's SHOW-DOC.md. Practice questions only —
@@ -221,7 +220,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p12',
     samplePath: '/samples/p12-sample.pdf',
     nameEn: 'Grade 11–20 Recruitment Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p12-841440bec27e90e2a136.pdf',
     pdfFilename: 'Grade-11-20-Question-Bank.pdf',
     lineBn:
@@ -233,7 +231,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p13',
     samplePath: '/samples/p13-sample.pdf',
     nameEn: 'BCS Preliminary Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p13-7f98558130ae7b5153cf.pdf',
     pdfFilename: 'BCS-Preliminary-Question-Bank.pdf',
     lineBn:
@@ -245,7 +242,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p14',
     samplePath: '/samples/p14-sample.pdf',
     nameEn: 'Bank Recruitment Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p14-23bc17f4723948cf2080.pdf',
     pdfFilename: 'Bank-Recruitment-Question-Bank.pdf',
     lineBn:
@@ -257,7 +253,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p15',
     samplePath: '/samples/p15-sample.pdf',
     nameEn: 'NTRCA Teacher Registration Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p15-878c22e49f46ca0101e4.pdf',
     pdfFilename: 'NTRCA-Teacher-Registration-Question-Bank.pdf',
     lineBn:
@@ -269,7 +264,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p16',
     samplePath: '/samples/p16-sample.pdf',
     nameEn: 'Ministries Recruitment Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p16-39beb015a164a85f3751.pdf',
     pdfFilename: 'Ministries-Question-Bank.pdf',
     lineBn:
@@ -281,7 +275,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p17',
     samplePath: '/samples/p17-sample.pdf',
     nameEn: 'Dhaka University Admission Question Bank (Science)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p17-3a31b8fc232fdf965955.pdf',
     pdfFilename: 'DU-Admission-Question-Bank.pdf',
     lineBn:
@@ -293,7 +286,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p18',
     samplePath: '/samples/p18-sample.pdf',
     nameEn: 'Rajshahi University Admission Question Bank (Unit A)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p18-137e1cc9b0a2ca3b25f1.pdf',
     pdfFilename: 'RU-Admission-Question-Bank.pdf',
     lineBn:
@@ -305,7 +297,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p19',
     samplePath: '/samples/p19-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit B)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p19-08c4fe33ae1e29431e71.pdf',
     pdfFilename: 'CU-Admission-Question-Bank.pdf',
     lineBn:
@@ -317,7 +308,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p20',
     samplePath: '/samples/p20-sample.pdf',
     nameEn: 'Jahangirnagar University Admission Question Bank (Unit B)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p20-6636057ce677f7d89eb0.pdf',
     pdfFilename: 'JU-Admission-Question-Bank.pdf',
     lineBn:
@@ -329,7 +319,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p21',
     samplePath: '/samples/p21-sample.pdf',
     nameEn: 'GST Admission Question Bank (Unit B)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p21-6e1ba0af78df465a1407.pdf',
     pdfFilename: 'GST-Admission-Question-Bank.pdf',
     lineBn:
@@ -341,7 +330,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p22',
     samplePath: '/samples/p22-sample.pdf',
     nameEn: 'KUET Admission Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p22-b3d81aa8c640b106e0af.pdf',
     pdfFilename: 'KUET-Admission-Question-Bank.pdf',
     lineBn:
@@ -353,7 +341,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p23',
     samplePath: '/samples/p23-sample.pdf',
     nameEn: 'Medical Admission Question Bank (MBBS/BDS)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p23-c24233cbcd8dc058f203.pdf',
     pdfFilename: 'Medical-Admission-Question-Bank.pdf',
     lineBn:
@@ -365,7 +352,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p24',
     samplePath: '/samples/p24-sample.pdf',
     nameEn: 'Nursing Admission Question Bank (BSc)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p24-e2af94e40e067da54b10.pdf',
     pdfFilename: 'Nursing-Admission-Question-Bank.pdf',
     lineBn:
@@ -377,7 +363,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p25',
     samplePath: '/samples/p25-sample.pdf',
     nameEn: 'National University Admission Question Bank (Honours Science)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p25-e041176e3882748a7759.pdf',
     pdfFilename: 'NU-Admission-Question-Bank.pdf',
     lineBn:
@@ -386,7 +371,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
       'National University admission question bank (Honours Science) — each with a simple Bangla explanation. Bangla, English, General Knowledge and Science; official pattern: 100 marks, 1 hour, no negative marking, pass 35.',
   },
   // The 5 written banks (owner order 4 Dec 2026, "ok" to the review):
-  // every one ৳150 (বাজার মূল্য ৳500, the 70% rule, exact), every
+  // every one ৳150, every
   // question with a model answer, every page watermarked
   // eduvelto.com. lineBn opens with the exact Bangla bank title
   // from the bank's SHOW-DOC.md / PDF cover. Practice questions
@@ -397,7 +382,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p26',
     samplePath: '/samples/p26-sample.pdf',
     nameEn: 'BCS Written Question Bank — 900 Marks + Viva 200',
-    marketPriceBdt: 500,
     pdfPath: '/products/p26-ac944da896e227f595e7.pdf',
     pdfFilename: 'BCS-Written-Question-Bank.pdf',
     lineBn:
@@ -409,7 +393,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p27',
     samplePath: '/samples/p27-sample.pdf',
     nameEn: 'Bank Written Question Bank (Senior Officer)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p27-f8034094c9b9f27a5572.pdf',
     pdfFilename: 'Bank-Written-Question-Bank.pdf',
     lineBn:
@@ -421,7 +404,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p28',
     samplePath: '/samples/p28-sample.pdf',
     nameEn: 'NTRCA Written Question Bank',
-    marketPriceBdt: 500,
     pdfPath: '/products/p28-7817e416b8b7e72d46ac.pdf',
     pdfFilename: 'NTRCA-Written-Question-Bank.pdf',
     lineBn:
@@ -433,7 +415,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p29',
     samplePath: '/samples/p29-sample.pdf',
     nameEn: 'Dhaka University Written Question Bank (Unit Ka)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p29-673caca81e0929e2eb7c.pdf',
     pdfFilename: 'DU-Written-Question-Bank.pdf',
     lineBn:
@@ -445,7 +426,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p30',
     samplePath: '/samples/p30-sample.pdf',
     nameEn: 'Rajshahi University Written Question Bank (Unit A, English)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p30-fc7a3674631173bd841b.pdf',
     pdfFilename: 'RU-Written-Question-Bank.pdf',
     lineBn:
@@ -457,7 +437,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p31',
     samplePath: '/samples/p31-sample.pdf',
     nameEn: 'BIAM Foundation Teacher Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p31-e34c923874915540b68b.pdf',
     pdfFilename: 'BIAM-Teacher-Note.pdf',
     lineBn:
@@ -469,7 +448,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p32',
     samplePath: '/samples/p32-sample.pdf',
     nameEn: 'Bangladesh Police Cadet Sub-Inspector (SI) Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p32-5ac5099a4b16b0953e97.pdf',
     pdfFilename: 'Police-Cadet-SI-Note.pdf',
     lineBn:
@@ -481,7 +459,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p33',
     samplePath: '/samples/p33-sample.pdf',
     nameEn: 'Bangladesh Bank Assistant Director (AD) Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p33-42fedb03d429895d57b6.pdf',
     pdfFilename: 'Bangladesh-Bank-AD-Note.pdf',
     lineBn:
@@ -502,7 +479,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p35',
     samplePath: '/samples/p35-sample.pdf',
     nameEn: 'ACC Constable & Office Support Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p35-da06a6a3243190ae2805.pdf',
     pdfFilename: 'ACC-Constable-Office-Note.pdf',
     lineBn: 'দুর্নীতি দমন কমিশন কনস্টেবল ও অফিস সহায়ক নিয়োগ নোট (৪০টি পদ, আবেদন ২১ ডিসেম্বর ২০২৬ – ১৪ জানুয়ারি ২০২৭) — বাংলা, English, গণিত, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, বিষয়ভিত্তিক দ্রুত নোটসহ।',
@@ -512,7 +488,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p36',
     samplePath: '/samples/p36-sample.pdf',
     nameEn: 'Sadharan Bima Corporation Office Assistant Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p36-18ceeab69ec95a601742.pdf',
     pdfFilename: 'SBC-Office-Assistant-Note.pdf',
     lineBn: 'সাধারণ বীমা কর্পোরেশন অফিস সহকারী কাম-কম্পিউটার মুদ্রাক্ষরিক নিয়োগ নোট (১২২টি পদ, আবেদনের শেষ তারিখ ৫ জানুয়ারি ২০২৭) — বাংলা, English, গণিত, সাধারণ জ্ঞান, ICT ও অফিস টাইপিং — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -522,7 +497,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p37',
     samplePath: '/samples/p37-sample.pdf',
     nameEn: 'BRRI Scientific Officer & Audit Officer Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p37-6571dd178d9361a4040f.pdf',
     pdfFilename: 'BRRI-Scientific-Officer-Note.pdf',
     lineBn: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) সাইন্টিফিক অফিসার ও অডিট অফিসার নিয়োগ নোট (৯টি পদ, আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭) — ধানবিজ্ঞান ও গবেষণা পদ্ধতির মৌলিক নোট, বাংলা, English, গণিত, বিজ্ঞান, সাধারণ জ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ। বিষয়ভিত্তিক গভীর অংশ নিজের বিষয় অনুযায়ী পড়তে হবে।',
@@ -532,7 +506,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p38',
     samplePath: '/samples/p38-sample.pdf',
     nameEn: 'LGED Surveyor, Accountant & Upper Division Assistant Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p38-f5802bb3d0bc3e0c6170.pdf',
     pdfFilename: 'LGED-Surveyor-Accountant-UDA-Note.pdf',
     lineBn: 'LGED সার্ভেয়ার, হিসাবরক্ষক ও উচ্চমান সহকারী নিয়োগ নোট (২৬৩টি পদ, আবেদনের শেষ তারিখ ১৪ জানুয়ারি ২০২৭) — সার্ভে-বিজ্ঞানের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান, ICT ও অফিস-হিসাব — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -542,7 +515,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p39',
     samplePath: '/samples/p39-sample.pdf',
     nameEn: 'Ministry of Land Surveyor Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p39-2f7bf5af61f405f3b0d9.pdf',
     pdfFilename: 'Land-Ministry-Surveyor-Note.pdf',
     lineBn: 'ভূমি মন্ত্রণালয় সার্ভেয়ার নিয়োগ নোট (৩০২টি পদ, আবেদনের শেষ তারিখ ১২ জানুয়ারি ২০২৭) — ভূমি রেকর্ড, খতিয়ান, মৌজা ম্যাপ ও নামজারির মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -552,7 +524,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p40',
     samplePath: '/samples/p40-sample.pdf',
     nameEn: 'BRRI Circular No. 02 Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p40-0d4d91a5ff1b88800319.pdf',
     pdfFilename: 'BRRI-Notice-02-Note.pdf',
     lineBn: 'বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) নিয়োগ বিজ্ঞপ্তি নং-০২-এর প্রস্তুতি নোট (৪৫টি পদ, আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭) — ধান ও কৃষি গবেষণা, অফিস-হিসাব ও কম্পিউটারের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ। পদভেদে বিষয়ভিত্তিক গভীর অংশ নিজের বই অনুযায়ী পড়তে হবে।',
@@ -562,7 +533,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p41',
     samplePath: '/samples/p41-sample.pdf',
     nameEn: "Prime Minister's Office Directorate Recruitment Note — Questions with Answers",
-    marketPriceBdt: 500,
     pdfPath: '/products/p41-4cc4fb3b3c422c62a7aa.pdf',
     pdfFilename: 'PMO-Directorate-746-Note.pdf',
     lineBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তর নিয়োগ প্রস্তুতি নোট (৭৪৬টি পদ, আবেদনের শেষ তারিখ ২৩ ডিসেম্বর ২০২৬ রাত ৮টা) — অফিস ও প্রশাসন, ICT ও কম্পিউটারের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান ও বিজ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -572,7 +542,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p42',
     samplePath: '/samples/p42-sample.pdf',
     nameEn: 'BEPZA Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p42-d53769fe24b188b48417.pdf',
     pdfFilename: 'BEPZA-332-Note.pdf',
     lineBn: 'বেপজা (BEPZA) নিয়োগ প্রস্তুতি নোট (৩৩২টি পদ, আবেদনের শেষ তারিখ ২৪ ডিসেম্বর ২০২৬) — EPZ ও রপ্তানি শিল্প, নিরাপত্তা ও অফিস কাজের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -582,7 +551,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p43',
     samplePath: '/samples/p43-sample.pdf',
     nameEn: 'Postal Department Central Circle Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p43-79921bfb5e91b4316516.pdf',
     pdfFilename: 'Postal-Central-Circle-490-Note.pdf',
     lineBn: 'ডাক বিভাগ কেন্দ্রীয় সার্কেল নিয়োগ প্রস্তুতি নোট (৪৯০টি পদ, আবেদনের শেষ তারিখ ৩০ ডিসেম্বর ২০২৬; জেলা/ইউনিটভিত্তিক) — ডাক সেবা ও অফিস কাজের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -592,7 +560,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p44',
     samplePath: '/samples/p44-sample.pdf',
     nameEn: 'ACC 159-Post Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p44-ac3254c00be5c8ccc8cc.pdf',
     pdfFilename: 'ACC-159-Note.pdf',
     lineBn: 'দুর্নীতি দমন কমিশন (ACC) ১৫৯ পদ নিয়োগ প্রস্তুতি নোট (আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬) — ডাটা এন্ট্রি, টাইপিং, অফিস ও ICT-তে জোর, বাংলা, English, গণিত, সাধারণ জ্ঞান ও বিজ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -602,7 +569,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p45',
     samplePath: '/samples/p45-sample.pdf',
     nameEn: 'Bangladesh Water Development Board (BWDB) Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p45-0062c4f75ee6e6538743.pdf',
     pdfFilename: 'BWDB-879-Note.pdf',
     lineBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ প্রস্তুতি নোট (৮৭৯টি পদ, আবেদনের শেষ তারিখ ৪ জানুয়ারি ২০২৭) — পানি সম্পদ, নদী, বন্যা ও সেচের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -610,19 +576,22 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p46',
+    // Withdrawn 22 Dec 2026: made for the 18 Dec 2026 MBBS/BDS
+    // test, which has already been held — no longer sold. The
+    // landing page stays live (past buyers keep their receipt /
+    // complaint route); price, buy flow and offers are removed.
+    saleStatus: 'withdrawn',
     samplePath: '/samples/p46-sample.pdf',
     nameEn: 'Medical Admission Last-Minute Preparation Note (MBBS & BDS) — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p46-93af32f4ec59863bf7cb.pdf',
     pdfFilename: 'Medical-Last-Minute-Note.pdf',
-    lineBn: 'মেডিকেল ভর্তি (MBBS ও BDS) শেষ মুহূর্তের প্রস্তুতি নোট (পরীক্ষা ১৮ ডিসেম্বর ২০২৬) — বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন অফিসিয়াল মানবণ্টন অনুযায়ী: জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, English ও সাধারণ জ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য।',
-    lineEn: 'Medical admission (MBBS & BDS) last-minute preparation note (exam 18 December 2026) — selected questions from the most-tested chapters in the official marks distribution: Biology, Chemistry, Physics, English and General Knowledge — every question with answer and explanation, plus quick notes and exam information.',
+    lineBn: 'মেডিকেল ভর্তি (MBBS ও BDS) শেষ মুহূর্তের প্রস্তুতি নোট — ১৮ ডিসেম্বর ২০২৬-এর পরীক্ষার জন্য তৈরি হয়েছিল। পরীক্ষা শেষ হয়ে যাওয়ায় নোটটি আর বিক্রি হয় না। এতে ছিল বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন অফিসিয়াল মানবণ্টন অনুযায়ী: জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, English ও সাধারণ জ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য।',
+    lineEn: 'Medical admission (MBBS & BDS) last-minute preparation note — made for the 18 December 2026 test. That test has been held, so this note is no longer sold. It contained selected questions from the most-tested chapters in the official marks distribution: Biology, Chemistry, Physics, English and General Knowledge — every question with answer and explanation, plus quick notes and exam information.',
   },
   {
     id: 'p47',
     samplePath: '/samples/p47-sample.pdf',
     nameEn: 'Bangladesh Bureau of Statistics (BBS) Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p47-c213f49592f7ed2dfda4.pdf',
     pdfFilename: 'BBS-196-Note.pdf',
     lineBn: 'বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) নিয়োগ প্রস্তুতি নোট (১৯৬টি পদ, আবেদনের শেষ তারিখ ৩১ ডিসেম্বর ২০২৬) — পরিসংখ্যান, তথ্য সংগ্রহ ও জরিপ, কম্পিউটার-টাইপিং ও অফিসের মৌলিক নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -632,7 +601,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p48',
     samplePath: '/samples/p48-sample.pdf',
     nameEn: 'Bangladesh Water Development Board (BWDB) Work Assistant Recruitment Note — Questions with Answers',
-    marketPriceBdt: 500,
     pdfPath: '/products/p48-e4f72ef6fba9096cd744.pdf',
     pdfFilename: 'BWDB-Work-Assistant-Note.pdf',
     lineBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) ওয়ার্ক অ্যাসিস্ট্যান্ট (কার্য সহকারী) নিয়োগ প্রস্তুতি নোট (৪৬৮টি পদ, ১৬তম গ্রেড, আবেদনের শেষ তারিখ ৪ জানুয়ারি ২০২৭) — বাঁধ, ব্যারাজ, রেগুলেটর, স্লুইস গেট ও নির্মাণকাজের নোট, বাংলা, English, গণিত, সাধারণ জ্ঞান, বিজ্ঞান ও ICT এবং লিখিত পরীক্ষার মডেল প্রশ্ন — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ।',
@@ -642,7 +610,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p49',
     samplePath: '/samples/p49-sample.pdf',
     nameEn: 'Dhaka University Admission Question Bank (Arts, Law & Social Sciences Unit)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p49-a10aca7cdbf75b61bafa.pdf',
     pdfFilename: 'DU-Arts-Law-Social-Sciences-Question-Bank.pdf',
     lineBn: 'ঢাকা বিশ্ববিদ্যালয় কলা, আইন ও সামাজিক বিজ্ঞান ইউনিট প্রশ্নব্যাংক — বাংলা, English ও সাধারণ জ্ঞান MCQ উত্তর-ব্যাখ্যাসহ এবং লিখিত মডেল উত্তর। MCQ ৬০ + লিখিত ৪০ + GPA ২০ = ১২০।',
@@ -652,7 +619,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p50',
     samplePath: '/samples/p50-sample.pdf',
     nameEn: 'Dhaka University Admission Question Bank (Business Studies Unit)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p50-b9f1a343332663dc8af1.pdf',
     pdfFilename: 'DU-Business-Studies-Question-Bank.pdf',
     lineBn: 'ঢাকা বিশ্ববিদ্যালয় ব্যবসায় শিক্ষা ইউনিট প্রশ্নব্যাংক — বাংলা, English, হিসাববিজ্ঞান, ব্যবসায় সংগঠন ও ব্যবস্থাপনা, মার্কেটিং ও ফিন্যান্স MCQ উত্তর-ব্যাখ্যাসহ এবং লিখিত মডেল উত্তর। MCQ ৬০ + লিখিত ৪০ + GPA ২০ = ১২০।',
@@ -662,7 +628,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p51',
     samplePath: '/samples/p51-sample.pdf',
     nameEn: 'Dhaka University Admission Question Bank (Fine Arts Unit)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p51-a6dd128e6a5ee10c5df8.pdf',
     pdfFilename: 'DU-Fine-Arts-Question-Bank.pdf',
     lineBn: 'ঢাকা বিশ্ববিদ্যালয় চারুকলা ইউনিট প্রশ্নব্যাংক — সাধারণ জ্ঞান ও শিল্পকলা MCQ উত্তর-ব্যাখ্যাসহ এবং অঙ্কন অনুশীলন নির্দেশনাসহ। MCQ ৪০ + অঙ্কন ৬০ + GPA ২০ = ১২০।',
@@ -672,7 +637,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p52',
     samplePath: '/samples/p52-sample.pdf',
     nameEn: 'Dhaka University Admission Question Bank (IBA Unit)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p52-09c1d311da95525c4347.pdf',
     pdfFilename: 'DU-IBA-Question-Bank.pdf',
     lineBn: 'ঢাকা বিশ্ববিদ্যালয় IBA ইউনিট প্রশ্নব্যাংক — English, Mathematics ও Analytical Ability MCQ উত্তর-ব্যাখ্যাসহ এবং লিখিত অনুশীলন।',
@@ -682,7 +646,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p53',
     samplePath: '/samples/p53-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit A)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p53-b306c0b5c618baf2d87e.pdf',
     pdfFilename: 'CU-Unit-A-Question-Bank.pdf',
     lineBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় A ইউনিট (বিজ্ঞান) প্রশ্নব্যাংক — পদার্থবিজ্ঞান, রসায়ন, উচ্চতর গণিত, জীববিজ্ঞান ও English MCQ উত্তর-ব্যাখ্যাসহ। MCQ ১০০ + GPA ২০ = ১২০, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -692,7 +655,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p54',
     samplePath: '/samples/p54-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit B1)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p54-39bb0b4e547a152e2190.pdf',
     pdfFilename: 'CU-Unit-B1-Question-Bank.pdf',
     lineBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় B1 ইউনিট (নাট্যকলা, চারুকলা ও সংগীত) প্রশ্নব্যাংক — বাংলা, English ও সাধারণ জ্ঞান MCQ উত্তর-ব্যাখ্যাসহ। MCQ ১০০ + GPA ২০ = ১২০, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -702,7 +664,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p55',
     samplePath: '/samples/p55-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit B2)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p55-98327f2cc2bd762a4ca2.pdf',
     pdfFilename: 'CU-Unit-B2-Question-Bank.pdf',
     lineBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় B2 ইউনিট (আরবি, ইসলামিক স্টাডিজ ও পালি) প্রশ্নব্যাংক — বাংলা, English, আরবি, ইসলামিক স্টাডিজ, পালি ও সাধারণ জ্ঞান MCQ উত্তর-ব্যাখ্যাসহ। MCQ ১০০ + GPA ২০ = ১২০, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -712,7 +673,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p56',
     samplePath: '/samples/p56-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit C)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p56-6f833a340de9e3b10222.pdf',
     pdfFilename: 'CU-Unit-C-Question-Bank.pdf',
     lineBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় C ইউনিট (ব্যবসায় প্রশাসন) প্রশ্নব্যাংক — English, Analytical Skill ও Problem Solving Skill MCQ উত্তর-ব্যাখ্যাসহ। MCQ ১০০ + GPA ২০ = ১২০, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -722,7 +682,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p57',
     samplePath: '/samples/p57-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit D)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p57-a9f83c94b20ec36a4692.pdf',
     pdfFilename: 'CU-Unit-D-Question-Bank.pdf',
     lineBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় D ইউনিট (সমাজবিজ্ঞান ও আইন) প্রশ্নব্যাংক — বাংলা, English, বিশ্লেষণী দক্ষতা এবং সাধারণ জ্ঞান, গণিত ও অর্থনীতি MCQ উত্তর-ব্যাখ্যাসহ। MCQ ১০০ + GPA ২০ = ১২০, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৪০।',
@@ -732,7 +691,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p58',
     samplePath: '/samples/p58-sample.pdf',
     nameEn: 'Chittagong University Admission Question Bank (Unit D1)',
-    marketPriceBdt: 500,
     pdfPath: '/products/p58-bb9f30ace1d75abe2cbe.pdf',
     pdfFilename: 'CU-Unit-D1-Question-Bank.pdf',
     lineBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় D1 ইউনিট (শারীরিক শিক্ষা) প্রশ্নব্যাংক — বাংলা, English, সাধারণ জ্ঞান এবং খেলাধুলা ও শারীরিক শিক্ষা MCQ উত্তর-ব্যাখ্যাসহ। MCQ ১০০ + GPA ২০ = ১২০, ৬০ মিনিট, নেগেটিভ মার্কিং −০.২৫, পাস ৩৫।',
@@ -742,7 +700,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p59',
     samplePath: '/samples/p59-sample.pdf',
     nameEn: "Jahangirnagar University Admission Question Bank — Unit A",
-    marketPriceBdt: 500,
     pdfPath: '/products/p59-8f8a1e1fc4676557e2b1.pdf',
     pdfFilename: 'jahangirnagar-university-admission-question-bank-unit-a.pdf',
     lineBn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — A ইউনিট (গাণিতিক ও পদার্থবিষয়ক অনুষদ ও IIT) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -752,7 +709,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p60',
     samplePath: '/samples/p60-sample.pdf',
     nameEn: "Jahangirnagar University Admission Question Bank — Unit C",
-    marketPriceBdt: 500,
     pdfPath: '/products/p60-267d3b428a18624b25e7.pdf',
     pdfFilename: 'jahangirnagar-university-admission-question-bank-unit-c.pdf',
     lineBn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — C ইউনিট (কলা ও মানবিকী, আইন) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -762,7 +718,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p61',
     samplePath: '/samples/p61-sample.pdf',
     nameEn: "Jahangirnagar University Admission Question Bank — Unit C1",
-    marketPriceBdt: 500,
     pdfPath: '/products/p61-e6efa435308bc918b1c3.pdf',
     pdfFilename: 'jahangirnagar-university-admission-question-bank-unit-c1.pdf',
     lineBn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — C1 ইউনিট (নাটক ও নাট্যতত্ত্ব, চারুকলা) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -772,7 +727,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p62',
     samplePath: '/samples/p62-sample.pdf',
     nameEn: "Jahangirnagar University Admission Question Bank — Unit D",
-    marketPriceBdt: 500,
     pdfPath: '/products/p62-4d6272eb9042f4905d94.pdf',
     pdfFilename: 'jahangirnagar-university-admission-question-bank-unit-d.pdf',
     lineBn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — D ইউনিট (জীববিজ্ঞান অনুষদ) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -782,7 +736,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p63',
     samplePath: '/samples/p63-sample.pdf',
     nameEn: "Jahangirnagar University Admission Question Bank — Unit E",
-    marketPriceBdt: 500,
     pdfPath: '/products/p63-32d8cc7c3a07162e0c3d.pdf',
     pdfFilename: 'jahangirnagar-university-admission-question-bank-unit-e.pdf',
     lineBn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — E ইউনিট (বিজনেস স্টাডিজ অনুষদ) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -792,7 +745,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p64',
     samplePath: '/samples/p64-sample.pdf',
     nameEn: "Jahangirnagar University Admission Question Bank — IBA-JU",
-    marketPriceBdt: 500,
     pdfPath: '/products/p64-393a12bd269d7b55c28f.pdf',
     pdfFilename: 'jahangirnagar-university-admission-question-bank-iba-ju.pdf',
     lineBn: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় — IBA-JU ইউনিট প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -802,7 +754,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p65',
     samplePath: '/samples/p65-sample.pdf',
     nameEn: "Rajshahi University Admission Question Bank — Unit B",
-    marketPriceBdt: 500,
     pdfPath: '/products/p65-6cebb62eb95e070a0a84.pdf',
     pdfFilename: 'rajshahi-university-admission-question-bank-unit-b.pdf',
     lineBn: "রাজশাহী বিশ্ববিদ্যালয় — B ইউনিট (ব্যবসায় শিক্ষা ও IBA) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -812,7 +763,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p66',
     samplePath: '/samples/p66-sample.pdf',
     nameEn: "Rajshahi University Admission Question Bank — Unit C",
-    marketPriceBdt: 500,
     pdfPath: '/products/p66-d8c2e75002cad475ad9d.pdf',
     pdfFilename: 'rajshahi-university-admission-question-bank-unit-c.pdf',
     lineBn: "রাজশাহী বিশ্ববিদ্যালয় — C ইউনিট (বিজ্ঞান) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -822,7 +772,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p67',
     samplePath: '/samples/p67-sample.pdf',
     nameEn: "Khulna University Admission Question Bank — Unit A",
-    marketPriceBdt: 500,
     pdfPath: '/products/p67-a6df8b7a27dd6d43dde3.pdf',
     pdfFilename: 'khulna-university-admission-question-bank-unit-a.pdf',
     lineBn: "খুলনা বিশ্ববিদ্যালয় — A ইউনিট (বিজ্ঞান, প্রকৌশল ও প্রযুক্তি) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -832,7 +781,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p68',
     samplePath: '/samples/p68-sample.pdf',
     nameEn: "Khulna University Admission Question Bank — Unit B",
-    marketPriceBdt: 500,
     pdfPath: '/products/p68-efd36decca15827e84ed.pdf',
     pdfFilename: 'khulna-university-admission-question-bank-unit-b.pdf',
     lineBn: "খুলনা বিশ্ববিদ্যালয় — B ইউনিট (জীববিজ্ঞান স্কুল) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -842,7 +790,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p69',
     samplePath: '/samples/p69-sample.pdf',
     nameEn: "Khulna University Admission Question Bank — Unit C",
-    marketPriceBdt: 500,
     pdfPath: '/products/p69-4232c78213c690103d8b.pdf',
     pdfFilename: 'khulna-university-admission-question-bank-unit-c.pdf',
     lineBn: "খুলনা বিশ্ববিদ্যালয় — C ইউনিট (কলা, সমাজবিজ্ঞান, আইন, শিক্ষা, চারুকলা) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -852,7 +799,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p70',
     samplePath: '/samples/p70-sample.pdf',
     nameEn: "Khulna University Admission Question Bank — Unit D",
-    marketPriceBdt: 500,
     pdfPath: '/products/p70-5c8e54e1bbcc19797d98.pdf',
     pdfFilename: 'khulna-university-admission-question-bank-unit-d.pdf',
     lineBn: "খুলনা বিশ্ববিদ্যালয় — D ইউনিট (ব্যবস্থাপনা ও ব্যবসায় প্রশাসন) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -862,7 +808,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p71',
     samplePath: '/samples/p71-sample.pdf',
     nameEn: "BUET Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p71-c0f5a275f8fe81957e32.pdf',
     pdfFilename: 'buet-admission-question-bank.pdf',
     lineBn: "BUET ভর্তি প্রশ্নব্যাংক — লিখিত প্রশ্ন, উত্তর-সমাধানসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -872,7 +817,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p72',
     samplePath: '/samples/p72-sample.pdf',
     nameEn: "RUET Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p72-09da5d3c8c14767be725.pdf',
     pdfFilename: 'ruet-admission-question-bank.pdf',
     lineBn: "RUET ভর্তি প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -882,7 +826,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p73',
     samplePath: '/samples/p73-sample.pdf',
     nameEn: "CUET Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p73-cccf0babbfef4cec5a29.pdf',
     pdfFilename: 'cuet-admission-question-bank.pdf',
     lineBn: "CUET ভর্তি প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -892,7 +835,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p74',
     samplePath: '/samples/p74-sample.pdf',
     nameEn: "DUET Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p74-d8d91ac9b4fdd89ae7c9.pdf',
     pdfFilename: 'duet-admission-question-bank.pdf',
     lineBn: "DUET ভর্তি প্রশ্নব্যাংক — লিখিত প্রশ্ন, উত্তর-সমাধানসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -902,7 +844,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p75',
     samplePath: '/samples/p75-sample.pdf',
     nameEn: "BUTEX Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p75-6808949a758c48fc6064.pdf',
     pdfFilename: 'butex-admission-question-bank.pdf',
     lineBn: "BUTEX ভর্তি প্রশ্নব্যাংক — লিখিত প্রশ্ন, উত্তর-সমাধানসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -912,7 +853,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p76',
     samplePath: '/samples/p76-sample.pdf',
     nameEn: "SUST A Unit Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p76-72e894c7db8e4a322f82.pdf',
     pdfFilename: 'sust-a-unit-admission-question-bank.pdf',
     lineBn: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST) A ইউনিট (A1/A2 — বিজ্ঞান) — MCQ ৮০ (৯০ মিনিট): পদার্থবিজ্ঞান ২০ + রসায়ন ২০ + গণিত ২০ + জীববিজ্ঞান অথবা English ২০। মেধা = পরীক্ষা ৮০ + GPA ২০। A2 (স্থাপত্য) প্রার্থীদের অতিরিক্ত অঙ্কন ৩০ (৬০ মিনিট)।",
@@ -922,7 +862,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p77',
     samplePath: '/samples/p77-sample.pdf',
     nameEn: "SUST B Unit Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p77-71d74342a2e5ebb58dc1.pdf',
     pdfFilename: 'sust-b-unit-admission-question-bank.pdf',
     lineBn: "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (SUST) B ইউনিট (বিজ্ঞান/মানবিক/ব্যবসায়) — MCQ ৮০ (৯০ মিনিট)। বিজ্ঞান: English ১৫, বাংলা ১০, পদার্থ ১৫, রসায়ন ১৫, বাংলাদেশ ও আন্তর্জাতিক ১০, গণিত/জীববিজ্ঞান ১৫। মানবিক/ব্যবসায়: English ১৫, বাংলা ১৫, সাধারণ গণিত ১৫, বাংলাদেশ ও আন্তর্জাতিক ১০, ICT ১০, নিজ বিভাগের বিষয় ১৫। মেধা = ৮০ + GPA ২০।",
@@ -932,7 +871,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p78',
     samplePath: '/samples/p78-sample.pdf',
     nameEn: "Agriculture Cluster (ACAS) Admission Question Bank — All Universities",
-    marketPriceBdt: 500,
     pdfPath: '/products/p78-9edfe450780d0a2ff9f6.pdf',
     pdfFilename: 'agriculture-cluster-admission-question-bank.pdf',
     lineBn: "কৃষি গুচ্ছ (ACAS) ভর্তি প্রশ্নব্যাংক — একটিই সম্মিলিত বই, গুচ্ছভুক্ত সব বিশ্ববিদ্যালয়ের জন্য: বাংলাদেশ কৃষি বিশ্ববিদ্যালয়, গাজীপুর কৃষি বিশ্ববিদ্যালয়, শেরেবাংলা কৃষি বিশ্ববিদ্যালয়, পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, চট্টগ্রাম ভেটেরিনারি ও অ্যানিম্যাল সাইন্সেস বিশ্ববিদ্যালয়, সিলেট কৃষি বিশ্ববিদ্যালয়, খুলনা কৃষি বিশ্ববিদ্যালয়, হবিগঞ্জ কৃষি বিশ্ববিদ্যালয় ও কুড়িগ্রাম কৃষি বিশ্ববিদ্যালয়। একক পরীক্ষা: MCQ ১০০ (৬০ মিনিট) — English ১০, প্রাণিবিজ্ঞান ১৫, উদ্ভিদবিজ্ঞান ১৫, পদার্থবিজ্ঞান ২০, রসায়ন ২০, গণিত ২০। ভুল উত্তরে ০.২৫ কাটা। মেধা মোট ১৫০ = পরীক্ষা ১০০ + SSC ২৫ + HSC ২৫।",
@@ -942,7 +880,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p79',
     samplePath: '/samples/p79-sample.pdf',
     nameEn: "HSTU A Unit Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p79-9c5606aa827357c5b267.pdf',
     pdfFilename: 'hstu-a-unit-admission-question-bank.pdf',
     lineBn: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU) A ইউনিট (কৃষি, ফিশারিজ ও ভেটেরিনারি) — MCQ ১০০: পদার্থবিজ্ঞান ২৫ + রসায়ন ২৫ + জীববিজ্ঞান ২৫ + English ২৫। ভুলে ০.২৫ কাটা। মেধা ১২৫ = পরীক্ষা ১০০ + SSC/HSC GPA ২৫।",
@@ -952,7 +889,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p80',
     samplePath: '/samples/p80-sample.pdf',
     nameEn: "HSTU B Unit Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p80-e401822de9182879a257.pdf',
     pdfFilename: 'hstu-b-unit-admission-question-bank.pdf',
     lineBn: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU) B ইউনিট (ইঞ্জিনিয়ারিং ও স্থাপত্য) — MCQ ১০০: পদার্থবিজ্ঞান ২৫ + রসায়ন ২৫ + গণিত ২৫ + English ২৫। ভুলে ০.২৫ কাটা। মেধা ১২৫; স্থাপত্য প্রার্থীদের অতিরিক্ত অঙ্কন ৫০ (মোট ১৭৫)।",
@@ -962,7 +898,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p81',
     samplePath: '/samples/p81-sample.pdf',
     nameEn: "HSTU C Unit Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p81-c708f93fe7f46484c88f.pdf',
     pdfFilename: 'hstu-c-unit-admission-question-bank.pdf',
     lineBn: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU) C ইউনিট (ব্যবসায় শিক্ষা) — MCQ ১০০, ভুলে ০.২৫ কাটা, মেধা ১২৫। ব্যবসায় বিভাগে হিসাববিজ্ঞান ও ব্যবসায় সংগঠন/ব্যবস্থাপনাই মূল অংশ; সঙ্গে English এবং বাংলা/সাধারণ জ্ঞান থাকে — সর্বশেষ বিজ্ঞপ্তিতে বিষয়ভিত্তিক মানবণ্টন মিলিয়ে নিন (সূত্রে ভিন্নতা দেখা গেছে, তাই এই বইয়ে সবকটিই রাখা হয়েছে)। বিজ্ঞান/মানবিক থেকে C ইউনিটে বাংলা-English-সাধারণ জ্ঞান ধারা প্রযোজ্য।",
@@ -972,7 +907,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p82',
     samplePath: '/samples/p82-sample.pdf',
     nameEn: "HSTU D Unit Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p82-033253bd28d0aec8f80e.pdf',
     pdfFilename: 'hstu-d-unit-admission-question-bank.pdf',
     lineBn: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU) D ইউনিট (সামাজিক বিজ্ঞান ও মানবিক) — MCQ ১০০: বাংলা ২৫ + English ৫০ + সাধারণ জ্ঞান ২৫। ভুলে ০.২৫ কাটা। মেধা ১২৫ = পরীক্ষা ১০০ + GPA ২৫।",
@@ -982,7 +916,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p83',
     samplePath: '/samples/p83-sample.pdf',
     nameEn: "HSTU E Unit Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p83-6edcd87754c443a9331f.pdf',
     pdfFilename: 'hstu-e-unit-admission-question-bank.pdf',
     lineBn: "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (HSTU) E ইউনিট (বিজ্ঞান) — ২০২৬-২৭ শিক্ষাবর্ষে নতুন E ইউনিট (রসায়ন, পদার্থবিজ্ঞান, গণিত, পরিসংখ্যান বিভাগ)। MCQ ১০০, ভুলে ০.২৫ কাটা, মেধা ১২৫ ধারা অনুযায়ী পদার্থবিজ্ঞান, রসায়ন, গণিত ও English অনুশীলন রাখা হয়েছে — বিষয়ভিত্তিক মানবণ্টন চূড়ান্ত বিজ্ঞপ্তিতে মিলিয়ে নিন।",
@@ -992,7 +925,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p91',
     samplePath: '/samples/p91-sample.pdf',
     nameEn: "GST Admission Question Bank — Unit A (Science)",
-    marketPriceBdt: 500,
     pdfPath: '/products/p91-b39003af6644fcf1b53c.pdf',
     pdfFilename: 'gst-unit-a-science-admission-question-bank.pdf',
     lineBn: "গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক — A ইউনিট (বিজ্ঞান) — একটিই সম্মিলিত বই, গুচ্ছভুক্ত সব বিশ্ববিদ্যালয়ের জন্য: ইসলামী বিশ্ববিদ্যালয় (কুষ্টিয়া), মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়, যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, পাবনা বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, বেগম রোকেয়া বিশ্ববিদ্যালয়, গোপালগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, বরিশাল বিশ্ববিদ্যালয়, রাঙ্গামাটি বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, রবীন্দ্র বিশ্ববিদ্যালয়, ইউনিভার্সিটি অব ফ্রন্টিয়ার টেকনোলজি, নেত্রকোণা বিশ্ববিদ্যালয়, জামালপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, কিশোরগঞ্জ বিশ্ববিদ্যালয়, সুনামগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ও পিরোজপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়। MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1002,7 +934,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p92',
     samplePath: '/samples/p92-sample.pdf',
     nameEn: "GST Admission Question Bank — Unit C (Business Studies)",
-    marketPriceBdt: 500,
     pdfPath: '/products/p92-d5d111051d956cdc68fb.pdf',
     pdfFilename: 'gst-unit-c-business-admission-question-bank.pdf',
     lineBn: "গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক — C ইউনিট (ব্যবসায় শিক্ষা) — একটিই সম্মিলিত বই, গুচ্ছভুক্ত সব বিশ্ববিদ্যালয়ের জন্য: ইসলামী বিশ্ববিদ্যালয় (কুষ্টিয়া), মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়, যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, পাবনা বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, বেগম রোকেয়া বিশ্ববিদ্যালয়, গোপালগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, বরিশাল বিশ্ববিদ্যালয়, রাঙ্গামাটি বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, রবীন্দ্র বিশ্ববিদ্যালয়, ইউনিভার্সিটি অব ফ্রন্টিয়ার টেকনোলজি, নেত্রকোণা বিশ্ববিদ্যালয়, জামালপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, কিশোরগঞ্জ বিশ্ববিদ্যালয়, সুনামগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ও পিরোজপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়। MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1012,7 +943,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p93',
     samplePath: '/samples/p93-sample.pdf',
     nameEn: "Jagannath University Admission Question Bank — Unit A",
-    marketPriceBdt: 500,
     pdfPath: '/products/p93-8f70177d0143a1192a17.pdf',
     pdfFilename: 'jnu-unit-a-science-admission-question-bank.pdf',
     lineBn: "জগন্নাথ বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — A ইউনিট (বিজ্ঞান ও লাইফ অ্যান্ড আর্থ সায়েন্স) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1022,7 +952,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p94',
     samplePath: '/samples/p94-sample.pdf',
     nameEn: "Jagannath University Admission Question Bank — Unit B",
-    marketPriceBdt: 500,
     pdfPath: '/products/p94-0c74044c905c42cd4af1.pdf',
     pdfFilename: 'jnu-unit-b-arts-law-admission-question-bank.pdf',
     lineBn: "জগন্নাথ বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — B ইউনিট (কলা ও আইন) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1032,7 +961,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p95',
     samplePath: '/samples/p95-sample.pdf',
     nameEn: "Jagannath University Admission Question Bank — Unit C",
-    marketPriceBdt: 500,
     pdfPath: '/products/p95-da6c07b293d2cc314440.pdf',
     pdfFilename: 'jnu-unit-c-business-admission-question-bank.pdf',
     lineBn: "জগন্নাথ বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — C ইউনিট (বিজনেস স্টাডিজ) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1042,7 +970,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p96',
     samplePath: '/samples/p96-sample.pdf',
     nameEn: "Jagannath University Admission Question Bank — Unit D",
-    marketPriceBdt: 500,
     pdfPath: '/products/p96-4772b9a08023e911611e.pdf',
     pdfFilename: 'jnu-unit-d-social-science-admission-question-bank.pdf',
     lineBn: "জগন্নাথ বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — D ইউনিট (সামাজিক বিজ্ঞান) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1052,7 +979,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p97',
     samplePath: '/samples/p97-sample.pdf',
     nameEn: "Jagannath University Admission Question Bank — Unit E (Fine Arts)",
-    marketPriceBdt: 500,
     pdfPath: '/products/p97-34ec36c30c17eb83e239.pdf',
     pdfFilename: 'jnu-unit-e-fine-arts-admission-question-bank.pdf',
     lineBn: "জগন্নাথ বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — E ইউনিট (চারুকলা) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1062,7 +988,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p98',
     samplePath: '/samples/p98-sample.pdf',
     nameEn: "Comilla University Admission Question Bank — Unit A",
-    marketPriceBdt: 500,
     pdfPath: '/products/p98-22deee36f344fc0d6a30.pdf',
     pdfFilename: 'cou-unit-a-science-admission-question-bank.pdf',
     lineBn: "কুমিল্লা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — A ইউনিট (বিজ্ঞান ও প্রকৌশল) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1072,7 +997,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p99',
     samplePath: '/samples/p99-sample.pdf',
     nameEn: "Comilla University Admission Question Bank — Unit B",
-    marketPriceBdt: 500,
     pdfPath: '/products/p99-7f6ffa5bd6ef39819ed9.pdf',
     pdfFilename: 'cou-unit-b-arts-law-admission-question-bank.pdf',
     lineBn: "কুমিল্লা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — B ইউনিট (কলা, সামাজিক বিজ্ঞান ও আইন) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1082,7 +1006,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p100',
     samplePath: '/samples/p100-sample.pdf',
     nameEn: "Comilla University Admission Question Bank — Unit C",
-    marketPriceBdt: 500,
     pdfPath: '/products/p100-8d3ccb29f449b43c2187.pdf',
     pdfFilename: 'cou-unit-c-business-admission-question-bank.pdf',
     lineBn: "কুমিল্লা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — C ইউনিট (বিজনেস স্টাডিজ) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1092,7 +1015,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p101',
     samplePath: '/samples/p101-sample.pdf',
     nameEn: "National University Admission Question Bank — Humanities",
-    marketPriceBdt: 500,
     pdfPath: '/products/p101-b65d1ee15d0e106f8446.pdf',
     pdfFilename: 'nu-humanities-arts-admission-question-bank.pdf',
     lineBn: "জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — মানবিক শাখা (স্নাতক সম্মান) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1102,7 +1024,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p102',
     samplePath: '/samples/p102-sample.pdf',
     nameEn: "National University Admission Question Bank — Business Studies",
-    marketPriceBdt: 500,
     pdfPath: '/products/p102-981ed56d7366d01ba519.pdf',
     pdfFilename: 'nu-business-studies-admission-question-bank.pdf',
     lineBn: "জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক — ব্যবসায় শিক্ষা শাখা (স্নাতক সম্মান) — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1112,7 +1033,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p103',
     samplePath: '/samples/p103-sample.pdf',
     nameEn: "Bangladesh University of Professionals (BUP) FASS — Faculty of Arts and Social Sciences Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p103-c2fcb65d49c9e6bfa593.pdf',
     pdfFilename: 'bup-fass-admission-question-bank.pdf',
     lineBn: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP) FASS — Faculty of Arts and Social Sciences প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1122,7 +1042,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p104',
     samplePath: '/samples/p104-sample.pdf',
     nameEn: "Bangladesh University of Professionals (BUP) FSSS — Faculty of Security and Strategic Studies Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p104-400513cf777e478d82b6.pdf',
     pdfFilename: 'bup-fsss-admission-question-bank.pdf',
     lineBn: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP) FSSS — Faculty of Security and Strategic Studies প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1132,7 +1051,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p105',
     samplePath: '/samples/p105-sample.pdf',
     nameEn: "Bangladesh University of Professionals (BUP) FBS — Faculty of Business Studies (BBA) Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p105-e2de54d1fa22c18fcdb5.pdf',
     pdfFilename: 'bup-fbs-admission-question-bank.pdf',
     lineBn: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP) FBS — Faculty of Business Studies (BBA) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1142,7 +1060,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p106',
     samplePath: '/samples/p106-sample.pdf',
     nameEn: "Bangladesh University of Professionals (BUP) FST / FET / FMS — Science, Engineering & Medical Studies Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p106-64909e4ce5ebbfed2711.pdf',
     pdfFilename: 'bup-fst-fet-fms-admission-question-bank.pdf',
     lineBn: "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস (BUP) FST / FET / FMS — Science, Engineering & Medical Studies প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1152,7 +1069,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p107',
     samplePath: '/samples/p107-sample.pdf',
     nameEn: "Military Institute of Science and Technology (MIST) Unit A — Engineering & URP (Written) Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p107-59d83c33c1db7e0f2805.pdf',
     pdfFilename: 'mist-unit-a-admission-question-bank.pdf',
     lineBn: "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি (MIST) Unit A — Engineering & URP (Written) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1162,7 +1078,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p108',
     samplePath: '/samples/p108-sample.pdf',
     nameEn: "Military Institute of Science and Technology (MIST) Unit B — Architecture (Drawing) Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p108-531326bd5dfceeed4351.pdf',
     pdfFilename: 'mist-unit-b-architecture-admission-question-bank.pdf',
     lineBn: "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি (MIST) Unit B — Architecture (Drawing) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1172,7 +1087,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p109',
     samplePath: '/samples/p109-sample.pdf',
     nameEn: "Military Institute of Science and Technology (MIST) Unit C — Science (MCQ) Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p109-1e71cc3edd142cdf3ef5.pdf',
     pdfFilename: 'mist-unit-c-admission-question-bank.pdf',
     lineBn: "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি (MIST) Unit C — Science (MCQ) প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1182,7 +1096,6 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     id: 'p110',
     samplePath: '/samples/p110-sample.pdf',
     nameEn: "Islamic University of Technology (IUT) B.Sc. Engineering & BBA Admission Test Admission Question Bank",
-    marketPriceBdt: 500,
     pdfPath: '/products/p110-d59373a4422e502cbe02.pdf',
     pdfFilename: 'iut-admission-question-bank.pdf',
     lineBn: "ইসলামিক ইউনিভার্সিটি অব টেকনোলজি (IUT) B.Sc. Engineering & BBA Admission Test প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
@@ -1192,6 +1105,12 @@ export const STORE_PRODUCTS: StoreProduct[] = [
 
 export function storeProductById(id: StoreProductId): StoreProduct {
   return STORE_PRODUCTS.find((p) => p.id === id) ?? STORE_PRODUCTS[0];
+}
+
+/** True unless the product has been withdrawn from sale. Every
+ *  price / buy / offer surface must check this. */
+export function isStoreProductOnSale(product: StoreProduct): boolean {
+  return product.saleStatus !== 'withdrawn';
 }
 
 // ---------------------------------------------------------------------------
@@ -1256,6 +1175,8 @@ export async function submitStoreOrder(
   if (!isValidStoreTrxId(input.trxId, input.method)) return { ok: false, reason: 'invalid' };
   const product = STORE_PRODUCTS.find((p) => p.id === input.productId);
   if (!product) return { ok: false, reason: 'invalid' };
+  // Withdrawn products cannot be ordered, even from a stale page.
+  if (!isStoreProductOnSale(product)) return { ok: false, reason: 'invalid' };
   const trxId = normalizeStoreTrxId(input.trxId);
   const mobile = normalizeBkashNumber(input.mobile);
   try {
@@ -1563,6 +1484,8 @@ export async function submitStoreComplaint(
   }
   const product = STORE_PRODUCTS.find((p) => p.id === input.productId);
   if (!product) return { ok: false, reason: 'invalid' };
+  // Withdrawn products cannot be ordered, even from a stale page.
+  if (!isStoreProductOnSale(product)) return { ok: false, reason: 'invalid' };
   try {
     const refDoc = await addDoc(collection(firestoreDb, STORE_COMPLAINTS_COLLECTION), {
       type: input.type,

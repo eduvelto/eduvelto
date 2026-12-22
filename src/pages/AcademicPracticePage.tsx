@@ -69,6 +69,37 @@ function subjectLabel(classId: string, subjectId: string, lang: Lang): string {
   return subjectId;
 }
 
+const BANGLA_SCRIPT = /[ঀ-৿]/;
+
+/**
+ * Chapter label for the English UI (22 Dec 2026, AdSense lane E):
+ * chapter names exist only in Bangla in the pool (842 of 936; the
+ * rest are English-subject units already in English), exactly as
+ * printed in the NCTB textbooks. Translating 842 textbook chapter
+ * titles would invent names students cannot match to their books,
+ * so the English UI keeps the printed name and adds an English
+ * "Chapter N:" prefix from the unit number instead.
+ */
+function chapterLabel(c: PublicAcademicChapter, lang: Lang): string {
+  if (lang === 'en' && BANGLA_SCRIPT.test(c.name)) {
+    return `Chapter ${c.unitNumber}: ${c.name}`;
+  }
+  return c.name;
+}
+
+/** Honest language note for English visitors (hub + subject pages). */
+function PracticeLanguageNoteEn() {
+  return (
+    <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 16px', color: 'var(--muted)' }}>
+      About the language: class and subject names on this page are in English.
+      Chapter names are shown in Bangla, exactly as printed in the NCTB
+      textbooks, so students can match them with their books. Most practice
+      questions and explanations are written in Bangla, the language of those
+      textbooks; English-subject chapters are in English.
+    </p>
+  );
+}
+
 const PRACTICE_BADGE_BN = 'অনুশীলন প্রশ্ন — NCTB পাঠভিত্তিক (বোর্ড প্রশ্ন নয়)';
 const PRACTICE_BADGE_EN = 'Practice questions — NCTB lesson-based (not board questions)';
 
@@ -127,13 +158,7 @@ function PracticeHub() {
       <p style={{ margin: '0 0 16px' }}>
         <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
       </p>
-      {lang === 'en' ? (
-        <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 16px', color: 'var(--muted)' }}>
-          Class and subject names below are in English. Chapter names are shown in
-          Bangla, exactly as printed in the NCTB textbooks, so students can match
-          them with their books.
-        </p>
-      ) : null}
+      {lang === 'en' ? <PracticeLanguageNoteEn /> : null}
       <h2 style={{ fontSize: 20, margin: '24px 0 12px' }}>
         {lang === 'bn' ? 'যে শ্রেণিতে অনুশীলন আছে' : 'Classes with practice'}
       </h2>
@@ -152,7 +177,7 @@ function PracticeHub() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {publicAcademicChaptersFor(r.classId, r.subjectId).map((c) => (
               <Chip key={c.id} tone="blue">
-                {c.name}
+                {chapterLabel(c, lang)}
               </Chip>
             ))}
           </div>
@@ -215,11 +240,14 @@ function SubjectPage({ classId, subjectId }: { classId: string; subjectId: strin
         <Chip tone="gold">{lang === 'bn' ? PRACTICE_BADGE_BN : PRACTICE_BADGE_EN}</Chip>
       </p>
       <PracticeCaveat classId={classId} lang={lang} />
+      {lang === 'en' ? <PracticeLanguageNoteEn /> : null}
       <div style={{ display: 'grid', gap: 12 }}>
         {chapters.map((c: PublicAcademicChapter) => (
           <Card key={c.id}>
             <h3 style={{ fontSize: 17, margin: '0 0 6px' }}>
-              <Link to={`/learn/practice/${classId}/${subjectId}/${c.id}`}>{c.name}</Link>
+              <Link to={`/learn/practice/${classId}/${subjectId}/${c.id}`}>
+                {chapterLabel(c, lang)}
+              </Link>
             </h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {c.topics.map((t) => (
@@ -412,15 +440,16 @@ function ChapterPractice({
               label: `${classLabel(classId, lang)} — ${subjectLabel(classId, subjectId, lang)}`,
               to: `/learn/practice/${classId}/${subjectId}`,
             },
-            { label: chapter.name },
+            { label: chapterLabel(chapter, lang) },
           ]}
         />
+        {lang === 'en' ? <PracticeLanguageNoteEn /> : null}
         {authLoading ? (
           <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--muted)' }}>
             {lang === 'bn' ? 'লোড হচ্ছে…' : 'Loading…'}
           </p>
         ) : (
-          <LoginWall kind="practice" contextTitle={chapter.name} />
+          <LoginWall kind="practice" contextTitle={chapterLabel(chapter, lang)} />
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24 }}>
           <LinkButton to={`/learn/practice/${classId}/${subjectId}`} variant="outline">
@@ -442,7 +471,7 @@ function ChapterPractice({
             label: `${classLabel(classId, lang)} — ${subjectLabel(classId, subjectId, lang)}`,
             to: `/learn/practice/${classId}/${subjectId}`,
           },
-          { label: chapter.name },
+          { label: chapterLabel(chapter, lang) },
         ]}
       />
       <p style={{ margin: '0 0 16px' }}>
@@ -556,12 +585,12 @@ function ChapterPractice({
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 24 }}>
         {prev ? (
           <LinkButton to={`/learn/practice/${classId}/${subjectId}/${prev.id}`} variant="outline">
-            {lang === 'bn' ? `← আগের অধ্যায়: ${prev.name}` : `← Previous chapter: ${prev.name}`}
+            {lang === 'bn' ? `← আগের অধ্যায়: ${prev.name}` : `← Previous: ${chapterLabel(prev, lang)}`}
           </LinkButton>
         ) : null}
         {next ? (
           <LinkButton to={`/learn/practice/${classId}/${subjectId}/${next.id}`} variant="primary">
-            {lang === 'bn' ? `পরের অধ্যায়: ${next.name} →` : `Next chapter: ${next.name} →`}
+            {lang === 'bn' ? `পরের অধ্যায়: ${next.name} →` : `Next: ${chapterLabel(next, lang)} →`}
           </LinkButton>
         ) : null}
         <LinkButton to={`/learn/practice/${classId}/${subjectId}`} variant="outline">

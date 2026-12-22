@@ -1,6 +1,6 @@
 // Eduvelto — the 5 written question banks on the store (4 Dec 2026,
-// owner order, "ok" to the review): p26–p30 at ৳150 each (বাজার মূল্য
-// ৳500, the 70% rule, exact), in the listing order the owner
+// owner order, "ok" to the review): p26–p30 at ৳150 each (reference
+// price removed 22 Dec 2026), in the listing order the owner
 // approved. Every file is the final watermarked PDF copied from the
 // Written Banks dir (md5-verified); every lineBn opens with the exact
 // Bangla bank title from the bank's SHOW-DOC.md / PDF cover. Practice
@@ -36,13 +36,13 @@ const BANKS: ['p26' | 'p27' | 'p28' | 'p29' | 'p30', string, string, string, str
 ];
 
 describe('the 5 written question banks (p26–p30)', () => {
-  it('are listed in the approved order, ৳150 each, market ৳500', () => {
+  it('are listed in the approved order, ৳150 each, no market price', () => {
     expect(STORE_PRODUCTS).toHaveLength(99); // p31–p40 notes added Dec 2026 (Phase 4 fix)
     const ids = STORE_PRODUCTS.map((p) => p.id);
     expect(ids.slice(21, 26)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
       expect(STORE_BDT[id]).toBe(150);
-      expect(storeProductById(id).marketPriceBdt).toBe(500);
+      expect(storeProductById(id)).not.toHaveProperty('marketPriceBdt');
     }
   });
 

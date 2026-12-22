@@ -23,6 +23,7 @@
 //   same-category.
 import { TOOLS_META, toolBySlug, type ToolCategory, type ToolMeta } from './toolsMeta';
 import { RELATED_DISCOVERY } from './relatedDiscovery';
+import { isHubDelistedToolSlug } from './riskyTools';
 
 /** Schema.org application category per Eduvelto tool category. */
 export function applicationCategoryFor(category: ToolCategory): string {
@@ -163,7 +164,12 @@ function rankedRelated(meta: ToolMeta): ToolMeta[] {
   const picked: ToolMeta[] = [];
   const seen = new Set<string>([meta.slug]);
   const push = (candidate: ToolMeta | undefined): void => {
-    if (candidate && !seen.has(candidate.slug)) {
+    // Delink policy (20 Dec 2026 risky 13 + 22 Dec zodiac delist):
+    // a delisted tool never appears in any related-tools list, even
+    // when a curated relatedSlugs entry points at it (e.g. the
+    // zodiac page curated daily-horoscope). Its own page still
+    // works by direct URL and still lists safe related tools.
+    if (candidate && !seen.has(candidate.slug) && !isHubDelistedToolSlug(candidate.slug)) {
       seen.add(candidate.slug);
       picked.push(candidate);
     }
@@ -218,7 +224,12 @@ export function computeDiscoveryAssignments(): Map<string, ToolMeta> {
   for (const m of TOOLS_META) {
     categorySizes.set(m.category, (categorySizes.get(m.category) ?? 0) + 1);
   }
-  const orphans = TOOLS_META.filter((m) => (inbound.get(m.slug) ?? 0) === 0);
+  // Delisted tools are orphans BY POLICY (delinked everywhere) —
+  // never assign them a discovery slot, or the slot would re-link
+  // exactly what the delink removed.
+  const orphans = TOOLS_META.filter(
+    (m) => (inbound.get(m.slug) ?? 0) === 0 && !isHubDelistedToolSlug(m.slug),
+  );
   for (const orphan of orphans) {
     const orphanTokens = tokenWeights(orphan);
     const eligible = (m: ToolMeta): boolean =>
@@ -253,7 +264,11 @@ export function relatedToolsFor(meta: ToolMeta, count = 5): ToolMeta[] {
   if (count !== 5) return ranked.slice(0, count);
   const discoverySlug = RELATED_DISCOVERY[meta.slug];
   const discovery = discoverySlug ? toolBySlug(discoverySlug) : undefined;
-  if (!discovery || ranked.slice(0, 4).some((m) => m.slug === discovery.slug)) {
+  if (
+    !discovery ||
+    isHubDelistedToolSlug(discovery.slug) ||
+    ranked.slice(0, 4).some((m) => m.slug === discovery.slug)
+  ) {
     return ranked.slice(0, 5);
   }
   return [...ranked.slice(0, 4), discovery];

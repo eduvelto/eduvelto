@@ -61,7 +61,7 @@ import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
 import { newsBySlug } from './news';
 import { serviceBySlug } from './services';
-import { STORE_BDT, STORE_PRODUCTS } from './store';
+import { isStoreProductOnSale, STORE_BDT, STORE_PRODUCTS } from './store';
 import {
   storeLandingFaq,
   storeLandingMeta,
@@ -1054,14 +1054,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // Medical last-minute note landing page (owner 14 Dec 2026): the
   // note's own link shows that note only — sample preview, exam
   // info and the same buy flow, without the whole store grid.
+  // Withdrawn 22 Dec 2026: the 18 Dec 2026 test has been held and
+  // the note is no longer sold — no price anywhere in this meta.
   '/store/medical-last-minute-note': {
-    title: 'মেডিকেল ভর্তি শেষ মুহূর্তের নোট MBBS/BDS ৳১৫০ | Eduvelto',
+    title: 'মেডিকেল ভর্তি শেষ মুহূর্তের নোট MBBS/BDS | Eduvelto',
     description:
-      'MBBS ও BDS ভর্তি পরীক্ষা ১৮ ডিসেম্বর ২০২৬ — বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন উত্তর ও ব্যাখ্যাসহ। ফ্রি নমুনা দেখে ৳১৫০-এ PDF ডাউনলোড করুন।',
+      'MBBS ও BDS ভর্তি পরীক্ষা ১৮ ডিসেম্বর ২০২৬-এ শেষ হয়েছে — এই শেষ মুহূর্তের নোটটি আর বিক্রি হয় না। ফ্রি নমুনা পৃষ্ঠা পেজে দেখা যাচ্ছে।',
     crumb: 'মেডিকেল শেষ মুহূর্তের নোট',
-    titleEn: 'Medical Admission Last-Minute Note MBBS/BDS ৳150 | Eduvelto',
+    titleEn: 'Medical Admission Last-Minute Note MBBS/BDS | Eduvelto',
     descriptionEn:
-      'MBBS & BDS test 18 Dec 2026 — selected questions from the most-tested chapters, with answers and explanations. Free sample, PDF download ৳150.',
+      'The MBBS & BDS test was held on 18 Dec 2026 — this last-minute note is no longer sold. Free sample pages are shown on the page.',
     crumbEn: 'Medical Last-Minute Note',
   },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
@@ -1789,21 +1791,21 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/learn/bcs-english-tense': {
     title: 'বিসিএস ইংরেজি টেন্স — পাঠ | Eduvelto',
     description:
-      'বিসিএস ইংরেজি প্রস্তুতির জন্য টেন্সের খসড়া পাঠ — শিক্ষক যাচাইয়ের অপেক্ষায়। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+      'বিসিএস ইংরেজি প্রস্তুতির জন্য টেন্সের পাঠ — Present, Past, Future ও Present Perfect উদাহরণসহ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
     crumb: 'টেন্স',
     titleEn: 'BCS English Tense — Lesson | Eduvelto',
     descriptionEn:
-      'A draft lesson on tense for BCS English preparation — awaiting teacher review. Completely free. Eduvelto.',
+      'A lesson on tense for BCS English preparation — present, past, future and the present perfect, with examples. Completely free. Eduvelto.',
     crumbEn: 'Tense',
   },
   '/learn/bcs-english-preposition': {
     title: 'বিসিএস ইংরেজি প্রিপোজিশন — পাঠ | Eduvelto',
     description:
-      'বিসিএস ইংরেজি প্রস্তুতির জন্য প্রিপোজিশনের খসড়া পাঠ — শিক্ষক যাচাইয়ের অপেক্ষায়। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
+      'বিসিএস ইংরেজি প্রস্তুতির জন্য প্রিপোজিশনের পাঠ — সময়, স্থান ও মুখস্থ করার মতো জোড়া উদাহরণসহ। সম্পূর্ণ বিনামূল্যে। Eduvelto।',
     crumb: 'প্রিপোজিশন',
     titleEn: 'BCS English Preposition — Lesson | Eduvelto',
     descriptionEn:
-      'A draft lesson on prepositions for BCS English preparation — awaiting teacher review. Completely free. Eduvelto.',
+      'A lesson on prepositions for BCS English preparation — time, place and fixed pairs, with examples. Completely free. Eduvelto.',
     crumbEn: 'Preposition',
   },
   // AdSense Part 1 (integration): /learn hub — the breadcrumb target
@@ -3483,10 +3485,13 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // reads (see src/lib/publicGuides.ts). No guide carries a
   // team/verified badge (removed 16 Dec 2026, owner rule: no
   // verification-status label or author byline anywhere public).
-  // The two guides whose metadata records review-needed passages
-  // (GST + DU admission, needsReview) keep the draft wording.
-  // The two BCS English lessons above are different: no badge,
-  // no teacher review — their draft wording stays.
+  // GST + DU admission were the last guides recording
+  // review-needed passages (needsReview); completed 22 Dec 2026
+  // (circular checklist + routine/error-notebook sections added,
+  // warning box kept — no dates/fees/marks are asserted), so no
+  // guide carries draft wording any more. The two BCS English
+  // lessons were completed the same day and likewise lost their
+  // draft meta wording. Neither claims teacher verification.
   '/learn/bcs-preparation-guide': {
     title: 'বিসিএস প্রিলিমিনারি প্রস্তুতি গাইড | Eduvelto',
     description:
@@ -3910,10 +3915,9 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // bilingual guides in src/lib/publicGuides.ts (path /guides/<slug>).
   // Same data file, same detail page, same Article JSON-LD as the
   // /learn guides — NOT a parallel system. Same review state as
-  // the /learn guides: published articles carrying the
-  // owner-ordered editorial badge, so the description matches the
-  // badge — except GST + DU admission, whose metadata records
-  // review-needed passages (needsReview) and keep draft wording.
+  // the /learn guides: no badge, no draft wording, no verification
+  // claim (GST + DU admission completed 22 Dec 2026, needsReview
+  // now empty like every other guide).
   '/guides': {
     title: 'স্টাডি গাইড | Eduvelto',
     description:
@@ -4037,21 +4041,21 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/guides/gst-admission-preparation': {
     title: 'GST গুচ্ছ ভর্তি প্রস্তুতি গাইড | Eduvelto',
     description:
-      'GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়ে ভর্তির প্রস্তুতি — পাঠ্যবই-ভিত্তিক পড়া ও সময়-পরিকল্পনার গাইড। খসড়া পাঠ, শিক্ষক যাচাইয়ের অপেক্ষায়।',
+      'GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়ে ভর্তির প্রস্তুতি — পাঠ্যবই-ভিত্তিক পড়া, বিজ্ঞপ্তি চেকলিস্ট ও সময়-পরিকল্পনার গাইড।',
     crumb: 'GST ভর্তি',
     titleEn: 'GST Cluster Admission Preparation Guide | Eduvelto',
     descriptionEn:
-      'Preparing for admission to GST cluster universities — a guide to textbook study and time planning. Draft lesson — awaiting teacher review.',
+      'Preparing for admission to GST cluster universities — a guide to textbook study, the circular checklist and time planning.',
     crumbEn: 'GST Admission',
   },
   '/guides/du-admission-preparation': {
     title: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি | Eduvelto',
     description:
-      'ঢাকা বিশ্ববিদ্যালয়ে ভর্তির প্রস্তুতি — পাঠ্যবই-ভিত্তিক পড়া ও সময়-পরিকল্পনার গাইড। খসড়া পাঠ, শিক্ষক যাচাইয়ের অপেক্ষায়।',
+      'ঢাকা বিশ্ববিদ্যালয়ে ভর্তির প্রস্তুতি — পাঠ্যবই-ভিত্তিক পড়া, বিজ্ঞপ্তি চেকলিস্ট ও সময়-পরিকল্পনার গাইড।',
     crumb: 'ঢাবি ভর্তি',
     titleEn: 'Dhaka University Admission Preparation | Eduvelto',
     descriptionEn:
-      'Preparing for admission to the University of Dhaka — a guide to textbook study and time planning. Draft lesson — awaiting teacher review.',
+      'Preparing for admission to the University of Dhaka — a guide to textbook study, the circular checklist and time planning.',
     crumbEn: 'DU Admission',
   },
   '/guides/nctb-books-study-method': {
@@ -4075,9 +4079,8 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'NCTB Revision',
   },
   // Trust/content batch (owner order 28 Nov 2026): 10 new tool-tied
-  // Study Guides — same draft-wording policy as every other guide
-  // in this file (the page itself carries the editorial badge; the
-  // meta description keeps the honest draft wording, test-guarded).
+  // Study Guides — same wording policy as every other guide in
+  // this file (no badge, no draft wording, no verification claim).
   '/guides/ssc-hsc-gpa-calculation-guide': {
     title: 'SSC/HSC GPA হিসাবের নিয়ম — গ্রেড পয়েন্ট ও চতুর্থ বিষয় | Eduvelto',
     description:
@@ -6645,13 +6648,19 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         image: OG_IMAGE_URL,
         brand: { '@type': 'Brand', name: 'Eduvelto' },
         sku: product.id,
-        offers: {
-          '@type': 'Offer',
-          url: landingUrl,
-          priceCurrency: 'BDT',
-          price: STORE_BDT[product.id],
-          availability: 'https://schema.org/InStock',
-        },
+        // Withdrawn products carry no offer at all — no price, no
+        // InStock claim for something that is not sold.
+        ...(isStoreProductOnSale(product)
+          ? {
+              offers: {
+                '@type': 'Offer',
+                url: landingUrl,
+                priceCurrency: 'BDT',
+                price: STORE_BDT[product.id],
+                availability: 'https://schema.org/InStock',
+              },
+            }
+          : {}),
       });
     }
   }
@@ -6675,13 +6684,17 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       image: OG_IMAGE_URL,
       brand: { '@type': 'Brand', name: 'Eduvelto' },
       sku: product.id,
-      offers: {
-        '@type': 'Offer',
-        url: canonical,
-        priceCurrency: 'BDT',
-        price: STORE_BDT[product.id],
-        availability: 'https://schema.org/InStock',
-      },
+      ...(isStoreProductOnSale(product)
+        ? {
+            offers: {
+              '@type': 'Offer',
+              url: canonical,
+              priceCurrency: 'BDT',
+              price: STORE_BDT[product.id],
+              availability: 'https://schema.org/InStock',
+            },
+          }
+        : {}),
     });
     jsonLd.push({
       '@context': 'https://schema.org',
@@ -6700,18 +6713,18 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         : [
         {
           '@type': 'Question',
-          name: lang === 'bn' ? 'নোটটির দাম কত এবং কীভাবে পাবো?' : 'How much does the note cost and how do I get it?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'দাম ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।' : 'It costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+          name: lang === 'bn' ? 'নোটটি কি এখন কেনা যাবে?' : 'Can I still buy this note?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'না। নোটটি ১৮ ডিসেম্বর ২০২৬-এর পরীক্ষার জন্য তৈরি হয়েছিল; পরীক্ষা শেষ হয়ে যাওয়ায় এটি আর বিক্রি হয় না। ফ্রি নমুনা পৃষ্ঠা এই পেজে দেখা যাচ্ছে।' : 'No. The note was made for the 18 December 2026 test; that test has been held, so it is no longer sold. The free sample pages are shown on this page.' },
         },
         {
           '@type': 'Question',
-          name: lang === 'bn' ? 'কেনার আগে নোটটি দেখা যাবে?' : 'Can I see the note before buying?',
+          name: lang === 'bn' ? 'নোটটির নমুনা দেখা যাবে?' : 'Can I see a sample of the note?',
           acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'হ্যাঁ — এই পেজেই ফ্রি নমুনা পৃষ্ঠা দেখা যাচ্ছে, “ফ্রি নমুনা দেখুন” বোতামে আলাদাভাবেও খোলা যায়।' : 'Yes — the free sample pages are shown on this page, and the “View free sample” button opens them separately.' },
         },
         {
           '@type': 'Question',
-          name: lang === 'bn' ? 'প্রশ্নগুলো কি পরীক্ষায় কমন পড়বে?' : 'Will these questions appear in the test?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'কমন পড়ার গ্যারান্টি কেউ দিতে পারে না। নোটের প্রশ্ন বিগত বছরের ধারায় বেশি-আসা অধ্যায় থেকে বাছাই করা, যাতে শেষ মুহূর্তের অনুশীলন সবচেয়ে কাজের জায়গায় হয়।' : 'Nobody can guarantee that. The questions are selected from the chapters that have appeared most in past years, so last-minute practice goes where it helps most.' },
+          name: lang === 'bn' ? 'প্রশ্নগুলো কি পরীক্ষায় কমন পড়েছিল?' : 'Did these questions appear in the test?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'কমন পড়ার গ্যারান্টি কেউ দিতে পারে না, আমরাও দিইনি। নোটের প্রশ্ন বিগত বছরের ধারায় বেশি-আসা অধ্যায় থেকে বাছাই করা হয়েছিল, যাতে শেষ মুহূর্তের অনুশীলন সবচেয়ে কাজের জায়গায় হয়।' : 'Nobody can guarantee that, and we never did. The questions were selected from the chapters that had appeared most in past years, so last-minute practice went where it helped most.' },
         },
         {
           '@type': 'Question',
@@ -6736,8 +6749,8 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // article-length texts. datePublished is the real publish date
     // (AdSense Part 1 merged 23 Nov 2026). The lesson pages carry
     // no review label and no editorial badge — nothing on them
-    // claims review; the meta description states plainly that
-    // they await teacher review, and the markup never claims it.
+    // claims review, and the markup never claims it either
+    // (lessons completed 22 Dec 2026; draft meta wording removed).
     jsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -6753,9 +6766,8 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
   if (PUBLIC_GUIDE_META.some((g) => g.path === path)) {
     // Article (24 Nov 2026, brand-SEO wave 1; waves 2–5 keep the
     // same date — the 41 guides are published articles, 24 Nov
-    // 2026, carrying the owner-ordered editorial badge (28 Nov
-    // 2026); the description matches the badge, except GST + DU
-    // admission, which keep draft wording (needsReview).
+    // 2026); no guide carries a badge or draft wording (GST + DU
+    // admission completed 22 Dec 2026, needsReview empty).
     // Audit m17: lang-aware headline/description/language, like
     // the lessons branch just above — the EN page must not carry
     // Bangla JSON-LD.

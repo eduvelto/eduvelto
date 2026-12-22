@@ -21,7 +21,7 @@ import {
 import { faqPageJsonLd } from '../lib/toolSeo';
 import { SITE_URL, langUrl } from '../lib/langRouting';
 import { toolDisplayName } from './tools/toolPageShell';
-import { isRiskyToolSlug } from '../lib/riskyTools';
+import { isHubDelistedToolSlug } from '../lib/riskyTools';
 
 function matchesQuery(tool: ToolMeta, rawQuery: string): boolean {
   const q = rawQuery.trim().toLowerCase().replace(/-/g, ' ');
@@ -54,7 +54,7 @@ export default function ToolCategoryHubPage({ hubSlug }: { hubSlug: string }) {
         ? TOOLS_META.filter(
             (tool) =>
               hub.categories.includes(tool.category) &&
-              !isRiskyToolSlug(tool.slug) &&
+              !isHubDelistedToolSlug(tool.slug) &&
               matchesQuery(tool, query),
           )
         : [],
@@ -110,7 +110,7 @@ export default function ToolCategoryHubPage({ hubSlug }: { hubSlug: string }) {
           }}
         >
           {hub.tasks.map((task) => {
-            if (isRiskyToolSlug(task.slug)) return null;
+            if (isHubDelistedToolSlug(task.slug)) return null;
             const tool = toolBySlug(task.slug);
             if (!tool) return null;
             return (

@@ -3,7 +3,11 @@
 // Layout (brief §3, §6): hero with the search front and centre, 12-tab
 // bar, then a 3-column grid — categories sidebar (17), centre word
 // card with the mockup's five tabs, right learning rail (6 cards) —
-// then A–Z letter browse (paginated), about, bottom strip. Mobile is
+// then A–Z letter browse (ONE letter at a time, paginated —
+// AdSense fix 22 Dec 2026: rendering 24 chips × every letter put
+// ~585 thin word-page links on the hub; now a letter is chosen
+// first and its list pages in 24 at a time, search stays primary),
+// how-to-use, about, bottom strip. Mobile is
 // one column: hero/search, tabs, categories (horizontal scroll), word
 // card, learning cards, browse.
 //
@@ -118,7 +122,9 @@ export default function DictionaryHubPage() {
   }, [query, setSearchParams]);
   const [cefrFilter, setCefrFilter] = useState<CefrFilter>('all');
   const [defaultWord, setDefaultWord] = useState<WorldDictionaryEntry | null>(null);
-  const [expandedLetters, setExpandedLetters] = useState<ReadonlySet<string>>(new Set());
+  // A–Z browse shows one chosen letter at a time (see header note).
+  const [selectedLetter, setSelectedLetter] = useState<string>('A');
+  const [browseVisible, setBrowseVisible] = useState<number>(LETTER_PAGE_SIZE);
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
   const q = query.trim();
@@ -202,14 +208,30 @@ export default function DictionaryHubPage() {
     resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function toggleLetter(letter: string): void {
-    setExpandedLetters((prev) => {
-      const next = new Set(prev);
-      if (next.has(letter)) next.delete(letter);
-      else next.add(letter);
-      return next;
-    });
+  function selectLetter(letter: string): void {
+    setSelectedLetter(letter);
+    setBrowseVisible(LETTER_PAGE_SIZE);
   }
+
+  function selectCefrFilter(filter: CefrFilter): void {
+    setCefrFilter(filter);
+    setBrowseVisible(LETTER_PAGE_SIZE);
+  }
+
+  // The chosen letter under the current CEFR filter; if the filter
+  // emptied that letter, fall back to the first letter that remains.
+  const activeLetterEntry =
+    filteredGrouped.find(([letter]) => letter === selectedLetter) ?? filteredGrouped[0];
+  const activeLetter = activeLetterEntry?.[0] ?? null;
+  const activeList = activeLetterEntry?.[1] ?? [];
+  const activeLetterIndex = activeLetter
+    ? filteredGrouped.findIndex(([letter]) => letter === activeLetter)
+    : -1;
+  const prevLetter = activeLetterIndex > 0 ? filteredGrouped[activeLetterIndex - 1][0] : null;
+  const nextLetter =
+    activeLetterIndex >= 0 && activeLetterIndex < filteredGrouped.length - 1
+      ? filteredGrouped[activeLetterIndex + 1][0]
+      : null;
 
   return (
     <PageShell
@@ -441,7 +463,7 @@ export default function DictionaryHubPage() {
                   type="button"
                   className="ev-dict-btn"
                   aria-pressed={cefrFilter === 'all'}
-                  onClick={() => setCefrFilter('all')}
+                  onClick={() => selectCefrFilter('all')}
                 >
                   {t({ bn: `সব`, en: `All` })}
                 </button>
@@ -451,7 +473,7 @@ export default function DictionaryHubPage() {
                     type="button"
                     className="ev-dict-btn"
                     aria-pressed={cefrFilter === level}
-                    onClick={() => setCefrFilter(level)}
+                    onClick={() => selectCefrFilter(level)}
                   >
                     {`${level}`}
                   </button>
@@ -460,7 +482,7 @@ export default function DictionaryHubPage() {
                   type="button"
                   className="ev-dict-btn"
                   aria-pressed={cefrFilter === 'none'}
-                  onClick={() => setCefrFilter('none')}
+                  onClick={() => selectCefrFilter('none')}
                 >
                   {t({
                     bn: `স্তর নেই`,
@@ -476,53 +498,103 @@ export default function DictionaryHubPage() {
               </p>
             </div>
           ) : null}
-          <nav className="ev-dict-letters" aria-label={t({ bn: 'অক্ষর অনুযায়ী', en: 'By letter' })}>
+          <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>
+            {t({
+              bn: 'নির্দিষ্ট শব্দ দরকার হলে উপরের খোঁজার বাক্সে শব্দটি লিখুন — সেটাই সবচেয়ে দ্রুত পথ। অক্ষর ধরে ঘুরে দেখতে চাইলে নিচ থেকে একটি অক্ষর বেছে নিন; সেই অক্ষরের শব্দগুলো অল্প অল্প করে দেখানো হবে, আর “আরও দেখুন” চাপলে পরের অংশ আসবে। CEFR ছাঁকনি দিয়ে নিজের স্তরের শব্দ আলাদা করা যায় — যেমন নতুন শিক্ষার্থী A1 বা A2 বেছে সহজ শব্দ থেকে শুরু করতে পারেন, আর পরীক্ষার প্রস্তুতিতে B2 বা C1 স্তরের শব্দ অনুশীলন করা যায়।',
+              en: 'If you need a particular word, type it in the search box at the top — that is the fastest route. To browse by letter instead, choose one letter below; its words are shown a page at a time, and “Show more” brings in the next page. The CEFR filter narrows the list to your level — a beginner can start with A1 or A2 words, while exam preparation can focus on B2 or C1 vocabulary.',
+            })}
+          </p>
+          <div className="ev-dict-letters" role="group" aria-label={t({ bn: 'অক্ষর অনুযায়ী', en: 'By letter' })}>
             {filteredGrouped.map(([letter]) => (
-              <a key={letter} href={`#letter-${letter.toLowerCase()}`}>
+              <button
+                key={letter}
+                type="button"
+                className="ev-dict-btn"
+                style={{ minWidth: 44, padding: '8px 10px' }}
+                aria-pressed={letter === activeLetter}
+                onClick={() => selectLetter(letter)}
+              >
                 {letter}
-              </a>
+              </button>
             ))}
-          </nav>
-          {filteredGrouped.map(([letter, list], li) => {
-            const expanded = expandedLetters.has(letter);
-            const shown = expanded ? list : list.slice(0, LETTER_PAGE_SIZE);
-            const prevLetter = li > 0 ? filteredGrouped[li - 1][0] : null;
-            const nextLetter = li < filteredGrouped.length - 1 ? filteredGrouped[li + 1][0] : null;
-            return (
-              <section key={letter} id={`letter-${letter.toLowerCase()}`} aria-label={`${letter}`}>
-                <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>
-                  {letter}
-                  <span style={{ fontSize: 13, fontWeight: 400, marginLeft: 12 }}>
-                    {prevLetter ? <a href={`#letter-${prevLetter.toLowerCase()}`}>{t({ bn: `← ${prevLetter}`, en: `← ${prevLetter}` })}</a> : null}
-                    {' '}
-                    {nextLetter ? <a href={`#letter-${nextLetter.toLowerCase()}`}>{t({ bn: `${nextLetter} →`, en: `${nextLetter} →` })}</a> : null}
-                  </span>
-                </h3>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {shown.map((entry) => (
-                    <Link
-                      key={entry.w}
-                      to={langUrl(dictionaryWordPath(entry.w), lang)}
-                      onClick={() => recordLookup(entry.w)}
-                      className="ev-dict-result-chip"
-                    >
-                      <strong>{entry.w}</strong>
-                      {` — ${entry.bn}`}
-                    </Link>
-                  ))}
-                </div>
-                {list.length > LETTER_PAGE_SIZE ? (
-                  <p style={{ margin: '10px 0 0' }}>
-                    <button type="button" className="ev-dict-btn" onClick={() => toggleLetter(letter)} aria-expanded={expanded}>
-                      {expanded
-                        ? t({ bn: 'কম দেখান', en: 'Show fewer' })
-                        : t({ bn: `আরও দেখুন`, en: `Show more` })}
+          </div>
+          {activeLetter ? (
+            <section id={`letter-${activeLetter.toLowerCase()}`} aria-label={`${activeLetter}`}>
+              <h3 style={{ fontSize: 18, margin: '20px 0 10px' }}>
+                {activeLetter}
+                <span style={{ fontSize: 13, fontWeight: 400, marginLeft: 12 }}>
+                  {prevLetter ? (
+                    <button type="button" className="ev-dict-btn" style={{ padding: '4px 10px', minHeight: 32 }} onClick={() => selectLetter(prevLetter)}>
+                      {`← ${prevLetter}`}
                     </button>
-                  </p>
-                ) : null}
-              </section>
-            );
-          })}
+                  ) : null}
+                  {' '}
+                  {nextLetter ? (
+                    <button type="button" className="ev-dict-btn" style={{ padding: '4px 10px', minHeight: 32 }} onClick={() => selectLetter(nextLetter)}>
+                      {`${nextLetter} →`}
+                    </button>
+                  ) : null}
+                </span>
+              </h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {activeList.slice(0, browseVisible).map((entry) => (
+                  <Link
+                    key={entry.w}
+                    to={langUrl(dictionaryWordPath(entry.w), lang)}
+                    onClick={() => recordLookup(entry.w)}
+                    className="ev-dict-result-chip"
+                  >
+                    <strong>{entry.w}</strong>
+                    {` — ${entry.bn}`}
+                  </Link>
+                ))}
+              </div>
+              {activeList.length > browseVisible || browseVisible > LETTER_PAGE_SIZE ? (
+                <p style={{ margin: '10px 0 0', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {activeList.length > browseVisible ? (
+                    <button
+                      type="button"
+                      className="ev-dict-btn"
+                      onClick={() => setBrowseVisible((v) => v + LETTER_PAGE_SIZE)}
+                    >
+                      {t({ bn: 'আরও দেখুন', en: 'Show more' })}
+                    </button>
+                  ) : null}
+                  {browseVisible > LETTER_PAGE_SIZE ? (
+                    <button
+                      type="button"
+                      className="ev-dict-btn"
+                      onClick={() => setBrowseVisible(LETTER_PAGE_SIZE)}
+                    >
+                      {t({ bn: 'কম দেখান', en: 'Show fewer' })}
+                    </button>
+                  ) : null}
+                </p>
+              ) : null}
+            </section>
+          ) : null}
+        </section>
+
+        <section className="ev-dict-card">
+          <h2>{t({ bn: 'কীভাবে ব্যবহার করবেন', en: 'How to use this dictionary' })}</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
+            {t({
+              bn: 'প্রথমে উপরের বাক্সে ইংরেজি শব্দটি লিখুন, অথবা বাংলা অর্থ লিখেও খুঁজতে পারেন। লিখতে লিখতেই কাছাকাছি শব্দের তালিকা আসবে — সঠিক মিল সবার আগে, তারপর একই শুরু দিয়ে তৈরি শব্দ, আর বানান একটু ভুল হলেও কাছাকাছি বানানের পরামর্শ দেখানো হবে। উদাহরণ হিসেবে “time” লিখলে শব্দটির বাংলা অর্থ, পদের ধরন, সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ একসঙ্গে পাবেন; “সময়” লিখলেও একই শব্দে পৌঁছানো যায়। ফলাফলের যেকোনো শব্দে চাপ দিলেই তার নিজের পৃষ্ঠা খুলবে, যেখানে অর্থের পাশাপাশি সম্পর্কিত শব্দও থাকে।',
+              en: 'Start by typing an English word in the box at the top, or search by its Bangla meaning instead. Matches appear as you type — the exact word first, then words with the same beginning, and a close-spelling suggestion if your spelling is slightly off. For example, searching “time” brings up its Bangla meaning, part of speech, definition, example sentence and pronunciation together, and searching the Bangla meaning leads to the same word. Tapping any result opens that word’s own page, with related words alongside the meaning.',
+            })}
+          </p>
+          <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 8px' }}>
+            {t({
+              bn: 'শেখার জন্য শুধু অর্থ মুখস্থ না করে উদাহরণ বাক্যটি জোরে পড়ুন, তারপর নিজের জীবনের একটি বাক্যে শব্দটি ব্যবহার করুন — এতে শব্দটি অনেক দিন মনে থাকে। প্রতিদিন “আজকের শব্দ” দেখে একটি করে নতুন শব্দ শেখা যায়, আর যেসব শব্দ খুঁজেছেন সেগুলো শব্দের ইতিহাসে থেকে যায়, যাতে পরে আবার অনুশীলন করা যায়। গুরুত্বপূর্ণ শব্দ “আমার শব্দভাণ্ডার”-এ জমিয়ে রাখলে পরীক্ষার আগে একসঙ্গে ঝালাই করা সহজ হয়। কোনো শব্দ খুঁজে না পেলে সেটি জমা দেওয়ার সুযোগও আছে; পর্যালোচনার পর নতুন শব্দ যোগ করা হয়।',
+              en: 'To learn a word well, do not memorise the meaning alone: read the example sentence aloud, then use the word in a sentence about your own life — it stays in memory far longer that way. The Word of the Day gives you one new word to learn each day, and words you have looked up stay in your word history so you can practise them again later. Saving important words to My Vocabulary makes revision before an exam much easier. If a word is missing, you can submit it; new words are added after review.',
+            })}
+          </p>
+          <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+            {t({
+              bn: 'বাংলা থেকে ইংরেজি দরকার হলে অনুবাদক অংশটি ব্যবহার করুন, আর উচ্চারণ অনুশীলনের জন্য উচ্চারণ পৃষ্ঠা আছে। শব্দের ধরন ও গঠন ধরে ঘুরে দেখতে চাইলে শব্দ এক্সপ্লোরারে বিশেষ্য, ক্রিয়া বা বিশেষণ আলাদা করে দেখা যায়।',
+              en: 'Use the translator section when you need Bangla to English, and the pronunciation page to practise saying words correctly. The Word Explorer lets you browse by type and shape, separating nouns, verbs and adjectives.',
+            })}
+          </p>
         </section>
 
         <section className="ev-dict-card">

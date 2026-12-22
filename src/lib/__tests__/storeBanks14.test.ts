@@ -1,6 +1,6 @@
 // Eduvelto — the 14 question banks on the store (4 Dec 2026, owner
-// order "14 ta store a tule"): p12–p25 at ৳150 each (বাজার মূল্য
-// ৳500, the 70% rule, exact), in the listing order the owner
+// order "14 ta store a tule"): p12–p25 at ৳150 each (reference
+// price removed 22 Dec 2026), in the listing order the owner
 // approved. Every file is the final watermarked PDF copied from the
 // Batch 1 dir (md5-verified); every lineBn opens with the exact
 // Bangla bank title from the bank's SHOW-DOC.md. Practice questions
@@ -40,13 +40,13 @@ const BANKS: [StoreProductId, string, string | null, string | null, string][] = 
 ];
 
 describe('the 14 question banks (p12–p25)', () => {
-  it('are listed in the approved order, ৳150 each, market ৳500', () => {
+  it('are listed in the approved order, ৳150 each, no market price', () => {
     expect(STORE_PRODUCTS).toHaveLength(99);
     const ids = STORE_PRODUCTS.map((p) => p.id);
     expect(ids.slice(7, 21)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
       expect(STORE_BDT[id]).toBe(150);
-      expect(storeProductById(id).marketPriceBdt).toBe(500);
+      expect(storeProductById(id)).not.toHaveProperty('marketPriceBdt');
     }
   });
 

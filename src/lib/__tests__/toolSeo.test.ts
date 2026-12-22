@@ -15,6 +15,7 @@ import {
   toolWebApplicationJsonLd,
 } from '../toolSeo';
 import { RELATED_DISCOVERY } from '../relatedDiscovery';
+import { isHubDelistedToolSlug } from '../riskyTools';
 
 describe('applicationCategoryFor', () => {
   it('maps every tool category to a schema.org application category', () => {
@@ -110,15 +111,33 @@ describe('relatedToolsFor', () => {
     expect(related.slice(0, curatedSame.length).map((m) => m.slug)).toEqual(curatedSame);
   });
 
-  it('gives every tool at least one inbound related link (16 Dec 2026 orphan fix)', () => {
+  it('gives every listed tool at least one inbound related link (16 Dec 2026 orphan fix)', () => {
     const inbound = new Map<string, number>(TOOLS_META.map((m) => [m.slug, 0]));
     for (const meta of TOOLS_META) {
       for (const related of relatedToolsFor(meta, 5)) {
         inbound.set(related.slug, (inbound.get(related.slug) ?? 0) + 1);
       }
     }
-    const orphans = [...inbound].filter(([, n]) => n === 0).map(([slug]) => slug);
+    // Delisted tools (risky 13 + zodiac, 22 Dec 2026 lane E) are
+    // orphans BY POLICY — zero inbound related links is the point.
+    const orphans = [...inbound]
+      .filter(([slug, n]) => n === 0 && !isHubDelistedToolSlug(slug))
+      .map(([slug]) => slug);
     expect(orphans).toEqual([]);
+    for (const [slug, n] of inbound) {
+      if (isHubDelistedToolSlug(slug)) expect(n, slug).toBe(0);
+    }
+  });
+
+  it('never lists a delisted tool as related (delink policy)', () => {
+    for (const meta of TOOLS_META) {
+      for (const related of relatedToolsFor(meta, 5)) {
+        expect(isHubDelistedToolSlug(related.slug), `${meta.slug} -> ${related.slug}`).toBe(false);
+      }
+    }
+    // The audit case: zodiac curated daily-horoscope as related.
+    const zodiac = relatedToolsFor(toolBySlug('zodiac-sign-calculator')!, 5).map((m) => m.slug);
+    expect(zodiac).not.toContain('daily-horoscope');
   });
 
   it('keeps the generated discovery map in sync with the registry', () => {

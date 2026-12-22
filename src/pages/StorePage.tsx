@@ -39,6 +39,7 @@ import {
   buildStoreReceiptWhatsAppUrl,
   COMPLAINT_TYPES,
   COMPLAINT_TYPE_LABELS,
+  isStoreProductOnSale,
   isTrxIdRequiredForComplaint,
   isValidComplaintTrxId,
   isValidStoreMobile,
@@ -208,6 +209,10 @@ export function PaymentModal({
   const [showHelp, setShowHelp] = useState(false);
   const [busy, setBusy] = useState(false);
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
+
+  // Withdrawn products are never sold — no payment form, even if
+  // a stale page still tries to open one.
+  if (!isStoreProductOnSale(product)) return null;
 
   async function handleSubmit() {
     setError('');
@@ -780,6 +785,7 @@ export function ProductCard({
   onComplaint: (product: StoreProduct) => void;
 }) {
   const { t, lang } = useLanguage();
+  const onSale = isStoreProductOnSale(product);
   const priceBdt = STORE_BDT[product.id];
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
   return (
@@ -800,33 +806,32 @@ export function ProductCard({
       <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--muted)' }}>
         {t({ bn: product.lineBn, en: product.lineEn })}
       </p>
-      <p style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800 }}>
-        {priceShown}
-        {product.marketPriceBdt ? (
+      {onSale ? (
+        <p style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800 }}>
+          {priceShown}
           <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--muted)' }}>
-            {' '}
-            {t({ bn: 'বাজার মূল্য', en: 'Market price' })}{' '}
-            <span style={{ textDecoration: 'line-through' }}>
-              {lang === 'bn' ? `৳${bnNum(product.marketPriceBdt)}` : `৳${product.marketPriceBdt}`}
-            </span>
+            {product.fileKind === 'zip'
+              ? t({ bn: ' — ZIP ডাউনলোড', en: ' — ZIP download' })
+              : t({ bn: ' — PDF ডাউনলোড', en: ' — PDF download' })}
           </span>
-        ) : null}
-        <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--muted)' }}>
-          {product.fileKind === 'zip'
-            ? t({ bn: ' — ZIP ডাউনলোড', en: ' — ZIP download' })
-            : t({ bn: ' — PDF ডাউনলোড', en: ' — PDF download' })}
-        </span>
-      </p>
+        </p>
+      ) : (
+        <p data-withdrawn={product.id} style={{ margin: '4px 0 0', fontSize: 16, fontWeight: 800 }}>
+          {t({ bn: 'আর বিক্রি হয় না', en: 'No longer sold' })}
+        </p>
+      )}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 6 }}>
-        <button
-          type="button"
-          className="ev-btn"
-          data-buy={product.id}
-          onClick={() => onBuy(product)}
-          style={{ fontWeight: 700 }}
-        >
-          {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
-        </button>
+        {onSale ? (
+          <button
+            type="button"
+            className="ev-btn"
+            data-buy={product.id}
+            onClick={() => onBuy(product)}
+            style={{ fontWeight: 700 }}
+          >
+            {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
+          </button>
+        ) : null}
         {product.samplePath ? (
           <a className="ev-btn ev-btn-sm" data-sample={product.id} href={product.samplePath} target="_blank" rel="noopener noreferrer">
             {t({ bn: 'ফ্রি স্যাম্পল দেখুন', en: 'View free sample' })}
@@ -844,7 +849,7 @@ export function ProductCard({
           {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
         </button>
       </div>
-      {product.gumroadUrl && product.priceUsd ? (
+      {onSale && product.gumroadUrl && product.priceUsd ? (
         <p style={{ margin: '6px 0 0', fontSize: 14 }}>
           <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
             {t({

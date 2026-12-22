@@ -96,13 +96,16 @@ const sectionTitleStyle: CSSProperties = {
 };
 
 // Loading fallback for lazy tool UIs (6 Dec 2026, code-split): the
-// tool name + "লোড হচ্ছে…" — never a blank/empty div. This is what
+// tool name + loading text — never a blank/empty div. This is what
 // prerendered HTML carries for the tool UI slot (renderToString
 // cannot resolve lazy); the live client swaps in the real UI.
-function ToolLoadingFallback({ name }: { name: string }) {
+// Locale-aware (22 Dec 2026, AdSense lane E): the suffix was
+// hardcoded Bangla, so every /en tool page's prerendered HTML
+// carried "লোড হচ্ছে…" under an English tool name.
+function ToolLoadingFallback({ name, lang }: { name: string; lang: string }) {
   return (
     <p style={{ fontSize: 16, lineHeight: 1.7, margin: '24px 0', textAlign: 'center' }}>
-      {name} লোড হচ্ছে…
+      {lang === 'bn' ? `${name} লোড হচ্ছে…` : `Loading ${name}…`}
     </p>
   );
 }
@@ -232,31 +235,31 @@ export default function ToolsDetailPage() {
   switch (meta.aliasPage) {
     case 'life-pdf-tools':
       return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
+        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
           <LifePdfToolsPage />
         </Suspense>
       );
     case 'life-calculators':
       return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
+        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
           <LifeCalculatorsPage />
         </Suspense>
       );
     case 'life-converters':
       return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
+        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
           <LifeConvertersPage variant="tool" />
         </Suspense>
       );
     case 'job-typing':
       return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
+        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
           <JobTypingPage variant="tool" />
         </Suspense>
       );
     case 'opportunity-cv-builder':
       return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} />}>
+        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
           <OpportunityCvBuilderPage initialTab={meta.slug === 'cover-letter-builder' ? 'letter' : 'cv'} />
         </Suspense>
       );
@@ -355,7 +358,7 @@ export default function ToolsDetailPage() {
           generous first-field area apply to every tool UI inside. */}
       <div className="ev-tool-shell">
         {ToolUI ? (
-          <Suspense fallback={<ToolLoadingFallback name={displayName} />}>
+          <Suspense fallback={<ToolLoadingFallback name={displayName} lang={lang} />}>
             <ToolUI />
           </Suspense>
         ) : (
