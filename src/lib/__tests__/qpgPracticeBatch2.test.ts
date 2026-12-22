@@ -25,13 +25,25 @@ import { qpgSubjectsFor } from '../qpgTaxonomy';
 const PRACTICE_DIR = join(process.cwd(), 'public', 'qpg-practice');
 const LIBRARY_DIR = join(process.cwd(), 'public', 'qpg-library');
 
+// Audit 22 Dec 2026: collapse + trim AFTER punctuation removal and
+// strip blank underscores/subscripts — the old key let punctuation
+// variants of one question survive as duplicates (156 copies, 5 with
+// a wrong answer key). Dedupe identity is stem + option set: a
+// generic stem ('Choose the correct spelling') with different
+// options is a different question, not a duplicate.
 const normText = (s: string) =>
   s
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase()
-    .replace(/[।.,;:!?'\"‘’“”()\-–—]/g, '')
-    .replace(/\s+/g, ' ');
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)])
+    .replace(/[।.,;:!?'\"‘’“”()\-–—_]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const dedupeKey = (q: QpgQuestion) =>
+  normText(q.questionText) +
+  '|' +
+  (q.options ?? []).map((o) => normText(o.text)).sort().join('|');
 
 function loadPoolQuestions(chunks: string[]): QpgQuestion[] {
   return chunks.flatMap((chunk) => {
@@ -56,7 +68,8 @@ describe('qpg practice manifest', () => {
       'medical-admission', 'nursing-admission', 'engineering-admission',
     ]);
     const total = QPG_PRACTICE_MANIFEST.reduce((a, p) => a + p.count, 0);
-    expect(total).toBeGreaterThan(23000);
+    // 22,903 after the 22 Dec 2026 dedupe audit removed 156 copies.
+    expect(total).toBeGreaterThan(22800);
     expect(QPG_PRACTICE_MANIFEST.length).toBeGreaterThan(110);
     const job = QPG_PRACTICE_MANIFEST.filter((p) => p.bank === 'job')
       .reduce((a, p) => a + p.count, 0);
@@ -99,19 +112,19 @@ describe('qpg practice manifest', () => {
   it('no duplicate texts within the export, vs the picker pool, or vs library chunks', () => {
     const practiceTexts = new Set<string>();
     for (const { q } of allPractice) {
-      const key = normText(q.questionText);
+      const key = dedupeKey(q);
       expect(practiceTexts.has(key), q.questionText.slice(0, 60)).toBe(false);
       practiceTexts.add(key);
     }
     for (const q of QPG_VERIFIED_POOL) {
-      expect(practiceTexts.has(normText(q.questionText))).toBe(false);
+      expect(practiceTexts.has(dedupeKey(q))).toBe(false);
     }
     for (const c of QPG_LIBRARY_MANIFEST) {
       const data = JSON.parse(
         readFileSync(join(LIBRARY_DIR, `${c.chunk}.json`), 'utf8'),
       ) as { questions: QpgQuestion[] };
       for (const q of data.questions) {
-        expect(practiceTexts.has(normText(q.questionText))).toBe(false);
+        expect(practiceTexts.has(dedupeKey(q))).toBe(false);
       }
     }
   });

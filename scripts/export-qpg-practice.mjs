@@ -37,8 +37,19 @@ const STATS_ONLY = process.argv.includes('--stats');
 const CHUNK_MAX_QUESTIONS = 180;
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+// Dedupe key: punctuation/blank-length/subscript variants of the same
+// stem must collide ('RTGS is a-?' vs 'RTGS is a –', 'আঁক !' vs
+// 'আঁক!', '__' vs '____', 'NaNH₂' vs 'NaNH 2' spacing aside).
+// Collapse + trim AFTER punctuation removal — without it a trailing
+// space survived and 156 duplicate copies reached the QM pools
+// (audit 22 Dec 2026, incl. 5 copies with a wrong answer key).
 const normText = (s) =>
-  clean(s).toLowerCase().replace(/[।.,;:!?'\"‘’“”()\-–—]/g, '').replace(/\s+/g, ' ');
+  clean(s)
+    .toLowerCase()
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)])
+    .replace(/[।.,;:!?'\"‘’“”()\-–—_]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 // Track (exam) metadata. Order = dedupe priority + UI order.
 const TRACKS = [
