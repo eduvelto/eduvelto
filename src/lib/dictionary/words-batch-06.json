@@ -36,7 +36,8 @@
 "pos": "n",
 "def": "An electric current in which the direction of flow of the electrons reverses periodically, such as sawtooth, sinusoidal or square wave current.",
 "bn": "এসি",
-"ex": "In the US most household current is AC at 60 cycles per second"
+"ex": "In the US most household current is AC at 60 cycles per second",
+"ipa": "/ˌeɪ ˈsiː/"
 },
 {
 "w": "accepted",
@@ -187,7 +188,8 @@
 "pos": "n",
 "def": "A male given name, a less common spelling of Alan.",
 "bn": "অ্যালান",
-"ex": "Allan is a less common spelling of Alan."
+"ex": "Allan is a less common spelling of Alan.",
+"ipa": "/ˈælən/"
 },
 {
 "w": "Allen",
@@ -266,7 +268,8 @@
 "pos": "n",
 "def": "Initialism of African National Congress.",
 "bn": "এএনসি",
-"ex": "The ANC is a political party in South Africa."
+"ex": "The ANC is a political party in South Africa.",
+"ipa": "/ˌeɪ en ˈsiː/"
 },
 {
 "w": "Anderson",
@@ -465,7 +468,8 @@
 "pos": "n",
 "def": "the month following July and preceding September",
 "bn": "আগস্ট (সংক্ষেপ)",
-"ex": "Aug is short for August."
+"ex": "Aug is short for August.",
+"ipa": "/ˈɔːɡəst/"
 },
 {
 "w": "Australia",
@@ -576,7 +580,8 @@
 "pos": "n",
 "def": "Initialism of British Broadcasting Corporation",
 "bn": "বিবিসি",
-"ex": "This programme was made by the BBC"
+"ex": "This programme was made by the BBC",
+"ipa": "/ˌbiː biː ˈsiː/"
 },
 {
 "w": "bc",
@@ -719,7 +724,8 @@
 "pos": "n",
 "def": "A given name",
 "bn": "ব্ল্যাঞ্চ",
-"ex": "Blanche is a female given name."
+"ex": "Blanche is a female given name.",
+"ipa": "/blɑːnʃ/"
 },
 {
 "w": "bloke",
@@ -814,7 +820,8 @@
 "pos": "n",
 "def": "a nonmetallic heavy volatile corrosive dark brown liquid element belonging to the halogens; found in sea water",
 "bn": "ব্রোমিন",
-"ex": "Br is the symbol for bromine."
+"ex": "Br is the symbol for bromine.",
+"ipa": "/ˈbrəʊmiːn/"
 },
 {
 "w": "Bradford",
@@ -989,7 +996,8 @@
 "pos": "n",
 "def": "a white metallic element that burns with a brilliant light; the fifth most abundant element in the earth's crust; an important component of most plants and animals",
 "bn": "ক্যালসিয়াম",
-"ex": "Ca is the symbol for calcium."
+"ex": "Ca is the symbol for calcium.",
+"ipa": "/ˈkælsiəm/"
 },
 {
 "w": "calf",
@@ -1372,7 +1380,8 @@
 "pos": "n",
 "def": "A surname, a variant of Clark.",
 "bn": "ক্লার্ক",
-"ex": "Clarke is a surname."
+"ex": "Clarke is a surname.",
+"ipa": "/klɑːk/"
 },
 {
 "w": "Claudia",
@@ -1443,7 +1452,8 @@
 "pos": "n",
 "def": "a radioactive transuranic metallic element; produced by bombarding plutonium with helium nuclei",
 "bn": "কুরিয়াম",
-"ex": "Cm is the symbol for curium."
+"ex": "Cm is the symbol for curium.",
+"ipa": "/ˈkjʊəriəm/"
 },
 {
 "w": "Co",
@@ -1554,7 +1564,8 @@
 "pos": "n",
 "def": "A female given name.",
 "bn": "কনস্ট্যান্স",
-"ex": "Constance is a common first name."
+"ex": "Constance is a common first name.",
+"ipa": "/ˈkɒnstəns/"
 },
 {
 "w": "constituent",
@@ -1609,7 +1620,8 @@
 "pos": "n",
 "def": "A surname",
 "bn": "করবেট",
-"ex": "Corbett is a surname."
+"ex": "Corbett is a surname.",
+"ipa": "/ˈkɔːbɪt/"
 },
 {
 "w": "Cornwall",
@@ -1624,7 +1636,8 @@
 "pos": "n",
 "def": "short for corporation: a large business company",
 "bn": "কর্পোরেশন",
-"ex": "The name of the corp. appears on the contract."
+"ex": "The name of the corp. appears on the contract.",
+"ipa": "/kɔːp/"
 },
 {
 "w": "corpse",
@@ -1791,7 +1804,8 @@
 "pos": "n",
 "def": "an electric current that flows in one direction steadily",
 "bn": "ডিসি",
-"ex": "A battery gives DC."
+"ex": "A battery gives DC.",
+"ipa": "/ˌdiː ˈsiː/"
 },
 {
 "w": "de",
@@ -1838,7 +1852,8 @@
 "pos": "n",
 "def": "the last (12th) month of the year",
 "bn": "ডিসেম্বর",
-"ex": "Dec is short for December."
+"ex": "Dec is short for December.",
+"ipa": "/dɪˈsembə/"
 },
 {
 "w": "decree",
@@ -2037,7 +2052,8 @@
 "pos": "n",
 "def": "Short for doctor.",
 "bn": "ডঃ",
-"ex": "Dr Smith is a doctor."
+"ex": "Dr Smith is a doctor.",
+"ipa": "/ˈdɒktə/"
 },
 {
 "w": "dreadful",
@@ -2123,7 +2139,8 @@
 "pos": "n",
 "def": "European Community: a group of European countries that worked together on trade and policy (later part of the European Union)",
 "bn": "ইউরোপীয় সম্প্রদায়",
-"ex": "Britain joined the EC in 1973."
+"ex": "Britain joined the EC in 1973.",
+"ipa": "/ˌiː ˈsiː/"
 },
 {
 "w": "Ed",
@@ -2162,14 +2179,16 @@
 "pos": "n",
 "def": "European Economic Community: the former European trade group that later became part of the European Union",
 "bn": "ইউরোপীয় অর্থনৈতিক সম্প্রদায়",
-"ex": "The EEC was formed in 1958 to reduce trade barriers in Europe."
+"ex": "The EEC was formed in 1958 to reduce trade barriers in Europe.",
+"ipa": "/ˌiː iː ˈsiː/"
 },
 {
 "w": "eg",
 "pos": "adv",
 "def": "for example (used to introduce an example or a short list of examples)",
 "bn": "যেমন",
-"ex": "He likes fruit, eg apples and bananas."
+"ex": "He likes fruit, eg apples and bananas.",
+"ipa": "/ˌiː ˈdʒiː/"
 },
 {
 "w": "Egypt",
@@ -2216,7 +2235,8 @@
 "pos": "n",
 "def": "A surname, a variant of Elliott.",
 "bn": "এলিয়ট",
-"ex": "Eliot is a surname."
+"ex": "Eliot is a surname.",
+"ipa": "/ˈeliət/"
 },
 {
 "w": "Elizabeth",
@@ -2647,7 +2667,8 @@
 "pos": "n",
 "def": "A unit of measure equal to twelve inches or one third of a yard, equal to exactly 30.48 centimetres.",
 "bn": "ফুট",
-"ex": "He is 6 ft tall."
+"ex": "He is 6 ft tall.",
+"ipa": "/fiːt/"
 },
 {
 "w": "furnish",
@@ -2718,7 +2739,8 @@
 "pos": "n",
 "def": "A French surname.",
 "bn": "গল",
-"ex": "Charles de Gaulle was a French general and president."
+"ex": "Charles de Gaulle was a French general and president.",
+"ipa": "/ɡəʊl/"
 },
 {
 "w": "Geneva",
@@ -2813,7 +2835,8 @@
 "pos": "n",
 "def": "A surname",
 "bn": "গর্বাচেভ",
-"ex": "Gorbachev is a surname."
+"ex": "Gorbachev is a surname.",
+"ipa": "/ˈɡɔːbətʃef/"
 },
 {
 "w": "Gordon",
@@ -2836,7 +2859,8 @@
 "pos": "n",
 "def": "A surname",
 "bn": "গোল্ড",
-"ex": "Gould is a surname."
+"ex": "Gould is a surname.",
+"ipa": "/ɡuːld/"
 },
 {
 "w": "governing",
@@ -2859,7 +2883,8 @@
 "pos": "n",
 "def": "general practitioner: a doctor who treats general illnesses and is not a specialist",
 "bn": "জিপি",
-"ex": "She went to see her GP."
+"ex": "She went to see her GP.",
+"ipa": "/ˌdʒiː ˈpiː/"
 },
 {
 "w": "gradual",
@@ -3194,7 +3219,8 @@
 "pos": "n",
 "def": "A non-metric unit of power (symbol hp) with various definitions, for different applications. The most common of them is probably the mechanical horsepower, approximately equal to 745.7 watts.",
 "bn": "অশ্বশক্তি",
-"ex": "The car has 200 hp."
+"ex": "The car has 200 hp.",
+"ipa": "/ˈhɔːspaʊə/"
 },
 {
 "w": "Hugh",
@@ -3257,7 +3283,8 @@
 "pos": "n",
 "def": "Initialism of Imperial Chemical Industries",
 "bn": "আইসিআই",
-"ex": "ICI was a British chemical company."
+"ex": "ICI was a British chemical company.",
+"ipa": "/ˌaɪ siː ˈaɪ/"
 },
 {
 "w": "ideally",
@@ -3272,7 +3299,8 @@
 "pos": "adv",
 "def": "that is; in other words (used to explain something more exactly)",
 "bn": "অর্থাৎ",
-"ex": "He is a vegetarian, ie he eats no meat."
+"ex": "He is a vegetarian, ie he eats no meat.",
+"ipa": "/ˌaɪ ˈiː/"
 },
 {
 "w": "imaginative",
@@ -3287,7 +3315,8 @@
 "pos": "n",
 "def": "a United Nations agency to promote trade by increasing the exchange stability of the major currencies",
 "bn": "আইএমএফ",
-"ex": "The IMF lends money to member countries in financial difficulty."
+"ex": "The IMF lends money to member countries in financial difficulty.",
+"ipa": "/ˌaɪ em ˈef/"
 },
 {
 "w": "imperial",
@@ -3302,7 +3331,8 @@
 "pos": "n",
 "def": "Short for Incorporated, used after a company name in the US.",
 "bn": "ইনকর্পোরেটেড",
-"ex": "Apple Inc. is a large company."
+"ex": "Apple Inc. is a large company.",
+"ipa": "/ɪŋk/"
 },
 {
 "w": "incidentally",
@@ -3773,7 +3803,8 @@
 "pos": "n",
 "def": "a metric unit of length equal to 1000 meters (or 0.621371 miles)",
 "bn": "কিমি",
-"ex": "The town is 5 km away."
+"ex": "The town is 5 km away.",
+"ipa": "/ˈkɪləmiːtə/"
 },
 {
 "w": "kneel",
@@ -3860,7 +3891,8 @@
 "pos": "n",
 "def": "A surname",
 "bn": "ল্যামন্ট",
-"ex": "Lamont is a surname."
+"ex": "Lamont is a surname.",
+"ipa": "/ləˈmɒnt/"
 },
 {
 "w": "Lancashire",
@@ -4171,7 +4203,8 @@
 "pos": "n",
 "def": "Short for limited, used after a company name in the UK.",
 "bn": "লিমিটেড",
-"ex": "The company name ends with Ltd."
+"ex": "The company name ends with Ltd.",
+"ipa": "/ˈlɪmɪtɪd/"
 },
 {
 "w": "Lucy",
@@ -4202,7 +4235,8 @@
 "pos": "n",
 "def": "A surname.",
 "bn": "ম্যাকডোনাল্ড",
-"ex": "Macdonald is a surname."
+"ex": "Macdonald is a surname.",
+"ipa": "/məkˈdɒnəld/"
 },
 {
 "w": "Madame",
@@ -4417,7 +4451,8 @@
 "pos": "n",
 "def": "The CGS unit of magnetic flux, equal to 10^-8 weber: the flux of a one-gauss field through one square centimetre.",
 "bn": "ম্যাক্সওয়েল",
-"ex": "A maxwell is a unit of magnetic flux."
+"ex": "A maxwell is a unit of magnetic flux.",
+"ipa": "/ˈmækswəl/"
 },
 {
 "w": "memorandum",
@@ -4576,7 +4611,8 @@
 "pos": "n",
 "def": "a metric unit of volume equal to one thousandth of a liter",
 "bn": "মিলি",
-"ex": "Add 250 ml of milk."
+"ex": "Add 250 ml of milk.",
+"ipa": "/ˈmɪlɪliːtə/"
 },
 {
 "w": "monarch",
@@ -4679,7 +4715,8 @@
 "pos": "n",
 "def": "Member of Parliament: a person elected to represent an area in parliament",
 "bn": "এমপি",
-"ex": "She is the MP for York."
+"ex": "She is the MP for York.",
+"ipa": "/ˌem ˈpiː/"
 },
 {
 "w": "mucosa",
@@ -4750,7 +4787,8 @@
 "pos": "n",
 "def": "an international organization created in 1949 by the North Atlantic Treaty for purposes of collective security",
 "bn": "ন্যাটো",
-"ex": "NATO is a military alliance."
+"ex": "NATO is a military alliance.",
+"ipa": "/ˈneɪtəʊ/"
 },
 {
 "w": "neatly",
@@ -4829,7 +4867,8 @@
 "pos": "n",
 "def": "Initialism of National Health Service",
 "bn": "এনএইচএস",
-"ex": "She works for the NHS as a nurse."
+"ex": "She works for the NHS as a nurse.",
+"ipa": "/ˌen eɪtʃ ˈes/"
 },
 {
 "w": "Nicholas",
@@ -4940,14 +4979,16 @@
 "pos": "n",
 "def": "the month following October and preceding December",
 "bn": "নভেম্বর",
-"ex": "Nov is short for November."
+"ex": "Nov is short for November.",
+"ipa": "/nəʊˈvembə/"
 },
 {
 "w": "NT",
 "pos": "n",
 "def": "National Trust: a British organisation that protects historic buildings and places of natural beauty",
 "bn": "ন্যাশনাল ট্রাস্ট",
-"ex": "The NT looks after old houses and gardens."
+"ex": "The NT looks after old houses and gardens.",
+"ipa": "/ˌen ˈtiː/"
 },
 {
 "w": "nuisance",
@@ -4978,7 +5019,8 @@
 "pos": "n",
 "def": "the month following September and preceding November",
 "bn": "অক্টোবর",
-"ex": "Oct is short for October."
+"ex": "Oct is short for October.",
+"ipa": "/ɒkˈtəʊbə/"
 },
 {
 "w": "offset",
@@ -5177,7 +5219,8 @@
 "pos": "n",
 "def": "(from potential of Hydrogen) the logarithm of the reciprocal of hydrogen-ion concentration in gram atoms per liter; provides a measure on a scale from 0 to 14 of the acidity or alkalinity of a solution (where 7 is neutral and greater than 7 is more basic and less than 7 is more acidic)",
 "bn": "পিএইচ",
-"ex": "The pH of water is 7."
+"ex": "The pH of water is 7.",
+"ipa": "/ˌpiː ˈeɪtʃ/"
 },
 {
 "w": "Phil",
@@ -5304,7 +5347,8 @@
 "pos": "n",
 "def": "initialism of percentage point(s): the unit for the difference between two percentages",
 "bn": "শতাংশ পয়েন্ট",
-"ex": "Inflation rose by two pp."
+"ex": "Inflation rose by two pp.",
+"ipa": "/ˌpiː ˈpiː/"
 },
 {
 "w": "Preston",
@@ -5391,7 +5435,8 @@
 "pos": "adv",
 "def": "Short for the Latin quod vide, meaning which see, used to direct a reader to another entry.",
 "bn": "দেখুন",
-"ex": "See also qv."
+"ex": "See also qv.",
+"ipa": "/ˌkjuː ˈviː/"
 },
 {
 "w": "Rachel",
@@ -5406,7 +5451,8 @@
 "pos": "n",
 "def": "Royal Air Force: the air force of the United Kingdom",
 "bn": "আরএএফ",
-"ex": "He joined the RAF."
+"ex": "He joined the RAF.",
+"ipa": "/ˌɑːr eɪ ˈef/"
 },
 {
 "w": "rainbow",
@@ -5661,7 +5707,8 @@
 "pos": "n",
 "def": "An English and Welsh patronymic surname from the given name Richard",
 "bn": "রিচার্ডস",
-"ex": "Richards is a surname."
+"ex": "Richards is a surname.",
+"ipa": "/ˈrɪtʃədz/"
 },
 {
 "w": "rightly",
@@ -5708,7 +5755,8 @@
 "pos": "n",
 "def": "A surname, from the given name Robert.",
 "bn": "রবার্টস",
-"ex": "Roberts is a surname."
+"ex": "Roberts is a surname.",
+"ipa": "/ˈrɒbəts/"
 },
 {
 "w": "robin",
@@ -5859,7 +5907,8 @@
 "pos": "n",
 "def": "A given name",
 "bn": "সারা",
-"ex": "Sara is a common first name."
+"ex": "Sara is a common first name.",
+"ipa": "/ˈsɑːrə/"
 },
 {
 "w": "Sarah",
@@ -6226,7 +6275,8 @@
 "pos": "n",
 "def": "Short for Saint or Street.",
 "bn": "সেন্ট; রাস্তা (সংক্ষেপ)",
-"ex": "St Paul's Cathedral is in London."
+"ex": "St Paul's Cathedral is in London.",
+"ipa": "/seɪnt/"
 },
 {
 "w": "staircase",
@@ -6553,7 +6603,8 @@
 "pos": "n",
 "def": "The most populous city in Australia.",
 "bn": "সিডনি",
-"ex": "Sydney is a large city in Australia."
+"ex": "Sydney is a large city in Australia.",
+"ipa": "/ˈsɪdni/"
 },
 {
 "w": "takeover",
@@ -6600,7 +6651,8 @@
 "pos": "n",
 "def": "Short for telephone.",
 "bn": "টেলি",
-"ex": "Tel: 01234 567890."
+"ex": "Tel: 01234 567890.",
+"ipa": "/ˈtelɪfəʊn/"
 },
 {
 "w": "telecommunication",
@@ -7151,7 +7203,8 @@
 "pos": "prep",
 "def": "A word used in German names, meaning of or from.",
 "bn": "ভন",
-"ex": "The von in his name means of."
+"ex": "The von in his name means of.",
+"ipa": "/fɒn/"
 },
 {
 "w": "waist",

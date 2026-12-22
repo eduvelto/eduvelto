@@ -13,8 +13,11 @@ const INDEX = SEARCH_INDEX as unknown as readonly { w: string; bn: string }[];
 
 describe('dictionary related-word internal links', () => {
   it('thin set lookup is case-insensitive and exact', () => {
-    expect(isThinDictionaryWord('the')).toBe(true);
-    expect(isThinDictionaryWord('THE')).toBe(true);
+    // 'the'/'these'/'those' were lifted out of thin 22 Dec 2026;
+    // proper names (e.g. Sydney) are the remaining thin set.
+    expect(isThinDictionaryWord('sydney')).toBe(true);
+    expect(isThinDictionaryWord('SYDNEY')).toBe(true);
+    expect(isThinDictionaryWord('the')).toBe(false);
     expect(isThinDictionaryWord('book')).toBe(false);
     expect(isThinDictionaryWord('not-a-real-word-xyz')).toBe(false);
   });
@@ -26,7 +29,10 @@ describe('dictionary related-word internal links', () => {
     expect(words).not.toContain('these');
     expect(words).not.toContain('those');
     expect(words).not.toContain('table');
-    expect(related.length).toBeGreaterThan(0);
+    // Indexable core is 0 since the 21 Dec 2026 depth cut, and
+    // related links only point at core words, so the list is
+    // currently empty (never a thin/noindex link).
+    expect(related.length).toBe(0);
     expect(related.length).toBeLessThanOrEqual(8);
     for (const r of related) expect(isThinDictionaryWord(r.w)).toBe(false);
   });

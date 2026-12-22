@@ -65,6 +65,7 @@ import BATCH_50 from '../dictionary/enrichment-batch-50.json';
 import BATCH_51 from '../dictionary/enrichment-batch-51.json';
 import BATCH_52 from '../dictionary/enrichment-batch-52.json';
 import BATCH_53 from '../dictionary/enrichment-batch-53.json';
+import BATCH_54 from '../dictionary/enrichment-batch-54.json';
 import { buildDictionaryEnrichment, buildDictionaryWordsData } from '../../../scripts/prerender.mjs';
 import { buildDictionaryWordPage, dictionaryRelatedSlugs } from '../../../functions/[[path]].js';
 
@@ -77,17 +78,18 @@ const ALL_BATCHES = [
   BATCH_30, BATCH_31, BATCH_32, BATCH_33, BATCH_34, BATCH_35,
   BATCH_36, BATCH_37, BATCH_38, BATCH_39, BATCH_40, BATCH_41,
   BATCH_42, BATCH_43, BATCH_44, BATCH_45, BATCH_46, BATCH_47,
-  BATCH_48, BATCH_49, BATCH_50, BATCH_51, BATCH_52, BATCH_53,
+  BATCH_48, BATCH_49, BATCH_50, BATCH_51, BATCH_52, BATCH_53, BATCH_54,
 ];
 const ALL_WORDS = ALL_BATCHES.flatMap((b) =>
   b.map((r) => r.w.toLowerCase()),
 );
 
-describe('dictionary enrichment batches 01-53', () => {
-  it('covers exactly 1811 enriched words; indexable core is the depth-cut subset', () => {
-    ALL_BATCHES.forEach((batch, i) => expect(batch).toHaveLength(i < 29 ? 30 : i < 52 ? 40 : 21));
-    expect(ENRICHED_WORD_COUNT).toBe(1811);
-    expect(new Set(ALL_WORDS).size).toBe(1811);
+describe('dictionary enrichment batches 01-54', () => {
+  it('covers exactly 1874 enriched words; indexable core is the depth-cut subset', () => {
+    // Batch 54 (22 Dec 2026 lane2) adds the 63 former thin words.
+    ALL_BATCHES.forEach((batch, i) => expect(batch).toHaveLength(i < 29 ? 30 : i < 52 ? 40 : i === 52 ? 21 : 63));
+    expect(ENRICHED_WORD_COUNT).toBe(1874);
+    expect(new Set(ALL_WORDS).size).toBe(1874);
     for (const w of ALL_WORDS) {
       expect(enrichmentRecordFor(w), w).toBeDefined();
     }

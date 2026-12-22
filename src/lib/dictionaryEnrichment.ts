@@ -3,6 +3,8 @@
 // quality-v7 batches 06–09 +
 // accel-v8 lane1 batches 10–13 + night-v8 lane1 batches 14–17).
 // Batches 01–53 cover all 1,811 weakest indexable-core entries (by definition +
+// Batch 54 (22 Dec 2026 lane2) adds the 63 former thin words
+// (abbreviations/units/function words + proper names).
 // example word count): a second original example (ex2) with Bangla
 // translation (ex2Bn) and one genuine usage note (usageBn) per word.
 // Words without a record show nothing extra — never invented filler.
@@ -63,6 +65,7 @@ import ENRICHMENT_BATCH_50 from './dictionary/enrichment-batch-50.json';
 import ENRICHMENT_BATCH_51 from './dictionary/enrichment-batch-51.json';
 import ENRICHMENT_BATCH_52 from './dictionary/enrichment-batch-52.json';
 import ENRICHMENT_BATCH_53 from './dictionary/enrichment-batch-53.json';
+import ENRICHMENT_BATCH_54 from './dictionary/enrichment-batch-54.json';
 
 export interface DictionaryEnrichment {
   w: string;
@@ -130,6 +133,7 @@ const ENRICHMENT_MAP: ReadonlyMap<string, DictionaryEnrichment> = new Map(
       ...ENRICHMENT_BATCH_51,
       ...ENRICHMENT_BATCH_52,
       ...ENRICHMENT_BATCH_53,
+      ...ENRICHMENT_BATCH_54,
     ] as unknown as DictionaryEnrichment[]
   ).map((r) => [r.w.toLowerCase(), r]),
 );
