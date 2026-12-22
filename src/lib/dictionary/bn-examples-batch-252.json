@@ -1,0 +1,44 @@
+[
+ {
+  "w": "gosh",
+  "ex": "Gosh, I didn’t realize I’d cause so much trouble!",
+  "bn": "ওমা, আমি বুঝিনি যে এত ঝামেলা হবে!",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "heck",
+  "ex": "What the heck is going on?",
+  "bn": "এখানে হচ্ছেটা কী?",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "whoa",
+  "ex": "Whoa! Slow down!",
+  "bn": "থামো! আস্তে চলো!",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "yep",
+  "ex": "Yep, I'm ready.",
+  "bn": "হ্যাঁ, আমি তৈরি।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "yo",
+  "ex": "Yo, come here!",
+  "bn": "এই, এখানে এসো!",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "aah",
+  "ex": "They oohed and aahed when they unwrapped the presents",
+  "bn": "উপহারগুলো খোলার সময় তারা ওহ্ আর আহা বলে উঠল।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ }
+]

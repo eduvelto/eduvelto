@@ -1,0 +1,86 @@
+[
+ {
+  "w": "ah",
+  "ex": "Ah, I see!",
+  "bn": "আহ, বুঝলাম!",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "aha",
+  "ex": "Aha! That will work.",
+  "bn": "আহা! এটা কাজ করবে।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "eh",
+  "ex": "It's cold today, eh?",
+  "bn": "আজ ঠান্ডা, তাই না?",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "ha",
+  "ex": "Ha! I knew it!",
+  "bn": "হা! আমি জানতাম!",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "hmm",
+  "ex": "Hmm, let me think.",
+  "bn": "হুম, ভাবতে দাও।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "huh",
+  "ex": "Huh! I'm sure I locked it when I left.",
+  "bn": "হ্যাঁ! আমি নিশ্চিত, যাওয়ার সময় তালা দিয়েছিলাম।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "mhm",
+  "ex": "Mhm, I agree.",
+  "bn": "হুম, আমি একমত।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "mmm",
+  "ex": "Mmm, this is a tasty pie!",
+  "bn": "উম্, এই পাইটা সুস্বাদু!",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "uh",
+  "ex": "Uh, I don't know.",
+  "bn": "উহ্, আমি জানি না।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "uh-huh",
+  "ex": "Uh-huh, that's right.",
+  "bn": "হ্যাঁ, ঠিক বলেছ।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "um",
+  "ex": "Um, I need more time.",
+  "bn": "উম, আমার আরও সময় দরকার।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ },
+ {
+  "w": "erm",
+  "ex": "She was going to, erm... the salon, I think.",
+  "bn": "সে যাচ্ছিল, উম... সেলুনে, মনে হয়।",
+  "status": "ai-translated",
+  "checkedAt": "2026-12-22"
+ }
+]
