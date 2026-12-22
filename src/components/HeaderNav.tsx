@@ -682,7 +682,7 @@ export default function HeaderNav() {
         <Link to={langUrl('/', tabLang)} className="ev-header-brand" aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
           <picture style={{ display: 'contents' }}>
             <source type="image/webp" srcSet="/symbol-82.webp" />
-            <img src="/symbol.png" alt="Eduvelto" className="ev-header-symbol" width={41} height={36} decoding="async" />
+            <img src="/symbol.png" alt="" aria-hidden="true" className="ev-header-symbol" width={41} height={36} decoding="async" />
           </picture>
           <span className="ev-header-brand-text">
             <span className="ev-header-wordmark">Eduvelto</span>

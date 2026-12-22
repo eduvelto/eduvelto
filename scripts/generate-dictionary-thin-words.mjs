@@ -38,13 +38,17 @@
 // or stay in the core with an empty synonyms/related record.
 // DRASTIC DEPTH CUT (21 Dec 2026 night, AdSense Low Value): fresh
 // audit found core pages median ~76 unique words and 38.6% of the
-// sitemap. Indexable core now also requires depthScore >= 65
-// (definition+examples+translations+usage+Bangla senses+synonym/
-// antonym/related counts+family/collocation bonuses), keeping only
-// the strongest 94 pages (~3% of sitemap; tightened again later
-// that night after retained pages still sampled ~123 total words). All other word pages
-// stay live, self-canonical, noindex, follow, out of sitemap, until
-// genuinely deeper content lifts their score.
+// sitemap. The depthScore gate was replaced the same night
+// (a5702dd1) by an honest rendered-depth floor:
+// staticDepthWords >= 150 true static unique words. Measured over
+// the 1,811 pre-depth core: median 53, p90 62, max 88 (republic),
+// so the indexable word set is currently 0 — this is the intended
+// posture (confirmed 22 Dec 2026), not an overshoot: hub/utility
+// pages stay indexable, every word page stays live,
+// self-canonical, noindex, follow, out of sitemap, and a word
+// re-enters automatically only when genuine enrichment (never
+// padding, never a lowered floor) lifts its rendered depth to
+// >= 150.
 //
 // Usage:
 //   node scripts/generate-dictionary-thin-words.mjs          # regenerate + write

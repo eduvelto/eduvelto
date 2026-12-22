@@ -182,4 +182,45 @@ describe('qpg library picker wiring', () => {
     );
     expect(mcqOnly.available).toBe(38);
   });
+
+  it('selection offers an exact stem+options duplicate once (Day-2 audit)', () => {
+    // Real qpg-practice shape: same stem + same options twice in one
+    // chunk (47 groups, 22 Dec 2026), plus a generic stem whose
+    // different options make it a distinct question that must stay.
+    const base = loadChunkQuestions(
+      QPG_LIBRARY_MANIFEST.find(
+        (c) => c.stream === 'general' && c.classId === 'class-9' && c.subjectId === 'physics',
+      )!.chunk,
+    ).find((q) => q.type === 'mcq')!;
+    const mk = (id: string, stem: string, opts: string[]): QpgQuestion => ({
+      ...base,
+      id,
+      questionText: stem,
+      options: opts.map((text, i) => ({
+        letter: (['A', 'B', 'C', 'D'] as const)[i],
+        text,
+      })),
+      correctLetter: 'A',
+    });
+    const pool = [
+      mk('dup-1', 'বিশ্বের বৃহত্তম বইমেলা কোথায়?', ['ঢাকা', 'ফ্রাঙ্কফুর্ট', 'লন্ডন', 'দিল্লি']),
+      // exact copy, options reordered — still one question
+      mk('dup-2', 'বিশ্বের বৃহত্তম বইমেলা কোথায়?', ['ফ্রাঙ্কফুর্ট', 'ঢাকা', 'দিল্লি', 'লন্ডন']),
+      // generic stem, different options — distinct, must be kept
+      mk('gen-1', 'নিচের কোনটি সঠিক?', ['ক', 'খ', 'গ', 'ঘ']),
+      mk('gen-2', 'নিচের কোনটি সঠিক?', ['ঙ', 'চ', 'ছ', 'জ']),
+    ];
+    const result = selectQpgQuestions(
+      {
+        chapterIds: [base.chapterId],
+        topicIds: [],
+        type: 'mcq',
+        difficulty: 'all',
+        count: 1000,
+      },
+      pool,
+    );
+    expect(result.available).toBe(3);
+    expect(result.questions.map((q) => q.id)).toEqual(['dup-1', 'gen-1', 'gen-2']);
+  });
 });

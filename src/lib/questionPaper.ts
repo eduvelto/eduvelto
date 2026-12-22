@@ -1087,6 +1087,16 @@ export function selectQpgQuestions(
   // units before short units). No question is deleted; removing
   // a variant from the pool needs the owner's keep-one rule.
   const stemFirstType = new Map<string, QpgQuestionType>();
+  // Exact duplicates (22 Dec 2026 Day-2 audit: 47 same-file
+  // stem+options duplicate groups inside qpg-practice chunks, plus
+  // same-stem+options pairs whose keys disagreed). The same stem
+  // with the same option set is one question however many copies
+  // the pool holds — offer it once per selection. Generic stems
+  // with different options stay distinct (option set differs).
+  // Non-MCQ questions have no options, so their exact key is the
+  // stem alone only when type also matches the first occurrence
+  // (handled by the cross-type rule below).
+  const seenExact = new Set<string>();
   filtered = filtered.filter((q) => {
     const key = q.questionText
       .replace(/\*\*/g, '')
@@ -1095,6 +1105,17 @@ export function selectQpgQuestions(
       .replace(/\s+/g, ' ')
       .trim();
     if (!key) return true;
+    if (q.options && q.options.length > 0) {
+      const exactKey =
+        key +
+        '||' +
+        q.options
+          .map((o) => o.text.replace(/\s+/g, ' ').trim().toLowerCase())
+          .sort()
+          .join('|');
+      if (seenExact.has(exactKey)) return false;
+      seenExact.add(exactKey);
+    }
     const firstType = stemFirstType.get(key);
     if (firstType === undefined) {
       stemFirstType.set(key, q.type);

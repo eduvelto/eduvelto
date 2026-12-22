@@ -11,12 +11,16 @@
 // public/qpg-secondary/ plus the metadata manifest
 // src/lib/qpgSecondaryManifest.ts.
 //
-// Run: node scripts/export-qpg-secondary.mjs
+// Run: node scripts/export-qpg-secondary.mjs [--stats]
+// --stats: validate + dedupe-count only, writes NOTHING (Day-2 audit
+// 22 Dec 2026: source 343 = kept 334 + 2 duplicate-within-secondary
+// + 7 duplicate-vs-existing + 0 invalid — drift is dedupe by design).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
+const STATS_ONLY = process.argv.includes('--stats');
 const SRC_DIR = join(ROOT, 'banks/secondary-questions');
 const OUT_DIR = join(ROOT, 'public/qpg-secondary');
 const MANIFEST = join(ROOT, 'src/lib/qpgSecondaryManifest.ts');
@@ -108,11 +112,15 @@ const seen = new Set();
 const manifest = [];
 let kept = 0;
 let dupes = 0;
+let dupesWithin = 0;
+let dupesExisting = 0;
 let invalid = 0;
 const problems = [];
 
-rmSync(OUT_DIR, { recursive: true, force: true });
-mkdirSync(OUT_DIR, { recursive: true });
+if (!STATS_ONLY) {
+  rmSync(OUT_DIR, { recursive: true, force: true });
+  mkdirSync(OUT_DIR, { recursive: true });
+}
 
 for (const { file, src } of sources) {
   const { stream, classId, subjectId, subjectBn, chapters } = src;
@@ -157,6 +165,8 @@ for (const { file, src } of sources) {
       const key = norm(text);
       if (seen.has(key) || existing.has(key)) {
         dupes += 1;
+        if (seen.has(key)) dupesWithin += 1;
+        else dupesExisting += 1;
         continue;
       }
       seen.add(key);
@@ -205,11 +215,13 @@ for (const { file, src } of sources) {
   // (authored file + reviewed drafts can share a subject).
   const prev = manifest.find((m) => m.chunk === chunk);
   if (prev) {
-    const prevData = JSON.parse(readFileSync(join(OUT_DIR, `${chunk}.json`), 'utf8'));
-    writeFileSync(join(OUT_DIR, `${chunk}.json`), JSON.stringify({ questions: [...prevData.questions, ...questions] }));
+    if (!STATS_ONLY) {
+      const prevData = JSON.parse(readFileSync(join(OUT_DIR, `${chunk}.json`), 'utf8'));
+      writeFileSync(join(OUT_DIR, `${chunk}.json`), JSON.stringify({ questions: [...prevData.questions, ...questions] }));
+    }
     prev.chapters.push(...chapterMetas);
   } else {
-    writeFileSync(join(OUT_DIR, `${chunk}.json`), JSON.stringify({ questions }));
+    if (!STATS_ONLY) writeFileSync(join(OUT_DIR, `${chunk}.json`), JSON.stringify({ questions }));
     manifest.push({ chunk, stream, classId, subjectId, subjectTitleBn: subjectBn, chapters: chapterMetas });
   }
   kept += questions.length;
@@ -242,6 +254,6 @@ export interface QpgSecondaryChunkMeta {
 
 export const QPG_SECONDARY_MANIFEST: QpgSecondaryChunkMeta[] = ${JSON.stringify(manifest, null, 1)};
 `;
-writeFileSync(MANIFEST, manifestTs);
-console.log(`kept ${kept}, dupes dropped ${dupes}, invalid skipped ${invalid}, chunks ${manifest.length}`);
+if (!STATS_ONLY) writeFileSync(MANIFEST, manifestTs);
+console.log(`${STATS_ONLY ? '[stats-only, nothing written] ' : ''}kept ${kept}, dupes dropped ${dupes} (within-secondary ${dupesWithin}, vs-existing ${dupesExisting}), invalid skipped ${invalid}, chunks ${manifest.length}`);
 for (const p of problems) console.log(`PROBLEM: ${p}`);

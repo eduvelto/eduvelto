@@ -39,6 +39,10 @@ export interface QpgInitialData {
   /** Payment-confirmation WhatsApp (owner 25 Nov 10:16–10:17, FINAL):
    *  https://wa.me/eduvelto — username @eduvelto. */
   whatsappUrl: string;
+  /** Batch-scoped, NOT the total verified pool: questions in the batch
+   *  named by verifiedBatchLabelBn (35 = BCS English Batch 1). The full
+   *  reviewed/verified pools are larger and counted in their own tests;
+   *  never quote this field as a site-wide total. */
   verifiedQuestionCount: number;
   verifiedBatchLabelBn: string;
 }

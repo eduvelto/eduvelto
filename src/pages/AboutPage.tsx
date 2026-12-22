@@ -95,7 +95,7 @@ export default function AboutPage() {
       <ul style={{ lineHeight: 1.9, paddingLeft: 20, margin: 0 }}>
         <li>{t({ bn: 'Eduvelto কোনো বিশ্ববিদ্যালয়, কলেজ বা শিক্ষা প্রতিষ্ঠান নয়।', en: 'Eduvelto is not a university, college or educational institution.' })}</li>
         <li>{t({ bn: 'Eduvelto কোনো পরীক্ষা কর্তৃপক্ষের (BCS/BPSC, NTRCA, ব্যাংক বা জাতীয় বিশ্ববিদ্যালয়) সঙ্গে সম্পৃক্ত নয় — এটি শুধু পরীক্ষার প্রস্তুতিতে সাহায্য করে।', en: 'Eduvelto is not affiliated with any exam authority (BCS/BPSC, NTRCA, banks or National University) — it only helps with exam preparation.' })}</li>
-        <li>{t({ bn: 'Eduvelto কোনো সার্টিফিকেট, ডিপ্লোমা বা স্বীকৃত যোগ্যতা দেয় না। অনুশীলন পরীক্ষার নম্বর শুধু নিজের মূল্যায়নের জন্য।', en: 'Eduvelto issues no certificate, diploma or recognised qualification. Practice test scores are only for self-assessment.' })} <Link to="/certificate-policy">{t({ bn: 'সার্টিফিকেট নীতি', en: 'Certificate policy' })}</Link></li>
+        <li>{t({ bn: 'Eduvelto কোনো সার্টিফিকেট, ডিপ্লোমা বা স্বীকৃত যোগ্যতা দেয় না। অনুশীলন পরীক্ষার নম্বর শুধু নিজের মূল্যায়নের জন্য।', en: 'Eduvelto issues no certificate, diploma or recognised qualification. Practice test scores are only for self-assessment.' })} <Link to="/certificate-policy" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t({ bn: 'সার্টিফিকেট নীতি', en: 'Certificate policy' })}</Link></li>
         <li>{t({ bn: 'পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে — কোনো ফি বা সাবস্ক্রিপশন নেই। ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳১৫০)।', en: 'Lessons, exams and the library are completely free — no fees, no subscription. Digital question-bank PDFs in the store can be bought separately (৳49–৳150).' })}</li>
       </ul>
 
@@ -193,14 +193,14 @@ export default function AboutPage() {
       </section>
 
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
-        <Link to="/founder">{t({ bn: 'সম্পূর্ণ প্রতিষ্ঠাতা প্রোফাইল', en: 'Full founder profile' })} →</Link>
+        <Link to="/founder" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t({ bn: 'সম্পূর্ণ প্রতিষ্ঠাতা প্রোফাইল', en: 'Full founder profile' })} →</Link>
       </p>
 
       <p style={{ marginTop: 20, lineHeight: 1.7 }}>
         {t({ bn: 'যোগাযোগ করতে চান?', en: 'Want to get in touch?' })}{' '}
-        <Link to="/contact">{t({ bn: 'যোগাযোগ পাতা', en: 'Contact page' })}</Link>
+        <Link to="/contact" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t({ bn: 'যোগাযোগ পাতা', en: 'Contact page' })}</Link>
         {t({ bn: ' — অফিসিয়াল ইমেইল ', en: ' — official email ' })}
-        <a href="mailto:ahmmizan23@gmail.com">ahmmizan23@gmail.com</a>
+        <a href="mailto:ahmmizan23@gmail.com" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>ahmmizan23@gmail.com</a>
         {lang === 'bn' ? '।' : '.'}
         {/* No phone number on the founder profile — owner's 21 Nov 07:24 decision.
             The Contact page itself is unchanged. */}

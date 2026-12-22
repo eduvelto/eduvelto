@@ -3,9 +3,10 @@
 //
 // The combined pool (Classes 6–12, thirty-five subjects) is the SINGLE
 // verified source for both the Question Maker and the Education Hub
-// chapter practice. These tests pin that it holds ONLY the 1,842
+// chapter practice. These tests pin that it holds ONLY the 1,866
 // reviewed questions (Class 6: 333, Class 7: 325, Class 8: 252,
-// Class 9: 558, Class 11: 374
+// Class 9: 582, Class 11: 374 — 1,866 total; header corrected
+// 22 Dec 2026, the pinned per-class expects below are the truth
 // — Class 10 shares the Class 9 pool and Class 12 shares the Class 11
 // pool, so no questions are stored under class-10 or class-12),
 // that the REJECTED items with no complete replacement

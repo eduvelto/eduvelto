@@ -69,7 +69,7 @@ export const dailyProteinCalculatorSpec: GeneratedToolSpec = {
   example: { inputs: { weight: 70, activity: 'moderate' }, headline: '84-112 g' },
   compute: (inputs) => {
     const weight = num(inputs.weight);
-    const activityKey = String(inputs.activity ?? '');
+    const activityKey = typeof inputs.activity === 'string' ? inputs.activity : '';
     const level = Object.prototype.hasOwnProperty.call(LEVELS, activityKey) ? LEVELS[activityKey] : undefined;
     if (!Number.isFinite(weight) || weight < 1 || weight > 500) {
       return {

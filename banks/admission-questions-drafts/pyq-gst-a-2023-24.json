@@ -3038,9 +3038,9 @@
    "adverb",
    "preposition"
   ],
-  "correctOptionIndex": 1,
-  "correctAnswer": "noun",
-  "explanation": "এই প্রশ্নের সঠিক উত্তর ‘noun’। English Grammar & Vocabulary অংশের নিয়মটি মনে রাখলে এমন প্রশ্নে ভুল হয় না।",
+  "correctOptionIndex": 0,
+  "correctAnswer": "adjective",
+  "explanation": "The correct answer is ‘adjective’. ‘Of no importance’ modifies the noun ‘person’, so it works as an adjective phrase.",
   "source": "GST A Unit 2023-24 — smartpora.com/study/admission/gst/2023/a-unit",
   "sourceType": "mirror-not-official",
   "isPreviousYear": true,

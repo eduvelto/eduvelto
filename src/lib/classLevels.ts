@@ -10,13 +10,17 @@
 // belonged to that level.)
 //
 // HONESTY: the level definitions carry the LIVE mapping (educationType +
-// classLevel values) used to filter books/quizzes. Class 6–8 spans
-// three classLevel values ('Class 6'/'Class 7'/'Class 8', NCTB
-// textbooks + Class 8 question banks, Dec 2026) whose rows do not
-// all share one educationType — so this level matches on classLevel
-// alone (see levelMatchesRow); requiring educationType 'Class 8'
-// hid Class 6/7 NCTB rows. Counts are always computed from the
-// live fetched books, never hard-coded.
+// classLevel values) used to filter books/quizzes. Class 6–8 matches
+// three classLevel values ('Class 6'/'Class 7'/'Class 8') on
+// classLevel alone (see levelMatchesRow), because rows from different
+// sources do not all share one educationType. Audit 22 Dec 2026: the
+// live book index (generated 21 Dec 2026) holds 182 books and ZERO
+// Class 6/7 rows — only the 12 Class 8 books sit under শ্রেণি ৬–৮
+// today; the Class 6/7 values stay in the matcher so genuine NCTB
+// rows list correctly if/when they are imported from the official
+// NCTB list. Counts are always computed from the live fetched books,
+// never hard-coded, and no Class 6/7 book may be quoted until a live
+// row exists.
 // (Classes 1–5 were removed from the platform 27 Nov 2026, owner order —
 // see git history. The green #15803D accent belonged to that level.)
 // Class accent colours (owner's dream-design reference, 21 Nov 12:21):
@@ -63,10 +67,10 @@ export const CLASS_LEVELS: ClassLevelDef[] = [
     accentSoft: '#E7EDFC',
     accentDeep: '#1E3A8A',
     educationType: 'Class 8',
-    // NCTB textbooks (Dec 2026): Classes 6–7 are real classLevel values
-    // now; Class 8 question banks keep classLevel 'Class 8'. All three
-    // classes list together under শ্রেণি ৬–৮ via classLevel-only
-    // matching (levelMatchesRow) — educationType varies by source.
+    // Class 8 question banks carry classLevel 'Class 8' (12 books live,
+    // 21 Dec 2026 index). 'Class 6'/'Class 7' are matcher-ready values
+    // only — 0 live rows at the 22 Dec 2026 audit; do not present them
+    // as existing NCTB books until the official-list import lands.
     classLevels: ['Class 6', 'Class 7', 'Class 8'],
   },
   {
