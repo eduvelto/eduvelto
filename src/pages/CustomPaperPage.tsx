@@ -25,17 +25,14 @@ import { PageShell } from '../components/PageShell';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { HUB_GUIDES } from '../lib/thinLane5Guides';
 import { CopyNumberButton } from '../components/DonationMethods';
-import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
+import { AlertBox, Button, Card, LinkButton } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { db } from '../firebase';
 import { submitQpgCustomOrder } from '../lib/qpgFirestore';
 import { buildQpgCustomOrder } from '../lib/qpgCustomOrders';
 import {
   QPG_CUSTOM_PAPER_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MAX_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MIN_BDT,
   QPG_PAYMENT_NUMBER,
-  QPG_PRICE_CLAIM_BN,
   QPG_WHATSAPP_URL,
 } from '../lib/qpgPricing';
 import {
@@ -143,11 +140,7 @@ export default function CustomPaperPage() {
       <Card style={{ marginTop: 16 }}>
         <h2 style={{ margin: '0 0 4px', fontSize: 17 }}>কাস্টম প্রশ্নপত্র — ১ পেপার</h2>
         <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 8px' }}>
-          <s style={{ color: 'var(--muted)' }}>
-            বাজার মূল্য ৳{QPG_CUSTOM_PAPER_THEIR_MIN_BDT}–{QPG_CUSTOM_PAPER_THEIR_MAX_BDT}
-          </s>{' '}
-          <Chip tone="gold">{QPG_PRICE_CLAIM_BN}</Chip>{' '}
-          <strong style={{ fontSize: 22 }}>৳{QPG_CUSTOM_PAPER_BDT}</strong>
+          মূল্য: <strong style={{ fontSize: 22 }}>৳{QPG_CUSTOM_PAPER_BDT}</strong>
         </p>
         <p style={{ fontSize: 14, lineHeight: 1.7, margin: 0 }}>
           নম্বর বণ্টন + যা যা লাগবে, লিখে পাঠান — আপনার পরীক্ষার জন্য হাতে বানানো প্রশ্নপত্র। নিজে বানাতে চাইলে{' '}

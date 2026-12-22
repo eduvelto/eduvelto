@@ -115,7 +115,7 @@ export default function QuestionMakerLandingPage() {
         </p>
         <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 8px' }}>
           <strong>Pro:</strong> প্রতি পেপার ৳{data.proPerPaperBdt} অথবা ৳{data.proMonthlyBdt}/মাস অথবা
-          ক্লাসভিত্তিক বার্ষিক ৳{data.cheapestAnnualBdt} থেকে — {data.priceClaimBn}। জলছাপ ছাড়া পরিষ্কার
+          ক্লাসভিত্তিক বার্ষিক ৳{data.cheapestAnnualBdt} থেকে। জলছাপ ছাড়া পরিষ্কার
           PDF, প্রতিষ্ঠানের লোগো, Answer Key শিট, ফন্ট / কলাম / স্পেসিং / লেআউট।{' '}
           <Chip tone="gold" className="ev-qm-chip-wrap">bKash / Nagad-এ পেমেন্ট করে TrxID জমা দিলে যাচাইয়ের পর Pro চালু হয়</Chip>
         </p>

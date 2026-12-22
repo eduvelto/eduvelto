@@ -1,43 +1,18 @@
-// Eduvelto — Pricing page (public, PRICING FINAL — owner 25 Nov 09:34).
-//
-// Route: /pricing (routing-agnostic mount for now; the SSG branch
-// moves public routes under /:lang — SSG merges first, then this
-// route moves under that pattern; see App.tsx).
-//
-// RULE: every Eduvelto generator price = 30% of the equivalent
-// service's listed price (৭০% ছাড়ে), rounded to the nearest ৳10.
-// This table SUPERSEDES all earlier tiers — the 09:19 50% table, and
-// the ৳999/year, ৳799-proposed and ৳1,499-coaching tiers (Gemini
-// proposals) — they must NOT appear as Eduvelto prices anywhere;
-// ৳1,499 appears below ONLY as the struck-through market reference
-// price for Class 9–10. There is NO single all-in-one yearly tier
-// anymore.
-//
-// DISPLAY RULE (owner 25 Nov 17:28 — "onno kono jaigar nam likba na",
-// SUPERSEDES the 09:34 naming rule): NEVER name another website /
-// competitor anywhere on the site. Each tier shows the reference price
-// as the main/original price (struck through), LABELED generically as
-// "বাজার মূল্য" (market price of an equivalent service), then "৭০%
-// ছাড়ে", then OUR price. The reference price MUST be labeled as
-// market price — NEVER as our own former price. NEVER use the
-// six-times-cheaper style claim.
-//
-// Data comes from window.__INITIAL_DATA__ (pre-rendered at build time,
-// zero Firestore reads) — see src/lib/questionMakerInitialData.ts.
-
+// Eduvelto — Pricing page (public).
+// Owner 22 Dec 2026: show only the real price — no reference /
+// market price, no struck-through price, no discount claim, and
+// never name another website/competitor. Amounts come from
+// src/lib/qpgPricing.ts via __INITIAL_DATA__.
 import { useEffect } from 'react';
 import { PageShell } from '../components/PageShell';
-import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
+import { AlertBox, Card, LinkButton } from '../components/ui';
 import {
   getInitialData,
   publishQuestionMakerInitialData,
 } from '../lib/questionMakerInitialData';
 import {
   QPG_CUSTOM_PAPER_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MAX_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MIN_BDT,
   QPG_PAYMENT_NUMBER,
-  QPG_PRICE_CLAIM_BN,
   QPG_WHATSAPP_USERNAME,
   type QpgPriceTier,
 } from '../lib/qpgPricing';
@@ -50,21 +25,13 @@ function TierTable(props: { titleBn: string; tiers: QpgPriceTier[] }) {
         <thead>
           <tr style={{ textAlign: 'left', borderBottom: '2px solid #ddd' }}>
             <th style={{ padding: '6px 4px' }}>প্যাকেজ</th>
-            <th style={{ padding: '6px 4px' }}>বাজার মূল্য</th>
-            <th style={{ padding: '6px 4px' }}></th>
-            <th style={{ padding: '6px 4px' }}>আমাদের মূল্য</th>
+            <th style={{ padding: '6px 4px' }}>মূল্য</th>
           </tr>
         </thead>
         <tbody>
           {props.tiers.map((t) => (
             <tr key={t.id} style={{ borderBottom: '1px solid #eee' }}>
               <td style={{ padding: '6px 4px' }}>{t.nameBn}</td>
-              <td style={{ padding: '6px 4px' }}>
-                <s style={{ color: 'var(--muted)' }}>৳{t.marketBdt.toLocaleString('en-IN')}</s>
-              </td>
-              <td style={{ padding: '6px 4px' }}>
-                <Chip tone="gold">৭০% ছাড়ে</Chip>
-              </td>
               <td style={{ padding: '6px 4px', fontWeight: 700 }}>৳{t.eduveltoBdt.toLocaleString('en-IN')}</td>
             </tr>
           ))}
@@ -84,8 +51,7 @@ export default function PricingPage() {
   return (
     <PageShell titleBn="মূল্য — প্রশ্নপত্র জেনারেটর" titleEn="Pricing — Question Paper Generator" wide className="ev-qpg-theme">
       <AlertBox tone="info">
-        {data.priceClaimBn} — প্রতিটি মূল্য সমতুল্য সেবার বাজার মূল্যের ৩০% (নিকটতম ৳১০-এ গোল করা)।
-        কাটা দামটি বাজার মূল্য — আমাদের আগের দাম নয়। ফ্রি টিয়ার আপাতত থাকছে।
+        নিচের সব দামই আসল দাম। ফ্রি টিয়ার আপাতত থাকছে — মাসে {data.freeMonthlyLimit}টি পেপার।
       </AlertBox>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginTop: 16 }}>
@@ -113,12 +79,6 @@ export default function PricingPage() {
         </Card>
         <Card>
           <h2 style={{ margin: '0 0 4px', fontSize: 17 }}>কাস্টম প্রশ্নপত্র — আমরা বানিয়ে দিই</h2>
-          <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 8px' }}>
-            <s style={{ color: 'var(--muted)' }}>
-              বাজার মূল্য ৳{QPG_CUSTOM_PAPER_THEIR_MIN_BDT}–{QPG_CUSTOM_PAPER_THEIR_MAX_BDT}
-            </s>{' '}
-            <Chip tone="gold">{QPG_PRICE_CLAIM_BN}</Chip>
-          </p>
           <p style={{ fontSize: 22, fontWeight: 700, margin: '0 0 8px' }}>৳{QPG_CUSTOM_PAPER_BDT}/পেপার</p>
           <p style={{ fontSize: 14, lineHeight: 1.7, margin: '0 0 12px' }}>
             নম্বর বণ্টন + যা যা লাগবে লিখে WhatsApp-এ অর্ডার করুন — আমরা হাতে বানিয়ে PDF পাঠিয়ে দিই।

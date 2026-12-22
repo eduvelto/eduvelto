@@ -26,9 +26,9 @@
 // 1 Dec 2026). Never any other
 // site's numbers or claims: their "১২,০০০+ শিক্ষক / ৫ লক্ষ+ প্রশ্ন"
 // stats are THEIRS, not ours, and appear nowhere. NEVER name another
-// website or competitor anywhere (owner 25 Nov 17:28). The ৭০%
-// offer stands alone; the comparison price lives ONLY in the pricing
-// table, labelled generically (never as our former price).
+// website or competitor anywhere. Pricing items show only the
+// real price (owner 22 Dec 2026) — no reference price, no
+// discount claim.
 //
 // AYAT (Surah Al-Alaq, ayah 1) — Arabic ONLY (owner 25 Nov 18:01):
 // the ayat item renders the Arabic text once, with no Bangla or
@@ -108,10 +108,10 @@ export const TICKER_TOOL_ITEMS: Extract<
 export const ANNOUNCEMENT_TICKER_ITEMS: AnnouncementTickerItem[] = [
   { id: 'ayat', kind: 'ayat' },
   {
-    id: 'discount-70',
+    id: 'pricing',
     kind: 'offer',
-    bn: 'সব প্রশ্নপত্রে ৭০% ছাড়ে',
-    en: '70% off all question papers',
+    bn: 'প্রশ্নপত্রের মূল্য — প্রতি পেপার ৳৪৯ থেকে',
+    en: 'Question paper pricing — from BDT 49 per paper',
     href: '/pricing',
   },
   {

@@ -13,9 +13,8 @@
 //     only for guests and as a fallback while the qpg rules are not
 //     yet deployed (the fallback is labelled "ডেমো কোটা, স্থানীয়").
 //   Option 2 — Download Without Eduvelto Watermark (Pro):
-//     ৳49 per paper OR ৳199/month OR class-based annual from ৳150 —
-//     PRICING FINAL (owner 25 Nov 09:34): every price is 30% of the
-//     reference price (৭০% ছাড়ে). Clean PDF + institution logo +
+//     ৳49 per paper OR ৳199/month OR class-based annual from ৳300 —
+//     real prices only (owner 22 Dec 2026). Clean PDF + logo +
 //     optional Answer Key sheet + Word (.docx).
 //     Phase 2: the TrxID form SUBMITS to qpgProOrders (pending-review)
 //     — the admin reviews the TrxID manually and approves/rejects;
@@ -43,7 +42,6 @@ import {
   QPG_CHEAPEST_ANNUAL_BDT,
   QPG_FREE_MONTHLY_LIMIT,
   QPG_PAYMENT_NUMBER,
-  QPG_PRICE_CLAIM_BN,
   QPG_PRICE_TIERS,
   QPG_PRO_MONTHLY_BDT,
   QPG_PRO_PER_PAPER_BDT,
@@ -394,7 +392,7 @@ export function QuestionPaperDownloadDialog(props: {
           <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>
             জলছাপ ছাড়া পরিষ্কার PDF — প্রতিষ্ঠানের নিজস্ব লোগো, ঐচ্ছিক Answer Key শিট। মূল্য: প্রতি পেপার ৳
             {QPG_PRO_PER_PAPER_BDT} অথবা ৳{QPG_PRO_MONTHLY_BDT}/মাস অথবা ক্লাসভিত্তিক বার্ষিক ৳
-            {QPG_CHEAPEST_ANNUAL_BDT} থেকে — {QPG_PRICE_CLAIM_BN}।{' '}
+            {QPG_CHEAPEST_ANNUAL_BDT} থেকে।{' '}
             <Link to="/pricing">সম্পূর্ণ মূল্য তালিকা দেখুন</Link>
           </p>
           <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>

@@ -222,13 +222,13 @@ describe('medical admission is blocked, not built', () => {
   });
 });
 
-describe('pricing truth (PRICING FINAL, owner 25 Nov 09:34)', () => {
-  it('the table is the 70%-off table — our price is 30% of theirs, nearest ৳10', () => {
+describe('pricing truth (real prices only, owner 22 Dec 2026)', () => {
+  it('the table holds only real prices, amounts unchanged', () => {
     // Classes 3–5 tiers were removed from the platform 27 Nov 2026
     // (owner order): 8 tiers remain, cheapest annual ৳300.
     expect(QUESTION_MAKER_INITIAL_DATA.pricing).toHaveLength(8);
     expect(QUESTION_MAKER_INITIAL_DATA.cheapestAnnualBdt).toBe(300);
-    expect(QUESTION_MAKER_INITIAL_DATA.priceClaimBn).toBe('সব প্রশ্নপত্রে ৭০% ছাড়ে');
+    expect(QUESTION_MAKER_INITIAL_DATA).not.toHaveProperty('priceClaimBn');
     const ids = QUESTION_MAKER_INITIAL_DATA.pricing.map((t) => t.id);
     expect(ids).toContain('class-6-8');
     expect(ids).toContain('bundle-6-10');
@@ -240,13 +240,13 @@ describe('pricing truth (PRICING FINAL, owner 25 Nov 09:34)', () => {
     expect(QUESTION_MAKER_INITIAL_DATA.pricing.some((t) => t.eduveltoBdt === 250)).toBe(false);
   });
 
-  it('the pricing page renders the table from __INITIAL_DATA__ with the ৭০% ছাড়ে display rule', () => {
+  it('the pricing page renders the table from __INITIAL_DATA__ with real prices only', () => {
     expect(PRICING_SRC).toContain('data.pricing');
-    expect(PRICING_SRC).toContain('৭০% ছাড়ে');
-    expect(PRICING_SRC).toContain('বাজার মূল্য');
-    expect(PRICING_SRC).toContain('data.priceClaimBn');
-    // NEVER name another website/competitor anywhere on the site
-    // (owner 25 Nov 17:28) — the reference price is "বাজার মূল্য".
+    expect(PRICING_SRC).not.toContain('৭০% ছাড়');
+    expect(PRICING_SRC).not.toContain('বাজার মূল্য');
+    expect(PRICING_SRC).not.toContain('priceClaim');
+    expect(PRICING_SRC).not.toContain('marketBdt');
+    // NEVER name another website/competitor anywhere on the site.
     expect(PRICING_SRC).not.toContain('Eproshnobank');
     expect(PRICING_SRC).not.toContain('Proshnobanai');
     // NEVER "৬ গুণ কম দামে" — theirs is 3.33× ours, not 6×.
@@ -257,7 +257,8 @@ describe('pricing truth (PRICING FINAL, owner 25 Nov 09:34)', () => {
 
   it('no "৬ গুণ কম" claim appears on the landing page either', () => {
     expect(LANDING_SRC).not.toMatch(/৬ গুণ কম/);
-    expect(LANDING_SRC).toContain('data.priceClaimBn');
+    expect(LANDING_SRC).not.toContain('priceClaim');
+    expect(LANDING_SRC).not.toContain('৭০% ছাড়');
     // No competitor name on the landing page either (owner 25 Nov 17:28).
     expect(LANDING_SRC).not.toContain('Eproshnobank');
     expect(LANDING_SRC).not.toContain('Proshnobanai');

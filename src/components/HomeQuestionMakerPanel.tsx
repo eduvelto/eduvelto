@@ -13,7 +13,7 @@
 import { Link } from './LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getInitialData } from '../lib/questionMakerInitialData';
-import { QPG_CUSTOM_PAPER_BDT, QPG_PRICE_CLAIM_EN } from '../lib/qpgPricing';
+import { QPG_CUSTOM_PAPER_BDT } from '../lib/qpgPricing';
 
 export default function HomeQuestionMakerPanel() {
   const { t, lang } = useLanguage();
@@ -41,7 +41,7 @@ export default function HomeQuestionMakerPanel() {
             en: `${freeN} free papers a month (watermarked)`,
           })}
         </li>
-        <li>{t({ bn: data.priceClaimBn, en: QPG_PRICE_CLAIM_EN })}</li>
+        <li>{t({ bn: 'Pro প্রতি পেপার ৳৪৯, মাসিক ৳১৯৯', en: 'Pro BDT 49 per paper, BDT 199/month' })}</li>
         <li>
           <Link to="/omr-evaluator">{t({ bn: 'OMR চেক সম্পূর্ণ ফ্রি', en: 'OMR checking completely free' })}</Link>
         </li>

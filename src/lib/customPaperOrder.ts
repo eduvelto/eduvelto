@@ -7,12 +7,7 @@
 // A Firestore-backed order-tracking collection is a Phase 2 follow-up:
 // it must wait for the merge to resolve the BRT-11 donations drift
 // (see the MVP report §5) so a new collection does not deepen it.
-import {
-  QPG_CUSTOM_PAPER_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MAX_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MIN_BDT,
-  QPG_PAYMENT_NUMBER,
-} from './qpgPricing';
+import { QPG_CUSTOM_PAPER_BDT, QPG_PAYMENT_NUMBER } from './qpgPricing';
 
 /** A custom-paper order request, as the buyer fills it in. */
 export interface CustomPaperOrder {
@@ -81,7 +76,7 @@ export function buildCustomPaperOrderText(o: CustomPaperOrder): string {
     `প্রতিষ্ঠান: ${o.institutionName.trim() || '—'}`,
     `লাগবে: ${o.dateNeeded.trim()}`,
     `নির্দেশনা: ${o.instructions.trim() || '—'}`,
-    `মূল্য: ৳${QPG_CUSTOM_PAPER_BDT} (বাজার মূল্য ৳${QPG_CUSTOM_PAPER_THEIR_MIN_BDT}–${QPG_CUSTOM_PAPER_THEIR_MAX_BDT} → ৭০% ছাড়ে)`,
+    `মূল্য: ৳${QPG_CUSTOM_PAPER_BDT}`,
     `পেমেন্ট: বিকাশ/নগদ ${QPG_PAYMENT_NUMBER} নম্বরে ৳${QPG_CUSTOM_PAPER_BDT} পাঠিয়ে TrxID + শেষ ৩ ডিজিট জানাবেন।`,
   ];
   return lines.join('\n');

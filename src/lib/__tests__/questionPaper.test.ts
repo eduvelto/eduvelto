@@ -342,27 +342,21 @@ describe('paper setup — free text, Pro layout', () => {
     expect(QPG_PRO_PLAN_AMOUNTS['coaching-6-12']).toBe(1350);
   });
 
-  it('every tier is exactly 30% of the market price (70% off) — the owner table, pair by pair', () => {
-    // The owner's table is authoritative (brief 25 Nov 09:34, arithmetic
-    // verified there). NOTE: the brief says "nearest ৳10", but 249×0.3 =
-    // 74.7 → ৳75 in the table — the table follows nearest ৳5 (74.7→75,
-    // while nearest ৳10 would give 70). The table value ৳75 stands;
-    // the rounding wording gap is flagged in the MVP report.
-    const expected: Record<string, [number, number]> = {
-      'class-6-8': [300, 999],
-      'class-9-10': [450, 1499],
-      'class-11-12': [390, 1299],
-      'per-subject': [75, 249],
-      'subject-teacher': [210, 699],
-      'bundle-6-8': [750, 2499],
-      'bundle-6-10': [1050, 3499],
-      'coaching-6-12': [1350, 4499],
+  it('every tier shows only its real price (owner 22 Dec 2026)', () => {
+    const expected: Record<string, number> = {
+      'class-6-8': 300,
+      'class-9-10': 450,
+      'class-11-12': 390,
+      'per-subject': 75,
+      'subject-teacher': 210,
+      'bundle-6-8': 750,
+      'bundle-6-10': 1050,
+      'coaching-6-12': 1350,
     };
     expect(QPG_PRICE_TIERS).toHaveLength(Object.keys(expected).length);
     for (const t of QPG_PRICE_TIERS) {
-      expect([t.eduveltoBdt, t.marketBdt]).toEqual(expected[t.id]);
-      // Effective rule the table follows: 30%, nearest ৳5.
-      expect(t.eduveltoBdt).toBe(Math.round((t.marketBdt * 0.3) / 5) * 5);
+      expect(t.eduveltoBdt).toBe(expected[t.id]);
+      expect(t).not.toHaveProperty('marketBdt');
     }
   });
 

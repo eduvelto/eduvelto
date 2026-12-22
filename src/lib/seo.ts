@@ -1690,14 +1690,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/pricing': {
     title: 'মূল্য — প্রশ্নপত্র জেনারেটর Pro | Eduvelto',
     description:
-      'মূল্য — ফ্রি ৳০ (মাসে ৩টি পেপার), প্রতি পেপার ৳৪৯, মাসিক ৳১৯৯, ক্লাসভিত্তিক বার্ষিক ৳১৫০ থেকে — সব প্রশ্নপত্রে ৭০% ছাড়ে। Eduvelto।',
+      'মূল্য — ফ্রি ৳০ (মাসে ৩টি পেপার), প্রতি পেপার ৳৪৯, মাসিক ৳১৯৯, ক্লাসভিত্তিক বার্ষিক ৳৩০০ থেকে। Eduvelto।',
     crumb: 'মূল্য',
     titleEn: 'Pricing — Question Paper Generator Pro | Eduvelto',
     descriptionEn:
       // English descriptions must carry no Bangla-block characters
       // (26 Nov 2026, Day 1 audit fix): ৳ (U+09F3) is in the Bengali
       // block, so prices here use BDT instead.
-      'Pricing — Free BDT 0 (3 papers/month), per paper BDT 49, monthly BDT 199, class-based annual from BDT 150 — 70% off all question papers. Eduvelto.',
+      'Pricing — Free BDT 0 (3 papers/month), per paper BDT 49, monthly BDT 199, class-based annual from BDT 300. Eduvelto.',
     crumbEn: 'Pricing',
   },
   '/omr-evaluator': {
@@ -1714,7 +1714,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/custom-paper': {
     title: 'কাস্টম প্রশ্নপত্র — আমরা বানিয়ে দিই | Eduvelto',
     description:
-      'কাস্টম প্রশ্নপত্র — নম্বর বণ্টন + যা যা লাগবে লিখে WhatsApp-এ অর্ডার করুন, আমরা হাতে বানিয়ে PDF পাঠিয়ে দিই। ৳৪৯/পেপার — সব প্রশ্নপত্রে ৭০% ছাড়ে। Eduvelto।',
+      'কাস্টম প্রশ্নপত্র — নম্বর বণ্টন + যা যা লাগবে লিখে WhatsApp-এ অর্ডার করুন, আমরা হাতে বানিয়ে PDF পাঠিয়ে দিই। ৳৪৯/পেপার। Eduvelto।',
     crumb: 'কাস্টম প্রশ্নপত্র',
     titleEn: 'Custom Question Paper — We Make It For You | Eduvelto',
     descriptionEn:
@@ -1722,7 +1722,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       // at 160; 'and requirements' dropped, meaning unchanged. ৳ is
       // in the Bengali block, so the price here uses BDT instead —
       // English descriptions must carry no Bangla-block characters.)
-      'Custom question paper — send your mark distribution on WhatsApp, we build it by hand and deliver the PDF. BDT 49/paper — 70% off all question papers. Eduvelto.',
+      'Custom question paper — send your mark distribution on WhatsApp, we build it by hand and deliver the PDF. BDT 49/paper. Eduvelto.',
     crumbEn: 'Custom Paper',
   },
   // App routes (23:00 check, 25 Nov 2026; routes fix 8fdd9d1):

@@ -33,8 +33,7 @@ import {
 } from './qpgPricing';
 
 /** Pro plan ids + exact amounts — single source of truth lives in
- *  ./qpgPricing (PRICING FINAL, owner 25 Nov 09:34: 30% of
- *  Eproshnobank, i.e. 70% off, rounded to the nearest ৳10). */
+ *  ./qpgPricing (real prices only, owner 22 Dec 2026). */
 export type { QpgProPlan } from './qpgPricing';
 export { QPG_PRO_PLAN_AMOUNTS };
 

@@ -1,16 +1,11 @@
-// Done-for-you custom paper service (owner 25 Nov 10:50, "koro") —
-// price ৳49/paper (70%-rule: theirs ৳150–200 → ৳45–60, set at ৳49).
+// Done-for-you custom paper service — real price ৳49/paper
+// (owner 22 Dec 2026: show only the real price).
 // The ৳29 override (10:52) was REVERSED at 10:53 ("tahole 49 rhako")
 // — ৳29 must NOT appear as the price anywhere; these tests pin ৳49.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import {
-  QPG_CUSTOM_PAPER_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MAX_BDT,
-  QPG_CUSTOM_PAPER_THEIR_MIN_BDT,
-  QPG_PRICE_CLAIM_BN,
-} from '../questionPaper';
+import { QPG_CUSTOM_PAPER_BDT } from '../questionPaper';
 import {
   buildCustomPaperOrderText,
   emptyCustomPaperOrder,
@@ -39,14 +34,8 @@ const validOrder = (): CustomPaperOrder => ({
 });
 
 describe('custom paper service pricing (owner 25 Nov 10:50 + reversal 10:53)', () => {
-  it('is ৳49/paper — inside the 70%-rule range, and ৳29 is gone', () => {
+  it('is ৳49/paper — the real price, shown plain, and ৳29 is gone', () => {
     expect(QPG_CUSTOM_PAPER_BDT).toBe(49);
-    expect(QPG_CUSTOM_PAPER_THEIR_MIN_BDT).toBe(150);
-    expect(QPG_CUSTOM_PAPER_THEIR_MAX_BDT).toBe(200);
-    // 30% of theirs: 150×0.3=45 … 200×0.3=60 — ৳49 sits inside.
-    expect(QPG_CUSTOM_PAPER_BDT).toBeGreaterThanOrEqual(45);
-    expect(QPG_CUSTOM_PAPER_BDT).toBeLessThanOrEqual(60);
-    expect(QPG_PRICE_CLAIM_BN).toContain('৭০% ছাড়ে');
   });
 
   it('validates the required fields (class, subject, marks, date needed)', () => {
@@ -68,7 +57,9 @@ describe('custom paper service pricing (owner 25 Nov 10:50 + reversal 10:53)', (
     expect(text).toContain('গণিত');
     expect(text).toContain('মোট নম্বর: 100');
     expect(text).toContain('ক-বিভাগ ২০, খ-বিভাগ ৩০, গ-বিভাগ ৫০');
-    expect(text).toContain('৳49');
+    expect(text).toContain('মূল্য: ৳49');
+    expect(text).not.toContain('বাজার মূল্য');
+    expect(text).not.toContain('৭০% ছাড়');
     expect(text).toContain('TrxID');
     expect(text).not.toContain('৳29');
     // Hide-number rule: the pasted order text must never carry the
@@ -90,7 +81,8 @@ describe('custom paper page (/custom-paper)', () => {
   it('orders via the branded WhatsApp redirect, never the raw number', () => {
     expect(PAGE_SRC).toContain('QPG_WHATSAPP_URL');
     expect(PAGE_SRC).toContain('অর্ডারের বিবরণ কপি করুন');
-    expect(PAGE_SRC).toContain('QPG_PRICE_CLAIM_BN');
+    expect(PAGE_SRC).not.toContain('QPG_PRICE_CLAIM');
+    expect(PAGE_SRC).not.toContain('বাজার মূল্য');
     expect(PAGE_SRC).toContain('QPG_PAYMENT_NUMBER');
     expect(PAGE_SRC).not.toContain('8801975225751');
     expect(PAGE_SRC).not.toContain('wa.me/8801975225751');
@@ -104,10 +96,11 @@ describe('custom paper page (/custom-paper)', () => {
     expect(PAGE_SRC).toContain('buildQpgCustomOrder');
   });
 
-  it('is linked from the pricing page with the 70% display', () => {
+  it('is linked from the pricing page with the real price only', () => {
     expect(PRICING_SRC).toContain('/custom-paper');
     expect(PRICING_SRC).toContain('কাস্টম প্রশ্নপত্র — আমরা বানিয়ে দিই');
     expect(PRICING_SRC).toContain('QPG_CUSTOM_PAPER_BDT');
-    expect(PRICING_SRC).toContain('QPG_CUSTOM_PAPER_THEIR_MIN_BDT');
+    expect(PRICING_SRC).not.toContain('THEIR_');
+    expect(PRICING_SRC).not.toContain('বাজার মূল্য');
   });
 });

@@ -48,7 +48,7 @@ export interface QpgCustomOrderDoc {
   institutionName: string;
   dateNeeded: string;
   instructions: string;
-  /** Fixed ৳49/paper (70%-rule). */
+  /** Fixed real price: ৳49/paper. */
   priceBdt: number;
   trxId?: string;
   status: QpgCustomOrderStatus;

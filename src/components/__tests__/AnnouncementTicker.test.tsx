@@ -105,7 +105,8 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
 
   it('rotates OUR offers only, linked to our pages', async () => {
     const html = await renderTicker('bn');
-    expect(html).toContain('সব প্রশ্নপত্রে ৭০% ছাড়ে');
+    expect(html).toContain('প্রশ্নপত্রের মূল্য — প্রতি পেপার ৳৪৯ থেকে');
+    expect(html).not.toContain('৭০% ছাড়');
     expect(html).toContain('মাসে ৩টা ফ্রি প্রশ্নপত্র');
     expect(html).toContain('OMR চেক সম্পূর্ণ ফ্রি');
     // Rendered hrefs carry the language prefix (20 Dec 2026
@@ -115,7 +116,8 @@ describe('AnnouncementTicker content (owner 25 Nov 10:03 + 18:01)', () => {
     expect(html).toContain('href="/bn/omr-evaluator"');
     // English mode: the same offer, still with no competitor named.
     const htmlEn = await renderTicker('en');
-    expect(htmlEn).toContain('70% off all question papers');
+    expect(htmlEn).toContain('Question paper pricing — from BDT 49 per paper');
+    expect(htmlEn).not.toContain('70% off');
   });
 
   it('rotates ALL our real features, each linked to its page', async () => {
@@ -245,7 +247,7 @@ describe('AnnouncementTicker mockup-4 design (owner 30 Nov 21:46)', () => {
 
   it('badges offers NEW, tools TOOLS, Jobs green — and the ayat carries no badge', async () => {
     const html = await renderTicker('bn');
-    // Offers (70% off, free papers, OMR) carry the gold NEW pill.
+    // Offers (pricing, free papers, OMR) carry the gold NEW pill.
     expect(html).toContain('ev-ticker-badge-new');
     expect(html).toContain('>NEW<');
     // The 312 tools carry the blue TOOLS pill.

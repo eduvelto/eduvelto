@@ -48,7 +48,6 @@ import {
   QPG_FREE_MONTHLY_LIMIT,
   QPG_NATURE_OPTIONS,
   QPG_PAPER_TEMPLATES,
-  QPG_PRICE_CLAIM_BN,
   QPG_PRIMARY_TERMS,
   QPG_SECONDARY_EXAM_KINDS,
   QPG_SECTION_TYPES,
@@ -1900,7 +1899,7 @@ export default function QuestionPaperGeneratorPage() {
       <p style={{ fontSize: 13, color: 'var(--muted)', margin: '12px 0 4px' }}>
         ফ্রি: প্রতি মাসে {QPG_FREE_MONTHLY_LIMIT}টি পেপার (এই মাসে ব্যবহার {usage.used}/{usage.limit}
         {usageSource === 'demo' ? ' — ডেমো কোটা, স্থানীয়' : ''})। Pro: প্রতি পেপার ৳{QPG_PRO_PER_PAPER_BDT} অথবা ৳{QPG_PRO_MONTHLY_BDT}/মাস অথবা
-        ক্লাসভিত্তিক বার্ষিক ৳{QPG_CHEAPEST_ANNUAL_BDT} থেকে — {QPG_PRICE_CLAIM_BN}।{' '}
+        ক্লাসভিত্তিক বার্ষিক ৳{QPG_CHEAPEST_ANNUAL_BDT} থেকে।{' '}
       </p>
       <p style={{ fontSize: 13, lineHeight: 1.7, margin: '0 0 12px' }}>
         প্রশ্নপত্র দুইভাবে পাবেন। (১) নিজে বানান — জেনারেটরে ফ্রি ৩টি পেপার/মাস (জলছাপসহ PDF); জলছাপ ছাড়া

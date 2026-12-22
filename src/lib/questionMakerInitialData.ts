@@ -18,7 +18,6 @@
 import {
   QPG_CHEAPEST_ANNUAL_BDT,
   QPG_FREE_MONTHLY_LIMIT,
-  QPG_PRICE_CLAIM_BN,
   QPG_PRICE_TIERS,
   QPG_WHATSAPP_URL,
   type QpgPriceTier,
@@ -28,14 +27,11 @@ export interface QpgInitialData {
   freeMonthlyLimit: number;
   proPerPaperBdt: number;
   proMonthlyBdt: number;
-  /** PRICING FINAL (owner 25 Nov 09:34): every tier is 30% of
-   *  Eproshnobank's equivalent (70% off), rounded to the nearest ৳10.
-   *  No single all-in-one yearly tier exists anymore. */
+  /** Real prices only (owner 22 Dec 2026): no reference price,
+   *  no discount claim. No single all-in-one yearly tier. */
   pricing: QpgPriceTier[];
   /** Cheapest annual tier (for the dialog's Pro summary). */
   cheapestAnnualBdt: number;
-  /** The only honest price claim. */
-  priceClaimBn: string;
   /** Payment-confirmation WhatsApp (owner 25 Nov 10:16–10:17, FINAL):
    *  https://wa.me/eduvelto — username @eduvelto. */
   whatsappUrl: string;
@@ -53,7 +49,6 @@ export const QUESTION_MAKER_INITIAL_DATA: QpgInitialData = {
   proMonthlyBdt: 199,
   pricing: QPG_PRICE_TIERS,
   cheapestAnnualBdt: QPG_CHEAPEST_ANNUAL_BDT,
-  priceClaimBn: QPG_PRICE_CLAIM_BN,
   whatsappUrl: QPG_WHATSAPP_URL,
   verifiedQuestionCount: 35,
   verifiedBatchLabelBn: 'BCS ইংরেজি ব্যাচ ১ (মালিক-যাচাইকৃত, ২২ নভেম্বর ২০২৬)',
