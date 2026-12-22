@@ -1771,11 +1771,11 @@ describe('resolveRouteSeo — AdSense Part 1 noindex + BCS English practice (23 
     }
   });
 
-  it('practice hub says practice is live (no count); mocks still in preparation', () => {
+  it('practice hub says practice is live (no count, no unfinished wording)', () => {
     const hub = resolveRouteSeo('/jobs/bcs/practice/english')!;
     expect(hub.description).toContain('ব্যাকরণ, শব্দভান্ডার ও রিডিং');
     expect(hub.description).not.toContain('৩৫টি');
-    expect(hub.description).toContain('প্রস্তুত হচ্ছে');
+    expect(hub.description).not.toContain('প্রস্তুত হচ্ছে');
   });
 
   it('practice hub emits an ItemList of exactly its 3 child sections', () => {
@@ -1819,11 +1819,11 @@ describe('resolveRouteSeo — AdSense Part 1 noindex + BCS English practice (23 
     ]);
   });
 
-  it('/jobs copy now says BCS English practice is live; mocks still in preparation', () => {
+  it('/jobs copy says practice and syllabus mocks are available', () => {
     for (const path of ['/jobs', '/jobs/common']) {
       const seo = resolveRouteSeo(path)!;
-      expect(seo.description, path).toContain('বিসিএস ইংরেজি অনুশীলন এখন চালু');
-      expect(seo.description, path).toContain('মক পরীক্ষা এখনো প্রস্তুত হচ্ছে');
+      expect(seo.description, path).toContain('অনুশীলন');
+      expect(seo.description, path).not.toContain('প্রস্তুত হচ্ছে');
     }
     // Audit m22 (24 Nov 2026): the BCS sentence was irrelevant on
     // admission pages — it must NOT appear there any more; the
@@ -2866,13 +2866,13 @@ describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 
 
   it('the hub entries are unchanged', () => {
     expect(resolveRouteSeo('/jobs/practice-drafts')!.title).toBe(
-      'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
+      'চাকরি পরীক্ষার অনুশীলন প্রশ্ন | Eduvelto',
     );
     expect(resolveRouteSeo('/admissions/practice-drafts')!.title).toBe(
-      'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
+      'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন | Eduvelto',
     );
     expect(resolveRouteSeo('/jobs/practice-drafts', 'en')!.title).toBe(
-      'Job Exam Practice Questions (Drafts) | Eduvelto',
+      'Job Exam Practice Questions | Eduvelto',
     );
   });
 });

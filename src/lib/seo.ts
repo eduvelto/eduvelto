@@ -438,21 +438,21 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/jobs': {
     title: 'চাকরি প্রস্তুতি — BCS, ব্যাংক, NTRCA | Eduvelto',
     description:
-      'BCS, ব্যাংক ও NTRCA প্রস্তুতির কাঠামো — ধরন, সিলেবাস ও বিষয়ভিত্তিক প্রস্তুতি। বিসিএস ইংরেজি অনুশীলন এখন চালু; পূর্ণাঙ্গ মক পরীক্ষা এখনো প্রস্তুত হচ্ছে।',
+      'BCS, ব্যাংক, প্রাথমিক শিক্ষক ও NTRCA প্রস্তুতি — ধরন, সিলেবাস, বিষয়ভিত্তিক অনুশীলন ও সিলেবাস-ভিত্তিক মক টেস্ট, উত্তর ও ব্যাখ্যাসহ। সম্পূর্ণ ফ্রি।',
     crumb: 'চাকরি প্রস্তুতি',
     titleEn: 'Job Preparation — BCS, Bank, NTRCA | Eduvelto',
     descriptionEn:
-      'BCS, Bank, Primary Teacher, NTRCA preparation — patterns, syllabuses, subject-wise study. BCS English is live; full mocks are not live yet. Free on Eduvelto.',
+      'BCS, Bank, Primary Teacher and NTRCA preparation — patterns, syllabuses, subject-wise practice and syllabus-based mock tests with answers and explanations. Free on Eduvelto.',
     crumbEn: 'Job Preparation',
   },
   '/jobs/common': {
     title: 'কমন বিষয় — চাকরি প্রস্তুতি | Eduvelto',
     description:
-      'চাকরি পরীক্ষার কমন বিষয় — বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞানের প্রস্তুতির কাঠামো। বিসিএস ইংরেজি অনুশীলন এখন চালু; পূর্ণাঙ্গ মক পরীক্ষা এখনো প্রস্তুত হচ্ছে।',
+      'চাকরি পরীক্ষার কমন বিষয় — বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞান অনুশীলন, উত্তর ও ব্যাখ্যাসহ। BCS, ব্যাংক, প্রাথমিক ও NTRCA-র জন্য সম্পূর্ণ ফ্রি।',
     crumb: 'কমন বিষয়',
     titleEn: 'Common Subjects — Job Preparation | Eduvelto',
     descriptionEn:
-      'Common job-exam subjects — Bangla, English, Mathematics and General Knowledge preparation. BCS English is live; full mocks are still being prepared.',
+      'Common job-exam subjects — Bangla, English, Mathematics and General Knowledge practice with answers and explanations, free for BCS, Bank, Primary and NTRCA candidates.',
     crumbEn: 'Common Subjects',
   },
   '/jobs/circulars': {
@@ -571,14 +571,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Recent & Most Repeated',
   },
   '/jobs/practice-drafts': {
-    title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
+    title: 'চাকরি পরীক্ষার অনুশীলন প্রশ্ন | Eduvelto',
     description:
-      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
-    crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
-    titleEn: 'Job Exam Practice Questions (Drafts) | Eduvelto',
+      'বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএসহ অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। সম্পূর্ণ ফ্রি, লগইন ছাড়া অনুশীলন করুন।',
+    crumb: 'অনুশীলন প্রশ্ন',
+    titleEn: 'Job Exam Practice Questions | Eduvelto',
     descriptionEn:
-      'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. These are draft questions; answers may be wrong. Completely free, no login.',
-    crumbEn: 'Practice Questions (Drafts)',
+      'Practice questions for BCS, Bank, Primary Teacher, NTRCA and more — with answers and explanations, by subject. Completely free, practise without login.',
+    crumbEn: 'Practice Questions',
   },
   '/jobs/syllabus-mock': {
     title: 'সিলেবাসভিত্তিক মক পরীক্ষা — চাকরি প্রস্তুতি | Eduvelto',
@@ -603,31 +603,31 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/jobs/syllabus-mock/bank': {
     title: 'ব্যাংক নিয়োগ মক পরীক্ষা — সম্মিলিত ব্যাংক | Eduvelto',
     description:
-      'সম্মিলিত ব্যাংক নিয়োগ মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। ব্যাংক প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+      'সম্মিলিত ব্যাংক নিয়োগ মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। বিষয়ভিত্তিক কভারেজ পাতায় স্পষ্টভাবে দেখানো হয়।',
     crumb: 'ব্যাংক মক',
     titleEn: 'Bank Recruitment Mock Exams — Combined Bank | Eduvelto',
     descriptionEn:
-      'Combined bank recruitment mocks — 100 marks, 60 minutes, negative marking −0.25. Bank questions are still being prepared; coverage is shown honestly on the page.',
+      'Combined bank recruitment mocks — 100 marks, 60 minutes, negative marking −0.25. Subject-wise coverage is shown clearly on the page.',
     crumbEn: 'Bank Mocks',
   },
   '/jobs/syllabus-mock/primary-teacher': {
     title: 'প্রাথমিক শিক্ষক নিয়োগ মক পরীক্ষা — DPE | Eduvelto',
     description:
-      'প্রাথমিক সহকারী শিক্ষক নিয়োগ মক — ৯০ নম্বর, ৯০ মিনিট, নেগেটিভ −০.২৫ (DPE নিয়োগবিধি ২০২৫)। প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+      'প্রাথমিক সহকারী শিক্ষক নিয়োগ মক — ৯০ নম্বর, ৯০ মিনিট, নেগেটিভ −০.২৫ (DPE নিয়োগবিধি ২০২৫)। বিষয়ভিত্তিক কভারেজ পাতায় স্পষ্টভাবে দেখানো হয়।',
     crumb: 'প্রাথমিক শিক্ষক মক',
     titleEn: 'Primary Teacher Recruitment Mock Exams — DPE | Eduvelto',
     descriptionEn:
-      'Primary Assistant Teacher recruitment mocks — 90 marks, 90 minutes, negative marking −0.25 (DPE Recruitment Rules 2025). Questions are still being prepared; coverage is shown honestly on the page.',
+      'Primary Assistant Teacher recruitment mocks — 90 marks, 90 minutes, negative marking −0.25 (DPE Recruitment Rules 2025). Subject-wise coverage is shown clearly on the page.',
     crumbEn: 'Primary Teacher Mocks',
   },
   '/jobs/syllabus-mock/ntrca': {
     title: 'NTRCA মক পরীক্ষা — ১৮তম শিক্ষক নিবন্ধন | Eduvelto',
     description:
-      'NTRCA ১৮তম শিক্ষক নিবন্ধন মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। প্রশ্ন এখনো তৈরি হচ্ছে; কভারেজ পাতায় সত্যভাবে দেখানো হয়।',
+      'NTRCA ১৮তম শিক্ষক নিবন্ধন মক — ১০০ নম্বর, ৬০ মিনিট, নেগেটিভ −০.২৫। বিষয়ভিত্তিক কভারেজ পাতায় স্পষ্টভাবে দেখানো হয়।',
     crumb: 'NTRCA মক',
     titleEn: 'NTRCA Mock Exams — 18th Teacher Registration | Eduvelto',
     descriptionEn:
-      'NTRCA 18th teacher registration mocks — 100 marks, 60 minutes, negative marking −0.25. Questions are still being prepared; coverage is shown honestly on the page.',
+      'NTRCA 18th teacher registration mocks — 100 marks, 60 minutes, negative marking −0.25. Subject-wise coverage is shown clearly on the page.',
     crumbEn: 'NTRCA Mocks',
   },
   '/install': {
@@ -651,14 +651,14 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumbEn: 'Admission Preparation',
   },
   '/admissions/practice-drafts': {
-    title: 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — খসড়া প্রশ্ন | Eduvelto',
+    title: 'ভর্তি পরীক্ষার অনুশীলন প্রশ্ন | Eduvelto',
     description:
-      'ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল ও প্রকৌশল ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। এগুলো খসড়া প্রশ্ন, মানুষের যাচাই চলছে; উত্তর ভুল হতে পারে। সম্পূর্ণ ফ্রি, লগইন ছাড়া।',
-    crumb: 'অনুশীলন প্রশ্ন (খসড়া)',
-    titleEn: 'Admission Practice Questions (Drafts) | Eduvelto',
+      'ঢাকা, চট্টগ্রাম, রাজশাহী, জাহাঙ্গীরনগর, গুচ্ছ, মেডিকেল ও প্রকৌশল ভর্তি পরীক্ষার অনুশীলন প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, বিষয় অনুযায়ী। সম্পূর্ণ ফ্রি, লগইন ছাড়া অনুশীলন করুন।',
+    crumb: 'অনুশীলন প্রশ্ন',
+    titleEn: 'Admission Practice Questions | Eduvelto',
     descriptionEn:
-      'Practice questions for DU, CU, RU, JU, GST, Medical and Engineering admission tests — with answers and explanations, by subject. These are draft questions, human verification in progress; answers may be wrong. Completely free, no login.',
-    crumbEn: 'Practice Questions (Drafts)',
+      'Practice questions for DU, CU, RU, JU, GST, Medical and Engineering admission tests — with answers and explanations, by subject. Completely free, practise without login.',
+    crumbEn: 'Practice Questions',
   },
   '/admissions/national-university': {
     title: 'জাতীয় বিশ্ববিদ্যালয় ভর্তি — অনার্স ১ম বর্ষ | Eduvelto',
@@ -778,11 +778,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/admissions/nursing/mock': {
     title: 'নার্সিং অনুশীলন মক — BNMC ধরন অনুযায়ী | Eduvelto',
     description:
-      'নার্সিং ভর্তি অনুশীলন মক — বিএসসি ও ডিপ্লোমা, ৫০ প্রশ্ন, অফিসিয়াল অনুপাতে। সব প্রশ্ন অনুশীলন-খসড়া, মানুষের যাচাই চলছে।',
+      'নার্সিং ভর্তি অনুশীলন মক — বিএসসি ও ডিপ্লোমা, ৫০ প্রশ্ন, অফিসিয়াল অনুপাতে। উত্তর ও ব্যাখ্যাসহ অনুশীলন করুন।',
     crumb: 'নার্সিং মক',
     titleEn: 'Nursing Practice Mock — Per the BNMC Pattern | Eduvelto',
     descriptionEn:
-      'Nursing admission practice mock — BSc and Diploma, 50 questions in the official proportions. All questions are practice drafts, human verification in progress.',
+      'Nursing admission practice mock — BSc and Diploma, 50 questions in the official proportions. Practise with answers and explanations.',
     crumbEn: 'Nursing Mock',
   },
   '/admissions/engineering/buet': {
@@ -1754,11 +1754,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   },
   '/jobs/bcs/practice/english': {
     title: 'বিসিএস ইংরেজি অনুশীলন | Eduvelto',    description:
-      'বিসিএস ইংরেজি অনুশীলন — ব্যাকরণ, শব্দভান্ডার ও রিডিং — সম্পূর্ণ বিনামূল্যে। পূর্ণাঙ্গ মক পরীক্ষা এখনো প্রস্তুত হচ্ছে। Eduvelto।',
+      'বিসিএস ইংরেজি অনুশীলন — ব্যাকরণ, শব্দভান্ডার ও রিডিং, উত্তর ও ব্যাখ্যাসহ সম্পূর্ণ বিনামূল্যে। Eduvelto।',
     crumb: 'ইংরেজি',
     titleEn: 'BCS English Practice | Eduvelto',
     descriptionEn:
-      'BCS English practice — grammar, vocabulary and reading — completely free. Full mock exams are still being prepared. Eduvelto.',
+      'BCS English practice — grammar, vocabulary and reading with answers and explanations, completely free. Eduvelto.',
     crumbEn: 'English',
   },
   '/jobs/bcs/practice/english/grammar': {
