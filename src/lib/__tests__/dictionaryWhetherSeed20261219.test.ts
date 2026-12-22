@@ -19,6 +19,9 @@ describe('whether seed entry', () => {
   });
 
   it('stays on the thin/noindex list (no invented enrichment)', () => {
-    expect(THIN_DICTIONARY_WORDS.has('whether')).toBe(true);
+    // Lifted out of thin 22 Dec 2026 (lane2: synonym 'if' +
+    // enrichment second example/usage; IPA/Bangla example/
+    // collocations already present).
+    expect(THIN_DICTIONARY_WORDS.has('whether')).toBe(false);
   });
 });

@@ -3241,7 +3241,12 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // gosh/heck/whoa/yep/yo; whether + aah stay thin).
     // 63 after thin-word batch 158/253/96 (22 Dec 2026) lifted 12
     // interjections (ah/aha/eh/ha/hmm/huh/mhm/mmm/uh/uh-huh/um/erm).
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(63);
+    // 16 after lane2 thin batch 22 Dec 2026 (synonyms-159 +
+    // bn-examples-254 + collocations-97 + enrichment-54 + IPA for
+    // 59 words lifted 47 abbreviations/units/function words;
+    // 16 proper names stay thin — no genuine synonyms/CEFR/
+    // word-family/collocations exist for them).
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(16);
   });
 });
 
