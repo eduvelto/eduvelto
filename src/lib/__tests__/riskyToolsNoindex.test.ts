@@ -1,5 +1,5 @@
 // Risky-tools noindex/delink (owner decision 20 Dec 2026, AdSense
-// Step 1 audit section M): 13 tools stay in the registry but are
+// Step 1 audit section M): 14 tools stay in the registry but are
 // noindex, follow + self-canonical, no hreflang, out of the
 // sitemap, and delinked from menu/home/footer/tools hub. The 3
 // unpublished health tools 302 to the health category hub and are
@@ -46,6 +46,7 @@ const EXPECTED_RISKY = [
   'lucky-number-calculator',
   'destiny-number-calculator',
   'chinese-zodiac-calculator',
+  'zodiac-sign-calculator',
   'zalgo-text-generator',
   'invisible-character-generator',
   'ai-text-humanizer',
@@ -80,7 +81,7 @@ function mockContext(url: string, assetHtml?: string) {
 }
 
 describe('risky tool lists (parity across runtime/prerender/Function)', () => {
-  it('is exactly the owner-decided 13, with the last 3 unpublished', () => {
+  it('is exactly the owner-decided 14, with the last 3 unpublished', () => {
     expect([...RISKY_TOOL_SLUGS]).toEqual(EXPECTED_RISKY);
     expect([...UNPUBLISHED_TOOL_SLUGS]).toEqual(EXPECTED_UNPUBLISHED);
     expect(PRERENDER_RISKY).toEqual(EXPECTED_RISKY);
@@ -128,7 +129,7 @@ describe('runtime SEO (prerender head comes from the same resolver)', () => {
 });
 
 describe('prerender + sitemap', () => {
-  it('all 13 are sitemap-excluded; hub and safe tools are not', () => {
+  it('all 14 are sitemap-excluded; hub and safe tools are not', () => {
     for (const slug of EXPECTED_RISKY) {
       expect(isSitemapExcludedThinPath(`/tools/${slug}`), slug).toBe(true);
     }
@@ -137,7 +138,7 @@ describe('prerender + sitemap', () => {
     expect(isSitemapExcludedThinPath('/tools/bmi-calculator')).toBe(false);
   });
 
-  it('unpublished 3 are not prerendered; live 10 still are', () => {
+  it('unpublished 3 are not prerendered; live 11 still are', () => {
     expect([...PRERENDER_EXCLUDED_TOOL_SLUGS].sort()).toEqual(
       [...EXPECTED_UNPUBLISHED].sort(),
     );
@@ -149,7 +150,7 @@ describe('prerender + sitemap', () => {
     }
   });
 
-  it('committed public/sitemap.xml lists none of the 13', () => {
+  it('committed public/sitemap.xml lists none of the 14', () => {
     const xml = readFileSync(join(process.cwd(), 'public', 'sitemap.xml'), 'utf8');
     for (const slug of EXPECTED_RISKY) {
       expect(xml, slug).not.toContain(`/tools/${slug}<`);
@@ -161,7 +162,7 @@ describe('prerender + sitemap', () => {
 });
 
 describe('Cloudflare Function agreement', () => {
-  it('edge noindex, follow for all 13 in bn/en/bare forms', () => {
+  it('edge noindex, follow for all 14 in bn/en/bare forms', () => {
     for (const slug of EXPECTED_RISKY) {
       for (const path of [`/bn/tools/${slug}`, `/en/tools/${slug}`, `/tools/${slug}`]) {
         expect(isNoindexPath(path), path).toBe(true);
@@ -211,19 +212,21 @@ describe('Cloudflare Function agreement', () => {
   });
 });
 
-describe('hub-delisted zodiac (22 Dec 2026, AdSense lane E)', () => {
-  it('zodiac-sign-calculator is delisted from listings but NOT risky-listed', () => {
-    // Same astrology family as chinese-zodiac/daily-horoscope, but
-    // the owner-decided risky list stays exactly 13 — delisting
-    // only removes it from hub/category/life/ticker/related
-    // listings; the direct URL stays live and indexable until the
-    // owner decides on noindex.
-    expect([...HUB_DELISTED_TOOL_SLUGS]).toEqual(['zodiac-sign-calculator']);
+describe('zodiac noindex (owner decision 22 Dec 2026)', () => {
+  it('zodiac-sign-calculator is risky-listed, noindex and delisted from listings', () => {
+    // Same astrology family as chinese-zodiac/daily-horoscope.
+    // Delisted from listings 22 Dec 2026 (lane E); the owner then
+    // decided "noindex koro" the same day, so it joined the risky
+    // list: noindex, follow in bn+en, out of the sitemap, direct
+    // URL stays live (tool NOT deleted).
+    expect([...HUB_DELISTED_TOOL_SLUGS]).toEqual([]);
     expect(isHubDelistedToolSlug('zodiac-sign-calculator')).toBe(true);
-    expect(isRiskyToolSlug('zodiac-sign-calculator')).toBe(false);
+    expect(isRiskyToolSlug('zodiac-sign-calculator')).toBe(true);
     expect(toolBySlug('zodiac-sign-calculator')).toBeDefined();
     for (const lang of ['bn', 'en'] as const) {
-      expect(resolveRouteSeo('/tools/zodiac-sign-calculator', lang)!.robots).toBeUndefined();
+      expect(resolveRouteSeo('/tools/zodiac-sign-calculator', lang)!.robots).toBe(
+        'noindex, follow',
+      );
     }
     const hrefs = ANNOUNCEMENT_TICKER_ITEMS.flatMap((i) =>
       i.kind === 'ayat' ? [] : [i.href],

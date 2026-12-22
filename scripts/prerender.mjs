@@ -1275,6 +1275,7 @@ export const RISKY_TOOL_SLUGS = [
   'lucky-number-calculator',
   'destiny-number-calculator',
   'chinese-zodiac-calculator',
+  'zodiac-sign-calculator',
   'zalgo-text-generator',
   'invisible-character-generator',
   'ai-text-humanizer',

@@ -1,7 +1,7 @@
 // Eduvelto — risky / low-value tools (owner decision, 20 Dec 2026,
 // AdSense Step 1 audit section M).
 //
-// These 13 tools stay in the registry (NOT deleted) but are
+// These 14 tools stay in the registry (NOT deleted) but are
 // noindexed, removed from the main menu / home / footer / tools
 // hub / category hubs / sitemaps, and carry no hreflang. The last
 // three are additionally UNPUBLISHED until safe wording and
@@ -22,6 +22,7 @@ export const RISKY_TOOL_SLUGS: readonly string[] = [
   'lucky-number-calculator',
   'destiny-number-calculator',
   'chinese-zodiac-calculator',
+  'zodiac-sign-calculator',
   'zalgo-text-generator',
   'invisible-character-generator',
   'ai-text-humanizer',
@@ -44,22 +45,15 @@ export function isRiskyToolSlug(slug: string): boolean {
 }
 
 /**
- * Hub-delisted but NOT risky-listed (22 Dec 2026, AdSense lane E):
- * zodiac-sign-calculator is the same astrology family as the
- * risky-listed chinese-zodiac-calculator / daily-horoscope, yet it
- * was still linked from the tools hub / category hub / ticker and
- * indexable — the one inconsistency the audit found. It is now
- * delinked from every listing (hub, category hub, life hub, home
- * ticker, related-tools lists) like the risky 13, while its direct
- * URL stays live. The owner-decided risky list above stays exactly
- * 13: adding this slug there (noindex + sitemap removal) is an
- * indexation change for the owner/coordinator to decide, so this
- * list deliberately has NO prerender/Function mirror and does not
- * affect robots, canonical, hreflang or the sitemap.
+ * Hub-delisted but NOT risky-listed: currently EMPTY.
+ * zodiac-sign-calculator was delisted here on 22 Dec 2026
+ * (AdSense lane E); later the same day the owner decided
+ * "noindex koro", so it moved into RISKY_TOOL_SLUGS above
+ * (noindex, follow + sitemap removal, direct URL stays live).
+ * isHubDelistedToolSlug already covers every risky slug, so
+ * listings stay delinked without a duplicate entry here.
  */
-export const HUB_DELISTED_TOOL_SLUGS: readonly string[] = [
-  'zodiac-sign-calculator',
-];
+export const HUB_DELISTED_TOOL_SLUGS: readonly string[] = [];
 
 const HUB_DELISTED = new Set(HUB_DELISTED_TOOL_SLUGS);
 
