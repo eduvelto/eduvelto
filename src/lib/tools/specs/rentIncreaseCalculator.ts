@@ -44,7 +44,7 @@ export const rentIncreaseCalculatorSpec: GeneratedToolSpec = {
     {
       key: 'currentRent',
       kind: 'number',
-      label: { bn: 'বর্তমান ভাড়া (টাকা)', en: 'Current rent (taka)' },
+      label: { bn: 'বর্তমান ভাড়া (টাকা)', en: 'Current rent (৳)' },
       min: 100,
       max: 1000000,
       step: 1,
@@ -78,7 +78,7 @@ export const rentIncreaseCalculatorSpec: GeneratedToolSpec = {
         ok: false,
         error: {
           bn: 'ভাড়া ১০০ থেকে ১০,০০,০০০ টাকার মধ্যে এবং বৃদ্ধির হার ০ থেকে ১০০%-এর মধ্যে হতে হবে।',
-          en: 'Rent must be between 100 and 1,000,000 taka, and the increase rate between 0% and 100%.',
+          en: 'Rent must be between ৳100 and ৳1,000,000, and the increase rate between 0% and 100%.',
         },
       };
     }

@@ -50,7 +50,7 @@ export const goldLoanCalculatorSpec: GeneratedToolSpec = {
     {
       key: 'pricePerGram',
       kind: 'number',
-      label: { bn: 'প্রতি গ্রামের দাম (টাকা)', en: 'Price per gram (taka)' },
+      label: { bn: 'প্রতি গ্রামের দাম (টাকা)', en: 'Price per gram (৳)' },
       min: 100,
       max: 50000,
       step: 1,
@@ -85,7 +85,7 @@ export const goldLoanCalculatorSpec: GeneratedToolSpec = {
         ok: false,
         error: {
           bn: 'ওজন ০.১ থেকে ১,০০০ গ্রাম, দাম ১০০ থেকে ৫০,০০০ টাকা ও ঋণের হার ১০ থেকে ৯০%-এর মধ্যে হতে হবে।',
-          en: 'Weight must be between 0.1 and 1,000 grams, price between 100 and 50,000 taka, and the loan ratio between 10% and 90%.',
+          en: 'Weight must be between 0.1 and 1,000 grams, price between ৳100 and ৳50,000, and the loan ratio between 10% and 90%.',
         },
       };
     }

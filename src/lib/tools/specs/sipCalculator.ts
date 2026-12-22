@@ -93,7 +93,7 @@ export const sipCalculatorSpec: GeneratedToolSpec = {
         ok: false,
         error: {
           bn: 'মাসিক কিস্তি পুরো টাকায় ১ থেকে ১,০০,০০,০০,০০০-এর মধ্যে বসান।',
-          en: 'Enter the monthly instalment in whole taka, from 1 to 1,000,000,000.',
+          en: 'Enter the monthly instalment as a whole number, from 1 to 1,000,000,000.',
         },
       };
     }
