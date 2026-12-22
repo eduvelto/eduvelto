@@ -19,6 +19,7 @@ import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { NEWS_HUB_PATH, NEWS_ITEMS, newsBySlug, newsPath } from '../lib/news';
 import { newsReaderGuide } from '../lib/thinGuideEnrichment';
+import { newsPrepLinks } from '../lib/newsPrepLinks';
 
 function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
   return new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
@@ -164,6 +165,33 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
             : `This story is original Eduvelto writing — checked against the source, verified on: ${data.verifiedDate}. If the source changes, this story will be updated too.`}
         </p>
       </div>
+      {newsPrepLinks(data.slug, data.categoryEn).length > 0 ? (
+        <div
+          style={{
+            marginTop: 20,
+            border: '2px solid #0a3d2c',
+            borderRadius: 10,
+            padding: '16px',
+            background: 'var(--amber-soft)',
+          }}
+        >
+          <h2 style={{ fontSize: 19, margin: '0 0 8px' }}>
+            {viewLang === 'bn' ? 'ভর্তি প্রস্তুতি — Eduvelto প্রশ্নব্যাংক ও নোট' : 'Admission preparation — Eduvelto question banks & notes'}
+          </h2>
+          <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
+            {viewLang === 'bn'
+              ? 'এই ভর্তি পরীক্ষার প্রস্তুতির জন্য বিষয়ভিত্তিক প্রশ্ন, উত্তর ও ব্যাখ্যাসহ Eduvelto-র প্রস্তুতি বই দেখুন। নমুনা দেখে তারপর সিদ্ধান্ত নিন — ইনশাআল্লাহ প্রস্তুতিতে কাজে লাগবে।'
+              : 'See Eduvelto preparation books for this admission test — topic-wise questions with answers and explanations. Check the free sample first, then decide.'}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {newsPrepLinks(data.slug, data.categoryEn).map((l, i) => (
+              <LinkButton key={l.to} to={l.to} variant={i === 0 ? 'primary' : 'outline'}>
+                {viewLang === 'bn' ? l.labelBn : l.labelEn}
+              </LinkButton>
+            ))}
+          </div>
+        </div>
+      ) : null}
       {data.slug === 'biam-foundation-teacher-recruitment-2026' ||
       data.slug === 'bangladesh-police-si-recruitment-2026' ||
       data.slug === 'acc-constable-office-support-recruitment-2026' ||
@@ -177,10 +205,7 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
       data.slug === 'postal-central-circle-recruitment-490-posts-2026' ||
       data.slug === 'acc-recruitment-159-posts-2026' ||
       data.slug === 'bwdb-recruitment-879-posts-2026' ||
-      data.slug === 'bbs-recruitment-196-posts-2026' ||
-      data.slug === 'medical-admission-test-18-december-2026' ||
-      data.slug === 'medical-admission-no-deadline-extension' ||
-      data.slug === 'medical-admit-card-download-14-december-2026' ? (
+      data.slug === 'bbs-recruitment-196-posts-2026' ? (
         <p style={{ fontSize: 15, lineHeight: 1.8, marginTop: 20 }}>
           <Link
             to={
@@ -221,24 +246,6 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
               : 'Last-minute preparation note (with answers) — view the note'}
           </Link>
         </p>
-      ) : null}
-      {data.slug === 'chittagong-university-admission-2026-27' ? (
-        <>
-          <h2 style={{ fontSize: 19, margin: '28px 0 12px' }}>
-            {viewLang === 'bn' ? 'ইউনিটভিত্তিক প্রস্তুতি প্রশ্নব্যাংক' : 'Unit-wise preparation question banks'}
-          </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {(['a', 'b', 'b1', 'b2', 'c', 'd', 'd1'] as const).map((u) => (
-              <LinkButton
-                key={u}
-                to={`/store/chittagong-university-admission-question-bank-unit-${u}`}
-                variant="outline"
-              >
-                {viewLang === 'bn' ? `চবি ${u.toUpperCase()} ইউনিট` : `CU Unit ${u.toUpperCase()}`}
-              </LinkButton>
-            ))}
-          </div>
-        </>
       ) : null}
       {related.length > 0 ? (
         <>
