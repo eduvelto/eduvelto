@@ -63,13 +63,14 @@ import { effectiveTargetBytes } from './targetSize';
 
 export type PdfCompressionLevel = 'lossless' | 'light' | 'balanced' | 'strong';
 
-/**
- * Largest file the compressor accepts (phase2 fix, 18 Dec 2026):
- * there was NO limit, so a several-hundred-MB PDF was copied into
- * memory once per target-size attempt and froze/crashed the tab
- * with no explanation. 50 MB matches the other PDF batch tools.
- */
-export const PDF_COMPRESS_MAX_MB = 50;
+// No hard size cap (owner order, 22 Dec 2026: "jekono size ar dite
+// parbe" — any size PDF may be given). The old 50 MB cap refused
+// large files outright. Instead the work below is memory-frugal:
+// pages are visited one at a time with yields so progress/cancel
+// stay alive, canvases are released after each image, only the best
+// attempt's output is retained, and if the device genuinely runs
+// out of memory the user gets an honest message — the file itself
+// is never refused for its size.
 export type PdfCompressPreset = 'email' | 'web' | 'print';
 
 export interface PdfCompressSettings {
@@ -203,7 +204,35 @@ export interface PdfCompressOptions {
    *  counts from the image pass, saving, done. No invented percent:
    *  target mode may stop before the last attempt. */
   onProgress?: (progress: PdfCompressProgress) => void;
+  /** Cancel a long compression (large files). Aborting rejects with
+   *  an AbortError ('Compression cancelled'). */
+  signal?: AbortSignal;
 }
+
+export function compressionCancelledError(): Error {
+  const err = new Error('Compression cancelled');
+  err.name = 'AbortError';
+  return err;
+}
+
+function throwIfAborted(signal?: AbortSignal): void {
+  if (signal?.aborted) throw compressionCancelledError();
+}
+
+/** Yield so progress paints and a cancel tap can land between pages. */
+function yieldToUi(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+function isMemoryError(err: unknown): boolean {
+  if (err instanceof RangeError) return true;
+  const message = err instanceof Error ? err.message : String(err);
+  return /out of memory|allocation failed|memory limit|invalid array length/i.test(message);
+}
+
+export const PDF_COMPRESS_MEMORY_ERROR =
+  'This PDF is too large for this device to process — its memory ran out while compressing. ' +
+  'Try again with other tabs/apps closed, or split the PDF into smaller parts first.';
 
 export interface PdfCompressProgress {
   stage: 'reading' | 'compressing' | 'saving' | 'done';
@@ -335,6 +364,7 @@ async function imagePass(
   maxDpi: number,
   grayscale = false,
   onPage?: (pagesDone: number, pagesTotal: number) => void,
+  signal?: AbortSignal,
 ): Promise<ImagePassCounts> {
   const { PDFName, PDFDict, PDFRawStream, PDFNumber, PDFArray, decodePDFRawStream } = pdfLib;
   let processed = 0;
@@ -348,8 +378,12 @@ async function imagePass(
   const pages = doc.getPages();
   let pagesDone = 0;
   for (const page of pages) {
+    throwIfAborted(signal);
     pagesDone += 1;
     onPage?.(pagesDone, pages.length);
+    // Page-by-page with periodic yields: a several-hundred-page file
+    // must not freeze the page or block the cancel button.
+    if (pagesDone % 5 === 0) await yieldToUi();
     let resources: unknown = null;
     try {
       resources = page.node.Resources();
@@ -494,14 +528,23 @@ async function imagePass(
           }
           fullCtx.putImageData(imageData, 0, 0);
           canvas = drawToCanvas(full, target.width, target.height, grayscale);
+          full.width = 0;
+          full.height = 0;
         }
 
         const jpegBytes = await canvasToJpegBytes(canvas, quality);
+        // Release the canvas backing store right away — on a large
+        // file, holding every page's canvas is what exhausts memory.
+        canvas.width = 0;
+        canvas.height = 0;
         const replacement = await doc.embedJpg(jpegBytes);
         xobjects.set(name, replacement.ref);
         seen.set(refKey, { replacementRef: replacement.ref });
         processed += 1;
-      } catch {
+      } catch (err) {
+        // Cancel and genuine memory exhaustion are not per-image
+        // skips — they stop the whole run honestly.
+        if ((err instanceof Error && err.name === 'AbortError') || isMemoryError(err)) throw err;
         skipped += 1;
         seen.set(refKey, 'skipped');
       }
@@ -589,9 +632,17 @@ async function compressOnce(
   onProgress?: (progress: PdfCompressProgress) => void,
   attempt = 1,
   attemptsTotal = 1,
+  signal?: AbortSignal,
 ): Promise<CompressOnceResult> {
   const { PDFDocument } = pdfLib;
-  const doc = await PDFDocument.load(pdfBytes);
+  throwIfAborted(signal);
+  let doc: Awaited<ReturnType<PdfLib['PDFDocument']['load']>>;
+  try {
+    doc = await PDFDocument.load(pdfBytes);
+  } catch (err) {
+    if (isMemoryError(err)) throw err;
+    throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
+  }
   let imagesProcessed = 0;
   let imagesSkipped = 0;
 
@@ -609,15 +660,18 @@ async function compressOnce(
         advanced.grayscale,
         (pagesDone, pagesTotal) =>
           onProgress?.({ stage: 'compressing', attempt, attemptsTotal, pagesDone, pagesTotal }),
+        signal,
       );
       imagesProcessed = counts.processed;
       imagesSkipped = counts.skipped;
-    } catch {
+    } catch (err) {
+      if ((err instanceof Error && err.name === 'AbortError') || isMemoryError(err)) throw err;
       // Image pass failed wholesale — fall through to plain re-save.
       imagesProcessed = 0;
     }
   }
 
+  throwIfAborted(signal);
   onProgress?.({
     stage: 'saving',
     attempt,
@@ -665,9 +719,7 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('compressPdf needs a non-empty PDF file');
   }
-  if (pdf.size > PDF_COMPRESS_MAX_MB * 1024 * 1024) {
-    throw new Error(`This PDF is larger than ${PDF_COMPRESS_MAX_MB} MB — choose a smaller file`);
-  }
+  throwIfAborted(options.signal);
   const originalBytes = pdf.size;
   const settings = resolveCompressSettings(options.level ?? 'light', {
     imageQuality: options.imageQuality,
@@ -682,13 +734,17 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   onProgress?.({ stage: 'reading', attempt: 0, attemptsTotal: 1, pagesDone: 0, pagesTotal: 0 });
   // Lazy-load only: pdf-lib is fetched when the user actually compresses.
   const pdfLib = (await import('pdf-lib')) as PdfLib;
-  const pdfBytes = new Uint8Array(await pdf.arrayBuffer());
-  // Validate readability up front (same error as before).
+  let pdfBytes: Uint8Array;
   try {
-    await pdfLib.PDFDocument.load(pdfBytes);
-  } catch {
-    throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
+    pdfBytes = new Uint8Array(await pdf.arrayBuffer());
+  } catch (err) {
+    if (isMemoryError(err)) throw new Error(PDF_COMPRESS_MEMORY_ERROR);
+    throw err;
   }
+  // No separate validation load: it parsed the whole file a second
+  // time and held another copy — on a large file that alone could
+  // exhaust memory. compressOnce loads once per attempt and reports
+  // an unreadable file with the same honest error.
 
   const qualities =
     settings.level === 'lossless'
@@ -706,7 +762,9 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   const effectiveTarget = targetBytes === null ? null : effectiveTargetBytes(targetBytes);
   let best: CompressOnceResult | null = null;
   let attempts = 0;
+  try {
   for (const step of qualities) {
+    throwIfAborted(options.signal);
     attempts += 1;
     onProgress?.({
       stage: 'compressing',
@@ -723,9 +781,17 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
       onProgress,
       attempts,
       qualities.length,
+      options.signal,
     );
+    // Retain ONLY the best attempt's output; a worse attempt's blob
+    // is dropped immediately so large files never stack copies.
     if (!best || attempt.blob.size < best.blob.size) best = attempt;
     if (effectiveTarget !== null && attempt.blob.size <= effectiveTarget) break;
+    await yieldToUi();
+  }
+  } catch (err) {
+    if (isMemoryError(err)) throw new Error(PDF_COMPRESS_MEMORY_ERROR);
+    throw err;
   }
   onProgress?.({
     stage: 'done',

@@ -312,3 +312,14 @@ describe('compressPdf progress callback (17 Dec 2026 depth slice)', () => {
     expect(Math.max(...seen.map((p) => p.attempt))).toBe(result.attempts);
   });
 });
+
+describe('compressPdf cancel (22 Dec 2026, any-size files)', () => {
+  it('rejects with AbortError when the signal is already aborted', async () => {
+    const pdf = await makePdf(2);
+    const controller = new AbortController();
+    controller.abort();
+    await expect(compressPdf(pdf, { signal: controller.signal })).rejects.toMatchObject({
+      name: 'AbortError',
+    });
+  });
+});

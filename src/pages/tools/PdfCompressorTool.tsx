@@ -20,7 +20,6 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   PDF_COMPRESSION_LEVELS,
   PDF_COMPRESS_PRESETS,
-  PDF_COMPRESS_MAX_MB,
   compressPdf,
   type PdfCompressionLevel,
   type PdfCompressPreset,
@@ -133,6 +132,7 @@ export function PdfCompressorTool({
   // Depth slice (17 Dec 2026): drag & drop, real progress stages,
   // clear/reset, and stale-result invalidation on any option change.
   const [dragOver, setDragOver] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
   const [progress, setProgress] = useState<PdfCompressProgress | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const resultUrlRef = useRef<string | null>(null);
@@ -218,11 +218,9 @@ export function PdfCompressorTool({
       setError('not-pdf');
       return;
     }
-    if (next.size > PDF_COMPRESS_MAX_MB * 1024 * 1024) {
-      setFile(null);
-      setError('too-big');
-      return;
-    }
+    // No size cap (owner order 22 Dec 2026): any size PDF is
+    // accepted. Very large files simply take longer; if the device
+    // runs out of memory the error below says so honestly.
     setFile(next);
   }
 
@@ -237,6 +235,8 @@ export function PdfCompressorTool({
     }
     setBusy(true);
     setError(null);
+    const controller = new AbortController();
+    abortRef.current = controller;
     invalidateResult();
     setProgress({ stage: 'reading', attempt: 0, attemptsTotal: 1, pagesDone: 0, pagesTotal: 0 });
     try {
@@ -253,6 +253,7 @@ export function PdfCompressorTool({
         stripMetadata,
         grayscale,
         onProgress: setProgress,
+        signal: controller.signal,
       });
       setOriginalBytes(result.originalBytes);
       setNewBytes(result.newBytes);
@@ -264,9 +265,13 @@ export function PdfCompressorTool({
       const url = URL.createObjectURL(result.blob);
       resultUrlRef.current = url;
       setResultUrl(url);
-    } catch {
-      setError('failed');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : '';
+      if (err instanceof Error && err.name === 'AbortError') setError('cancelled');
+      else if (/memory ran out/i.test(message)) setError('memory');
+      else setError('failed');
     } finally {
+      abortRef.current = null;
       setBusy(false);
       setProgress(null);
     }
@@ -298,8 +303,8 @@ export function PdfCompressorTool({
           background: dragOver ? 'var(--teal-soft)' : undefined,
         }}
       >
-        <label style={labelStyle} htmlFor="pdf-compress-file">
-          {t({ bn: 'পিডিএফ ফাইল', en: 'PDF file' })}
+        <label style={{ ...labelStyle, fontSize: 16 }} htmlFor="pdf-compress-file">
+          {t({ bn: '১. PDF ফাইল বাছুন', en: '1. Choose your PDF' })}
         </label>
         <input
           id="pdf-compress-file"
@@ -311,8 +316,8 @@ export function PdfCompressorTool({
         />
         <p style={noteStyle}>
           {t({
-            bn: `ফাইলটি এখানে টেনে এনে ছেড়েও দিতে পারেন — সর্বোচ্চ ${PDF_COMPRESS_MAX_MB} MB।`,
-            en: `You can also drag and drop the file here — at most ${PDF_COMPRESS_MAX_MB} MB.`,
+            bn: 'ফাইলটি এখানে টেনে এনে ছেড়েও দিতে পারেন — যেকোনো আকারের PDF চলবে। খুব বড় ফাইলে সময় বেশি লাগতে পারে।',
+            en: 'You can also drag and drop the file here — a PDF of any size works. Very large files may take longer.',
           })}
         </p>
         {file ? (
@@ -334,8 +339,8 @@ export function PdfCompressorTool({
           visible at the top — the old "Custom size" chip hid it and
           users could not find it. Pick a preset or type a size. */}
       <div style={{ marginTop: 16 }}>
-        <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
-          {t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}
+        <p style={{ margin: '0 0 8px', fontSize: 16, fontWeight: 700, color: 'var(--heading)' }}>
+          {t({ bn: '২. কত আকার চান?', en: '2. What size do you need?' })}
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label={t({ bn: 'লক্ষ্য আকার', en: 'Target size' })}>
           <button
@@ -398,6 +403,19 @@ export function PdfCompressorTool({
           })}
         </p>
       </div>
+      <div style={{ marginTop: 14 }}>
+        <button
+          type="button"
+          style={chipStyle(fineTune)}
+          aria-pressed={fineTune}
+          aria-expanded={fineTune}
+          onClick={() => setFineTune((v) => !v)}
+        >
+          {t({ bn: 'উন্নত অপশন (ঐচ্ছিক)', en: 'Advanced options (optional)' })}
+        </button>
+      </div>
+      {fineTune ? (
+        <>
       {/* Compression level (P2-1, 7 Dec 2026): the everyday view is
           3 levels + target size. Presets, the Lossless level, the
           quality/DPI sliders and the advanced options live behind the
@@ -432,19 +450,6 @@ export function PdfCompressorTool({
           </p>
         </div>
       </div>
-      <div style={{ marginTop: 14 }}>
-        <button
-          type="button"
-          style={chipStyle(fineTune)}
-          aria-pressed={fineTune}
-          aria-expanded={fineTune}
-          onClick={() => setFineTune((v) => !v)}
-        >
-          {t({ bn: 'ফাইন-টিউন', en: 'Fine-tune' })}
-        </button>
-      </div>
-      {fineTune ? (
-        <>
       {/* Presets (email/web/print map to Strong/Balanced/Light). */}
       <div style={{ marginTop: 16 }}>
         <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
@@ -565,10 +570,22 @@ export function PdfCompressorTool({
       </div>
         </>
       ) : null}
-      <div style={{ marginTop: 14 }}>
-        <Button onClick={() => void handleCompress()} loading={busy} disabled={!file}>
+      <div style={{ marginTop: 18 }}>
+        <p style={{ margin: '0 0 8px', fontSize: 16, fontWeight: 700, color: 'var(--heading)' }}>
+          {t({ bn: '৩. ছোট করুন', en: '3. Compress' })}
+        </p>
+        <Button onClick={() => void handleCompress()} loading={busy} disabled={!file} size="lg" block>
           {t({ bn: 'ছোট করুন', en: 'Compress PDF' })}
         </Button>
+        {busy ? (
+          <button
+            type="button"
+            style={{ ...chipStyle(false), marginTop: 10, width: '100%' }}
+            onClick={() => abortRef.current?.abort()}
+          >
+            {t({ bn: 'বাতিল করুন', en: 'Cancel' })}
+          </button>
+        ) : null}
       </div>
       {busy && progress ? (
         <div style={{ marginTop: 14 }} role="status" aria-live="polite">
@@ -614,8 +631,10 @@ export function PdfCompressorTool({
             ? t({ bn: 'লক্ষ্য আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 500 KB), অথবা "লক্ষ্য ছাড়া" বাছুন।', en: 'The target size is not valid — enter a number above 0 (e.g. 500 KB), or choose "No target".' })
             : error === 'not-pdf'
             ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big'
-            ? t({ bn: `ফাইলটি ${PDF_COMPRESS_MAX_MB} MB-এর বেশি — ছোট ফাইল বাছুন।`, en: `The file is over ${PDF_COMPRESS_MAX_MB} MB — choose a smaller file.` })
+            : error === 'cancelled'
+            ? t({ bn: 'কাজটি বাতিল করা হয়েছে — ফাইলটি আগের মতোই আছে।', en: 'Compression was cancelled — your file is unchanged.' })
+            : error === 'memory'
+            ? t({ bn: 'এই ফাইলটি এই ডিভাইসে করা যায়নি — কাজের সময় মেমরি শেষ হয়ে গেছে। অন্য ট্যাব/অ্যাপ বন্ধ করে আবার চেষ্টা করুন, অথবা PDF-টি ভাগ করে ছোট অংশে করুন।', en: 'This PDF could not be processed on this device — its memory ran out while compressing. Close other tabs/apps and try again, or split the PDF into smaller parts first.' })
             : t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })}
         </p>
       ) : null}

@@ -20,7 +20,7 @@ import { assertRenderSizeSafe, PDF_RENDER_MAX_PIXELS } from '../../tools/pdfToJp
 import { mergePdfs, sanitizePdfFileName } from '../../tools/pdfPageOps';
 import { makeSamplePdf } from '../../tools/pdfSample';
 import { applyEditorItemsToPdf } from '../../tools/pdfCanvasEditor';
-import { compressPdf, PDF_COMPRESS_MAX_MB } from '../../tools/pdfCompressor';
+import { compressPdf } from '../../tools/pdfCompressor';
 import { fakeRenderDeps } from './pdfRenderFakeDeps';
 
 const FONT_URL = 'node_modules/pdfjs-dist/standard_fonts/';
@@ -199,11 +199,11 @@ describe('editor — multi-line text', () => {
   }, 60000);
 });
 
-describe('compressor — size cap', () => {
-  it('refuses files over the cap with a clear message', async () => {
-    const big = new Blob([new Uint8Array((PDF_COMPRESS_MAX_MB + 1) * 1024 * 1024)], {
+describe('compressor — no size cap (owner order 22 Dec 2026)', () => {
+  it('never refuses a file for its size: a >50 MB non-PDF fails as unreadable, not as too large', async () => {
+    const big = new Blob([new Uint8Array(51 * 1024 * 1024)], {
       type: 'application/pdf',
     });
-    await expect(compressPdf(big)).rejects.toThrow(/larger than 50 MB/);
+    await expect(compressPdf(big)).rejects.toThrow(/Could not read this file as a PDF/);
   }, 60000);
 });

@@ -838,7 +838,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ কম্প্রেসর`,
       intro: `পিডিএফ কম্প্রেসর আপনার PDF ফাইলের আকার ছোট করে, যাতে সেটি ইমেইল, হোয়াটসঅ্যাপ বা অনলাইন ফরমে পাঠানো সহজ হয়। ফাইলের ভেতরের লেখা, ছবি ও পাতার ক্রম একই থাকে — শুধু অপ্রয়োজনীয় জায়গা কমানো হয়।`,
       howTo: [
-        `PDF ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `PDF ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে; খুব বড় ফাইলে সময় বেশি লাগতে পারে।`,
         `টুলটি নিজে থেকেই ফাইলটি আবার সংরক্ষণ করে আকার কমায়।`,
         `আগের আকার, নতুন আকার ও কত শতাংশ সাশ্রয় হলো তা দেখুন।`,
         `ডাউনলোড বোতামে চাপ দিয়ে ছোট ফাইলটি সংরক্ষণ করুন।`,
@@ -848,7 +848,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ২.৪০ MB-এর একটি PDF কমিয়ে ২.০৫ MB হলে সাশ্রয় হয় ০.৩৫ MB, অর্থাৎ প্রায় ১৫%। ছবিভরা স্ক্যান করা PDF-এ সাশ্রয় কম হতে পারে, কারণ ছবি আগেই সংকুচিত থাকে।`,
       faq: [
         { q: `ফাইলের লেখা বা ছবি কি নষ্ট হবে?`, a: `না, পাতা, লেখা ও ছবি একই থাকে। শুধু ফাইলের ভেতরের সংরক্ষণের গঠন বদলে আকার কমানো হয়।` },
-        { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `সর্বোচ্চ ১০ MB। এর বড় ফাইল দিলে টুলটি ভুল বার্তা দেখাবে।` },
+        { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `যেকোনো আকারের PDF দেওয়া যাবে — কোনো আকারের সীমা নেই। খুব বড় ফাইলে সময় বেশি লাগে; ডিভাইসের মেমরিতে না কুলালে টুলটি জানিয়ে দেবে, তখন অন্য ট্যাব বন্ধ করে বা ফাইল ভাগ করে আবার চেষ্টা করুন।` },
         { q: `আকার না কমলে কী করব?`, a: `কিছু PDF আগেই ভালোভাবে সংকুচিত থাকে, তখন সাশ্রয় প্রায় শূন্য হয়। তেমন ফাইলে শক্তিশালী (Strong) লেভেল বা কম ছবির মান দিয়ে আবার চেষ্টা করুন, বা পাতা কমিয়ে নিন। "কাস্টম সাইজ"-এ লক্ষ্য আকার দিলে টুলটি মান ধাপে ধাপে কমিয়ে চেষ্টা করে — না পারলে জানিয়ে দেয়।` },
       ],
     },
@@ -856,7 +856,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Compressor`,
       intro: `The PDF Compressor makes a PDF file smaller so it is easier to send by email, WhatsApp or an online form. The text, images and page order stay the same — only wasted space is removed.`,
       howTo: [
-        `Choose a PDF file (at most 10 MB).`,
+        `Choose a PDF file — any size works; very large files may take longer.`,
         `The tool re-saves the file itself to make it smaller.`,
         `Read the old size, the new size and the percentage saved.`,
         `Tap the download button to save the smaller file.`,
@@ -866,7 +866,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: a 2.40 MB PDF reduced to 2.05 MB saves 0.35 MB, about 15%. A scanned PDF full of images may save less, because its images are already compressed.`,
       faq: [
         { q: `Will the text or images be damaged?`, a: `No. Pages, text and images stay the same; only the file's internal storage is rewritten to save space.` },
-        { q: `How large a file can I use?`, a: `At most 10 MB. A larger file shows an error.` },
+        { q: `How large a file can I use?`, a: `A PDF of any size — there is no size limit. Very large files take longer; if the device runs out of memory the tool says so, and you can close other tabs or split the file and try again.` },
         { q: `What if the size does not fall?`, a: `Some PDFs are already well compressed, so the saving can be near zero. For those, lower the image quality first or remove pages you do not need.` },
       ],
     },

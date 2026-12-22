@@ -172,6 +172,13 @@ export function localizePdfError(error: unknown, lang: PdfErrorLang): string {
       'This PDF needs a password to open — type it in the password field. An unknown password cannot be recovered.',
     );
   }
+  if (/memory ran out/i.test(message)) {
+    return pick(
+      lang,
+      'এই ফাইলটি এই ডিভাইসে করা যায়নি — কাজের সময় মেমরি শেষ হয়ে গেছে। অন্য ট্যাব/অ্যাপ বন্ধ করে আবার চেষ্টা করুন, অথবা PDF-টি ভাগ করে ছোট অংশে করুন।',
+      'This PDF could not be processed on this device — its memory ran out while compressing. Close other tabs/apps and try again, or split the PDF into smaller parts first.',
+    );
+  }
   const largerThan = message.match(/larger than (\d+) MB/);
   if (largerThan) {
     return pick(
