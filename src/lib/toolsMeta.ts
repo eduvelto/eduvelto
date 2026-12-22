@@ -7673,6 +7673,9 @@ export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'color-picker-converter': 'color-converter',
   'binary-hex-octal-converter': 'binary-hex-octal-calculator',
   'invoice-maker': 'invoice-generator',
+  'area-perimeter-calculator': 'area-calculator',
+  'area-and-perimeter-calculator': 'area-calculator',
+  'perimeter-calculator': 'area-calculator',
 };
 
 /** Resolve an alias to its canonical slug (identity for real slugs). */

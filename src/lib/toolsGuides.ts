@@ -849,7 +849,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `ফাইলের লেখা বা ছবি কি নষ্ট হবে?`, a: `না, পাতা, লেখা ও ছবি একই থাকে। শুধু ফাইলের ভেতরের সংরক্ষণের গঠন বদলে আকার কমানো হয়।` },
         { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `যেকোনো আকারের PDF দেওয়া যাবে — কোনো আকারের সীমা নেই। খুব বড় ফাইলে সময় বেশি লাগে; ডিভাইসের মেমরিতে না কুলালে টুলটি জানিয়ে দেবে, তখন অন্য ট্যাব বন্ধ করে বা ফাইল ভাগ করে আবার চেষ্টা করুন।` },
-        { q: `আকার না কমলে কী করব?`, a: `কিছু PDF আগেই ভালোভাবে সংকুচিত থাকে, তখন সাশ্রয় প্রায় শূন্য হয়। তেমন ফাইলে শক্তিশালী (Strong) লেভেল বা কম ছবির মান দিয়ে আবার চেষ্টা করুন, বা পাতা কমিয়ে নিন। "কাস্টম সাইজ"-এ লক্ষ্য আকার দিলে টুলটি মান ধাপে ধাপে কমিয়ে চেষ্টা করে — না পারলে জানিয়ে দেয়।` },
+        { q: `আকার না কমলে কী করব?`, a: `কিছু PDF আগেই ভালোভাবে সংকুচিত থাকে, তখন সাশ্রয় প্রায় শূন্য হয়। তেমন ফাইলে শক্তিশালী (Strong) লেভেল বা কম ছবির মান দিয়ে আবার চেষ্টা করুন, বা পাতা কমিয়ে নিন। "কাস্টম সাইজ"-এ লক্ষ্য আকার দিলে টুলটি ফাইল মেপে হিসাব করে একবারেই সেই আকারে ছোট করে — না পারলে জানিয়ে দেয়।` },
       ],
     },
     en: {
@@ -962,8 +962,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: পাতার আকার A4, Letter, A3, A5, Legal বা Tabloid বাছা যায়; ডিফল্ট অক্ষর ১২ পয়েন্ট, মার্জিন ১৭ মিমি (৫–৬০ মিমি বদলানো যায়)। ইংরেজি লাইন আসল লেখা থাকে; বাংলা লাইন ছবি হিসেবে বসে — দেখতে ঠিক, তবে নির্বাচন করা যায় না।`,
       example: `উদাহরণ: ৫০০ শব্দের ইংরেজি নোট ১২ পয়েন্ট অক্ষরে প্রায় ২ পাতার A4 PDF হয়। অক্ষরের আকার ১৬ করলে একই লেখা ৩ পাতা হতে পারে।`,
       faq: [
-        { q: `বাংলা লেখা কি PDF হবে?`, a: `না — বাংলা অক্ষর "?" হয়ে যায়, কারণ এই টুলটি শুধু লাতিন অক্ষর সমর্থন করে। বাংলা নথির জন্য অন্য পদ্ধতি ব্যবহার করুন।` },
-        { q: `পাতার আকার কি বদলানো যায়?`, a: `না, পাতা সবসময় A4 হয়। শুধু অক্ষরের আকার ও শিরোনাম বদলানো যায়।` },
+        { q: `বাংলা লেখা কি PDF হবে?`, a: `হ্যাঁ, হবে। বাংলা লাইন ছবি হিসেবে বসে — দেখতে ঠিক থাকে, তবে PDF-এ সেই লেখা নির্বাচন করা যায় না। ইংরেজি লাইন আসল লেখা থাকে।` },
+        { q: `পাতার আকার কি বদলানো যায়?`, a: `হ্যাঁ। ডিফল্ট A4, চাইলে Letter, A3, A5, Legal বা Tabloid বাছা যায়।` },
         { q: `অনেক লম্বা লেখা কি দেওয়া যাবে?`, a: `হ্যাঁ, লম্বা লেখা নিজে থেকেই একাধিক পাতায় ভাগ হয়ে যায়।` },
         { q: `শিরোনাম দিলে কী সুবিধা হয়?`, a: `শিরোনাম থাকলে নথিটি খুললেই বোঝা যায় এটি কীসের, আর ছাপানো কপিতেও বিষয় স্পষ্ট থাকে। ফাইলের নামটিও অর্থবহ রাখুন, যাতে পরে খুঁজে পেতে সুবিধা হয়।` },
         { q: `ডাউনলোডের পর কী যাচাই করব?`, a: `PDFটি খুলে দেখুন পাতা ভাঙা ঠিক জায়গায় হয়েছে কি না, কোনো লাইন কেটে গেছে কি না, আর শিরোনাম ঠিক আছে কি না। ছাপানোর আগে এই একবার দেখে নিলে কাগজ ও সময় দুটোই বাঁচে।` },
@@ -981,8 +981,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: page sizes A4, Letter, A3, A5, Legal and Tabloid can be chosen; the default font size is 12 points and the margin 17 mm (adjustable 5–60 mm). English lines stay real text; Bangla lines are placed as pictures — they look right but cannot be selected.`,
       example: `Example: a 500-word English note at 12 points fills about 2 A4 pages. At 16 points the same text takes about 3 pages.`,
       faq: [
-        { q: `Can I make a PDF from Bangla text?`, a: `No — Bangla characters become "?", because this tool only supports Latin characters. Use another method for a Bangla document.` },
-        { q: `Can I change the page size?`, a: `No, pages are always A4. Only the font size and title can be changed.` },
+        { q: `Can I make a PDF from Bangla text?`, a: `Yes. Bangla lines are placed as pictures — they look right but cannot be selected in the PDF. English lines stay real text.` },
+        { q: `Can I change the page size?`, a: `Yes. The default is A4; Letter, A3, A5, Legal and Tabloid can also be chosen.` },
         { q: `Can I use a very long text?`, a: `Yes. A long text flows onto extra pages on its own.` },
         { q: `What is the benefit of adding a title?`, a: `A title shows what the document is about as soon as it opens, and keeps the subject clear on a printed copy too. Give the file a meaningful name as well, so it is easy to find later.` },
         { q: `What should I check after downloading?`, a: `Open the PDF and confirm the page breaks fall in sensible places, no line is cut off, and the title is right. One check before printing saves both paper and time.` },
