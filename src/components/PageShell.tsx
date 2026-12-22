@@ -34,6 +34,8 @@ export function PageShell(props: {
   const { lang, t } = useLanguage();
   return (
     <main
+      id="main-content"
+      tabIndex={-1}
       className={`ev-page${props.className ? ` ${props.className}` : ''}`}
       style={{
         maxWidth: props.maxWidth ?? (props.wide ? 960 : 720),
