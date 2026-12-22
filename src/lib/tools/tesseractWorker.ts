@@ -6,9 +6,9 @@
 // page itself loaded. Self-hosting worker+core under /tesseract/
 // (copied from node_modules by scripts/copy-tesseract-assets.mjs at
 // build time) removes that dependency. Language traineddata still
-// loads on demand from the tessdata CDN (eng/ben/hin/ara/spa are
-// 2–5 MB each; self-hosting all five is a separate owner decision) —
-// callers already show a clear "needs internet first time" error.
+// eng/ben/hin/ara/spa traineddata (~9.5 MB total) is downloaded into
+// public/tesseract/lang by the copy script at build time; CDN retry
+// below covers a build where that download failed.
 //
 // Fallback: if the self-hosted worker fails to start (assets missing
 // in an old deploy), retry once with library defaults so OCR still
@@ -39,6 +39,11 @@ const SELF_HOSTED = {
   workerPath: '/tesseract/worker.min.js',
   // Directory must contain tesseract-core{,-simd,-relaxedsimd}-lstm.wasm.js
   corePath: '/tesseract',
+  // Language data self-hosted too (Lane4 22 Dec 2026): copy script
+  // downloads eng/ben/hin/ara/spa traineddata.gz (~9.5 MB total) into
+  // public/tesseract/lang at build time. If absent, createWorker throws
+  // and the catch below retries with CDN defaults.
+  langPath: '/tesseract/lang',
   workerBlobURL: false,
 } as const;
 

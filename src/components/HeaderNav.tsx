@@ -269,7 +269,7 @@ function TopBar() {
     year: 'numeric',
   }).format(new Date());
   return (
-    <div className="ev-topbar">
+    <div className="ev-topbar" role="region" aria-label={t({ bn: 'শীর্ষ বার', en: 'Top bar' })}>
       <span className="ev-topbar-date">
         <CalendarIcon />
         <span className="ev-topbar-date-label">{t({ bn: 'আজকের দিন:', en: 'Today:' })}</span>{' '}
@@ -700,6 +700,9 @@ export default function HeaderNav() {
   // CSS collapse the EN nav into the hamburger; BN keeps the full row.
   return (
     <div className={`ev-header-wrap${tabLang === 'en' ? ' ev-header-en' : ''}`}>
+      <a className="ev-skip-link" href="#main-content">
+        {t({ bn: 'মূল বিষয়ে যান', en: 'Skip to main content' })}
+      </a>
       <TopBar />
       <header className="ev-header" ref={navRef}>
         <Link to={langUrl('/', tabLang)} className="ev-header-brand" aria-label={t({ bn: 'Eduvelto — হোম', en: 'Eduvelto — Home' })}>
