@@ -31,10 +31,11 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { db } from '../firebase';
 import { storage } from '../firebase-storage';
 import { QPG_PAYMENT_NUMBER } from '../lib/qpgPricing';
-import { normalizeBkashNumber } from '../lib/referrals';
 import { requestStoreReceiptViaApi } from '../lib/whatsappReceipt';
 import { downloadStoreProduct, isRedownloadExpired } from '../lib/storeDownload';
 import {
+  buildStoreHelpMessage,
+  buildStoreHelpMessengerUrl,
   buildStoreHelpWhatsAppUrl,
   buildStoreReceiptWhatsAppUrl,
   COMPLAINT_TYPES,
@@ -45,6 +46,7 @@ import {
   isValidStoreMobile,
   isValidStoreTrxId,
   loadStoreReceipts,
+  normalizeStoreMobile,
   normalizeStoreTrxId,
   saveStoreReceipt,
   STORE_BDT,
@@ -286,7 +288,7 @@ export function PaymentModal({
       amount: priceBdt,
       trxId: normalizeStoreTrxId(trxId),
       name: name.trim(),
-      mobile: normalizeBkashNumber(mobile),
+      mobile: normalizeStoreMobile(mobile),
       method,
       time: new Date().toISOString(),
     };
@@ -410,8 +412,8 @@ export function PaymentModal({
             data-field="mobile"
             type="tel"
             value={mobile}
-            maxLength={11}
-            inputMode="numeric"
+            maxLength={17}
+            inputMode="tel"
             onChange={(e) => setMobile(e.target.value)}
             placeholder="01712345678"
             style={inputStyle}
@@ -427,7 +429,7 @@ export function PaymentModal({
             data-field="trxid"
             type="text"
             value={trxId}
-            maxLength={10}
+            maxLength={14}
             autoCapitalize="characters"
             onChange={(e) => setTrxId(e.target.value)}
             placeholder={method === 'bkash' ? 'AB12CD34EF' : '72K89Q1X'}
@@ -457,6 +459,52 @@ export function PaymentModal({
             })}
           </a>
         ) : null}
+        <div data-message-options style={{ border: '1px solid #D9A441', borderRadius: 12, padding: '12px 14px', marginBottom: 12 }}>
+          <p style={{ margin: '0 0 10px', fontWeight: 800, lineHeight: 1.6 }}>
+            {t({
+              bn: 'ভেরিফাই না হলে বা সাহায্য লাগলে সরাসরি মেসেজ করুন — আমরা Page ইনবক্স থেকে উত্তর দেব। আপনার তথ্য লেখা থাকবে, শুধু Send চাপুন।',
+              en: 'If verification fails or you need help, message us directly — we reply from the Page inbox. Your details are already written, just press Send.',
+            })}
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <a
+              className="ev-btn"
+              data-messenger-message
+              href={buildStoreHelpMessengerUrl(
+                { productName: product.nameEn, trxId: normalizeStoreTrxId(trxId) || '-', method, mobile, name, amount: priceBdt },
+                lang === 'bn' ? 'bn' : 'en',
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                try {
+                  void navigator.clipboard?.writeText(
+                    buildStoreHelpMessage(
+                      { productName: product.nameEn, trxId: normalizeStoreTrxId(trxId) || '-', method, mobile, name, amount: priceBdt },
+                      lang === 'bn' ? 'bn' : 'en',
+                    ),
+                  );
+                } catch { /* clipboard is only a fallback */ }
+              }}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 52, fontWeight: 800, textAlign: 'center', boxSizing: 'border-box' }}
+            >
+              {t({ bn: '💬 Page-এ মেসেজ', en: '💬 Message the Page' })}
+            </a>
+            <a
+              className="ev-btn"
+              data-whatsapp-message
+              href={buildStoreHelpWhatsAppUrl(
+                { productName: product.nameEn, trxId: normalizeStoreTrxId(trxId) || '-', method, mobile, name, amount: priceBdt },
+                lang === 'bn' ? 'bn' : 'en',
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 52, fontWeight: 800, textAlign: 'center', boxSizing: 'border-box' }}
+            >
+              {t({ bn: '💬 WhatsApp মেসেজ', en: '💬 WhatsApp message' })}
+            </a>
+          </div>
+        </div>
         <button
           type="button"
           className="ev-btn"
@@ -650,8 +698,8 @@ export function ComplaintModal({
             data-field="mobile"
             type="tel"
             value={mobile}
-            maxLength={11}
-            inputMode="numeric"
+            maxLength={17}
+            inputMode="tel"
             onChange={(e) => setMobile(e.target.value)}
             placeholder="01712345678"
             style={inputStyle}
@@ -668,7 +716,7 @@ export function ComplaintModal({
             data-field="trxid"
             type="text"
             value={trxId}
-            maxLength={10}
+            maxLength={14}
             autoCapitalize="characters"
             onChange={(e) => setTrxId(e.target.value)}
             placeholder="AB12CD34EF"

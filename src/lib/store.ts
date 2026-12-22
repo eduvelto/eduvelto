@@ -1119,9 +1119,15 @@ export function isStoreProductOnSale(product: StoreProduct): boolean {
 // 9 digits) is NOT enough here — the brief requires 013–019.
 // ---------------------------------------------------------------------------
 
+export function normalizeStoreMobile(mobile: string): string {
+  let n = normalizeBkashNumber(mobile).replace(/[\s-]/g, '');
+  if (n.startsWith('+880')) n = `0${n.slice(4)}`;
+  else if (n.startsWith('880') && n.length === 13) n = `0${n.slice(3)}`;
+  return n;
+}
+
 export function isValidStoreMobile(mobile: string): boolean {
-  const n = normalizeBkashNumber(mobile);
-  return /^01[3-9]\d{8}$/.test(n);
+  return /^01[3-9]\d{8}$/.test(normalizeStoreMobile(mobile));
 }
 
 // ---------------------------------------------------------------------------
@@ -1132,11 +1138,14 @@ export function isValidStoreMobile(mobile: string): boolean {
 // ---------------------------------------------------------------------------
 
 export function normalizeStoreTrxId(trxId: string): string {
-  return trxId.trim().toUpperCase();
+  return trxId
+    .replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)))
+    .replace(/[\s-]/g, '')
+    .toUpperCase();
 }
 
 export function isValidStoreTrxId(trxId: string, method: PaymentMethod): boolean {
-  const t = trxId.trim();
+  const t = normalizeStoreTrxId(trxId);
   if (method === 'bkash') return /^[A-Za-z0-9]{10}$/.test(t);
   return /^[A-Za-z0-9]{8,10}$/.test(t);
 }
@@ -1177,7 +1186,7 @@ export async function submitStoreOrder(
   // Withdrawn products cannot be ordered, even from a stale page.
   if (!isStoreProductOnSale(product)) return { ok: false, reason: 'invalid' };
   const trxId = normalizeStoreTrxId(input.trxId);
-  const mobile = normalizeBkashNumber(input.mobile);
+  const mobile = normalizeStoreMobile(input.mobile);
   try {
     const orderId = await runTransaction(firestoreDb, async (tx) => {
       const trxRef = doc(firestoreDb, USED_TRX_IDS_COLLECTION, trxId);
@@ -1317,10 +1326,9 @@ export function buildStoreReceiptWhatsAppUrl(receipt: StoreReceipt, lang: 'bn' |
  *  the buyer paid but got no file and the error had no help route.
  *  Prefills product + TrxID so the owner can check and send the
  *  file manually. Buyer still presses Send in WhatsApp. */
-export function buildStoreHelpWhatsAppUrl(
-  help: { productName: string; trxId: string; method: PaymentMethod; mobile?: string; name?: string; amount?: number },
-  lang: 'bn' | 'en',
-): string {
+export type StoreHelpDetails = { productName: string; trxId: string; method: PaymentMethod; mobile?: string; name?: string; amount?: number };
+
+export function buildStoreHelpMessage(help: StoreHelpDetails, lang: 'bn' | 'en'): string {
   const method = help.method === 'bkash' ? 'bKash' : 'Nagad';
   const lines =
     lang === 'bn'
@@ -1339,7 +1347,22 @@ export function buildStoreHelpWhatsAppUrl(
   if (help.amount) lines.push(lang === 'bn' ? `পরিমাণ: ৳${help.amount}` : `Amount: ৳${help.amount}`);
   if (help.name?.trim()) lines.push(lang === 'bn' ? `নাম: ${help.name.trim()}` : `Name: ${help.name.trim()}`);
   if (help.mobile?.trim()) lines.push(lang === 'bn' ? `মোবাইল: ${help.mobile.trim()}` : `Mobile: ${help.mobile.trim()}`);
-  return `https://wa.me/${EDUVELTO_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  return lines.join('\n');
+}
+
+export function buildStoreHelpWhatsAppUrl(help: StoreHelpDetails, lang: 'bn' | 'en'): string {
+  return `https://wa.me/${EDUVELTO_WHATSAPP_NUMBER}?text=${encodeURIComponent(buildStoreHelpMessage(help, lang))}`;
+}
+
+/** Eduvelto Facebook Page Messenger (owner 22 Dec 22:29: message
+ *  option beside Verify so the buyer can message the Page and get
+ *  a reply from the Page inbox). m.me text prefill is honoured by
+ *  Messenger on most clients; the dialog also copies the same
+ *  details to the clipboard on tap as a fallback paste. */
+export const EDUVELTO_MESSENGER_URL = 'https://m.me/EduveltoBD';
+
+export function buildStoreHelpMessengerUrl(help: StoreHelpDetails, lang: 'bn' | 'en'): string {
+  return `${EDUVELTO_MESSENGER_URL}?text=${encodeURIComponent(buildStoreHelpMessage(help, lang))}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1492,7 +1515,7 @@ export async function submitStoreComplaint(
     const refDoc = await addDoc(collection(firestoreDb, STORE_COMPLAINTS_COLLECTION), {
       type: input.type,
       name,
-      mobile: normalizeBkashNumber(input.mobile),
+      mobile: normalizeStoreMobile(input.mobile),
       trxId,
       details: input.details.trim(),
       imagePath: input.imagePath,

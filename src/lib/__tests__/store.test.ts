@@ -14,6 +14,7 @@ import { describe, expect, it } from 'vitest';
 import {
   COMPLAINT_IMAGE_MAX_BYTES,
   COMPLAINT_UPLOAD_TIMEOUT_MS,
+  buildStoreHelpMessengerUrl,
   buildStoreHelpWhatsAppUrl,
   buildStoreReceiptMessage,
   buildStoreReceiptWhatsAppUrl,
@@ -24,6 +25,7 @@ import {
   isValidStoreTrxId,
   isStoreProductOnSale,
   loadStoreReceipts,
+  normalizeStoreMobile,
   normalizeStoreTrxId,
   saveStoreReceipt,
   STORE_BDT,
@@ -202,7 +204,7 @@ describe('check (a): payment mobile', () => {
   });
 
   it('rejects 010/011/012 prefixes, short, long and non-digits', () => {
-    for (const n of ['01012345678', '01112345678', '01212345678', '0171234567', '017123456789', '0171234567a', '', '01712 345678']) {
+    for (const n of ['01012345678', '01112345678', '01212345678', '0171234567', '017123456789', '0171234567a', '']) {
       expect(isValidStoreMobile(n)).toBe(false);
     }
   });
@@ -343,6 +345,29 @@ describe('receipt (localStorage)', () => {
     expect(text).toContain('Medical Admission Question Bank');
     expect(text).toContain('TrxID: AB12CD34EF');
     expect(text).toContain('01712345678');
+  });
+  it('Messenger help link goes to the Eduvelto Page with prefilled details (owner 22 Dec 22:29)', () => {
+    const url = buildStoreHelpMessengerUrl(
+      { productName: 'Medical Admission Question Bank', trxId: 'AB12CD34EF', method: 'bkash', mobile: '01712345678', name: 'Rahim Uddin', amount: 150 },
+      'bn',
+    );
+    expect(url.startsWith('https://m.me/EduveltoBD?text=')).toBe(true);
+    const text = decodeURIComponent(url.split('?text=')[1]);
+    expect(text).toContain('Medical Admission Question Bank');
+    expect(text).toContain('TrxID: AB12CD34EF');
+    expect(text).toContain('৳150');
+  });
+  it('mobile/TrxID normalization accepts spaces, +880 and Bangla digits', () => {
+    expect(normalizeStoreMobile('+880 1712-345678')).toBe('01712345678');
+    expect(isValidStoreMobile('০১৭১২৩৪৫৬৭৮')).toBe(true);
+    expect(normalizeStoreTrxId('ab12 cd34-ef')).toBe('AB12CD34EF');
+    expect(isValidStoreTrxId('ab12 cd34 ef', 'bkash')).toBe(true);
+  });
+  it('firestore rules allow every store product id, not only p3/p5/p7/p8 (verify bug 22 Dec)', () => {
+    const rules = readFileSync(resolve(process.cwd(), 'firestore.rules'), 'utf8');
+    expect(rules).not.toContain("in ['p3', 'p5', 'p7', 'p8']");
+    expect(rules.match(/p\[0-9\]\{1,3\}/g)).toHaveLength(3);
+    for (const prod of STORE_PRODUCTS) expect(prod.id).toMatch(/^p[0-9]{1,3}$/);
   });
   it('withTimeout resolves a fast promise and rejects a slow one', async () => {
     await expect(withTimeout(Promise.resolve('ok'), 1000)).resolves.toBe('ok');

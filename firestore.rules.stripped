@@ -1419,7 +1419,7 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if onlyKeys(['usedAt', 'product'])
         && trxId.matches('^[A-Z0-9]{8,10}$')
-        && request.resource.data.product in ['p3', 'p5', 'p7', 'p8']
+        && request.resource.data.product.matches('^p[0-9]{1,3}$')
         && request.resource.data.usedAt is timestamp;
     }
     match /storeOrders/{orderId} {
@@ -1429,7 +1429,7 @@ service cloud.firestore {
         && isStr(request.resource.data.mobile, 11)
         && request.resource.data.mobile.matches('^01[3-9][0-9]{8}$')
         && request.resource.data.method in ['bkash', 'nagad']
-        && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
+        && request.resource.data.productId.matches('^p[0-9]{1,3}$')
         && isStr(request.resource.data.productName, 200)
         && ((request.resource.data.method == 'bkash'
           && request.resource.data.trxId.matches('^[A-Z0-9]{10}$'))
@@ -1454,7 +1454,7 @@ service cloud.firestore {
         && isStr(request.resource.data.details, 2000)
         && isStr(request.resource.data.imagePath, 300)
         && request.resource.data.imagePath.matches('^store-complaints/[a-z0-9]+/[0-9]+-[a-f0-9]+\\.(jpg|jpeg|png)$')
-        && request.resource.data.productId in ['p3', 'p5', 'p7', 'p8']
+        && request.resource.data.productId.matches('^p[0-9]{1,3}$')
         && isStr(request.resource.data.productName, 200)
         && request.resource.data.createdAt is timestamp;
     }
