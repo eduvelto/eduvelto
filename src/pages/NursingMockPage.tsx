@@ -22,6 +22,8 @@ import { shuffleQuestions } from '../lib/mockExam';
 import { NURSING_EXAM, nursingCourseBySlug, nursingMockPlan } from '../lib/nursingAdmission';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { NURSING_MOCK_GUIDE } from '../lib/thinLane4Guides';
+import { NURSING_MOCK_EXTRA_GUIDE } from '../lib/thinRemainingLane3Guides';
+import { NURSING_MOCK_EXTRA_GUIDE as NURSING_MOCK_NOTEBOOK_GUIDE } from '../lib/thinLane4bGuides';
 
 interface MockQuestion extends PracticeChunkQuestion {
   subjectBn: string;
@@ -206,6 +208,8 @@ export default function NursingMockPage() {
           </Card>
 
           <ThinGuideSection guide={NURSING_MOCK_GUIDE} />
+          <ThinGuideSection guide={NURSING_MOCK_EXTRA_GUIDE} />
+          <ThinGuideSection guide={NURSING_MOCK_NOTEBOOK_GUIDE} />
         </div>
       )}
 

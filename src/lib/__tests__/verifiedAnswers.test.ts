@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NOINDEX_THIN_ANSWER_PATHS } from '../seo';
+import { ANSWER_DEPTH_LANE2 } from '../verifiedAnswersLane2';
 import { isKnownRoute } from '../../../functions/[[path]].js';
 import {
   VERIFIED_ANSWERS,
@@ -265,6 +266,40 @@ describe('Verified Answers Hub data', () => {
       expect(bnAll, slug).toBeGreaterThanOrEqual(240);
       expect(enAll, slug).toBeGreaterThanOrEqual(280);
       expect(a!.details?.length ?? 0, slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('the 39 thinnest indexable answers (22 Dec 2026 lane 2) clear 300 words in both languages', () => {
+    // Audit at HEAD 02d31a47: 168 indexable answers, 94 under 300
+    // Bangla main-content words, 39 under 250 (1 under 215). Lane 2
+    // adds one original page-specific paragraph per language to
+    // those 39; five entries replace a near-duplicate restatement
+    // paragraph instead of appending. After: no indexable answer
+    // under 250 Bangla words, 55 remain at 250-299.
+    const slugs = Object.keys(ANSWER_DEPTH_LANE2);
+    expect(slugs).toHaveLength(39);
+    expect(slugs.filter((slug) => ANSWER_DEPTH_LANE2[slug].replaceIndex !== undefined)).toHaveLength(5);
+    const words = (parts: string[]) => parts.join(' ').split(/\s+/).filter(Boolean).length;
+    const addedBn: string[] = [];
+    const addedEn: string[] = [];
+    for (const slug of slugs) {
+      const a = verifiedAnswerBySlug(slug);
+      expect(a, slug).toBeDefined();
+      expect(NOINDEX_THIN_ANSWER_PATHS.has(`/answers/${slug}`), slug).toBe(false);
+      const bnAll = words([a!.questionBn, ...a!.answerBn, ...(a!.details ?? []).flatMap((d) => [d.labelBn, d.valueBn]), a!.warningBn ?? '', a!.uncertaintyBn ?? '']);
+      const enAll = words([a!.questionEn, ...a!.answerEn, ...(a!.details ?? []).flatMap((d) => [d.labelEn, d.valueEn]), a!.warningEn ?? '', a!.uncertaintyEn ?? '']);
+      expect(bnAll, slug).toBeGreaterThanOrEqual(300);
+      expect(enAll, slug).toBeGreaterThanOrEqual(300);
+      addedBn.push(...ANSWER_DEPTH_LANE2[slug].bn);
+      addedEn.push(...ANSWER_DEPTH_LANE2[slug].en);
+    }
+    // No filler repetition: every added paragraph is unique.
+    expect(new Set(addedBn).size).toBe(addedBn.length);
+    expect(new Set(addedEn).size).toBe(addedEn.length);
+    for (const a of VERIFIED_ANSWERS) {
+      if (NOINDEX_THIN_ANSWER_PATHS.has(`/answers/${a.slug}`)) continue;
+      const bnAll = words([a.questionBn, ...a.answerBn, ...(a.details ?? []).flatMap((d) => [d.labelBn, d.valueBn]), a.warningBn ?? '', a.uncertaintyBn ?? '']);
+      expect(bnAll, a.slug).toBeGreaterThanOrEqual(250);
     }
   });
 

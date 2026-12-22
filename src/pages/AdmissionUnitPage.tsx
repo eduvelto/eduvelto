@@ -33,6 +33,8 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { admissionUnitByRoute } from '../lib/jobAdmissionPrep';
 import { admissionUnitProfile } from '../lib/admissionUnitData';
 import { admissionUnitGuide, ckruetGuide } from '../lib/thinGuideEnrichment';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { CKRUET_EXTRA_GUIDE } from '../lib/thinRemainingLane3Guides';
 import {
   NURSING_EXAM,
   NURSING_SOURCES,
@@ -285,6 +287,7 @@ function CkruetExplainer() {
           {t({ bn: p, en: ckruetGuide().paragraphsEn[i] })}
         </p>
       ))}
+      <ThinGuideSection guide={CKRUET_EXTRA_GUIDE} />
       <p style={{ marginTop: 20 }}>
         <Link to="/admissions" style={{ fontWeight: 600 }}>
           {t({ bn: '← ভর্তি প্রস্তুতিতে ফিরুন', en: '← Back to admission preparation' })}

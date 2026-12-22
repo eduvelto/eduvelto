@@ -1041,8 +1041,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
 
   {
     docId: 'kaust-fellowship-fall-2027', type: 'scholarship',
-    titleBn: 'KAUST Fellowship Fall 2027 — সৌদি আরবে MS/PhD, ভর্তি পেলেই ফেলোশিপ',
-    titleEn: 'KAUST Fellowship Fall 2027 — MS/PhD in Saudi Arabia, automatic on admission',
+    titleBn: 'KAUST Fellowship 2027 — সৌদিতে MS/PhD',
+    titleEn: 'KAUST Fellowship 2027 — MS/PhD in Saudi Arabia',
     organizationBn: 'King Abdullah University of Science and Technology (KAUST), সৌদি আরব', organizationEn: 'King Abdullah University of Science and Technology (KAUST), Saudi Arabia',
     countryBn: 'সৌদি আরব', countryEn: 'Saudi Arabia',
     eligibilityBn: 'MS, MS/PhD ও PhD আবেদনকারী; সব উচ্চশিক্ষা প্রতিষ্ঠানের অফিসিয়াল ট্রান্সক্রিপ্ট, তিনজন রেফারি ও সিভি। ইংরেজি: Academic IELTS সামগ্রিক ৭.০ (প্রতিটি অংশে অন্তত ৬.৫) বা সমমানের TOEFL iBT/PTE/Cambridge স্কোর; স্কোর ছাড়া আবেদন করা যায়, ভর্তি পেলে ভর্তির আগেই শর্ত পূরণ করতে হবে।',
@@ -1058,8 +1058,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'brunei-darussalam-government-scholarship-2027', type: 'scholarship',
-    titleBn: 'ব্রুনাই দারুসসালাম সরকারি বৃত্তি ২০২৭/২৮ — ডিপ্লোমা, স্নাতক ও মাস্টার্স',
-    titleEn: 'Brunei Darussalam Government Scholarship 2027/28 — Diploma, Bachelor’s and Master’s',
+    titleBn: 'ব্রুনাই সরকারি বৃত্তি ২০২৭/২৮',
+    titleEn: 'Brunei Government Scholarship 2027/28',
     organizationBn: 'ব্রুনাই দারুসসালামের পররাষ্ট্র মন্ত্রণালয়', organizationEn: 'Ministry of Foreign Affairs, Brunei Darussalam',
     countryBn: 'ব্রুনাই দারুসসালাম', countryEn: 'Brunei Darussalam',
     eligibilityBn: 'বিদেশি শিক্ষার্থী; অংশগ্রহণকারী প্রতিষ্ঠানগুলোতে (UBD, UNISSA, UTB, KUPU SB, Politeknik Brunei, JPMC College of Health Sciences) ডিপ্লোমা, স্নাতক বা মাস্টার্স। বৃত্তির আবেদনের পাশাপাশি পছন্দের প্রতিষ্ঠানে আলাদা ভর্তির আবেদনও করতে হয়।',
@@ -1075,8 +1075,8 @@ export const OPPORTUNITY_SEED: OpportunitySeedRow[] = [
   },
   {
     docId: 'bpsc-non-cadre-97-156-2026', type: 'job',
-    titleBn: 'BPSC নন-ক্যাডার নিয়োগ (৯৭–১৫৬)/২০২৬ — আবেদন ৩০ ডিসেম্বর থেকে ২০ জানুয়ারি',
-    titleEn: 'BPSC Non-Cadre Recruitment (97–156)/2026 — apply 30 December to 20 January',
+    titleBn: 'BPSC নন-ক্যাডার নিয়োগ ২০২৬',
+    titleEn: 'BPSC Non-Cadre Recruitment 2026',
     organizationBn: 'বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)', organizationEn: 'Bangladesh Public Service Commission (BPSC)',
     countryBn: 'বাংলাদেশ', countryEn: 'Bangladesh',
     eligibilityBn: 'বাংলাদেশি নাগরিক; পদভিত্তিক শিক্ষাগত যোগ্যতা, বয়সসীমা ও অভিজ্ঞতার শর্ত মূল বিজ্ঞপ্তি অনুযায়ী। ক্রমিক ৯৭–১২৩-এর জন্য Form-5A-এর কপি ও সত্যায়িত সনদ ৭–১৮ ফেব্রুয়ারি ২০২৭ BPSC সচিবালয়ে জমা দিতে হবে।',

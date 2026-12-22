@@ -8,6 +8,8 @@
 
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import ThinGuideSection from '../../components/ThinGuideSection';
+import { DICTIONARY_UTILITY_GUIDES } from '../../lib/thinLane5Guides';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { langUrl } from '../../lib/langRouting';
@@ -70,6 +72,7 @@ export default function DictionaryAcademicPage() {
           </div>
         </section>
       ))}
+    <ThinGuideSection guide={DICTIONARY_UTILITY_GUIDES['academic']} />
     </PageShell>
   );
 }

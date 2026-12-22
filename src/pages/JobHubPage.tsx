@@ -61,6 +61,7 @@ import {
 import { jobSubjectsForExam } from '../lib/jobContent';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { JOB_SUBJECT_GUIDES } from '../lib/thinLane4Guides';
+import { JOB_SUBJECT_EXTRA_GUIDES } from '../lib/thinRemainingLane3Guides';
 import { PRACTICE_GROUPS, practiceGroupPath } from '../lib/practiceGroupSeo';
 
 /** Circular / store / guide links per exam hub (SEO Phase 3,
@@ -221,6 +222,7 @@ function JobSubjectsTab({ def }: { def: JobExamDef }) {
         ))}
       </div>
       {JOB_SUBJECT_GUIDES[def.slug] ? <ThinGuideSection guide={JOB_SUBJECT_GUIDES[def.slug]} /> : null}
+      {JOB_SUBJECT_EXTRA_GUIDES[def.slug] ? <ThinGuideSection guide={JOB_SUBJECT_EXTRA_GUIDES[def.slug]} /> : null}
     </>
   );
 }

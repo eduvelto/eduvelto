@@ -19,6 +19,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { HUB_GUIDES } from '../lib/thinLane5Guides';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Card, Chip } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -485,6 +487,7 @@ export default function SportsHubPage() {
           ? 'স্কোর ফ্রি ফিড (TheSportsDB) থেকে আসে; লাইভ স্কোর ৩০–৬০ সেকেন্ডে আপডেট হয়। আসন্ন ম্যাচ আগামী ৭ দিনের, ফলাফল গত ৭ দিনের। ফ্রি ফিডে প্রতিদিন অল্প কিছু ম্যাচ আসে — সব লিগের সব ম্যাচ এখানে নাও থাকতে পারে। বল-বাই-বল ধারাভাষ্য ও বিস্তারিত স্কোরকার্ড এই ফিডে নেই।'
           : 'Scores come from a free feed (TheSportsDB); live scores update every 30–60 seconds. Fixtures cover the next 7 days; results cover the past 7 days. The free feed returns only a small sample of matches per day — not every league\u2019s every match may appear. Ball-by-ball commentary and detailed scorecards are not in this feed.'}
       </p>
+    <ThinGuideSection guide={HUB_GUIDES['sports']} />
     </PageShell>
   );
 }

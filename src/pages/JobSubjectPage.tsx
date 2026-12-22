@@ -22,6 +22,7 @@ import { jobExamBySlug } from '../lib/jobExams';
 import { jobSubjectById } from '../lib/jobContent';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { BCS_ENGLISH_GUIDE } from '../lib/thinLane4Guides';
+import { BCS_ENGLISH_EXTRA_GUIDE } from '../lib/thinRemainingLane3Guides';
 
 /** Bangla digits for marks / counts ("৩৫ নম্বর", "০টি টপিক"). */
 function bnNum(n: number): string {
@@ -109,6 +110,7 @@ export default function JobSubjectPage() {
       )}
 
       {exam === 'bcs' && subject === 'english' ? <ThinGuideSection guide={BCS_ENGLISH_GUIDE} /> : null}
+      {exam === 'bcs' && subject === 'english' ? <ThinGuideSection guide={BCS_ENGLISH_EXTRA_GUIDE} /> : null}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-start' }}>
         {/* Topic list — EMPTY in Step 6 (no topics exist yet). */}

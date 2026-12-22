@@ -18,6 +18,7 @@
 // hub never displays how many answers it holds.
 
 import { VERIFIED_ANSWERS_BATCH01 } from './verifiedAnswers-batch01';
+import { ANSWER_DEPTH_LANE2 } from './verifiedAnswersLane2';
 
 export interface VerifiedAnswerDetail {
   labelBn: string;
@@ -56,7 +57,7 @@ export function verifiedAnswerPath(slug: string): string {
   return `${VERIFIED_ANSWERS_HUB_PATH}/${slug}`;
 }
 
-export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
+const VERIFIED_ANSWERS_BASE: VerifiedAnswer[] = [
   {
     slug: 'bcs-preliminary-pattern',
     categoryBn: 'চাকরি পরীক্ষা',
@@ -430,6 +431,26 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = [
   // Batch 01 expansion (1 Dec 2026): 199 more verified answers.
   ...VERIFIED_ANSWERS_BATCH01,
 ];
+
+/**
+ * Depth additions for the 39 thinnest indexable answers (22 Dec
+ * 2026, thin-remaining lane 2 — see verifiedAnswersLane2.ts).
+ * Appended as extra paragraphs, except five entries that replace a
+ * near-duplicate restatement paragraph. The slim file only carries
+ * first paragraphs, so it is unaffected.
+ */
+export const VERIFIED_ANSWERS: VerifiedAnswer[] = VERIFIED_ANSWERS_BASE.map((a) => {
+  const depth = ANSWER_DEPTH_LANE2[a.slug];
+  if (!depth) return a;
+  if (depth.replaceIndex === undefined) {
+    return { ...a, answerBn: [...a.answerBn, ...depth.bn], answerEn: [...a.answerEn, ...depth.en] };
+  }
+  const answerBn = [...a.answerBn];
+  const answerEn = [...a.answerEn];
+  answerBn.splice(depth.replaceIndex, 1, ...depth.bn);
+  answerEn.splice(depth.replaceIndex, 1, ...depth.en);
+  return { ...a, answerBn, answerEn };
+});
 
 /** Every public route this hub adds (bn/en share the same path —
  *  the /:lang segment carries the language). */

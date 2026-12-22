@@ -16,6 +16,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { HUB_GUIDES } from '../lib/thinLane5Guides';
 import { AlertBox, Button, Card, Chip, ProgressBar } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
@@ -853,6 +855,7 @@ export default function FreeQuizPage() {
           })}
         </p>
       </Card>
+    <ThinGuideSection guide={HUB_GUIDES['free-quiz']} />
     </PageShell>
   );
 }

@@ -228,10 +228,40 @@ describe('CONVERT_PAIRS', () => {
     expect(page).toContain('pair-check-title');
   });
 
-  it('enriched pairs do not all share one templated caution (22 Dec 2026 thin pass)', () => {
-    const cautions = [...CONVERT_ENRICHMENT_BY_SLUG.values()].map((e) => e.cautionEn);
-    expect(new Set(cautions).size).toBeGreaterThanOrEqual(13);
-    const useNotes = [...CONVERT_ENRICHMENT_BY_SLUG.values()].map((e) => e.useNoteEn);
-    expect(new Set(useNotes).size).toBe(useNotes.length);
+  it('enriched pairs carry pair-specific examples, use notes and cautions (22 Dec 2026 lane 2)', () => {
+    // Audit at HEAD 02d31a47: 61 of 74 sitemap pairs shared one
+    // generic caution, all 74 second examples were the same
+    // 'Another calculation gives...' sentence, 61 use notes shared
+    // the 'fixed constants, not an estimate' template, and several
+    // first examples used unrealistic values (a 0.05 m room, a
+    // 250 in screen, 75 cups of flour). Lane 2 rewrites both
+    // examples with realistic pair-specific situations, a specific
+    // use note and a specific caution for every pair.
+    const entries = [...CONVERT_ENRICHMENT_BY_SLUG.values()];
+    expect(entries).toHaveLength(74);
+    for (const field of ['cautionEn', 'cautionBn', 'useNoteEn', 'useNoteBn'] as const) {
+      const values = entries.map((e) => e[field]);
+      expect(new Set(values).size, field).toBe(values.length);
+    }
+    const scenariosEn = entries.flatMap((e) => e.examples.map((x) => x.scenarioEn));
+    const scenariosBn = entries.flatMap((e) => e.examples.map((x) => x.scenarioBn));
+    expect(new Set(scenariosEn).size).toBe(scenariosEn.length);
+    expect(new Set(scenariosBn).size).toBe(scenariosBn.length);
+    for (const e of entries) {
+      expect(e.cautionEn.startsWith('Check both units'), e.slug).toBe(false);
+      expect(e.useNoteEn.includes('fixed constants'), e.slug).toBe(false);
+      for (const ex of e.examples) {
+        expect(ex.scenarioEn.startsWith('Another calculation'), e.slug).toBe(false);
+        // Work lines must be arithmetically correct (6 significant
+        // digits, so allow rounding tolerance).
+        const m = /^([0-9.]+) × ([0-9.]+) = ([0-9.]+) /.exec(ex.workEn);
+        if (m) {
+          const expected = Number(m[1]) * Number(m[2]);
+          expect(Math.abs(Number(m[3]) - expected) / expected, e.slug).toBeLessThan(1e-4);
+        } else {
+          expect(ex.workEn, e.slug).toContain('Using ');
+        }
+      }
+    }
   });
 });

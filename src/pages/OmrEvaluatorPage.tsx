@@ -13,6 +13,8 @@
 
 import { useState } from 'react';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { HUB_GUIDES } from '../lib/thinLane5Guides';
 import { AlertBox, Button, Card, Chip } from '../components/ui';
 import {
   QPG_NEGATIVE_MARKING_OPTIONS,
@@ -231,6 +233,7 @@ export default function OmrEvaluatorPage() {
           </div>
         </Card>
       ) : null}
+    <ThinGuideSection guide={HUB_GUIDES['omr']} />
     </PageShell>
   );
 }

@@ -50,6 +50,7 @@ import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { SYLLABUS_MOCK_GUIDES } from '../lib/thinLane4Guides';
+import { SYLLABUS_MOCK_HUB_GUIDE } from '../lib/thinLane4bGuides';
 import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS } from '../lib/publicBcsEnglish';
 import {
   BANK_STATE,
@@ -533,7 +534,11 @@ export default function SyllabusMockPage() {
             ) : null}
           </Card>
 
-          {SYLLABUS_MOCK_GUIDES[examSlug] ? <ThinGuideSection guide={SYLLABUS_MOCK_GUIDES[examSlug]} /> : null}
+          {!exam ? (
+            <ThinGuideSection guide={SYLLABUS_MOCK_HUB_GUIDE} />
+          ) : SYLLABUS_MOCK_GUIDES[examSlug] ? (
+            <ThinGuideSection guide={SYLLABUS_MOCK_GUIDES[examSlug]} />
+          ) : null}
 
           <Card style={{ marginBottom: 12 }}>
             <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>

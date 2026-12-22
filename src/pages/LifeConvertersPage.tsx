@@ -414,6 +414,12 @@ export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'li
               <strong>{t({ bn: 'মুদ্রাও কি এখানে রূপান্তর করা যায়?', en: 'Can I convert currency here too?' })}</strong>{' '}
               {t({ bn: 'এই পাতাটি এককের জন্য। আনুমানিক হারসহ মুদ্রা রূপান্তর Converters পাতায়, আর নিজের হার বসিয়ে হিসাব Currency Converter-এ করা যায়।', en: 'This page is for units. Indicative-rate currency conversion is on the Converters page; the Currency Converter uses a rate you enter.' })}
             </p>
+            <p style={{ margin: '0 0 12px' }}>
+              {t({
+                bn: 'ফলাফল ব্যবহারের আগে দশমিকের দিকে খেয়াল রাখুন। ছোট মান বড় এককে বদলালে ফলাফল অনেক দশমিকসহ আসতে পারে, আবার বড় মান ছোট এককে বদলালে সংখ্যাটি অনেক বড় হয়ে যায় — দুটোই স্বাভাবিক। রান্না, ওষুধের মাপ বা জমির হিসাবের মতো কাজে ফলাফলটি উল্টো দিকে রূপান্তর করে মূল মান ফিরে আসে কি না দেখে নিন; মিললে হিসাব ঠিক আছে। তাপমাত্রার ক্ষেত্রে শুধু গুণ-ভাগ হয় না, শূন্যের অবস্থানও বদলায়, তাই সেলসিয়াস থেকে ফারেনহাইটে গেলে সংখ্যা সরাসরি অনুপাতে বাড়ে না। দেশি জমির এককের মান এলাকাভেদে কিছুটা আলাদা হতে পারে, তাই দলিল বা কেনাবেচার আগে স্থানীয় প্রচলিত মাপের সঙ্গে মিলিয়ে নেওয়া ভালো।',
+                en: 'Watch the decimal places before using a result. Converting a small value into a larger unit can produce many decimal places, while converting a large value into a smaller unit produces a very large number — both are normal. For cooking, measured doses or land calculations, convert the result back and check that the original value returns; if it matches, the calculation is consistent. Temperature does not scale by simple multiplication because the zero point also shifts, so Celsius to Fahrenheit does not grow in direct proportion. Local land units can vary a little by area, so before a deed or a purchase it is wise to compare with the measure commonly used locally.',
+              })}
+            </p>
             <p style={{ margin: 0 }}>
               <strong>{t({ bn: 'দেশি একক আছে কি?', en: 'Are local Bangladeshi units included?' })}</strong>{' '}
               {t({ bn: 'হ্যাঁ, ওজনে মণ, সের ও তোলা এবং ক্ষেত্রফলে কাঠা, বিঘা ও শতাংশ আছে।', en: 'Yes — mon, ser and tola for weight, and katha, bigha and decimal for area.' })}

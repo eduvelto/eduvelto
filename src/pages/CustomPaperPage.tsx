@@ -22,6 +22,8 @@
 import { useState } from 'react';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { HUB_GUIDES } from '../lib/thinLane5Guides';
 import { CopyNumberButton } from '../components/DonationMethods';
 import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useAuth } from '../lib/auth';
@@ -316,6 +318,7 @@ export default function CustomPaperPage() {
           পূরণ করতে হয় না।
         </p>
       </Card>
+    <ThinGuideSection guide={HUB_GUIDES['custom-paper']} />
     </PageShell>
   );
 }

@@ -12,6 +12,8 @@
 
 import { useRef, useState } from 'react';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { HUB_GUIDES } from '../lib/thinLane5Guides';
 import { AlertBox, Button, Card, Chip } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ASSISTANT_TOOLS, type ToolId as AssistantToolId } from '../lib/aiAssistant';
@@ -245,6 +247,7 @@ export default function AiAssistantPage() {
         ) : null}
       </div>
 
+    <ThinGuideSection guide={HUB_GUIDES['ai-assistant']} />
     </PageShell>
   );
 }

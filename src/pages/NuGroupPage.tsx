@@ -29,6 +29,9 @@ import { useAuth } from '../lib/auth';
 import { NU_GROUPS, profileNuPreferences, type NuGroupSlug } from '../lib/nuProfile';
 import { NU_HUB_ROUTE, nuExamPattern, nuGroupSubjects } from '../lib/nuStructure';
 import { nuSubjectRoute } from '../lib/nuSyllabus';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { NU_GROUP_GUIDES } from '../lib/thinRemainingLane3Guides';
+import { NU_GROUP_GUIDES as NU_GROUP_EXTRA_GUIDES } from '../lib/thinLane4bGuides';
 
 export default function NuGroupPage(props: { group: NuGroupSlug }) {
   const { t } = useLanguage();
@@ -198,6 +201,12 @@ export default function NuGroupPage(props: { group: NuGroupSlug }) {
           </p>
         </Card>
       </div>
+      {NU_GROUP_GUIDES[props.group] ? (
+        <ThinGuideSection guide={NU_GROUP_GUIDES[props.group]} />
+      ) : null}
+      {NU_GROUP_EXTRA_GUIDES[props.group] ? (
+        <ThinGuideSection guide={NU_GROUP_EXTRA_GUIDES[props.group]} />
+      ) : null}
     </PageShell>
   );
 }

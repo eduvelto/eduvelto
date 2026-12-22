@@ -30,6 +30,8 @@ import {
 } from '../lib/opportunities';
 import { loadPublishedOpportunity } from '../lib/opportunitiesData';
 import { seedOpportunities } from '../lib/opportunitySeed';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { OPPORTUNITY_GUIDES } from '../lib/thinRemainingLane3Guides';
 
 export default function OpportunityDetailPage() {
   const { t, lang } = useLanguage();
@@ -225,6 +227,10 @@ export default function OpportunityDetailPage() {
           </a>
         ) : null}
       </p>
+
+      {OPPORTUNITY_GUIDES[o.docId] ? (
+        <ThinGuideSection guide={OPPORTUNITY_GUIDES[o.docId]} />
+      ) : null}
 
       {status === 'closed' ? (
         <AlertBox tone="info">

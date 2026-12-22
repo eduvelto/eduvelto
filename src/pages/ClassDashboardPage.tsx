@@ -52,6 +52,7 @@ import {
 } from '../lib/classLevels';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { CLASS_GUIDES } from '../lib/thinLane4Guides';
+import { CLASS_EXTRA_GUIDES } from '../lib/thinLane4bGuides';
 import {
   BooksTab,
   PracticeTab,
@@ -570,6 +571,9 @@ export default function ClassDashboardPage() {
         <div>
           {activeTab === 'home' && CLASS_GUIDES[def.slug] ? (
             <ThinGuideSection guide={CLASS_GUIDES[def.slug]} />
+          ) : null}
+          {activeTab === 'home' && CLASS_EXTRA_GUIDES[def.slug] ? (
+            <ThinGuideSection guide={CLASS_EXTRA_GUIDES[def.slug]} />
           ) : null}
           {books === null || stats === undefined ? (
             <>

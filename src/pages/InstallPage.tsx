@@ -26,6 +26,8 @@
 // is harmless.
 import { useEffect, useState } from 'react';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { HUB_GUIDES } from '../lib/thinLane5Guides';
 import AppUpdateSection from '../components/AppUpdateSection';
 import { Button, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -192,6 +194,7 @@ export default function InstallPage() {
             : t({ bn: 'ইনস্টল বাতিল হয়েছে — নিচের ধাপগুলো দিয়ে পরে ইনস্টল করতে পারবেন।', en: 'Install cancelled — you can install later from the steps below.' })}
         </p>
       ) : null}
+    <ThinGuideSection guide={HUB_GUIDES['install']} />
     </PageShell>
   );
 }

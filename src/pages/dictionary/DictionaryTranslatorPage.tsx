@@ -13,6 +13,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { PageShell } from '../../components/PageShell';
+import ThinGuideSection from '../../components/ThinGuideSection';
+import { DICTIONARY_UTILITY_GUIDES } from '../../lib/thinLane5Guides';
 import { Link } from '../../components/LangLink';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -259,6 +261,7 @@ export default function DictionaryTranslatorPage() {
           })}
         </p>
       </section>
+    <ThinGuideSection guide={DICTIONARY_UTILITY_GUIDES['translator']} />
     </PageShell>
   );
 }
