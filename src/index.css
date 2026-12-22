@@ -1058,8 +1058,16 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
 }
 @media (max-width: 560px) {
   .ev-topbar {
-    padding: 4px 12px;
-    gap: 8px;
+    /* Tighter than the old 12px/8px: the 44px language target
+       (22 Dec 2026 sweep) pushed the bar 10px past a 360px viewport. */
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .ev-topbar-right {
+    gap: 6px;
+  }
+  .ev-topbar-register {
+    padding: 4px 9px;
   }
   .ev-topbar .ev-topbar-link {
     display: none;
@@ -4953,6 +4961,15 @@ html[data-theme="dark"] .ev-ticker-badge-jobs {
   transform: translate(-50%, -50%) rotate(-28deg);
   white-space: nowrap;
 }
+/* Decorative watermark text as generated content (22 Dec 2026): the
+   mockup is aria-hidden and the watermark is pure decoration, so it
+   carries no WCAG 1.4.3 contrast requirement (incidental/decorative
+   exception; measured 1.17:1 by design — darkening it would destroy
+   the watermark). Keeping it out of the text layer stops axe's
+   color-contrast rule false-flagging decoration as content. */
+.ev-qm-mockup-wm::after {
+  content: "eduvelto.com";
+}
 @media (max-width: 480px) {
   .ev-qm-mockup-wm {
     font-size: 20px;
@@ -5868,6 +5885,16 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+  }
+  /* English mobile sweep (22 Dec 2026): the language button measured
+     32x44 and the brand link 140x32 at 390/360px — the two header
+     targets still under 44px in one dimension. */
+  .ev-topbar .ev-header-lang-btn {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .ev-header-brand {
+    min-height: 44px;
   }
   .ev-header-avatar {
     min-width: 44px;

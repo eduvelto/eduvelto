@@ -266,7 +266,7 @@ export default function DictionaryHubPage() {
               <li>{t({ bn: 'উচ্চারণ', en: 'Pronunciation' })}</li>
               <li>{t({ bn: 'উদাহরণ ও আরও অনেক কিছু', en: 'Examples & More' })}</li>
             </ul>
-            <form className="ev-dict-hero-search" role="search" onSubmit={submitSearch}>
+            <form className="ev-dict-hero-search" role="search" aria-label={t({ bn: 'অভিধানে খুঁজুন', en: 'Dictionary search' })} onSubmit={submitSearch}>
               <label htmlFor="dictionary-hub-query" className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
                 {t({ bn: 'শব্দ খুঁজুন', en: 'Search for a word' })}
               </label>

@@ -572,7 +572,7 @@ function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
           dark-green button — it goes to /search, where the real
           search input lives (books + jobs + opportunities +
           services). */}
-      <form className="ev-header-search" onSubmit={runHeaderSearch} role="search">
+      <form className="ev-header-search" onSubmit={runHeaderSearch} role="search" aria-label={t({ bn: 'সাইটে খুঁজুন', en: 'Site search' })}>
         <label
           htmlFor={`ev-header-search-${suffix}`}
           style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}

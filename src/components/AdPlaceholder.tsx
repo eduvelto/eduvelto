@@ -80,7 +80,7 @@ export default function AdPlaceholder({ variant }: { variant: AdSlotVariant }) {
   // at admissions (the class URLs' 301 target).
   const ctaTo = variant === 'bottom-banner' ? '/admissions' : '/contact';
   return (
-    <div className={`ev-ad ev-ad-${variant}`} role="complementary" aria-label={t({ bn: 'বিজ্ঞাপনের স্থান — নমুনা', en: 'Ad space placeholder' })}>
+    <div className={`ev-ad ev-ad-${variant}`} role="complementary" aria-label={t({ bn: `বিজ্ঞাপনের স্থান — নমুনা (${variant})`, en: `Ad space placeholder (${variant})` })}>
       <span className="ev-ad-label">{t({ bn: 'বিজ্ঞাপন · নমুনা', en: 'Ad · placeholder' })}</span>
       <div className="ev-ad-body">
         <span className="ev-ad-icon" aria-hidden="true">

@@ -207,7 +207,7 @@ export default function ToolsHubPage() {
       </section>
 
       {/* Search — filters the same list client-side */}
-      <div role="search" style={{ marginTop: 20 }}>
+      <div role="search" aria-label={t({ bn: 'সব টুল খুঁজুন', en: 'Search all tools' })} style={{ marginTop: 20 }}>
         <label htmlFor="tools-hub-search" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
           {t({ bn: 'টুল খুঁজুন', en: 'Search tools' })}
         </label>

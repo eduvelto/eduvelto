@@ -412,7 +412,14 @@ export default function AdSlot(props: {
         data-ad-placement={placement}
         data-ad-preview="placeholder"
         role="complementary"
-        aria-label={t({ bn: 'বিজ্ঞাপনের স্থান — নমুনা', en: 'Ad space — sample' })}
+        // Landmark-unique (axe, 22 Dec 2026): a page can carry several
+        // placeholder slots (home top+bottom, tool in-content+in-content-2
+        // +bottom), so each complementary landmark's label carries its
+        // placement — identical labels are indistinguishable to AT.
+        aria-label={t({
+          bn: `বিজ্ঞাপনের স্থান — নমুনা (${PLACEHOLDER_SIZE_LABEL[placement].bn})`,
+          en: `Ad space — sample (${PLACEHOLDER_SIZE_LABEL[placement].en})`,
+        })}
         style={placeholderStyle(placement)}
       >
         <span
@@ -506,7 +513,23 @@ export default function AdSlot(props: {
   }
 
   return (
-    <div className={wrapperClass} style={wrapperStyle} data-ad-placement={placement} aria-label={filled ? t({ bn: 'বিজ্ঞাপন (Advertisement)', en: 'Advertisement' }) : undefined}>
+    <div
+      className={wrapperClass}
+      style={wrapperStyle}
+      data-ad-placement={placement}
+      // Filled unit = a complementary landmark with a placement-unique
+      // label (axe landmark-unique, 22 Dec 2026); pre-fill the wrapper
+      // stays a plain zero-footprint div with no role/label at all.
+      role={filled ? 'complementary' : undefined}
+      aria-label={
+        filled
+          ? t({
+              bn: `বিজ্ঞাপন (Advertisement) — ${PLACEHOLDER_SIZE_LABEL[placement].bn}`,
+              en: `Advertisement — ${PLACEHOLDER_SIZE_LABEL[placement].en}`,
+            })
+          : undefined
+      }
+    >
       {filled ? (
         <div style={AD_LABEL_STYLE}>{t({ bn: 'বিজ্ঞাপন (Advertisement)', en: 'Advertisement' })}</div>
       ) : null}

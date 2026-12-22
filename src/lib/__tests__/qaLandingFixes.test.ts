@@ -26,6 +26,22 @@ describe('D-03 — /bn/question-maker must not overflow at 390 px', () => {
     expect(CSS).not.toMatch(/\.ev-qm-mockup-wm\s*\{[^}]*inset:\s*0;/);
   });
 
+  it('the watermark is decorative generated content, not a text node', () => {
+    // Pure decoration inside the aria-hidden mockup: no WCAG contrast
+    // requirement, and axe must not false-flag it as content text.
+    expect(CSS).toContain('.ev-qm-mockup-wm::after');
+    expect(CSS).toContain('content: "eduvelto.com"');
+    expect(LANDING_SRC).toContain('<span className="ev-qm-mockup-wm" aria-hidden="true" />');
+    expect(LANDING_SRC).not.toContain('ev-qm-mockup-wm">eduvelto.com');
+  });
+
+  it('mobile header targets reach 44px in both dimensions', () => {
+    // English mobile sweep 22 Dec 2026: language button was 32x44,
+    // brand link 140x32 at 390/360px.
+    expect(CSS).toMatch(/\.ev-topbar \.ev-header-lang-btn \{\s*min-width: 44px;/);
+    expect(CSS).toMatch(/\.ev-header-brand \{\s*min-height: 44px;/);
+  });
+
   it('the long Pro-review chip may wrap on small screens', () => {
     expect(CSS).toContain('.ev-qm-chip-wrap');
     expect(CSS).toContain('white-space: normal');
