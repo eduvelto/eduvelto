@@ -77,9 +77,8 @@
 //    bottom banner in App.tsx still applies. No ads above the fold.
 
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Link } from '../components/LangLink';
-import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
 // AdSlot is lazy: ad code must not block first paint (PageSpeed, 16 Dec 2026).
 const AdSlot = lazy(() => import('../components/AdSlot'));
@@ -109,7 +108,6 @@ import { useLanguage } from '../i18n/LanguageContext';
 import type { Book } from '../lib/content';
 import { readHomePayload, type HomePayload } from '../lib/initialData';
 import type { Opportunity } from '../lib/opportunities';
-import { CLASS_LEVELS } from '../lib/classLevels';
 // Verified live counts (30 Nov 2026, verified per-page plan) —
 // imported from their sources, never hard-coded in copy. FORBIDDEN
 // figures (ChatGPT's inventions): 550 lessons, 1,100 words, 9,850+
@@ -125,59 +123,6 @@ function SearchIcon() {
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="11" cy="11" r="7" />
       <path d="M21 21l-4.3-4.3" />
-    </svg>
-  );
-}
-function BriefcaseIcon({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="7" width="20" height="14" rx="2" />
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-    </svg>
-  );
-}
-function BookIcon({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
-  );
-}
-function GlobeIcon({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18" />
-      <path d="M12 3a13.5 13.5 0 0 1 3.5 9 13.5 13.5 0 0 1-3.5 9 13.5 13.5 0 0 1-3.5-9A13.5 13.5 0 0 1 12 3z" />
-    </svg>
-  );
-}
-function QuizIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="5" y="4" width="14" height="17" rx="2" />
-      <path d="M9 4.5V3h6v1.5" />
-      <path d="M9 11l2 2 4-4" />
-    </svg>
-  );
-}
-function ChartIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 3v18h18" />
-      <path d="M7 15l4-6 4 3 5-8" />
-    </svg>
-  );
-}
-function TrophyIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 3h12v2a6 6 0 0 1-12 0V3z" />
-      <path d="M6 5H3a3 3 0 0 0 3 5" />
-      <path d="M18 5h3a3 3 0 0 1-3 5" />
-      <path d="M12 13v4" />
-      <path d="M8 21h8" />
     </svg>
   );
 }
@@ -225,22 +170,8 @@ const WHY_EDUVELTO: { icon: string; bn: string; en: string; descBn: string; desc
 // honest placeholder page, linked from /about), Ranking, Certificate.
 // They return when the features launch. No "কোর্স" tile: no /courses
 // route or enrolment system exists (audit §9.2).
-const FEATURES = [
-  { icon: <BookIcon size={22} />, bn: 'প্রশ্নব্যাংক', en: 'Question Bank', to: '/library' },
-  { icon: <QuizIcon />, bn: 'মডেল টেস্ট', en: 'Model Tests', to: '/exam' },
-  { icon: <ChartIcon />, bn: 'ফলাফল বিশ্লেষণ', en: 'Result Analysis', to: '/progress' },
-];
 
 // Mobile quick access (mockup §9.2): every icon has a live destination.
-const QUICK = [
-  { icon: <BookIcon size={22} />, bn: 'বই', en: 'Books', to: '/library' },
-  { icon: <QuizIcon />, bn: 'পরীক্ষা', en: 'Exams', to: '/exam' },
-  { icon: <BriefcaseIcon size={22} />, bn: 'ক্যারিয়ার', en: 'Career', to: '/opportunities/career-guidance' },
-  { icon: <ChartIcon />, bn: 'ক্যালকুলেটর', en: 'Calculator', to: '/life/calculators' },
-  { icon: <GlobeIcon size={22} />, bn: 'টুলস', en: 'Tools', to: '/tools' },
-  { icon: <BookIcon size={22} />, bn: 'প্রশ্নব্যাংক', en: 'Question Bank', to: '/library' },
-  { icon: <ChartIcon />, bn: 'ফলাফল', en: 'Results', to: '/progress' },
-];
 
 // Everyday life services — the 9 live /life tools (LifeHubPage TOOLS).
 const LIFE_TOOLS = [
@@ -275,14 +206,6 @@ const POPULAR = [
   { bn: 'অন্যান্য ভর্তি', en: 'Other Admissions', to: '/admissions' },
 ];
 
-const POPULAR_MOBILE = [
-  { bn: 'BCS', to: '/jobs' },
-  { bn: 'Bank', to: '/jobs' },
-  { bn: 'DU ভর্তি', en: 'DU Admission', to: '/admissions' },
-  { bn: 'Medical', to: '/admissions' },
-  { bn: 'Engineering', to: '/admissions' },
-  { bn: 'Agriculture', to: '/admissions' },
-];
 
 // Hero popular pills (owner mockups 2 + 3, 30 Nov 2026) — each pill
 // links to a REAL destination, never a dead link. গণিত / বিজ্ঞান go
@@ -322,36 +245,6 @@ const ADMISSION_TILES = [
 // items only (verified opportunities + published guides).
 
 
-function ProgressRing({ percent, label }: { percent: number; label: string }) {
-  const size = 120;
-  const stroke = 10;
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const offset = c - (percent / 100) * c;
-  return (
-    <div style={{ textAlign: 'center' }}>
-      <svg width={size} height={size} role="img" aria-label={`${label}: ${percent}%`}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E3E7EA" strokeWidth={stroke} />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke="#12766E"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        />
-        <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontSize="22" fontWeight="800" fill="#142B3B">
-          {percent}%
-        </text>
-      </svg>
-      <div style={{ fontSize: 13, color: 'var(--muted-ivory)', marginTop: 6 }}>{label}</div>
-    </div>
-  );
-}
 
 function bnNum(n: number): string {
   return n.toLocaleString('bn-BD');
@@ -376,10 +269,8 @@ type ProgressData = {
 
 export default function HomePage() {
   const { t, lang } = useLanguage();
-  const { user, loading: authLoading } = useAuth();
-  const location = useLocation();
+  const { user } = useAuth();
   // Sections audit (24 Nov 2026): return here after sign-in.
-  const back = loginState(location.pathname + location.search);
   const [searchText, setSearchText] = useState('');
   // Typeahead (12 Dec 2026): real catalogue matches while typing,
   // loaded lazily so search code stays out of the entry bundle.
@@ -398,9 +289,9 @@ export default function HomePage() {
   // Homepage tabs (owner 25 Nov 2026 17:40): the main content sections
   // live in five tabs below the hero; 'education' is the default.
   const [activeTab, setActiveTab] = useState<HomeTabId>('tools');
-  const [progress, setProgress] = useState<ProgressData | null>(null);
-  const [progressLoading, setProgressLoading] = useState(false);
-  const [progressError, setProgressError] = useState(false);
+  const [, setProgress] = useState<ProgressData | null>(null);
+  const [, setProgressLoading] = useState(false);
+  const [, setProgressError] = useState(false);
   const [books, setBooks] = useState<Book[] | null>(null);
   const [booksError, setBooksError] = useState(false);
   // Synchronous payload init (12 Dec 2026): server-side this reads
@@ -529,8 +420,6 @@ export default function HomePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const accuracy = progress && progress.attempted > 0 ? Math.round((progress.correct / progress.attempted) * 100) : null;
-  const hasProgress = progress !== null && (progress.lessons > 0 || progress.attempted > 0 || progress.quizAttempts > 0);
 
   // Live education counts — computed from the fetched books, never
   // hard-coded. educationType values are the loader's: Technical,
@@ -564,10 +453,6 @@ export default function HomePage() {
   // same source as the education tiles (payload countsByType when
   // present, live list otherwise). Class 6–8 has no books (0) — the
   // chip says so honestly and links to its dashboard's not-ready state.
-  const levelCounts = CLASS_LEVELS.map((level) => ({
-    ...level,
-    count: level.educationType ? countByType(level.educationType) : 0,
-  }));
 
   const EDU_TILES: {
     to: string;
