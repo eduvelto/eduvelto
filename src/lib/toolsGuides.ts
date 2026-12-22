@@ -8860,6 +8860,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `১ সপ্তাহ কত সেকেন্ড?`, a: `১ সপ্তাহ = ৭ দিন = ৬০৪৮০০ সেকেন্ড।` },
         { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `ফলাফল সর্বোচ্চ ৬ দশমিক পর্যন্ত দেখানো হয়।` },
         { q: `পরীক্ষার সময় মিনিটে বদলাতে এটি কাজে লাগে কি?`, a: `হ্যাঁ — যেমন ২.৫ ঘণ্টার পরীক্ষা মানে ২.৫ × ৬০ = ১৫০ মিনিট, আর ৯০ মিনিট মানে ১.৫ ঘণ্টা। ভিডিও বা প্রোগ্রামিংয়ের মিলিসেকেন্ডকেও সেকেন্ডে বদলানো যায়: ৫০০০ মিলিসেকেন্ড = ৫ সেকেন্ড।` },
+        { q: `সময়ের দৈর্ঘ্য আর ঘড়ির সময় কি একই জিনিস? সপ্তাহকে মাসে বদলালে ফল আনুমানিক কেন?`, a: `না, একই জিনিস নয়। এই টুলটি সময়ের দৈর্ঘ্য বা ব্যবধান বদলায়, যেমন কত ঘণ্টা মানে কত মিনিট; ঘড়ির সময় অন্য দেশে কয়টা হবে তা সময় অঞ্চলের হিসাব, এই টুলে তা হয় না। পড়ার রুটিন, যাত্রার সময় বা কাজের ঘণ্টা হিসাব করতে দৈর্ঘ্যের রূপান্তরই দরকার হয়। সপ্তাহকে মাসে বদলালে ফল আনুমানিক, কারণ সব মাস সমান লম্বা নয় এবং সপ্তাহ মাসের সঙ্গে হুবহু মেলে না। পরিকল্পনার জন্য আনুমানিক ফল যথেষ্ট, কিন্তু নির্দিষ্ট তারিখ দরকার হলে ক্যালেন্ডার ধরে দিন গুনে হিসাব করুন।` },
       ],
     },
     en: {
@@ -8879,6 +8880,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How many seconds is 1 week?`, a: `1 week = 7 days = 604800 seconds.` },
         { q: `How many decimals does the result show?`, a: `Results are shown to at most 6 decimal places.` },
         { q: `Is it useful for exam durations in minutes?`, a: `Yes — a 2.5-hour exam is 2.5 × 60 = 150 minutes, and 90 minutes is 1.5 hours. Milliseconds from video or programming convert too: 5000 milliseconds = 5 seconds.` },
+        { q: `Is a duration the same as clock time, and why is weeks-to-months approximate?`, a: `No, they are not the same. This tool converts lengths or intervals of time, such as how many minutes are in a number of hours; what a clock time is in another country is a time-zone calculation, which this tool does not do. Study routines, journey times and working hours need duration conversion. Converting weeks to months is approximate because not all months are the same length and weeks do not align exactly with months. An approximate result is enough for planning, but when an exact date matters, count the days on a calendar.` },
       ],
     },
   },

@@ -11,6 +11,8 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { speakUnitBySlug } from '../../lib/speakCourse';
 import ListenButton from '../../components/english/ListenButton';
 import MithuMascot from '../../components/speak/MithuMascot';
+import ThinGuideSection from '../../components/ThinGuideSection';
+import { SPEAK_GUIDEBOOK_BORDERLINE_GUIDES } from '../../lib/thinBorderline20261222';
 
 export default function SpeakGuidebookPage({ unit: unitSlug }: { unit: string }) {
   const { lang } = useLanguage();
@@ -91,6 +93,10 @@ export default function SpeakGuidebookPage({ unit: unitSlug }: { unit: string })
           </li>
         ))}
       </ul>
+
+      {SPEAK_GUIDEBOOK_BORDERLINE_GUIDES[unitSlug] ? (
+        <ThinGuideSection guide={SPEAK_GUIDEBOOK_BORDERLINE_GUIDES[unitSlug]} />
+      ) : null}
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 28 }}>
         <LinkButton to={unit.lessons[0].path} variant="primary">

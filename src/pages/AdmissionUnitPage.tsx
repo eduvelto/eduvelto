@@ -36,6 +36,7 @@ import { admissionUnitGuide, ckruetGuide } from '../lib/thinGuideEnrichment';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { CKRUET_EXTRA_GUIDE } from '../lib/thinRemainingLane3Guides';
 import { ADMISSION_BUFFER_GUIDES } from '../lib/thin300Lane4Guides';
+import { ADMISSION_BORDERLINE_GUIDES } from '../lib/thinBorderline20261222';
 import {
   NURSING_EXAM,
   NURSING_SOURCES,
@@ -289,6 +290,7 @@ function CkruetExplainer() {
         </p>
       ))}
       <ThinGuideSection guide={CKRUET_EXTRA_GUIDE} />
+      <ThinGuideSection guide={ADMISSION_BORDERLINE_GUIDES['engineering/ckruet']} />
       <p style={{ marginTop: 20 }}>
         <Link to="/admissions" style={{ fontWeight: 600 }}>
           {t({ bn: '← ভর্তি প্রস্তুতিতে ফিরুন', en: '← Back to admission preparation' })}
@@ -388,6 +390,10 @@ export default function AdmissionUnitPage() {
 
       {ADMISSION_BUFFER_GUIDES[`${inst.slug}/${u.slug}`] ? (
         <ThinGuideSection guide={ADMISSION_BUFFER_GUIDES[`${inst.slug}/${u.slug}`]} />
+      ) : null}
+
+      {ADMISSION_BORDERLINE_GUIDES[`${inst.slug}/${u.slug}`] ? (
+        <ThinGuideSection guide={ADMISSION_BORDERLINE_GUIDES[`${inst.slug}/${u.slug}`]} />
       ) : null}
 
       <AdmissionFaq profile={profile} unitBn={u.bn} />

@@ -9,6 +9,8 @@ import { gameGuideBySlug } from '../../lib/gameGuides';
 import { gameBySlug } from '../../lib/games';
 import { gameExtraGuideBySlug } from '../../lib/thinLane3Guides';
 import { ExtraGuideSections } from '../ThinLane3Guide';
+import ThinGuideSection from '../../components/ThinGuideSection';
+import { WORD_SCRAMBLE_BORDERLINE_GUIDE } from '../../lib/thinBorderline20261222';
 
 export default function GameGuide({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -68,6 +70,9 @@ export default function GameGuide({ slug }: { slug: string }) {
             </li>
           ))}
         </ul>
+        {slug === 'word-scramble' ? (
+          <ThinGuideSection guide={WORD_SCRAMBLE_BORDERLINE_GUIDE} />
+        ) : null}
         {extra ? (
           <ExtraGuideSections
             guide={extra}

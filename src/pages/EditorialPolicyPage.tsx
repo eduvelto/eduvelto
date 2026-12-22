@@ -14,6 +14,8 @@
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { EDITORIAL_POLICY_BORDERLINE_GUIDE } from '../lib/thinBorderline20261222';
 
 function Section({
   bn,
@@ -133,6 +135,7 @@ export default function EditorialPolicyPage() {
           <li>কোনো বিষয়বস্তু অর্থের বিনিময়ে লেখা হলে তা স্পষ্টভাবে জানানো হবে — বর্তমানে এমন কোনো বিষয়বস্তু নেই।</li>
         </ul>
       </Section>
+      <ThinGuideSection guide={EDITORIAL_POLICY_BORDERLINE_GUIDE} />
     </PageShell>
   );
 }

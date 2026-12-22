@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react';
 import { PageShell } from '../../components/PageShell';
 import ThinGuideSection from '../../components/ThinGuideSection';
 import { DICTIONARY_UTILITY_GUIDES } from '../../lib/thinLane5Guides';
+import { DICTIONARY_BORDERLINE_GUIDES } from '../../lib/thinBorderline20261222';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import SEARCH_INDEX from '../../lib/dictionary/search-index.json';
@@ -119,6 +120,7 @@ export default function DictionaryPronunciationPage() {
         </section>
       )}
     <ThinGuideSection guide={DICTIONARY_UTILITY_GUIDES['pronunciation']} />
+    <ThinGuideSection guide={DICTIONARY_BORDERLINE_GUIDES['pronunciation']} />
     </PageShell>
   );
 }
