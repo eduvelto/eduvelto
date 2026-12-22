@@ -70,11 +70,11 @@ export default function CurrentAffairsSection({ hideSummaries = false }: { hideS
         <p style={{ margin: '0 0 14px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
           {freshness === 'today'
             ? bn
-              ? `আজকের হালনাগাদ — ${dateLabel}। প্রতিটি তথ্যের সঙ্গে উৎস ও যাচাইয়ের তারিখ দেওয়া আছে; বিস্তারিত পড়তে শিরোনামে ক্লিক করুন।`
-              : `Today's update — ${dateLabel}. Every item carries its source and verification date; click a headline for the full story.`
+              ? `আজকের হালনাগাদ — ${dateLabel}। প্রতিটি তথ্যের সঙ্গে উৎস ও উৎস দেখার তারিখ দেওয়া আছে; বিস্তারিত পড়তে শিরোনামে ক্লিক করুন।`
+              : `Today's update — ${dateLabel}. Every item carries its source and source-checked date; click a headline for the full story.`
             : bn
-              ? `সর্বশেষ হালনাগাদ — ${dateLabel}। আজকের তথ্য এখনো যোগ হয়নি; নিচের তালিকাটি ওই তারিখের যাচাইকৃত তথ্য। প্রতিটি তথ্যের সঙ্গে উৎস ও যাচাইয়ের তারিখ দেওয়া আছে।`
-              : `Latest update — ${dateLabel}. Today's update has not been added yet; the list below is the verified information from that date. Every item carries its source and verification date.`}
+              ? `সর্বশেষ হালনাগাদ — ${dateLabel}। আজকের তথ্য এখনো যোগ হয়নি; নিচের তালিকাটি ওই তারিখের উৎসসহ তথ্য। প্রতিটি তথ্যের সঙ্গে উৎস ও উৎস দেখার তারিখ দেওয়া আছে।`
+              : `Latest update — ${dateLabel}. Today's update has not been added yet; the list below is the verified information from that date. Every item carries its source and source-checked date.`}
         </p>
         <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 14 }}>
           {CURRENT_AFFAIRS_ITEMS.map((item) => (
@@ -97,8 +97,8 @@ export default function CurrentAffairsSection({ hideSummaries = false }: { hideS
                 </a>
                 {' · '}
                 {bn
-                  ? `যাচাই: ${formatListDate(item.verifiedDate, 'bn')}`
-                  : `Verified: ${formatListDate(item.verifiedDate, 'en')}`}
+                  ? `উৎস দেখা: ${formatListDate(item.verifiedDate, 'bn')}`
+                  : `Source checked: ${formatListDate(item.verifiedDate, 'en')}`}
               </span>
             </li>
           ))}

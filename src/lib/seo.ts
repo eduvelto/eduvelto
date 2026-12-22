@@ -1182,11 +1182,11 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   '/creator': {
     title: 'ক্রিয়েটর হাব — থাম্বনেইল, কেস, শব্দ গণনা | Eduvelto',
     description:
-      'ক্রিয়েটর হাব — YouTube থাম্বনেইল ডাউনলোড, অদৃশ্য লেখা, কেস বদল, শব্দ গণনা আর ঘুমের চক্র এক পেজে, ট্যাবে ট্যাবে।',
+      'ক্রিয়েটর হাব — YouTube থাম্বনেইল ডাউনলোড, কেস বদল, শব্দ গণনা আর ঘুমের চক্র এক পেজে, ট্যাবে ট্যাবে।',
     crumb: 'ক্রিয়েটর হাব',
     titleEn: 'Creator Hub — Thumbnail, Case, Word Count | Eduvelto',
     descriptionEn:
-      'Creator Hub — YouTube thumbnail download, invisible text, case converter, word counter and sleep cycle on one tabbed page.',
+      'Creator Hub — YouTube thumbnail download, case converter, word counter and sleep cycle on one tabbed page.',
     crumbEn: 'Creator Hub',
   },
   '/accessibility': {
@@ -6759,7 +6759,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'Question',
           name: lang === 'bn' ? 'ফেরত পাওয়া যাবে?' : 'Can I get a refund?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ফেরতের বিষয়টি মালিক যাচাই করে সিদ্ধান্ত জানাবেন। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।' : 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the owner will review and decide on a refund. Refunds are not given for a change of mind after a digital file has been downloaded.' },
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।' : 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.' },
         },
         {
           '@type': 'Question',

@@ -28,6 +28,7 @@ import { getAllPublishedBooksCached, type Book } from './content';
 import { JOB_EXAMS } from './jobExams';
 import { seedOpportunities } from './opportunitySeed';
 import { GAMES } from './games';
+import { isHubDelistedToolSlug } from './riskyTools';
 
 export type SearchKind = 'book' | 'job' | 'opportunity' | 'service' | 'page';
 
@@ -278,6 +279,7 @@ export async function globalSearch(rawQuery: string): Promise<GlobalSearchResult
     ]);
     const q = norm(rawQuery);
     for (const t of TOOLS_META) {
+      if (isHubDelistedToolSlug(t.slug)) continue;
       if (matches(hay(t.titleEn, t.titleBn, t.slug.replace(/-/g, ' '), t.descriptionBn, t.descriptionEn), q)) {
         res.pages.push({
           id: `tool-${t.slug}`, kind: 'page',

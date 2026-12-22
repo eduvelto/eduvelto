@@ -73,8 +73,11 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <strong>আমরা যা সংগ্রহ করি না:</strong> জাতীয় পরিচয়পত্র (NID), মুখের ছবি বা বায়োমেট্রিক,
-              কোনো নথি আপলোড, আর কোনো কার্ডের তথ্য — স্টোরের পেমেন্ট বিকাশ/নগদ Send Money-তে হয়;
-              পেমেন্টের প্রমাণ হিসেবে আপনি শুধু TrxID জমা দেন।
+              কোনো নথি আপলোড, আর কোনো কার্ডের তথ্য। Eduvelto নিজে কার্ডের তথ্য সংগ্রহ করে
+              না: বাংলাদেশে স্টোরের পেমেন্ট বিকাশ/নগদ Send Money-তে হয় (আপনি শুধু TrxID
+              জমা দেন), আর নির্বাচিত কিছু পণ্যে Gumroad-এর বাইরের USD চেকআউটও আছে — সেটি
+              বেছে নিলে Gumroad তার নিজের গোপনীয়তা নীতি অনুযায়ী আপনার পেমেন্ট ও ডেলিভারির
+              তথ্য সংগ্রহ করে।
             </p>
           </>
         ) : lang === 'es' ? (
@@ -120,8 +123,11 @@ export default function PrivacyPage() {
             </ul>
             <p style={{ margin: '10px 0 0' }}>
               <strong>What we do NOT collect:</strong> National Identity Card (NID), face photo or
-              biometrics, any document upload, or any card information — store payments are made
-              by bKash/Nagad Send Money; as proof of payment you only submit the TrxID.
+              biometrics, any document upload, or any card information. Eduvelto itself does
+              not collect card details: Bangladesh store payments are made by bKash/Nagad Send
+              Money (you submit only the TrxID), and selected products also offer an external
+              USD checkout handled by Gumroad — if you choose it, Gumroad collects your payment
+              and delivery details under its own privacy policy.
             </p>
           </>
         )}
