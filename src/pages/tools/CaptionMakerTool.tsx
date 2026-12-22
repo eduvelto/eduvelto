@@ -98,6 +98,10 @@ export function CaptionMakerTool() {
   useEffect(() => () => {
     wantListeningRef.current = false;
     recognitionRef.current?.stop();
+    // A new file (or unmount) ends dictation for the old one; the UI must
+    // not keep showing a live "Stop listening" state that is not live.
+    setListening(false);
+    setInterim('');
     if (videoUrl) URL.revokeObjectURL(videoUrl);
   }, [videoUrl]);
 
@@ -199,8 +203,19 @@ export function CaptionMakerTool() {
       const chunks = result.chunks?.length ? result.chunks
         : (result.text?.trim() ? [{ text: result.text, timestamp: [0, buffer.duration] as [number, number] }] : []);
       const built = cuesFromChunks(chunks, buffer.duration);
+      // The user may have picked a different file while this ran; never
+      // paste the old file's captions onto the new one.
+      if (fileRef.current !== file) {
+        setAutoStatus('');
+        setNotice(t({ bn: 'ফাইল বদলে গেছে, তাই আগের ফাইলের অটো ক্যাপশন বসানো হয়নি। নতুন ফাইলের জন্য আবার চাপুন।', en: 'The file changed, so the previous file’s auto captions were not applied. Press again for the new file.' }));
+        return;
+      }
       if (!built.length) {
         setError(t({ bn: 'ফাইলে পরিষ্কার কথা পাওয়া যায়নি। আওয়াজ বেশি এমন ফাইল দিয়ে আবার চেষ্টা করুন, অথবা লেখা বসিয়ে ক্যাপশন বানান।', en: 'No clear speech was found in the file. Try louder speech, or paste the transcript.' }));
+        return;
+      }
+      if (cues.length && !window.confirm(t({ bn: 'আগের ক্যাপশন লাইনগুলো বদলে অটো ক্যাপশন বসবে। চলবে?', en: 'This replaces the current caption lines with the auto captions. Continue?' }))) {
+        setAutoStatus(t({ bn: 'অটো ক্যাপশন বসানো হয়নি — আগের লাইনগুলোই আছে।', en: 'Auto captions were not applied — your existing lines are unchanged.' }));
         return;
       }
       setCues(built);
@@ -294,7 +309,11 @@ export function CaptionMakerTool() {
         ? t({ bn: 'মাইকের অনুমতি দেওয়া হয়নি। ব্রাউজারের ঠিকানা বারের পাশে মাইক অনুমতি চালু করে আবার চেষ্টা করুন।', en: 'Microphone permission was denied. Allow the microphone in the browser address bar and try again.' })
         : e.error === 'network'
           ? t({ bn: 'কণ্ঠ শনাক্তকরণের সার্ভিসে যোগাযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা লেখা বসিয়ে ক্যাপশন বানান।', en: 'The speech recognition service could not be reached. Check the connection and retry, or paste a transcript.' })
-          : t({ bn: 'কণ্ঠ শোনা যায়নি। মাইকের অনুমতি দেখে আবার চেষ্টা করুন।', en: 'Speech could not be heard. Check microphone permission and try again.' }));
+          : e.error === 'audio-capture'
+            ? t({ bn: 'মাইক পাওয়া যায়নি। মাইক আছে এমন ডিভাইসে চেষ্টা করুন, অথবা ফাইল থেকে অটো ক্যাপশন ব্যবহার করুন।', en: 'No microphone was found. Try a device with a mic, or use auto caption from the file.' })
+            : e.error === 'language-not-supported'
+              ? t({ bn: 'এই ব্রাউজারে বেছে নেওয়া ভাষায় কণ্ঠ শনাক্তকরণ নেই। অন্য ভাষা বা ফাইল থেকে অটো ক্যাপশন ব্যবহার করুন।', en: 'This browser cannot recognise the selected language. Choose another language or use auto caption from the file.' })
+              : t({ bn: 'কণ্ঠ শোনা যায়নি। মাইকের অনুমতি দেখে আবার চেষ্টা করুন।', en: 'Speech could not be heard. Check microphone permission and try again.' }));
     };
     recognition.onend = () => {
       // Browsers stop continuous recognition on their own; restart until the
@@ -322,6 +341,7 @@ export function CaptionMakerTool() {
     try {
       ctx = new AudioContext();
       const buffer = await ctx.decodeAudioData(await file.arrayBuffer());
+      if (fileRef.current !== file) return; // stale: a newer file owns the UI now
       const channels = Array.from({ length: buffer.numberOfChannels }, (_, i) => buffer.getChannelData(i));
       setSilences(detectSilences(mixToMono(channels), buffer.sampleRate));
       setSilenceChecked(true);
@@ -544,6 +564,11 @@ export function CaptionMakerTool() {
     en: { 'invalid-range': 'end is not after start', empty: 'text is empty', overlap: 'overlaps the next line', 'too-short': 'shown too briefly', 'too-fast': 'too fast to read', 'beyond-duration': 'beyond the video duration' }[kind],
   });
   const downloadCaptions = (name: string, content: string) => {
+    if (cues.length - droppedCount <= 0) {
+      // Never download an empty file as if the export succeeded.
+      setError(t({ bn: 'export করার মতো ঠিক লাইন নেই — লেখা ও সময় ঠিক করে আবার চেষ্টা করুন।', en: 'No valid lines to export — fix the text and timings, then try again.' }));
+      return;
+    }
     if (droppedCount) {
       setNotice(t({
         bn: `${droppedCount}টি ভুল/খালি লাইন export-এ যাবে না — বাকিগুলো ডাউনলোড হচ্ছে।`,

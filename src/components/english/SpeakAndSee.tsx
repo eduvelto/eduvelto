@@ -14,7 +14,7 @@
 // nothing new. Mic-permission errors say plainly to allow the mic
 // in the browser — no raw error codes shown to the learner.
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import ListenButton from './ListenButton';
 
@@ -47,6 +47,23 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
   // attempt produced a transcript or an error.
   const gotResultRef = useRef(false);
   const gotErrorRef = useRef(false);
+  const recRef = useRef<{ stop: () => void } | null>(null);
+  // True when the learner tapped Stop: onend must not then scold them
+  // with "nothing heard" for a stop they chose.
+  const stoppedByUserRef = useRef(false);
+
+  // Leaving the lesson must release the mic — recognition must not keep
+  // listening (or set state) after this component is gone.
+  useEffect(() => () => {
+    stoppedByUserRef.current = true;
+    try { recRef.current?.stop(); } catch { /* already stopped */ }
+  }, []);
+
+  function stopListening(): void {
+    stoppedByUserRef.current = true;
+    try { recRef.current?.stop(); } catch { /* already stopped */ }
+    setListening(false);
+  }
 
   function startListening(): void {
     const Ctor = getRecognitionConstructor();
@@ -63,7 +80,9 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
     setHeard('');
     gotResultRef.current = false;
     gotErrorRef.current = false;
+    stoppedByUserRef.current = false;
     const rec = new Ctor();
+    recRef.current = rec;
     rec.lang = 'en-US';
     rec.interimResults = false;
     rec.onresult = (event) => {
@@ -74,8 +93,11 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
       }
     };
     rec.onerror = (event) => {
-      gotErrorRef.current = true;
       setListening(false);
+      // 'aborted' is a routine stop (user Stop / browser teardown), not a
+      // failure to report; onend decides the nothing-heard message.
+      if (event.error === 'aborted') return;
+      gotErrorRef.current = true;
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
         setError(
           t({
@@ -88,6 +110,20 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
           t({
             bn: 'কিছু শোনা যায়নি — আবার চেষ্টা করুন।',
             en: 'Nothing heard — try again.',
+          }),
+        );
+      } else if (event.error === 'audio-capture') {
+        setError(
+          t({
+            bn: 'মাইক পাওয়া যায়নি — মাইক আছে এমন ডিভাইসে চেষ্টা করুন, অথবা বাক্যটি জোরে পড়ে অনুশীলন করুন।',
+            en: 'No microphone was found — try a device with a mic, or practise by reading the sentence aloud.',
+          }),
+        );
+      } else if (event.error === 'network') {
+        setError(
+          t({
+            bn: 'কণ্ঠ শনাক্তকরণের সার্ভিসে যোগাযোগ হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।',
+            en: 'The speech recognition service could not be reached — check the connection and try again.',
           }),
         );
       } else {
@@ -103,7 +139,7 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
       setListening(false);
       // Silent dead end: recognition stopped with no transcript and no
       // error — say so plainly instead of showing nothing new.
-      if (!gotResultRef.current && !gotErrorRef.current) {
+      if (!gotResultRef.current && !gotErrorRef.current && !stoppedByUserRef.current) {
         setError(
           t({
             bn: 'কিছু শোনা যায়নি — আবার চেষ্টা করুন।',
@@ -139,11 +175,11 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
         <button
           type="button"
           className="ev-speak-see__btn"
-          onClick={startListening}
-          disabled={listening}
+          onClick={listening ? stopListening : startListening}
+          aria-live="polite"
         >
           {listening
-            ? t({ bn: 'শুনছি…', en: 'Listening…' })
+            ? t({ bn: 'শুনছি… থামাতে চাপুন', en: 'Listening… tap to stop' })
             : t({ bn: 'মাইকে বলুন', en: 'Speak into the mic' })}
         </button>
       ) : (

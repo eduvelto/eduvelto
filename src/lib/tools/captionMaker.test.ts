@@ -235,3 +235,40 @@ describe('assignTimings tiny duration', () => {
     for (const c of cues) { expect(c.end).toBeLessThanOrEqual(0.051); expect(c.end).toBeGreaterThan(c.start); }
   });
 });
+
+describe('spoken-caption lane 22 Dec 2026 regressions', () => {
+  it('does not split domains or Bangla-digit decimals as sentences', () => {
+    expect(splitTranscript('Visit eduvelto.com today please')).toEqual(['Visit eduvelto.com today please']);
+    expect(splitTranscript('go to www.eduvelto.com now. Done')).toEqual(['go to www.eduvelto.com now.', 'Done']);
+    expect(splitTranscript('দাম ১.৫ টাকা মাত্র')).toEqual(['দাম ১.৫ টাকা মাত্র']);
+  });
+
+  it('VTT export -> import round-trips angle brackets and ampersands', () => {
+    const cues = [{ id: 1, start: 0, end: 2, text: 'a < b & c > d' }];
+    expect(parseCaptionText(toVtt(cues))[0].text).toBe('a < b & c > d');
+    // Plain SRT angle text is not markup and must survive import.
+    const srt = '1\n00:00:01,000 --> 00:00:03,000\na < b > c\n';
+    expect(parseCaptionText(srt)[0].text).toBe('a < b > c');
+    // Real VTT markup is still stripped.
+    const vtt = 'WEBVTT\n\n00:01.000 --> 00:03.000\n<v Speaker><b>Hi</b></v> <00:00:02.000>there\n';
+    expect(parseCaptionText(vtt)[0].text).toBe('Hi there');
+  });
+
+  it('cuesFromChunks survives NaN timestamps and never overlaps', () => {
+    const nan = cuesFromChunks([{ text: 'hello world', timestamp: [0, Number.NaN] }], 10);
+    expect(nan).toHaveLength(1);
+    expect(Number.isFinite(nan[0].end)).toBe(true);
+    const overlap = cuesFromChunks([
+      { text: 'one two', timestamp: [0, 5] },
+      { text: 'three four', timestamp: [3, 6] },
+    ], 10);
+    expect(overlap[1].start).toBeGreaterThanOrEqual(overlap[0].end);
+    expect(overlap.every((c) => c.end > c.start)).toBe(true);
+  });
+
+  it('shiftCues with a non-finite offset is a no-op, not NaN corruption', () => {
+    const cues = [{ id: 1, start: 1, end: 2, text: 'x' }];
+    expect(shiftCues(cues, Number.NaN)).toEqual(cues);
+    expect(shiftCues(cues, Number.POSITIVE_INFINITY)).toEqual(cues);
+  });
+});
