@@ -52,12 +52,17 @@ describe('depth5 url', () => {
 });
 
 describe('depth5 lorem', () => {
-  it('offset rotates the starting sentence (honest regenerate)', () => {
-    const a = generateLorem({ paragraphs: 1, sentencesPerParagraph: 1 });
-    const b = generateLorem({ paragraphs: 1, sentencesPerParagraph: 1, offset: 1 });
-    expect(a).toContain('Lorem ipsum');
+  it('offset rotates sentences after the Lorem opening (honest regenerate)', () => {
+    // startWithLorem (default) pins the opening sentence; rotation
+    // changes what follows. With it off, rotation moves the start.
+    const a = generateLorem({ paragraphs: 1, sentencesPerParagraph: 2 });
+    const b = generateLorem({ paragraphs: 1, sentencesPerParagraph: 2, offset: 1 });
+    expect(a.startsWith('Lorem ipsum')).toBe(true);
+    expect(b.startsWith('Lorem ipsum')).toBe(true);
     expect(b).not.toBe(a);
-    expect(generateLorem({ paragraphs: 1, sentencesPerParagraph: 1, offset: 10 })).toBe(a);
+    expect(generateLorem({ paragraphs: 1, sentencesPerParagraph: 1, offset: 10 })).toContain('Lorem ipsum');
+    const c = generateLorem({ paragraphs: 1, sentencesPerParagraph: 1, startWithLorem: false, offset: 1 });
+    expect(c.startsWith('Lorem ipsum')).toBe(false);
   });
 });
 

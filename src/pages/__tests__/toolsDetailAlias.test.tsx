@@ -69,7 +69,21 @@ function renderTool(path: string): string {
 
 describe('tool slug aliases', () => {
   it('pdf-resizer aliases to the canonical pdf-page-resizer slug', () => {
-    expect(TOOL_SLUG_ALIASES).toEqual({ 'pdf-resizer': 'pdf-page-resizer', 'reverse-text-generator': 'reverse-text', 'readability-score-calculator': 'readability-score-checker' });
+    expect(TOOL_SLUG_ALIASES).toEqual({
+      'pdf-resizer': 'pdf-page-resizer',
+      'reverse-text-generator': 'reverse-text',
+      'readability-score-calculator': 'readability-score-checker',
+      // 22 Dec 2026 short-name aliases (toolListingLinks.test.ts
+      // guards the targets + the server-side 301s).
+      base64: 'base64-encoder-decoder',
+      'number-to-words': 'number-to-words-converter',
+      'discount-calculator': 'discount-vat-profit-calculator',
+      'text-reverser': 'reverse-text',
+      'color-picker': 'color-converter',
+      'color-picker-converter': 'color-converter',
+      'binary-hex-octal-converter': 'binary-hex-octal-calculator',
+      'invoice-maker': 'invoice-generator',
+    });
     expect(resolveToolSlug('pdf-resizer')).toBe('pdf-page-resizer');
   });
 
@@ -97,6 +111,10 @@ describe('tool slug aliases', () => {
     // ('ফাইল দিয়ে শুরু করুন' is tool-UI-only; the live client
     // shows it after hydration — verified by Playwright).
     expect(html).toContain('লোড হচ্ছে…');
+    // 22 Dec 2026 empty-card flash fix: the fallback is a skeleton
+    // with reserved height, not a lone centred line.
+    expect(html).toContain('ev-skeleton');
+    expect(html).toContain('min-height:320px');
     expect(html).not.toContain('ফাইল দিয়ে শুরু করুন');
     expect(html).not.toContain('পাতা পাওয়া যায়নি');
   });

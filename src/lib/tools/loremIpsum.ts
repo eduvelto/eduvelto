@@ -29,15 +29,23 @@ export function generateLorem(options?: LoremOptions): string {
   const paragraphs = clampCount(options?.paragraphs, 3, 20);
   const perPara = clampCount(options?.sentencesPerParagraph, 4, 10);
   const out: string[] = [];
-  // A non-standard start skips the opening sentence entirely, so a
-  // one-sentence paragraph is the second sentence, not empty.
+  // "Start with Lorem ipsum" is a promise: the opening sentence stays
+  // first even when regenerate rotates the cycle (offset) — rotation
+  // applies to the sentences after it. A non-standard start skips the
+  // opening sentence entirely, so a one-sentence paragraph is the
+  // second sentence, not empty.
   const offset = Number.isFinite(options?.offset) ? Math.abs(Math.floor(options?.offset as number)) : 0;
-  let idx = (options?.startWithLorem === false ? 1 : 0) + offset;
+  const startWithLorem = options?.startWithLorem !== false;
+  let idx = 1 + offset;
   for (let p = 0; p < paragraphs; p++) {
     const sentences: string[] = [];
     for (let s = 0; s < perPara; s++) {
-      sentences.push(LOREM_SENTENCES[idx % LOREM_SENTENCES.length]);
-      idx += 1;
+      if (startWithLorem && p === 0 && s === 0) {
+        sentences.push(LOREM_SENTENCES[0]);
+      } else {
+        sentences.push(LOREM_SENTENCES[idx % LOREM_SENTENCES.length]);
+        idx += 1;
+      }
     }
     out.push(sentences.join(' '));
   }

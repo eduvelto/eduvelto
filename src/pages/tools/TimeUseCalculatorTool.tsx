@@ -190,6 +190,7 @@ export function TimeUseCalculatorTool() {
         descBn="মাত্র ৩০ সেকেন্ডে দেখুন আপনার দিনের ২৪ ঘণ্টা কোথায় যায়, কতটুকু বাকি থাকে, আর ফোনে বছরে কত দিন চলে যায়। কোনো তথ্য সংরক্ষণ করা হয় না"
         descEn="In 30 seconds, see where your 24 hours go, how much is left, and how many days a year your phone takes."
         trustBn="৩০ সেকেন্ডের হিসাব"
+        trustEn="A 30-second calculation"
 
       />
       <div style={gridStyle}>

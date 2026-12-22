@@ -75,6 +75,7 @@ export function WaterIntakeTool() {
         descBn="ওজন ও দৈনিক কাজের ধরন অনুযায়ী কত পানি পান করা উচিত তা হিসাব করুন।"
         descEn="Work out how much water to drink each day based on weight and activity."
         trustBn="নির্দেশনা: ৩০–৪০ মিলি/কেজি/দিন"
+        trustEn="Guide: 30–40 ml/kg/day"
 
       />
       <div style={gridStyle}>

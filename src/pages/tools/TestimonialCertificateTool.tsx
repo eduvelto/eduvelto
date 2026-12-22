@@ -430,7 +430,7 @@ export function TestimonialCertificateTool() {
           <div style={{ textAlign: 'center', marginTop: '-1.8cqw', lineHeight: 0 }}>
             <img
               src="/govt-seal-bangladesh.png"
-              alt="বাংলাদেশ সরকারের সিল"
+              alt={t({ bn: 'বাংলাদেশ সরকারের সিল', en: 'Seal of the Government of Bangladesh' })}
               style={{ width: '8.5cqw', height: 'auto', display: 'block', margin: '0 auto' }}
             />
           </div>

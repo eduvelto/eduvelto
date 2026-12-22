@@ -51,6 +51,9 @@ const resultStyle: CSSProperties = {
 const EXAMPLE_HTML =
   '<h1>শিরোনাম</h1><p>প্রথম অনুচ্ছেদ &amp; দ্বিতীয় লাইন।</p><ul><li>এক</li><li>দুই</li></ul><script>alert("x")</script>';
 
+const EXAMPLE_HTML_EN =
+  '<h1>Heading</h1><p>First paragraph &amp; second line.</p><ul><li>One</li><li>Two</li></ul><script>alert("x")</script>';
+
 export function StripHtmlTagsTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -68,7 +71,7 @@ export function StripHtmlTagsTool() {
 
   function loadExample(): void {
     clearResults();
-    setInput(EXAMPLE_HTML);
+    setInput(lang === 'bn' ? EXAMPLE_HTML : EXAMPLE_HTML_EN);
   }
 
   function handleRun(): void {
@@ -104,7 +107,7 @@ export function StripHtmlTagsTool() {
               id="strip-html-input"
               style={{ ...inputStyle, minHeight: 160, resize: 'vertical', fontFamily: 'monospace', fontSize: 13 }}
               value={input}
-              placeholder="<p>লেখা বসান…</p>"
+              placeholder={t({ bn: '<p>লেখা বসান…</p>', en: '<p>Paste text…</p>' })}
               onChange={(e) => { setInput(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>

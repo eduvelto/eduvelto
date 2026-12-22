@@ -254,7 +254,7 @@ export function FlashcardMakerTool() {
                 </div>
                 <div>
                   <label style={labelStyle} htmlFor="fc-back">{t({ bn: 'পেছনের দিক (উত্তর)', en: 'Back (answer)' })}</label>
-                  <input id="fc-back" style={inputStyle} type="text" value={back} onChange={(e) => setBack(e.target.value)} placeholder="ঢাকা" />
+                  <input id="fc-back" style={inputStyle} type="text" value={back} onChange={(e) => setBack(e.target.value)} placeholder={t({ bn: 'ঢাকা', en: 'Dhaka' })} />
                 </div>
               </div>
               <ButtonRow>

@@ -129,7 +129,7 @@ export function ExtractNumbersTool() {
               id="extract-numbers-input"
               style={{ ...inputStyle, minHeight: 160, resize: 'vertical' }}
               value={input}
-              placeholder="লেখা বসান…"
+              placeholder={t({ bn: 'লেখা বসান…', en: 'Paste text…' })}
               onChange={(e) => { setInput(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>

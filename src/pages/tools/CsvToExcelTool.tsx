@@ -106,7 +106,7 @@ export function CsvToExcelTool() {
       </div>
       <div style={{ marginTop: 12 }}>
         <label style={labelStyle} htmlFor="c2e-input">{t({ bn: 'CSV লেখা', en: 'CSV text' })}</label>
-        <textarea id="c2e-input" style={{ ...inputStyle, minHeight: 140 }} value={csv} onChange={(e) => setCsv(e.target.value)} placeholder="নাম,রোল,নম্বর" />
+        <textarea id="c2e-input" style={{ ...inputStyle, minHeight: 140 }} value={csv} onChange={(e) => setCsv(e.target.value)} placeholder={t({ bn: 'নাম,রোল,নম্বর', en: 'Name,Roll,Marks' })} />
       </div>
       <ButtonRow>
         <ExampleButton onLoad={() => setCsv(SAMPLE_CSV)} />

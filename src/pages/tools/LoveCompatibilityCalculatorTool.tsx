@@ -21,11 +21,11 @@ const errorStyle: CSSProperties = {
 };
 
 export function LoveCompatibilityCalculatorTool() {
-  const { t } = useLanguage();
-  const [name1, setName1] = useState('রহিম');
-  const [name2, setName2] = useState('করিম');
+  const { t, lang } = useLanguage();
+  const [name1, setName1] = useState(lang === 'bn' ? 'রহিম' : 'Rahim');
+  const [name2, setName2] = useState(lang === 'bn' ? 'করিম' : 'Karim');
   const result = useMemo(() => calculateLoveCompatibility(name1, name2), [name1, name2]);
-  const loadExample = () => { setName1('রহিম'); setName2('করিম'); };
+  const loadExample = () => { setName1(lang === 'bn' ? 'রহিম' : 'Rahim'); setName2(lang === 'bn' ? 'করিম' : 'Karim'); };
   const clear = () => { setName1(''); setName2(''); };
   const bandText = result
     ? result.band === 'excellent'
@@ -43,11 +43,11 @@ export function LoveCompatibilityCalculatorTool() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="love-name1">{t({ bn: 'প্রথম নাম', en: 'First name' })}</label>
-          <input id="love-name1" style={shortInputStyle} type="text" value={name1} onChange={(e) => setName1(e.target.value)} placeholder="রহিম" />
+          <input id="love-name1" style={shortInputStyle} type="text" value={name1} onChange={(e) => setName1(e.target.value)} placeholder={t({ bn: 'রহিম', en: 'Rahim' })} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="love-name2">{t({ bn: 'দ্বিতীয় নাম', en: 'Second name' })}</label>
-          <input id="love-name2" style={shortInputStyle} type="text" value={name2} onChange={(e) => setName2(e.target.value)} placeholder="করিম" />
+          <input id="love-name2" style={shortInputStyle} type="text" value={name2} onChange={(e) => setName2(e.target.value)} placeholder={t({ bn: 'করিম', en: 'Karim' })} />
         </div>
       </div>
       {result ? (

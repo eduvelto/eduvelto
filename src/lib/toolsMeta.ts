@@ -7660,6 +7660,19 @@ export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'pdf-resizer': 'pdf-page-resizer',
   'reverse-text-generator': 'reverse-text',
   'readability-score-calculator': 'readability-score-checker',
+  // 22 Dec 2026 (tool listing link audit): short/guessable names
+  // visitors and old listings link to — each 301s server-side too
+  // (TOOL_REDIRECTS in functions/[[path]].js, bare + bn/en + the
+  // phased languages). Guarded by toolListingLinks.test.ts: every
+  // target must stay a registry slug, no alias may become one.
+  base64: 'base64-encoder-decoder',
+  'number-to-words': 'number-to-words-converter',
+  'discount-calculator': 'discount-vat-profit-calculator',
+  'text-reverser': 'reverse-text',
+  'color-picker': 'color-converter',
+  'color-picker-converter': 'color-converter',
+  'binary-hex-octal-converter': 'binary-hex-octal-calculator',
+  'invoice-maker': 'invoice-generator',
 };
 
 /** Resolve an alias to its canonical slug (identity for real slugs). */

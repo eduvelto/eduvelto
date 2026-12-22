@@ -154,7 +154,7 @@ export function ThreadSplitterTool() {
               id="thread-splitter-input"
               style={{ ...inputStyle, minHeight: 200, resize: 'vertical' }}
               value={input}
-              placeholder="লম্বা লেখা লিখুন — অনুচ্ছেদগুলো রেখে দিন, সেগুলোই ভাঙার জায়গা ঠিক করে…"
+              placeholder={t({ bn: 'লম্বা লেখা লিখুন — অনুচ্ছেদগুলো রেখে দিন, সেগুলোই ভাঙার জায়গা ঠিক করে…', en: 'Write a long post — keep the paragraphs, they decide where it splits…' })}
               onChange={(e) => { setInput(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>

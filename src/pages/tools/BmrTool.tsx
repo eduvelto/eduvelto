@@ -82,6 +82,7 @@ export function BmrTool() {
         descBn="বিশ্রাম অবস্থায় শরীর দৈনিক কত ক্যালোরি খরচ করে তা হিসাব করুন।"
         descEn="Calculate how many calories your body uses each day at rest."
         trustBn="সূত্র: Mifflin-St Jeor, 1990"
+        trustEn="Source: Mifflin-St Jeor, 1990"
 
       />
       <div style={gridStyle}>

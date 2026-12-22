@@ -145,6 +145,7 @@ export function DeadlineTrackerTool() {
         descBn="চাকরির সার্কুলার, ভর্তির ফরম আর বৃত্তির আবেদন — সবগুলোর শেষ তারিখ এক জায়গায় রাখুন। কোনটির কত দিন বাকি, কোনটি আজই শেষ, তা সাজানোভাবে দেখুন।"
         descEn="Keep every closing date in one place — job circulars, admission forms and scholarship applications. See how many days each has left and which closes today. The list stays in your own browser."
         trustBn="চাকরি, ভর্তি ও বৃত্তির আবেদন • ব্রাউজারেই সংরক্ষিত"
+        trustEn="Job, admission & scholarship applications • Saved in your browser"
       />
       <div style={rowStyle}>
         <div>

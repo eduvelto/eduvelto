@@ -22,15 +22,21 @@ interface RewardedAdButtonProps {
    * exhausted). Default false.
    */
   disabled?: boolean;
+  /**
+   * Optional visible label override, already localised by the caller.
+   * For pages with several downloads (e.g. QR PNG vs SVG) so the
+   * buttons are distinguishable. Default: the shared free-download copy.
+   */
+  label?: string;
 }
 
-export default function RewardedAdButton({ lang = 'en', onFreeDownload, disabled = false }: RewardedAdButtonProps) {
+export default function RewardedAdButton({ lang = 'en', onFreeDownload, disabled = false, label }: RewardedAdButtonProps) {
   // Copy exists in bn/en only — new languages fall back to English.
   const l = bnEn(lang);
   return (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
       <button className="ev-btn ev-btn-primary" type="button" style={{ minHeight: 44 }} onClick={onFreeDownload} disabled={disabled}>
-        {FREE_DOWNLOAD_COPY.freeDownload[l]}
+        {label ?? FREE_DOWNLOAD_COPY.freeDownload[l]}
       </button>
     </div>
   );

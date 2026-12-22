@@ -30,6 +30,7 @@ import { toolBySlug } from '../lib/toolsMeta';
 import { SITE_URL } from '../lib/langRouting';
 import { TOOL_COMPONENTS } from './tools/toolComponents';
 import { toolDisplayName } from './tools/toolPageShell';
+import { ToolLoadingFallback } from '../components/ToolLoadingFallback';
 
 export default function EmbedToolPage() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -127,15 +128,11 @@ export default function EmbedToolPage() {
           {description}
         </p>
         <div className="ev-tool-shell">
-          {/* Code-split 6 Dec 2026: lazy ToolUI renders the loading
-              fallback in SSR/prerender; the live client shows the
-              real tool UI (verified by Playwright, not curl). */}
+          {/* Code-split 6 Dec 2026: lazy ToolUI renders the shared
+              loading skeleton in SSR/prerender; the live client
+              shows the real tool UI (verified by Playwright). */}
           <Suspense
-            fallback={
-              <p style={{ fontSize: 16, lineHeight: 1.7, margin: '24px 0', textAlign: 'center' }}>
-                {toolDisplayName(meta)} লোড হচ্ছে…
-              </p>
-            }
+            fallback={<ToolLoadingFallback name={toolDisplayName(meta)} lang={lang} />}
           >
             <ToolUI />
           </Suspense>

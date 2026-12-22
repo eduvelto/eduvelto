@@ -164,11 +164,13 @@ describe('EmbedToolPage', () => {
     // Code-split 6 Dec 2026: ToolUI is React.lazy, so renderToString
     // renders the Suspense loading fallback, NOT the real tool UI
     // (same documented precedent as HomePage in src/App.tsx:41-45).
-    // The fallback carries the tool name + "লোড হচ্ছে…"; the real
-    // tool UI is verified on the live client-hydrated page
-    // (Playwright), not in SSR output.
+    // The fallback carries the tool name + "লোড হচ্ছে…" over a
+    // loading skeleton (22 Dec 2026); the real tool UI is verified
+    // on the live client-hydrated page (Playwright), not in SSR.
     expect(html).toContain('Age Calculator');
     expect(html).toContain('লোড হচ্ছে…');
+    expect(html).toContain('ev-skeleton');
+    expect(html).toContain('min-height:320px');
     // 'জন্মতারিখ' is in the meta description itself (rendered above
     // the tool), so the UI-only pin is the tool's as-of label.
     expect(html).not.toContain('কোন তারিখ পর্যন্ত');
@@ -184,9 +186,12 @@ describe('EmbedToolPage', () => {
     mockLangState.lang = 'en';
     const { html, link } = renderEmbedPage('/embed/age-calculator?lang=en');
     // Code-split 6 Dec 2026: SSR renders the lazy fallback (see the
-    // bn test above) — the tool name is English in both languages.
+    // bn test above) — the tool name is English in both languages,
+    // and since 22 Dec 2026 the loading text is English here too
+    // (shared ToolLoadingFallback; it was hardcoded Bangla before).
     expect(html).toContain('Age Calculator');
-    expect(html).toContain('লোড হচ্ছে…');
+    expect(html).toContain('Loading Age Calculator…');
+    expect(html).not.toContain('লোড হচ্ছে…');
     // 'Date of birth' is in the meta description itself, so the
     // UI-only pin is the tool's as-of label.
     expect(html).not.toContain('Age as of (default: today)');

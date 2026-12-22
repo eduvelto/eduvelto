@@ -200,7 +200,10 @@ export function BkashNagadTool() {
   const [amount, setAmount] = useState('');
   const [provider, setProvider] = useState<CashOutProvider>('bkash');
   const [method, setMethod] = useState<CashOutMethod>('agent');
-  const [rate, setRate] = useState('1.49');
+  // Default selection is bKash + Agent, so the starting rate must be
+  // the table's regular-agent example (1.85) — 1.49 is the Priyo/app
+  // example and understated the default agent charge.
+  const [rate, setRate] = useState('1.85');
   const [targetInHand, setTargetInHand] = useState('');
   const [compareRates, setCompareRates] = useState<Record<string, string>>(
     Object.fromEntries(COMPARE_CHANNELS.map((c) => [c.key, c.exampleRate])),

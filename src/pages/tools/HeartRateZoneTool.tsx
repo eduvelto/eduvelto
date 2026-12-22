@@ -70,6 +70,7 @@ export function HeartRateZoneTool() {
         descBn="বয়স ও হৃদস্পন্দন দিয়ে ব্যায়ামের হার্ট রেট জোন হিসাব করুন। বিশ্রামের হৃদস্পন্দন সকালে ঘুম থেকে উঠে মাপুন।"
         descEn="Calculate exercise heart rate zones from age and heart rate. Measure resting heart rate in the morning right after waking."
         trustBn="সূত্র: Karvonen, 1957; HRmax = ২২০ − বয়স"
+        trustEn="Source: Karvonen, 1957; HRmax = 220 − age"
 
       />
       <div style={gridStyle}>

@@ -43,6 +43,7 @@ import { ToolIcon } from '../components/ToolIcon';
 import AdSlot from '../components/AdSlot';
 import ShareButton from '../components/ShareButton';
 import { EmbedWidget, isEmbeddableTool } from '../components/EmbedWidget';
+import { ToolLoadingFallback } from '../components/ToolLoadingFallback';
 import ToolGuide from './tools/ToolGuide';
 // Generated tools (tools-generator, 2 Dec 2026): spec-driven tools render
 // through ONE shared component — no per-tool import or registry entry.
@@ -95,20 +96,11 @@ const sectionTitleStyle: CSSProperties = {
   margin: '28px 0 12px',
 };
 
-// Loading fallback for lazy tool UIs (6 Dec 2026, code-split): the
-// tool name + loading text — never a blank/empty div. This is what
-// prerendered HTML carries for the tool UI slot (renderToString
-// cannot resolve lazy); the live client swaps in the real UI.
-// Locale-aware (22 Dec 2026, AdSense lane E): the suffix was
-// hardcoded Bangla, so every /en tool page's prerendered HTML
-// carried "লোড হচ্ছে…" under an English tool name.
-function ToolLoadingFallback({ name, lang }: { name: string; lang: string }) {
-  return (
-    <p style={{ fontSize: 16, lineHeight: 1.7, margin: '24px 0', textAlign: 'center' }}>
-      {lang === 'bn' ? `${name} লোড হচ্ছে…` : `Loading ${name}…`}
-    </p>
-  );
-}
+// Loading fallback for lazy tool UIs: the shared skeleton in
+// ../components/ToolLoadingFallback (tool name + bn/en loading
+// text + reserved tool-shaped area). This is what prerendered
+// HTML carries for the tool UI slot (renderToString cannot
+// resolve lazy); the live client swaps in the real UI.
 
 export default function ToolsDetailPage() {
   const { slug } = useParams<{ slug: string }>();

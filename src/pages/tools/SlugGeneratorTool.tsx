@@ -18,8 +18,8 @@ function downloadText(filename: string, text: string): void {
 }
 
 export function SlugGeneratorTool() {
-  const { t } = useLanguage();
-  const [input, setInput] = useState('আমার প্রথম ব্লগ পোস্ট ২০২৬');
+  const { t, lang } = useLanguage();
+  const [input, setInput] = useState(lang === 'bn' ? 'আমার প্রথম ব্লগ পোস্ট ২০২৬' : 'My First Blog Post 2026');
   const [separator, setSeparator] = useState<'-' | '_'>('-');
   const [maxLength, setMaxLength] = useState('');
   const [removeStopwords, setRemoveStopwords] = useState(false);
@@ -38,7 +38,7 @@ export function SlugGeneratorTool() {
       <ToolHero titleBn="স্লাগ জেনারেটর" titleEn="Slug Generator" descBn="শিরোনাম থেকে URL-বান্ধব স্লাগ বানান — এক লাইনে একটি করে অনেক শিরোনামও দেওয়া যায়। বাংলা শিরোনামে বাংলা অক্ষরই থাকে, ইংরেজিতে বদলায় না।" descEn="Turn titles into URL-friendly slugs — one title per line for bulk. Bangla titles keep their Bangla letters; they are not transliterated into English." />
       <div>
         <label style={labelStyle} htmlFor="slug-input">{t({ bn: 'শিরোনাম (প্রতি লাইনে একটি)', en: 'Title (one per line)' })}</label>
-        <textarea id="slug-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder="আমার প্রথম ব্লগ পোস্ট ২০২৬" />
+        <textarea id="slug-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'আমার প্রথম ব্লগ পোস্ট ২০২৬', en: 'My First Blog Post 2026' })} />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12, marginTop: 12 }}>
         <div>
@@ -58,7 +58,7 @@ export function SlugGeneratorTool() {
         </label>
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => setInput('আমার প্রথম ব্লগ পোস্ট ২০২৬\nMy First Blog Post!\nCafé Guide: Part 1')} />
+        <ExampleButton onLoad={() => setInput(lang === 'bn' ? 'আমার প্রথম ব্লগ পোস্ট ২০২৬\nMy First Blog Post!\nCafé Guide: Part 1' : 'My First Blog Post 2026\nCafé Guide: Part 1')} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
       <div style={{ marginTop: 12 }}>

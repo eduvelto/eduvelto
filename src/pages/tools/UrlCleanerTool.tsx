@@ -110,7 +110,7 @@ export function UrlCleanerTool() {
               id="url-cleaner-input"
               style={{ ...inputStyle, minHeight: 180, resize: 'vertical' }}
               value={input}
-              placeholder="লিংক পেস্ট করুন — প্রতি লাইনে একটি, বা লিংকসহ পুরো বার্তা…"
+              placeholder={t({ bn: 'লিংক পেস্ট করুন — প্রতি লাইনে একটি, বা লিংকসহ পুরো বার্তা…', en: 'Paste links — one per line, or a whole message with links…' })}
               onChange={(e) => { setInput(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>

@@ -197,7 +197,8 @@ export const NETWORK_TOOL_SLUGS: ReadonlySet<string> = new Set([
   'crypto-converter',
   'ip-checker',
   'internet-speed-test',
-  'currency-converter',
+  // NOT 'currency-converter': it fetches no rates (user-entered rate
+  // only), so the online-service badge contradicted its own page text.
 ]);
 
 export function TrustBadges({ slug }: { slug?: string }) {

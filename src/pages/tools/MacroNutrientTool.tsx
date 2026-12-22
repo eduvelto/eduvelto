@@ -109,6 +109,7 @@ export function MacroNutrientTool() {
         descBn="প্রোটিন, কার্বোহাইড্রেট ও ফ্যাটের দৈনিক পরিমাণ হিসাব করুন। প্রথমে আপনার TDEE বের হয়, তারপর লক্ষ্য অনুযায়ী ভাগ হয়।"
         descEn="Calculate daily protein, carbohydrate and fat amounts. Your TDEE is worked out first, then split by your goal."
         trustBn="প্রোটিন/কার্ব ৪ kcal/g, ফ্যাট ৯ kcal/g"
+        trustEn="Protein/carbs 4 kcal/g, fat 9 kcal/g"
 
       />
       <div style={gridStyle}>

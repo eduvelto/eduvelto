@@ -309,11 +309,11 @@ export default function OpportunityCvBuilderPage({ initialTab = 'cv' }: { initia
       {tab === 'cv' ? (
         <>
           <Card>
-            <Field labelBn="নাম" labelEn="Full name" value={name} onChange={setName} placeholder="Ali Hasan Mohammed Mizan" />
+            <Field labelBn="নাম" labelEn="Full name" value={name} onChange={setName} placeholder={t({ bn: 'আপনার নাম', en: 'Your Name' })} />
             <Field labelBn="লক্ষ্য পদ" labelEn="Target role" value={role} onChange={setRole} placeholder="e.g. Assistant Teacher" />
             <Field labelBn="ফোন" labelEn="Phone" value={phone} onChange={setPhone} placeholder="01XXXXXXXXX" />
             <Field labelBn="ইমেইল" labelEn="Email" value={email} onChange={setEmail} placeholder="you@example.com" />
-            <Field labelBn="ঠিকানা" labelEn="Address" value={address} onChange={setAddress} placeholder="Cox's Bazar, Bangladesh" />
+            <Field labelBn="ঠিকানা" labelEn="Address" value={address} onChange={setAddress} placeholder={t({ bn: 'শহর, বাংলাদেশ', en: 'City, Bangladesh' })} />
             <div style={{ marginBottom: 12 }}>
               <label style={labelStyle}>{t({ bn: 'সংক্ষিপ্ত পরিচয় (২–৩ লাইন)', en: 'Summary (2–3 lines)' })}</label>
               <textarea
@@ -328,8 +328,8 @@ export default function OpportunityCvBuilderPage({ initialTab = 'cv' }: { initia
             {education.map((e, i) => (
               <div key={i} style={{ border: '1px solid var(--line)', borderRadius: 8, padding: 12, marginBottom: 8 }}>
                 <Field labelBn="ডিগ্রি / পরীক্ষা" labelEn="Degree / exam" value={e.degree} onChange={(v) => setEducation((rows) => rows.map((r, j) => (j === i ? { ...r, degree: v } : r)))} placeholder="B.A. (Honours) in English" />
-                <Field labelBn="প্রতিষ্ঠান" labelEn="Institution" value={e.institution} onChange={(v) => setEducation((rows) => rows.map((r, j) => (j === i ? { ...r, institution: v } : r)))} placeholder="National University" />
-                <Field labelBn="বছর" labelEn="Year" value={e.year} onChange={(v) => setEducation((rows) => rows.map((r, j) => (j === i ? { ...r, year: v } : r)))} placeholder="2027" />
+                <Field labelBn="প্রতিষ্ঠান" labelEn="Institution" value={e.institution} onChange={(v) => setEducation((rows) => rows.map((r, j) => (j === i ? { ...r, institution: v } : r)))} placeholder={t({ bn: 'আপনার প্রতিষ্ঠান', en: 'Your Institution' })} />
+                <Field labelBn="বছর" labelEn="Year" value={e.year} onChange={(v) => setEducation((rows) => rows.map((r, j) => (j === i ? { ...r, year: v } : r)))} placeholder={t({ bn: 'যেমন: ২০২৪', en: 'e.g. 2024' })} />
               </div>
             ))}
             {education.length < 4 ? (
@@ -343,8 +343,8 @@ export default function OpportunityCvBuilderPage({ initialTab = 'cv' }: { initia
             {experience.map((e, i) => (
               <div key={i} style={{ border: '1px solid var(--line)', borderRadius: 8, padding: 12, marginBottom: 8 }}>
                 <Field labelBn="পদ" labelEn="Role" value={e.role} onChange={(v) => setExperience((rows) => rows.map((r, j) => (j === i ? { ...r, role: v } : r)))} placeholder="English Teacher" />
-                <Field labelBn="প্রতিষ্ঠান" labelEn="Organisation" value={e.org} onChange={(v) => setExperience((rows) => rows.map((r, j) => (j === i ? { ...r, org: v } : r)))} placeholder="Tahsinul Ummah International Madrasa" />
-                <Field labelBn="সময়কাল" labelEn="Period" value={e.period} onChange={(v) => setExperience((rows) => rows.map((r, j) => (j === i ? { ...r, period: v } : r)))} placeholder="2023 – Present" />
+                <Field labelBn="প্রতিষ্ঠান" labelEn="Organisation" value={e.org} onChange={(v) => setExperience((rows) => rows.map((r, j) => (j === i ? { ...r, org: v } : r)))} placeholder={t({ bn: 'আপনার প্রতিষ্ঠান', en: 'Your Organisation' })} />
+                <Field labelBn="সময়কাল" labelEn="Period" value={e.period} onChange={(v) => setExperience((rows) => rows.map((r, j) => (j === i ? { ...r, period: v } : r)))} placeholder={t({ bn: 'যেমন: ২০২২ – বর্তমান', en: 'e.g. 2022 – Present' })} />
                 <div>
                   <label style={labelStyle}>{t({ bn: 'কী করতেন (১–২ লাইন)', en: 'What you did (1–2 lines)' })}</label>
                   <textarea
@@ -378,10 +378,10 @@ export default function OpportunityCvBuilderPage({ initialTab = 'cv' }: { initia
       ) : (
         <>
           <Card>
-            <Field labelBn="আপনার নাম" labelEn="Your name" value={name} onChange={setName} placeholder="Ali Hasan Mohammed Mizan" />
+            <Field labelBn="আপনার নাম" labelEn="Your name" value={name} onChange={setName} placeholder={t({ bn: 'আপনার নাম', en: 'Your Name' })} />
             <Field labelBn="প্রতিষ্ঠানের নাম" labelEn="Organisation name" value={letterOrg} onChange={setLetterOrg} placeholder="e.g. ABC School" />
             <Field labelBn="পদের নাম" labelEn="Post name" value={letterPost} onChange={setLetterPost} placeholder="e.g. Assistant Teacher (English)" />
-            <Field labelBn="নিয়োগকারীর নাম (যদি জানা থাকে)" labelEn="Hiring manager name (if known)" value={letterManager} onChange={setLetterManager} placeholder="e.g. Ms. Rahman" />
+            <Field labelBn="নিয়োগকারীর নাম (যদি জানা থাকে)" labelEn="Hiring manager name (if known)" value={letterManager} onChange={setLetterManager} placeholder={t({ bn: 'যেমন: নিয়োগ ব্যবস্থাপক', en: 'e.g. Hiring Manager' })} />
             <div style={{ marginBottom: 12 }}>
               <label style={labelStyle}>{t({ bn: 'এই পদটি কেন চান (১–২ লাইন)', en: 'Why you want this post (1–2 lines)' })}</label>
               <textarea value={letterWhy} onChange={(e) => setLetterWhy(e.target.value)} rows={3} style={{ ...inputStyle, resize: 'vertical' }} />
@@ -463,8 +463,8 @@ export default function OpportunityCvBuilderPage({ initialTab = 'cv' }: { initia
         <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'উদাহরণ', en: 'Example' })}</h3>
         <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
           {t({
-            bn: 'উদাহরণ: লক্ষ্য পদ Assistant Teacher, শিক্ষায় B.A. (Honours) in English — National University (2027), অভিজ্ঞতায় English Teacher — Tahsinul Ummah International Madrasa (2023 – Present), দক্ষতায় English, MS Word, Communication। কভার লেটারে একই পদের জন্য লিখুন কেন এই স্কুলে পড়াতে চান, আর আপনার শিক্ষকতার অভিজ্ঞতা থেকে একটি উদাহরণ দিন।',
-            en: 'Example: target role Assistant Teacher, education B.A. (Honours) in English — National University (2027), experience English Teacher — Tahsinul Ummah International Madrasa (2023 – Present), skills English, MS Word, Communication. In the cover letter for the same post, write why you want to teach at this school, and give one example from your teaching experience.',
+            bn: 'উদাহরণ: লক্ষ্য পদ Assistant Teacher, শিক্ষায় B.A. (Honours) in English — আপনার প্রতিষ্ঠান (২০২৪), অভিজ্ঞতায় English Teacher — আপনার প্রতিষ্ঠান (২০২২ – বর্তমান), দক্ষতায় English, MS Word, Communication। কভার লেটারে একই পদের জন্য লিখুন কেন এই স্কুলে পড়াতে চান, আর আপনার শিক্ষকতার অভিজ্ঞতা থেকে একটি উদাহরণ দিন।',
+            en: 'Example: target role Assistant Teacher, education B.A. (Honours) in English — Your Institution (2024), experience English Teacher — Your Organisation (2022 – Present), skills English, MS Word, Communication. In the cover letter for the same post, write why you want to teach at this school, and give one example from your teaching experience.',
           })}
         </p>
         <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'সাধারণ প্রশ্ন', en: 'Common questions' })}</h3>

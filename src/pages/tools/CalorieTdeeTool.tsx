@@ -94,6 +94,7 @@ export function CalorieTdeeTool() {
         descBn="দৈনিক কত ক্যালোরি দরকার তা হিসাব করুন। প্রথমে BMR বের হয়, তারপর কাজের ধরন দিয়ে গুণ করে TDEE পাওয়া যায়।"
         descEn="Work out how many calories you need each day. BMR is calculated first, then multiplied by your activity level to give TDEE."
         trustBn="সূত্র: Mifflin-St Jeor, 1990"
+        trustEn="Source: Mifflin-St Jeor, 1990"
 
       />
       <div style={gridStyle}>

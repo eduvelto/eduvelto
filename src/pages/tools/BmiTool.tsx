@@ -187,6 +187,7 @@ export function BmiTool({ initialHeightUnit = 'cm' }: { initialHeightUnit?: Heig
         descBn="উচ্চতা ও ওজন দিয়ে শরীরের ভর সূচক (BMI) হিসাব করুন।"
         descEn="Calculate body mass index (BMI) from height and weight."
         trustBn="সূত্র: WHO BMI শ্রেণিবিভাগ"
+        trustEn="Source: WHO BMI classification"
 
       />
       <div style={gridStyle}>

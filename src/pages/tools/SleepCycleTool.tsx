@@ -61,6 +61,7 @@ export function SleepCycleTool() {
         descBn="কখন ঘুমাতে গেলে বা কখন উঠলে ঘুম পূর্ণ হবে তা হিসাব করুন। একটি ঘুমের চক্র প্রায় ৯০ মিনিট, আর ঘুম আসতে প্রায় ১৫ মিনিট ধরা হয়।"
         descEn="Find the right bedtime or wake-up time based on sleep cycles. One sleep cycle is about 90 minutes, plus about 15 minutes to fall asleep."
         trustBn="৯০ মিনিটের ঘুমের চক্র"
+        trustEn="90-minute sleep cycles"
 
       />
       <div style={gridStyle}>

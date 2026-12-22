@@ -329,9 +329,9 @@ export function QrCodeGeneratorTool() {
           <ButtonRow>
             <a ref={downloadRef} href={dataUrl} download="eduvelto-qr.png" style={{ display: 'none' }} aria-hidden="true" tabIndex={-1} />
             {/* Ads rollout B3 (27 Nov 2026): this download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). PNG download. */}
-            <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
+            <RewardedAdButton lang={lang} durationSeconds={15} label={t({ bn: 'PNG ফ্রি ডাউনলোড', en: 'Free Download PNG' })} onFreeDownload={() => downloadRef.current?.click()} />
             {/* Ads rollout B3 (27 Nov 2026): this download goes through RewardedAdButton (15s) — Free Download is live, the 15s Unlock stays disabled until AdSense approval (never a fake timer). SVG download. */}
-            <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => void downloadSvg()} />
+            <RewardedAdButton lang={lang} durationSeconds={15} label={t({ bn: 'SVG ফ্রি ডাউনলোড', en: 'Free Download SVG' })} onFreeDownload={() => void downloadSvg()} />
             <CopyButton text={payload ?? ''} labelBn="লেখাটি কপি করুন" labelEn="Copy the text" />
           </ButtonRow>
         </div>
@@ -386,6 +386,7 @@ export function QrCodeGeneratorTool() {
               <RewardedAdButton
                 lang={lang}
                 durationSeconds={15}
+                label={t({ bn: 'ZIP ফ্রি ডাউনলোড', en: 'Free Download ZIP' })}
                 onFreeDownload={() => {
                   const a = document.createElement('a');
                   a.href = currentBatch.url;

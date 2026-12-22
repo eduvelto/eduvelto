@@ -93,7 +93,7 @@ export function UrlEncoderDecoderTool() {
       )}
       <div>
         <label style={labelStyle} htmlFor="url-input">{t({ bn: 'URL বা লেখা', en: 'URL or text' })}</label>
-        <textarea id="url-input" style={inputStyle} value={input} onChange={(e) => editInput(e.target.value)} placeholder="https://eduvelto.com/tools?search=বাংলা বই" />
+        <textarea id="url-input" style={inputStyle} value={input} onChange={(e) => editInput(e.target.value)} placeholder={t({ bn: 'https://eduvelto.com/tools?search=বাংলা বই', en: 'https://eduvelto.com/tools?search=study notes' })} />
       </div>
       {parts ? (
         <Tiles items={[

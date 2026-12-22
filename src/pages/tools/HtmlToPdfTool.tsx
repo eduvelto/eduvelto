@@ -78,6 +78,22 @@ const SAMPLE_HTML = `<!DOCTYPE html>
 </body>
 </html>`;
 
+const SAMPLE_HTML_EN = `<!DOCTYPE html>
+<html>
+<head><title>Sample page</title></head>
+<body>
+<h1 style="color:#0a3d2c;">My first page</h1>
+<p>This is a sample HTML page — with a heading, a paragraph and a list.</p>
+<h2>What is inside</h2>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+</ul>
+<p><b>Bold text</b> and <i>italic text</i> — both are kept.</p>
+</body>
+</html>`;
+
 export function HtmlToPdfTool() {
   const { t, lang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
@@ -132,7 +148,7 @@ export function HtmlToPdfTool() {
     clearResults();
     setFile(null);
     setFileHtml('');
-    setPastedHtml(SAMPLE_HTML);
+    setPastedHtml(lang === 'bn' ? SAMPLE_HTML : SAMPLE_HTML_EN);
   }
 
   function removeFiles(): void {

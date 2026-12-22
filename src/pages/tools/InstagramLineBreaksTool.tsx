@@ -117,7 +117,7 @@ export function InstagramLineBreaksTool() {
               id="instagram-line-breaks-input"
               style={{ ...inputStyle, minHeight: 180, resize: 'vertical' }}
               value={input}
-              placeholder="ক্যাপশন লিখুন — ফাঁকা লাইন যেখানে চান সেখানে রাখুন…"
+              placeholder={t({ bn: 'ক্যাপশন লিখুন — ফাঁকা লাইন যেখানে চান সেখানে রাখুন…', en: 'Write your caption — put blank lines where you want them…' })}
               onChange={(e) => { setInput(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>

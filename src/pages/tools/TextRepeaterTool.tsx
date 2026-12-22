@@ -156,7 +156,7 @@ export function TextRepeaterTool() {
               id="text-repeater-input"
               style={{ ...inputStyle, minHeight: 160, resize: 'vertical' }}
               value={input}
-              placeholder="লেখা লিখুন…"
+              placeholder={t({ bn: 'লেখা লিখুন…', en: 'Type text…' })}
               onChange={(e) => { setInput(e.target.value); clearResults(); }}
             />
             <p style={noteStyle}>

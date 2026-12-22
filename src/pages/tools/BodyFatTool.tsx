@@ -103,6 +103,7 @@ export function BodyFatTool() {
         descBn="শরীরের মাপ দিয়ে চর্বির আনুমানিক শতাংশ হিসাব করুন। ফিতা দিয়ে গলা, কোমর (নারীদের ক্ষেত্রে নিতম্বও) ও উচ্চতা মাপুন।"
         descEn="Estimate body fat percentage from body measurements. Measure neck, waist (and hips for women) and height with a tape."
         trustBn="সূত্র: U.S. Navy method, Hodgdon & Beckett 1984"
+        trustEn="Source: U.S. Navy method, Hodgdon & Beckett 1984"
 
       />
       <div style={gridStyle}>

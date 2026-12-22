@@ -43,7 +43,7 @@ export function MarkdownToHtmlTool() {
       <ToolHero titleBn="Markdown থেকে HTML" titleEn="Markdown to HTML" descBn="Markdown লেখাকে HTML-এ রূপান্তর করুন — প্রিভিউসহ।" descEn="Convert Markdown text to HTML — with a live preview." chipBn="Markdown-এর ভেতরের HTML লেখা হিসেবে দেখানো হয়, চালানো হয় না" chipEn="HTML inside Markdown is shown as text, never run" />
       <div>
         <label style={labelStyle} htmlFor="m2h-input">{t({ bn: 'Markdown লেখা', en: 'Markdown text' })}</label>
-        <textarea id="m2h-input" style={{ ...inputStyle, minHeight: 160 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder="# শিরোনাম" />
+        <textarea id="m2h-input" style={{ ...inputStyle, minHeight: 160 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: '# শিরোনাম', en: '# Heading' })} />
       </div>
       <ButtonRow>
         <ExampleButton onLoad={() => setInput(SAMPLE_MD)} />
