@@ -5,7 +5,7 @@
 //   the 7 hubs with existing jobUnitData prep content get none here
 //   (no duplicated preparation material).
 // - Every hub has real depth: an intro, an honest basis line and
-//   at least 4 lessons, each with teaching paragraphs, key points
+//   5 lessons (4 + fast3 lane2 deepening, 22 Dec 2026), each with teaching paragraphs, key points
 //   and a study task, in both Bangla and English with parity.
 // - No invented pattern: lesson text states no marks, no question
 //   counts and no bank counts (owner no-public-counts rule), and
@@ -59,12 +59,12 @@ describe('jobHubLessons coverage', () => {
 });
 
 describe('jobHubLessons depth and parity', () => {
-  it('every hub has intro, basis and at least 4 full lessons in bn+en', () => {
+  it('every hub has intro, basis and 5 full lessons in bn+en', () => {
     for (const [slug, hub] of Object.entries(JOB_HUB_LESSONS)) {
       expect(hub.hubSlug).toBe(slug);
       expect(hub.introBn.length, `${slug} introBn`).toBeGreaterThan(80);
       expect(hub.introEn.length, `${slug} introEn`).toBeGreaterThan(80);
-      expect(hub.lessons.length, `${slug} lessons`).toBeGreaterThanOrEqual(4);
+      expect(hub.lessons.length, `${slug} lessons`).toBe(5);
       const seen = new Set<string>();
       for (const lesson of hub.lessons) {
         expect(seen.has(lesson.slug), `${slug}/${lesson.slug} dup`).toBe(false);

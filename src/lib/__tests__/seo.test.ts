@@ -3246,7 +3246,12 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // 59 words lifted 47 abbreviations/units/function words;
     // 16 proper names stay thin — no genuine synonyms/CEFR/
     // word-family/collocations exist for them).
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(16);
+    // 13 after fast3 lane2 batch 22 Dec 2026 (synonyms-160 +
+    // collocations-98): Sydney/Gaulle/Gorbachev gained genuine
+    // related words + fixed phrases and left thin; the other 13
+    // proper names stay honestly thin (no genuine synonym/CEFR/
+    // word-family/collocation — see lane report).
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(13);
   });
 });
 
