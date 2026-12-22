@@ -25,9 +25,9 @@ function menusBlock(): string {
 }
 
 describe('header nav menus', () => {
-  it('has five dropdown menus (six top entries with Home), in order', () => {
+  it('has six dropdown menus (seven top entries with Home), in order', () => {
     const ids = [...menusBlock().matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-    expect(ids).toEqual(['learn', 'career', 'tools', 'discover', 'more']);
+    expect(ids).toEqual(['learn', 'career', 'tools', 'store', 'discover', 'more']);
   });
 
   it('learn menu holds library, English and dictionary (class removed 22 Dec 2026)', () => {
