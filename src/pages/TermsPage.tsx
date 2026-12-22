@@ -154,6 +154,11 @@ export default function TermsPage() {
                 পণ্যে ফ্রি স্যাম্পল আছে, কেনার আগে সেটি দেখে নিন।
               </li>
               <li>
+                <strong>সময়সীমা:</strong> অভিযোগ পাওয়ার পর ৩ কর্মদিবসের মধ্যে
+                যাচাই করে সিদ্ধান্ত জানানো হবে। ফেরত অনুমোদিত হলে ৭ কর্মদিবসের
+                মধ্যে টাকা পাঠানো হবে।
+              </li>
+              <li>
                 ফেরত অনুমোদিত হলে টাকা পাঠানো হবে যাচাই করা পেমেন্টের মাধ্যমেই
                 (বিকাশ/নগদ), পেমেন্টের প্রমাণ (TrxID) মিলিয়ে। ভুয়া TrxID বা অন্যের
                 পেমেন্টের দাবিতে ফেরত দেওয়া হবে না।
@@ -208,6 +213,11 @@ export default function TermsPage() {
                 buying by mistake — the only exception is a defective or wrong product
                 above, where a replacement was not possible. Where a product has a free
                 sample, please view it before buying.
+              </li>
+              <li>
+                <strong>Timeline:</strong> we check and reply with a decision
+                within 3 working days of a complaint. If a refund is approved,
+                it is sent within 7 working days.
               </li>
               <li>
                 An approved refund is sent through the verified payment channel
