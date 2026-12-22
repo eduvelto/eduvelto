@@ -59,9 +59,12 @@ export function splitTranscript(text: string): string[] {
   for (const rawLine of text.split(/\r?\n/)) {
     const clean = rawLine.replace(/\s+/g, ' ').trim();
     if (!clean) continue;
-    // Protect decimals and abbreviations from the sentence splitter.
+    // Protect decimals (ASCII + Bangla digits), domains/file names
+    // ("eduvelto.com", "www.eduvelto.com") and abbreviations from the
+    // sentence splitter. A dot followed by a space still ends a sentence.
     const guarded = clean
-      .replace(/(\d)\.(\d)/g, '$1\u0001$2')
+      .replace(/([0-9০-৯])\.([0-9০-৯])/g, '$1\u0001$2')
+      .replace(/([A-Za-z0-9-])\.(?=[A-Za-z]{2,}(?:[\s.,;:!?।…]|$))/g, '$1\u0001')
       .replace(/\b(Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi, '$1\u0001');
     const sentences = guarded.match(/[^.!?।…]+[.!?।…]*/g) ?? [guarded];
     for (const sentence of sentences) {
@@ -428,15 +431,24 @@ export interface TranscriptChunk { text: string; timestamp: [number, number | nu
 export function cuesFromChunks(chunks: TranscriptChunk[], durationSec: number): CaptionCue[] {
   const cues: CaptionCue[] = [];
   const clean = chunks.filter((c) => c.text.trim());
+  let prevEnd = 0;
   clean.forEach((chunk, i) => {
-    const start = Math.max(0, chunk.timestamp[0] ?? 0);
-    const nextStart = i + 1 < clean.length ? clean[i + 1].timestamp[0] : null;
-    let end = chunk.timestamp[1] ?? nextStart ?? (durationSec > start ? durationSec : start + 2);
-    if (end <= start) end = start + 1;
+    // Non-finite timestamps (a recogniser glitch) must not drop the chunk
+    // or emit NaN cues: fall back to sequential placement after prevEnd.
+    const rawStart = chunk.timestamp[0];
+    // Overlapping chunks are placed after the previous cue, never over it.
+    const start = Math.max(prevEnd, Number.isFinite(rawStart) ? Math.max(0, rawStart) : prevEnd);
+    const rawNext = i + 1 < clean.length ? clean[i + 1].timestamp[0] : null;
+    const nextStart = rawNext !== null && Number.isFinite(rawNext) ? rawNext : null;
+    const rawEnd = chunk.timestamp[1];
+    let end = Number.isFinite(rawEnd) ? (rawEnd as number)
+      : nextStart ?? (durationSec > start ? durationSec : start + 2);
+    if (!Number.isFinite(end) || end <= start) end = start + 1;
     if (durationSec > 0) end = Math.min(end, Math.max(durationSec, start + 0.4));
     const texts = splitTranscript(chunk.text);
     const added = assignTimings(texts.length ? texts : [chunk.text.trim()], end - start, start);
     for (const c of added) cues.push({ ...c, id: cues.length + 1 });
+    if (added.length) prevEnd = Math.max(prevEnd, added[added.length - 1].end);
   });
   return cues;
 }
@@ -541,8 +553,16 @@ export function parseCaptionText(content: string): CaptionCue[] {
     const start = parseCaptionTime(startRaw);
     const end = parseCaptionTime((endPart ?? '').trim().split(/\s+/)[0] ?? '');
     if (start === null || end === null || end <= start) continue;
+    // Strip only known WebVTT markup (b/i/u/c/v/ruby/rt/lang + inline
+    // timestamps); plain "< b >" text in an SRT must survive. Entities
+    // are decoded after tag stripping so our own VTT export round-trips
+    // ("a &lt; b &amp; c" imports back as "a < b & c").
     const cueText = lines.slice(timingIdx + 1).join(' ')
-      .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      .replace(/<\d{1,2}:\d{2}:\d{2}\.\d{3}>/g, '')
+      .replace(/<\/?(?:b|i|u|c|v|ruby|rt|lang)(?:\.[^>\s]*)?(?:\s[^>]*)?>/gi, '')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ').trim();
     if (!cueText) continue;
     cues.push({ id: cues.length + 1, start, end, text: cueText });
   }
@@ -590,6 +610,7 @@ export function repairCues(cues: CaptionCue[], minDurationSec = 0.8): CueRepairR
 
 /** Shift every cue by offsetSec (negative = earlier), clamped at 0. */
 export function shiftCues(cues: CaptionCue[], offsetSec: number): CaptionCue[] {
+  if (!Number.isFinite(offsetSec)) return cues.map((c) => ({ ...c }));
   return cues.map((c) => {
     const start = Math.max(0, round3(c.start + offsetSec));
     const end = Math.max(start + 0.1, round3(c.end + offsetSec));
