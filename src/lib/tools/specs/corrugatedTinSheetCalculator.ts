@@ -96,7 +96,7 @@ export const corrugatedTinSheetCalculatorSpec: GeneratedToolSpec = {
     {
       key: 'pricePerSheet',
       kind: 'number',
-      label: { bn: 'প্রতি শিটের দাম (টাকা, ঐচ্ছিক)', en: 'Price per sheet (taka, optional)' },
+      label: { bn: 'প্রতি শিটের দাম (টাকা, ঐচ্ছিক)', en: 'Price per sheet (৳, optional)' },
       hint: { bn: 'দাম না জানলে শূন্য রাখুন।', en: 'Leave zero if you do not know the price.' },
       min: 0, max: 1000000, step: 1, defaultValue: 0,
     },

@@ -71,7 +71,7 @@ export const sharedElectricityBillSplitterSpec: GeneratedToolSpec = {
     {
       key: 'totalBill',
       kind: 'number',
-      label: { bn: 'মোট বিল (টাকা)', en: 'Total bill (taka)' },
+      label: { bn: 'মোট বিল (টাকা)', en: 'Total bill (৳)' },
       min: 0,
       max: 10000000,
       step: 1,

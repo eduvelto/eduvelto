@@ -6287,7 +6287,7 @@ export const TOOLS_META: ToolMeta[] = [
     titleBn: 'আসল বেতন বৃদ্ধি ক্যালকুলেটর',
     titleEn: 'Real Salary Increase Calculator',
     descriptionBn: 'নামমাত্র বেতন বৃদ্ধি থেকে মূল্যস্ফীতি বাদ দিয়ে আজকের টাকায় আসল বৃদ্ধি কত, হিসাব করুন।',
-    descriptionEn: 'Strip inflation out of a pay rise to see the real increase and the new salary in today’s taka.',
+    descriptionEn: 'Strip inflation out of a pay rise to see the real increase and the new salary in today’s money.',
     crumbBn: 'আসল বৃদ্ধি',
     crumbEn: 'Real Increase',
     relatedSlugs: ['salary-increment-calculator', 'inflation-calculator', 'salary-net-pay-calculator'],
