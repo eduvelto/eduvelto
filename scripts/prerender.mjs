@@ -153,6 +153,13 @@ export const PRERENDER_STATIC_PATHS = [
   '/jobs/autonomous',
   '/jobs/private-ngo',
   '/jobs/it-professional',
+  // Job prep audit 22 Dec 2026: grade-11-20 hub was missing from
+  // prerender + sitemap entirely; circulars/calendar served the
+  // homepage shell (bn shell on en too). Circulars/calendar stay
+  // noindex (seo.ts) and are sitemap-excluded below.
+  '/jobs/grade-11-20',
+  '/jobs/circulars',
+  '/jobs/calendar',
   '/jobs/bcs/subjects',
   '/jobs/bank/subjects',
   '/jobs/primary-teacher/subjects',
@@ -1209,6 +1216,10 @@ export const SITEMAP_EXCLUDE_PATHS = new Set([
   // practiceGroupPathSet in the sitemap loop below. Pages stay live.
   '/jobs/practice-drafts',
   '/admissions/practice-drafts',
+  // Noindex in seo.ts (no published circular / confirmed event yet)
+  // — prerendered for users since 22 Dec 2026, never submitted.
+  '/jobs/circulars',
+  '/jobs/calendar',
   // Composite news noindexed 20 Dec 2026 (AdSense Low Value):
   // mirrors NOINDEX_COMPOSITE_NEWS_PATHS in src/lib/seo.ts.
   '/news/government-circulars-mid-december-2026-roundup',

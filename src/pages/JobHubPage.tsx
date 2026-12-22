@@ -349,9 +349,19 @@ export default function JobHubPage() {
       : def?.slug === 'grade-11-20'
         ? 'grade11-20'
         : def?.slug;
-  const practiceGroups = practiceExam
+  const ownPracticeGroups = practiceExam
     ? PRACTICE_GROUPS.filter((g) => g.bank === 'job' && g.exam === practiceExam)
     : [];
+  // Job prep audit 22 Dec 2026: 8 hubs (dgfood, bpsc-non-cadre, cag,
+  // bfsa, others, defence, autonomous, private-ngo) + it-professional
+  // have no own practice bank — their card showed only a generic
+  // start link. Fall back to the shared common pool, labelled as
+  // common practice (never as this exam's syllabus/bank).
+  const practiceGroups =
+    ownPracticeGroups.length > 0
+      ? ownPracticeGroups
+      : PRACTICE_GROUPS.filter((g) => g.bank === 'job' && g.exam === 'shared-pool');
+  const practiceIsCommon = ownPracticeGroups.length === 0;
   // Group pages exist in bn/en only (the only hreflang alternates) —
   // any other selected language links to the Bangla page.
   const practiceLang: 'bn' | 'en' = lang === 'en' ? 'en' : 'bn';
@@ -693,10 +703,15 @@ export default function JobHubPage() {
                       {t({ bn: 'অনুশীলনী প্রশ্নে অনুশীলন', en: 'Practice questions' })}
                     </div>
                     <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-                      {t({
-                        bn: `অনুশীলনী প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া অনুশীলন করা যায়।`,
-                        en: `Practice questions — with answers and explanations, practise without logging in.`,
-                      })}
+                      {practiceIsCommon
+                        ? t({
+                            bn: 'এই পরীক্ষার নিজস্ব প্রশ্নব্যাংক এখনো তৈরি হয়নি — আপাতত সব চাকরির পরীক্ষায় কাজে লাগে এমন কমন বিষয়ের অনুশীলন করুন। উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া অনুশীলন করা যায়।',
+                            en: 'This exam’s own question bank is not ready yet — for now, practise the common subjects that help in every job exam. With answers and explanations, no login needed.',
+                          })
+                        : t({
+                            bn: `অনুশীলনী প্রশ্ন — উত্তর ও ব্যাখ্যাসহ, লগইন ছাড়া অনুশীলন করা যায়।`,
+                            en: `Practice questions — with answers and explanations, practise without logging in.`,
+                          })}
                     </p>
                     {/* Highlighted buttons (5 Dec 2026, owner order):
                         the practice links are a button list, not a
@@ -886,6 +901,36 @@ export default function JobHubPage() {
             </Card>
           </Reveal>
 
+          {/* Job prep audit 22 Dec 2026: written / viva / planner /
+              circulars existed but were not linked from hub home, and
+              circular-based hubs gave no preparation route at all.
+              One honest route card for every hub — no pattern, marks
+              or dates are claimed here; the circular decides those. */}
+          <Reveal>
+            <Card style={{ marginBottom: 20 }}>
+              <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
+                {t({ bn: 'কীভাবে প্রস্তুতি নেবেন', en: 'How to prepare' })}
+              </div>
+              <p style={{ margin: '8px 0 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
+                {t({
+                  bn: 'প্রথমে সর্বশেষ বিজ্ঞপ্তিতে পদ, যোগ্যতা, আবেদনের শেষ তারিখ ও পরীক্ষার ধাপ যাচাই করুন — ধাপ ও নম্বর বিজ্ঞপ্তি অনুযায়ী বদলাতে পারে। তারপর কমন বিষয়গুলো (বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান, আইসিটি) নিয়মিত অনুশীলন করুন, লিখিত পরীক্ষা থাকলে লেখার অভ্যাস করুন, আর ভাইভার আগে নিজের পরিচয় ও পদের কাজ সম্পর্কে পরিষ্কার ধারণা রাখুন। প্রতিদিন অল্প অল্প করে এগোনোই টেকসই প্রস্তুতি।',
+                  en: 'First verify the post, eligibility, application deadline and exam stages in the latest circular — stages and marks can change with each circular. Then practise the common subjects (Bangla, English, mathematics, general knowledge, ICT) regularly, build a writing habit if there is a written stage, and before the viva keep a clear idea of your own background and the work of the post. Steady daily progress is what lasts.',
+                })}
+              </p>
+              <div style={{ marginTop: 12 }}>
+                <JobNavButtons
+                  items={[
+                    { to: '/jobs/circulars', bn: 'চলমান বিজ্ঞপ্তি', en: 'Current circulars' },
+                    { to: `/jobs/${def.slug}/written`, bn: 'লিখিত প্রস্তুতি', en: 'Written preparation' },
+                    { to: '/jobs/viva', bn: 'ভাইভা প্রস্তুতি', en: 'Viva preparation' },
+                    { to: '/jobs/planner', bn: 'পড়ার রুটিন', en: 'Study routine' },
+                    { to: '/jobs/common', bn: 'কমন প্রস্তুতি', en: 'Common preparation' },
+                  ]}
+                />
+              </div>
+            </Card>
+          </Reveal>
+
           {/* The "100% preparation" elements — no Coming Soon chips
               (23 Nov 2026, AdSense cleanup). Viva is live since Step 16
               (reading pages); BCS English practice is live (the MCQ Bank
@@ -952,10 +997,15 @@ export default function JobHubPage() {
           <Reveal>
             <Card>
               <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-                {t({
-                  bn: 'এই পরীক্ষার সিলেবাস, অনুশীলন ও মক টেস্ট তৈরি হচ্ছে — চালু হলে এখানেই পাবেন। এখানে "পাশ করবেন / চাকরি পাবেন" — এমন কোনো গ্যারান্টি দেওয়া হয় না।',
-                  en: 'This exam’s syllabus, practice and mock tests are being prepared — you will find them here once they run. No "you will pass / you will get the job" guarantee is given here.',
-                })}
+                {subjects.length > 0 || !practiceIsCommon
+                  ? t({
+                      bn: 'উপরে দেওয়া বিষয় ও অনুশীলন দিয়ে আজই শুরু করুন। এখানে "পাশ করবেন / চাকরি পাবেন" — এমন কোনো গ্যারান্টি দেওয়া হয় না।',
+                      en: 'Start today with the subjects and practice above. No "you will pass / you will get the job" guarantee is given here.',
+                    })
+                  : t({
+                      bn: 'এই পরীক্ষার নিজস্ব সিলেবাস ও প্রশ্নব্যাংক তৈরি হচ্ছে — চালু হলে এখানেই পাবেন। ততদিন কমন প্রস্তুতি দিয়ে এগিয়ে থাকুন। এখানে "পাশ করবেন / চাকরি পাবেন" — এমন কোনো গ্যারান্টি দেওয়া হয় না।',
+                      en: 'This exam’s own syllabus and question bank are being prepared — you will find them here once they run. Until then, keep moving with common preparation. No "you will pass / you will get the job" guarantee is given here.',
+                    })}
               </p>
               <p style={{ margin: '12px 0 0' }}>
                 <LinkButton to="/jobs/common" variant="accent">
