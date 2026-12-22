@@ -391,6 +391,7 @@ const NEWS_SLUGS = new Set([
   'uppsala-university-global-scholarship-2027',
   'university-of-gothenburg-axel-adler-scholarship-2027',
   'chittagong-university-admission-2026-27',
+  'bangladesh-education-holiday-list-academic-calendar-2027',
   'university-admission-test-dates-2026-27',
   'mora-recruitment-10-posts-2026',
   'mbbs-bds-result-within-two-days-2026',

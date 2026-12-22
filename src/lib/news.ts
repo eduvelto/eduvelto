@@ -96,6 +96,37 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'bangladesh-education-holiday-list-academic-calendar-2027',
+    categoryBn: 'শিক্ষা সংবাদ', categoryEn: 'Education News', date: '2026-12-22',
+    headlineBn: '২০২৭ সালের শিক্ষাপঞ্জি ও ছুটির তালিকা প্রকাশ, রমজান-ঈদে টানা ১৮ দিন ছুটি',
+    headlineEn: 'Bangladesh Publishes 2027 Academic Calendar and Holiday List; 18-Day Ramadan-Eid Break',
+    seoTitleBn: '২০২৭ সালের শিক্ষাপঞ্জি ও ছুটির তালিকা',
+    seoTitleEn: 'Bangladesh 2027 Academic Calendar, Holidays',
+    summaryBn: '২০২৭ শিক্ষাবর্ষে সাপ্তাহিক ছুটি ছাড়া ৫৪ দিন ছুটি থাকবে। রমজান ও ঈদুল ফিতরে ২৪ ফেব্রুয়ারি থেকে ১৩ মার্চ পর্যন্ত টানা ১৮ দিন শিক্ষাপ্রতিষ্ঠান বন্ধ থাকবে।',
+    summaryEn: 'Institutions will have 54 holidays in 2027 excluding weekends. The Ramadan and Eid-ul-Fitr break runs for 18 days, from 24 February to 13 March.',
+    storyBn: [
+      'ঢাকা, ২২ ডিসেম্বর ২০২৬: সরকারি ও বেসরকারি নিম্নমাধ্যমিক, মাধ্যমিক, উচ্চমাধ্যমিক এবং স্নাতক ও স্নাতকোত্তর পর্যায়ের শিক্ষাপ্রতিষ্ঠানের জন্য ২০২৭ শিক্ষাবর্ষের ছুটির তালিকা ও শিক্ষাপঞ্জি প্রকাশ করেছে শিক্ষা মন্ত্রণালয়। সোমবার, ২১ ডিসেম্বর মাধ্যমিক ও উচ্চ শিক্ষা বিভাগের উপসচিব তানিয়া ফেরদৌস স্বাক্ষরিত প্রজ্ঞাপনে এই তালিকা অনুমোদন করা হয়। এতে শুক্র ও শনিবারের সাপ্তাহিক ছুটি ছাড়া মোট ৫৪ দিন ছুটি রাখা হয়েছে; সাপ্তাহিক ছুটিসহ মোট ছুটি ৭১ দিন।',
+      'বছরের দীর্ঘতম ছুটি থাকবে পবিত্র রমজান, জুমাতুল বিদা, শব-ই-কদর ও ঈদুল ফিতর উপলক্ষে—২৪ ফেব্রুয়ারি থেকে ১৩ মার্চ পর্যন্ত টানা ১৮ দিন, যার মধ্যে সাপ্তাহিক ছুটি বাদে ১২ দিন। ঈদুল আজহা, বুদ্ধ পূর্ণিমা ও গ্রীষ্মকালীন অবকাশে ১৬ থেকে ২৭ মে পর্যন্ত ১২ দিন (সাপ্তাহিক ছুটি বাদে ১০ দিন), শারদীয় দুর্গাপূজায় ৭ থেকে ১১ অক্টোবর পর্যন্ত ৫ দিন (সাপ্তাহিক ছুটি বাদে ৩ দিন) এবং শীতকালীন অবকাশ, বিজয় দিবস ও বড়দিন উপলক্ষে ১৪ থেকে ২৮ ডিসেম্বর পর্যন্ত ১৫ দিন (সাপ্তাহিক ছুটি বাদে ১১ দিন) ছুটি থাকবে। চাঁদ দেখার ওপর নির্ভরশীল ধর্মীয় ছুটির তারিখ পরিবর্তন হতে পারে বলে প্রজ্ঞাপনে উল্লেখ করা হয়েছে।',
+      'শিক্ষাপঞ্জিতে পরীক্ষার সময়সূচিও দেওয়া হয়েছে। অর্ধবার্ষিক ও প্রাক-নির্বাচনি পরীক্ষা হবে ২৪ জুন থেকে ১১ জুলাই, ফল প্রকাশ ২৭ জুলাই। নির্বাচনি পরীক্ষা ১৩ অক্টোবর থেকে ১ নভেম্বর, ফল ১০ নভেম্বর। বার্ষিক পরীক্ষা ১৮ নভেম্বর থেকে ৫ ডিসেম্বর পর্যন্ত চলবে এবং ফল প্রকাশ করতে হবে ২৯ ডিসেম্বর। শিক্ষাবর্ষ শুরু হবে ১ জানুয়ারি এবং শেষ হবে ৩১ ডিসেম্বর ২০২৭।',
+      'প্রজ্ঞাপনের নির্দেশনায় আরও বলা হয়েছে, পাবলিক পরীক্ষা ছাড়া অভ্যন্তরীণ পরীক্ষার প্রশ্নপত্র নিজ নিজ বিদ্যালয়কে প্রণয়ন করতে হবে, বাইরে থেকে সংগৃহীত প্রশ্নপত্রে পরীক্ষা নেওয়া যাবে না। বার্ষিক পরীক্ষার উত্তরপত্র অন্তত এক বছর সংরক্ষণ করতে হবে এবং পরীক্ষার তারিখ বদলাতে হলে মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তরের (মাউশি) পূর্বানুমতি লাগবে। অভিভাবক ও শিক্ষার্থীদের জন্য এই আগাম তালিকা বছরের পড়াশোনা, পরীক্ষার প্রস্তুতি ও পারিবারিক পরিকল্পনা সাজাতে সহায়ক হবে।',
+    ],
+    storyEn: [
+      'Dhaka, 22 December 2026: The Ministry of Education has published the holiday list and academic calendar for the 2027 academic year for government and private lower-secondary, secondary, higher-secondary, undergraduate and postgraduate institutions. The list was approved in a notification signed on Monday, 21 December by Tania Ferdous, Deputy Secretary of the Secondary and Higher Education Division. It provides 54 holidays excluding the Friday-Saturday weekend, or 71 days in total including weekends.',
+      'The longest break will be for Ramadan, Jumu’atul Wida, Shab-e-Qadr and Eid-ul-Fitr, running for 18 consecutive days from 24 February to 13 March, of which 12 days exclude weekends. Eid-ul-Azha, Buddha Purnima and the summer vacation bring 12 days from 16 to 27 May (10 excluding weekends); Durga Puja brings five days from 7 to 11 October (three excluding weekends); and the winter vacation, Victory Day and Christmas bring 15 days from 14 to 28 December (11 excluding weekends). The notification notes that religious holidays depending on moon sighting may change.',
+      'The calendar also fixes examination dates. Half-yearly and pre-selection examinations will run from 24 June to 11 July, with results on 27 July. Selection examinations run from 13 October to 1 November, with results on 10 November. Annual examinations will be held from 18 November to 5 December, with results due on 29 December. The academic year begins on 1 January and ends on 31 December 2027.',
+      'The notification further directs that, apart from public examinations, schools must prepare their own internal examination questions and must not use questions collected from outside sources. Annual examination answer scripts must be preserved for at least one year, and changing an examination date requires prior permission from the Directorate of Secondary and Higher Education (DSHE). For parents and students, the advance list helps plan study, examination preparation and family commitments across the year.',
+    ],
+    uncertaintyBn: 'Eduvelto মাধ্যমিক ও উচ্চ শিক্ষা বিভাগের ওয়েবসাইটে প্রজ্ঞাপনের মূল কপি সরাসরি পায়নি; তথ্যগুলো একাধিক জাতীয় সংবাদমাধ্যমের প্রতিবেদন মিলিয়ে যাচাই করা হয়েছে। চূড়ান্ত সিদ্ধান্তের আগে নিজ প্রতিষ্ঠানের নোটিশ দেখে নিন।',
+    uncertaintyEn: 'Eduvelto could not retrieve the original notification directly from the Secondary and Higher Education Division website; these details were cross-checked across several national outlets. Check your own institution’s notice before making final plans.',
+    sourceNameBn: 'জাগোনিউজ২৪', sourceNameEn: 'JagoNews24',
+    sourceUrl: 'https://www.jagonews24.com/education/news/1192442',
+    additionalSources: [
+      { nameBn: 'আজকের পত্রিকা', nameEn: 'Ajker Patrika', url: 'https://www.ajkerpatrika.com/education/ajpmptxin1v3z' },
+      { nameBn: 'যুগান্তর', nameEn: 'Jugantor', url: 'https://www.jugantor.com/campus-others/1202195' },
+    ],
+    verifiedDate: '2026-12-22',
+  },
+  {
     slug: 'university-admission-test-dates-2026-27',
     categoryBn: 'ভর্তি',
     categoryEn: 'Admissions',
