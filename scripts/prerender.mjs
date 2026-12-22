@@ -1003,6 +1003,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/university-of-gothenburg-axel-adler-scholarship-2027',
   '/news/chittagong-university-admission-2026-27',
   '/news/bangladesh-education-holiday-list-academic-calendar-2027',
+  '/news/cuet-admission-test-23-january-2027',
   '/news/nu-masters-professional-merit-list-22-december-2026',
   '/news/hstu-admission-applications-open-23-december-2026',
   '/news/kaust-fall-2027-application-deadline-3-january',

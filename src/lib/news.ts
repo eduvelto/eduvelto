@@ -96,6 +96,37 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'cuet-admission-test-23-january-2027',
+    categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-22',
+    headlineBn: 'চুয়েটের স্নাতক ভর্তি পরীক্ষা ২৩ জানুয়ারি ২০২৭, এমসিকিউ পদ্ধতিতে, কেন্দ্র শুধু চট্টগ্রামে',
+    headlineEn: 'CUET Undergraduate Admission Test on 23 January 2027; MCQ Format, Centres Only in Chattogram',
+    seoTitleBn: 'চুয়েট ভর্তি পরীক্ষা ২৩ জানুয়ারি ২০২৭',
+    seoTitleEn: 'CUET Admission Test 23 January 2027',
+    summaryBn: 'চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়ের (চুয়েট) ২০২৬-২৭ শিক্ষাবর্ষের স্নাতক ভর্তি পরীক্ষা শনিবার, ২৩ জানুয়ারি ২০২৭। গতবারের মতো এমসিকিউ পদ্ধতিতে পরীক্ষা হবে এবং চট্টগ্রামের বাইরে কোনো কেন্দ্র থাকবে না। আবেদনসহ বিস্তারিত বিজ্ঞপ্তি শিগগিরই আসছে।',
+    summaryEn: 'The undergraduate admission test for the 2026-27 session at Chittagong University of Engineering and Technology (CUET) will be held on Saturday, 23 January 2027. Like last year it will be an MCQ test, with no centre outside Chattogram. A detailed circular, including applications, is due shortly.',
+    storyBn: [
+      'চট্টগ্রাম, ২২ ডিসেম্বর ২০২৬: চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়ের (চুয়েট) ২০২৬-২৭ শিক্ষাবর্ষের স্নাতক প্রথম বর্ষের ভর্তি পরীক্ষা অনুষ্ঠিত হবে শনিবার, ২৩ জানুয়ারি ২০২৭। সোমবার, ২১ ডিসেম্বর বিশ্ববিদ্যালয়ের একাডেমিক কাউন্সিলের ১৬৭তম সভায় এই তারিখ চূড়ান্ত করা হয়। সভায় সভাপতিত্ব করেন উপাচার্য অধ্যাপক ড. শেখ শরীফুল আলম।',
+      'ভর্তি পরীক্ষা কমিটির সভাপতি অধ্যাপক কাজী দেলোয়ার হোসেন জানিয়েছেন, গতবারের মতো এবারও বহুনির্বাচনি (এমসিকিউ) পদ্ধতিতে পরীক্ষা নেওয়া হবে। তবে এবার চট্টগ্রামের বাইরে কোনো পরীক্ষা কেন্দ্র থাকবে না। সময় স্বল্পতার কারণে বাইরে কেন্দ্র রাখার প্রয়োজনীয় যোগাযোগ করা সম্ভব হয়নি বলে জানানো হয়েছে; বুয়েটে একটি কেন্দ্র রাখার পরিকল্পনা থাকলেও শনিবার বুয়েট খোলা থাকায় তা বাস্তবায়ন করা যায়নি। ফলে দেশের অন্য প্রান্তের প্রার্থীদের পরীক্ষার জন্য চট্টগ্রামেই আসতে হবে, তাই যাতায়াত ও থাকার পরিকল্পনা আগেভাগে করে রাখা জরুরি।',
+      'এবার চুয়েটের চারটি অনুষদের অধীন ১২টি বিভাগে মোট ৯৩১টি আসন রয়েছে, যার মধ্যে ১১টি আসন বিভিন্ন কোটায় সংরক্ষিত। পুরকৌশল, তড়িৎ ও ইলেকট্রনিক কৌশল, যন্ত্রকৌশল এবং স্থাপত্য ও পরিকল্পনা অনুষদের বিভাগগুলোতে শিক্ষার্থী ভর্তি করা হবে। পরীক্ষা হবে দুটি গ্রুপে: ‘ক’ গ্রুপে ইঞ্জিনিয়ারিং বিভাগগুলোর সঙ্গে নগর ও অঞ্চল পরিকল্পনা বিভাগ, আর ‘খ’ গ্রুপে ইঞ্জিনিয়ারিং ও নগর-অঞ্চল পরিকল্পনার সঙ্গে স্থাপত্য বিভাগ।',
+      'আবেদন প্রক্রিয়া, যোগ্যতার শর্ত, ফি ও পরীক্ষার বিস্তারিত সময়সূচি পরবর্তী বিজ্ঞপ্তির মাধ্যমে জানানো হবে বলে বিশ্ববিদ্যালয় জানিয়েছে। পরীক্ষা নিয়ন্ত্রক (অতিরিক্ত দায়িত্ব) অধ্যাপক মো. মইনুল ইসলাম বলেছেন, আবেদনসহ অন্যান্য বিষয় এক-দুই দিনের মধ্যেই বিজ্ঞপ্তি দিয়ে জানিয়ে দেওয়া হবে। বিজ্ঞপ্তি প্রকাশের পর Eduvelto আবেদনের তারিখ, ফি ও শর্তসহ হালনাগাদ তথ্য প্রকাশ করবে; এর আগে কোনো তৃতীয় পক্ষের দেওয়া তারিখ বা ফি-র ওপর নির্ভর না করার পরামর্শ দেওয়া হচ্ছে।',
+    ],
+    storyEn: [
+      'Chattogram, 22 December 2026: The first-year undergraduate admission test for the 2026-27 academic session at Chittagong University of Engineering and Technology (CUET) will be held on Saturday, 23 January 2027. The date was finalised on Monday, 21 December, at the university’s 167th Academic Council meeting, chaired by Vice-Chancellor Professor Dr Sheikh Shariful Alam.',
+      'Professor Kazi Delwar Hossain, chairman of the admission test committee, said the test will again be held in MCQ format, as last year. This time, however, there will be no examination centre outside Chattogram. The university said the short preparation time did not allow the arrangements needed for an outside centre; a centre at BUET had been considered, but BUET remains open on Saturdays, so it could not be arranged. Candidates from elsewhere in the country will therefore have to travel to Chattogram, and should plan travel and accommodation early.',
+      'This year CUET has 931 seats across 12 departments under four faculties, including 11 seats reserved under various quotas. Students will be admitted to departments under the faculties of Civil Engineering, Electrical and Electronic Engineering, Mechanical Engineering, and Architecture and Planning. The test will be held in two groups: Group A covers the engineering departments plus Urban and Regional Planning, while Group B adds Architecture to engineering and Urban and Regional Planning.',
+      'The university said the application process, eligibility conditions, fees and detailed test schedule will be announced in a separate circular. Professor Md Moinul Islam, controller of examinations (additional charge), said applications and other details would be announced by circular within a day or two. Eduvelto will publish the application dates, fees and conditions once that circular appears; until then, candidates are advised not to rely on dates or fees given by third parties.',
+    ],
+    uncertaintyBn: 'Eduvelto এখনো চুয়েটের অফিসিয়াল বিজ্ঞপ্তি সরাসরি পায়নি; তারিখ ও সিদ্ধান্ত একাধিক জাতীয় সংবাদমাধ্যমের প্রতিবেদন মিলিয়ে যাচাই করা হয়েছে। আবেদনের তারিখ, ফি ও যোগ্যতার শর্ত অফিসিয়াল বিজ্ঞপ্তি প্রকাশের পরই চূড়ান্ত ধরা যাবে।',
+    uncertaintyEn: 'Eduvelto has not yet retrieved the official CUET circular directly; the date and decisions were cross-checked across several national outlets. Application dates, fees and eligibility conditions will only be final once the official circular is published.',
+    sourceNameBn: 'প্রথম আলো', sourceNameEn: 'Prothom Alo',
+    sourceUrl: 'https://www.prothomalo.com/education/admission/n7n8jcdq9e',
+    additionalSources: [
+      { nameBn: 'বিডিনিউজ টোয়েন্টিফোর ডটকম', nameEn: 'bdnews24.com', url: 'https://bangla.bdnews24.com/campus/3gn06j1wbl' },
+      { nameBn: 'দ্য ডেইলি স্টার', nameEn: 'The Daily Star', url: 'https://www.thedailystar.net/news/education/exams-and-results/news/cuet-undergrad-admission-test-january-23-4366346' },
+    ],
+    verifiedDate: '2026-12-22',
+  },
+  {
     slug: 'nu-masters-professional-merit-list-22-december-2026',
     categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-22',
     headlineBn: 'জাতীয় বিশ্ববিদ্যালয় মাস্টার্স (প্রফেশনাল) মেধাতালিকা আজ বিকেল ৪টায়, চূড়ান্ত ভর্তি ফরম ৬ জানুয়ারি পর্যন্ত',
@@ -292,16 +323,16 @@ export const NEWS_ITEMS: NewsItem[] = [
     summaryEn: 'DU Fine Arts is on 22 December and Business Studies on 26 December 2026. January 2027 brings the agriculture cluster, Jagannath, KUET, Jahangirnagar, BUP, SUST, CUET, RUET, BUTEX and Chittagong; February brings BUET, Khulna, Comilla and Rajshahi; GST follows in March. Dates not yet officially announced are marked separately.',
     storyBn: [
       '২০২৬-২৭ শিক্ষাবর্ষে ঢাকা বিশ্ববিদ্যালয় (DU): IBA ৫ ডিসেম্বর, বিজ্ঞান ১২ ডিসেম্বর, কলা/আইন/সামাজিক বিজ্ঞান ১৯ ডিসেম্বর ২০২৬ হয়ে গেছে; চারুকলা ২২ ডিসেম্বর ও ব্যবসায় শিক্ষা ২৬ ডিসেম্বর ২০২৬ বাকি। কৃষি গুচ্ছ (BAUসহ) ২ জানুয়ারি ২০২৭। জগন্নাথ (JnU): A ১ জানুয়ারি, E ৮ জানুয়ারি, B ১৫ জানুয়ারি, C ২২ জানুয়ারি, D ২৩ জানুয়ারি ২০২৭। KUET ৮ জানুয়ারি, জাহাঙ্গীরনগর (JU) ১০-২১ জানুয়ারি, BUP ১৬, ২২ ও ২৩ জানুয়ারি, SUST ১৭-১৮ জানুয়ারি ২০২৭।',
-      'CUET-এর সম্ভাব্য তারিখ ২৩ জানুয়ারি ২০২৭, তবে অফিসিয়াল বিজ্ঞপ্তিতে চূড়ান্ত তারিখ এখনো ঘোষণা হয়নি। RUET ২৮ জানুয়ারি, BUTEX ২৯ জানুয়ারি ২০২৭। চট্টগ্রাম (CU): C ২৯ জানুয়ারি, A ৩০ জানুয়ারি, B1 ৩ ফেব্রুয়ারি, B2 ৪ ফেব্রুয়ারি, B ৫ ফেব্রুয়ারি, D ৬ ফেব্রুয়ারি, D1 ৮ ফেব্রুয়ারি ২০২৭। BUET ১ ফেব্রুয়ারি, খুলনা (KU) ৪-৫ ফেব্রুয়ারি, কুমিল্লা (CoU) A ৫, B ৬, C ৭ ফেব্রুয়ারি, রাজশাহী (RU) ১২, ১৩ ও ২০ ফেব্রুয়ারি ২০২৭।',
+      'CUET-এর ভর্তি পরীক্ষা ২৩ জানুয়ারি ২০২৭, এমসিকিউ পদ্ধতিতে এবং কেন্দ্র শুধু চট্টগ্রামে — ২১ ডিসেম্বর একাডেমিক কাউন্সিলের সভায় তারিখ চূড়ান্ত হয়েছে, বিস্তারিত বিজ্ঞপ্তি আসছে। RUET ২৮ জানুয়ারি, BUTEX ২৯ জানুয়ারি ২০২৭। চট্টগ্রাম (CU): C ২৯ জানুয়ারি, A ৩০ জানুয়ারি, B1 ৩ ফেব্রুয়ারি, B2 ৪ ফেব্রুয়ারি, B ৫ ফেব্রুয়ারি, D ৬ ফেব্রুয়ারি, D1 ৮ ফেব্রুয়ারি ২০২৭। BUET ১ ফেব্রুয়ারি, খুলনা (KU) ৪-৫ ফেব্রুয়ারি, কুমিল্লা (CoU) A ৫, B ৬, C ৭ ফেব্রুয়ারি, রাজশাহী (RU) ১২, ১৩ ও ২০ ফেব্রুয়ারি ২০২৭।',
       'GST গুচ্ছের পরীক্ষা মার্চ ২০২৭-এ পরিকল্পিত (B ১৯, C/D ২০, A ২৭ মার্চ বলে প্রতিবেদন এসেছে), তবে অফিসিয়াল বিজ্ঞপ্তি ছাড়া এটিকে চূড়ান্ত ধরা যাবে না। MIST-এর তারিখ নিয়ে প্রতিবেদনে ভিন্ন তথ্য এসেছে, DUET, IUT ও জাতীয় বিশ্ববিদ্যালয় (NU)-এর ২০২৬-২৭ তারিখ এখনো অফিসিয়ালি ঘোষণা হয়নি। তারিখ বদলাতে পারে, তাই আবেদন ও পরীক্ষার আগে সংশ্লিষ্ট বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইটে শেষ বিজ্ঞপ্তি দেখে নিন।',
     ],
     storyEn: [
       'For 2026-27, Dhaka University (DU) has held IBA on 5 December, Science on 12 December and Arts, Law and Social Sciences on 19 December 2026; Fine Arts on 22 December and Business Studies on 26 December 2026 remain. The agriculture cluster including BAU tests on 2 January 2027. Jagannath (JnU): A 1 January, E 8 January, B 15 January, C 22 January, D 23 January 2027. KUET 8 January, Jahangirnagar (JU) 10-21 January, BUP 16, 22 and 23 January, SUST 17-18 January 2027.',
-      'CUET has a probable date of 23 January 2027, but the final date is not yet in an official circular. RUET tests on 28 January and BUTEX on 29 January 2027. Chittagong (CU): C 29 January, A 30 January, B1 3 February, B2 4 February, B 5 February, D 6 February, D1 8 February 2027. BUET 1 February, Khulna (KU) 4-5 February, Comilla (CoU) A 5, B 6, C 7 February, Rajshahi (RU) 12, 13 and 20 February 2027.',
+      'CUET tests on 23 January 2027 in MCQ format with centres only in Chattogram — the date was finalised at the 21 December Academic Council meeting, with a detailed circular to follow. RUET tests on 28 January and BUTEX on 29 January 2027. Chittagong (CU): C 29 January, A 30 January, B1 3 February, B2 4 February, B 5 February, D 6 February, D1 8 February 2027. BUET 1 February, Khulna (KU) 4-5 February, Comilla (CoU) A 5, B 6, C 7 February, Rajshahi (RU) 12, 13 and 20 February 2027.',
       'GST cluster tests are planned for March 2027 (reported B 19, C/D 20, A 27 March), but they are not final without the official circular. Reports differ on MIST dates, and DUET, IUT and National University (NU) 2026-27 dates are not yet officially announced. Dates can change, so check the final notice on each university official website before applying or sitting the test.',
     ],
-    uncertaintyBn: 'CUET, GST, MIST, DUET, IUT ও NU-এর তারিখ অফিসিয়াল বিজ্ঞপ্তিতে চূড়ান্ত হয়নি; অন্য তারিখও বিশ্ববিদ্যালয় বদলাতে পারে।',
-    uncertaintyEn: 'CUET, GST, MIST, DUET, IUT and NU dates are not final in official circulars; other dates may also change.',
+    uncertaintyBn: 'GST, MIST, DUET, IUT ও NU-এর তারিখ অফিসিয়াল বিজ্ঞপ্তিতে চূড়ান্ত হয়নি; CUET-এর আবেদন ও ফি-সংক্রান্ত বিস্তারিত বিজ্ঞপ্তি এখনো আসেনি; অন্য তারিখও বিশ্ববিদ্যালয় বদলাতে পারে।',
+    uncertaintyEn: 'GST, MIST, DUET, IUT and NU dates are not final in official circulars; CUET application and fee details are still awaited in its circular; other dates may also change.',
     sourceNameBn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি পোর্টাল ও বিশ্ববিদ্যালয় বিজ্ঞপ্তি',
     sourceNameEn: 'University of Dhaka admission portal and university notices',
     sourceUrl: 'https://admission.eis.du.ac.bd/en/408b7c8ad06e4d9954fa2d948a01f508',
