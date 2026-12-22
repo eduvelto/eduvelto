@@ -1569,6 +1569,12 @@ export default function App() {
         <Route path="news/university-of-gothenburg-axel-adler-scholarship-2027" element={<NewsArticlePage slug="university-of-gothenburg-axel-adler-scholarship-2027" />} />
         <Route path="news/chittagong-university-admission-2026-27" element={<NewsArticlePage slug="chittagong-university-admission-2026-27" />} />
         <Route path="news/bangladesh-education-holiday-list-academic-calendar-2027" element={<NewsArticlePage slug="bangladesh-education-holiday-list-academic-calendar-2027" />} />
+        <Route path="news/nu-masters-professional-merit-list-22-december-2026" element={<NewsArticlePage slug="nu-masters-professional-merit-list-22-december-2026" />} />
+        <Route path="news/hstu-admission-applications-open-23-december-2026" element={<NewsArticlePage slug="hstu-admission-applications-open-23-december-2026" />} />
+        <Route path="news/kaust-fall-2027-application-deadline-3-january" element={<NewsArticlePage slug="kaust-fall-2027-application-deadline-3-january" />} />
+        <Route path="news/qut-new-colombo-plan-scholarships-2027-record-400" element={<NewsArticlePage slug="qut-new-colombo-plan-scholarships-2027-record-400" />} />
+        <Route path="news/marshall-scholarships-2027-cohort-56-announced" element={<NewsArticlePage slug="marshall-scholarships-2027-cohort-56-announced" />} />
+        <Route path="news/bpsc-non-cadre-circulars-97-156-2026" element={<NewsArticlePage slug="bpsc-non-cadre-circulars-97-156-2026" />} />
         <Route path="news/university-admission-test-dates-2026-27" element={<NewsArticlePage slug="university-admission-test-dates-2026-27" />} />
         <Route path="news/mora-recruitment-10-posts-2026" element={<NewsArticlePage slug="mora-recruitment-10-posts-2026" />} />
         <Route path="news/mbbs-bds-result-within-two-days-2026" element={<NewsArticlePage slug="mbbs-bds-result-within-two-days-2026" />} />

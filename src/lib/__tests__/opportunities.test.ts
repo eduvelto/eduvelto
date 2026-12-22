@@ -307,15 +307,17 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(48);
+    expect(OPPORTUNITY_SEED).toHaveLength(51);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(48);
+    expect(rendered).toHaveLength(51);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'aalto-excellence-scholarship-2027',
       'adb-japan-scholarship',
       'au-emerging-global-leader-2027',
       'bpsc-non-cadre-2026',
+      'bpsc-non-cadre-97-156-2026',
       'bristol-think-big-2027',
+      'brunei-darussalam-government-scholarship-2027',
       'cern-openlab-summer-2027',
       'chinese-government-scholarship-2027',
       'commonwealth-shared-2027',
@@ -332,6 +334,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'jj-wbgsp-2027',
       'kaggle-learn',
       'kaist-fall-2027',
+      'kaust-fellowship-fall-2027',
       'kth-scholarship-2027',
       'ku-leuven-inspiring-outstanding-2027',
       'manchester-presidents-doctoral-2027',
