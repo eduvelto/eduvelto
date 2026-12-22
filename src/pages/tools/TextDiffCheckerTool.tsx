@@ -12,8 +12,6 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, ButtonRow, ClearButton, ExampleButton, CopyButton, inputStyle, labelStyle, cardStyle, noteStyle, buttonStyle } from './toolUi';
 import { lineDiff, diffRows, diffToText, type DiffOp } from '../../lib/tools/textDiff';
 
-const MAX_FILE_BYTES = 1024 * 1024;
-
 const outputStyle: CSSProperties = {
   width: '100%',
   minHeight: 160,
@@ -57,7 +55,7 @@ function WordSpans({ ops, changedStyle }: { ops: DiffOp[]; changedStyle: CSSProp
 }
 
 export function TextDiffCheckerTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [a, setA] = useState('');
   const [b, setB] = useState('');
   const [ignoreCase, setIgnoreCase] = useState(false);
@@ -70,13 +68,6 @@ export function TextDiffCheckerTool() {
 
   const loadFile = (setter: (text: string) => void) => async (file: File | undefined) => {
     if (!file) return;
-    if (file.size > MAX_FILE_BYTES) {
-      setFileError(t({
-        bn: 'ফাইলটি ১ MB-এর চেয়ে বড় — ছোট টেক্সট ফাইল দিন।',
-        en: 'That file is larger than 1 MB — please choose a smaller text file.',
-      }));
-      return;
-    }
     try {
       setter(await file.text());
       setFileError('');
@@ -156,7 +147,7 @@ export function TextDiffCheckerTool() {
         </div>
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => { setA('আমি ঢাকা যাব\napple\nbanana\ncherry'); setB('আমি চট্টগ্রাম যাব\napple\nblueberry\ncherry\ndate'); }} />
+        <ExampleButton onLoad={() => { setA(lang === 'bn' ? 'আমি ঢাকা যাব\napple\nbanana\ncherry' : 'I will go to Dhaka\napple\nbanana\ncherry'); setB(lang === 'bn' ? 'আমি চট্টগ্রাম যাব\napple\nblueberry\ncherry\ndate' : 'I will go to Chattogram\napple\nblueberry\ncherry\ndate'); }} />
         <button type="button" style={buttonStyle} disabled={bothEmpty} onClick={() => { setA(b); setB(a); }}>
           {t({ bn: 'দুটি লেখা অদলবদল করুন', en: 'Swap the two texts' })}
         </button>

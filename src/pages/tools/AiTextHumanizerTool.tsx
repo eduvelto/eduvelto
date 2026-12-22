@@ -135,8 +135,8 @@ export function AiTextHumanizerTool() {
       {error ? (
         <p style={errorStyle} role="alert">
           {t({
-            bn: 'লেখা খালি — প্রথমে কিছু লিখুন (সর্বোচ্চ ১০,০০০ অক্ষর)।',
-            en: 'The text is empty — please write something first (10,000 characters at most).',
+            bn: 'লেখা খালি — প্রথমে কিছু লিখুন।',
+            en: 'The text is empty — please write something first.',
           })}
         </p>
       ) : null}

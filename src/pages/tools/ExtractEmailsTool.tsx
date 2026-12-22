@@ -65,6 +65,9 @@ const listStyle: CSSProperties = {
 const EXAMPLE_TEXT =
   'যোগাযোগ করুন: ana.lopez@example.com অথবা support@eduvelto.com — আবার ANA.LOPEZ@Example.COM-ও লেখা আছে।';
 
+const EXAMPLE_TEXT_EN =
+  'Contact us: ana.lopez@example.com or support@eduvelto.com — ANA.LOPEZ@Example.COM is written again too.';
+
 export function ExtractEmailsTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -82,7 +85,7 @@ export function ExtractEmailsTool() {
 
   function loadExample(): void {
     clearResults();
-    setInput(EXAMPLE_TEXT);
+    setInput(lang === 'bn' ? EXAMPLE_TEXT : EXAMPLE_TEXT_EN);
   }
 
   function handleRun(): void {

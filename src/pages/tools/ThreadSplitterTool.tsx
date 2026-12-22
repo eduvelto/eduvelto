@@ -66,6 +66,8 @@ const postStyle: CSSProperties = {
 
 const EXAMPLE_TEXT = 'আজ সকালে একটা ছোট ঘটনা ঘটল। আমি বাজারে গিয়েছিলাম তাজা সবজি কিনতে, আর সেখানে একজন বৃদ্ধ বিক্রেতার সঙ্গে কথা হলো।\n\nতিনি বললেন, চল্লিশ বছর ধরে একই জায়গায় বসে সবজি বিক্রি করছেন। প্রতিদিন ভোরে উঠে নিজের ক্ষেত থেকে সবজি তোলেন। তাঁর কথায় এত সরল আনন্দ ছিল যে আমি অনেকক্ষণ দাঁড়িয়ে শুনলাম।\n\nমাঝে মাঝে সবচেয়ে সাধারণ মানুষের গল্পই সবচেয়ে বেশি কিছু শেখায়। আপনাদের এমন অভিজ্ঞতা আছে কি?';
 
+const EXAMPLE_TEXT_EN = 'A small thing happened this morning. I went to the market to buy fresh vegetables, and there I spoke with an elderly seller.\n\nHe said he has sold vegetables in the same place for forty years. Every day he wakes at dawn and picks vegetables from his own field. There was such simple joy in his words that I stood and listened for a long time.\n\nSometimes the stories of the most ordinary people teach us the most. Have you had an experience like this?';
+
 export function ThreadSplitterTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -100,7 +102,7 @@ export function ThreadSplitterTool() {
 
   function loadExample(): void {
     clearResults();
-    setInput(EXAMPLE_TEXT);
+    setInput(lang === 'bn' ? EXAMPLE_TEXT : EXAMPLE_TEXT_EN);
     setPlatform('x');
     setNumbering('start');
   }

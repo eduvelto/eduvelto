@@ -6,7 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolSection } from './eduToolUi';
-import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
+import { errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './toolShared';
 import { formatBytes, loadImageFromFile, type LengthUnit } from '../../lib/tools/imageCanvas';
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import { computeUnitsDimensions, RESIZE_UNITS_PRESETS, type ResizeUnitsPresetName } from '../../lib/tools/resizeImageUnits';
@@ -48,11 +48,6 @@ export function ResizeImageUnitsTool() {
     if (!next.type.startsWith('image/')) {
       setFile(null);
       setError('not-image');
-      return;
-    }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError('too-big');
       return;
     }
     setFile(next);
@@ -183,8 +178,6 @@ export function ResizeImageUnitsTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
               : error === 'bad-dpi'
                 ? t({ bn: 'সঠিক DPI দিন।', en: 'Enter a valid DPI.' })
                 : error === 'bad-quality'
@@ -209,7 +202,6 @@ export function ResizeImageUnitsTool() {
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}
-      <PrivacyNote />
     </ToolSection>
   );
 }

@@ -179,14 +179,6 @@ export function localizePdfError(error: unknown, lang: PdfErrorLang): string {
       'This PDF could not be processed on this device — its memory ran out while compressing. Close other tabs/apps and try again, or split the PDF into smaller parts first.',
     );
   }
-  const largerThan = message.match(/larger than (\d+) MB/);
-  if (largerThan) {
-    return pick(
-      lang,
-      `ফাইলটি ${largerThan[1]} MB-এর বেশি — ছোট PDF বাছুন।`,
-      `This PDF is larger than ${largerThan[1]} MB — choose a smaller file.`,
-    );
-  }
   if (/password-protected — remove the password/.test(message)) {
     return pick(
       lang,
@@ -397,8 +389,8 @@ export function localizePdfError(error: unknown, lang: PdfErrorLang): string {
       'The outer margin is too large for this sheet — reduce it or pick a bigger sheet.',
     );
   }
-  if (/larger than \d+ MB|is empty or not a file/.test(message)) {
-    return pick(lang, 'একটি ফাইল খালি বা অনেক বড় — ছোট সঠিক PDF বাছুন।', 'One file is empty or too large — choose a smaller valid PDF.');
+  if (/is empty or not a file/.test(message)) {
+    return pick(lang, 'একটি ফাইল খালি — সঠিক PDF বাছুন।', 'One file is empty — choose a valid PDF.');
   }
   if (/Pages per sheet must be/.test(message)) {
     return pick(lang, 'প্রতি শিটে ২, ৪, ৬, ৮, ৯ বা ১৬ পাতা বাছুন।', 'Choose 2, 4, 6, 8, 9 or 16 pages per sheet.');

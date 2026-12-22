@@ -7,9 +7,8 @@
 // URL comes from the browser's report for the file, or from the
 // file's first bytes when the browser does not know. Pure (the
 // encoder is hand-rolled, no atob/btoa dependency), unit-testable
-// in Node. Nothing is uploaded; encoding happens in the browser.
-
-export const FILE_TO_BASE64_MAX_MB = 25;
+// in Node. No file-size cap (22 Dec 2026): any size is attempted;
+// a file too large for the device fails with an honest error.
 
 export type Base64OutputFormat = 'plain' | 'data-url' | 'css' | 'html';
 

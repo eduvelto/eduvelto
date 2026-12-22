@@ -79,12 +79,6 @@ export function PdfFlattenerTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const peek = await peekPdfForm(selected);
       setFile(selected);
@@ -157,11 +151,10 @@ export function PdfFlattenerTool() {
       <ToolHero titleBn="PDF ফ্ল্যাট করুন" titleEn="Flatten PDF" descBn="পূরণ করা ফর্মের উত্তরগুলো পাতায় বসিয়ে দিন — যাতে আর বদলানো না যায় এবং সব রিডারে একই রকম দেখায়।" descEn="Bake filled-in form answers into the page so they cannot be changed, and every viewer shows them the same way." />
       <PdfFilePicker
         id="pdf-fl-file"
-        labelBn="PDF ফাইল — পূরণ করা ফর্ম (সর্বোচ্চ ৫০ MB)"
-        labelEn="PDF file — a filled form (at most 50 MB)"
+        labelBn="PDF ফাইল — পূরণ করা ফর্ম (যেকোনো আকার)"
+        labelEn="PDF file — a filled form (any size)"
         file={file}
         pageCount={pageCount || null}
-        maxMb={50}
         onFile={(f) => void handleFile(f)}
         onClear={clearFile}
       />

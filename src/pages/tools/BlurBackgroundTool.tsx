@@ -23,7 +23,7 @@ import { formatBytes } from '../../lib/tools/imageCanvas';
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, noteStyle, resultStyle,
-  Tile, tileGridStyle, PrivacyNote, isOverLimit, previewStyle,
+  Tile, tileGridStyle, previewStyle,
 } from './toolShared';
 import {
   ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, localNum, usePasteFiles,
@@ -74,11 +74,6 @@ export function BlurBackgroundTool() {
     if (!isAcceptedImage(next)) {
       setFile(null);
       setError('not-image');
-      return;
-    }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError('too-big');
       return;
     }
     setFile(next);
@@ -197,7 +192,6 @@ export function BlurBackgroundTool() {
           {t({ bn: 'পেছন ঝাপসা করুন', en: 'Blur background' })}
         </Button>
       </div>
-      <PrivacyNote />
       <p style={noteStyle}>
         {t({
           bn: 'সতর্কতা: এটি AI নয় — মূল বিষয়টি আপনিই স্লাইডার দিয়ে চিহ্নিত করেন; AI দিয়ে বিষয় চেনার কোনো অপশন এখানে নেই।',

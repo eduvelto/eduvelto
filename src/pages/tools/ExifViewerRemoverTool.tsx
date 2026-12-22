@@ -2,7 +2,7 @@
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
 // EXIF parsing in src/lib/tools/exif.ts (pure JPEG header parser).
 // Removal = canvas re-encode, which drops every metadata segment.
-// File stays on device. A missing tag is shown as missing, never invented.
+// A missing tag is shown as missing, never invented.
 
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -11,8 +11,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { formatGps, parseExif, stripExif, type ExifData } from '../../lib/tools/exif';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 function Row({ label, value }: { label: string; value: string | number | undefined }) {
@@ -40,7 +40,6 @@ export function ExifViewerRemoverTool() {
     setExif(null); setCleanUrl(null); setError(null); setPreview(null);
     if (!next) { setFile(null); return; }
     if (!next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setPreview(URL.createObjectURL(next));
     if (next.type !== 'image/jpeg' && !/\.jpe?g$/i.test(next.name)) {
@@ -119,11 +118,9 @@ export function ExifViewerRemoverTool() {
           <p style={noteStyle}>{t({ bn: 'মুছে ফেলা মানে ছবিটিকে নতুন করে সংরক্ষণ করা — নতুন ছবিতে কোনো EXIF থাকবে না।', en: 'Removal re-saves the image — the new image carries no EXIF at all.' })}</p>
         </div>
       ) : null}
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
             : error === 'unreadable' ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The image could not be read — it may be corrupt or unsupported.' })
             : t({ bn: 'EXIF মোছা যায়নি — আবার চেষ্টা করুন।', en: 'Could not remove the EXIF data — please try again.' })}
         </p>

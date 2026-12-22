@@ -93,12 +93,6 @@ export function PdfMarginAdderTool() {
     setError(null);
     setDone(null);
     setResultBlob(null);
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -174,7 +168,7 @@ export function PdfMarginAdderTool() {
             onDragLeave={() => setDragOver(false)}
             onDrop={(e) => { e.preventDefault(); setDragOver(false); void handleFile(e.dataTransfer.files?.[0] ?? null); }}
           >
-            <label style={labelStyle} htmlFor="pdf-margin-file">{t({ bn: 'PDF ফাইল (সর্বোচ্চ ৫০ MB)', en: 'PDF file (at most 50 MB)' })}</label>
+            <label style={labelStyle} htmlFor="pdf-margin-file">{t({ bn: 'PDF ফাইল (যেকোনো আকার)', en: 'PDF file (any size)' })}</label>
             <input key={fileKey} id="pdf-margin-file" style={shortInputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
             <ButtonRow>
               <button type="button" style={buttonStyle} onClick={() => void makeSample()}>

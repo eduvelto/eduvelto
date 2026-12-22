@@ -42,7 +42,7 @@ const errorStyle: CSSProperties = {
 };
 
 export function UrlEncoderDecoderTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [scope, setScope] = useState<'component' | 'full'>('full');
@@ -111,7 +111,7 @@ export function UrlEncoderDecoderTool() {
         <CopyButton text={output.text} />
         <button type="button" style={buttonStyle} disabled={output.text === ''} onClick={() => { editInput(output.text); setMode(mode === 'encode' ? 'decode' : 'encode'); }}>{t({ bn: 'ফলাফল ইনপুটে নিন', en: 'Use result as input' })}</button>
         <button type="button" style={buttonStyle} disabled={output.text === ''} onClick={() => downloadBlob('url-result.txt', new Blob([output.text], { type: 'text/plain;charset=utf-8' }))}>{t({ bn: 'টেক্সট ফাইল নামান', en: 'Download .txt' })}</button>
-        <ExampleButton onLoad={() => { setMode('encode'); setScope('full'); editInput('https://eduvelto.com/tools?search=বাংলা বই'); }} />
+        <ExampleButton onLoad={() => { setMode('encode'); setScope('full'); editInput(lang === 'bn' ? 'https://eduvelto.com/tools?search=বাংলা বই' : 'https://eduvelto.com/tools?search=study notes'); }} />
         <ClearButton onClear={() => { editInput(''); setSource(''); setMedium(''); setCampaign(''); }} disabled={input === '' && source === '' && medium === '' && campaign === ''} />
       </ButtonRow>
       <div style={{ marginTop: 20, borderTop: '1px solid var(--line)', paddingTop: 16 }}>

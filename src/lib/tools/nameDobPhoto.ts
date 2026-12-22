@@ -97,8 +97,8 @@ export function computeNameDobLayout(
     throw new Error(`Image dimensions must be positive numbers, got ${imageWidth}x${imageHeight}`);
   }
   const { fontSize, position, darkStrip, lineCount } = options;
-  if (!Number.isFinite(fontSize) || fontSize < 12 || fontSize > 200) {
-    throw new Error(`Font size must be between 12 and 200 px, got ${fontSize}`);
+  if (!Number.isFinite(fontSize) || fontSize <= 0) {
+    throw new Error(`Font size must be above 0 px, got ${fontSize}`);
   }
   if (!Number.isInteger(lineCount) || lineCount < 1) throw new Error('At least one text line is required');
   const padding = 16;

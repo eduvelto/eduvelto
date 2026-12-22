@@ -54,7 +54,8 @@ describe('PdfToJpgTool rendered HTML', () => {
     expect(html).toContain('পিডিএফ থেকে জেপিজি');
     expect(html).toContain('পিডিএফ ফাইল');
     expect(html).toContain('PDF.js (Mozilla)');
-    expect(html).toContain('১০ MB');
+    expect(html).toContain('যেকোনো আকার, যত পাতাই হোক');
+    expect(html).not.toContain('১০ MB');
     // Scale presets, quality slider and the convert button only appear
     // after a PDF is picked, so the empty state must not have them.
     expect(html).not.toContain('id="pdf-jpg-quality"');

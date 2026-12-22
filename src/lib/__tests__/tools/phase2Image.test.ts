@@ -6,7 +6,7 @@ import { readJpegDpi, setJpegDpi, readJpegPixelSize } from '../../tools/imageCan
 import { printSizeAtDpi, readPixelSize, verifyDpiWritten, readDpi, setDpi } from '../../tools/imageDpi';
 import { computeSignaturePadLayout, renderSignatureExactBox } from '../../tools/resizeSignature';
 import { computeExactMergeLayout, containRect, renderMergedPhotoSignature, MERGE_EXACT_PRESETS } from '../../tools/mergePhotoSignature';
-import { assessIncreaseResult, validateIncreaseTargetKb, MAX_INCREASE_TARGET_KB } from '../../tools/increaseImageSize';
+import { assessIncreaseResult, validateIncreaseTargetKb } from '../../tools/increaseImageSize';
 
 /** EXIF-first JPEG (no JFIF): SOI + APP1 Exif (72 DPI) + SOF0 1200x1800. */
 function makeExifJpeg(dpi = 72, unit = 2): Uint8Array {
@@ -171,12 +171,11 @@ describe('merge exact output size', () => {
 });
 
 describe('increase target validation + assessment', () => {
-  it('accepts sane targets, rejects zero/negative/huge/NaN', () => {
+  it('accepts any positive target, rejects zero/negative/NaN', () => {
     expect(validateIncreaseTargetKb(200)).toBe(200);
-    expect(validateIncreaseTargetKb(MAX_INCREASE_TARGET_KB)).toBe(MAX_INCREASE_TARGET_KB);
+    expect(validateIncreaseTargetKb(999999)).toBe(999999);
     expect(validateIncreaseTargetKb(0)).toBeNull();
     expect(validateIncreaseTargetKb(-5)).toBeNull();
-    expect(validateIncreaseTargetKb(999999)).toBeNull();
     expect(validateIncreaseTargetKb(Number.NaN)).toBeNull();
   });
   it('assesses actual vs target honestly', () => {

@@ -9,15 +9,14 @@
 // pdfCompressor, pdfPasswordProtector) directly on the built PDF;
 // this module only owns the import step.
 //
-// Password-protected PDFs are refused with the shared message;
-// page count is capped at 50 (PDF_RENDER_MAX_PAGES).
+// Password-protected PDFs are refused with the shared message.
+// Any page count is imported (owner order 22 Dec 2026).
 
-import { renderPdfPages, PDF_RENDER_MAX_PAGES } from './pdfRender';
+import { renderPdfPages } from './pdfRender';
 import type { PdfDomDeps } from './pdfToJpg';
 
 /** 200 DPI render scale (200 / 72). */
 export const SCAN_PDF_IMPORT_SCALE = 200 / 72;
-export const SCAN_PDF_IMPORT_MAX_PAGES = PDF_RENDER_MAX_PAGES;
 
 export interface ImportedPdfPage {
   /** Rendered page as a JPEG data URL (the scanner page source). */
@@ -29,7 +28,7 @@ export interface ImportedPdfPage {
 export interface ImportPdfOptions {
   /** Render scale (default 200 DPI). */
   scale?: number;
-  /** Max pages to import (default 50). */
+  /** Max pages to import (default: all pages). */
   maxPages?: number;
   /** Called after each page renders: (done, total). */
   onProgress?: (done: number, total: number) => void;
@@ -54,7 +53,7 @@ export async function importPdfAsPages(
     pdf,
     {
       scale: options.scale ?? SCAN_PDF_IMPORT_SCALE,
-      maxPages: options.maxPages ?? SCAN_PDF_IMPORT_MAX_PAGES,
+      maxPages: options.maxPages,
       onProgress: options.onProgress,
       deps: options.deps,
     },

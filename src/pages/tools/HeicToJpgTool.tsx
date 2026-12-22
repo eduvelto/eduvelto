@@ -15,16 +15,16 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   buildHeicZip, convertHeicBatch, isHeicFile, validateHeicQuality,
-  HEIC_MAX_BATCH, HEIC_MAX_MB, type BatchHeicItem,
+  type BatchHeicItem,
 } from '../../lib/tools/heicToJpg';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import { ClearButton, DropArea, localNum, usePasteFiles } from './imageToolShared';
 
-type HeicError = 'not-heic' | 'too-big' | 'too-many' | 'failed' | null;
+type HeicError = 'not-heic' | 'failed' | null;
 
 interface ResultRow extends BatchHeicItem {
   url: string | null;
@@ -96,18 +96,10 @@ export function HeicToJpgTool() {
         problem = 'not-heic';
         continue;
       }
-      if (isOverLimit(next, HEIC_MAX_MB)) {
-        problem = 'too-big';
-        continue;
-      }
       accepted.push(next);
     }
     setFiles((prev) => {
       const merged = [...prev, ...accepted];
-      if (merged.length > HEIC_MAX_BATCH) {
-        setError('too-many');
-        return merged.slice(0, HEIC_MAX_BATCH);
-      }
       setError(problem);
       return merged;
     });
@@ -184,15 +176,14 @@ export function HeicToJpgTool() {
         <h2 id="heic-to-jpg-title" style={heroTitleStyle}>{t({ bn: 'এইচইআইসি থেকে জেপিজি', en: 'HEIC to JPG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'আইফোনের এক বা একাধিক HEIC ছবিকে JPG-তে রূপান্তর করুন, যাতে সব জায়গায় খোলা যায়।', en: 'Convert one or more iPhone HEIC photos to JPG so they open everywhere.' })}</p>
         <span style={trustChipStyle}>heic2any (libheif) • 0.0.4</span>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
       </div>
       <DropArea multiple onFiles={(dropped) => addFiles(dropped)}>
         <label style={labelStyle} htmlFor="heic-jpg-file">{t({ bn: 'HEIC ছবি', en: 'HEIC photo' })}</label>
         <input id="heic-jpg-file" ref={fileInputRef} style={inputStyle} type="file" accept=".heic,.heif,image/heic,image/heif" multiple onChange={(e) => addFiles(e.target.files)} />
         <p style={noteStyle}>
           {t({
-            bn: `একসঙ্গে সর্বোচ্চ ${localNum(lang, HEIC_MAX_BATCH)}টি ছবি, প্রতিটি সর্বোচ্চ ${localNum(lang, HEIC_MAX_MB)} MB।`,
-            en: `Up to ${HEIC_MAX_BATCH} photos at once, each at most ${HEIC_MAX_MB} MB.`,
+            bn: 'যত খুশি ছবি একসঙ্গে দিন — একে একে রূপান্তর হবে।',
+            en: 'Add as many photos as you like — they convert one by one.',
           })}
         </p>
       </DropArea>
@@ -263,7 +254,6 @@ export function HeicToJpgTool() {
           })}
         </p>
       ) : null}
-      <PrivacyNote limitMb={HEIC_MAX_MB} />
       <p style={noteStyle}>
         {t({
           bn: 'আইফোনে নতুন ছবি সরাসরি JPG-তে তুলতে চাইলে সেটিংসে ক্যামেরা ফরম্যাট "Most Compatible" করে নিন। লাইভ ছবির ক্ষেত্রে শুধু মূল স্থির ছবিটিই বদলানো হয়।',
@@ -277,16 +267,8 @@ export function HeicToJpgTool() {
                 bn: 'একটি ফাইল HEIC/HEIF নয় — সেটি বাদ গেছে। শুধু .heic বা .heif ছবি চলবে।',
                 en: 'One file is not HEIC/HEIF — it was skipped. Only .heic or .heif photos work.',
               })
-            : error === 'too-big'
-              ? t({
-                  bn: `একটি ছবি ${localNum(lang, HEIC_MAX_MB)} MB-এর বেশি — সেটি বাদ গেছে, বাকিগুলো রাখা হয়েছে।`,
-                  en: `One photo is over ${HEIC_MAX_MB} MB — it was skipped and the rest were kept.`,
-                })
-              : error === 'too-many'
-                ? t({
-                    bn: `একসঙ্গে সর্বোচ্চ ${localNum(lang, HEIC_MAX_BATCH)}টি ছবি রাখা হয়েছে — বাকিগুলো বাদ গেছে।`,
-                    en: `Only the first ${HEIC_MAX_BATCH} photos were kept — the rest were skipped.`,
-                  })
+
+
                 : t({
                     bn: 'রূপান্তর করা যায়নি — ছবিগুলো নষ্ট হতে পারে বা HEIC নয়। আবার চেষ্টা করুন।',
                     en: 'Could not convert — the photos may be corrupt or not HEIC files. Please try again.',
@@ -364,11 +346,7 @@ export function HeicToJpgTool() {
                     {row.inputName} —{' '}
                     {row.error === 'not-heic'
                       ? t({ bn: 'HEIC/HEIF ছবি নয়।', en: 'Not a HEIC/HEIF photo.' })
-                      : row.error === 'too-big'
-                        ? t({
-                            bn: `ছবিটি ${localNum(lang, HEIC_MAX_MB)} MB-এর বেশি।`,
-                            en: `The photo is over ${HEIC_MAX_MB} MB.`,
-                          })
+
                         : t({
                             bn: 'রূপান্তর হয়নি — ছবিটি নষ্ট হতে পারে বা HEIC নয়।',
                             en: 'Could not convert — the photo may be corrupt or not a HEIC file.',

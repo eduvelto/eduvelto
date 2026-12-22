@@ -12,7 +12,7 @@ import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
-  BASE64_MAX_CHARS, decodeBase64ToBytes, detectImageFormat, extractDataUrl, imageFileName,
+  decodeBase64ToBytes, detectImageFormat, extractDataUrl, imageFileName,
   type DetectedImageFormat,
 } from '../../lib/tools/base64ToImage';
 import { downloadBlob } from '../../lib/tools/pdfSample';
@@ -90,10 +90,6 @@ export function Base64ToImageTool() {
     const text = input.trim();
     if (text.length === 0) {
       setError(t({ bn: 'আগে Base64 লেখা বা data URL বসান।', en: 'Paste a Base64 string or data URL first.' }));
-      return;
-    }
-    if (text.length > BASE64_MAX_CHARS) {
-      setError(t({ bn: 'লেখাটি অনেক বড় — ৫০ লাখ অক্ষরের মধ্যে রাখুন।', en: 'The text is too long — keep it under 5,000,000 characters.' }));
       return;
     }
     setBusy(true);

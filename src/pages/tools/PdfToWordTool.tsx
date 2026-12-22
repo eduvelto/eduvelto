@@ -35,15 +35,15 @@ import AdSlot from '../../components/AdSlot';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   BANGLA_FONTS, DEFAULT_BANGLA_FONT, DEFAULT_ENGLISH_FONT, ENGLISH_FONTS,
-  PDF_TO_WORD_MAX_MB, PDF_TO_WORD_MAX_PAGES, PDF_TO_WORD_MIN_TEXT_CHARS,
+  PDF_TO_WORD_MIN_TEXT_CHARS,
   buildWordDocument, docxFileName, extractPdfText, packWordDocument, triggerBlobDownload,
   type BanglaFont, type EnglishFont, type ExtractedPdfText,
 } from '../../lib/tools/pdfToWord';
 import { baseNameOf, isPdfFile } from '../../lib/tools/pdfToJpg';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import { PdfToWordPreview } from './PdfToWordPreview';
 import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
@@ -93,11 +93,6 @@ export function PdfToWordTool() {
       setError('not-pdf');
       return;
     }
-    if (isOverLimit(next, PDF_TO_WORD_MAX_MB)) {
-      setFile(null);
-      setError('too-big');
-      return;
-    }
     setFile(next);
     setOutputName(docxFileName(baseNameOf(next.name)));
     setBusy(true);
@@ -105,10 +100,6 @@ export function PdfToWordTool() {
       const text = await extractPdfText(next, {
         onProgress: (done, total) => setProgress(`${done}/${total}`),
       });
-      if (text.pageCount > PDF_TO_WORD_MAX_PAGES) {
-        setError('too-many-pages');
-        return;
-      }
       setExtracted(text);
       if (text.totalChars < PDF_TO_WORD_MIN_TEXT_CHARS) {
         setError('no-text');
@@ -120,9 +111,7 @@ export function PdfToWordTool() {
           ? 'password-protected'
           : message.includes('Could not read')
             ? 'unreadable'
-            : message.includes('pages — this tool converts')
-              ? 'too-many-pages'
-              : 'failed',
+            : 'failed',
       );
     } finally {
       setBusy(false);
@@ -170,7 +159,7 @@ export function PdfToWordTool() {
         <h2 id="pdf-to-word-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ থেকে ওয়ার্ড', en: 'PDF to Word' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'পিডিএফের লেখা Word (.docx) ফাইলে রূপান্তর করুন — বাংলা ও ইংরেজি ফন্ট নিজে বেছে নিন।', en: 'Convert a PDF’s text into an editable Word (.docx) file — choose your own Bangla and English fonts.' })}</p>
         <span style={trustChipStyle}>PDF.js (Mozilla) • docx</span>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকার, যত পাতাই হোক', en: 'Any size, any number of pages' })}</span>
       </div>
       <AdSlot placement="in-content" />
       <PdfFilePicker
@@ -179,7 +168,6 @@ export function PdfToWordTool() {
         labelEn="PDF file"
         file={file}
         pageCount={extracted?.pageCount ?? null}
-        maxMb={PDF_TO_WORD_MAX_MB}
         onFile={(f) => void handleFile(f)}
         onClear={() => void handleFile(null)}
       />
@@ -258,12 +246,9 @@ export function PdfToWordTool() {
           </div>
         </div>
       ) : null}
-      <PrivacyNote limitMb={PDF_TO_WORD_MAX_MB} />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট পিডিএফ বাছুন।', en: 'The file is over 10 MB — choose a smaller PDF.' })
-            : error === 'too-many-pages' ? t({ bn: 'এই পিডিএফে ৫০টির বেশি পাতা আছে — একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর করা যায়।', en: 'This PDF has more than 50 pages — at most 50 pages can be converted at once.' })
             : error === 'password-protected' ? t({ bn: 'এই পিডিএফে পাসওয়ার্ড দেওয়া আছে — আগে পাসওয়ার্ড সরিয়ে নিন।', en: 'This PDF is password-protected — remove the password first.' })
             : error === 'unreadable' ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })
             : error === 'no-text' ? t({ bn: 'এই পিডিএফে পড়ার মতো লেখা পাওয়া যায়নি — এটি সম্ভবত স্ক্যান করা বা ছবির পিডিএফ। ছবির পাতা থেকে লেখা বের করা যায় না, তাই খালি Word ফাইল দেওয়া হচ্ছে না।', en: 'No readable text was found in this PDF — it is probably a scanned or image PDF. Text cannot be extracted from pictures of pages, so no empty Word file is given.' })

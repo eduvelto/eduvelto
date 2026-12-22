@@ -66,12 +66,6 @@ export function PdfBlankPageInserterTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -141,11 +135,10 @@ export function PdfBlankPageInserterTool() {
       <ToolHero titleBn="ফাঁকা পাতা যোগ করুন" titleEn="Insert Blank Pages" descBn="PDF-এ ফাঁকা পাতা যোগ করুন — প্রতিটি পাতার পরে, বেছে নেওয়া পাতার পরে, শুরুতে, শেষে, অথবা পাতা বিজোড় হলে শেষে একটি। দুই পাশে ছাপার সময় কাজে লাগে।" descEn="Add blank pages to a PDF: after every page, after listed pages, at the start, at the end, or at the end only when the count is odd." />
       <PdfFilePicker
         id="pdf-ib-file"
-        labelBn="PDF ফাইল (সর্বোচ্চ ৫০ MB)"
-        labelEn="PDF file (at most 50 MB)"
+        labelBn="PDF ফাইল (যেকোনো আকার)"
+        labelEn="PDF file (any size)"
         file={file}
         pageCount={pageCount || null}
-        maxMb={50}
         onFile={(f) => void handleFile(f)}
         onClear={clearFile}
       />

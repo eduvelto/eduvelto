@@ -16,8 +16,8 @@ import {
 } from '../../lib/tools/imageConvert';
 import {
   cardStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import {
   ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike,
@@ -67,7 +67,6 @@ export function ImageRotateFlipTool() {
     if (!next) { setFile(null); return; }
     if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
     if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
     const img = new Image();
@@ -194,7 +193,6 @@ export function ImageRotateFlipTool() {
         </Button>
         {file ? <ClearButton onClear={handleClear} /> : null}
       </div>
-      <PrivacyNote />
       <ImageErrorText error={error} failedBn="ঘোরানো যায়নি — আবার চেষ্টা করুন।" failedEn="Could not rotate — please try again." />
       {resultUrl && result ? (
         <div style={resultStyle} role="status">

@@ -38,9 +38,11 @@ const LIMITS: readonly { id: string; bn: string; en: string; limit: number | nul
 
 const EXAMPLE = 'আমি বাংলা ভালোবাসি। Eduvelto is a free learning platform for Bangladesh — Learn Without Limits, Grow Beyond Horizons.';
 
+const EXAMPLE_EN = 'Eduvelto is a free learning platform for Bangladesh — Learn Without Limits, Grow Beyond Horizons.';
+
 export function CharacterCounterTool() {
   const { t, lang } = useLanguage();
-  const [input, setInput] = useState(EXAMPLE);
+  const [input, setInput] = useState(lang === 'bn' ? EXAMPLE : EXAMPLE_EN);
   const [preset, setPreset] = useState('sms');
   const counts = useMemo(() => countText(input), [input]);
   const active = LIMITS.find((l) => l.id === preset) ?? LIMITS[0];
@@ -68,7 +70,7 @@ export function CharacterCounterTool() {
         <textarea id="cc-input" style={{ ...inputStyle, minHeight: 140 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন বা পেস্ট করুন…', en: 'Type or paste text here…' })} />
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => setInput(EXAMPLE)} />
+        <ExampleButton onLoad={() => setInput(lang === 'bn' ? EXAMPLE : EXAMPLE_EN)} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
       <Tiles items={[

@@ -1360,7 +1360,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     ],
   },
   // PDF guides (owner order 6 Dec 2026): PDF merge guide — merged
-  // behaviour from PdfMergerTool (25 files, 50 MB each, page ranges,
+  // behaviour from PdfMergerTool (any number of files, any size each, page ranges,
   // rotation, eduvelto-merged.pdf).
   {
     slug: 'pdf-merge-guide',
@@ -1413,7 +1413,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     ],
   },
   // PDF guides (owner order 6 Dec 2026): PDF to Word guide — text
-  // extraction from PdfToWordTool (10 MB / 50 pages, text-only, fonts,
+  // extraction from PdfToWordTool (any size / any pages, text-only, fonts,
   // <basename>.docx, scanned PDF refused, password-protected rejected).
   {
     slug: 'pdf-to-word-guide',
@@ -1442,7 +1442,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
   // PDF guides (owner order 6 Dec 2026): Image to PDF guide — image
   // behaviour from ImageToPdfTool + textPdf.ts buildImagesPdf (A4 /
   // Letter / Same-as-image, fit/fill/original, margin 0–50 mm default
-  // 13 mm, 10 MB per image, images.pdf).
+  // 13 mm, any size per image, images.pdf).
   {
     slug: 'image-to-pdf-guide',
     path: '/guides/image-to-pdf-guide',
@@ -1468,7 +1468,7 @@ export const PUBLIC_GUIDE_META: PublicGuideMeta[] = [
     ],
   },
   // PDF guides (owner order 6 Dec 2026): PDF to JPG guide — page
-  // rendering from PdfToJpgTool (10 MB / 50 pages, JPG/PNG, DPI
+  // rendering from PdfToJpgTool (any size / any pages, JPG/PNG, DPI
   // 72/108/144/216/300 default 108, JPG quality 90%, page ranges,
   // report-p2.jpg naming, -images.zip).
   {

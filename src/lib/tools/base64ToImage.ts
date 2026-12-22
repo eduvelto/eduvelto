@@ -8,8 +8,6 @@
 // as JPEG still saves as PNG. Pure — no DOM — so it is unit-testable
 // in Node.
 
-export const BASE64_MAX_CHARS = 5_000_000;
-
 export type ImageFormatId =
   | 'png' | 'jpeg' | 'gif' | 'webp' | 'bmp' | 'ico' | 'tiff' | 'avif' | 'heic' | 'svg';
 

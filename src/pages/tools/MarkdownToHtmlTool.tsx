@@ -29,9 +29,11 @@ function downloadText(filename: string, text: string, type = 'text/plain'): void
 
 const SAMPLE_MD = '# স্বাগতম\n\nEduvelto is a **free** learning platform for Bangladesh.\n\n- পড়াশোনা\n- চাকরির প্রস্তুতি\n- দরকারি টুলস\n\n| বিষয় | নম্বর |\n| :--- | ---: |\n| বাংলা | ৮৫ |\n| English | 90 |\n\n[Eduvelto](https://eduvelto.com) দেখুন।\n\n> প্রতিদিন একটু একটু করে পড়ুন।';
 
+const SAMPLE_MD_EN = '# Welcome\n\nEduvelto is a **free** learning platform for Bangladesh.\n\n- Study\n- Job preparation\n- Useful tools\n\n| Subject | Marks |\n| :--- | ---: |\n| Bangla | 85 |\n| English | 90 |\n\nVisit [Eduvelto](https://eduvelto.com).\n\n> Read a little every day.';
+
 export function MarkdownToHtmlTool() {
   const { t, lang } = useLanguage();
-  const [input, setInput] = useState(SAMPLE_MD);
+  const [input, setInput] = useState(lang === 'bn' ? SAMPLE_MD : SAMPLE_MD_EN);
   const result = useMemo(() => {
     try { return { html: markdownToHtml(input).html }; } catch (e) {
       return { error: e instanceof Error ? e.message : 'Could not convert' };
@@ -46,7 +48,7 @@ export function MarkdownToHtmlTool() {
         <textarea id="m2h-input" style={{ ...inputStyle, minHeight: 160 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: '# শিরোনাম', en: '# Heading' })} />
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => setInput(SAMPLE_MD)} />
+        <ExampleButton onLoad={() => setInput(lang === 'bn' ? SAMPLE_MD : SAMPLE_MD_EN)} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
       {'error' in result ? (

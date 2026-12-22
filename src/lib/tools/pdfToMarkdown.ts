@@ -241,8 +241,8 @@ export async function pdfToMarkdown(
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('pdfToMarkdown needs a non-empty PDF file');
   }
-  const maxPages = options.maxPages ?? 50;
-  if (!Number.isInteger(maxPages) || maxPages < 1) {
+  const maxPages = options.maxPages ?? Number.POSITIVE_INFINITY;
+  if (maxPages !== Number.POSITIVE_INFINITY && (!Number.isInteger(maxPages) || maxPages < 1)) {
     throw new Error('pdfToMarkdown maxPages must be a positive whole number');
   }
   if (options.headings !== undefined && options.headings !== 'detect' && options.headings !== 'plain') {

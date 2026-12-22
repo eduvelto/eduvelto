@@ -12,6 +12,8 @@
 
 import { normalizeBanglaDigits } from './banglaDigits';
 
+// KEPT (22 Dec 2026): output-format sanity — parts are named
+// .001-.999, the convention joining tools recognise.
 export const SPLIT_MAX_PARTS = 999;
 export const SPLIT_MIN_PART_BYTES = 1;
 

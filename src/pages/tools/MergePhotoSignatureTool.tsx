@@ -15,7 +15,7 @@ import { encodeUnderTarget, parseMaxKbInput } from '../../lib/tools/targetSize';
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, errorStyle, noteStyle, resultStyle,
-  Tile, tileGridStyle, PrivacyNote, isOverLimit, previewStyle,
+  Tile, tileGridStyle, previewStyle,
 } from './toolShared';
 
 const ARRANGEMENTS: { value: MergeArrangement; bn: string; en: string }[] = [
@@ -73,10 +73,6 @@ export function MergePhotoSignatureTool() {
     }
     if (!next.type.startsWith('image/')) {
       setError('not-image');
-      return;
-    }
-    if (isOverLimit(next)) {
-      setError('too-big');
       return;
     }
     if (which === 'photo') setPhoto(next);
@@ -226,7 +222,6 @@ export function MergePhotoSignatureTool() {
           {t({ bn: 'এক করুন', en: 'Merge' })}
         </Button>
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image'
@@ -237,8 +232,7 @@ export function MergePhotoSignatureTool() {
               ? t({ bn: 'সর্বোচ্চ আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 100), অথবা ফাঁকা রাখুন।', en: 'The maximum size is not valid — enter a number above 0 (e.g. 100), or leave it blank.' })
               : error === 'target-needs-jpg'
                 ? t({ bn: 'KB সীমা দিলে ফরম্যাট JPG বাছুন — PNG-র মান কমিয়ে আকার ছোট করা যায় না।', en: 'Choose JPG format when setting a KB limit — a PNG cannot be shrunk by lowering quality.' })
-                : error === 'too-big'
-              ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
+
               : t({ bn: 'এক করা যায়নি — ফাইল দুটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not merge — the files may be corrupt or in an unsupported format.' })}
         </p>
       ) : null}

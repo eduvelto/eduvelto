@@ -65,12 +65,6 @@ export function PdfMetadataEditorTool() {
     setError(null);
     setDone(null);
     setResultBlob(null);
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       const meta = await readPdfMetadata(selected);
@@ -136,11 +130,10 @@ export function PdfMetadataEditorTool() {
       <ToolHero titleBn="PDF তথ্য বদলান" titleEn="Edit PDF Metadata" descBn="PDF-এর ভেতরে লুকানো তথ্য বদলান: শিরোনাম, লেখক, বিষয়, কীওয়ার্ড। ফাঁকা রাখলে সেই ঘরটি মুছে যাবে।" descEn="Change the hidden details saved inside a PDF: title, author, subject, keywords. Leave a field empty to clear it." />
       <PdfFilePicker
         id="pdf-me-file"
-        labelBn="PDF ফাইল (সর্বোচ্চ ৫০ MB)"
-        labelEn="PDF file (at most 50 MB)"
+        labelBn="PDF ফাইল (যেকোনো আকার)"
+        labelEn="PDF file (any size)"
         file={file}
         pageCount={pageCount || null}
-        maxMb={50}
         onFile={(f) => void handleFile(f)}
         onClear={clearAll}
       />

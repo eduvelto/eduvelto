@@ -64,8 +64,8 @@ describe('VideoCompressorTool rendered HTML', () => {
     expect(html).toContain('MP4');
     expect(html).not.toContain('value="mp4"');
     expect(html).toContain('MP4 এই ব্রাউজারে রেকর্ড করা যায় না');
-    expect(html).toContain('সর্বোচ্চ ফাইল সাইজ');
-    expect(html).toContain('200 MB');
+    expect(html).toContain('যেকোনো সাইজের ফাইল চলবে');
+    expect(html).not.toContain('200 MB');
   });
 
   it('shows the honest MediaRecorder-unsupported message where there is no MediaRecorder', async () => {

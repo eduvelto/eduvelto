@@ -35,10 +35,6 @@
 //   can NEVER be bypassed — no brute force, ever.
 // - Only files the user owns or is allowed to open.
 
-import { PDF_BATCH_MAX_MB } from './pdfSample';
-
-export const PDF_UNLOCK_MAX_MB = PDF_BATCH_MAX_MB;
-
 /** QPDF command exit codes: 0 = success, 2 = error (incl. bad password). */
 const QPDF_EXIT_OK = 0;
 
@@ -165,9 +161,6 @@ export async function unlockPdf(
 ): Promise<UnlockPdfResult> {
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('unlockPdf needs a non-empty PDF file');
-  }
-  if (pdf.size > PDF_UNLOCK_MAX_MB * 1024 * 1024) {
-    throw new Error(`This PDF is larger than ${PDF_UNLOCK_MAX_MB} MB — choose a smaller file`);
   }
   if (typeof password !== 'string') {
     throw new Error('Password must be a string');

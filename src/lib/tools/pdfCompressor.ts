@@ -14,12 +14,17 @@
  *    real savings come from on image-heavy files — the plain re-save
  *    above barely moves them (owner's file: 4.71 MB -> 4.70 MB).
  *
- * Target-size mode (5 Dec 2026, pi7-model rebuild, owner order):
- * the user names the KB they need and the tool steps the JPEG quality
- * AND the DPI down in fine steps from the chosen settings (best
- * quality first — the ladder only goes as low as the target forces),
- * so the delivered file is the best-quality version that fits the
- * target (aimed 2 KB under it, Pi7 safety margin). Advanced
+ * Target-size mode (5 Dec 2026, pi7-model rebuild, owner order;
+ * one-pass planning 22 Dec 2026, owner: "1 bar try korle hoina?"):
+ * the user names the KB they need. The old mode walked a 6-rung
+ * quality/DPI ladder, re-scanning the WHOLE file per rung — on a
+ * 1,530-page PDF that meant up to six full passes. Now the file is
+ * probed first (page count, embedded-image inventory, a few sample
+ * images re-encoded to calibrate bytes-per-pixel), the quality/DPI
+ * that should land on the target is computed up front, and the file
+ * is compressed ONCE at those settings. Only if that pass still
+ * misses the target does ONE computed correction pass run — never
+ * six. Aimed 2 KB under the target (Pi7 safety margin). Advanced
  * options: strip metadata (info dict + page thumbnails) and convert
  * embedded images to grayscale. NOT built (not feasible in-browser
  * with pdf-lib): removing embedded fonts (un-embedding breaks text
@@ -144,45 +149,142 @@ export function presetSettings(preset: PdfCompressPreset): PdfCompressSettings {
 }
 
 /**
- * Quality ladder for target-size mode: start at the chosen quality,
- * then step down in fine 0.1 steps (0.85 rounds to the 0.8 rung).
- * At most 6 attempts — each attempt re-runs the whole compression,
- * so the ladder is short on purpose. Fine steps are what make the
- * mode quality-preserving: the delivered file is the best-quality
- * version that fits the target, not a jump from 0.7 straight to 0.45.
+ * One-pass target planning (22 Dec 2026, owner: "1 bar try korle
+ * hoina?"). Instead of walking a quality ladder over the whole
+ * file, the needed settings are computed BEFORE the pass:
+ *
+ *   output ≈ overhead + pixels(dpi) × bytesPerPixel(quality)
+ *
+ * overhead = everything that is not a re-encodable image (text,
+ * fonts, skipped images), measured by the probe. bytesPerPixel is
+ * calibrated by re-encoding a few sample images at a reference
+ * quality; it scales roughly with quality^1.6. The plan holds
+ * quality near a good-looking 0.72 and solves the DPI that fits
+ * the budget (binary search, since small images stop shrinking
+ * once under the DPI cap); spare budget raises quality back toward
+ * the user's chosen start, a hopeless budget lowers quality below
+ * 0.72 at the DPI floor. Pure — unit-tested without a browser.
  */
-export function targetQualitySteps(startQuality: number): number[] {
-  const start = clampQuality(startQuality);
-  const steps: number[] = [start];
-  for (const q of [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]) {
-    if (q < start) steps.push(q);
-    if (steps.length >= 6) break;
+export interface TargetImageInfo {
+  width: number;
+  height: number;
+  /** Long edge of the largest page showing this image, in points. */
+  pageLongPt: number;
+}
+
+export interface TargetPlanInput {
+  originalBytes: number;
+  /** Bytes we aim to land at/under (already includes safety margin). */
+  effectiveTargetBytes: number;
+  /** Re-encodable embedded images (unique). */
+  images: TargetImageInfo[];
+  /** Total stored bytes of those images in the source file. */
+  imageBytes: number;
+  /** Calibrated JPEG bytes per pixel at `referenceQuality`. */
+  bytesPerPixel: number;
+  referenceQuality: number;
+  startQuality: number;
+  startDpi: number;
+}
+
+export interface TargetPlan {
+  imageQuality: number;
+  maxDpi: number;
+  /** Model estimate of the output size at these settings. */
+  estimatedBytes: number;
+}
+
+const PLAN_QUALITY = 0.72;
+const QUALITY_EXPONENT = 1.6;
+
+function pixelsAtDpi(images: TargetImageInfo[], dpi: number): number {
+  let total = 0;
+  for (const img of images) {
+    const maxEdge = maxImageEdgePx(img.pageLongPt, img.pageLongPt, dpi);
+    const fitted = fitWithin(img.width, img.height, maxEdge);
+    total += fitted.width * fitted.height;
   }
-  return steps;
+  return total;
+}
+
+function bytesPerPixelAt(input: TargetPlanInput, quality: number): number {
+  const ref = Math.max(0.01, input.bytesPerPixel);
+  return ref * Math.pow(clampQuality(quality) / clampQuality(input.referenceQuality), QUALITY_EXPONENT);
+}
+
+export function planTargetSettings(input: TargetPlanInput): TargetPlan {
+  const startQuality = clampQuality(input.startQuality);
+  const startDpi = clampDpi(input.startDpi);
+  // Everything that is not a re-encodable image survives roughly
+  // as-is (the re-save may shave a little; 0.95 allows for that).
+  const overhead = Math.max(0, input.originalBytes - input.imageBytes) * 0.95;
+  const estimate = (quality: number, dpi: number): number =>
+    overhead + pixelsAtDpi(input.images, dpi) * bytesPerPixelAt(input, quality);
+
+  if (input.images.length === 0) {
+    return { imageQuality: startQuality, maxDpi: startDpi, estimatedBytes: Math.round(estimate(startQuality, startDpi)) };
+  }
+  // Aim a touch under the effective target: the model is calibrated
+  // on samples, and landing just over would cost a second pass.
+  const budget = input.effectiveTargetBytes * 0.97 - overhead;
+  if (budget <= 0) {
+    // Even the non-image part alone busts the target — go as small
+    // as the settings allow in the single pass.
+    return { imageQuality: 0.1, maxDpi: 36, estimatedBytes: Math.round(estimate(0.1, 36)) };
+  }
+  const startEstimate = pixelsAtDpi(input.images, startDpi) * bytesPerPixelAt(input, startQuality);
+  if (startEstimate <= budget) {
+    // The user's chosen settings already fit — best quality, one pass.
+    return { imageQuality: startQuality, maxDpi: startDpi, estimatedBytes: Math.round(overhead + startEstimate) };
+  }
+  // Hold quality near PLAN_QUALITY (never above the user's start)
+  // and solve the DPI whose pixel count fits the budget.
+  const planQuality = Math.min(startQuality, PLAN_QUALITY);
+  const bpp = bytesPerPixelAt(input, planQuality);
+  const pixelBudget = budget / bpp;
+  if (pixelsAtDpi(input.images, 36) > pixelBudget) {
+    // DPI floor reached and still over: lower quality to fit.
+    const needed = budget / pixelsAtDpi(input.images, 36);
+    const quality = clampQuality(
+      input.referenceQuality * Math.pow(needed / Math.max(0.01, input.bytesPerPixel), 1 / QUALITY_EXPONENT),
+    );
+    return { imageQuality: Math.min(planQuality, quality), maxDpi: 36, estimatedBytes: Math.round(estimate(Math.min(planQuality, quality), 36)) };
+  }
+  let lo = 36;
+  let hi = startDpi;
+  for (let i = 0; i < 24; i += 1) {
+    const mid = (lo + hi) / 2;
+    if (pixelsAtDpi(input.images, mid) <= pixelBudget) lo = mid;
+    else hi = mid;
+  }
+  const dpi = clampDpi(Math.floor(lo));
+  // Spare budget at this DPI (small images capped out) goes back
+  // into quality, up to the user's chosen start.
+  const pixels = pixelsAtDpi(input.images, dpi);
+  const spareQuality = clampQuality(
+    input.referenceQuality *
+      Math.pow(budget / Math.max(1, pixels) / Math.max(0.01, input.bytesPerPixel), 1 / QUALITY_EXPONENT),
+  );
+  const quality = Math.max(planQuality, Math.min(startQuality, spareQuality));
+  return { imageQuality: quality, maxDpi: dpi, estimatedBytes: Math.round(estimate(quality, dpi)) };
 }
 
 /**
- * Target-size ladder (7 Dec 2026, P1-1): quality AND DPI step down
- * together. Quality alone cannot reach tight targets — the images
- * stay large even at q0.1 when they are still 300 DPI, and DPI is
- * the bigger lever (a 300 DPI photo has ~17x the pixels of a 72 DPI
- * one). DPI follows the level thresholds: above 0.7 keeps the start
- * DPI (Light), 0.6–0.7 drops to 150 (Balanced), 0.5 and below drops
- * to 72 (Strong); DPI never rises above the start DPI. Pure.
- * Hand-check (0.85, 300): (0.85,300) (0.8,300) (0.7,150) (0.6,150)
- * (0.5,72) (0.4,72). Hand-check (0.7, 150): (0.7,150) (0.6,150)
- * (0.5,72) (0.4,72) (0.3,72) (0.2,72).
+ * The single correction pass, if the planned pass still misses:
+ * scale DPI and quality by the observed miss ratio (size grows
+ * with dpi² and quality^1.6, so the exponents split the work).
+ * Pure.
  */
-export function targetLadderSteps(
-  startQuality: number,
-  startDpi: number,
-): Array<{ imageQuality: number; maxDpi: number }> {
-  const start = clampDpi(startDpi);
-  return targetQualitySteps(startQuality).map((imageQuality) => ({
-    imageQuality,
-    maxDpi:
-      imageQuality > 0.7 ? start : imageQuality > 0.5 ? Math.min(start, 150) : Math.min(start, 72),
-  }));
+export function adjustTargetSettings(
+  step: { imageQuality: number; maxDpi: number },
+  outputBytes: number,
+  effectiveTargetBytes: number,
+): { imageQuality: number; maxDpi: number } {
+  const ratio = Math.min(1, (effectiveTargetBytes * 0.97) / Math.max(1, outputBytes));
+  return {
+    imageQuality: clampQuality(step.imageQuality * Math.pow(ratio, 0.19)),
+    maxDpi: clampDpi(Math.floor(step.maxDpi * Math.pow(ratio, 0.35))),
+  };
 }
 
 export interface PdfCompressOptions {
@@ -238,7 +340,7 @@ export interface PdfCompressProgress {
   stage: 'reading' | 'compressing' | 'saving' | 'done';
   /** Current attempt (1-based); 0 while reading. */
   attempt: number;
-  /** Attempts that may run in total (target mode: the ladder length). */
+  /** Passes so far (1 = the planned pass; 2 only if a correction runs). */
   attemptsTotal: number;
   /** Pages whose images have been visited in this attempt. */
   pagesDone: number;
@@ -260,7 +362,7 @@ export interface PdfCompressionResult {
   targetMet: boolean | null;
   /** The target in bytes (null when target-size mode is off). */
   targetBytes: number | null;
-  /** How many compression attempts ran (1 without a target). */
+  /** How many compression passes ran (1 normally, 2 with a correction). */
   attempts: number;
   /** Images actually downsampled/re-encoded in the DELIVERED file. */
   imagesProcessed: number;
@@ -353,6 +455,77 @@ interface ImagePassCounts {
 type PdfLib = typeof import('pdf-lib');
 
 /**
+ * Decode one embedded image to a canvas at the target size.
+ * Returns null when the image is not re-encodable (unsupported
+ * colour space / bit depth / short sample data). Shared by the
+ * image pass and the target-mode sample calibration.
+ */
+async function decodeImageToCanvas(
+  obj: { getContents(): Uint8Array },
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  dict: { lookup(name: any): any },
+  filters: string[],
+  width: number,
+  height: number,
+  target: { width: number; height: number },
+  pdfLib: PdfLib,
+  grayscale: boolean,
+): Promise<HTMLCanvasElement | null> {
+  const { PDFName, PDFNumber, PDFArray, decodePDFRawStream } = pdfLib;
+  if (filters.includes('/DCTDecode')) {
+    const bitmap = await createImageBitmap(
+      new Blob([obj.getContents() as BlobPart], { type: 'image/jpeg' }),
+    );
+    try {
+      return drawToCanvas(bitmap, target.width, target.height, grayscale);
+    } finally {
+      bitmap.close();
+    }
+  }
+  const bpcObj = dict.lookup(PDFName.of('BitsPerComponent'));
+  const bpc = bpcObj instanceof PDFNumber ? bpcObj.asNumber() : 0;
+  if (bpc !== 8) return null;
+  const csObj = dict.lookup(PDFName.of('ColorSpace'));
+  let colorSpace = '';
+  if (csObj instanceof PDFName) colorSpace = csObj.asString();
+  else if (csObj instanceof PDFArray) {
+    const first = csObj.lookup(0, PDFName);
+    colorSpace = first ? first.asString() : '';
+  }
+  if (colorSpace !== '/DeviceRGB' && colorSpace !== '/DeviceGray') return null;
+  const samples = decodePDFRawStream(obj).decode();
+  const expected = width * height * (colorSpace === '/DeviceRGB' ? 3 : 1);
+  if (samples.length < expected) return null;
+  const full = document.createElement('canvas');
+  full.width = width;
+  full.height = height;
+  const fullCtx = full.getContext('2d');
+  if (!fullCtx) return null;
+  const imageData = fullCtx.createImageData(width, height);
+  if (colorSpace === '/DeviceRGB') {
+    for (let i = 0; i < width * height; i += 1) {
+      imageData.data[i * 4] = samples[i * 3];
+      imageData.data[i * 4 + 1] = samples[i * 3 + 1];
+      imageData.data[i * 4 + 2] = samples[i * 3 + 2];
+      imageData.data[i * 4 + 3] = 255;
+    }
+  } else {
+    for (let i = 0; i < width * height; i += 1) {
+      const v = samples[i];
+      imageData.data[i * 4] = v;
+      imageData.data[i * 4 + 1] = v;
+      imageData.data[i * 4 + 2] = v;
+      imageData.data[i * 4 + 3] = 255;
+    }
+  }
+  fullCtx.putImageData(imageData, 0, 0);
+  const canvas = drawToCanvas(full, target.width, target.height, grayscale);
+  full.width = 0;
+  full.height = 0;
+  return canvas;
+}
+
+/**
  * Downsample + JPEG re-encode the images of one loaded document.
  * Returns the counts. Throws nothing — per-image failures count as skipped.
  * Requires canvas + createImageBitmap (browser only); callers must guard.
@@ -366,7 +539,7 @@ async function imagePass(
   onPage?: (pagesDone: number, pagesTotal: number) => void,
   signal?: AbortSignal,
 ): Promise<ImagePassCounts> {
-  const { PDFName, PDFDict, PDFRawStream, PDFNumber, PDFArray, decodePDFRawStream } = pdfLib;
+  const { PDFName, PDFDict, PDFRawStream, PDFNumber, PDFArray } = pdfLib;
   let processed = 0;
   let skipped = 0;
   // The same image XObject is often shared by many pages (a logo on
@@ -428,7 +601,6 @@ async function imagePass(
         }
         const widthObj = dict.lookup(PDFName.of('Width'));
         const heightObj = dict.lookup(PDFName.of('Height'));
-        const bpcObj = dict.lookup(PDFName.of('BitsPerComponent'));
         if (!(widthObj instanceof PDFNumber) || !(heightObj instanceof PDFNumber)) {
           skipped += 1;
           seen.set(refKey, 'skipped');
@@ -466,71 +638,15 @@ async function imagePass(
           continue;
         }
 
-        let canvas: HTMLCanvasElement;
-        if (isJpeg) {
-          const jpegBytes = obj.getContents();
-          const bitmap = await createImageBitmap(
-            new Blob([jpegBytes as BlobPart], { type: 'image/jpeg' }),
-          );
-          try {
-            canvas = drawToCanvas(bitmap, target.width, target.height, grayscale);
-          } finally {
-            bitmap.close();
-          }
-        } else {
-          // Flate/LZW/RunLength/ASCII: decode to raw samples, then paint.
-          const bpc = bpcObj instanceof PDFNumber ? bpcObj.asNumber() : 0;
-          if (bpc !== 8) {
-            skipped += 1;
-            continue;
-          }
-          const csObj = dict.lookup(PDFName.of('ColorSpace'));
-          let colorSpace = '';
-          if (csObj instanceof PDFName) colorSpace = csObj.asString();
-          else if (csObj instanceof PDFArray) {
-            const first = csObj.lookup(0, PDFName);
-            colorSpace = first ? first.asString() : '';
-          }
-          if (colorSpace !== '/DeviceRGB' && colorSpace !== '/DeviceGray') {
-            skipped += 1;
-            continue;
-          }
-          const samples = decodePDFRawStream(obj).decode();
-          const expected = width * height * (colorSpace === '/DeviceRGB' ? 3 : 1);
-          if (samples.length < expected) {
-            skipped += 1;
-            continue;
-          }
-          const full = document.createElement('canvas');
-          full.width = width;
-          full.height = height;
-          const fullCtx = full.getContext('2d');
-          if (!fullCtx) {
-            skipped += 1;
-            continue;
-          }
-          const imageData = fullCtx.createImageData(width, height);
-          if (colorSpace === '/DeviceRGB') {
-            for (let i = 0; i < width * height; i += 1) {
-              imageData.data[i * 4] = samples[i * 3];
-              imageData.data[i * 4 + 1] = samples[i * 3 + 1];
-              imageData.data[i * 4 + 2] = samples[i * 3 + 2];
-              imageData.data[i * 4 + 3] = 255;
-            }
-          } else {
-            for (let i = 0; i < width * height; i += 1) {
-              const v = samples[i];
-              imageData.data[i * 4] = v;
-              imageData.data[i * 4 + 1] = v;
-              imageData.data[i * 4 + 2] = v;
-              imageData.data[i * 4 + 3] = 255;
-            }
-          }
-          fullCtx.putImageData(imageData, 0, 0);
-          canvas = drawToCanvas(full, target.width, target.height, grayscale);
-          full.width = 0;
-          full.height = 0;
+        const decoded = await decodeImageToCanvas(
+          obj, dict, filters, width, height, target, pdfLib, grayscale,
+        );
+        if (!decoded) {
+          skipped += 1;
+          seen.set(refKey, 'skipped');
+          continue;
         }
+        const canvas = decoded;
 
         const jpegBytes = await canvasToJpegBytes(canvas, quality);
         // Release the canvas backing store right away — on a large
@@ -624,6 +740,144 @@ interface AdvancedCompressOptions {
   lossless?: boolean;
 }
 
+interface TargetProbe {
+  images: TargetImageInfo[];
+  imageBytes: number;
+  bytesPerPixel: number;
+  referenceQuality: number;
+}
+
+/**
+ * Probe a loaded document for one-pass target planning: inventory
+ * the unique re-encodable images (dimensions + stored bytes, no
+ * decoding), then re-encode a small spread of sample images at the
+ * reference quality to calibrate bytes-per-pixel for THIS file
+ * (a scanned-text book and a photo album differ by 10x). Sampling
+ * is capped at 6 images / 1200 px edge so it stays fast even on a
+ * 1,500-page file. Without canvas (node) the source images' own
+ * bytes-per-pixel is the calibration fallback.
+ */
+async function probeForTarget(
+  doc: Awaited<ReturnType<PdfLib['PDFDocument']['load']>>,
+  pdfLib: PdfLib,
+  grayscale: boolean,
+  signal?: AbortSignal,
+): Promise<TargetProbe> {
+  const { PDFName, PDFDict, PDFRawStream, PDFNumber, PDFArray } = pdfLib;
+  const referenceQuality = PLAN_QUALITY;
+  interface Found extends TargetImageInfo {
+    ref: unknown;
+    bytes: number;
+    filters: string[];
+  }
+  const found = new Map<string, Found>();
+  for (const page of doc.getPages()) {
+    throwIfAborted(signal);
+    let resources: unknown = null;
+    try {
+      resources = page.node.Resources();
+    } catch {
+      continue;
+    }
+    if (!(resources instanceof PDFDict)) continue;
+    const xobjects = resources.lookup(PDFName.of('XObject'));
+    if (!(xobjects instanceof PDFDict)) continue;
+    const pageLongPt = Math.max(page.getWidth(), page.getHeight());
+    for (const [, ref] of xobjects.entries()) {
+      const key = String(ref);
+      const prior = found.get(key);
+      if (prior) {
+        prior.pageLongPt = Math.max(prior.pageLongPt, pageLongPt);
+        continue;
+      }
+      try {
+        const obj = doc.context.lookup(ref);
+        if (!(obj instanceof PDFRawStream)) continue;
+        const dict = obj.dict;
+        const subtype = dict.lookup(PDFName.of('Subtype'));
+        if (!(subtype instanceof PDFName) || subtype.asString() !== '/Image') continue;
+        if (dict.lookup(PDFName.of('SMask'))) continue;
+        const widthObj = dict.lookup(PDFName.of('Width'));
+        const heightObj = dict.lookup(PDFName.of('Height'));
+        if (!(widthObj instanceof PDFNumber) || !(heightObj instanceof PDFNumber)) continue;
+        const width = widthObj.asNumber();
+        const height = heightObj.asNumber();
+        if (width < 8 || height < 8) continue;
+        const filterObj = dict.lookup(PDFName.of('Filter'));
+        const filters: string[] = [];
+        if (filterObj instanceof PDFName) filters.push(filterObj.asString());
+        else if (filterObj instanceof PDFArray) {
+          for (let i = 0; i < filterObj.size(); i += 1) {
+            const f = filterObj.lookup(i, PDFName);
+            if (f) filters.push(f.asString());
+          }
+        }
+        if (filters.some((f) => f === '/JPXDecode' || f === '/CCITTFaxDecode' || f === '/JBIG2Decode')) continue;
+        if (!filters.includes('/DCTDecode')) {
+          const bpcObj = dict.lookup(PDFName.of('BitsPerComponent'));
+          if (!(bpcObj instanceof PDFNumber) || bpcObj.asNumber() !== 8) continue;
+          const csObj = dict.lookup(PDFName.of('ColorSpace'));
+          let colorSpace = '';
+          if (csObj instanceof PDFName) colorSpace = csObj.asString();
+          else if (csObj instanceof PDFArray) {
+            const first = csObj.lookup(0, PDFName);
+            colorSpace = first ? first.asString() : '';
+          }
+          if (colorSpace !== '/DeviceRGB' && colorSpace !== '/DeviceGray') continue;
+        }
+        found.set(key, {
+          ref, width, height, pageLongPt, filters,
+          bytes: obj.getContents().length,
+        });
+      } catch {
+        // One unreadable image must not break the probe.
+      }
+    }
+  }
+  const images = [...found.values()];
+  const imageBytes = images.reduce((sum, img) => sum + img.bytes, 0);
+  const totalPixels = images.reduce((sum, img) => sum + img.width * img.height, 0);
+  let bytesPerPixel = totalPixels > 0 ? imageBytes / totalPixels : 0.25;
+
+  if (canvasAvailable() && images.length > 0) {
+    // Spread up to 6 samples across the file by stored bytes, so
+    // front-matter and body both count.
+    const sorted = [...images].sort((a, b) => b.bytes - a.bytes);
+    const picks: Found[] = [];
+    const step = Math.max(1, Math.floor(sorted.length / 6));
+    for (let i = 0; i < sorted.length && picks.length < 6; i += step) picks.push(sorted[i]);
+    let sampleBytes = 0;
+    let samplePixels = 0;
+    for (const pick of picks) {
+      throwIfAborted(signal);
+      try {
+        const obj = doc.context.lookup(pick.ref as never);
+        if (!(obj instanceof PDFRawStream)) continue;
+        const target = fitWithin(pick.width, pick.height, 1200);
+        const canvas = await decodeImageToCanvas(
+          obj, obj.dict, pick.filters, pick.width, pick.height, target, pdfLib, grayscale,
+        );
+        if (!canvas) continue;
+        const jpeg = await canvasToJpegBytes(canvas, referenceQuality);
+        canvas.width = 0;
+        canvas.height = 0;
+        sampleBytes += jpeg.length;
+        samplePixels += target.width * target.height;
+      } catch (err) {
+        if ((err instanceof Error && err.name === 'AbortError') || isMemoryError(err)) throw err;
+        // A failed sample just leaves the fallback calibration.
+      }
+    }
+    if (samplePixels > 0) bytesPerPixel = sampleBytes / samplePixels;
+  }
+  return {
+    images: images.map(({ width, height, pageLongPt }) => ({ width, height, pageLongPt })),
+    imageBytes,
+    bytesPerPixel,
+    referenceQuality,
+  };
+}
+
 async function compressOnce(
   pdfBytes: Uint8Array,
   settings: PdfCompressSettings,
@@ -633,15 +887,22 @@ async function compressOnce(
   attempt = 1,
   attemptsTotal = 1,
   signal?: AbortSignal,
+  preloadedDoc?: Awaited<ReturnType<PdfLib['PDFDocument']['load']>>,
 ): Promise<CompressOnceResult> {
   const { PDFDocument } = pdfLib;
   throwIfAborted(signal);
   let doc: Awaited<ReturnType<PdfLib['PDFDocument']['load']>>;
-  try {
-    doc = await PDFDocument.load(pdfBytes);
-  } catch (err) {
-    if (isMemoryError(err)) throw err;
-    throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
+  if (preloadedDoc) {
+    // Target mode probed this document already — reusing it saves
+    // a full re-parse of a large file.
+    doc = preloadedDoc;
+  } else {
+    try {
+      doc = await PDFDocument.load(pdfBytes);
+    } catch (err) {
+      if (isMemoryError(err)) throw err;
+      throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
+    }
   }
   let imagesProcessed = 0;
   let imagesSkipped = 0;
@@ -704,8 +965,9 @@ async function compressOnce(
 /**
  * Best-effort PDF compression: re-save + (in the browser) image
  * downsampling / JPEG re-encoding at the chosen level, with an
- * optional target-size mode that steps the quality down until the
- * target is hit (or the ladder runs out). The 'lossless' level is a
+ * optional target-size mode that computes the needed quality/DPI
+ * up front and compresses in one planned pass (plus at most one
+ * correction pass). The 'lossless' level is a
  * plain re-save only — no image is re-encoded, so quality and
  * selectable text are untouched.
  *
@@ -746,12 +1008,6 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   // exhaust memory. compressOnce loads once per attempt and reports
   // an unreadable file with the same honest error.
 
-  const qualities =
-    settings.level === 'lossless'
-      ? [{ imageQuality: 1, maxDpi: settings.maxDpi }] // Lossless: one plain re-save; no ladder to walk.
-      : targetBytes === null
-        ? [{ imageQuality: settings.imageQuality, maxDpi: settings.maxDpi }]
-        : targetLadderSteps(settings.imageQuality, settings.maxDpi);
   const advanced: AdvancedCompressOptions = {
     stripMetadata: options.stripMetadata === true,
     grayscale: options.grayscale === true,
@@ -763,32 +1019,69 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   let best: CompressOnceResult | null = null;
   let attempts = 0;
   try {
-  for (const step of qualities) {
-    throwIfAborted(options.signal);
-    attempts += 1;
-    onProgress?.({
-      stage: 'compressing',
-      attempt: attempts,
-      attemptsTotal: qualities.length,
-      pagesDone: 0,
-      pagesTotal: 0,
-    });
-    const attempt = await compressOnce(
-      pdfBytes,
-      { ...settings, imageQuality: step.imageQuality, maxDpi: step.maxDpi },
-      pdfLib,
-      advanced,
-      onProgress,
-      attempts,
-      qualities.length,
-      options.signal,
-    );
-    // Retain ONLY the best attempt's output; a worse attempt's blob
-    // is dropped immediately so large files never stack copies.
-    if (!best || attempt.blob.size < best.blob.size) best = attempt;
-    if (effectiveTarget !== null && attempt.blob.size <= effectiveTarget) break;
-    await yieldToUi();
-  }
+    // Decide the settings for the single planned pass. Target mode
+    // probes the file and computes quality/DPI up front; the probed
+    // document is reused for the pass (no second parse).
+    let step = { imageQuality: settings.imageQuality, maxDpi: settings.maxDpi };
+    let preloadedDoc: Awaited<ReturnType<PdfLib['PDFDocument']['load']>> | undefined;
+    let probeImages = -1;
+    if (effectiveTarget !== null && settings.level !== 'lossless') {
+      try {
+        preloadedDoc = await pdfLib.PDFDocument.load(pdfBytes);
+      } catch (err) {
+        if (isMemoryError(err)) throw err;
+        throw new Error('Could not read this file as a PDF — it may be corrupt or not a PDF');
+      }
+      const probe = await probeForTarget(preloadedDoc, pdfLib, advanced.grayscale, options.signal);
+      probeImages = probe.images.length;
+      const plan = planTargetSettings({
+        originalBytes,
+        effectiveTargetBytes: effectiveTarget,
+        images: probe.images,
+        imageBytes: probe.imageBytes,
+        bytesPerPixel: probe.bytesPerPixel,
+        referenceQuality: probe.referenceQuality,
+        startQuality: settings.imageQuality,
+        startDpi: settings.maxDpi,
+      });
+      step = { imageQuality: plan.imageQuality, maxDpi: plan.maxDpi };
+    }
+    // One planned pass; at most ONE computed correction pass if it
+    // still misses the target (never the old 6-rung ladder).
+    for (;;) {
+      throwIfAborted(options.signal);
+      attempts += 1;
+      onProgress?.({
+        stage: 'compressing',
+        attempt: attempts,
+        attemptsTotal: attempts,
+        pagesDone: 0,
+        pagesTotal: 0,
+      });
+      const attempt = await compressOnce(
+        pdfBytes,
+        { ...settings, imageQuality: step.imageQuality, maxDpi: step.maxDpi },
+        pdfLib,
+        advanced,
+        onProgress,
+        attempts,
+        attempts,
+        options.signal,
+        attempts === 1 ? preloadedDoc : undefined,
+      );
+      if (!best || attempt.blob.size < best.blob.size) best = attempt;
+      if (effectiveTarget === null || attempt.blob.size <= effectiveTarget) break;
+      // A correction pass only helps when images were actually
+      // re-encoded and settings can still go lower.
+      const canCorrect =
+        attempts === 1 &&
+        probeImages > 0 &&
+        attempt.imagesProcessed > 0 &&
+        (step.imageQuality > 0.11 || step.maxDpi > 37);
+      if (!canCorrect) break;
+      step = adjustTargetSettings(step, attempt.blob.size, effectiveTarget);
+      await yieldToUi();
+    }
   } catch (err) {
     if (isMemoryError(err)) throw new Error(PDF_COMPRESS_MEMORY_ERROR);
     throw err;
@@ -796,7 +1089,7 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
   onProgress?.({
     stage: 'done',
     attempt: attempts,
-    attemptsTotal: qualities.length,
+    attemptsTotal: attempts,
     pagesDone: 0,
     pagesTotal: 0,
   });

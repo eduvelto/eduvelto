@@ -35,9 +35,11 @@ const MODES: readonly { id: SortMode; bn: string; en: string }[] = [
 
 const EXAMPLE = 'রহিম\nকরিম\nরহিম\nসালমা\n\nআরিফ\n10\n2\n1';
 
+const EXAMPLE_EN = 'Rahim\nKarim\nRahim\nSalma\n\nArif\n10\n2\n1';
+
 export function TextSorterTool() {
   const { t, lang } = useLanguage();
-  const [input, setInput] = useState(EXAMPLE);
+  const [input, setInput] = useState(lang === 'bn' ? EXAMPLE : EXAMPLE_EN);
   const [mode, setMode] = useState<SortMode>('az');
   const [dedupe, setDedupe] = useState<'none' | 'first' | 'last'>('none');
   const [ignoreCase, setIgnoreCase] = useState(false);
@@ -63,7 +65,7 @@ export function TextSorterTool() {
         <textarea id="ts-input" style={{ ...inputStyle, minHeight: 140 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'নাম, রোল বা যেকোনো তালিকা লিখুন…', en: 'Type a list of names, rolls or anything…' })} />
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => setInput(EXAMPLE)} />
+        <ExampleButton onLoad={() => setInput(lang === 'bn' ? EXAMPLE : EXAMPLE_EN)} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 12 }}>

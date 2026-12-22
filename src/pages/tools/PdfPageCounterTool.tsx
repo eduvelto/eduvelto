@@ -139,7 +139,7 @@ export function PdfPageCounterTool() {
         onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFiles(e.dataTransfer.files); }}
         style={{ border: `2px dashed ${dragOver ? '#d9a441' : 'var(--line)'}`, borderRadius: 12, padding: '14px 12px', background: dragOver ? 'var(--amber-soft)' : 'var(--surface)' }}
       >
-        <label style={labelStyle} htmlFor="pdf-pc-files">{t({ bn: 'PDF ফাইলগুলো (একসাথে অনেকগুলো বাছা যাবে, প্রতিটি সর্বোচ্চ ৫০ MB)', en: 'PDF files (choose many at once, each at most 50 MB)' })}</label>
+        <label style={labelStyle} htmlFor="pdf-pc-files">{t({ bn: 'PDF ফাইলগুলো (একসাথে অনেকগুলো বাছা যাবে, যেকোনো আকারের)', en: 'PDF files (choose many at once, any size)' })}</label>
         <input id="pdf-pc-files" style={inputStyle} type="file" accept="application/pdf,.pdf" multiple onChange={(e) => { handleFiles(e.target.files); e.target.value = ''; }} />
         <p style={noteStyle}>{t({ bn: 'ফাইলগুলো এখানে টেনে ছাড়তে বা পেস্টও করতে পারেন।', en: 'You can also drag the files here or paste them.' })}</p>
         {files.length > 0 ? (

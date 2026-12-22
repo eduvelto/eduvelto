@@ -1,7 +1,7 @@
 /**
  * Photos to Video — pure logic (pi7 image-tools build, 5 Dec 2026).
  *
- * Turns 2–10 still images into a short video via
+ * Turns 2–100 still images into a short video via
  * canvas.captureStream(30) + MediaRecorder. The recording itself lives
  * in the UI (it takes real time: images x seconds per photo); this
  * module holds the validation, duration math and the honest MIME-type
@@ -11,9 +11,9 @@
  */
 
 export const MIN_PHOTO_COUNT = 2;
-export const MAX_PHOTO_COUNT = 10;
+export const MAX_PHOTO_COUNT = 100;
 export const MIN_SECONDS_PER_PHOTO = 1;
-export const MAX_SECONDS_PER_PHOTO = 5;
+export const MAX_SECONDS_PER_PHOTO = 10;
 
 export const PHOTOS_TO_VIDEO_RESOLUTIONS = {
   '720p': { width: 1280, height: 720 },

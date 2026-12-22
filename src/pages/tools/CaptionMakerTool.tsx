@@ -315,10 +315,8 @@ export function CaptionMakerTool() {
   const analyzeSilence = async () => {
     const file = fileRef.current;
     if (!file) { setError(t({ bn: 'আগে ভিডিও/অডিও ফাইল বেছে নিন।', en: 'Choose a video/audio file first.' })); return; }
-    if (file.size > 250 * 1024 * 1024) {
-      setError(t({ bn: 'ফাইলটি ২৫০ MB-এর বড় — নীরব অংশ খোঁজা এই ফাইলে করা যাবে না। ছোট ফাইল বা শুধু অডিও ব্যবহার করুন।', en: 'This file is over 250 MB — silence analysis cannot run on it. Use a smaller file or audio only.' }));
-      return;
-    }
+    // No size reject (22 Dec 2026): analysis is attempted at any size;
+    // the catch below reports honestly if the device cannot decode it.
     setAnalyzing(true);
     let ctx: AudioContext | null = null;
     try {
@@ -329,7 +327,7 @@ export function CaptionMakerTool() {
       setSilenceChecked(true);
       setError('');
     } catch {
-      setError(t({ bn: 'এই ফাইলের অডিও পড়া যায়নি। অন্য ফরম্যাট (MP4/WebM/MP3/WAV) চেষ্টা করুন।', en: 'Could not read audio from this file. Try another format (MP4/WebM/MP3/WAV).' }));
+      setError(t({ bn: 'এই ফাইলের অডিও পড়া যায়নি — ফাইলটি এই ডিভাইসের জন্য খুব বড় হতে পারে, বা ফরম্যাট অসমর্থিত। অন্য ফরম্যাট (MP4/WebM/MP3/WAV) বা শুধু অডিও চেষ্টা করুন।', en: 'Could not read audio from this file — it may be too large for this device, or in an unsupported format. Try another format (MP4/WebM/MP3/WAV) or audio only.' }));
     } finally {
       setAnalyzing(false);
       if (ctx) await ctx.close().catch(() => undefined);

@@ -62,6 +62,8 @@ const resultStyle: CSSProperties = {
 
 const EXAMPLE_TEXT = 'শুভ সকাল';
 
+const EXAMPLE_TEXT_EN = 'Good morning';
+
 export function TextRepeaterTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -88,7 +90,7 @@ export function TextRepeaterTool() {
 
   function loadExample(): void {
     clearResults();
-    setInput(EXAMPLE_TEXT);
+    setInput(lang === 'bn' ? EXAMPLE_TEXT : EXAMPLE_TEXT_EN);
     setCountRaw('5');
     setSeparator('newline');
     setCustomSeparator('');

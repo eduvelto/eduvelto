@@ -7,11 +7,11 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolSection } from './eduToolUi';
-import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
+import { errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './toolShared';
 import { formatBytes, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import { resizeImage } from '../../lib/tools/imageResizer';
-import { assessIncreaseResult, MAX_INCREASE_TARGET_KB, planUpscaleSteps, refineUpscaleScale, validateIncreaseTargetKb } from '../../lib/tools/increaseImageSize';
+import { assessIncreaseResult, planUpscaleSteps, refineUpscaleScale, validateIncreaseTargetKb } from '../../lib/tools/increaseImageSize';
 import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const TARGET_CHIPS = [100, 200, 500];
@@ -41,11 +41,6 @@ export function IncreaseImageSizeTool() {
     if (!next.type.startsWith('image/')) {
       setFile(null);
       setError('not-image');
-      return;
-    }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError('too-big');
       return;
     }
     setFile(next);
@@ -196,10 +191,9 @@ export function IncreaseImageSizeTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
+
               : error === 'bad-target'
-                ? t({ bn: `সঠিক লক্ষ্য সাইজ দিন (KB-তে, ০-এর বেশি, সর্বোচ্চ ${MAX_INCREASE_TARGET_KB} KB)।`, en: `Enter a valid target size in KB, above 0 and at most ${MAX_INCREASE_TARGET_KB} KB.` })
+                ? t({ bn: 'সঠিক লক্ষ্য সাইজ দিন (KB-তে, ০-এর বেশি)।', en: 'Enter a valid target size in KB, above 0.' })
                 : t({ bn: 'সাইজ বাড়ানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not increase the size — the file may be corrupt or unsupported.' })}
         </p>
       ) : null}
@@ -231,7 +225,6 @@ export function IncreaseImageSizeTool() {
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}
-      <PrivacyNote />
     </ToolSection>
   );
 }

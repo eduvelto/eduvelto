@@ -35,7 +35,6 @@ import {
 } from '../../lib/aiQuota';
 import {
   extractPdfText,
-  PDF_TO_WORD_MAX_MB,
   PDF_TO_WORD_MIN_TEXT_CHARS,
   triggerBlobDownload,
   type ExtractedPdfText,
@@ -102,11 +101,6 @@ export function AiPdfSummarizerTool() {
       setError('not-pdf');
       return;
     }
-    if (next.size > PDF_TO_WORD_MAX_MB * 1024 * 1024) {
-      setFile(null);
-      setError('too-big');
-      return;
-    }
     setFile(next);
     setBusy(true);
     setBusyWhat('read');
@@ -125,9 +119,7 @@ export function AiPdfSummarizerTool() {
           ? 'password-protected'
           : message.includes('Could not read')
             ? 'unreadable'
-            : message.includes('pages — this tool converts')
-              ? 'too-many-pages'
-              : 'failed',
+            : 'failed',
       );
     } finally {
       setBusy(false);
@@ -243,7 +235,6 @@ export function AiPdfSummarizerTool() {
         descBn="পিডিএফ আপলোড করে AI দিয়ে সারাংশ নিন আর নথি নিয়ে প্রশ্ন করুন"
         descEn="Upload a PDF, get an AI summary with key points, and ask questions about the document"
 
-
       />
       <p style={noteStyle} role="note">
         {t({
@@ -273,8 +264,8 @@ export function AiPdfSummarizerTool() {
       </div>
       <p style={noteStyle}>
         {t({
-          bn: 'সীমা: সর্বোচ্চ ১০ MB, সর্বোচ্চ ৫০ পাতা। স্ক্যান করা বা ছবির পিডিএফ পড়া যায় না — সেগুলোতে পড়ার মতো লেখা থাকে না।',
-          en: 'Limits: up to 10 MB, up to 50 pages. Scanned or image PDFs cannot be read — they have no readable text layer.',
+          bn: 'যেকোনো আকারের ফাইল, যত পাতাই হোক। খুব লম্বা পিডিএফে সারাংশ প্রথম অংশগুলো নিয়ে হয় — তা জানিয়ে দেওয়া হয়। স্ক্যান করা বা ছবির পিডিএফ পড়া যায় না — সেগুলোতে পড়ার মতো লেখা থাকে না।',
+          en: 'Any file size, any number of pages. For a very long PDF the summary covers the first parts, and says so. Scanned or image PDFs cannot be read — they have no readable text layer.',
         })}
       </p>
       {extracted ? (
@@ -290,10 +281,6 @@ export function AiPdfSummarizerTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-pdf'
             ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big'
-              ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট পিডিএফ বাছুন।', en: 'The file is over 10 MB — choose a smaller PDF.' })
-            : error === 'too-many-pages'
-              ? t({ bn: 'এই পিডিএফে ৫০টির বেশি পাতা আছে — একবারে সর্বোচ্চ ৫০ পাতা পড়া যায়।', en: 'This PDF has more than 50 pages — at most 50 pages can be read at once.' })
               : error === 'password-protected'
                 ? t({ bn: 'এই পিডিএফে পাসওয়ার্ড দেওয়া আছে — আগে পাসওয়ার্ড সরিয়ে নিন।', en: 'This PDF is password-protected — remove the password first.' })
                 : error === 'unreadable'

@@ -17,8 +17,8 @@ import { localizePdfError, looksLikePdf } from '../../lib/tools/pdfErrorText';
 import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, isOverLimit,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 interface RemoveResult {
@@ -53,11 +53,6 @@ export function PdfPageRemoverTool() {
     if (!looksLikePdf(next)) {
       setFile(null);
       setError(t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
-      return;
-    }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' }));
       return;
     }
     try {
@@ -108,7 +103,7 @@ export function PdfPageRemoverTool() {
       <div style={heroStyle}>
         <h2 id="pdf-page-remover-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাতা রিমুভার', en: 'PDF Page Remover' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF থেকে অপ্রয়োজনীয় পাতা সরিয়ে নতুন PDF সংরক্ষণ করুন।', en: 'Remove unwanted pages from a PDF and save a new PDF.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকারের ফাইল', en: 'Any file size' })}</span>
       </div>
       <PdfFilePicker
         id="pdf-remove-file"
@@ -116,7 +111,6 @@ export function PdfPageRemoverTool() {
         labelEn="PDF file"
         file={file}
         pageCount={pageCount}
-        maxMb={10}
         onFile={(f) => void handleFile(f)}
         onClear={clearFile}
       />
@@ -146,7 +140,6 @@ export function PdfPageRemoverTool() {
           </div>
         </div>
       ) : null}
-      <PrivacyNote />
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
       {result ? (
         <div style={resultStyle} role="status">

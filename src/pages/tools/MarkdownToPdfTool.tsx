@@ -80,6 +80,39 @@ const previewStyle: CSSProperties = {
   background: '#ffffff',
 };
 
+const SAMPLE_MARKDOWN_EN = `# My notes
+
+This is a sample Markdown text — with a heading, a list, a table and code.
+
+## What I learned
+
+- Remember the first point
+- Remember the second point
+- Remember the third point
+
+## The steps
+
+1. First, write the text
+2. Then make the PDF
+3. Finally, download it
+
+## A table
+
+| Subject | Marks |
+| --- | --- |
+| Bangla | 90 |
+| English | 85 |
+
+> Good notes mean half the studying is done.
+
+\`\`\`
+const hello = "Eduvelto";
+console.log(hello);
+\`\`\`
+
+Learn more at [Eduvelto](https://eduvelto.com).
+`;
+
 export function MarkdownToPdfTool() {
   const { t, lang } = useLanguage();
   const [markdown, setMarkdown] = useState('');
@@ -120,14 +153,10 @@ export function MarkdownToPdfTool() {
 
   function loadSample(): void {
     clearResults();
-    setMarkdown(SAMPLE_MARKDOWN);
+    setMarkdown(lang === 'bn' ? SAMPLE_MARKDOWN : SAMPLE_MARKDOWN_EN);
   }
 
   function loadMarkdownFile(f: File): void {
-    if (f.size > 5 * 1024 * 1024) {
-      setError(t({ bn: 'ফাইলটি ৫ MB-এর বেশি — ছোট .md ফাইল বাছুন।', en: 'The file is over 5 MB — choose a smaller .md file.' }));
-      return;
-    }
     void f.text().then((text) => {
       clearResults();
       setMarkdown(text);
@@ -200,7 +229,7 @@ export function MarkdownToPdfTool() {
                 const f = e.clipboardData?.files?.[0];
                 if (f) { e.preventDefault(); loadMarkdownFile(f); }
               }}
-              placeholder={'# শিরোনাম\n\nএখানে Markdown লিখুন…\n\n- প্রথম পয়েন্ট\n- দ্বিতীয় পয়েন্ট'}
+              placeholder={t({ bn: '# শিরোনাম\n\nএখানে Markdown লিখুন…\n\n- প্রথম পয়েন্ট\n- দ্বিতীয় পয়েন্ট', en: '# Heading\n\nWrite Markdown here…\n\n- First point\n- Second point' })}
               aria-label={t({ bn: 'Markdown লেখা', en: 'Markdown text' })}
             />
             <ButtonRow>

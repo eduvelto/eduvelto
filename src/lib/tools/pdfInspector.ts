@@ -19,9 +19,6 @@
 
 import type { PdfMetadata } from './pdfMetadata';
 
-export const PDF_INSPECTOR_MAX_MB = 20;
-export const PDF_INSPECTOR_MAX_PAGES = 100;
-
 export interface PdfPageSizeGroup {
   widthMm: number;
   heightMm: number;
@@ -122,9 +119,6 @@ export async function inspectPdf(
 ): Promise<PdfInspectorResult> {
   if (!(file instanceof Blob) || file.size === 0) {
     throw new Error('Choose a non-empty PDF file first');
-  }
-  if (file.size > PDF_INSPECTOR_MAX_MB * 1024 * 1024) {
-    throw new Error(`This PDF is larger than ${PDF_INSPECTOR_MAX_MB} MB — choose a smaller file`);
   }
   const bytes = new Uint8Array(await file.arrayBuffer());
   const version = parsePdfVersion(bytes);
@@ -250,12 +244,12 @@ export async function inspectPdf(
     formFieldCount = 0;
   }
 
-  // Images via pdf.js (skipped for encrypted files and for very
-  // long documents — the structure above is the core report).
+  // Images via pdf.js (skipped for encrypted files; every page is
+  // walked in order, however long the document).
   // Fonts come from the pdf-lib walk above, not from pdf.js.
   let imageCount = 0;
   let imagesCounted = false;
-  if (!encrypted && pageCount <= PDF_INSPECTOR_MAX_PAGES) {
+  if (!encrypted) {
     const pdfjs = await loadPdfJs();
     const standardFontDataUrl = options?.standardFontDataUrl ?? defaultStandardFontDataUrl();
     try {

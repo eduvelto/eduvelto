@@ -52,7 +52,7 @@ export function FractionCalculatorTool() {
     return fractionSteps(op, an, ad, bn, bd);
   }, [result, an, ad, bn, bd, op]);
   const clear = () => { setANum(''); setADen(''); setBNum(''); setBDen(''); };
-  const loadExample = () => { setANum('১'); setADen('২'); setBNum('১'); setBDen('৩'); setOp('add'); };
+  const loadExample = () => { const d = lang === 'bn' ? ['১', '২', '১', '৩'] : ['1', '2', '1', '3']; setANum(d[0]); setADen(d[1]); setBNum(d[2]); setBDen(d[3]); setOp('add'); };
   const summary = result && an !== null && ad !== null && bn !== null && bd !== null
     ? `${an}/${ad} ${OP_SYMBOL[op]} ${bn}/${bd} = ${result.text} (${result.decimal}, ${fractionToPercent(result)})`
     : '';

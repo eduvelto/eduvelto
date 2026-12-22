@@ -18,7 +18,7 @@ import { formatBytes } from '../../lib/tools/imageCanvas';
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, errorStyle, resultStyle, noteStyle,
-  Tile, tileGridStyle, PrivacyNote, isOverLimit, previewStyle,
+  Tile, tileGridStyle, previewStyle,
 } from './toolShared';
 
 const FORMATS: { value: ConvertOutputFormat; bn: string; en: string }[] = [
@@ -27,7 +27,6 @@ const FORMATS: { value: ConvertOutputFormat; bn: string; en: string }[] = [
   { value: 'webp', bn: 'WebP', en: 'WebP' },
   { value: 'ico', bn: 'ICO (আইকন)', en: 'ICO (icon)' },
 ];
-const MAX_BATCH = 20;
 
 interface ResultRow extends BatchConvertItem {
   url: string | null;
@@ -73,15 +72,10 @@ export function ImageFormatConverterTool() {
       if (!next.type.startsWith('image/') && !/\.(jpe?g|png|webp|avif|jfif|bmp|gif)$/i.test(next.name)) {
         problem = 'not-image'; continue;
       }
-      if (isOverLimit(next)) { problem = 'too-big'; continue; }
       accepted.push(next);
     }
     setFiles((prev) => {
       const merged = [...prev, ...accepted];
-      if (merged.length > MAX_BATCH) {
-        setError('too-many');
-        return merged.slice(0, MAX_BATCH);
-      }
       if (problem) setError(problem);
       return merged;
     });
@@ -142,7 +136,7 @@ export function ImageFormatConverterTool() {
           <div>
             <label style={labelStyle} htmlFor="format-converter-file">{t({ bn: 'ছবির ফাইল', en: 'Image file' })}</label>
             <input id="format-converter-file" style={inputStyle} type="file" accept="image/*" multiple onChange={(e) => addFiles(e.target.files)} />
-            <p style={noteStyle}>{t({ bn: `একসঙ্গে সর্বোচ্চ ${MAX_BATCH}টি ছবি — টেনে ছাড়া বা পেস্টও করা যায়।`, en: `Up to ${MAX_BATCH} images at once — drag-and-drop or paste works too.` })}</p>
+            <p style={noteStyle}>{t({ bn: 'যত খুশি ছবি একসঙ্গে দিন — একে একে রূপান্তর হবে। টেনে ছাড়া বা পেস্টও করা যায়।', en: 'Add as many images as you like — they convert one by one. Drag-and-drop or paste works too.' })}</p>
           </div>
           <div>
             <label style={labelStyle} htmlFor="format-converter-output">{t({ bn: 'নতুন ধরন', en: 'New format' })}</label>
@@ -183,17 +177,14 @@ export function ImageFormatConverterTool() {
           ) : null}
         </div>
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP, AVIF, BMP বা GIF)।', en: 'Choose an image file (JPG, PNG, WebP, AVIF, BMP or GIF).' })
             : error === 'heic'
               ? t({ bn: 'HEIC/HEIF ছবি এই টুলে খোলে না — HEIC থেকে JPG টুলটি ব্যবহার করুন।', en: 'HEIC/HEIF photos do not open in this tool — use the HEIC to JPG tool.' })
-              : error === 'too-big'
-                ? t({ bn: 'একটি ছবি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One photo is over 10 MB — choose a smaller photo.' })
-                : error === 'too-many'
-                  ? t({ bn: `একসঙ্গে সর্বোচ্চ ${MAX_BATCH}টি ছবি রাখা হয়েছে — বাকিগুলো বাদ গেছে।`, en: `Only the first ${MAX_BATCH} images were kept — the rest were skipped.` })
+
+
                   : t({ bn: 'রূপান্তর করা যায়নি — ছবিটি নষ্ট হতে পারে বা ব্রাউজার এই ধরন খুলতে পারে না।', en: 'Could not convert — the image may be corrupt or in a format this browser cannot open.' })}
         </p>
       ) : null}

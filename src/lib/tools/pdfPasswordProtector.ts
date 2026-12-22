@@ -27,7 +27,6 @@
  */
 
 export const PDF_PROTECT_MIN_PASSWORD = 4;
-export const PDF_PROTECT_MAX_MB = 10;
 
 /** QPDF command exit codes: 0 = success, 2 = error (incl. bad password). */
 const QPDF_EXIT_OK = 0;
@@ -152,12 +151,8 @@ export async function protectPdf(
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('protectPdf needs a non-empty PDF file');
   }
-  // The size limit was exported and shown in the UI but never
-  // enforced here, and a non-PDF only failed inside qpdf with a
-  // generic message (depth8).
-  if (pdf.size > PDF_PROTECT_MAX_MB * 1024 * 1024) {
-    throw new Error(`This PDF is larger than ${PDF_PROTECT_MAX_MB} MB — choose a smaller file`);
-  }
+  // Any file size is accepted (owner order 22 Dec 2026); a non-PDF
+  // is refused here instead of failing inside qpdf generically.
   const header = new TextDecoder('latin1').decode(
     new Uint8Array(await pdf.slice(0, 5).arrayBuffer()),
   );

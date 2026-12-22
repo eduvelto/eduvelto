@@ -43,6 +43,7 @@ export const CAPTION_STYLES: CaptionStyle[] = [
   { id: 'minimal', nameBn: 'মিনিমাল', nameEn: 'Minimal', color: '#ffffff', highlight: '#ffffff', bg: 'rgba(0,0,0,0.0)', fontScale: 0.046, bold: false },
 ];
 
+// Cue-shape sanity (readable caption lines), not a file/input cap — kept.
 const MAX_WORDS_PER_CUE = 7;
 const MAX_CHARS_PER_CUE = 42;
 

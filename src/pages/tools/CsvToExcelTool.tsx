@@ -22,6 +22,7 @@ const errorStyle: CSSProperties = {
 // v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
 // pdfSample (native path: cache + share sheet) — no local copy.
 const SAMPLE_CSV = 'নাম,রোল,নম্বর\nরহিম,1,85\nকরিম,2,90\nসালমা,3,78';
+const SAMPLE_CSV_EN = 'Name,Roll,Marks\nRahim,1,85\nKarim,2,90\nSalma,3,78';
 
 // Numbers stay numbers in the sheet (the tool's promise): a plain
 // numeric cell (Latin or Bangla digits) becomes a numeric Excel cell.
@@ -33,7 +34,7 @@ function toExcelCell(value: string): string | number {
 
 export function CsvToExcelTool() {
   const { t, lang } = useLanguage();
-  const [csv, setCsv] = useState(SAMPLE_CSV);
+  const [csv, setCsv] = useState(lang === 'bn' ? SAMPLE_CSV : SAMPLE_CSV_EN);
   const [delimiter, setDelimiter] = useState<',' | ';' | '\t' | 'auto'>('auto');
   const [hasHeader, setHasHeader] = useState(true);
   const [sheetName, setSheetName] = useState('Sheet1');
@@ -59,7 +60,6 @@ export function CsvToExcelTool() {
 
   async function handleFile(file: File | null): Promise<void> {
     if (!file) return;
-    if (file.size > 10 * 1024 * 1024) { setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })); return; }
     setCsv(await file.text());
     setError(null);
     setDone(null);
@@ -109,7 +109,7 @@ export function CsvToExcelTool() {
         <textarea id="c2e-input" style={{ ...inputStyle, minHeight: 140 }} value={csv} onChange={(e) => setCsv(e.target.value)} placeholder={t({ bn: 'নাম,রোল,নম্বর', en: 'Name,Roll,Marks' })} />
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => setCsv(SAMPLE_CSV)} />
+        <ExampleButton onLoad={() => setCsv(lang === 'bn' ? SAMPLE_CSV : SAMPLE_CSV_EN)} />
         <ClearButton onClear={() => setCsv('')} disabled={csv === ''} />
       </ButtonRow>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 12 }}>

@@ -15,7 +15,7 @@ import { todayIsoDate } from '../../lib/tools/certificateMaker';
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, noteStyle, errorStyle, resultStyle,
-  Tile, tileGridStyle, PrivacyNote, isOverLimit, previewStyle,
+  Tile, tileGridStyle, previewStyle,
 } from './toolShared';
 
 const POSITIONS: { value: NameDobPosition; bn: string; en: string }[] = [
@@ -72,11 +72,6 @@ export function NameDobPhotoTool() {
       setError('not-image');
       return;
     }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError('too-big');
-      return;
-    }
     setFile(next);
   }
 
@@ -87,7 +82,7 @@ export function NameDobPhotoTool() {
       return;
     }
     const size = Number(fontSize);
-    if (!Number.isFinite(size) || size < 12 || size > 200) {
+    if (!Number.isFinite(size) || size <= 0) {
       setError('bad-size');
       return;
     }
@@ -179,18 +174,15 @@ export function NameDobPhotoTool() {
           {t({ bn: 'ছবিতে বসান', en: 'Add to photo' })}
         </Button>
       </div>
-      <PrivacyNote />
       <p style={noteStyle}>{t({ bn: 'নাম বা জন্মতারিখ — যেকোনো একটি দিলেই চলবে; অন্যটি খালি রাখুন। লম্বা নাম ছবির ভেতরে মানিয়ে ছোট হয়ে বসবে।', en: 'Name or date of birth — either one alone works; leave the other empty. A long name is condensed to fit inside the photo.' })}</p>
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' })
               : error === 'no-name'
                 ? t({ bn: 'নাম, জন্মতারিখ, অথবা দুটোই দিন — একটি ছাড়া ছবিতে কিছু বসানো যাবে না।', en: 'Enter a name, a date of birth, or both — nothing can be added without one.' })
                 : error === 'bad-size'
-                  ? t({ bn: 'অক্ষরের আকার ১২ থেকে ২০০ পিক্সেলের মধ্যে দিন।', en: 'Font size must be between 12 and 200 pixels.' })
+                  ? t({ bn: 'অক্ষরের আকার ০-এর বেশি একটি সংখ্যা দিন (পিক্সেল)।', en: 'Font size must be a number above 0 (pixels).' })
                   : error === 'future-dob'
                     ? t({ bn: 'জন্মতারিখ ভবিষ্যতের হতে পারে না — সঠিক তারিখ বাছুন।', en: 'A date of birth cannot be in the future — pick the correct date.' })
                     : error === 'too-large-text'

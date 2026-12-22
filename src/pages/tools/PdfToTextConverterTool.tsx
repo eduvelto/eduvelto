@@ -4,12 +4,12 @@
 // optional page range extracts only the chosen pages. Honest limits: a
 // scanned / image PDF has no text layer to extract, so the tool says
 // so instead of delivering empty text; complex layouts extract as
-// plain text and layout is not preserved. Max file size 20 MB.
+// plain text and layout is not preserved. Any file size / page count.
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, ToolSection, errorStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
-import { PDF_TO_TEXT_MAX_MB, PDF_TO_TEXT_MAX_PAGES, PDF_TO_TEXT_MIN_TEXT_CHARS, extractPdfText, textFileName, validatePdfTextFile, type PdfTextResult } from '../../lib/tools/pdfToText';
-import { normalizeBanglaDigits, parsePageSelection } from '../../lib/tools/pdfSplitter';
+import { PDF_TO_TEXT_MIN_TEXT_CHARS, extractPdfText, textFileName, validatePdfTextFile, type PdfTextResult } from '../../lib/tools/pdfToText';
+import { parsePageSelection } from '../../lib/tools/pdfSplitter';
 import { baseNameOf } from '../../lib/tools/pdfToJpg';
 
 export function PdfToTextConverterTool() {
@@ -52,18 +52,6 @@ export function PdfToTextConverterTool() {
     try {
       let pages: number[] | undefined;
       if (pageRange.trim() !== '') {
-        // A single range wider than the page cap can never extract;
-        // reject it before parsing expands it page by page.
-        const tooWide = normalizeBanglaDigits(pageRange)
-          .split(',')
-          .some((token) => {
-            const m = /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(token);
-            return m !== null && Number(m[2]) - Number(m[1]) + 1 > PDF_TO_TEXT_MAX_PAGES;
-          });
-        if (tooWide) {
-          setError(`extracts up to ${PDF_TO_TEXT_MAX_PAGES} pages at a time`);
-          return;
-        }
         try {
           // Syntax + Bangla digits here; the real page-count bound is
           // checked inside extractPdfText once the PDF is open.
@@ -107,8 +95,8 @@ export function PdfToTextConverterTool() {
       descEn="Extract text from a PDF, keeping line breaks, and copy it as plain text.">
       <p style={noteStyle}>
         {t({
-          bn: `সর্বোচ্চ ফাইল সাইজ ${PDF_TO_TEXT_MAX_MB} MB। একবারে সর্বোচ্চ ${PDF_TO_TEXT_MAX_PAGES} পাতা — বড় পিডিএফের জন্য নিচে পাতার পরিসর বেছে নিন।`,
-          en: `Maximum file size ${PDF_TO_TEXT_MAX_MB} MB. At most ${PDF_TO_TEXT_MAX_PAGES} pages at a time — for a longer PDF, choose a page range below.`,
+          bn: 'যেকোনো আকারের ফাইল, যত পাতাই হোক — সব পাতার লেখা বের হবে। শুধু কিছু পাতা চাইলে নিচে পরিসর বেছে নিন।',
+          en: 'Any file size, any number of pages — every page is extracted. Choose a page range below if you only want some pages.',
         })}
       </p>
 
@@ -182,9 +170,7 @@ export function PdfToTextConverterTool() {
             ? t({ bn: 'পাতার পরিসর ঠিক নেই — যেমন "1,3-5" বা "১,৩-৫" লিখুন, অথবা খালি রাখুন।', en: 'The page range is not valid — write e.g. "1,3-5", or leave it empty.' })
             : error.includes('out of range')
               ? t({ bn: 'পরিসরের কোনো পাতা এই পিডিএফে নেই — মোট পাতা অনুযায়ী পরিসর ঠিক করুন।', en: error })
-              : error.includes('at a time')
-                ? t({ bn: `একবারে সর্বোচ্চ ${PDF_TO_TEXT_MAX_PAGES} পাতা বের করা যায় — ওপরে পাতার পরিসর বেছে আবার চেষ্টা করুন।`, en: error })
-                : t({ bn: 'ফাইলটি পড়া যায়নি — ফাইলটি সত্যিই পিডিএফ কি না, পাসওয়ার্ড দেওয়া কি না, আর সাইজ সীমার মধ্যে আছে কি না দেখুন।', en: 'Could not read this file — check that it is really a PDF, is not password-protected, and is within the size limit.' })}
+              : t({ bn: 'ফাইলটি পড়া যায়নি — ফাইলটি সত্যিই পিডিএফ কি না আর পাসওয়ার্ড দেওয়া কি না দেখুন।', en: 'Could not read this file — check that it is really a PDF and is not password-protected.' })}
         </p>
       )}
 

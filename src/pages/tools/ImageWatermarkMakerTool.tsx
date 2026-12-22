@@ -20,8 +20,8 @@ import {
 } from '../../lib/tools/imageWatermark';
 import {
   cardStyle, fmtBytes, gridStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import {
   ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike,
@@ -119,7 +119,6 @@ export function ImageWatermarkMakerTool() {
     if (!next) { setFile(null); return; }
     if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
     if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
     const img = new Image();
@@ -197,15 +196,14 @@ export function ImageWatermarkMakerTool() {
             style={inputStyle}
             type="text"
             value={text}
-            maxLength={40}
             onChange={(e) => { invalidate(); setText(e.target.value); }}
             placeholder="Eduvelto"
             aria-describedby="img-wm-text-hint"
           />
           <p id="img-wm-text-hint" style={noteStyle}>
             {t({
-              bn: `সর্বোচ্চ ${localNum(lang, 40)} অক্ষর। লম্বা লেখা ছবির প্রস্থে মানিয়ে ছোট হয়ে বসে।`,
-              en: 'Up to 40 characters. Long text shrinks to fit the image width.',
+              bn: 'লম্বা লেখা ছবির প্রস্থে মানিয়ে ছোট হয়ে বসে।',
+              en: 'Long text shrinks to fit the image width.',
             })}
           </p>
         </div>
@@ -263,7 +261,6 @@ export function ImageWatermarkMakerTool() {
         <Button onClick={() => { invalidate(); setText('Eduvelto'); }}>{t({ bn: 'উদাহরণ লোড করুন', en: 'Load example' })}</Button>
         {file || text ? <ClearButton onClear={handleClear} /> : null}
       </div>
-      <PrivacyNote />
       <ImageErrorText error={error} failedBn="ওয়াটারমার্ক বসানো যায়নি — আবার চেষ্টা করুন।" failedEn="Could not add the watermark — please try again." />
       {resultUrl && result && imgEl ? (
         <div style={resultStyle} role="status">

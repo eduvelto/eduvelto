@@ -78,6 +78,13 @@ describe('TextToPdfTool rendered HTML', () => {
     expect(html).toContain('পাতার নম্বর দিন');
   });
 
+  it('defaults the page size to A4, not Letter (audit claim check)', async () => {
+    const html = await renderTool('en');
+    expect(html).toMatch(/<option value="a4"[^>]*selected/);
+    expect(html).not.toMatch(/<option value="letter"[^>]*selected/);
+    expect(html.indexOf('value="a4"')).toBeLessThan(html.indexOf('value="letter"'));
+  });
+
   it('empty state shows no download link and no result', async () => {
     const html = await renderTool();
     expect(html).not.toContain('text.pdf');

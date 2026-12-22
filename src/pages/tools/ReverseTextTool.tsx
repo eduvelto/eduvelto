@@ -50,6 +50,8 @@ const resultStyle: CSSProperties = {
 
 const EXAMPLE_TEXT = 'হ্যালো বিশ্ব\nHello world 👋';
 
+const EXAMPLE_TEXT_EN = 'Hello world 👋\nEduvelto';
+
 export function ReverseTextTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -71,7 +73,7 @@ export function ReverseTextTool() {
   function loadExample(): void {
     clearResults();
     setMode('characters');
-    setInput(EXAMPLE_TEXT);
+    setInput(lang === 'bn' ? EXAMPLE_TEXT : EXAMPLE_TEXT_EN);
   }
 
   function handleRun(): void {

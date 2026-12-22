@@ -63,6 +63,9 @@ const listStyle: CSSProperties = {
 const EXAMPLE_TEXT =
   'দেখুন https://eduvelto.com/bn/tools এবং www.example.com — আরও https://en.wikipedia.org/wiki/Example_(disambiguation) আছে, শেষে https://example.com/page।';
 
+const EXAMPLE_TEXT_EN =
+  'See https://eduvelto.com/en/tools and www.example.com — there is also https://en.wikipedia.org/wiki/Example_(disambiguation), and finally https://example.com/page.';
+
 export function ExtractUrlsTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -80,7 +83,7 @@ export function ExtractUrlsTool() {
 
   function loadExample(): void {
     clearResults();
-    setInput(EXAMPLE_TEXT);
+    setInput(lang === 'bn' ? EXAMPLE_TEXT : EXAMPLE_TEXT_EN);
   }
 
   function handleRun(): void {

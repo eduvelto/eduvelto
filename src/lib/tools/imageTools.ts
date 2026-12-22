@@ -7,9 +7,6 @@
 // downloads live in the page components.
 // Pure logic: no React, no network, no storage.
 
-/** Upload size guard shared by the image tools (10 MB). */
-export const MAX_IMAGE_FILE_BYTES = 10 * 1024 * 1024;
-
 export interface GridCell {
   index: number;
   row: number;

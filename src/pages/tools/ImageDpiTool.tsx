@@ -20,7 +20,7 @@ import { parseLocalizedNumber, toBanglaDigits } from '../../lib/tools/banglaDigi
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, noteStyle, errorStyle, resultStyle,
-  Tile, tileGridStyle, PrivacyNote, isOverLimit,
+  Tile, tileGridStyle,
 } from './toolShared';
 
 export function ImageDpiTool() {
@@ -63,11 +63,6 @@ export function ImageDpiTool() {
     setError(null);
     if (!next) {
       setFile(null);
-      return;
-    }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError('too-big');
       return;
     }
     if (!isSupportedDpiFile(next)) {
@@ -213,7 +208,6 @@ export function ImageDpiTool() {
           {t({ bn: 'DPI বদলান', en: 'Change DPI' })}
         </Button>
       </div>
-      <PrivacyNote />
       <p style={noteStyle}>
         {t({
           bn: 'DPI বদলালে ছবির চেহারা বদলায় না — শুধু প্রিন্ট/প্রকাশনার জন্য লেখা DPI মানটি বদলায়।',
@@ -224,8 +218,7 @@ export function ImageDpiTool() {
         <p style={errorStyle} role="alert">
           {error === 'unsupported'
             ? t({ bn: 'শুধু JPG ও PNG ফাইলের DPI বদলানো যায় — WebP, GIF বা অন্য ধরনের ফাইলে DPI লেখার জায়গা নেই।', en: 'Only JPG and PNG files support DPI changes — WebP, GIF and other formats have no DPI field to rewrite.' })
-            : error === 'too-big'
-              ? t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' })
+
               : error === 'bad-dpi'
                 ? t({ bn: 'DPI ১ থেকে ১০০০০-এর মধ্যে পূর্ণসংখ্যা দিন।', en: 'Enter a whole-number DPI between 1 and 10000.' })
                 : t({ bn: 'DPI পড়া বা বদলানো যায়নি — ফাইলটি নষ্ট হতে পারে।', en: 'Could not read or change the DPI — the file may be corrupt.' })}

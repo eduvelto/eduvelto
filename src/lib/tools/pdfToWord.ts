@@ -54,8 +54,6 @@ import { baseNameOf, isPdfFile } from './pdfToJpg';
 import { downloadBlobInApp } from '../nativeFileDownload';
 import { isNativeApp } from '../isNativeApp';
 
-export const PDF_TO_WORD_MAX_MB = 10;
-export const PDF_TO_WORD_MAX_PAGES = 50;
 /** Fewer readable characters than this in the whole PDF = no text layer. */
 export const PDF_TO_WORD_MIN_TEXT_CHARS = 20;
 
@@ -385,7 +383,7 @@ export async function extractPdfText(
   if (!isPdfFile(pdf, (pdf as File).name)) {
     throw new Error('extractPdfText needs a PDF file');
   }
-  const maxPages = options?.maxPages ?? PDF_TO_WORD_MAX_PAGES;
+  const maxPages = options?.maxPages ?? Number.POSITIVE_INFINITY;
   const { doc } = await openPdfDocument(pdf, options?.standardFontDataUrl);
   if (doc.numPages > maxPages) {
     throw new Error(

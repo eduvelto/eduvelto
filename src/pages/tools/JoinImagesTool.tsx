@@ -1,7 +1,7 @@
 // Eduvelto — Join multiple images tool UI (pi7 image-tools build, 5 Dec 2026).
 //
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Joins 2–6 images into one strip via canvas.
+// Joins 2 or more images into one strip via canvas.
 // Depth-4 (17 Dec 2026): images can be added in more than one pick,
 // removed and reordered one by one; drag/drop + paste; clear/reset;
 // stale-result invalidation; gap accepts Bangla digits; WebP +
@@ -12,21 +12,21 @@ import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { renderJoinedImages, JOIN_MIN_IMAGES, JOIN_MAX_IMAGES, type JoinDirection } from '../../lib/tools/joinImages';
+import { renderJoinedImages, JOIN_MIN_IMAGES, type JoinDirection } from '../../lib/tools/joinImages';
 import { formatBytes } from '../../lib/tools/imageCanvas';
 import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import type { ImageMime } from '../../lib/tools/imageConvert';
 import { ToolSection } from './eduToolUi';
 import {
   inputStyle, labelStyle, gridStyle, noteStyle, errorStyle, resultStyle,
-  Tile, tileGridStyle, PrivacyNote, isOverLimit, previewStyle,
+  Tile, tileGridStyle, previewStyle,
 } from './toolShared';
 import {
   ClearButton, DropArea, isAcceptedImage, isHeicLike,
   imageOutputName, localNum, QualityField, usePasteFiles,
 } from './imageToolShared';
 
-type JoinError = 'too-many' | 'too-few' | 'not-image' | 'heic' | 'too-big' | 'bad-gap' | 'failed' | null;
+type JoinError = 'too-few' | 'not-image' | 'heic' | 'bad-gap' | 'failed' | null;
 
 const smallButtonStyle = {
   minWidth: 44,
@@ -63,15 +63,13 @@ export function JoinImagesTool() {
     setResult(null);
   }
 
-  /** Append picked images to the current list (up to the max). */
+  /** Append picked images to the current list. */
   function addFiles(picked: File[]): void {
     if (picked.length === 0) return;
     invalidate();
     setError(null);
     if (picked.some((f) => isHeicLike(f))) { setError('heic'); return; }
     if (picked.some((f) => !isAcceptedImage(f))) { setError('not-image'); return; }
-    if (picked.some((f) => isOverLimit(f))) { setError('too-big'); return; }
-    if (files.length + picked.length > JOIN_MAX_IMAGES) { setError('too-many'); return; }
     setFiles([...files, ...picked]);
   }
 
@@ -143,12 +141,12 @@ export function JoinImagesTool() {
       id="join-images-title"
       titleBn="একাধিক ছবি জোড়া দিন"
       titleEn="Join multiple images"
-      descBn="২ থেকে ৬টি ছবি পাশাপাশি বা উপর-নিচে এক ফাইলে জোড়া দিন।"
-      descEn="Join 2 to 6 images into one file, side by side or stacked."
+      descBn="২টি বা তার বেশি ছবি পাশাপাশি বা উপর-নিচে এক ফাইলে জোড়া দিন।"
+      descEn="Join 2 or more images into one file, side by side or stacked."
     >
       <div style={gridStyle}>
         <DropArea multiple onFiles={addFiles}>
-          <label style={labelStyle} htmlFor="join-images-files">{t({ bn: 'ছবির ফাইল (২–৬টি)', en: 'Image files (2–6)' })}</label>
+          <label style={labelStyle} htmlFor="join-images-files">{t({ bn: 'ছবির ফাইল (২টি বা বেশি)', en: 'Image files (2 or more)' })}</label>
           <input
             id="join-images-files"
             ref={fileInputRef}
@@ -253,19 +251,15 @@ export function JoinImagesTool() {
         </Button>
         {files.length > 0 ? <ClearButton onClear={handleClear} /> : null}
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
-          {error === 'too-many'
-            ? t({ bn: 'একবারে সর্বোচ্চ ৬টি ছবি জোড়া যায় — ৬টি বা কম রাখুন।', en: 'At most 6 images can be joined at once — keep 6 or fewer.' })
-            : error === 'too-few'
+          {error === 'too-few'
               ? t({ bn: 'জোড়া দিতে কমপক্ষে ২টি ছবি লাগবে।', en: 'At least 2 images are needed to join.' })
               : error === 'heic'
                 ? t({ bn: 'HEIC ছবি এই টুলে সরাসরি খোলে না — আগে HEIC to JPG টুল দিয়ে JPG করে নিন।', en: 'HEIC photos do not open directly in this tool — convert to JPG first with the HEIC to JPG tool.' })
                 : error === 'not-image'
                   ? t({ bn: 'শুধু ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose image files only (JPG, PNG, WebP or similar).' })
-                  : error === 'too-big'
-                    ? t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'One file is over 10 MB — choose smaller files.' })
+
                     : error === 'bad-gap'
                       ? t({ bn: 'ফাঁক ০ থেকে ১০০ পিক্সেলের মধ্যে দিন।', en: 'Gap must be between 0 and 100 pixels.' })
                       : t({ bn: 'জোড়া দেওয়া যায়নি — ফাইলগুলো নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not join — the files may be corrupt or in an unsupported format.' })}

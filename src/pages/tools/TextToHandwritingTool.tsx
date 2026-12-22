@@ -8,7 +8,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolSection } from './eduToolUi';
-import { errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
+import { errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './toolShared';
 import { canvasToBlob, formatBytes } from '../../lib/tools/imageCanvas';
 import { charsPerLineForWidth, computeHandwritingLayout } from '../../lib/tools/textToHandwriting';
 import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
@@ -185,7 +185,6 @@ export function TextToHandwritingTool() {
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}
-      <PrivacyNote />
     </ToolSection>
   );
 }

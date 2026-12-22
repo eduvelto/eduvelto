@@ -11,8 +11,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { memeFontSize, memeMaxChars, wrapMemeText } from '../../lib/tools/faviconMeme';
 import {
   cardStyle, gridStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import {
   ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, usePasteFiles,
@@ -73,7 +73,6 @@ export function MemeGeneratorTool() {
     if (!next) { setFile(null); return; }
     if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
     if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
     const img = new Image();
@@ -126,11 +125,11 @@ export function MemeGeneratorTool() {
       <div style={{ ...gridStyle, marginTop: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="meme-top">{t({ bn: 'ওপরের লেখা', en: 'Top text' })}</label>
-          <input id="meme-top" style={inputStyle} type="text" value={topText} maxLength={80} onChange={(e) => { invalidate(); setTopText(e.target.value); }} placeholder="WHEN THE EXAM IS TOMORROW" />
+          <input id="meme-top" style={inputStyle} type="text" value={topText} onChange={(e) => { invalidate(); setTopText(e.target.value); }} placeholder="WHEN THE EXAM IS TOMORROW" />
         </div>
         <div>
           <label style={labelStyle} htmlFor="meme-bottom">{t({ bn: 'নিচের লেখা', en: 'Bottom text' })}</label>
-          <input id="meme-bottom" style={inputStyle} type="text" value={bottomText} maxLength={80} onChange={(e) => { invalidate(); setBottomText(e.target.value); }} placeholder="AND YOU HAVEN'T STUDIED" />
+          <input id="meme-bottom" style={inputStyle} type="text" value={bottomText} onChange={(e) => { invalidate(); setBottomText(e.target.value); }} placeholder="AND YOU HAVEN'T STUDIED" />
         </div>
       </div>
       {imgEl ? (
@@ -147,7 +146,6 @@ export function MemeGeneratorTool() {
           {t({ bn: 'উদাহরণ লোড করুন', en: 'Load example' })}
         </Button>
       </div>
-      <PrivacyNote />
       <ImageErrorText error={error} failedBn="মিম বানানো যায়নি — আবার চেষ্টা করুন।" failedEn="Could not make the meme — please try again." />
       {resultUrl && imgEl ? (
         <div style={resultStyle} role="status">

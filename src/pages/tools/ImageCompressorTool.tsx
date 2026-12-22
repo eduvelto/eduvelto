@@ -25,8 +25,6 @@ import {
   compressImageBatch,
   isHeicImageFile,
   parseTargetBytes,
-  IMAGE_COMPRESS_MAX_BATCH,
-  IMAGE_COMPRESS_MAX_MB,
   IMAGE_TARGET_PRESETS_KB,
   type BatchCompressItem,
   type ImageDomDeps,
@@ -157,7 +155,7 @@ export function realImageDeps(): ImageDomDeps {
   };
 }
 
-type CompressError = 'heic' | 'too-big' | 'not-image' | 'too-many' | 'bad-target' | 'failed' | null;
+type CompressError = 'heic' | 'not-image' | 'bad-target' | 'failed' | null;
 
 interface ResultRow extends BatchCompressItem {
   url: string | null;
@@ -231,18 +229,10 @@ export function ImageCompressorTool() {
         problem = 'not-image';
         continue;
       }
-      if (next.size > IMAGE_COMPRESS_MAX_MB * 1024 * 1024) {
-        problem = 'too-big';
-        continue;
-      }
       accepted.push(next);
     }
     setFiles((prev) => {
       const merged = [...prev, ...accepted];
-      if (merged.length > IMAGE_COMPRESS_MAX_BATCH) {
-        setError('too-many');
-        return merged.slice(0, IMAGE_COMPRESS_MAX_BATCH);
-      }
       setError(problem);
       return merged;
     });
@@ -440,8 +430,8 @@ export function ImageCompressorTool() {
           />
           <p style={noteStyle}>
             {t({
-              bn: `একসঙ্গে সর্বোচ্চ ${localNum(lang, IMAGE_COMPRESS_MAX_BATCH)}টি ছবি, প্রতিটি সর্বোচ্চ ${localNum(lang, IMAGE_COMPRESS_MAX_MB)} MB — ছবি টেনে এনে ছাড়তে বা পেস্টও (Ctrl+V) করতে পারেন।`,
-              en: `Up to ${IMAGE_COMPRESS_MAX_BATCH} images at once, each at most ${IMAGE_COMPRESS_MAX_MB} MB — you can also drag & drop images here, or paste them (Ctrl+V).`,
+              bn: 'যত খুশি ছবি একসঙ্গে দিন — একে একে কমপ্রেস হবে। ছবি টেনে এনে ছাড়তে বা পেস্টও (Ctrl+V) করতে পারেন।',
+              en: 'Add as many images as you like — they compress one by one. You can also drag & drop images here, or paste them (Ctrl+V).',
             })}
           </p>
         </div>
@@ -520,21 +510,13 @@ export function ImageCompressorTool() {
                 bn: 'HEIC ছবি এই টুলে চলে না — আগে HEIC to JPG টুল দিয়ে JPG করে নিন। বাকি ছবিগুলো রাখা হয়েছে।',
                 en: 'HEIC images do not work in this tool — convert them to JPG first with the HEIC to JPG tool. Your other images were kept.',
               })
-            : error === 'too-big'
-              ? t({
-                  bn: `একটি ছবি ${localNum(lang, IMAGE_COMPRESS_MAX_MB)} MB-এর বেশি — সেটি বাদ গেছে, বাকিগুলো রাখা হয়েছে।`,
-                  en: `One image is over ${IMAGE_COMPRESS_MAX_MB} MB — it was skipped and the rest were kept.`,
-                })
+
               : error === 'not-image'
                 ? t({
                     bn: 'একটি ফাইল ছবি নয় — সেটি বাদ গেছে। JPG, PNG, WebP বা এ জাতীয় ছবি বাছুন।',
                     en: 'One file is not an image — it was skipped. Choose JPG, PNG, WebP or similar images.',
                   })
-                : error === 'too-many'
-                  ? t({
-                      bn: `একসঙ্গে সর্বোচ্চ ${localNum(lang, IMAGE_COMPRESS_MAX_BATCH)}টি ছবি রাখা হয়েছে — বাকিগুলো বাদ গেছে।`,
-                      en: `Only the first ${IMAGE_COMPRESS_MAX_BATCH} images were kept — the rest were skipped.`,
-                    })
+
                   : error === 'bad-target'
                     ? t({
                         bn: 'লক্ষ্য আকার ঠিকমতো লিখুন — যেমন ২০, ৫০, ১০০ বা ২০০ KB।',
@@ -653,11 +635,7 @@ export function ImageCompressorTool() {
                           bn: 'HEIC ছবি — আগে HEIC to JPG টুল দিয়ে JPG করে নিন।',
                           en: 'HEIC image — convert it to JPG first with the HEIC to JPG tool.',
                         })
-                      : row.error === 'too-big'
-                        ? t({
-                            bn: `ছবিটি ${localNum(lang, IMAGE_COMPRESS_MAX_MB)} MB-এর বেশি।`,
-                            en: `The image is over ${IMAGE_COMPRESS_MAX_MB} MB.`,
-                          })
+
                         : row.error === 'not-image'
                           ? t({ bn: 'এটি ছবির ফাইল নয়।', en: 'This is not an image file.' })
                           : t({

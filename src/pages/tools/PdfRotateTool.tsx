@@ -75,11 +75,6 @@ export function PdfRotateTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null); setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -200,8 +195,8 @@ export function PdfRotateTool() {
             typeChip="PDF"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন, পেস্টও করা যায় — সর্বোচ্চ ৫০ MB।"
-            hintEn="Or click to choose a file, or paste one — at most 50 MB."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন, পেস্টও করা যায় — যেকোনো আকারের ফাইল চলবে।"
+            hintEn="Or click to choose a file, or paste one — any file size works."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

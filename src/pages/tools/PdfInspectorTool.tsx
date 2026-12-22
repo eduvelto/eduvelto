@@ -75,12 +75,6 @@ export function PdfInspectorTool() {
 
   function handleFile(selected: File | null): void {
     if (!selected) return;
-    if (selected.size > 20 * 1024 * 1024) {
-      setFile(null);
-      setResult(null);
-      setError(t({ bn: 'ফাইলটি ২০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 20 MB — choose a smaller file.' }));
-      return;
-    }
     setFile(selected);
     void runInspect(selected);
   }
@@ -111,7 +105,6 @@ export function PdfInspectorTool() {
         labelEn="PDF file"
         file={file}
         pageCount={result?.pageCount ?? null}
-        maxMb={20}
         onFile={handleFile}
         onClear={clearFile}
       />

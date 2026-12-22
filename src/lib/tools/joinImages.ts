@@ -1,6 +1,6 @@
 // Eduvelto — Join multiple images tool (pi7 image-tools build, 5 Dec 2026).
 //
-// Joins 2–6 images into one strip, horizontally or vertically, with a
+// Joins 2 or more images into one strip, horizontally or vertically, with a
 // gap and a background colour. All processing is 100% in the browser via
 // canvas; the images never leave the device. No AI involved.
 
@@ -10,7 +10,6 @@ import type { ImageDomDeps } from './imageCompressor';
 export type JoinDirection = 'horizontal' | 'vertical';
 
 export const JOIN_MIN_IMAGES = 2;
-export const JOIN_MAX_IMAGES = 6;
 
 export interface JoinImagesOptions {
   direction?: JoinDirection;
@@ -50,8 +49,8 @@ export function computeJoinLayout(
   direction: JoinDirection = 'horizontal',
   gap = 8,
 ): JoinLayout {
-  if (sizes.length < JOIN_MIN_IMAGES || sizes.length > JOIN_MAX_IMAGES) {
-    throw new Error(`Join needs ${JOIN_MIN_IMAGES}–${JOIN_MAX_IMAGES} images, got ${sizes.length}`);
+  if (sizes.length < JOIN_MIN_IMAGES) {
+    throw new Error(`Join needs at least ${JOIN_MIN_IMAGES} images, got ${sizes.length}`);
   }
   for (const s of sizes) {
     if (!Number.isFinite(s.width) || s.width <= 0 || !Number.isFinite(s.height) || s.height <= 0) {
@@ -113,8 +112,8 @@ export async function renderJoinedImages(
   options: JoinImagesOptions = {},
   deps: JoinImagesDeps = {},
 ): Promise<JoinImagesResult> {
-  if (files.length < JOIN_MIN_IMAGES || files.length > JOIN_MAX_IMAGES) {
-    throw new Error(`Join needs ${JOIN_MIN_IMAGES}–${JOIN_MAX_IMAGES} images, got ${files.length}`);
+  if (files.length < JOIN_MIN_IMAGES) {
+    throw new Error(`Join needs at least ${JOIN_MIN_IMAGES} images, got ${files.length}`);
   }
   const direction = options.direction ?? 'horizontal';
   const gap = options.gap ?? 8;
@@ -135,9 +134,30 @@ export async function renderJoinedImages(
   const createCanvas =
     deps.createCanvas ??
     ((w: number, h: number) => realImageDeps().createCanvas!(w, h) as unknown as JoinCanvas);
-  const images = await Promise.all(files.map((f) => loadImage(f)));
+  // Load one by one so a long batch does not decode every photo at once.
+  const images = [];
+  for (const f of files) images.push(await loadImage(f));
   const sizes = images.map((img) => ({ width: img.naturalWidth, height: img.naturalHeight }));
-  const layout = computeJoinLayout(sizes, direction, gap);
+  const rawLayout = computeJoinLayout(sizes, direction, gap);
+  // Crash-safe canvas cap (processing cap, not a file/count reject):
+  // a very long strip is scaled down proportionally to fit.
+  const JOIN_MAX_CANVAS_SIDE = 16384;
+  const JOIN_MAX_CANVAS_PIXELS = 64_000_000;
+  const scale = Math.min(
+    1,
+    JOIN_MAX_CANVAS_SIDE / Math.max(rawLayout.canvas.width, rawLayout.canvas.height),
+    Math.sqrt(JOIN_MAX_CANVAS_PIXELS / (rawLayout.canvas.width * rawLayout.canvas.height)),
+  );
+  const layout = scale >= 1 ? rawLayout : {
+    canvas: {
+      width: Math.max(1, Math.floor(rawLayout.canvas.width * scale)),
+      height: Math.max(1, Math.floor(rawLayout.canvas.height * scale)),
+    },
+    rects: rawLayout.rects.map((r) => ({
+      x: Math.floor(r.x * scale), y: Math.floor(r.y * scale),
+      w: Math.max(1, Math.floor(r.w * scale)), h: Math.max(1, Math.floor(r.h * scale)),
+    })),
+  };
   const canvas = createCanvas(layout.canvas.width, layout.canvas.height);
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Could not get a 2d canvas context to draw these images');

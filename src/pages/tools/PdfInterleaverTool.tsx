@@ -64,11 +64,6 @@ export function PdfInterleaverTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      clearSlot();
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       if (slot === 'fronts') {
@@ -131,21 +126,19 @@ export function PdfInterleaverTool() {
       <ToolHero titleBn="পিডিএফ একটার পর একটা সাজান" titleEn="Interleave PDF" descBn="দুই পাশের স্ক্যান আবার এক করুন: প্রথমে সব সামনের পাতা, তারপর উল্টে সব পেছনের পাতা স্ক্যান করুন — এই টুল পাতাগুলো একটার পর একটা সাজিয়ে আসল ডকুমেন্ট বানিয়ে দেবে।" descEn="Rebuild a double-sided document from a single-sided scanner: scan all fronts, flip the stack, scan all backs — this tool merges them page by page." />
       <PdfFilePicker
         id="pdf-int-fronts"
-        labelBn="প্রথম ফাইল — সামনের পাতাগুলো (সর্বোচ্চ ৫০ MB)"
-        labelEn="First file — the front pages (at most 50 MB)"
+        labelBn="প্রথম ফাইল — সামনের পাতাগুলো (যেকোনো আকার)"
+        labelEn="First file — the front pages (any size)"
         file={fronts}
         pageCount={frontCount || null}
-        maxMb={50}
         onFile={(f) => void handleFile(f, 'fronts')}
         onClear={() => { setFronts(null); setFrontCount(0); setError(null); clearResult(); }}
       />
       <PdfFilePicker
         id="pdf-int-backs"
-        labelBn="দ্বিতীয় ফাইল — পেছনের পাতাগুলো (সর্বোচ্চ ৫০ MB)"
-        labelEn="Second file — the back pages (at most 50 MB)"
+        labelBn="দ্বিতীয় ফাইল — পেছনের পাতাগুলো (যেকোনো আকার)"
+        labelEn="Second file — the back pages (any size)"
         file={backs}
         pageCount={backCount || null}
-        maxMb={50}
         disablePaste
         onFile={(f) => void handleFile(f, 'backs')}
         onClear={() => { setBacks(null); setBackCount(0); setError(null); clearResult(); }}

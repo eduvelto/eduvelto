@@ -1,15 +1,15 @@
 // Eduvelto — Image Grid Splitter tool UI (2 Dec 2026).
 //
-// Upload an image, pick rows × cols (2×2 to 5×5), and the browser
+// Upload an image, pick rows × cols (1×1 to 10×10), and the browser
 // splits it on a canvas into equal pieces — each with its own PNG
 // download. Grid geometry lives in
 // src/lib/tools/imageTools.ts.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
-import { MAX_IMAGE_FILE_BYTES, gridCells, type GridCell } from '../../lib/tools/imageTools';
+import { gridCells, type GridCell } from '../../lib/tools/imageTools';
 
-const ROW_COL_OPTIONS = [1, 2, 3, 4, 5];
+const ROW_COL_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 interface Piece {
   cell: GridCell;
@@ -74,12 +74,6 @@ export function ImageGridSplitterTool() {
     if (!next) {
       setFile(null);
       setFileName('');
-      return;
-    }
-    if (next.size > MAX_IMAGE_FILE_BYTES) {
-      setFile(null);
-      setFileName('');
-      setError('too-big');
       return;
     }
     if (!next.type.startsWith('image/')) {
@@ -211,14 +205,12 @@ export function ImageGridSplitterTool() {
 
       {error ? (
         <p style={errorStyle} role="alert">
-          {error === 'too-big'
-            ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : error === 'not-image'
+          {error === 'not-image'
               ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
               : error === 'unreadable'
                 ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not read the image — it may be corrupt or in an unsupported format.' })
                 : error === 'bad-grid'
-                  ? t({ bn: 'সারি ও কলাম ১ থেকে ৫-এর মধ্যে হতে হবে, আর ছবির পিক্সেলের চেয়ে বেশি ভাগ করা যায় না।', en: 'Rows and columns must be between 1 and 5, and the grid cannot be finer than the image pixels.' })
+                  ? t({ bn: 'সারি ও কলাম ১ থেকে ১০-এর মধ্যে হতে হবে, আর ছবির পিক্সেলের চেয়ে বেশি ভাগ করা যায় না।', en: 'Rows and columns must be between 1 and 10, and the grid cannot be finer than the image pixels.' })
                   : t({ bn: 'ছবি ভাগ করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not split the image — try again.' })}
         </p>
       ) : null}

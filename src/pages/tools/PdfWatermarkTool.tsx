@@ -17,8 +17,8 @@ import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 import { parsePageSelection } from '../../lib/tools/pdfSplitter';
 import {
   cardStyle, errorStyle, gridStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 const POSITIONS: { value: WatermarkPosition; bn: string; en: string }[] = [
@@ -65,11 +65,6 @@ export function PdfWatermarkTool() {
     if (!looksLikePdf(next)) {
       setFile(null);
       setError(t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
-      return;
-    }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' }));
       return;
     }
     try {
@@ -125,9 +120,9 @@ export function PdfWatermarkTool() {
       <div style={heroStyle}>
         <h2 id="pdf-watermark-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ ওয়াটারমার্ক', en: 'PDF Watermark' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতায় নিজের নাম বা লেখা ওয়াটারমার্ক হিসেবে বসান — সব পাতায় বা বাছা পাতায়।', en: 'Add your name or text as a watermark on PDF pages — every page or only the ones you choose.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকারের ফাইল', en: 'Any file size' })}</span>
       </div>
-      <PdfFilePicker id="pdf-wm-file" labelBn="পিডিএফ ফাইল" labelEn="PDF file" file={file} pageCount={pageCount} maxMb={10} onFile={(f) => void handleFile(f)} onClear={clearFile} />
+      <PdfFilePicker id="pdf-wm-file" labelBn="পিডিএফ ফাইল" labelEn="PDF file" file={file} pageCount={pageCount} onFile={(f) => void handleFile(f)} onClear={clearFile} />
       <div style={{ ...gridStyle, marginTop: 12 }}>
         <div>
           <label style={labelStyle} htmlFor="pdf-wm-text">{t({ bn: 'ওয়াটারমার্কের লেখা', en: 'Watermark text' })}</label>
@@ -183,7 +178,6 @@ export function PdfWatermarkTool() {
         <Button onClick={() => { setText('Eduvelto'); invalidate(); }}>{t({ bn: 'উদাহরণ লোড করুন', en: 'Load example' })}</Button>
       </div>
       {file ? <PdfOutputNameField id="pdf-wm-output-name" value={outputName} onChange={setOutputName} /> : null}
-      <PrivacyNote />
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
       {result ? (
         <div style={resultStyle} role="status">

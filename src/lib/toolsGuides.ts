@@ -581,7 +581,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `ধরুন আপনার তিনটি ছবি আছে — একটি নোটের, একটি সার্টিফিকেটের ও একটি ফরমের। তিনটি বাছলে পাবেন ৩ পাতার একটি পিডিএফ, প্রতিটি পাতায় একটি করে ছবি, আপনার সাজানো ক্রমে।`,
       faq: [
         { q: `কোন ছবির ফরম্যাট চলে?`, a: `JPG, PNG ও WebP চলে। অন্য ফরম্যাটের ছবি JPEG-এ বদলে নেওয়া হয়, তাই বেশিরভাগ ছবিই কাজ করবে।` },
-        { q: `এক ছবির সর্বোচ্চ আকার কত?`, a: `প্রতিটি ছবি ১০ MB-এর মধ্যে হতে হবে। এর বেশি হলে ছোট করে নিন, তারপর বাছুন।` },
+        { q: `এক ছবির আকার কত বড় হতে পারে?`, a: `প্রতিটি ছবি যেকোনো আকারের হতে পারে — আকারের কোনো সীমা নেই, বড় ছবিতে সময় একটু বেশি লাগতে পারে।` },
         { q: `৫টির বেশি ছবি হলে কী হয়?`, a: `৫টির বেশি ছবি হলেও একইভাবে PDF তৈরি হয় — প্রতিটি ছবি একটি পাতা হয়, তারপর তৈরি ফাইলটি ডাউনলোড করুন।` },
         { q: `ডাউনলোড করতে কি বিজ্ঞাপন দেখতে হবে?`, a: `না। কনভার্সন ও ডাউনলোড সম্পূর্ণ ফ্রি। টুল ব্যবহার বা ফাইল ডাউনলোড করতে কখনোই বিজ্ঞাপন দেখা বা ক্লিক করা লাগবে না।` },
       ],
@@ -595,11 +595,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Set the page size (A4, Letter or same as image), the fit and the margin (0–50 mm, Bangla digits work), optionally name the PDF, then click Make PDF.`,
         `Download the finished PDF.`,
       ],
-      formula: `Key rule: JPG, PNG and WebP images work; other images are converted to JPEG first. Each image must be within 10 MB. Each image is placed on an A4 page, keeping its aspect ratio.`,
+      formula: `Key rule: JPG, PNG and WebP images work; other images are converted to JPEG first. Each image can be any size. Each image is placed on an A4 page, keeping its aspect ratio.`,
       example: `Suppose you have three images — a note, a certificate and a form. Choose all three to get a 3-page PDF, one image per page, in the order you arranged.`,
       faq: [
         { q: `Which image formats work?`, a: `JPG, PNG and WebP work. Other formats are converted to JPEG first, so most images will work.` },
-        { q: `What is the maximum size of one image?`, a: `Each image must be within 10 MB. If one is bigger, shrink it first, then choose it.` },
+        { q: `How large can one image be?`, a: `Each image can be any size — there is no size limit, though very large images may take a little longer.` },
         { q: `What if I add more than 5 images?`, a: `More than 5 images work the same way — each image becomes one page, then download the finished PDF.` },
         { q: `Do I have to watch an ad to download?`, a: `No. Conversion and download are completely free. You never need to watch or click an ad to use this tool or download your file. Ads, when shown, appear separately on the page and do not affect your download.` },
       ],
@@ -691,11 +691,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `JPG কোয়ালিটি ৫০%–১০০% ঠিক করুন। দরকারে পাতার পরিসর (1-3, 5 — বাংলা সংখ্যাও চলবে) ও নামের শুরু বদলান। অপশন বদলালে আগের ছবি মুছে যাবে।`,
         `ছবি একে একে বা সব ZIP হিসেবে ডাউনলোড করুন। ফলাফলে আসল ও ছবির মোট আকার দেখা যাবে।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ১০ MB, একবারে সর্বোচ্চ ৫০ পাতা। মান: ১× = ৭২, ১.৫× = ১০৮, ২× = ১৪৪, ৩× = ২১৬ DPI, বড়টি ৩০০ DPI। PNG-তে মান হারায় না, ফাইল বড় হয়। একই পাতা দুবার লিখলে একবারই তৈরি হয়।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে, একবারে সব পাতা। মান: ১× = ৭২, ১.৫× = ১০৮, ২× = ১৪৪, ৩× = ২১৬ DPI, বড়টি ৩০০ DPI। PNG-তে মান হারায় না, ফাইল বড় হয়। একই পাতা দুবার লিখলে একবারই তৈরি হয়।`,
       example: `উদাহরণ: ৩ পাতার PDF ২× (১৪৪ DPI) ও ৯০% কোয়ালিটিতে রূপান্তর করলে ৩টি ছবি হয় — report-p1.jpg, report-p2.jpg ও report-p3.jpg।`,
       faq: [
         { q: `পাসওয়ার্ড দেওয়া PDF কি চলবে?`, a: `না। আগে পাসওয়ার্ড সরিয়ে নিন, তারপর ফাইলটি বাছুন।` },
-        { q: `৫০ পাতার বেশি হলে?`, a: `পরিসরে 1-50 লিখে প্রথম ৫০ পাতা, তারপর 51-100 লিখে পরেরগুলো নিন।` },
+        { q: `অনেক পাতার ফাইল হলে?`, a: `সব পাতাই একবারে তৈরি হয়; চাইলে পরিসরে 1-50 লিখে শুধু প্রথম ৫০ পাতাও নেওয়া যায়।` },
         { q: `কোন DPI বেছে নেব?`, a: `সাধারণ কাজে ১.৫× (১০৮ DPI) যথেষ্ট। প্রিন্টের জন্য ২×, ৩× বা ৩০০ DPI, ফাইল বড় হবে।` },
       ],
     },
@@ -708,11 +708,11 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Set JPG quality 50%–100%. If needed, write a page range (1-3, 5 — Bangla digits work) and change the name start. Changing an option clears old images.`,
         `Download images one by one or all as a ZIP. The result shows the original and total image sizes.`,
       ],
-      formula: `Rules: at most 10 MB and 50 pages at a time. Quality: 1× = 72, 1.5× = 108, 2× = 144, 3× = 216 DPI, largest 300 DPI. PNG loses no quality but files are larger. A page listed twice is made once.`,
+      formula: `Rules: any file size and any number of pages at a time. Quality: 1× = 72, 1.5× = 108, 2× = 144, 3× = 216 DPI, largest 300 DPI. PNG loses no quality but files are larger. A page listed twice is made once.`,
       example: `Example: a 3-page PDF at 2× (144 DPI) and 90% quality makes 3 images — report-p1.jpg, report-p2.jpg and report-p3.jpg.`,
       faq: [
         { q: `Can I convert a password-protected PDF?`, a: `No. Remove the password first, then choose the file.` },
-        { q: `What if it has more than 50 pages?`, a: `Write 1-50 for the first 50 pages, then 51-100 for the next ones.` },
+        { q: `What if it has many pages?`, a: `All pages are made at once; or write 1-50 in the range to take just the first 50 pages.` },
         { q: `Which DPI should I choose?`, a: `1.5× (108 DPI) suits everyday use. For print choose 2×, 3× or 300 DPI; files get bigger.` },
       ],
     },
@@ -727,7 +727,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ইংরেজি ফন্টের তালিকা থেকে একটি ফন্ট বেছে নিন (Times New Roman, Calibri, Arial বা Georgia)।`,
         `“Word ফাইলে রূপান্তর করুন” বোতাম চেপে তৈরি হওয়া .docx ফাইলটি ডাউনলোড করুন — ফলাফলে আগের ও নতুন ফাইলের আকার দেখা যাবে। রূপান্তরের পর ফন্ট বদলালে আগের ফলাফল মুছে যাবে, আবার রূপান্তর করতে হবে।`,
       ],
-      formula: `নিয়ম: শুধু .pdf ফাইল চলবে; ফাইল সর্বোচ্চ ১০ MB, একবারে সর্বোচ্চ ৫০ পাতা। বাংলা লেখা বাংলা ফন্টে আর ইংরেজি লেখা ইংরেজি ফন্টে বসে; মেশানো লাইনে প্রতিটি অংশ নিজের ফন্টেই থাকে। SutonnyMJ বাছলে বাংলা লেখা বিজয় কোডে রূপান্তর করে দেওয়া হয়, কারণ SutonnyMJ একটি বিজয় ফন্ট। জটিল লেআউট, টেবিল ও ছবি হুবহু রূপান্তর হয় না; লেখার বিষয়বস্তু ঠিক থাকে। SutonnyMJ-তে কোনো অক্ষরের বিজয় রূপ না থাকলে সেই অংশ SolaimanLipi ফন্টে ইউনিকোড হিসেবে রাখা হয়।`,
+      formula: `নিয়ম: শুধু .pdf ফাইল চলবে; ফাইল যেকোনো আকারের হতে পারে, একবারে সব পাতা। বাংলা লেখা বাংলা ফন্টে আর ইংরেজি লেখা ইংরেজি ফন্টে বসে; মেশানো লাইনে প্রতিটি অংশ নিজের ফন্টেই থাকে। SutonnyMJ বাছলে বাংলা লেখা বিজয় কোডে রূপান্তর করে দেওয়া হয়, কারণ SutonnyMJ একটি বিজয় ফন্ট। জটিল লেআউট, টেবিল ও ছবি হুবহু রূপান্তর হয় না; লেখার বিষয়বস্তু ঠিক থাকে। SutonnyMJ-তে কোনো অক্ষরের বিজয় রূপ না থাকলে সেই অংশ SolaimanLipi ফন্টে ইউনিকোড হিসেবে রাখা হয়।`,
       example: `উদাহরণ: ২ পাতার একটি পিডিএফে বাংলা অনুচ্ছেদ ও ইংরেজি লাইন আছে। বাংলা ফন্ট SolaimanLipi ও ইংরেজি ফন্ট Times New Roman বেছে রূপান্তর করলে report.docx ফাইলে বাংলা অংশ SolaimanLipi-তে আর ইংরেজি অংশ Times New Roman-এ থাকে — Word-এ খুলে সরাসরি সম্পাদনা করা যায়।`,
       faq: [
         { q: `আমার Word-এ বাছা ফন্ট না থাকলে কী হবে?`, a: `ফাইলে ফন্টের নাম লেখা থাকে; আপনার Word-এ সেই ফন্ট না থাকলে Word নিজে থেকে অন্য একটি ফন্টে দেখাবে। লেখা হারাবে না, শুধু চেহারা বদলাবে।` },
@@ -745,7 +745,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Pick an English font from the list (Times New Roman, Calibri, Arial or Georgia).`,
         `Press “Convert to Word” and download the .docx file that is created — the result shows the original and new file sizes. Changing a font after converting clears the old result, so convert again.`,
       ],
-      formula: `Rules: only .pdf files work; a file may be at most 10 MB, and at most 50 pages at a time. Bangla text is set in the Bangla font and English text in the English font; in a mixed line each part keeps its own font. If SutonnyMJ is picked, Bangla text is converted to Bijoy encoding, because SutonnyMJ is a Bijoy font. Complex layouts, tables and images do not convert exactly; the text content is preserved. If a character has no Bijoy form under SutonnyMJ, that part is kept in Unicode with the SolaimanLipi font.`,
+      formula: `Rules: only .pdf files work; a file can be any size, and any number of pages at a time. Bangla text is set in the Bangla font and English text in the English font; in a mixed line each part keeps its own font. If SutonnyMJ is picked, Bangla text is converted to Bijoy encoding, because SutonnyMJ is a Bijoy font. Complex layouts, tables and images do not convert exactly; the text content is preserved. If a character has no Bijoy form under SutonnyMJ, that part is kept in Unicode with the SolaimanLipi font.`,
       example: `Example: a 2-page PDF has a Bangla paragraph and English lines. Picking SolaimanLipi for Bangla and Times New Roman for English produces report.docx, where the Bangla parts are in SolaimanLipi and the English parts in Times New Roman — ready to edit in Word.`,
       faq: [
         { q: `What if my Word does not have the font I picked?`, a: `The font name is stored in the file; if your Word does not have that font, Word will show another font instead. No text is lost, only the look changes.` },
@@ -876,7 +876,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ পাতা সাজানো`,
       intro: `এই টুল দিয়ে PDF-এর পাতার ক্রম বদলানো যায়, আর চাইলে কোনো পাতা ঘুরিয়েও নেওয়া যায়। স্ক্যান করার সময় উল্টো বা এলোমেলো হয়ে যাওয়া পাতাগুলো ঠিক করতে এটি কাজে লাগে। মূল ফাইল অপরিবর্তিত থাকে।`,
       howTo: [
-        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `পাতা টেনে বা তীর চিহ্নে নতুন ক্রমে সাজান।`,
         `চাইলে পাতা ঘোরান, কপি করুন বা মুছে ফেলুন — মোছা পাতা ফেরতও আনা যায়।`,
         `নতুন PDF বানিয়ে ডাউনলোড করুন।`,
@@ -894,7 +894,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Page Reorder`,
       intro: `This tool changes the order of a PDF's pages, and can also rotate a page that came out sideways. It is handy for fixing pages that were scanned in the wrong order or upside down. The original file is left unchanged.`,
       howTo: [
-        `Choose, drag in or paste a PDF file (at most 10 MB).`,
+        `Choose, drag in or paste a PDF file (any file size works).`,
         `Drag pages, or use the arrows, into the new order.`,
         `Rotate, duplicate or delete pages if needed — deleted pages can be restored.`,
         `Build and download the new PDF.`,
@@ -914,7 +914,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ ওয়াটারমার্ক`,
       intro: `এই টুল দিয়ে PDF-এর প্রতিটি পাতায় একটি লেখা বসানো যায় — যেমন আপনার নাম, প্রতিষ্ঠানের নাম বা "খসড়া"। এটি নথির মালিকানা দেখাতে ও অন্যের ব্যবহারে সতর্ক করতে কাজে লাগে। ওয়াটারমার্ক হালকা ছায়ার মতো বসে, যাতে মূল লেখা পড়া যায়।`,
       howTo: [
-        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB); ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
+        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে); ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
         `ওয়াটারমার্কের লেখাটি লিখুন — PDF-এ যেভাবে বসবে তা আগেই দেখা যাবে।`,
         `অবস্থান বেছে নিন — মাঝখানে (তির্যক), টাইলড (সব জায়গায়), বা চার কোণের যেকোনো একটিতে; চাইলে রং ও ঘোরানোও বদলান।`,
         `অস্বচ্ছতা ও অক্ষরের আকার (৮–২০০ pt, বাংলা সংখ্যাও চলবে) ঠিক করুন; সব পাতায় না বসিয়ে বাছা পাতায় বসাতে পাতার তালিকা লিখুন (যেমন 1, 3-5 বা ১, ৩-৫)।`,
@@ -933,7 +933,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Watermark`,
       intro: `This tool stamps a text mark on every page of a PDF — your name, an organisation's name, or "Draft". It shows who a document belongs to and discourages reuse. The mark sits lightly over the page so the text underneath stays readable.`,
       howTo: [
-        `Choose, drag-and-drop or paste a PDF file (at most 10 MB); use “Remove file” to clear a wrong file and pick again.`,
+        `Choose, drag-and-drop or paste a PDF file (any file size works); use “Remove file” to clear a wrong file and pick again.`,
         `Type the watermark text — a preview shows exactly how it will appear in the PDF.`,
         `Pick a position — centre (diagonal), tiled (all over), or any of the four corners; colour and rotation can be changed too.`,
         `Set the opacity and font size (8–200 pt, Bangla digits work); to stamp only chosen pages, list them (e.g. 1, 3-5 or ১, ৩-৫).`,
@@ -994,7 +994,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ পাসওয়ার্ড সুরক্ষা`,
       intro: `এই টুল দিয়ে PDF ফাইলে পাসওয়ার্ড বসানো যায়, যাতে শুধু পাসওয়ার্ড জানা মানুষই সেটি খুলতে পারে। পরীক্ষার প্রশ্নপত্র, সার্টিফিকেট বা ব্যক্তিগত নথি পাঠানোর আগে এটি কাজে লাগে। সুরক্ষা AES-256 এনক্রিপশনে হয়।`,
       howTo: [
-        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB); নতুন ফাইলের নাম চাইলে বদলে নিন।`,
+        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে); নতুন ফাইলের নাম চাইলে বদলে নিন।`,
         `খোলার পাসওয়ার্ড লিখুন (কমপক্ষে ৪ অক্ষর) ও আবার লিখে নিশ্চিত করুন — দুইবার একই পাসওয়ার্ড হতে হবে।`,
         `চাইলে মালিকের পাসওয়ার্ড আলাদাভাবে লিখুন।`,
         `সুরক্ষিত PDF ডাউনলোড করুন ও পাসওয়ার্ডটি নিরাপদে সংরক্ষণ করুন।`,
@@ -1003,7 +1003,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ১.৫ MB-এর প্রশ্নপত্রে পাসওয়ার্ড বসালে নতুন ফাইলটি পাসওয়ার্ড ছাড়া খোলা যায় না। পাসওয়ার্ড ভুলে গেলে ফাইলটি আর খোলা যাবে না — তাই পাসওয়ার্ড লিখে রাখুন।`,
       faq: [
         { q: `পাসওয়ার্ড ভুলে গেলে কী হবে?`, a: `ফাইলটি আর খোলা যাবে না। এই টুল দিয়ে ভুলে যাওয়া পাসওয়ার্ড ফেরত পাওয়া যায় না, তাই পাসওয়ার্ড নিরাপদে লিখে রাখুন।` },
-        { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `সর্বোচ্চ ১০ MB। এর বড় ফাইল দিলে টুলটি ভুল বার্তা দেখাবে।` },
+        { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `যেকোনো আকারের ফাইল চলবে — আকারের কোনো সীমা নেই, তবে খুব বড় ফাইলে সময় বেশি লাগতে পারে।` },
         { q: `পাসওয়ার্ড কতটা শক্তিশালী?`, a: `AES-256 এনক্রিপশন ব্যবহার করা হয়। তবু ছোট বা সহজ পাসওয়ার্ড (যেমন 1234) সহজে অনুমান করা যায় — লম্বা পাসওয়ার্ড ব্যবহার করুন।` },
         ],
     },
@@ -1011,7 +1011,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Password Protector`,
       intro: `This tool puts a password on a PDF file, so only people who know the password can open it. It is handy before sending a question paper, a certificate or a personal document. The protection uses AES-256 encryption.`,
       howTo: [
-        `Choose a PDF file, drag it in, or paste it (at most 10 MB); change the new file name if you like.`,
+        `Choose a PDF file, drag it in, or paste it (any file size works); change the new file name if you like.`,
         `Type the opening password (at least 4 characters) and type it again to confirm — both must match.`,
         `Optionally, set a separate owner password.`,
         `Download the protected PDF and keep the password somewhere safe.`,
@@ -1020,7 +1020,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: protecting a 1.5 MB question paper means the new file cannot be opened without the password. If you forget the password, the file cannot be opened again — so write the password down.`,
       faq: [
         { q: `What if I forget the password?`, a: `The file cannot be opened again. A forgotten password cannot be recovered with this tool, so store it safely.` },
-        { q: `How large a file can I use?`, a: `At most 10 MB. A larger file shows an error.` },
+        { q: `How large a file can I use?`, a: `Any file size works — there is no size limit, though very large files may take longer.` },
         { q: `How strong is the password protection?`, a: `It uses AES-256 encryption. But a short or easy password (like 1234) is easy to guess — use a longer password.` },
         ],
     },
@@ -1030,7 +1030,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ পাতা মোছা`,
       intro: `এই টুল দিয়ে PDF থেকে অপ্রয়োজনীয় পাতা মুছে নতুন PDF বানানো যায়। ভুল পাতা, ফাঁকা পাতা বা দরকার নেই এমন অংশ সরাতে এটি কাজে লাগে। মূল ফাইল অপরিবর্তিত থাকে।`,
       howTo: [
-        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB); ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
+        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে); ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
         `যে পাতাগুলো মুছতে চান সেগুলোর পাশে টিক দিন — প্রতিটি পাতার জন্য আলাদা বাক্স আসে, আর কয়টি সরবে ও কয়টি থাকবে তা সঙ্গে সঙ্গে দেখা যায়।`,
         `নতুন ফাইলের নাম চাইলে বদলে “পাতা সরিয়ে নতুন পিডিএফ বানান” চাপুন।`,
         `ফলাফলে বাকি/সরানো পাতা ও মূল/নতুন ফাইলের আকার দেখে নতুন PDF ডাউনলোড করুন। টিক বদলালে আগের ফলাফল মুছে যায়, আবার বানাতে হয়।`,
@@ -1048,7 +1048,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Page Remover`,
       intro: `This tool deletes unwanted pages from a PDF and makes a new PDF from the rest. It is handy for removing a wrong page, a blank page, or a part you no longer need. The original file is left unchanged.`,
       howTo: [
-        `Choose, drag-and-drop or paste a PDF file (at most 10 MB); use “Remove file” to clear a wrong file and pick again.`,
+        `Choose, drag-and-drop or paste a PDF file (any file size works); use “Remove file” to clear a wrong file and pick again.`,
         `Tick the box beside each page you want to remove — one box appears per page, and how many will go and remain is shown straight away.`,
         `Optionally rename the new file, then press “Remove pages & make new PDF”.`,
         `Check the kept/removed pages and the original/new file sizes in the result, then download. Changing a tick clears the previous result, so make it again.`,
@@ -1070,7 +1070,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি কম্প্রেসর`,
       intro: `ছবি কম্প্রেসর আপনার ছবির ফাইলের আকার ছোট করে, যাতে সেটি অনলাইন ফরম, ইমেইল বা হোয়াটসঅ্যাপে পাঠানো সহজ হয়। একসঙ্গে একাধিক ছবিও দেওয়া যায়। লক্ষ্য আকার (যেমন ২০, ৫০, ১০০ বা ২০০ KB) দিলে টুলটি মান কমিয়ে, প্রয়োজনে ছবির মাপও ছোট করে সেই আকারের নিচে আনার চেষ্টা করে — একই লক্ষ্য প্রতিটি ছবির জন্য আলাদাভাবে প্রযোজ্য হয়।`,
       howTo: [
-        `এক বা একাধিক ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (প্রতিটি সর্বোচ্চ ১০ MB)।`,
+        `এক বা একাধিক ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (প্রতিটি যেকোনো আকারের হতে পারে)।`,
         `লক্ষ্য আকার বাছুন বা নিজে লিখুন, অথবা লক্ষ্য ছাড়া চালান; আউটপুট ধরন (JPEG/WebP/PNG) বাছুন।`,
         `প্রতিটি ছবির আগের ও নতুন আকারের তুলনা দেখুন — কোনটি লক্ষ্যে পৌঁছেছে তাও জানা যাবে।`,
         `ছবিগুলো আলাদাভাবে, অথবা সব একসঙ্গে একটি ZIP ফাইলে ডাউনলোড করুন।`,
@@ -1088,7 +1088,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Compressor`,
       intro: `The Image Compressor makes image files smaller so they are easier to send through an online form, email or WhatsApp. You can add several images at once. Give a target size (such as 20, 50, 100 or 200 KB) and the tool lowers quality — shrinking the dimensions too when needed — to try to land under it, applying the same target to each image separately.`,
       howTo: [
-        `Choose, drag in or paste one or more images (each at most 10 MB).`,
+        `Choose, drag in or paste one or more images (each of any size).`,
         `Pick or type a target size, or run with no target; choose the output format (JPEG/WebP/PNG).`,
         `Compare the old and new size of each image — the result also says which ones reached the target.`,
         `Download the images one by one, or all together in a single ZIP file.`,
@@ -1146,7 +1146,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি কাটা`,
       intro: `এই টুল দিয়ে ছবির অপ্রয়োজনীয় অংশ কেটে শুধু দরকারি অংশ রাখা যায়। স্লাইডার দিয়ে কাটার জায়গা ঠিক করুন, প্রিভিউ দেখুন, তারপর নতুন ছবি ডাউনলোড করুন।`,
       howTo: [
-        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `অনুপাতের বোতাম (১:১, ১৬:৯, ৯:১৬, ৪:৩) বা স্লাইডার দিয়ে কাটার অংশ ঠিক করুন।`,
         `প্রিভিউতে কাটা অংশ দেখে নিন।`,
         `JPG, PNG বা WebP বেছে কাটা ছবি ডাউনলোড করুন।`,
@@ -1165,7 +1165,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Cropper`,
       intro: `This tool cuts away the unwanted parts of an image and keeps only the part you need. Set the crop area with sliders, check the preview, then download the cropped image.`,
       howTo: [
-        `Choose, drag in or paste an image (at most 10 MB).`,
+        `Choose, drag in or paste an image (any file size works).`,
         `Use a ratio preset (1:1, 16:9, 9:16, 4:3) or the sliders to set the crop area.`,
         `Check the cropped part in the preview.`,
         `Pick JPG, PNG or WebP and download the cropped image.`,
@@ -1186,7 +1186,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `জেপিজি থেকে পিএনজি`,
       intro: `এই টুল দিয়ে JPG ছবিকে PNG ছবিতে বদলানো যায়। PNG ফরম্যাট স্বচ্ছ পটভূমি সমর্থন করে এবং লেখা বা লোগোর ধারালো রেখা ভালো রাখে।`,
       howTo: [
-        `JPG ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `JPG ছবি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `টুলটি নিজে থেকেই PNG-তে বদলে দেয়।`,
         `আগের ও নতুন ফাইলের আকার দেখুন।`,
         `PNG ছবি ডাউনলোড করুন।`,
@@ -1206,7 +1206,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `JPG to PNG`,
       intro: `This tool converts a JPG image into a PNG image. PNG supports transparent backgrounds and keeps sharp lines in text and logos.`,
       howTo: [
-        `Choose a JPG image (at most 10 MB).`,
+        `Choose a JPG image (any file size works).`,
         `The tool converts it to PNG on its own.`,
         `Compare the old and new file sizes.`,
         `Download the PNG image.`,
@@ -1228,7 +1228,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিএনজি থেকে জেপিজি`,
       intro: `এই টুল দিয়ে PNG ছবিকে JPG ছবিতে বদলানো যায়। JPG ফাইল অনেক ছোট হয়, তাই অনলাইন ফরম, ইমেইল বা হোয়াটসঅ্যাপে পাঠাতে সুবিধা হয়। মানের স্লাইডার দিয়ে ছোট ফাইল ও ভালো ছবির ভারসাম্য ঠিক করা যায়।`,
       howTo: [
-        `PNG ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `PNG ছবি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `JPG মানের স্লাইডার ঠিক করুন।`,
         `আগের ও নতুন ফাইলের আকার দেখুন।`,
         `JPG ছবি ডাউনলোড করুন।`,
@@ -1247,7 +1247,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PNG to JPG`,
       intro: `This tool converts a PNG image into a JPG image. JPG files are much smaller, so they are easier to send through online forms, email or WhatsApp. A quality slider balances small files against good looks.`,
       howTo: [
-        `Choose a PNG image (at most 10 MB).`,
+        `Choose a PNG image (any file size works).`,
         `Set the JPG quality slider.`,
         `Compare the old and new file sizes.`,
         `Download the JPG image.`,
@@ -1268,7 +1268,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ওয়েবপি কনভার্টার`,
       intro: `এই টুল দিয়ে ছবিকে WebP ফরম্যাটে বদলানো যায়, বা WebP ছবিকে JPG/PNG-তে ফেরত নেওয়া যায়। WebP আধুনিক ফরম্যাট — একই মানের ছবি JPG-এর চেয়ে ছোট ফাইলে থাকে, তাই ওয়েবসাইটে ব্যবহারে সুবিধা হয়।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `কোন ফরম্যাটে বদলাবেন তা বেছে নিন — WebP, JPG বা PNG।`,
         `মানের স্লাইডার ঠিক করুন।`,
         `বদলানো ছবি ডাউনলোড করুন।`,
@@ -1287,7 +1287,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `WebP Converter`,
       intro: `This tool converts an image to WebP, or converts a WebP image back to JPG or PNG. WebP is a modern format — the same-looking image takes a smaller file than JPG, which helps on websites.`,
       howTo: [
-        `Choose an image (at most 10 MB).`,
+        `Choose an image (any file size works).`,
         `Pick the target format — WebP, JPG or PNG.`,
         `Set the quality slider.`,
         `Download the converted image.`,
@@ -1308,12 +1308,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এইচইআইসি থেকে জেপিজি`,
       intro: `আইফোনের ছবি অনেক সময় HEIC ফরম্যাটে থাকে, যা অনেক ওয়েবসাইট, ফরম ও পুরোনো সফটওয়্যার খুলতে পারে না। এই টুল এক বা একাধিক HEIC ছবিকে সাধারণ JPG-তে বদলে দেয়, যাতে সব জায়গায় চলে।`,
       howTo: [
-        `এক বা একাধিক HEIC ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (প্রতিটি সর্বোচ্চ ১০ MB)।`,
+        `এক বা একাধিক HEIC ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (প্রতিটি যেকোনো আকারের হতে পারে)।`,
         `JPG মানের স্লাইডার ঠিক করুন (৫০% থেকে ১০০%) — একই মান সব ছবিতে প্রযোজ্য হবে।`,
         `প্রতিটি বদলানো ছবির আকার দেখুন।`,
         `JPG ছবিগুলো আলাদাভাবে, অথবা সব একসঙ্গে একটি ZIP ফাইলে ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ১০ MB। JPG মান ৫০% থেকে ১০০%-এর মধ্যে বাছা যায়। HEIC-এর স্বচ্ছতা বা লাইভ ছবির অংশ JPG-তে আসে না — শুধু মূল ছবিটিই বদলানো হয়।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে। JPG মান ৫০% থেকে ১০০%-এর মধ্যে বাছা যায়। HEIC-এর স্বচ্ছতা বা লাইভ ছবির অংশ JPG-তে আসে না — শুধু মূল ছবিটিই বদলানো হয়।`,
       example: `উদাহরণ: ২.৮ MB-এর HEIC ছবি ৯০% মানে JPG করলে প্রায় ১.৫ MB হতে পারে, চেহারা প্রায় একই রেখে।`,
       faq: [
         { q: `HEIC কী?`, a: `অ্যাপলের ছবির ফরম্যাট। ফাইল ছোট রাখে, কিন্তু অনেক ওয়েবসাইট ও ফরম এটি চিনতে পারে না। তাই JPG-তে বদলে নিতে হয়।` },
@@ -1326,12 +1326,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `HEIC to JPG`,
       intro: `iPhone photos are often saved as HEIC, which many websites, forms and older programs cannot open. This tool converts one or more HEIC photos into ordinary JPGs that work everywhere.`,
       howTo: [
-        `Choose, drag in or paste one or more HEIC photos (each at most 10 MB).`,
+        `Choose, drag in or paste one or more HEIC photos (each of any size).`,
         `Set the JPG quality slider (50% to 100%) — the same quality applies to every photo.`,
         `Check the converted size of each photo.`,
         `Download the JPG photos one by one, or all together in a single ZIP file.`,
       ],
-      formula: `Rule: the file may be at most 10 MB. JPG quality can be set from 50% to 100%. The live-photo video part and any transparency do not carry over — only the main still photo is converted.`,
+      formula: `Rule: The file can be any size. JPG quality can be set from 50% to 100%. The live-photo video part and any transparency do not carry over — only the main still photo is converted.`,
       example: `Example: a 2.8 MB HEIC photo at 90% quality may become about 1.5 MB as a JPG, looking almost the same.`,
       faq: [
         { q: `What is HEIC?`, a: `It is Apple's photo format. It keeps files small, but many websites and forms do not recognise it, so it must be converted to JPG.` },
@@ -1346,7 +1346,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবিতে ওয়াটারমার্ক`,
       intro: `এই টুল দিয়ে ছবির ওপর আপনার নাম বা প্রতিষ্ঠানের নাম লেখা হিসেবে বসানো যায়। নিজের তোলা ছবি বা ডিজাইন অন্যের ব্যবহার থেকে রক্ষা করতে এটি কাজে লাগে। ওয়াটারমার্ক হালকা করে বসানো যায়, যাতে মূল ছবি দেখা যায়।`,
       howTo: [
-        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `ওয়াটারমার্কের লেখাটি লিখুন (সর্বোচ্চ ৪০ অক্ষর)।`,
         `অবস্থান, অস্বচ্ছতা ও অক্ষরের আকার (৫০–২০০%) ঠিক করুন।`,
         `প্রিভিউ দেখে নতুন ছবি ডাউনলোড করুন।`,
@@ -1365,7 +1365,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Watermark Maker`,
       intro: `This tool stamps your name or an organisation's name as text onto a photo. It helps protect your own photos or designs from reuse by others. The mark can be kept light so the photo still shows through.`,
       howTo: [
-        `Choose, drag in or paste an image (at most 10 MB).`,
+        `Choose, drag in or paste an image (any file size works).`,
         `Type the watermark text (up to 40 characters).`,
         `Set the position, opacity and text size (50–200%).`,
         `Check the preview, then download the new image.`,
@@ -1386,7 +1386,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির রং বাছাই`,
       intro: `এই টুল দিয়ে ছবির যেকোনো জায়গায় চাপ দিলে সেই জায়গার রং জানা যায় — HEX, RGB ও HSL কোডসহ। ডিজাইন, লোগো বা ওয়েবসাইটের রং মেলাতে এটি কাজে লাগে।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `ছবির যে জায়গার রং জানতে চান সেখানে চাপ দিন।`,
         `HEX, RGB ও HSL কোড দেখুন।`,
         `পছন্দের কোডটি কপি করুন।`,
@@ -1405,7 +1405,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Color Picker`,
       intro: `This tool tells you the colour of any spot in an image — with its HEX, RGB and HSL codes. It is handy for matching colours in a design, a logo or a website.`,
       howTo: [
-        `Choose an image (at most 10 MB).`,
+        `Choose an image (any file size works).`,
         `Tap the spot whose colour you want to know.`,
         `Read the HEX, RGB and HSL codes.`,
         `Copy the code you need.`,
@@ -1426,7 +1426,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `মিম জেনারেটর`,
       intro: `এই টুল দিয়ে ছবির ওপরে ও নিচে লেখা বসিয়ে মিম বানানো যায়। মজার ছবি, পড়াশোনার মিম বা বন্ধুদের সঙ্গে শেয়ার করার ছবি বানাতে এটি কাজে লাগে। লেখা সাদা, মোটা অক্ষরে বসে, যাতে ছবির ওপর পরিষ্কার পড়া যায়।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB) — টেনে ছাড়া বা পেস্টও করা যায়।`,
+        `ছবি বাছুন (যেকোনো আকারের ফাইল চলবে) — টেনে ছাড়া বা পেস্টও করা যায়।`,
         `ওপরের লেখা ও নিচের লেখা লিখুন।`,
         `প্রিভিউতে লেখা ঠিক আছে কি না দেখুন।`,
         `মিম ছবি ডাউনলোড করুন।`,
@@ -1445,7 +1445,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Meme Generator`,
       intro: `This tool makes a meme by putting text at the top and bottom of an image. It is handy for funny pictures, study memes, or images to share with friends. The text is white and bold so it reads clearly over the picture.`,
       howTo: [
-        `Choose an image (at most 10 MB) — you can also drag & drop or paste it.`,
+        `Choose an image (any file size works) — you can also drag & drop or paste it.`,
         `Type the top text and the bottom text.`,
         `Check the text in the preview.`,
         `Download the meme image.`,
@@ -1466,7 +1466,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এক্সিফ দেখা ও মোছা`,
       intro: `ফোনের ক্যামেরায় তোলা ছবির ভেতরে অনেক সময় লুকানো তথ্য থাকে — কখন তোলা হয়েছে, কোন ক্যামেরায়, এমনকি কোথায় তোলা হয়েছে। এই টুল সেই তথ্য (EXIF) দেখায়, আর চাইলে মুছে পরিষ্কার ছবি বানিয়ে দেয়। অনলাইনে ছবি দেওয়ার আগে এটি নিরাপত্তার জন্য দরকারি।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `ছবির ভেতরের তথ্য — তোলার তারিখ, ক্যামেরা, আকার — দেখুন।`,
         `তথ্য মুছে ফেলার বোতামে চাপ দিন।`,
         `পরিষ্কার ছবি ডাউনলোড করুন।`,
@@ -1485,7 +1485,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `EXIF Viewer & Remover`,
       intro: `Photos taken with a phone camera often carry hidden information — when it was taken, with which camera, even where it was taken. This tool shows that information (EXIF) and can strip it out to make a clean image. That matters for safety before posting a photo online.`,
       howTo: [
-        `Choose an image (at most 10 MB).`,
+        `Choose an image (any file size works).`,
         `Read the hidden details — date taken, camera, dimensions.`,
         `Tap the button to remove the information.`,
         `Download the clean image.`,
@@ -1506,7 +1506,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি ঘোরানো ও উল্টানো`,
       intro: `এই টুল দিয়ে ছবি ঘোরানো যায় (৯০, ১৮০ বা ২৭০ ডিগ্রি) বা আয়নার মতো উল্টানো যায় (বাম-ডান বা ওপর-নিচ)। ফোনে উল্টো তোলা ছবি সোজা করতে বা সেলফির উল্টো লেখা ঠিক করতে এটি কাজে লাগে।`,
       howTo: [
-        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `ঘোরানোর বোতামে চাপ দিন, বা উল্টানোর বোতাম বেছে নিন; ভুল হলে আগের অবস্থায় ফেরান।`,
         `প্রিভিউতে ছবি ঠিক আছে কি না দেখুন।`,
         `JPG, PNG বা WebP বেছে নতুন ছবি ডাউনলোড করুন।`,
@@ -1525,7 +1525,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Rotate & Flip`,
       intro: `This tool rotates an image (90, 180 or 270 degrees) or flips it like a mirror (left-right or up-down). It is handy for straightening a photo taken upside down, or fixing reversed text in a selfie.`,
       howTo: [
-        `Choose, drag in or paste an image (at most 10 MB).`,
+        `Choose, drag in or paste an image (any file size works).`,
         `Tap rotate, or pick a flip direction; reset the orientation if needed.`,
         `Check the result in the preview.`,
         `Pick JPG, PNG or WebP and download the new image.`,
@@ -1546,7 +1546,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি থেকে বেস৬৪`,
       intro: `এই টুল দিয়ে ছবিকে Base64 লেখায় বদলানো যায় — ছবির বাইনারি তথ্য অক্ষরে লেখা রূপ। ওয়েবসাইটের কোডে ছবি সরাসরি বসাতে বা ছোট আইকন ডেটা হিসেবে পাঠাতে এটি কাজে লাগে।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `টুলটি নিজে থেকেই Base64 লেখা বানায়।`,
         `লেখাটি কপি করুন।`,
         `চাইলে উল্টোভাবে Base64 লেখা থেকে ছবিও বানাতে পারেন; শুধু Base64 অংশ দিলে আসল ধরন (JPG/PNG/WebP) নিজে থেকে চেনা হয়।`,
@@ -1565,7 +1565,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image to Base64`,
       intro: `This tool turns an image into Base64 text — the image's binary data written as characters. It is handy for putting an image directly into website code, or sending a small icon as data.`,
       howTo: [
-        `Choose an image (at most 10 MB).`,
+        `Choose an image (any file size works).`,
         `The tool makes the Base64 text on its own.`,
         `Copy the text.`,
         `You can also turn Base64 text back into an image; with just the Base64 part, the real type (JPG/PNG/WebP) is detected.`,
@@ -1586,7 +1586,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির ফিল্টার`,
       intro: `এই টুল দিয়ে ছবিতে ফিল্টার বসানো যায় — সাদা-কালো, সেপিয়া, ঝাপসা, উজ্জ্বল, ভিনটেজ, পিক্সেলেটসহ আরও অনেক রূপ। লাইভ প্রিভিউ দেখে পছন্দের ফিল্টারটি প্রয়োগ করে JPG, PNG বা WebP হিসেবে ডাউনলোড করা যায়।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `ফিল্টারের তালিকা থেকে একটি বেছে নিন।`,
         `প্রিভিউতে ফিল্টারের প্রভাব দেখুন।`,
         `আউটপুট ফরম্যাট ও চাইলে বর্ডার বেছে ফিল্টার প্রয়োগ করে ডাউনলোড করুন।`,
@@ -1605,7 +1605,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Filter`,
       intro: `This tool applies a filter to a photo — black and white, sepia, blur, brighter, vintage, pixelate and more. Check the live preview, apply the filter you like, and download it as JPG, PNG or WebP.`,
       howTo: [
-        `Choose an image (at most 10 MB).`,
+        `Choose an image (any file size works).`,
         `Pick a filter from the list.`,
         `Check the effect in the preview.`,
         `Choose the output format and an optional border, apply the filter, then download.`,
@@ -1626,13 +1626,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির পটভূমি মোছা`,
       intro: `স্মার্ট AI দিয়ে যেকোনো ছবির পটভূমি মুছে স্বচ্ছ PNG বানানো যায় — মানুষ, পণ্য বা পোষা প্রাণী, পেছনে যাই থাকুক। ছবি বাছলেই AI নিজে থেকে কাজ করে।`,
       howTo: [
-        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `AI নিজে থেকে পটভূমি মুছে দেবে; চুলের কিনারা নিখুঁত চাইলে পোর্ট্রেট মডেল চালান।`,
         `স্বচ্ছ ছবির প্রিভিউ দেখুন।`,
         `PNG ছবি ডাউনলোড করুন।`,
         `নতুন রঙের পটভূমি চাইলে "নতুন ব্যাকগ্রাউন্ডের রং" বাছুন — সেই রংসহ ছবিটি PNG বা JPG হিসেবে ডাউনলোড করা যায়।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ১০ MB। স্মার্ট AI মডেল প্রথমবার ৪.৪ MB ডাউনলোড হয়, পোর্ট্রেট মডেল ২৫ MB; ফলাফল PNG হয়, কারণ JPG স্বচ্ছতা রাখতে পারে না।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে। স্মার্ট AI মডেল প্রথমবার ৪.৪ MB ডাউনলোড হয়, পোর্ট্রেট মডেল ২৫ MB; ফলাফল PNG হয়, কারণ JPG স্বচ্ছতা রাখতে পারে না।`,
       example: `উদাহরণ: সাদা দেয়ালের সামনে তোলা ছবির পটভূমি মুছলে শুধু মানুষটি থাকে, পেছন স্বচ্ছ হয়। সেই PNG যেকোনো রঙের পটভূমিতে বসানো যায়।`,
       faq: [
         { q: `সব ছবির পটভূমি কি ভালোভাবে মুছবে?`, a: `স্মার্ট AI বেশিরভাগ ছবিতেই ভালো করে — মানুষ, পণ্য, পোষা প্রাণী। খুব জটিল বা বিষয়ের সঙ্গে মিশে যাওয়া পটভূমিতে সামান্য ভুল থাকতে পারে; মানুষের ছবিতে পোর্ট্রেট মডেল আরও নিখুঁত।` },
@@ -1644,13 +1644,13 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Background Remover`,
       intro: `Smart AI removes the background from any photo — people, products or pets, whatever is behind them — and makes a transparent PNG. Pick a photo and the AI works automatically.`,
       howTo: [
-        `Choose, drag & drop or paste an image (at most 10 MB).`,
+        `Choose, drag & drop or paste an image (any file size works).`,
         `The AI removes the background automatically; run the Portrait model for finer hair edges.`,
         `Check the transparent preview.`,
         `Download the PNG image.`,
         `For a new coloured background, pick "New background colour" — the image with that colour can be downloaded as PNG or JPG.`,
       ],
-      formula: `Rule: the file may be at most 10 MB. The Smart AI model downloads once (4.4 MB), the Portrait model 25 MB; The result is a PNG, because JPG cannot hold transparency.`,
+      formula: `Rule: The file can be any size. The Smart AI model downloads once (4.4 MB), the Portrait model 25 MB; The result is a PNG, because JPG cannot hold transparency.`,
       example: `Example: removing the background from a photo taken against a white wall leaves only the person, with a transparent back. That PNG can be placed on any coloured background.`,
       faq: [
         { q: `Will every background be removed well?`, a: `The Smart AI handles most photos well — people, products and pets. A very busy background that blends with the subject can leave small mistakes; for people, the Portrait model is finer.` },
@@ -3889,17 +3889,17 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ভিডিও কম্প্রেসর`,
       intro: `এই টুল দিয়ে ভিডিও ফাইলের আকার ছোট করা যায় — রেজোলিউশন ও বিটরেট কমিয়ে। হোয়াটসঅ্যাপ, ফেসবুক বা অনলাইন ফরমে বড় ভিডিও পাঠাতে এটি কাজে লাগে।`,
       howTo: [
-        `ভিডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
+        `ভিডিও ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `মান বেছে নিন — SD (৪৮০p) বা HD (৭২০p)।`,
         `কম্প্রেস শুরু করুন।`,
         `ছোট ভিডিও ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। SD মানে সর্বোচ্চ উচ্চতা ৪৮০ পিক্সেল ও বিটরেট ১ Mbps; HD মানে ৭২০ পিক্সেল ও ২.৫ Mbps। আউটপুট WebM, অথবা ব্রাউজার সমর্থন করলে MP4 বাছা যায়। লক্ষ্য আকার (MB) দিলে বিটরেট দৈর্ঘ্য থেকে হিসাব হয়। শব্দ রাখার চেষ্টা করা হয়; না পারলে ফলাফলে জানিয়ে দেওয়া হয়। ছোট করা ফাইল আসলের চেয়ে বড় হলে আসল ফাইলটাই দেওয়া হয়। রেকর্ড হতে ভিডিওর আসল সময় লাগে।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে। SD মানে সর্বোচ্চ উচ্চতা ৪৮০ পিক্সেল ও বিটরেট ১ Mbps; HD মানে ৭২০ পিক্সেল ও ২.৫ Mbps। আউটপুট WebM, অথবা ব্রাউজার সমর্থন করলে MP4 বাছা যায়। লক্ষ্য আকার (MB) দিলে বিটরেট দৈর্ঘ্য থেকে হিসাব হয়। শব্দ রাখার চেষ্টা করা হয়; না পারলে ফলাফলে জানিয়ে দেওয়া হয়। ছোট করা ফাইল আসলের চেয়ে বড় হলে আসল ফাইলটাই দেওয়া হয়। রেকর্ড হতে ভিডিওর আসল সময় লাগে।`,
       example: `উদাহরণ: ১০০ MB-এর ১০৮০p ভিডিও SD-তে কমিয়ে প্রায় ২৫ MB হতে পারে। ভিডিওর মান কিছুটা কমে, তবে ফোনে দেখতে ঠিক থাকে।`,
       faq: [
         { q: `ফলাফল কি MP4 হবে?`, a: `ব্রাউজার MP4 রেকর্ড সমর্থন করলে (যেমন Chrome) MP4 বাছা যায়; নইলে ফলাফল WebM হয় এবং ফলাফলে ধরনটি দেখানো হয়।` },
         { q: `ভিডিওর মান কি কমবে?`, a: `হ্যাঁ, রেজোলিউশন ও বিটরেট কমে। SD-তে মান বেশি কমে, HD-তে কম কমে।` },
-        { q: `কত বড় ভিডিও দেওয়া যাবে?`, a: `সর্বোচ্চ ২০০ MB। এর বড় ফাইল দিলে টুলটি ভুল বার্তা দেখাবে।` },
+        { q: `কত বড় ভিডিও দেওয়া যাবে?`, a: `যেকোনো আকারের ফাইল চলবে — আকারের কোনো সীমা নেই, তবে খুব বড় ফাইলে সময় বেশি লাগতে পারে।` },
         { q: `ভিডিও ছোট করার সময় মান কতটা কমবে?`, a: `সংকোচনে কিছু বিবরণ ফেলে দেওয়া হয়, তাই মান কিছুটা কমবেই — প্রশ্ন হলো কতটা চোখে পড়বে। মাঝারি মাত্রায় ছোট করলে ফোনের পর্দায় পার্থক্য প্রায় বোঝা যায় না, বড় পর্দায় বোঝা যেতে পারে। লেখা বা সূক্ষ্ম বিবরণ থাকা ভিডিওতে বেশি সংকোচন ক্ষতি করে। মূল ফাইলটি রেখে ছোট কপি শেয়ার করুন, যাতে পরে ভালো মানের দরকার হলে মূলটি থাকে।` },
         { q: `কোন কাজে ভিডিও ছোট করা দরকার হয়?`, a: `ইমেইল বা মেসেজে পাঠাতে আকারের সীমা থাকলে, ওয়েবসাইটে দ্রুত লোড করাতে, বা ফোনের জায়গা বাঁচাতে ভিডিও ছোট করা হয়। আবেদন বা জমা দেওয়ার ক্ষেত্রে নির্দিষ্ট আকারের শর্ত থাকতে পারে। তবে সংরক্ষণের জন্য মূল মানের ফাইলই রাখুন, ছোট করা কপি শুধু পাঠানোর জন্য। পাঠানোর আগে ছোট ফাইলটি চালিয়ে দেখুন শব্দ ও ছবি ঠিক আছে কি না।` },
         ],
@@ -3908,17 +3908,17 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Video Compressor`,
       intro: `This tool makes a video file smaller by lowering its resolution and bitrate. It is handy for sending a large video through WhatsApp, Facebook or an online form.`,
       howTo: [
-        `Choose a video file (at most 200 MB).`,
+        `Choose a video file (any file size works).`,
         `Pick a quality — SD (480p) or HD (720p).`,
         `Start compressing.`,
         `Download the smaller video.`,
       ],
-      formula: `Rule: the file may be at most 200 MB. SD means a maximum height of 480 pixels at 1 Mbps; HD means 720 pixels at 2.5 Mbps. Output is WebM, or MP4 where the browser supports recording it. A target size in MB sets the bitrate from the video length. Sound is kept where the browser allows it, and the result says so when it could not be. If re-encoding would make the file bigger, the original file is delivered instead. Recording takes the video's real playing time.`,
+      formula: `Rule: The file can be any size. SD means a maximum height of 480 pixels at 1 Mbps; HD means 720 pixels at 2.5 Mbps. Output is WebM, or MP4 where the browser supports recording it. A target size in MB sets the bitrate from the video length. Sound is kept where the browser allows it, and the result says so when it could not be. If re-encoding would make the file bigger, the original file is delivered instead. Recording takes the video's real playing time.`,
       example: `Example: a 100 MB 1080p video may shrink to about 25 MB in SD. The picture loses some quality, but it still looks fine on a phone.`,
       faq: [
         { q: `Will the result be an MP4?`, a: `MP4 can be chosen where the browser supports recording it (such as Chrome); otherwise the result is WebM, and the result panel shows the actual format.` },
         { q: `Will the video quality fall?`, a: `Yes, the resolution and bitrate fall. SD loses more quality than HD.` },
-        { q: `How large a video can I use?`, a: `At most 200 MB. A larger file shows an error.` },
+        { q: `How large a video can I use?`, a: `Any file size works — there is no size limit, though very large files may take longer.` },
         { q: `How much quality is lost when compressing video?`, a: `Compression discards some detail, so quality always drops a little — the question is how visible it is. Moderate compression is barely noticeable on a phone screen, though a large screen may show it. Videos with text or fine detail suffer more from heavy compression. Keep the original and share the smaller copy, so the good version survives if needed later.` },
         { q: `When is compressing a video necessary?`, a: `Size limits on email or messaging, faster website loading, and saving phone storage are the usual reasons. Submissions may also specify a maximum size. For archiving, keep the original quality; the compressed copy is for sending. Play the smaller file before sending to confirm picture and sound are intact.` },
         ],
@@ -3967,12 +3967,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ভিডিও ট্রিমার`,
       intro: `এই টুল দিয়ে ভিডিওর শুরু ও শেষের অংশ কেটে মাঝের অংশ রাখা যায়। লম্বা ভিডিওর দরকারি অংশটুকু নিতে বা ভুল অংশ কাটতে এটি কাজে লাগে।`,
       howTo: [
-        `ভিডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
+        `ভিডিও ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `শুরুর সময় ও শেষের সময় লিখুন।`,
         `কাটা অংশের দৈর্ঘ্য দেখুন।`,
         `নতুন ভিডিও ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। শুরুর সময় শেষের সময়ের চেয়ে ছোট হতে হয়, আর দুটোই ভিডিওর দৈর্ঘ্যের মধ্যে থাকতে হয়; বাংলা সংখ্যাও চলবে। অংশটি আবার রেকর্ড হয়, তাই কাটতে প্রায় অংশটির দৈর্ঘ্যের সমান সময় লাগে। ফলাফল WebM ফাইল হয়, নামের শেষে "-trimmed" যোগ হয় — নাম বদলে নেওয়া যায়।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে। শুরুর সময় শেষের সময়ের চেয়ে ছোট হতে হয়, আর দুটোই ভিডিওর দৈর্ঘ্যের মধ্যে থাকতে হয়; বাংলা সংখ্যাও চলবে। অংশটি আবার রেকর্ড হয়, তাই কাটতে প্রায় অংশটির দৈর্ঘ্যের সমান সময় লাগে। ফলাফল WebM ফাইল হয়, নামের শেষে "-trimmed" যোগ হয় — নাম বদলে নেওয়া যায়।`,
       example: `উদাহরণ: ৬০ সেকেন্ডের ভিডিওতে ১০ থেকে ৪০ সেকেন্ড বাছলে নতুন ভিডিও ৩০ সেকেন্ডের হয়।`,
       faq: [
         { q: `ভিডিওর মাঝের অংশ কি কাটা যাবে?`, a: `না, এই টুল শুধু শুরু ও শেষ কেটে মাঝের অংশ রাখে। মাঝের অংশ কাটতে দুবার ট্রিম করুন।` },
@@ -3987,12 +3987,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Video Trimmer`,
       intro: `This tool cuts off the start and end of a video and keeps the middle part. It is handy for taking the useful part of a long video or cutting a wrong part.`,
       howTo: [
-        `Choose a video file (at most 200 MB).`,
+        `Choose a video file (any file size works).`,
         `Enter the start time and end time.`,
         `Check the length of the trimmed part.`,
         `Download the new video.`,
       ],
-      formula: `Rule: the file may be at most 200 MB. The start time must be before the end time, both inside the video's length; Bangla digits work too. The part is re-recorded, so trimming takes about as long as the part itself. The result is a WebM file with "-trimmed" added to its name — you can rename it before downloading.`,
+      formula: `Rule: The file can be any size. The start time must be before the end time, both inside the video's length; Bangla digits work too. The part is re-recorded, so trimming takes about as long as the part itself. The result is a WebM file with "-trimmed" added to its name — you can rename it before downloading.`,
       example: `Example: in a 60-second video, choosing 10 to 40 seconds makes a new 30-second video.`,
       faq: [
         { q: `Can I cut out the middle part?`, a: `No, this tool keeps the middle and cuts the ends. To cut the middle, trim twice.` },
@@ -4009,12 +4009,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ভিডিও ফরম্যাট কনভার্টার`,
       intro: `এই টুল দিয়ে ভিডিও এক ফরম্যাট থেকে অন্য ফরম্যাটে বদলানো যায় — যেমন MP4 থেকে WebM, বা WebM থেকে MP4। কোন ফরম্যাট আপনার ব্রাউজারে চলে তা টুলটি নিজেই দেখায়।`,
       howTo: [
-        `ভিডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
+        `ভিডিও ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `কোন ফরম্যাটে বদলাবেন তা বেছে নিন।`,
         `আপনার ব্রাউজারে সেই ফরম্যাট চলে কি না দেখুন।`,
         `বদলানো ভিডিও ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। ফরম্যাট — MP4 ও WebM। কোন ফরম্যাট ব্রাউজারে রেকর্ড করা যায় তা ব্রাউজারের ওপর নির্ভর করে; না চললে টুলটি জানিয়ে দেয়।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে। ফরম্যাট — MP4 ও WebM। কোন ফরম্যাট ব্রাউজারে রেকর্ড করা যায় তা ব্রাউজারের ওপর নির্ভর করে; না চললে টুলটি জানিয়ে দেয়।`,
       example: `উদাহরণ: MP4 ভিডিও WebM-তে বদলালে ওয়েবসাইটে চালানো সহজ হয়। WebM থেকে MP4-তে বদলালে ফোনের অনেক অ্যাপে চালানো যায়। দুই ক্ষেত্রেই নামের শেষে "-converted" যোগ হয়, যেমন clip.mp4 থেকে clip-converted.mp4।`,
       faq: [
         { q: `সব ফরম্যাট কি সব ব্রাউজারে চলবে?`, a: `না, কোন ফরম্যাট চলে তা ব্রাউজারের ওপর নির্ভর করে। টুলটি আপনার ব্রাউজারে কোনটি চলে তা দেখায়।` },
@@ -4028,12 +4028,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Video Format Converter`,
       intro: `This tool converts a video from one format to another — for example, MP4 to WebM, or WebM to MP4. The tool itself shows which formats your browser can handle.`,
       howTo: [
-        `Choose a video file (at most 200 MB).`,
+        `Choose a video file (any file size works).`,
         `Pick the format to convert to.`,
         `Check whether your browser supports that format.`,
         `Download the converted video.`,
       ],
-      formula: `Rule: the file may be at most 200 MB. Formats are MP4 and WebM. Which format a browser can record depends on the browser; the tool tells you when one is not supported.`,
+      formula: `Rule: The file can be any size. Formats are MP4 and WebM. Which format a browser can record depends on the browser; the tool tells you when one is not supported.`,
       example: `Example: converting an MP4 video to WebM makes it easier to play on a website. Converting WebM to MP4 makes it play in many phone apps. Either way "-converted" is added to the name, such as clip.mp4 becoming clip-converted.mp4.`,
       faq: [
         { q: `Do all formats work in every browser?`, a: `No, it depends on the browser. The tool shows which formats your browser supports.` },
@@ -4049,18 +4049,18 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ভিডিও থেকে অডিও`,
       intro: `এই টুল দিয়ে ভিডিও ফাইল থেকে শুধু অডিও (শব্দ) বের করে WAV ফাইল বানানো যায়। ভিডিওর গান, বক্তৃতা বা পড়ার অডিও আলাদা করে শুনতে এটি কাজে লাগে।`,
       howTo: [
-        `ভিডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
+        `ভিডিও ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `টুলটি নিজে থেকেই অডিও বের করে।`,
         `অডিওর দৈর্ঘ্য দেখুন।`,
         `WAV ফাইল ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। ফলাফল WAV ফাইল হয় — অসংকুচিত অডিও, তাই ফাইল বড় হতে পারে। ভিডিওর ছবির অংশ ফেলে দেওয়া হয়।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে। ফলাফল WAV ফাইল হয় — অসংকুচিত অডিও, তাই ফাইল বড় হতে পারে। ভিডিওর ছবির অংশ ফেলে দেওয়া হয়।`,
       example: `উদাহরণ: ৫ মিনিটের (৩০০ সেকেন্ড) স্টেরিও 44,100 Hz ভিডিও থেকে WAV হয় 44,100 × ২ × ২ × ৩০০ ≈ ৫২.৯ MB। ছোট করতে অডিও কনভার্টার দিয়ে MP3-তে বদলে নিন (128 kbps-এ প্রায় ৪.৮ MB)।`,
       faq: [
         { q: `ফলাফল কি MP3 হবে?`, a: `না, ফলাফল WAV ফাইল হয়। MP3-তে বদলাতে অন্য টুল ব্যবহার করুন।` },
         { q: `WAV ফাইল বড় হয় কেন?`, a: `WAV অসংকুচিত অডিও — মান ভালো, তবে ফাইল বড় হয়।` },
         { q: `ভিডিওতে অডিও না থাকলে কী হবে?`, a: `টুলটি ভুল বার্তা দেখাবে। অডিও আছে এমন ভিডিও বাছুন।` },
-        { q: `কোন ভিডিও ফরম্যাট চলবে?`, a: `MP4, WebM, MOV, MKV ও M4Vসহ সাধারণ ভিডিও ফরম্যাট বাছা যায়। ফাইল সর্বোচ্চ ২০০ MB হতে হবে; বড় ফাইল হলে আগে ভিডিও ছোট করে নিন।` },
+        { q: `কোন ভিডিও ফরম্যাট চলবে?`, a: `MP4, WebM, MOV, MKV ও M4Vসহ সাধারণ ভিডিও ফরম্যাট বাছা যায়। ফাইল যেকোনো আকারের হতে পারে; খুব বড় ভিডিওতে সময় বেশি লাগতে পারে।` },
         { q: `বের করা অডিও দিয়ে কী করা যায়?`, a: `বক্তৃতা, ক্লাসের রেকর্ডিং বা গান আলাদা করে শোনা, নোট নেওয়া বা অন্য ভিডিওতে ব্যবহারের জন্য অডিও আলাদা করা হয়। যেমন অনলাইন ক্লাসের ভিডিও থেকে শুধু শব্দ বের করে হাঁটতে হাঁটতে শোনা যায়। তবে অন্যের ভিডিওর গান বা বক্তৃতা নিজের নামে প্রকাশ করা ঠিক নয় — নিজের রেকর্ডিং বা অনুমতি থাকা বিষয়বস্তুই ব্যবহার করুন। ফাইল বড় হলে MP3-তে বদলে নিলে ফোনে রাখা সহজ হয়।` },
         { q: `অডিওর মান কি ভিডিওর মতোই থাকবে?`, a: `WAV অসংকুচিত, তাই ভিডিওর ভেতরে থাকা অডিওর মান যেমন ছিল তেমনই থাকে — নতুন করে মান কমে না। তবে মূল ভিডিওর অডিও আগে থেকেই সংকুচিত থাকলে সেই হারানো মান ফিরে আসে না। ফাইল বড় হওয়ার কারণই এই অসংকুচিত রূপ। শুধু শোনার জন্য হলে পরে MP3 বানিয়ে নিলে আকার অনেক কমে, কানে পার্থক্য প্রায় বোঝা যায় না।` },
         ],
@@ -4069,18 +4069,18 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Video to Audio Converter`,
       intro: `This tool pulls just the audio out of a video file and makes a WAV file. It is handy for listening to a video's song, speech or lesson separately.`,
       howTo: [
-        `Choose a video file (at most 200 MB).`,
+        `Choose a video file (any file size works).`,
         `The tool extracts the audio on its own.`,
         `Check the audio length.`,
         `Download the WAV file.`,
       ],
-      formula: `Rule: the file may be at most 200 MB. The result is a WAV file — uncompressed audio, so the file can be large. The video picture is dropped.`,
+      formula: `Rule: The file can be any size. The result is a WAV file — uncompressed audio, so the file can be large. The video picture is dropped.`,
       example: `Example: 5 minutes (300 seconds) of stereo 44,100 Hz audio becomes 44,100 × 2 × 2 × 300 ≈ 52.9 MB of WAV. Convert it to MP3 with the Audio Converter to shrink it (about 4.8 MB at 128 kbps).`,
       faq: [
         { q: `Will the result be an MP3?`, a: `No, the result is a WAV file. Use another tool to convert it to MP3.` },
         { q: `Why is the WAV file large?`, a: `WAV is uncompressed audio — good quality, but a large file.` },
         { q: `What if the video has no audio?`, a: `The tool shows an error. Choose a video that has audio.` },
-        { q: `Which video formats work?`, a: `Common video formats such as MP4, WebM, MOV, MKV and M4V can be chosen. The file may be at most 200 MB; shrink a larger video first.` },
+        { q: `Which video formats work?`, a: `Common video formats such as MP4, WebM, MOV, MKV and M4V can be chosen. The file can be any size; a very large video may take longer.` },
         { q: `What can I do with the extracted audio?`, a: `People separate audio to listen to a lecture, class recording or song on its own, take notes, or reuse it in another video. A class video, for example, becomes something you can hear while walking. Do not publish someone else's song or talk as your own — use your own recordings or material you have permission for. Converting to MP3 makes the file easier to keep on a phone.` },
         { q: `Will the audio quality match the video?`, a: `WAV is uncompressed, so the audio keeps exactly the quality it had inside the video — nothing more is lost. But if the video's audio was already compressed, that lost detail does not come back. The large file size is the price of the uncompressed form. For listening only, converting to MP3 afterwards shrinks it a lot with almost no audible difference.` },
         ],
@@ -4091,12 +4091,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `মিউজিক প্লেয়ার`,
       intro: `এই টুল দিয়ে আপনার ডিভাইসের অডিও ফাইল চালানো যায় — গান, বক্তৃতা বা রেকর্ডিং। একসঙ্গে একাধিক ফাইল বেছে প্লেলিস্ট বানানো যায়; চালানো, থামানো, সময় বদলানো, ভলিউম ঠিক করা এবং পরের বা আগের গানে যাওয়া যায়। পড়া বা কাজের সময় নিজের পছন্দের গান পাশে চালিয়ে রাখতে, ভাষা শেখার অডিও শুনতে, বা রেকর্ড করা বক্তৃতা আবার শুনতে এই প্লেয়ার কাজে লাগে। ফাইলগুলো আপনার ডিভাইস থেকেই চলে, তাই ইন্টারনেট ছাড়াও শোনা যায়। যাত্রাপথে বা ব্যায়ামের সময় নিজের সংগ্রহ থেকে শোনা স্ট্রিমিংয়ের ডেটা খরচও বাঁচায়। কোন ফরম্যাটের ফাইল চলবে তা ফাইল বাছার সময়ই বোঝা যায়; না চললে অন্য ফরম্যাটে বদলে নিন।`,
       howTo: [
-        `অডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
+        `অডিও ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `চালান বোতামে চাপ দিন।`,
         `সময় বদলাতে স্লাইডার টানুন।`,
         `থামাতে থামান বোতাম চাপুন।`,
       ],
-      formula: `নিয়ম: ফাইল সর্বোচ্চ ২০০ MB। অডিও চালানো আপনার ব্রাউজারের ওপর নির্ভর করে — MP3, WAV ও OGG সাধারণত চলে।`,
+      formula: `নিয়ম: ফাইল যেকোনো আকারের হতে পারে। অডিও চালানো আপনার ব্রাউজারের ওপর নির্ভর করে — MP3, WAV ও OGG সাধারণত চলে।`,
       example: `উদাহরণ: ৫ MB-এর MP3 গান বেছে চালান চাপলে গানটি বাজতে থাকে। স্লাইডার টেনে গানের মাঝখান থেকে শোনা যায়।`,
       faq: [
         { q: `কোন ফরম্যাট চলবে?`, a: `MP3, WAV ও OGG সাধারণত চলে। ব্রাউজারভেদে আলাদা হতে পারে।` },
@@ -4111,12 +4111,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Music Player`,
       intro: `This tool plays audio files from your device — songs, speeches or recordings. Choose several files at once to build a playlist; you can play, pause, seek, set the volume and move to the next or previous track. This player suits background music while studying or working, language-learning audio, or replaying a recorded lecture. Files play from your own device, so listening works without internet. On a journey or during exercise, your own collection also saves streaming data. Which formats work becomes clear when you pick a file; convert anything that will not play.`,
       howTo: [
-        `Choose an audio file (at most 200 MB).`,
+        `Choose an audio file (any file size works).`,
         `Tap play.`,
         `Drag the slider to seek through the audio.`,
         `Tap pause to stop.`,
       ],
-      formula: `Rule: the file may be at most 200 MB. Playback depends on your browser — MP3, WAV and OGG usually play.`,
+      formula: `Rule: The file can be any size. Playback depends on your browser — MP3, WAV and OGG usually play.`,
       example: `Example: choosing a 5 MB MP3 song and tapping play starts the song. Dragging the slider plays it from the middle.`,
       faq: [
         { q: `Which formats play?`, a: `MP3, WAV and OGG usually play. It can differ by browser.` },
@@ -4611,7 +4611,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ফ্যাভিকন জেনারেটর`,
       intro: `ফ্যাভিকন হলো ব্রাউজারের ট্যাবে ওয়েবসাইটের নামের পাশে দেখা ছোট আইকন। এই টুল দিয়ে যেকোনো ছবি থেকে একটি .ico ফ্যাভিকন বানানো যায়, যাতে আপনার ওয়েবসাইটের নিজস্ব চিহ্ন থাকে।`,
       howTo: [
-        `ছবি বাছুন (সর্বোচ্চ ১০ MB) — বর্গাকার ছবি সবচেয়ে ভালো; টেনে এনে ছাড়া বা পেস্টও করা যায়।`,
+        `ছবি বাছুন (যেকোনো আকারের ফাইল চলবে) — বর্গাকার ছবি সবচেয়ে ভালো; টেনে এনে ছাড়া বা পেস্টও করা যায়।`,
         `আকার বেছে ফ্যাভিকন তৈরি বোতামে চাপ দিন।`,
         `বানানো আকারগুলো দেখুন।`,
         `.ico ফাইল ডাউনলোড করুন।`,
@@ -4630,7 +4630,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Favicon Generator`,
       intro: `A favicon is the small icon shown beside a website's name in the browser tab. This tool turns any image into a .ico favicon, so your website has its own mark.`,
       howTo: [
-        `Choose an image (at most 10 MB) — a square image works best; you can also drag & drop or paste it.`,
+        `Choose an image (any file size works) — a square image works best; you can also drag & drop or paste it.`,
         `Choose the sizes, then tap the generate button.`,
         `Check the sizes that were made.`,
         `Download the .ico file.`,
@@ -5436,9 +5436,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'pdf-merger': {
     bn: {
       title: `পিডিএফ মার্জার`,
-      intro: `পিডিএফ মার্জার একাধিক PDF একত্র করে একটি PDF বানায়। ফাইলের ক্রম বদলানো যায়, নাম অনুযায়ী সাজানো যায়, প্রতিটি ফাইলের নির্দিষ্ট পাতা বাছা যায়, আর পাতা ঘোরানোও যায়। মার্জ করার আগেই বেছে নেওয়া পাতার মোট সংখ্যা ও আনুমানিক আকার দেখা যায়, আর মার্জ করা ফাইলের নামও নিজে দেওয়া যায়। সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।`,
+      intro: `পিডিএফ মার্জার একাধিক PDF একত্র করে একটি PDF বানায়। ফাইলের ক্রম বদলানো যায়, নাম অনুযায়ী সাজানো যায়, প্রতিটি ফাইলের নির্দিষ্ট পাতা বাছা যায়, আর পাতা ঘোরানোও যায়। মার্জ করার আগেই বেছে নেওয়া পাতার মোট সংখ্যা ও আনুমানিক আকার দেখা যায়, আর মার্জ করা ফাইলের নামও নিজে দেওয়া যায়। যত খুশি ফাইল, প্রতিটি যেকোনো আকারের।`,
       howTo: [
-        `PDF ফাইলগুলো বাছুন (সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB)।`,
+        `PDF ফাইলগুলো বাছুন (যত খুশি, প্রতিটি যেকোনো আকারের)।`,
         `প্রতিটি ফাইলের পাতার সংখ্যা ও আকার দেখুন।`,
         `উপরে-নিচের বোতামে ক্রম বদলান, বা নাম অনুযায়ী সাজান।`,
         `চাইলে পাতার পরিসর লিখুন (যেমন 1,3-5) ও ঘূর্ণন বাছুন।`,
@@ -5447,7 +5447,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: পাতার পরিসর লেখা হয় “1,3-5” ধরনে — ১-ভিত্তিক, ডুপ্লিকেট বাদ যায়। পরিসর ফাঁকা রাখলে পুরো ফাইল নেওয়া হয়। ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম।`,
       example: `উদাহরণ: ১০ পাতার একটি ফাইল ও ৫ পাতার একটি ফাইল মার্জ করলে মোট হয় ১৫ পাতা। প্রথম ফাইলে পরিসর “1,3-5” লিখলে শুধু ১, ৩, ৪, ৫ নম্বর পাতা নেওয়া হয় — মোট হয় ৪ + ৫ = ৯ পাতা।`,
       faq: [
-        { q: `কতগুলো ফাইল মার্জ করা যায়?`, a: `একসঙ্গে সর্বোচ্চ ২৫টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।` },
+        { q: `কতগুলো ফাইল মার্জ করা যায়?`, a: `একসঙ্গে যত খুশি ফাইল, প্রতিটি যেকোনো আকারের।` },
         { q: `পাসওয়ার্ড দেওয়া PDF কি মার্জ হয়?`, a: `না, পাসওয়ার্ড দেওয়া PDF মার্জ করা যায় না। পাসওয়ার্ড সরিয়ে তারপর চেষ্টা করুন।` },
         { q: `পাতার পরিসর কীভাবে লিখব?`, a: `“1,3-5” ধরনে — কমা দিয়ে আলাদা পাতা, হাইফেন দিয়ে পরিসর। পাতার নম্বর ১ থেকে শুরু হয়।` },
         { q: `মার্জ করা ফাইলের নাম কী হবে?`, a: `নাম না দিলে ফাইলের নাম হবে eduvelto-merged.pdf। চাইলে মার্জ করার আগেই নিজের পছন্দের নাম লিখে দেওয়া যায়।` },
@@ -5455,9 +5455,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `PDF Merger`,
-      intro: `The PDF merger combines several PDFs into one PDF. Files can be reordered, sorted by name, limited to specific pages, and rotated. The number of pages that will actually merge (ranges honoured) and the estimated size are shown before merging, and you can name the merged file yourself. At most 25 files, each at most 50 MB.`,
+      intro: `The PDF merger combines several PDFs into one PDF. Files can be reordered, sorted by name, limited to specific pages, and rotated. The number of pages that will actually merge (ranges honoured) and the estimated size are shown before merging, and you can name the merged file yourself. As many files as you like, each of any size.`,
       howTo: [
-        `Choose the PDF files (at most 25, each at most 50 MB).`,
+        `Choose the PDF files (as many as you like, each of any size).`,
         `See each file page count and size.`,
         `Reorder with the up/down buttons, or sort by name.`,
         `Optionally enter a page range (such as 1,3-5) and a rotation.`,
@@ -5466,7 +5466,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: page ranges are written as “1,3-5” — 1-based, duplicates removed. An empty range takes the whole file. The order you set is the order in the final PDF.`,
       example: `Example: merging a 10-page file and a 5-page file gives 15 pages in total. With the range “1,3-5” on the first file, only pages 1, 3, 4 and 5 are taken — 4 + 5 = 9 pages in total.`,
       faq: [
-        { q: `How many files can be merged?`, a: `At most 25 files at once, each at most 50 MB.` },
+        { q: `How many files can be merged?`, a: `As many files as you like at once, each of any size.` },
         { q: `Can password-protected PDFs be merged?`, a: `No, password-protected PDFs cannot be merged. Remove the password first and try again.` },
         { q: `How do I write a page range?`, a: `As “1,3-5” — commas separate pages, a hyphen gives a range. Page numbers start at 1.` },
         ],
@@ -5478,7 +5478,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ ঘোরান`,
       intro: `পিডিএফ ঘোরান টুল দিয়ে PDF-এর সব পাতা বা বেছে নেওয়া পাতা ৯০°, ১৮০° বা ২৭০° ঘোরানো যায়। স্ক্যান করা ফাইল উল্টো এলে বা ফোনে তোলা PDF আড়াআড়ি হলে এটি কাজে আসে। বিজোড় বা জোড় পাতা একসঙ্গে ঘোরানো যায়, আর ফাইল না থাকলে এক পাতার নমুনা PDF বানিয়ে চেষ্টা করা যায়। ঘূর্ণন নতুন ফাইলে লেখা হয় — আসল ফাইল অপরিবর্তিত থাকে।`,
       howTo: [
-        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ৫০ MB)।`,
+        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `“সব পাতা ৯০°” বোতামে সব পাতা একসঙ্গে ঘোরান, বা প্রতিটি পাতার পাশে আলাদা ঘূর্ণন বাছুন।`,
         `বিজোড় বা জোড় পাতা একসঙ্গে ঘোরাতে সেই বোতাম চাপুন।`,
         `নতুন ফাইলের নাম চাইলে বদলে “ঘোরান” চাপুন — ফলাফলে মূল/নতুন ফাইলের আকার ও পাতা দেখা যাবে, তারপর নিচে বিনামূল্যে ডাউনলোড করুন। ঘূর্ণন বদলালে আগের ফলাফল মুছে যায়, আবার ঘোরাতে হয়।`,
@@ -5489,14 +5489,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `আসল ফাইল কি বদলে যায়?`, a: `না, ঘূর্ণন নতুন ফাইলে লেখা হয়। আপনার আসল PDF অপরিবর্তিত থাকে।` },
         { q: `নমুনা PDF কী?`, a: `ফাইল না থাকলে এক পাতার নমুনা PDF বানানো যায় — টুলটি পরীক্ষা করে দেখার জন্য।` },
         { q: `পাসওয়ার্ড দেওয়া PDF কি ঘোরানো যায়?`, a: `না, পাসওয়ার্ড দেওয়া PDF পড়া যায় না। পাসওয়ার্ড সরিয়ে তারপর চেষ্টা করুন।` },
-        { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `সর্বোচ্চ ৫০ MB। এর বড় ফাইল দিলে ভুল বার্তা দেখাবে।` },
+        { q: `কত বড় ফাইল দেওয়া যাবে?`, a: `যেকোনো আকারের ফাইল চলবে — আকারের কোনো সীমা নেই, তবে খুব বড় ফাইলে সময় বেশি লাগতে পারে।` },
       ],
     },
     en: {
       title: `PDF Rotate`,
       intro: `The PDF rotate tool rotates all pages of a PDF, or selected pages, by 90°, 180° or 270°. It is useful when a scanned file comes out upside down or a phone PDF is sideways. Odd or even pages can be rotated together, and if you have no file, a one-page sample PDF can be generated in the browser to try it out. Rotation is written to a new file — the original stays unchanged.`,
       howTo: [
-        `Choose, drag-and-drop or paste a PDF file (at most 50 MB).`,
+        `Choose, drag-and-drop or paste a PDF file (any file size works).`,
         `Rotate all pages at once with “All pages 90°”, or pick a rotation per page.`,
         `Use the odd/even buttons to rotate odd or even pages together.`,
         `Optionally rename the new file, press “Rotate”, check the original/new file sizes and pages in the result, then download it free below. Changing a rotation clears the previous result, so rotate again.`,
@@ -5507,7 +5507,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Is the original file changed?`, a: `No, rotation is written to a new file. Your original PDF stays unchanged.` },
         { q: `What is the sample PDF?`, a: `If you have no file, a one-page sample PDF is generated in the browser, so you can try the tool.` },
         { q: `Can password-protected PDFs be rotated?`, a: `No, password-protected PDFs cannot be read. Remove the password first and try again.` },
-        { q: `How large a file can I use?`, a: `At most 50 MB. A larger file shows an error message.` },
+        { q: `How large a file can I use?`, a: `Any file size works — there is no size limit, though very large files may take longer.` },
       ],
     },
   },
@@ -5516,7 +5516,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF পাতায় নম্বর বসান`,
       intro: `PDF পাতায় নম্বর বসান টুল দিয়ে PDF-এর প্রতিটি পাতায় নম্বর বসানো যায় — উপরে বা নিচে, বামে, মাঝখানে বা ডানে। নম্বরের ধরন বাছা যায়: শুধু নম্বর (১), Page ১, Page ১ of ১২, ১/১২, বা নিজের ধরন ({n} দিয়ে)। প্রথম পাতা (কভার) বাদ দেওয়া যায়, বইয়ের মতো মুখোমুখি পাতায় বাইরের কিনারায় নম্বর বসানো যায়, আর শুরুর নম্বর, অক্ষরের আকার ও কিনারা থেকে দূরত্ব বদলানো যায়। নম্বর লেখা হিসেবে বসে — ফাইলের আকার প্রায় বাড়ে না।`,
       howTo: [
-        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ৫০ MB); ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
+        `PDF ফাইল বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে); ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
         `নম্বরের অবস্থান বাছুন — ৬টি জায়গার একটি।`,
         `নম্বরের ধরন বাছুন, শুরুর নম্বর, অক্ষরের আকার (৮–২৪) ও কিনারা থেকে দূরত্ব (০–২০০ পয়েন্ট) লিখুন — এই ঘরগুলোতে বাংলা সংখ্যাও চলবে।`,
         `চাইলে প্রথম পাতা বাদ দিন বা মুখোমুখি পাতা চালু করুন।`,
@@ -5535,7 +5535,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Page Number Adder`,
       intro: `The PDF page number adder adds a number to every page of a PDF — top or bottom, left, centre or right. Formats can be chosen: number only (1), Page 1, Page 1 of 12, 1/12, or a custom format (with {n}). The first page (cover) can be skipped, facing pages can put numbers on the outer edges like a book, and the starting number, font size and margin can be changed. Numbers are stamped as text — the file size barely changes.`,
       howTo: [
-        `Choose, drag-and-drop or paste a PDF file (at most 50 MB); use “Remove file” to clear a wrong file and pick again.`,
+        `Choose, drag-and-drop or paste a PDF file (any file size works); use “Remove file” to clear a wrong file and pick again.`,
         `Pick a number position — one of 6 places.`,
         `Pick a number format, starting number, font size (8–24) and margin (0–200 points) — Bangla digits work in these fields.`,
         `Optionally skip the first page or turn on facing pages.`,
@@ -5556,7 +5556,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `CSV থেকে Excel`,
       intro: `CSV থেকে Excel টুল দিয়ে CSV ডেটা থেকে Excel (.xlsx) ফাইল বানানো যায় — লেখা পেস্ট করে বা.csv ফাইল আপলোড করে। বিভাজক (কমা, সেমিকোলন, ট্যাব) নিজে থেকেই ধরা হয়, তবে নিজে বাছাও যায়। প্রথম সারি শিরোনাম হিসেবে নেওয়া যায়, শিটের নাম দেওয়া যায়, আর প্রথম ১১ সারির প্রিভিউ দেখে নেওয়া যায়। তারিখ লেখা হিসেবেই থাকে — Excel-এর তারিখে বদলানো হয় না।.xls (পুরনো Excel) সমর্থিত নয়।`,
       howTo: [
-        `CSV লেখা পেস্ট করুন, বা .csv ফাইল আপলোড করুন (সর্বোচ্চ ১০ MB)।`,
+        `CSV লেখা পেস্ট করুন, বা .csv ফাইল আপলোড করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `বিভাজক বাছুন — নিজে থেকে ধরা না গেলে কমা/সেমিকোলন/ট্যাব বাছুন।`,
         `প্রথম সারি শিরোনাম কি না তা বাছুন ও শিটের নাম লিখুন।`,
         `প্রথম ১১ সারির প্রিভিউ দেখে নিন।`,
@@ -5568,14 +5568,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `কোন বিভাজক ব্যবহার করা যায়?`, a: `কমা, সেমিকোলন, ট্যাব বা পাইপ (|)। টুলটি নিজে থেকেই ধরে নেয়, তবে নিজে বাছা যায়।` },
         { q: `তারিখ কেন লেখা হিসেবে থাকে?`, a: `Excel অনেক সময় তারিখ ভুলভাবে বদলে দেয় (যেমন 01/02-কে ফেব্রুয়ারি ধরে)। তাই তারিখ লেখা হিসেবেই রাখা হয়।` },
         { q: `.xls ফাইল কি বানানো যায়?`, a: `না, শুধু .xlsx (নতুন Excel) বানানো যায়। পুরনো .xls সমর্থিত নয়।` },
-        { q: `কত বড় CSV দেওয়া যাবে?`, a: `সর্বোচ্চ ১০ MB। এর বড় ফাইল দিলে ভুল বার্তা দেখাবে।` },
+        { q: `কত বড় CSV দেওয়া যাবে?`, a: `যেকোনো আকারের ফাইল চলবে — আকারের কোনো সীমা নেই, তবে খুব বড় ফাইলে সময় বেশি লাগতে পারে।` },
       ],
     },
     en: {
       title: `CSV to Excel`,
       intro: `The CSV to Excel tool turns CSV data into an Excel (.xlsx) file — by pasting text or uploading a .csv file. The delimiter (comma, semicolon, tab) is detected automatically, but can also be chosen by hand. The first row can be treated as a header, a sheet name can be given, and the first 11 rows are previewed. Dates stay as text — they are not converted to Excel dates. .xls (old Excel) is not supported.`,
       howTo: [
-        `Paste CSV text, or upload a .csv file (at most 10 MB).`,
+        `Paste CSV text, or upload a .csv file (any file size works).`,
         `Pick a delimiter — automatic detection, or comma/semicolon/tab.`,
         `Choose whether the first row is a header and enter a sheet name.`,
         `Check the preview of the first 11 rows.`,
@@ -5587,7 +5587,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Which delimiters can be used?`, a: `Comma, semicolon, tab or pipe (|). The tool detects the delimiter automatically, but it can also be chosen by hand.` },
         { q: `Why do dates stay as text?`, a: `Excel often misreads dates (for example, reading 01/02 as February). Dates are kept as text to avoid that.` },
         { q: `Can .xls files be made?`, a: `No, only .xlsx (modern Excel) is produced. Old .xls is not supported.` },
-        { q: `How large a CSV can I use?`, a: `At most 10 MB. A larger file shows an error message.` },
+        { q: `How large a CSV can I use?`, a: `Any file size works — there is no size limit, though very large files may take longer.` },
       ],
     },
   },
@@ -5596,7 +5596,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Excel থেকে CSV`,
       intro: `Excel থেকে CSV টুল দিয়ে Excel (.xlsx) ফাইল থেকে CSV ডেটা বের করা যায় — স্প্রেডশিট ছাড়াই, ফাইলে একাধিক শিট থাকলে কোন শিট নিতে চান তা বাছা যায়। বিভাজক বাছা যায় (কমা, সেমিকোলন, ট্যাব)। ফলাফল কপি করা যায় বা.csv ফাইল হিসেবে ডাউনলোড করা যায়। পুরনো.xls ফাইল সমর্থিত নয়।`,
       howTo: [
-        `.xlsx ফাইল আপলোড করুন (সর্বোচ্চ ৫ MB)।`,
+        `.xlsx ফাইল আপলোড করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `একাধিক শিট থাকলে শিট বাছুন।`,
         `বিভাজক বাছুন — কমা, সেমিকোলন বা ট্যাব।`,
         `প্রিভিউ দেখে নিন।`,
@@ -5615,7 +5615,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Excel to CSV`,
       intro: `The Excel to CSV tool extracts CSV data from an Excel (.xlsx) file — without a spreadsheet app. If the file has several sheets, you can pick which sheet to use. The delimiter can be chosen (comma, semicolon, tab). The result can be copied or downloaded as a .csv file. Old .xls files are not supported.`,
       howTo: [
-        `Upload a .xlsx file (at most 5 MB).`,
+        `Upload a .xlsx file (any file size works).`,
         `If there are several sheets, pick one.`,
         `Pick a delimiter — comma, semicolon or tab.`,
         `Check the preview.`,
@@ -5833,9 +5833,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'qr-code-reader': {
     bn: {
       title: `কিউআর কোড রিডার`,
-      intro: `কিউআর কোড রিডার দিয়ে ছবি থেকে কিউআর কোড পড়া যায়। ছবির ফাইল আপলোড করাই মূল উপায় (সর্বোচ্চ ১০ MB) — ক্যামেরা শুধু ঐচ্ছিক, আপনার অনুমতি ছাড়া চালু হয় না। পড়া তথ্য অনুযায়ী কাজের বোতাম দেখানো হয় — লিংক খোলা, কল করা, ইমেইল করা। ওয়াইফাই কিউআর কোড পড়লেও ফোন নিজে থেকে যুক্ত হয় না।`,
+      intro: `কিউআর কোড রিডার দিয়ে ছবি থেকে কিউআর কোড পড়া যায়। ছবির ফাইল আপলোড করাই মূল উপায় (যেকোনো আকারের ফাইল চলবে) — ক্যামেরা শুধু ঐচ্ছিক, আপনার অনুমতি ছাড়া চালু হয় না। পড়া তথ্য অনুযায়ী কাজের বোতাম দেখানো হয় — লিংক খোলা, কল করা, ইমেইল করা। ওয়াইফাই কিউআর কোড পড়লেও ফোন নিজে থেকে যুক্ত হয় না।`,
       howTo: [
-        `কিউআর কোড আছে এমন ছবির ফাইল আপলোড করুন (সর্বোচ্চ ১০ MB)।`,
+        `কিউআর কোড আছে এমন ছবির ফাইল আপলোড করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `পড়া তথ্য দেখুন — লিংক, টেক্সট বা যোগাযোগের তথ্য।`,
         `কাজের বোতাম চাপুন — লিংক খুলুন, কল করুন বা ইমেইল করুন।`,
         `চাইলে ক্যামেরা চালু করে কোডের দিকে ধরুন (ঐচ্ছিক, অনুমতি লাগে)।`,
@@ -5851,9 +5851,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `QR Code Reader`,
-      intro: `The QR code reader reads QR codes from images. Uploading an image file is the main way (at most 10 MB) — the camera is only optional and never starts without your permission. Action buttons are shown for what was read — open a link, make a call, send an email. Even a Wi-Fi QR code never connects the phone automatically.`,
+      intro: `The QR code reader reads QR codes from images. Uploading an image file is the main way (any file size works) — the camera is only optional and never starts without your permission. Action buttons are shown for what was read — open a link, make a call, send an email. Even a Wi-Fi QR code never connects the phone automatically.`,
       howTo: [
-        `Upload an image file containing a QR code (at most 10 MB).`,
+        `Upload an image file containing a QR code (any file size works).`,
         `See what was read — a link, text or contact details.`,
         `Use the action button — open the link, call, or send an email.`,
         `Optionally start the camera and point it at a code (optional, needs permission).`,
@@ -12935,7 +12935,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ থেকে এক্সেল`,
       intro: `পিডিএফ থেকে এক্সেল টুলটি PDF-এর লেখা পড়ে Excel (.xlsx) ফাইল বানায়। প্রতিটি পাতা আলাদা শিট হয়, আর টেবিলের সারি ও কলাম যতটা সম্ভব ঠিক রেখে সাজানো হয়। শুধু সংখ্যা থাকা ঘর আসল সংখ্যা হিসেবেই লেখা হয়, তাই যোগ বা সাজানোর কাজ সরাসরি করা যায়।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন — সর্বোচ্চ ১০ MB ও ৫০ পাতা পর্যন্ত। নতুন ফাইলের নাম চাইলে বদলে নিন।`,
+        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন — যেকোনো আকার ও যেকোনো পাতার ফাইল। নতুন ফাইলের নাম চাইলে বদলে নিন।`,
         `প্রিভিউতে সারি ও কলাম ঠিক আছে কি না দেখে নিন — প্রিভিউতে যা দেখবেন, Excel ফাইলেও ঠিক তাই যাবে।`,
         `“Excel ফাইলে রূপান্তর করুন” চাপুন, তারপর .xlsx ফাইলটি ডাউনলোড করুন। প্রতিটি পাতা আলাদা শিট (Page 1, Page 2, …) হয়।`,
         `Excel বা Google Sheets-এ খুলে দরকারমতো কলামের প্রস্থ ঠিক করুন ও সূত্র বসান। স্ক্যান করা PDF হলে আগে OCR PDF দিয়ে লেখা বের করে নিন।`,
@@ -12952,7 +12952,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF to Excel`,
       intro: `PDF to Excel reads the text in a PDF and builds an Excel (.xlsx) file. Each page becomes its own sheet, and table rows and columns are kept as far as the file allows. A cell holding only a number is written as a real number, so sums and sorting work straight away.`,
       howTo: [
-        `Choose the PDF file, drag it in, or paste it — at most 10 MB and up to 50 pages. Change the new file name if you like.`,
+        `Choose the PDF file, drag it in, or paste it — any file size and any number of pages. Change the new file name if you like.`,
         `Check the rows and columns in the preview — what you see there is exactly what goes into the Excel file.`,
         `Press “Convert to Excel”, then download the .xlsx file. Each page is its own sheet (Page 1, Page 2, …).`,
         `Open it in Excel or Google Sheets and adjust column widths or add formulas as needed. For a scanned PDF, run OCR PDF first.`,
@@ -12971,7 +12971,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ থেকে পাওয়ারপয়েন্ট`,
       intro: `পিডিএফ থেকে পাওয়ারপয়েন্ট টুলটি PDF-এর প্রতিটি পাতা থেকে একটি করে সম্পাদনাযোগ্য PowerPoint (.pptx) স্লাইড বানায়। পাতার প্রথম লাইন স্লাইডের শিরোনাম হয়, বাকি লাইনগুলো বুলেট হয়। প্রতিটি লেখা আসল লেখার বাক্স, তাই শব্দ বদলানো বা নিজের নকশা বসানো সহজ।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন — সর্বোচ্চ ১০ MB ও ৫০ পাতা পর্যন্ত। নতুন ফাইলের নাম চাইলে বদলে নিন।`,
+        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন — যেকোনো আকার ও যেকোনো পাতার ফাইল। নতুন ফাইলের নাম চাইলে বদলে নিন।`,
         `প্রিভিউতে প্রতিটি স্লাইডের শিরোনাম ও বুলেটের সংখ্যা দেখে নিন।`,
         `“PowerPoint ফাইলে রূপান্তর করুন” চাপুন, তারপর .pptx ফাইলটি ডাউনলোড করুন।`,
         `PowerPoint বা Google Slides-এ খুলে নিজের নকশা, ছবি ও রং বসান। স্ক্যান করা PDF হলে আগে OCR PDF দিয়ে লেখা বের করে নিন।`,
@@ -12988,7 +12988,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF to PPT`,
       intro: `PDF to PPT turns each page of a PDF into one editable PowerPoint (.pptx) slide. The page's first line becomes the slide title and the remaining lines become bullets. Every word sits in a real text box, so changing words or applying your own design is easy.`,
       howTo: [
-        `Choose the PDF file, drag it in, or paste it — at most 10 MB and up to 50 pages. Change the new file name if you like.`,
+        `Choose the PDF file, drag it in, or paste it — any file size and any number of pages. Change the new file name if you like.`,
         `Check each slide's title and bullet count in the preview.`,
         `Press “Convert to PowerPoint”, then download the .pptx file.`,
         `Open it in PowerPoint or Google Slides and add your own design, pictures and colours. For a scanned PDF, run OCR PDF first.`,
@@ -13197,7 +13197,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ তথ্য মুছুন`,
       intro: `পিডিএফ তথ্য মুছুন টুলটি PDF-এর লুকানো তথ্য — শিরোনাম, লেখক, বিষয়, মূল শব্দ, তৈরির অ্যাপ ও তারিখ — মুছে ফেলে। এই তথ্য পাতায় দেখা যায় না, কিন্তু ফাইলের প্রপার্টিজ খুললেই যে কেউ পড়তে পারে; নামহীন মনে হওয়া ফাইল এভাবেই লেখকের নাম জানিয়ে দেয়। পাঠানোর আগে পরিষ্কার কপি বানাতে এটি ব্যবহার করুন।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ৫০ MB) — কোনো অপশন নেই, সব তথ্যই মোছা হয়। ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
+        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে) — কোনো অপশন নেই, সব তথ্যই মোছা হয়। ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
         `“তথ্য মুছুন” চাপুন — শিরোনাম, লেখক, বিষয়, মূল শব্দ, তৈরির অ্যাপ ও প্রোগ্রামের নাম মুছে যায়, দুটি তারিখই নতুন করে বসে, আর নথির XMP তথ্যের ব্লক সরিয়ে দেওয়া হয়।`,
         `পরিষ্কার কপিটি ডাউনলোড করুন; নামের শেষে ডিফল্টভাবে -clean যোগ হয়, চাইলে নাম বদলানো যায়। ফলাফলে মূল ও নতুন ফাইলের আকারও দেখা যায়।`,
         `ফলাফল দেখুন — PDF Reader-এ খুললে ওপরের বারে শিরোনামের বদলে ফাইলের নাম দেখায়, লেখক দেখায় না। পুরো যাচাইয়ের জন্য ডেস্কটপ PDF অ্যাপে প্রপার্টিজ দেখুন।`,
@@ -13214,7 +13214,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Remove PDF Metadata`,
       intro: `Remove PDF Metadata clears the hidden details stored inside a PDF — title, author, subject, keywords, the app that made it and the dates. None of it shows on the page, but anyone can read it from the file properties; that is how an anonymous-looking PDF ends up naming its author. Use it to make a clean copy before sending a file.`,
       howTo: [
-        `Choose, drag-and-drop or paste the PDF file (at most 50 MB) — there are no options; every field is cleared. Use “Remove file” to clear a wrong file and pick again.`,
+        `Choose, drag-and-drop or paste the PDF file (any file size works) — there are no options; every field is cleared. Use “Remove file” to clear a wrong file and pick again.`,
         `Press “Remove the details” — title, author, subject, keywords, creator and producer are cleared, both document dates are reset, and the document-level XMP stream is removed.`,
         `Download the clean copy; its name ends in -clean by default and can be renamed. The result also shows the original and new file sizes.`,
         `Check the result — open it in PDF Reader: the top bar shows the file name instead of a title and no author. For a full check, view the file properties in a desktop PDF app.`,
@@ -13423,7 +13423,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির কোণা গোল করুন`,
       intro: `ছবির কোণা গোল করুন টুলটি ছবির চার কোণা মসৃণভাবে গোল করে স্বচ্ছ PNG বা WebP ফাইল বানায়। কোণার বাইরের অংশ সাদা হয় না, সত্যিই স্বচ্ছ থাকে — তাই কার্ড, স্লাইড বা ওয়েব পাতার যেকোনো পটভূমিতে বসালে মানিয়ে যায়। ব্যাসার্ধ শতাংশে বা পিক্সেলে ঠিক করা যায়, আর একসঙ্গে একাধিক ছবিও করা যায়।`,
       howTo: [
-        `ছবিগুলো বাছুন, টেনে ছাড়ুন বা পেস্ট করুন — প্রতিটি ফাইল সর্বোচ্চ ১০ MB। কোনো ফাইল নষ্ট হলে বাকিগুলো তৈরি হয়ে যায়, নষ্টটির নাম জানিয়ে দেওয়া হয়।`,
+        `ছবিগুলো বাছুন, টেনে ছাড়ুন বা পেস্ট করুন — প্রতিটি ফাইল যেকোনো আকারের হতে পারে। কোনো ফাইল নষ্ট হলে বাকিগুলো তৈরি হয়ে যায়, নষ্টটির নাম জানিয়ে দেওয়া হয়।`,
         `কোণার ব্যাসার্ধ ঠিক করুন এবং মাপের একক বাছুন — শতাংশ (ছোট বাহুর শতাংশ) অথবা পিক্সেল।`,
         `আউটপুট ফরম্যাট বাছুন — PNG অথবা WebP, দুটোতেই স্বচ্ছ কোণা থাকে।`,
         `“কোণা গোল করুন” চাপুন, তারপর ফাইলগুলো ডাউনলোড করুন — নামের শেষে -rounded যোগ হয়।`,
@@ -13440,7 +13440,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Round Corners`,
       intro: `Round Corners gives an image smooth rounded corners and saves it as a transparent PNG or WebP. The area outside the curve is truly transparent, not white, so the picture sits cleanly on any card, slide or web page background. Set the radius in percent or pixels, and process several images at once.`,
       howTo: [
-        `Choose, drop or paste your images — each file at most 10 MB. If one file is corrupt, the rest are still made and the bad one is named.`,
+        `Choose, drop or paste your images — each file any size. If one file is corrupt, the rest are still made and the bad one is named.`,
         `Set the corner radius and pick the unit — Percent (of the shorter side) or Pixels.`,
         `Pick the output format — PNG or WebP; both keep transparent corners.`,
         `Press “Round the corners”, then download the files — their names end in -rounded.`,
@@ -13459,7 +13459,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `বেস৬৪ থেকে ছবি`,
       intro: `বেস৬৪ থেকে ছবি টুলটি Base64 লেখা বা data URL ডিকোড করে আসল ছবির ফাইল ফিরিয়ে দেয়। শুধু Base64, পূর্ণ data URL, URL-safe Base64 — এমনকি <img> ট্যাগ বা CSS নিয়মের ভেতরে থাকা data URL-ও চলবে, আর লাইনের ফাঁকা জায়গা উপেক্ষা করা হয়। ফরম্যাট লেবেল দেখে নয়, ফাইলের বাইট দেখে চেনা হয়, তাই ভুল লেবেল থাকলেও সঠিক এক্সটেনশন মেলে।`,
       howTo: [
-        `Base64 লেখা বা data URL-টি বসান — সর্বোচ্চ ৫০ লাখ অক্ষর পর্যন্ত।`,
+        `Base64 লেখা বা data URL-টি বসান — যেকোনো দৈর্ঘ্যের লেখা চলবে।`,
         `ইচ্ছে হলে ফাইলের নাম লিখুন — এক্সটেনশন লেখার দরকার নেই, সঠিকটি যোগ করে দেওয়া হয়।`,
         `“ছবি ডিকোড করুন” চাপুন — কোন ফরম্যাট চেনা গেল তা জানিয়ে প্রিভিউ দেখানো হয় (SVG ছাড়া)।`,
         `ছবিটি ডাউনলোড করুন। লেবেলে অন্য ফরম্যাট লেখা থাকলেও বাইট অনুযায়ী সঠিক এক্সটেনশনেই সংরক্ষণ হয়।`,
@@ -13476,7 +13476,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Base64 to Image`,
       intro: `Base64 to Image decodes Base64 text or a data URL back into a real image file. Bare Base64, a full data URL, URL-safe Base64, or even a data URL still inside an <img> tag or CSS rule all work, and line breaks are ignored. The format is read from the file bytes, not the label, so a mislabelled string still saves with the right extension.`,
       howTo: [
-        `Paste the Base64 text or data URL — up to 5,000,000 characters.`,
+        `Paste the Base64 text or data URL — any length works.`,
         `Optionally type a file name — no extension needed; the correct one is added for you.`,
         `Press “Decode image” — the tool reports the format it recognised and shows a preview (except for SVG).`,
         `Download the image. Even if the label named another format, it saves with the extension the bytes say is right.`,
@@ -13495,7 +13495,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এসভিজি থেকে পিএনজি`,
       intro: `এসভিজি থেকে পিএনজি টুলটি SVG ফাইল বা SVG কোড থেকে আপনার বেছে নেওয়া আকারের PNG ছবি বানায়। যেখানে SVG চলে না — নথি, স্লাইড বা কিছু অ্যাপে — সেখানে বসানোর জন্য এটি কাজে লাগে। প্রস্থ ঠিক করলেই অনুপাত ঠিক রেখে উচ্চতা নিজে থেকে হিসাব হয়।`,
       howTo: [
-        `.svg ফাইলটি বাছুন (সর্বোচ্চ ১০ MB), অথবা SVG কোডটি সরাসরি বসান।`,
+        `.svg ফাইলটি বাছুন (যেকোনো আকারের ফাইল চলবে), অথবা SVG কোডটি সরাসরি বসান।`,
         `প্রস্থ পিক্সেলে লিখুন, অথবা 512, 1024, 2048 — এই তৈরি মাপগুলোর একটি চাপুন।`,
         `“অনুপাত ঠিক রাখুন” টিক রাখলে উচ্চতা নিজে থেকে হিসাব হয়; নিজে উচ্চতা ঠিক করতে টিকটি তুলে দিন।`,
         `“PNG বানান” চাপুন, প্রিভিউ ও আকার দেখে PNG ডাউনলোড করুন।`,
@@ -13512,7 +13512,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `SVG to PNG Converter`,
       intro: `SVG to PNG Converter turns an SVG file or SVG code into a PNG image at the size you choose. It is for places that do not accept SVG — documents, slides and some apps. Set the width and the height is worked out for you, keeping the shape.`,
       howTo: [
-        `Choose the .svg file (at most 10 MB), or paste the SVG code directly.`,
+        `Choose the .svg file (any file size works), or paste the SVG code directly.`,
         `Type the width in pixels, or press a ready size — 512, 1024 or 2048 px.`,
         `Leave “Keep aspect ratio” ticked to have the height worked out; untick it to set the height yourself.`,
         `Press “Make PNG”, check the preview and size, then download the PNG.`,
@@ -13531,7 +13531,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি গ্রিড স্প্লিটার`,
       intro: `ছবি গ্রিড স্প্লিটার একটি ছবিকে সমান সারি ও কলামের গ্রিডে ভাগ করে প্রতিটি টুকরো আলাদা PNG হিসেবে ডাউনলোড করতে দেয়। সোশ্যাল পোস্টে টুকরোগুলো পরপর বসালে পুরো ছবিটি আবার জোড়া লাগে, আর পাজল বানাতেও এটি কাজে লাগে। সারি ও কলাম ১ থেকে ৫ পর্যন্ত বাছা যায়।`,
       howTo: [
-        `ছবির ফাইলটি বাছুন — সর্বোচ্চ ১০ MB। ফাইলের নামের পাশে ছবির আকার দেখা যায়।`,
+        `ছবির ফাইলটি বাছুন — যেকোনো আকারের ফাইল চলবে। ফাইলের নামের পাশে ছবির আকার দেখা যায়।`,
         `সারি ও কলামের সংখ্যা বাছুন — দুটোই ১ থেকে ৫-এর মধ্যে।`,
         `“ভাগ করুন” চাপুন — টুকরোগুলো গ্রিড আকারে প্রিভিউতে দেখা যায়।`,
         `প্রতিটি টুকরো আলাদাভাবে ডাউনলোড করুন — ফাইলের নামে সারি ও কলামের নম্বর থাকে, যেমন photo-row-1-col-1.png।`,
@@ -13548,7 +13548,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Grid Splitter`,
       intro: `Image Grid Splitter cuts one image into an equal grid of rows and columns and lets you download each piece as its own PNG. Posted in order, the pieces join back into the whole picture, and the tool is handy for puzzles too. Rows and columns can each be 1 to 5.`,
       howTo: [
-        `Choose the image file — at most 10 MB. The image size is shown next to the file name.`,
+        `Choose the image file — any size. The image size is shown next to the file name.`,
         `Pick the number of rows and columns — each between 1 and 5.`,
         `Press “Split” — the pieces appear in a grid preview.`,
         `Download each piece separately — the file name carries its row and column, such as photo-row-1-col-1.png.`,
@@ -13910,7 +13910,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ ফ্ল্যাট করুন`,
       intro: `এই টুলটি পূরণ করা PDF ফর্মের উত্তরগুলো পাতার স্থায়ী অংশ বানিয়ে দেয়। ফ্ল্যাট করার পর ঘরগুলো আর সম্পাদনা করা যায় না, আর সব রিডারে উত্তর একই রকম দেখায়। ফর্ম পাঠানোর আগের শেষ ধাপ হিসেবে এটি কাজে লাগে।`,
       howTo: [
-        `পূরণ করা PDF ফর্মটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন, সর্বোচ্চ ৫০ MB। ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
+        `পূরণ করা PDF ফর্মটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন, যেকোনো আকারের ফাইল চলবে। ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
         `পাতার সংখ্যা ও পূরণ করার ঘরের সংখ্যা দেখে নিন। ডিজিটাল স্বাক্ষরের ঘর থাকলে সতর্কবার্তা আসবে।`,
         `ফ্ল্যাট করুন বোতামে চাপ দিন।`,
         `নতুন ফাইলটি ডাউনলোড করুন — চাইলে নাম বদলে নিন; ফলাফলে আগের ও নতুন আকার দেখা যাবে। আসল ফর্মটি রেখে দিন।`,
@@ -13927,7 +13927,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Flatten PDF`,
       intro: `This tool bakes the answers in a filled PDF form into the pages themselves. After flattening, the boxes can no longer be edited, and every reader shows the answers the same way. It is a good last step before you send a form.`,
       howTo: [
-        `Choose the filled PDF form, drag it in, or paste it, at most 50 MB. Use “Remove file” to clear a wrong file.`,
+        `Choose the filled PDF form, drag it in, or paste it, any size. Use “Remove file” to clear a wrong file.`,
         `Check the page count and the number of fillable fields shown. A digital signature field brings a warning.`,
         `Press the flatten button.`,
         `Download the new file — you can change its name first; the result shows the original and new sizes. Keep the original form.`,
@@ -13946,7 +13946,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ শব্দ গণনা`,
       intro: `এই টুলটি PDF-এর লেখার স্তর পড়ে শব্দ, অক্ষর ও বাক্য গুনে দেয়, সঙ্গে পড়তে কত সময় লাগবে তার হিসাব দেয়। অ্যাসাইনমেন্ট বা প্রতিবেদনের দৈর্ঘ্য মাপতে এটি কাজে লাগে।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, সর্বোচ্চ ২০ MB ও ৫০ পাতা।`,
+        `PDF ফাইলটি বাছুন, যেকোনো আকার ও যেকোনো পাতার ফাইল।`,
         `গণনা নিজে থেকেই শুরু হয়, অপেক্ষা করুন।`,
         `মোট শব্দ, অক্ষর, বাক্য ও পড়ার সময় দেখুন।`,
         `লেখা না পাওয়া পাতা থাকলে সেই বার্তাটিও দেখে নিন।`,
@@ -13963,7 +13963,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Word Counter`,
       intro: `This tool reads the text layer of a PDF and counts its words, characters and sentences, with an estimate of the reading time. It is handy for checking the length of an assignment or report.`,
       howTo: [
-        `Choose the PDF file, at most 20 MB and 50 pages.`,
+        `Choose the PDF file, any size and any number of pages.`,
         `Counting starts on its own; wait a moment.`,
         `Read the total words, characters, sentences and reading time.`,
         `Note any message about pages where no text was found.`,
@@ -13982,17 +13982,17 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ পাতা গণনা`,
       intro: `এই টুলটি একসাথে অনেক PDF-এর পাতা গুনে দেয়। প্রতিটি ফাইলের পাতা, দুই পাশে ছাপতে কত শিট লাগবে, আর সব মিলিয়ে মোট হিসাব দেখায়। তালিকাটি CSV ফাইল হিসেবেও নামানো যায়। ছাপার খরচের হিসাবের আগে এটি কাজে লাগে।`,
       howTo: [
-        `একসাথে PDF ফাইলগুলো বাছুন, প্রতিটি সর্বোচ্চ ৫০ MB।`,
+        `একসাথে PDF ফাইলগুলো বাছুন, প্রতিটি যেকোনো আকারের হতে পারে।`,
         `গণনা নিজে থেকেই হয়, তালিকাটি দেখুন।`,
         `মোট পাতা ও দুই পাশের শিটের হিসাব মিলিয়ে নিন।`,
         `দরকার হলে CSV ডাউনলোড করুন।`,
       ],
-      formula: `নিয়ম: এক ফাইলের শিট = পাতা ÷ ২, উপরের পূর্ণ সংখ্যায়। প্রতিটি ডকুমেন্ট নতুন শিট থেকে শুরু হয়, তাই মোট শিট হলো ফাইলভিত্তিক হিসাবের যোগফল। একবারে সর্বোচ্চ ১০০টি ফাইল গোনা যায়।`,
+      formula: `নিয়ম: এক ফাইলের শিট = পাতা ÷ ২, উপরের পূর্ণ সংখ্যায়। প্রতিটি ডকুমেন্ট নতুন শিট থেকে শুরু হয়, তাই মোট শিট হলো ফাইলভিত্তিক হিসাবের যোগফল। একবারে যত খুশি ফাইল গোনা যায়।`,
       example: `উদাহরণ: নমুনায় তিনটি ফাইল — ৭, ৪ ও ১ পাতার। মোট পাতা ৭ + ৪ + ১ = ১২। শিট লাগে যথাক্রমে ৪, ২ ও ১, মোট ৭ শিট। সব পাতা একসঙ্গে ভাগ করলে ৬ শিট আসত, কিন্তু প্রতিটি ফাইল আলাদা শুরু হয় বলে ৭।`,
       faq: [
         { q: `পাসওয়ার্ড দেওয়া ফাইলের পাতা গোনা যায়?`, a: `সাধারণত হ্যাঁ, পাসওয়ার্ড ছাড়াই পাতার সংখ্যা পড়া যায়।` },
         { q: `একটি ফাইল নষ্ট হলে কী হয়?`, a: `সেটির পাশে পড়া যায়নি লেখা থাকে, বাকিগুলো তবু গোনা হয়।` },
-        { q: `একবারে কয়টি ফাইল দেওয়া যায়?`, a: `সর্বোচ্চ ১০০টি ফাইল, প্রতিটি সর্বোচ্চ ৫০ MB।` },
+        { q: `একবারে কয়টি ফাইল দেওয়া যায়?`, a: `যত খুশি ফাইল, প্রতিটি যেকোনো আকারের হতে পারে।` },
         { q: `ছাপার খরচের হিসাব এখান থেকে কীভাবে করব?`, a: `মোট শিটের সংখ্যা জানলে দোকানের শিটপ্রতি দাম দিয়ে গুণ করলেই কাগজের খরচের ধারণা পাওয়া যায়। যেমন ৭ শিট × ৫ টাকা = ৩৫ টাকা। তবে বাঁধাই, রঙিন ছাপা বা মোটা কাগজের খরচ আলাদা। এক পাশে ছাপলে শিট লাগবে মোট পাতার সমান, দুই পাশে ছাপলে এই টুলের শিটের হিসাবটাই খাটে। দোকানে যাওয়ার আগে ফাইলগুলোর মোট পাতা জেনে গেলে দরদাম সহজ হয়।` },
         { q: `CSV তালিকা দিয়ে কী করা যায়?`, a: `CSV ফাইলটি স্প্রেডশিটে খুললে প্রতিটি ফাইলের নাম ও পাতার সংখ্যা সারি আকারে পাওয়া যায়। অফিসে অনেক ডকুমেন্টের হিসাব রাখতে, কোন ফাইল কত বড় তা সাজাতে, বা ছাপার বিলের সঙ্গে মেলাতে এটি কাজে লাগে। ফাইলের নাম অর্থপূর্ণ হলে তালিকাটি পরে বুঝতেও সহজ হয়। তালিকা নামিয়ে রাখলে একই ফাইল আবার গোনার দরকার পড়ে না।` },
         ],
@@ -14001,17 +14001,17 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Page Counter`,
       intro: `This tool counts the pages in many PDFs at once. It shows the pages in each file, the sheets needed for double-sided printing, and the overall totals. The list can also be downloaded as a CSV file, which helps before working out printing costs.`,
       howTo: [
-        `Choose, drag in or paste the PDF files together, each at most 50 MB.`,
+        `Choose, drag in or paste the PDF files together, each of any size.`,
         `Counting happens on its own; read the table.`,
         `Check the total pages and double-sided sheets.`,
         `Download the CSV if you need the list.`,
       ],
-      formula: `Rule: sheets for one file = pages ÷ 2, rounded up. Each document starts on a fresh sheet, so the total sheets add up the per-file figures. At most 100 files can be counted at a time, and the CSV total row includes the combined file size.`,
+      formula: `Rule: sheets for one file = pages ÷ 2, rounded up. Each document starts on a fresh sheet, so the total sheets add up the per-file figures. As many files as you like can be counted at a time, and the CSV total row includes the combined file size.`,
       example: `Example: the samples are three files of 7, 4 and 1 pages. Total pages are 7 + 4 + 1 = 12. Sheets needed are 4, 2 and 1, giving 7 in all — not 6, because each file starts on a fresh sheet.`,
       faq: [
         { q: `Can it count a password-protected file?`, a: `Usually yes; the page count can normally be read without the password.` },
         { q: `What if one file is damaged?`, a: `It is listed as could not read, while the other files are still counted.` },
-        { q: `How many files can I give at once?`, a: `Up to 100 files, each at most 50 MB.` },
+        { q: `How many files can I give at once?`, a: `As many files as you like, each of any size.` },
         { q: `How do I estimate printing cost from this?`, a: `Multiply the total sheets by the shop's price per sheet for a paper-cost estimate — 7 sheets at 5 taka is 35 taka. Binding, colour printing and thicker paper cost extra. Single-sided printing needs as many sheets as pages; double-sided uses the sheet count shown here. Knowing your total pages before visiting the shop makes pricing much easier.` },
         { q: `What can I do with the CSV list?`, a: `Opened in a spreadsheet, the CSV gives each file name and page count as a row. It helps keep records of many documents in an office, sort files by size, or match a printing bill. Meaningful file names make the list easier to read later. Saving the list means you never need to count the same files again.` },
         ],
@@ -14022,7 +14022,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ পরিদর্শক`,
       intro: `এই টুলটি দেখায় একটি PDF-এর ভেতরে কী আছে: সংস্করণ, পাতার আকার, ফন্ট, ছবির সংখ্যা, ফর্মের ঘর, সুরক্ষা, আর শিরোনাম-লেখকের মতো লুকানো তথ্য। ফাইলটি না বদলেই এসব জানা যায়।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, সর্বোচ্চ ২০ MB।`,
+        `PDF ফাইলটি বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `পরিদর্শন নিজে থেকেই হয়, অপেক্ষা করুন।`,
         `সংস্করণ, পাতার আকার, ফন্ট ও ছবির তথ্য দেখুন।`,
         `সুরক্ষা ও লুকানো তথ্যের অংশটিও মিলিয়ে নিন।`,
@@ -14040,7 +14040,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Inspector`,
       intro: `This tool shows what is inside a PDF: its version, page sizes, fonts, image count, form fields, encryption, and hidden details such as title and author. You can learn all this without changing the file.`,
       howTo: [
-        `Choose the PDF file, at most 20 MB.`,
+        `Choose the PDF file, any size.`,
         `Inspection happens on its own; wait a moment.`,
         `Read the version, page sizes, fonts and images.`,
         `Check the encryption and hidden-details part too.`,
@@ -14060,7 +14060,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এক পাতায় অনেক পাতা`,
       intro: `এই টুলটি এক শিটে ২, ৪, ৬, ৮, ৯ বা ১৬টি PDF পাতা বসিয়ে নতুন PDF বানায়। হ্যান্ডআউট, রিভিশন প্যাক বা স্লাইড ছাপতে কাগজ ও কালি বাঁচে। পাতাগুলো ছবি না হয়ে আসল লেখা হিসেবেই থাকে, তাই লেখা ঝকঝকে ও বাছাইযোগ্য থাকে।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন, সর্বোচ্চ ৫০ MB। ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
+        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন, যেকোনো আকারের ফাইল চলবে। ভুল ফাইল হলে “ফাইল সরান” দিয়ে সরিয়ে আবার বাছুন।`,
         `শিটে কয় পাতা, শিটের আকার ও দিক বেছে নিন।`,
         `চারপাশের ফাঁক ও পাতার মাঝের ফাঁক ঠিক করুন (০–৫০ মিমি, বাংলা সংখ্যাও চলবে)। ফাঁক শিটের জন্য বেশি বড় হলে টুলটি জানিয়ে দেবে। অপশন বদলালে আগের ফলাফল মুছে যাবে।`,
         `শিট বানিয়ে ডাউনলোড করুন — চাইলে নাম বদলে নিন; ফলাফলে আগের ও নতুন আকার দেখা যাবে। আসল আকারে ছাপুন।`,
@@ -14077,7 +14077,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Pages per Sheet (N-Up)`,
       intro: `This tool puts 2, 4, 6, 8, 9 or 16 PDF pages on one sheet and makes a new PDF. It saves paper and toner on handouts and slides. Pages stay as real text, so text stays crisp and selectable.`,
       howTo: [
-        `Choose the PDF file, drag it in, or paste it, at most 50 MB. Use “Remove files” to clear a wrong file.`,
+        `Choose the PDF file, drag it in, or paste it, any size. Use “Remove files” to clear a wrong file.`,
         `Pick pages per sheet, sheet size and direction.`,
         `Set the margin around the sheet and the gap between pages (0–50 mm, Bangla digits work too). If the margin and gap are too large for the sheet, the tool says so. Changing an option clears the old result.`,
         `Make the sheets and download — you can change the name first; the result shows the original and new sizes. Print at actual size.`,
@@ -14096,7 +14096,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ বুকলেট মেকার`,
       intro: `এই টুলটি PDF-এর পাতা এমন ক্রমে সাজায় যাতে দুই পাশে ছেপে ভাঁজ করলেই ছোট বইয়ের মতো পড়া যায়। প্রতিটি শিটের দুই পাশে দুটি করে পাতা থাকে। নোট, গল্পের বই বা অনুষ্ঠানের পুস্তিকার জন্য এটি কাজে লাগে।`,
       howTo: [
-        `পড়ার ক্রমে PDF বাছুন, প্রচ্ছদ প্রথমে, সর্বোচ্চ ৫০ MB।`,
+        `পড়ার ক্রমে PDF বাছুন, প্রচ্ছদ প্রথমে, যেকোনো আকারের ফাইল চলবে।`,
         `শিটের আকার ও বাইরের ফাঁক বেছে নিন।`,
         `বুকলেট বানিয়ে ফাইলটি ডাউনলোড করুন।`,
         `দুই পাশে ছোট ধারে উল্টে ছাপুন, ভাঁজ করে স্ট্যাপল করুন।`,
@@ -14114,7 +14114,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Booklet Maker`,
       intro: `This tool reorders PDF pages so that, printed double-sided and folded, they read in order like a small book. Each sheet carries two pages per side. It suits notes and story books.`,
       howTo: [
-        `Choose a PDF in reading order, cover first, at most 50 MB.`,
+        `Choose a PDF in reading order, cover first, any size.`,
         `Pick the sheet size and the outer margin.`,
         `Make the booklet and download the file.`,
         `Print double-sided flipping on the short edge, fold and staple.`,
@@ -14134,7 +14134,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ পাতার আকার বদলান`,
       intro: `এই টুলটি PDF-এর সব পাতা A4, Letter, A3, A5, Legal বা নিজের দেওয়া মাপে বদলে দেয়। লেখা মানানসই করে বসে আর ছবি হয়ে যায় না, তাই ঝকঝকে থাকে। ভিন্ন আকারের পাতা এক মাপে আনতে এটি কাজে লাগে।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `PDF ফাইলটি বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `নতুন পাতার আকার বাছুন, চাইলে নিজের মাপ দিন।`,
         `দিক ও লেখার আকারের বিকল্প ঠিক করুন।`,
         `আকার বদলে নতুন ফাইলটি ডাউনলোড করুন।`,
@@ -14152,7 +14152,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Resizer`,
       intro: `This tool changes every page of a PDF to A4, Letter, A3, A5, Legal or a custom size you type. Content is scaled to fit and is never turned into a picture, so it stays sharp. `,
       howTo: [
-        `Choose the PDF file, at most 50 MB.`,
+        `Choose the PDF file, any size.`,
         `Pick the new page size, or type a custom size.`,
         `Set the page direction and content-size option.`,
         `Resize the pages and download the new file.`,
@@ -14172,7 +14172,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ মার্জিন যোগ করুন`,
       intro: `এই টুলটি PDF-এর প্রতিটি পাতার চারপাশে সাদা জায়গা যোগ করে — বাঁধাই বা হোল-পাঞ্চের জায়গা, কিংবা হাতে নোট লেখার কলাম। পাতা বড় হয়ে জায়গা হয়, লেখা ছোট হয় না, কাটেও না। লেখা বাছাইযোগ্যই থাকে।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `PDF ফাইলটি বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `চার দিকের মার্জিন মিলিমিটারে লিখুন।`,
         `দুই পাশের বই হলে জোড় পাতায় উল্টানো চালু করুন।`,
         `মার্জিন যোগ করে নতুন ফাইলটি ডাউনলোড করুন।`,
@@ -14191,7 +14191,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Add Margins to PDF`,
       intro: `This tool adds white space around every page of a PDF — room for binding, hole punching or notes. The page grows, so nothing is shrunk or cut.`,
       howTo: [
-        `Choose the PDF file, at most 50 MB.`,
+        `Choose the PDF file, any size.`,
         `Type the margins in millimetres for all four sides.`,
         `For a double-sided book, turn on mirroring for even pages.`,
         `Add the margins and download the new file.`,
@@ -14212,7 +14212,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ফাঁকা পাতা মুছুন`,
       intro: `এই টুলটি PDF থেকে ফাঁকা পাতা খুঁজে সরিয়ে দেয় — দুই পাশে স্ক্যান করা ফাইলের খালি পেছনের পাতাগুলো একবারে মুছে যায়। রাখা পাতাগুলো হুবহু একই থাকে, লেখা ও ছবির মান বদলায় না। আসল ফাইলটিও অপরিবর্তিত থাকে।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন, সর্বোচ্চ ৫০ MB ও একবারে ৫০ পাতা। তার বেশি পাতা হলে ফাইলটি ভাগ করে নিন।`,
+        `PDF ফাইলটি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন, যেকোনো আকার ও যেকোনো পাতার ফাইল চলবে — বড় ফাইলে সময় বেশি লাগতে পারে।`,
         `সংবেদনশীলতা বাছুন — খুব কড়া, সাধারণ বা সহনশীল। বাছাই বদলালে আগের ফলাফল মুছে যাবে, আবার চালাতে হবে।`,
         `চালান, মোছা পাতার তালিকাটি মিলিয়ে দেখুন।`,
         `নতুন ফাইলটি ডাউনলোড করুন — চাইলে নাম বদলে নিন; ফলাফলে আগের ও নতুন আকার দেখা যাবে।`,
@@ -14230,7 +14230,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Remove Blank Pages`,
       intro: `This tool finds blank pages in a PDF and deletes them — clearing the empty backs of duplex scans in one pass. The kept pages stay exactly as they are, with text, images and quality unchanged. Your original file also stays unchanged.`,
       howTo: [
-        `Choose the PDF file, drag it in, or paste it, at most 50 MB and 50 pages at a time. Split a longer file first.`,
+        `Choose the PDF file, drag it in, or paste it, any file size and any number of pages at a time — large files may take longer.`,
         `Pick the sensitivity — very strict, normal, or tolerant. Changing it clears the old result, so run it again.`,
         `Run it and check the list of removed pages.`,
         `Download the new file — you can change its name first; the result shows the original and new sizes.`,
@@ -14250,7 +14250,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `গ্রেস্কেল পিডিএফ`,
       intro: `এই টুলটি রঙিন PDF-এর প্রতিটি পাতা ধূসর রঙের ছায়ায় বদলে দেয়। রঙিন কালি বাঁচাতে বা সাদা-কালো জমার নিয়ম মানতে এটি কাজে লাগে। পাতাগুলো ছবি হিসেবে আবার আঁকা হয়, তাই আসল ফাইলটি রেখে দেওয়া ভালো।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `PDF ফাইলটি বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `মান বাছুন — সাধারণ, ভালো বা ছাপার।`,
         `চালান, পাতাগুলো একে একে ধূসর হয়। মান বদলালে আগের ফলাফল মুছে যায়, আবার চালাতে হয়।`,
         `আগের ও নতুন ফাইলের আকার দেখে নতুন ফাইলটি ডাউনলোড করুন।`,
@@ -14268,7 +14268,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Grayscale PDF`,
       intro: `This tool turns every page of a colour PDF into shades of grey. It helps save colour ink or meet a black-and-white filing rule. The pages are redrawn as pictures, so it is wise to keep the original file as well.`,
       howTo: [
-        `Choose the PDF file, at most 50 MB.`,
+        `Choose the PDF file, any size.`,
         `Pick the quality — Standard, High, or Print.`,
         `Run it; the pages turn grayscale one by one. Changing the quality clears the old result, so run it again.`,
         `Check the original and new file sizes, then download the new file.`,
@@ -14288,7 +14288,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ থেকে ছবি বের করুন`,
       intro: `এই টুলটি PDF-এর ভেতরে রাখা ছবিগুলো আসল মাপেই আলাদা ফাইল হিসেবে বের করে দেয়। JPEG ছবি হুবহু একই থাকে, মান কমে না। ছবিগুলো একে একে বা সব একসঙ্গে ZIP ফাইলে নামানো যায়। আসল ফাইল অপরিবর্তিত থাকে।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `PDF ফাইলটি বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `দরকার হলে ছোট ছবি বাদ দেওয়ার মাপ ঠিক করুন।`,
         `চালান, ছবিগুলো ক্রম অনুযায়ী নম্বরসহ দেখায়।`,
         `ছবি একে একে বা ZIP হিসেবে ডাউনলোড করুন।`,
@@ -14306,7 +14306,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Extract Images from PDF`,
       intro: `This tool saves the pictures stored inside a PDF as separate files at their original resolution. JPEGs stay byte-for-byte, with no quality loss. Download images one by one or as a ZIP.`,
       howTo: [
-        `Choose the PDF file, at most 50 MB.`,
+        `Choose the PDF file, any size.`,
         `Set the minimum size if you want smaller images dropped.`,
         `Run it; images are shown numbered in file order.`,
         `Download them one by one or together as a ZIP.`,
@@ -14326,7 +14326,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ থেকে মার্কডাউন`,
       intro: `এই টুলটি PDF-এর লেখা পরিষ্কার Markdown ফাইলে বদলে দেয় — নোটের অ্যাপ, উইকি বা AI প্রম্পটের জন্য। বড় লেখা শিরোনাম হয়, বুলেট তালিকা হয়, ভাঙা লাইন জোড়া লেগে অনুচ্ছেদ হয়। এটি হুবহু সাজের নকল নয়, পরিষ্কার লেখাই উদ্দেশ্য।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন, আটকে দিন বা বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `PDF ফাইলটি ছাড়ুন, আটকে দিন বা বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `শিরোনাম ধরা ও পাতার মাঝের দাগের বিকল্প ঠিক করুন।`,
         `চালান, প্রতিটি পাতা পড়া হয়।`,
         `ফলাফল দেখে কপি করুন বা ডাউনলোড করুন; চাইলে ফাইলের নাম নিজে দিন। বাংলা সংখ্যা (১. ২.) দিয়ে শুরু লাইনও তালিকা হয়।`,
@@ -14344,7 +14344,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF to Markdown`,
       intro: `This tool turns a PDF into a clean Markdown file, ready for notes apps, wikis and AI prompts. Bigger text becomes headings, bullets become lists, and broken lines join into paragraphs. Clean text is the point, not a layout copy.`,
       howTo: [
-        `Drop, paste or choose the PDF file, at most 50 MB.`,
+        `Drop, paste or choose the PDF file, any size.`,
         `Set the headings option and the page-break option.`,
         `Run it; each page is read in turn.`,
         `Preview the result, then copy or download it; set your own file name if you like. Lines starting with Bangla numerals (১. ২.) also become list items.`,
@@ -14364,7 +14364,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ আনলক করুন`,
       intro: `এই টুলটি লক করা PDF-এর পাসওয়ার্ড খুলে দেয়, যাতে প্রতিবার খুলতে পাসওয়ার্ড না চায়। ছাপা বা কপির বাধাও তুলে দেওয়া যায়।`,
       howTo: [
-        `লক করা PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `লক করা PDF ফাইলটি বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `ফাইল খুলতে যে পাসওয়ার্ড লাগে তা লিখুন।`,
         `আনলক চালান, একটু অপেক্ষা করুন। পাসওয়ার্ড বদলালে আগের ফলাফল মুছে যায়।`,
         `আগের ও নতুন ফাইলের আকার দেখে পাসওয়ার্ড ছাড়া নতুন ফাইলটি ডাউনলোড করুন।`,
@@ -14383,7 +14383,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Unlock PDF`,
       intro: `This tool takes the password off a locked PDF, so it stops asking every time you open it. Printing and copying limits can be lifted too.`,
       howTo: [
-        `Choose the locked PDF file, at most 50 MB.`,
+        `Choose the locked PDF file, any size.`,
         `Type the password needed to open the file.`,
         `Run the unlock and wait a moment. Changing the password clears the old result.`,
         `Check the original and new file sizes, then download the new file, which opens without a password.`,
@@ -14404,12 +14404,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ মেরামত করুন`,
       intro: `এই টুলটি নষ্ট PDF মেরামত করে আবার খোলার মতো করে — ভাঙা ইনডেক্স, খারাপ ফুটার বা হারানো শেষ অংশ আবার বানানো হয়। কোনো সেটিং নেই; ফাইলটি টুকরো টুকরো পড়ে যা পাওয়া যায় তা দিয়ে নতুন ফাইল গড়া হয়।`,
       howTo: [
-        `নষ্ট PDF ফাইলটি ছাড়ুন, আটকে দিন বা বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `নষ্ট PDF ফাইলটি ছাড়ুন, আটকে দিন বা বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `মেরামত চালান, কয় পাতা ফিরল তা দেখুন।`,
         `মেরামত করা ফাইলটি ডাউনলোড করুন; চাইলে ফাইলের নাম নিজে দিন।`,
         `ফাইলটি খুলে প্রতিটি পাতা মিলিয়ে দেখুন।`,
       ],
-      formula: `নিয়ম: প্রথমে ফাইলটি আবার সংরক্ষণ করে ইনডেক্স ও ফুটার নতুন করে বানানো হয়। ফাইল একেবারেই না খুললে প্রতিটি পাতা ছবি হিসেবে উদ্ধার করা হয়। একবারে সর্বোচ্চ ৫০ পাতা মেরামত হয়।`,
+      formula: `নিয়ম: প্রথমে ফাইলটি আবার সংরক্ষণ করে ইনডেক্স ও ফুটার নতুন করে বানানো হয়। ফাইল একেবারেই না খুললে প্রতিটি পাতা ছবি হিসেবে উদ্ধার করা হয়। একবারে সব পাতাই মেরামত হয়, পাতা যতই হোক।`,
       example: `উদাহরণ: ডাউনলোড মাঝপথে থেমে যাওয়া একটি ফাইলের শেষ অংশ হারিয়ে গেছে, রিডার খুলতেই পারছে না। মেরামত চালালে ইনডেক্স আবার বানানো হয় এবং পাতাগুলো ফিরে আসে। পাতা ছবি হিসেবে ফিরলে লেখা দেখা যায়, কিন্তু বাছাই করা যায় না।`,
       faq: [
         { q: `কী ঠিক হয়, কী হয় না?`, a: `ভুল বা হারানো ইনডেক্স, ভাঙা ফুটার ও হারানো শেষ অংশ ঠিক হয়। কিন্তু ফাইলে যা নেই — কাটা পাতা বা নষ্ট ছবি — ফেরানো যায় না।` },
@@ -14422,12 +14422,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Repair PDF`,
       intro: `This tool repairs a damaged PDF so it opens again — a broken index, a bad footer or a lost ending is rebuilt. There are no settings; a new file is built from whatever can be found.`,
       howTo: [
-        `Drop, paste or choose the damaged PDF file, at most 50 MB.`,
+        `Drop, paste or choose the damaged PDF file, any size.`,
         `Run the repair and see how many pages were recovered.`,
         `Download the repaired file; set your own file name if you like.`,
         `Open it and check every page.`,
       ],
-      formula: `Rule: first the file is saved again, rebuilding its index and footer. When the file cannot be loaded at all, each page is recovered as a picture instead. At most 50 pages are repaired in one run.`,
+      formula: `Rule: first the file is saved again, rebuilding its index and footer. When the file cannot be loaded at all, each page is recovered as a picture instead. All pages are repaired in one run, however many there are.`,
       example: `Example: a download stopped halfway, so the file lost its ending and no reader will open it. Running the repair rebuilds the index and brings the pages back. If pages return as pictures, the words stay visible but cannot be selected.`,
       faq: [
         { q: `What can be fixed, and what cannot?`, a: `Index, footer and lost-ending damage can be fixed. Missing content — a cut-off page or corrupt image — cannot return.` },
@@ -14447,7 +14447,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `তুলনা চালান, তীর দিয়ে পাতা বদলে দেখুন।`,
         `A, B ও পার্থক্যের দৃশ্য বদলে দেখুন, চাইলে নামান।`,
       ],
-      formula: `নিয়ম: দুটি ফাইলই একই মাপে, ১৫০ ডিপিআইতে আঁকা হয়, তারপর বিন্দু ধরে ধরে মেলানো হয়। সহনশীলতার চেয়ে বেশি আলাদা বিন্দু বদলানো ধরা হয়; সহনশীলতা শুরুতে ১০, সর্বোচ্চ ৯০। সর্বোচ্চ ৫০ পাতা তুলনা হয়।`,
+      formula: `নিয়ম: দুটি ফাইলই একই মাপে, ১৫০ ডিপিআইতে আঁকা হয়, তারপর বিন্দু ধরে ধরে মেলানো হয়। সহনশীলতার চেয়ে বেশি আলাদা বিন্দু বদলানো ধরা হয়; সহনশীলতা শুরুতে ১০, সর্বোচ্চ ৯০। সব পাতাই তুলনা হয়, পাতা যতই হোক।`,
       example: `উদাহরণ: একটি পাতায় ১০,০০০ বিন্দুর মধ্যে ২৫০টি বদলানো পাওয়া গেলে পার্থক্য 250 ÷ 10000 × 100 = ২.৫ শতাংশ। সেই বিন্দুগুলো লাল দেখায়, বাকি পাতা হালকা ধূসরে মিলিয়ে থাকে।`,
       faq: [
         { q: `এক লাইন যোগ করলে নিচের সব লাল কেন?`, a: `বিন্দু-তুলনায় এমনই হয় — নতুন লাইন নিচের সবকিছু একটু সরিয়ে দেয়, তাই সেগুলোও আলাদা ধরা পড়ে।` },
@@ -14465,7 +14465,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Compare, then step through pages with the arrows.`,
         `Switch between the A, B and Diff views, and download if needed.`,
       ],
-      formula: `Rule: both files are drawn at the same size, 150 DPI, then checked dot by dot. A dot differing by more than the tolerance counts as changed; tolerance starts at 10 and goes up to 90. At most 50 pages are compared.`,
+      formula: `Rule: both files are drawn at the same size, 150 DPI, then checked dot by dot. A dot differing by more than the tolerance counts as changed; tolerance starts at 10 and goes up to 90. All pages are compared, however many there are.`,
       example: `Example: if 250 dots out of 10,000 on a page are found changed, the difference is 250 ÷ 10000 × 100 = 2.5 percent. Those dots are painted red while the rest of the page fades to light grey.`,
       faq: [
         { q: `Why does adding one line turn everything below red?`, a: `Pixel comparison does that — the new line shifts everything below, so it all counts as different.` },
@@ -14480,12 +14480,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ওসিআর পিডিএফ`,
       intro: `এই টুলটি স্ক্যান করা PDF-এর লেখা চিনে বের করে দেয়। যে পাতায় লেখার স্তর আছে, সেখানকার লেখা হুবহু নেওয়া হয়; যে পাতায় নেই, সেটি ছবি থেকে পড়া হয়।`,
       howTo: [
-        `PDF ফাইলটি বাছুন, সর্বোচ্চ ৫০ MB।`,
+        `PDF ফাইলটি বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `লেখার ভাষা বাছুন — বাংলা, ইংরেজি বা দুটিই।`,
         `চালান, পাতা ধরে ধরে অগ্রগতি দেখুন।`,
         `বের করা লেখা কপি করুন বা ফাইল হিসেবে নামান।`,
       ],
-      formula: `নিয়ম: লেখার স্তর থাকা পাতা হুবহু থাকে। স্তর না থাকা পাতা ১৪৪ ডিপিআইতে এঁকে অক্ষর চেনা হয়। ভাষা বাছা যায় ইংরেজি, বাংলা, হিন্দি, আরবি, স্প্যানিশ বা ইংরেজি ও বাংলা একসঙ্গে। সর্বোচ্চ ৫০ পাতা পড়া হয়।`,
+      formula: `নিয়ম: লেখার স্তর থাকা পাতা হুবহু থাকে। স্তর না থাকা পাতা ১৪৪ ডিপিআইতে এঁকে অক্ষর চেনা হয়। ভাষা বাছা যায় ইংরেজি, বাংলা, হিন্দি, আরবি, স্প্যানিশ বা ইংরেজি ও বাংলা একসঙ্গে। সব পাতাই পড়া হয়, পাতা যতই হোক।`,
       example: `উদাহরণ: ৪ পাতার ফাইলে ৩ পাতায় লেখার স্তর আছে, ১ পাতা স্ক্যান করা। ফলাফলে ৩ পাতার লেখা হুবহু আসে, স্ক্যান পাতাটি ছবি থেকে পড়া হয়। কোন পাতা কোনভাবে পড়া হয়েছে তা ফলাফলে আলাদা করে জানানো হয়।`,
       faq: [
         { q: `ভুল ভাষা বাছলে কী হয়?`, a: `ভুল বেশি হয়। ফাইলটি যে ভাষায় লেখা সেই ভাষাই বাছুন; বাংলা ও ইংরেজি মেশানো হলে দুটি একসঙ্গে বাছুন।` },
@@ -14499,12 +14499,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `OCR PDF`,
       intro: `This tool recognizes the text in a scanned PDF and gives it back as plain text. Pages with a text layer keep it exactly; pages without one are read from the picture`,
       howTo: [
-        `Choose the PDF file, at most 50 MB.`,
+        `Choose the PDF file, any size.`,
         `Pick the language of the text — Bangla, English, or both.`,
         `Run it and watch the progress page by page.`,
         `Copy the extracted text or download it as a file.`,
       ],
-      formula: `Rule: pages with a text layer are kept exactly. Pages without one are drawn at 144 DPI and read by character recognition. Languages offered are English, Bangla, Hindi, Arabic, Spanish, or English and Bangla together. At most 50 pages are read.`,
+      formula: `Rule: pages with a text layer are kept exactly. Pages without one are drawn at 144 DPI and read by character recognition. Languages offered are English, Bangla, Hindi, Arabic, Spanish, or English and Bangla together. All pages are read, however many there are.`,
       example: `Example: in a 4-page file, 3 pages have a text layer and 1 page is a scan. The result keeps the 3 pages exactly as stored and reads the scanned page from its picture. The result says which pages were read which way.`,
       faq: [
         { q: `What if I pick the wrong language?`, a: `You get more errors. Choose the language the file is actually written in; for mixed Bangla and English, choose both together.` },
@@ -16119,7 +16119,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ব্যাকগ্রাউন্ড ঝাপসা করুন`,
       intro: `ছবির মূল বিষয়টি স্পষ্ট রেখে পেছনের অংশ ঝাপসা করতে এই টুল ব্যবহার করুন। বিষয়টি AI দিয়ে চেনা হয় না — স্লাইডার দিয়ে আপনিই বিষয়ের জায়গাটি চিহ্নিত করেন, আর তার বাইরের সবকিছু ঝাপসা হয়ে যায়। তাই বিষয় মাঝখানে থাকলে ফল সবচেয়ে ভালো হয়।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB) — টেনে ছাড়া বা পেস্টও করা যায়।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে) — টেনে ছাড়া বা পেস্টও করা যায়।`,
         `"মাঝখানে" বা "উপরের দুই-তৃতীয়াংশ" প্রিসেট বাছুন, অথবা স্লাইডারে বিষয়ের বাম, উপর, প্রস্থ ও উচ্চতা নিজে ঠিক করুন — আয়তক্ষেত্রটি ছবির ভেতরেই থাকে।`,
         `ঝাপসার মাত্রা ঠিক করুন (৫–৩০ পিক্সেল) ও ডাউনলোডের ধরন JPG বা PNG বাছুন।`,
         `"পেছন ঝাপসা করুন" চাপুন, প্রিভিউ দেখে ডাউনলোড করুন।`,
@@ -16130,14 +16130,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `এটি কি AI দিয়ে বিষয় চেনে?`, a: `না — বিষয়ের জায়গা আপনিই স্লাইডার দিয়ে চিহ্নিত করেন। AI দিয়ে বিষয় চেনার কোনো অপশন এই টুলে নেই।` },
         { q: `বিষয়ের ধার সোজা কাটা দেখাচ্ছে কেন?`, a: `স্পষ্ট অংশটি একটি আয়তক্ষেত্র, তাই ধার সোজা রেখায় থাকে। বিষয়টিকে আয়তক্ষেত্রের ভেতরে ভালোভাবে রাখলে ফল স্বাভাবিক দেখায়।` },
         { q: `ঝাপসা কতটা বাড়ানো যায়?`, a: `ঝাপসার মাত্রা ৫ থেকে ৩০ পিক্সেল পর্যন্ত ঠিক করা যায়; শুরুতে ১৫ পিক্সেল থাকে।` },
-        { q: `কোন ধরনের ছবি দেওয়া যায়?`, a: `JPG, PNG, WebP জাতীয় ছবির ফাইল, সর্বোচ্চ ১০ MB। ফলাফল JPG বা PNG হিসেবে ডাউনলোড করা যায়।` },
+        { q: `কোন ধরনের ছবি দেওয়া যায়?`, a: `JPG, PNG, WebP জাতীয় ছবির ফাইল, যেকোনো আকারের ফাইল চলবে। ফলাফল JPG বা PNG হিসেবে ডাউনলোড করা যায়।` },
       ],
     },
     en: {
       title: `Blur Background`,
       intro: `Use this tool to keep the main subject of a photo sharp while blurring everything behind it. The subject is not detected by AI — you mark the subject area yourself with sliders, and everything outside it is blurred. The result works best when the subject sits near the middle of the frame.`,
       howTo: [
-        `Choose a photo file (up to 10 MB) — you can also drag & drop or paste it.`,
+        `Choose a photo file (any file size works) — you can also drag & drop or paste it.`,
         `Pick the "Centre" or "Upper two-thirds" preset, or set the subject's left, top, width and height yourself with the sliders — the rectangle always stays inside the photo.`,
         `Set the blur strength (5–30 px) and choose JPG or PNG for the download.`,
         `Press "Blur background", check the preview, then download.`,
@@ -16148,7 +16148,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Does it detect the subject with AI?`, a: `No — you mark the subject area yourself with the sliders. There is no AI subject-detection option in this tool.` },
         { q: `Why is the subject's edge a straight cut?`, a: `The sharp area is a rectangle, so its edge is straight. Keeping the subject well inside the rectangle makes the result look natural.` },
         { q: `How strong can the blur be?`, a: `Blur strength can be set from 5 to 30 px; it starts at 15 px.` },
-        { q: `What photos can I use?`, a: `Image files such as JPG, PNG or WebP, up to 10 MB. The result can be downloaded as JPG or PNG.` },
+        { q: `What photos can I use?`, a: `Image files such as JPG, PNG or WebP, any size. The result can be downloaded as JPG or PNG.` },
       ],
     },
   },
@@ -16157,7 +16157,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির অংশ ঢেকে দিন`,
       intro: `ছবির কোনো অংশ — মুখ, নাম, নম্বর প্লেট বা অন্য কিছু — পিক্সেলেট বা ঝাপসা করে ঢেকে দিতে এই টুল ব্যবহার করুন। জায়গাটি স্লাইডার দিয়ে আপনিই বাছেন; টুলটি মুখ শনাক্ত করে না, কিছু নিজে থেকে খুঁজেও পায় না। সোনালি বাক্সের প্রিভিউ দেখে জায়গাটি ঠিক করে নেওয়া যায়।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB) — টেনে এনে ছাড়া বা পেস্টও করা যায়।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে) — টেনে এনে ছাড়া বা পেস্টও করা যায়।`,
         `পদ্ধতি বাছুন: পিক্সেলেট (ব্লক) অথবা ঝাপসা (ব্লার), আর তার মাত্রা ঠিক করুন।`,
         `স্লাইডারে ঢাকার জায়গার অবস্থান ও আকার ঠিক করুন — সোনালি বাক্সের ভেতরের অংশটুকুই ঢাকা হবে।`,
         `"ঢেকে দিন" চাপুন, ফলাফল দেখে JPG বা PNG ডাউনলোড করুন।`,
@@ -16175,7 +16175,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Censor Photo`,
       intro: `Use this tool to cover part of a photo — a face, a name, a number plate or anything else — by pixelating or blurring it. You choose the area yourself with sliders; the tool does not detect faces and does not find anything automatically. A gold-box preview shows exactly which part will be covered.`,
       howTo: [
-        `Choose a photo file (up to 10 MB) — you can also drag & drop or paste it.`,
+        `Choose a photo file (any file size works) — you can also drag & drop or paste it.`,
         `Pick the method, pixelate (blocks) or blur, and set its strength.`,
         `Use the sliders to position and size the area — only the part inside the gold box will be covered.`,
         `Press "Censor it", check the result, then download as JPG or PNG.`,
@@ -16195,7 +16195,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির DPI দেখুন ও বদলান`,
       intro: `আবেদন বা ছাপার কাজে অনেক সময় ছবির DPI নির্দিষ্ট থাকতে হয়, যেমন ৩০০ DPI। এই টুল JPG বা PNG ছবিতে লেখা DPI দেখায় এবং চাইলে নতুন DPI বসিয়ে দেয়। শুধু ফাইলের হেডারের সংখ্যাটি বদলায় — ছবির পিক্সেল একটুও বদলায় না, তাই ছবি দেখতে হুবহু আগের মতোই থাকে।`,
       howTo: [
-        `JPG বা PNG ছবি ছাড়ুন, আটকে দিন বা বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `JPG বা PNG ছবি ছাড়ুন, আটকে দিন বা বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `টুলটি ছবিতে এখন কত DPI লেখা আছে, পিক্সেল মাপ ও সেই DPI-তে ছাপার মাপ দেখাবে; না লেখা থাকলে সেটাও জানাবে।`,
         `নতুন DPI লিখুন (১–১০০০০, বাংলা সংখ্যাও চলে), যেমন ছাপার জন্য ৩০০।`,
         `বদলে ডাউনলোড করুন — ফাইলের নামের শেষে নতুন DPI যোগ হয়; চাইলে নিজের নামও দেওয়া যায়।`,
@@ -16213,7 +16213,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Check & Change Image DPI`,
       intro: `Application forms and printing often require a specific DPI, such as 300 DPI. This tool shows the DPI written inside a JPG or PNG photo and can write a new value. Only the header number changes — the pixels are untouched, so the photo looks exactly the same as before.`,
       howTo: [
-        `Drop, paste or choose a JPG or PNG photo (up to 10 MB).`,
+        `Drop, paste or choose a JPG or PNG photo (any file size works).`,
         `The tool shows the DPI currently written in the file, the pixel size and the print size at that DPI, or says if none is written.`,
         `Enter the new DPI (1–10000), for example 300 for printing.`,
         `Apply and download — the new DPI is added to the file name, and you can set your own name too.`,
@@ -16233,7 +16233,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `না কেটে ছবির আকার ঠিক করুন`,
       intro: `ছবির কোনো অংশ না কেটে নির্দিষ্ট অনুপাতে (যেমন ১:১ বা ১৬:৯) আনতে এই টুল ব্যবহার করুন। ছবিটি পুরোপুরি থাকে, শুধু চারপাশে প্যাডিং যোগ হয়ে ক্যানভাস বড় হয়। প্যাডিং সাদা, কালো, নিজের পছন্দের রং বা ছবিরই ঝাপসা রূপ হতে পারে।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB) — টেনে ছাড়া বা পেস্টও করা যায়।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে) — টেনে ছাড়া বা পেস্টও করা যায়।`,
         `লক্ষ্য অনুপাত বাছুন — ১:১, ৪:৫, ১৬:৯, ৯:১৬ বা ৩:২।`,
         `প্যাডিংয়ের ধরন বাছুন: সাদা, কালো, ঝাপসা বা নিজের রং; চাইলে অতিরিক্ত প্যাডিং ০–৫০% বাড়ান।`,
         `প্রিভিউ দেখে JPG বা PNG হিসেবে ডাউনলোড করুন।`,
@@ -16251,7 +16251,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Pad Image Without Cropping`,
       intro: `Use this tool to fit a photo to an exact aspect ratio (such as 1:1 or 16:9) without cutting anything off. The whole photo stays; padding is added around it and the canvas grows. The padding can be white, black, a colour you choose, or a blurred copy of the photo itself.`,
       howTo: [
-        `Choose a photo file (up to 10 MB) — you can also drag & drop or paste it.`,
+        `Choose a photo file (any file size works) — you can also drag & drop or paste it.`,
         `Pick the target ratio — 1:1, 4:5, 16:9, 9:16 or 3:2.`,
         `Choose the padding style: white, black, blurred or your own colour; optionally add 0–50% extra padding.`,
         `Check the preview and download as JPG or PNG.`,
@@ -16271,7 +16271,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি থেকে ওয়ার্ড`,
       intro: `এক বা একাধিক ছবি দিয়ে একটি Word (.docx) ফাইল বানাতে এই টুল ব্যবহার করুন। প্রতিটি ছবি আলাদা পাতায় বসে, তাই স্ক্যান করা পাতা, হাতে লেখা নোটের ছবি বা সার্টিফিকেটের ছবি এক ফাইলে সাজানো যায়। মনে রাখবেন, এটি ছবিকে লেখায় বদলায় না — ছবি ছবি হিসেবেই থাকে।`,
       howTo: [
-        `এক বা একাধিক ছবি বাছুন (প্রতিটি সর্বোচ্চ ১০ MB)।`,
+        `এক বা একাধিক ছবি বাছুন (প্রতিটি যেকোনো আকারের হতে পারে)।`,
         `ছবিগুলো যে ক্রমে বেছেছেন, সেই ক্রমেই পাতায় বসবে।`,
         `Word ফাইল বানানোর বোতাম চাপুন।`,
         `.docx ফাইলটি ডাউনলোড করে Word-এ খুলুন।`,
@@ -16289,7 +16289,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image to Word`,
       intro: `Use this tool to build a Word (.docx) file from one or more images. Each image sits on its own page, so scanned pages, photos of handwritten notes or certificate images can be arranged in one file. Note that it does not turn images into text — the image stays an image.`,
       howTo: [
-        `Choose one or more images (each up to 10 MB).`,
+        `Choose one or more images (each of any size).`,
         `The images appear on pages in the order you chose them.`,
         `Press the button to build the Word file.`,
         `Download the .docx file and open it in Word.`,
@@ -16309,8 +16309,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির আকার KB-তে বাড়ান`,
       intro: `কোনো ফরমে ছবির ন্যূনতম আকার চাইলে (যেমন কমপক্ষে ১০০ KB) আর আপনার ছবি তার চেয়ে ছোট হলে এই টুল কাজে আসে। এটি ছবিকে ধাপে ধাপে বড় করে লক্ষ্য KB-র কাছাকাছি পৌঁছায়। তবে মনে রাখবেন, বড় করলে পিক্সেল বাড়ে, নতুন বিবরণ যোগ হয় না।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
-        `লক্ষ্য আকার KB-তে লিখুন, যেমন ২০০ (বাংলা সংখ্যাও চলবে; সর্বোচ্চ ১০২৪০ KB)।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
+        `লক্ষ্য আকার KB-তে লিখুন, যেমন ২০০ (বাংলা সংখ্যাও চলবে; যেকোনো লক্ষ্য দেওয়া যায়)।`,
         `টুলটি ধাপে ধাপে বড় করে মেপে দেখে লক্ষ্যের কাছাকাছি পৌঁছাবে।`,
         `ফলাফলের আকার দেখে ডাউনলোড করুন।`,
       ],
@@ -16320,15 +16320,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `বড় করলে কি ছবি আরও স্পষ্ট হবে?`, a: `না। পিক্সেল বাড়ে, কিন্তু নতুন বিবরণ তৈরি হয় না। শুধু ফাইলের আকার বাড়ে।` },
         { q: `ঠিক লক্ষ্য KB-ই কি পাওয়া যাবে?`, a: `কাছাকাছি পৌঁছানো হয়, হুবহু একই সংখ্যা সবসময় সম্ভব নয়। ফলাফলের আসল আকার দেখানো হয়।` },
         { q: `ছবি আগে থেকেই বড় হলে কী হবে?`, a: `তাহলে বড় করার দরকার নেই — মূল ছবিটাই ফলাফল হিসেবে দেওয়া হয়।` },
-        { q: `অনেক বড় লক্ষ্য দিলে?`, a: `লক্ষ্য সর্বোচ্চ ১০২৪০ KB পর্যন্ত দেওয়া যায় এবং সর্বোচ্চ ৩ গুণ পর্যন্ত বড় করা হয়। তাতেও লক্ষ্যে না পৌঁছালে টুলটি তা জানিয়ে দেয় এবং ফলাফল লক্ষ্যের কত শতাংশ তা দেখায়।` },
+        { q: `অনেক বড় লক্ষ্য দিলে?`, a: `লক্ষ্য যেকোনো আকারের দেওয়া যায় এবং সর্বোচ্চ ৩ গুণ পর্যন্ত বড় করা হয়। তাতেও লক্ষ্যে না পৌঁছালে টুলটি তা জানিয়ে দেয় এবং ফলাফল লক্ষ্যের কত শতাংশ তা দেখায়।` },
       ],
     },
     en: {
       title: `Increase Image Size in KB`,
       intro: `When a form needs a minimum file size (for example at least 100 KB) and your photo is smaller, this tool helps. It enlarges the image step by step until it is close to your target KB. Remember, enlarging adds pixels, not new detail.`,
       howTo: [
-        `Choose a photo file (up to 10 MB).`,
-        `Enter the target size in KB, for example 200 (at most 10240 KB).`,
+        `Choose a photo file (any file size works).`,
+        `Enter the target size in KB, for example 200 (any target size works).`,
         `The tool enlarges step by step, measuring as it goes, until it is close to the target.`,
         `Check the result size and download.`,
       ],
@@ -16338,16 +16338,16 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will enlarging make my photo sharper?`, a: `No. Pixels increase, but no new detail is created. Only the file size grows.` },
         { q: `Will I get exactly the target KB?`, a: `It gets close; the exact number is not always possible. The actual result size is shown.` },
         { q: `What if my photo is already bigger?`, a: `Then no enlarging is needed — the original photo is given as the result.` },
-        { q: `What if I set a very large target?`, a: `The target can be at most 10240 KB and enlarging goes up to 3×. If that still falls short, the tool says so and shows what percentage of the target the result reached.` },
+        { q: `What if I set a very large target?`, a: `The target can be any size and enlarging goes up to 3×. If that still falls short, the tool says so and shows what percentage of the target the result reached.` },
       ],
     },
   },
   'join-multiple-images': {
     bn: {
       title: `একাধিক ছবি জোড়া দিন`,
-      intro: `২ থেকে ৬টি ছবি পাশাপাশি বা ওপর-নিচে জোড়া দিয়ে একটি লম্বা বা চওড়া ছবি বানাতে এই টুল ব্যবহার করুন। প্রতিটি ছবি তার নিজের মাপেই থাকে — ছোট-বড় করা হয় না — তাই কোনো ছবি বিকৃত হয় না। মাঝখানে ফাঁক ও পেছনের রং নিজে ঠিক করা যায়।`,
+      intro: `২টি বা তার বেশি ছবি পাশাপাশি বা ওপর-নিচে জোড়া দিয়ে একটি লম্বা বা চওড়া ছবি বানাতে এই টুল ব্যবহার করুন। প্রতিটি ছবি তার নিজের মাপেই থাকে — ছোট-বড় করা হয় না — তাই কোনো ছবি বিকৃত হয় না। মাঝখানে ফাঁক ও পেছনের রং নিজে ঠিক করা যায়।`,
       howTo: [
-        `২ থেকে ৬টি ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (প্রতিটি সর্বোচ্চ ১০ MB); পরে আরও যোগ, সরানো ও ক্রম বদলানো যায়।`,
+        `২টি বা তার বেশি ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (প্রতিটি যেকোনো আকারের হতে পারে); পরে আরও যোগ, সরানো ও ক্রম বদলানো যায়।`,
         `দিক বাছুন: পাশাপাশি (অনুভূমিক) বা ওপর-নিচে (উল্লম্ব)।`,
         `মাঝের ফাঁক (০–১০০ পিক্সেল, বাংলা সংখ্যাও চলবে) ও পেছনের রং ঠিক করুন।`,
         `জোড়া দিয়ে JPG, PNG বা WebP হিসেবে ডাউনলোড করুন।`,
@@ -16356,16 +16356,16 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ৪০০×৩০০ ও ২০০×৩০০ পিক্সেলের দুটি ছবি ১০ পিক্সেল ফাঁকে পাশাপাশি জোড়া দিলে ফল হয় ৬১০×৩০০ পিক্সেল। ওপর-নিচে জোড়া দিলে একই ছবি দুটির ফল হতো ৪০০×৬১০ পিক্সেল।`,
       faq: [
         { q: `ছবিগুলো কি এক মাপে টেনে আনা হয়?`, a: `না। প্রতিটি ছবি নিজের মাপে থাকে, ছোট ছবি মাঝখানে বসে।` },
-        { q: `কয়টি ছবি জোড়া দেওয়া যায়?`, a: `একবারে ২ থেকে ৬টি।` },
+        { q: `কয়টি ছবি জোড়া দেওয়া যায়?`, a: `একবারে ২টি বা তার বেশি — সংখ্যার কোনো সীমা নেই।` },
         { q: `কোলাজের সঙ্গে এর পার্থক্য কী?`, a: `কোলাজে ছবি নির্দিষ্ট ঘরে মানিয়ে কাটা হয়; এখানে ছবি পুরোপুরি নিজের মাপে থাকে, শুধু পাশাপাশি বা ওপর-নিচে সাজে।` },
         { q: `ফাঁকের রং বদলানো যায় কি?`, a: `হ্যাঁ, পেছনের রং নিজে বেছে নিতে পারবেন।` },
       ],
     },
     en: {
       title: `Join Multiple Images`,
-      intro: `Use this tool to join 2 to 6 images side by side or top to bottom into one long or wide image. Each image keeps its own size — nothing is scaled — so no image is distorted. You can set the gap between them and the background colour.`,
+      intro: `Use this tool to join 2 or more images side by side or top to bottom into one long or wide image. Each image keeps its own size — nothing is scaled — so no image is distorted. You can set the gap between them and the background colour.`,
       howTo: [
-        `Choose, drag in or paste 2 to 6 images (each up to 10 MB); add more later, remove or reorder them.`,
+        `Choose, drag in or paste 2 or more images (each of any size); add more later, remove or reorder them.`,
         `Pick the direction: side by side (horizontal) or top to bottom (vertical).`,
         `Set the gap (0–100 px; Bangla digits work) and the background colour.`,
         `Join and download as JPG, PNG or WebP.`,
@@ -16374,7 +16374,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: joining a 400×300 px and a 200×300 px image side by side with a 10 px gap gives a 610×300 px result. Joined top to bottom, the same two images would give 400×610 px.`,
       faq: [
         { q: `Are the images stretched to one size?`, a: `No. Each image keeps its own size; a smaller one is centred.` },
-        { q: `How many images can I join?`, a: `2 to 6 at a time.` },
+        { q: `How many images can I join?`, a: `2 or more at a time — there is no limit on the number.` },
         { q: `How is this different from a collage?`, a: `A collage fits photos into fixed cells and crops them; here each image stays whole at its own size, arranged in a strip.` },
         { q: `Can I change the gap colour?`, a: `Yes, you can choose the background colour yourself.` },
       ],
@@ -16423,7 +16423,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি ও স্বাক্ষর একত্র করুন`,
       intro: `ছবি আর স্বাক্ষর একসাথে একটি ছবিতে জোড়া দিতে এই টুল ব্যবহার করুন। স্বাক্ষর ছবির নিচে বসানো যায় — আবেদনের ফরমে যেমন লাগে — অথবা ছবির নিচের ডান কোণায় ওপরে বসানো যায়। স্বাক্ষরের প্রস্থ ছবির প্রস্থের শতাংশ হিসেবে ঠিক করা যায়।`,
       howTo: [
-        `প্রথমে ছবি, তারপর স্বাক্ষরের ছবি বাছুন (প্রতিটি সর্বোচ্চ ১০ MB)।`,
+        `প্রথমে ছবি, তারপর স্বাক্ষরের ছবি বাছুন (প্রতিটি যেকোনো আকারের হতে পারে)।`,
         `সাজানো বাছুন: ছবির নিচে, নাকি নিচের ডান কোণায়।`,
         `স্বাক্ষরের প্রস্থ স্লাইডারে ঠিক করুন (ছবির প্রস্থের ১০–১০০%, শুরুতে ৫০%)।`,
         `চাইলে ফলাফলের ঠিক মাপ বাছুন — প্রিসেট ৩০০×৩৮০ বা ৬০০×৭৬০, অথবা নিজের মাপ; চাইলে সর্বোচ্চ KB সীমাও দিন।`,
@@ -16442,7 +16442,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Merge Photo & Signature`,
       intro: `Use this tool to combine a photo and a signature into one image. The signature can sit below the photo — as application forms often need — or overlaid at the bottom-right corner. The signature width is set as a percentage of the photo width.`,
       howTo: [
-        `Choose the photo first, then the signature image (each up to 10 MB).`,
+        `Choose the photo first, then the signature image (each of any size).`,
         `Pick the arrangement: below the photo, or at the bottom-right corner.`,
         `Set the signature width with the slider (10–100% of the photo width, starting at 50%).`,
         `Optionally pick an exact output size — preset 300×380 or 600×760, or your own size — and a maximum KB limit.`,
@@ -16463,7 +16463,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবিতে নাম ও জন্মতারিখ`,
       intro: `ছবির ওপর নাম ও জন্মতারিখ বসাতে এই টুল ব্যবহার করুন — প্রবেশপত্র বা আবেদনের ছবিতে যেমন লাগে। লেখা ছবির নিচে বামে, নিচে মাঝখানে বা ওপরে মাঝখানে বসানো যায়। লেখার পেছনে গাঢ় পট্টি দিলে যেকোনো ছবিতেই লেখা পড়া যায়।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `নাম লিখুন ও জন্মতারিখ বাছুন; যেকোনো একটি খালি রাখলেও চলবে।`,
         `লেখার জায়গা, আকার (১২–২০০ পিক্সেল) ও রং — সাদা, কালো বা হলুদ — ঠিক করুন।`,
         `গাঢ় পট্টি চালু বা বন্ধ রেখে JPG বা PNG ডাউনলোড করুন।`,
@@ -16481,7 +16481,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Add Name & DOB on Photo`,
       intro: `Use this tool to write a name and date of birth onto a photo — as admit cards and application photos often need. The text can sit at the bottom-left, bottom-centre or top-centre. A dark strip behind the text keeps it readable on any photo.`,
       howTo: [
-        `Choose a photo file (up to 10 MB).`,
+        `Choose a photo file (any file size works).`,
         `Type the name and pick the date of birth; either one may be left empty.`,
         `Set the text position, size (12–200 px) and colour — white, black or yellow.`,
         `Keep the dark strip on or off, then download as JPG or PNG.`,
@@ -16499,9 +16499,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'photo-collage-maker': {
     bn: {
       title: `ফটো কোলাজ মেকার`,
-      intro: `২ থেকে ৬টি ছবি একসাথে সাজিয়ে একটি কোলাজ বানাতে এই টুল ব্যবহার করুন। গ্রিড, পাশাপাশি, উল্লম্ব সারি বা একটি বড় ছবির পাশে দুটি ছোট — এমন নকশা বাছা যায়। প্রতিটি ছবি তার ঘর ভরে বসে, মাঝখান ঠিক রেখে ধার কাটা পড়তে পারে।`,
+      intro: `২টি বা তার বেশি ছবি একসাথে সাজিয়ে একটি কোলাজ বানাতে এই টুল ব্যবহার করুন। গ্রিড, পাশাপাশি, উল্লম্ব সারি বা একটি বড় ছবির পাশে দুটি ছোট — এমন নকশা বাছা যায়। প্রতিটি ছবি তার ঘর ভরে বসে, মাঝখান ঠিক রেখে ধার কাটা পড়তে পারে।`,
       howTo: [
-        `২ থেকে ৬টি ছবি বাছুন (প্রতিটি সর্বোচ্চ ১০ MB) — টেনে এনে ছাড়া বা পেস্টও করা যায়, পরে আরও যোগ করা যায়, ভুল ছবি সরানোও যায়।`,
+        `২টি বা তার বেশি ছবি বাছুন (প্রতিটি যেকোনো আকারের হতে পারে) — টেনে এনে ছাড়া বা পেস্টও করা যায়, পরে আরও যোগ করা যায়, ভুল ছবি সরানোও যায়।`,
         `নকশা বাছুন — গ্রিড ২×২, ৩×২, ২×৩, পাশাপাশি, উল্লম্ব সারি বা ১ বড় + ২ ছোট।`,
         `ছবির মাঝের ফাঁক (০–১০০ পিক্সেল, বাংলা সংখ্যাও চলবে) ও পেছনের রং ঠিক করুন।`,
         `কোলাজ বানিয়ে JPG বা PNG ডাউনলোড করুন।`,
@@ -16509,7 +16509,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `নিয়ম: প্রতিটি ঘরের মাপ ক্যানভাস থেকে ফাঁক বাদ দিয়ে ভাগ করে হয়। ছবি ঘর ভরে বসে বলে অনুপাত না মিললে ধার থেকে কিছু কাটা পড়ে, কিন্তু ছবি টেনে বিকৃত হয় না।`,
       example: `উদাহরণ: ৪টি ছবি গ্রিড ২×২ নকশায় ১০ পিক্সেল ফাঁকে বসালে ক্যানভাস হয় ১০০০×১০০০ পিক্সেল, প্রতিটি ঘর ৪৮৫×৪৮৫ পিক্সেল। ১ বড় + ২ ছোট নকশায় ঠিক ৩টি ছবি লাগে — বড়টি বামে, ছোট দুটি ডানে ওপর-নিচে।`,
       faq: [
-        { q: `কোন নকশায় কয়টি ছবি লাগে?`, a: `গ্রিড ২×২-তে ২–৪টি, ১ বড় + ২ ছোটতে ঠিক ৩টি, বাকি নকশায় ২–৬টি।` },
+        { q: `কোন নকশায় কয়টি ছবি লাগে?`, a: `১ বড় + ২ ছোটতে ঠিক ৩টি, বাকি সব নকশায় ২টি বা তার বেশি — সংখ্যার কোনো সীমা নেই।` },
         { q: `ছবির ধার কাটা পড়ছে কেন?`, a: `ছবি ঘর ভরে বসে, তাই অনুপাত না মিললে ধার কাটে। মুখ মাঝখানে থাকা ছবিতে ফল ভালো হয়।` },
         { q: `কোলাজের মাপ কত হয়?`, a: `নকশা অনুযায়ী — যেমন গ্রিড ২×২ হয় ১০০০×১০০০, গ্রিড ৩×২ হয় ১২০০×৮০০ পিক্সেল।` },
         { q: `ছবির ক্রম বদলানো যায় কি?`, a: `ছবি তালিকার ক্রমেই বসে। কোনো ছবি সরিয়ে আবার যোগ করলে সেটি শেষে যাবে — এভাবে ক্রম বদলানো যায়।` },
@@ -16517,9 +16517,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Photo Collage Maker`,
-      intro: `Use this tool to arrange 2 to 6 photos into one collage. Layouts include grids, side by side, a vertical strip, or one big photo with two small ones beside it. Each photo fills its cell, centred, so edges may be cropped.`,
+      intro: `Use this tool to arrange 2 or more photos into one collage. Layouts include grids, side by side, a vertical strip, or one big photo with two small ones beside it. Each photo fills its cell, centred, so edges may be cropped.`,
       howTo: [
-        `Choose 2 to 6 photos (each up to 10 MB) — you can drag & drop or paste them, add more later, and remove any you picked by mistake.`,
+        `Choose 2 or more photos (each of any size) — you can drag & drop or paste them, add more later, and remove any you picked by mistake.`,
         `Pick a layout — Grid 2×2, 3×2, 2×3, Side by side, Vertical strip, or 1 big + 2 small.`,
         `Set the gap between photos (0–100 px; Bangla digits work too) and the background colour.`,
         `Make the collage and download as JPG or PNG.`,
@@ -16527,7 +16527,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       formula: `Rule: each cell size comes from dividing the canvas after subtracting the gaps. Because a photo fills its cell, edges are cropped when the ratio does not match, but the photo is never stretched or distorted.`,
       example: `Example: 4 photos in the Grid 2×2 layout with a 10 px gap give a 1000×1000 px canvas, each cell 485×485 px. The 1 big + 2 small layout needs exactly 3 photos — the big one on the left, two small ones stacked on the right.`,
       faq: [
-        { q: `How many photos does each layout need?`, a: `Grid 2×2 takes 2–4, 1 big + 2 small takes exactly 3, the other layouts take 2–6.` },
+        { q: `How many photos does each layout need?`, a: `1 big + 2 small takes exactly 3; every other layout takes 2 or more, with no limit on the number.` },
         { q: `Why are my photo edges cropped?`, a: `Photos fill their cells, so edges crop when ratios differ. Photos with the subject centred work best.` },
         { q: `What size is the collage?`, a: `It depends on the layout — Grid 2×2 is 1000×1000 px, Grid 3×2 is 1200×800 px, for example.` },
         { q: `Can I change the photo order?`, a: `Photos appear in list order. Removing a photo and adding it again moves it to the end, which changes the order.` },
@@ -16539,7 +16539,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির আকার সেমি/মিমি/ইঞ্চিতে`,
       intro: `ছবির মাপ পিক্সেলে নয়, সেমি, মিমি বা ইঞ্চিতে বসাতে এই টুল ব্যবহার করুন — ছাপা বা আবেদনের ছবির জন্য যেমন লাগে। DPI অনুযায়ী পিক্সেল হিসাব হয়ে যায়। ৩.৫×৪.৫ সেমি, ২×২ ইঞ্চি ও A4-সহ তৈরি প্রিসেটও আছে।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `প্রস্থ ও উচ্চতা লিখে একক বাছুন — সেমি, মিমি বা ইঞ্চি; অথবা প্রিসেট বাছুন।`,
         `DPI ঠিক করুন, সাধারণত ছাপার জন্য ৩০০।`,
         `ফরম্যাট ও কোয়ালিটি বেছে রিসাইজ করে ডাউনলোড করুন।`,
@@ -16559,7 +16559,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Resize Image in CM/MM/Inch`,
       intro: `Use this tool to set an image size in centimetres, millimetres or inches instead of pixels — as printing and application photos require. The pixel size is worked out from the DPI. Ready presets include 3.5×4.5 cm, 2×2 inch and A4.`,
       howTo: [
-        `Choose a photo file (up to 10 MB).`,
+        `Choose a photo file (any file size works).`,
         `Enter width and height and pick the unit — cm, mm or inch — or choose a preset.`,
         `Set the DPI, usually 300 for printing.`,
         `Choose format and quality, resize, and download.`,
@@ -16619,7 +16619,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবির ফরম্যাট বদলান`,
       intro: `ছবির ফরম্যাট বদলাতে এই টুল ব্যবহার করুন — একসঙ্গে অনেক ছবি JPG, PNG, WebP বা ICO-তে রূপান্তর করা যায়, সবগুলো এক ZIP ফাইলেও নামানো যায়। AVIF, JFIF, BMP ও GIF ফাইলও খোলে। ফরমের জন্য JPG, স্বচ্ছ পেছনের জন্য PNG, ওয়েবসাইটের জন্য ছোট WebP আর ফ্যাভিকনের জন্য ICO কাজে আসে।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB)।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `লক্ষ্য ফরম্যাট বাছুন — JPG, PNG, WebP বা ICO।`,
         `JPG বা WebP হলে কোয়ালিটি ঠিক করুন (১০–১০০%, শুরুতে ৯২%)।`,
         `রূপান্তর করে প্রতিটি ছবি আলাদা বা সব একসঙ্গে ZIP ফাইলে ডাউনলোড করুন; নামের শেষাংশ নতুন ফরম্যাট অনুযায়ী বদলে যাবে, একই নাম হলে -2, -3 যোগ হয়। একটি ছবি না খুললে বাকিগুলো তবু রূপান্তর হয়।`,
@@ -16637,7 +16637,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image Format Converter`,
       intro: `Use this tool to convert images between JPG, PNG, WebP and ICO — several at once, with all results in one ZIP download. AVIF, JFIF, BMP and GIF files open too. JPG suits forms, PNG keeps transparency, WebP is small for websites, and ICO is for favicons.`,
       howTo: [
-        `Choose image files — up to 20 at once, each up to 10 MB; drag-and-drop or paste works too.`,
+        `Choose image files — as many as you like at once, each of any size; drag-and-drop or paste works too.`,
         `Pick the target format — JPG, PNG, WebP or ICO.`,
         `For JPG or WebP, set the quality (10–100%, starting at 92%).`,
         `Convert, then download each image separately or all together as a ZIP; the extension changes to the new format and duplicate names get -2, -3. If one image cannot open, the rest still convert.`,
@@ -16657,7 +16657,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `গোল করে ছবি কাটুন`,
       intro: `ছবিকে গোল করে বা কোণা গোল করে কাটতে এই টুল ব্যবহার করুন — প্রোফাইল ছবির জন্য যেমন লাগে। গোল ও কোণা-গোল ফলাফল স্বচ্ছ PNG হিসেবে নামে, অর্থাৎ কাটা কোণা সাদা নয়, সত্যিই স্বচ্ছ থাকে। চাইলে সাধারণ চারকোনা কাটাও করা যায়।`,
       howTo: [
-        `ছবির ফাইল বাছুন (সর্বোচ্চ ১০ MB) — টেনে ছাড়া বা পেস্টও করা যায়।`,
+        `ছবির ফাইল বাছুন (যেকোনো আকারের ফাইল চলবে) — টেনে ছাড়া বা পেস্টও করা যায়।`,
         `স্লাইডারে কাটার জায়গা ঠিক করুন — মুখ যেন মাঝখানে থাকে।`,
         `আকার বাছুন: গোল, কোণা-গোল (গোলভাব ০–৫০%) বা চারকোনা।`,
         `প্রিভিউ দেখে ডাউনলোড করুন।`,
@@ -16675,7 +16675,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Circle Crop Image`,
       intro: `Use this tool to crop an image into a circle or with rounded corners — as profile pictures need. Circle and rounded results download as transparent PNGs, so the cut corners are truly transparent, not white. A plain rectangle crop is also available.`,
       howTo: [
-        `Choose a photo file (up to 10 MB) — you can also drag & drop or paste it.`,
+        `Choose a photo file (any file size works) — you can also drag & drop or paste it.`,
         `Set the crop area with the sliders — keep the face in the middle.`,
         `Pick the shape: circle, rounded corners (roundness 0–50%) or rectangle (plain crop).`,
         `Check the preview and download.`,
@@ -16733,7 +16733,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এইচইআইসি থেকে পিএনজি`,
       intro: `আইফোনের HEIC বা HEIF ছবিকে PNG ফাইলে রূপান্তর করতে এই টুল ব্যবহার করুন। অনেক ওয়েবসাইট ও অ্যাপ HEIC ফাইল নেয় না, PNG সব জায়গায় চলে। PNG প্রতিটি পিক্সেল হুবহু রাখে, তাই কোয়ালিটি কমে না — তবে ফাইল JPG-র চেয়ে বড় হয়।`,
       howTo: [
-        `HEIC বা HEIF ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `HEIC বা HEIF ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `রূপান্তরের বোতাম চাপুন।`,
         `কিছুক্ষণ অপেক্ষা করুন — বড় ছবিতে সময় লাগতে পারে।`,
         `PNG ফাইলটি ডাউনলোড করুন; নাম একই থাকবে, শেষাংশ হবে .png।`,
@@ -16744,7 +16744,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `PNG কেন বাছব, JPG নয় কেন?`, a: `বিবরণ হুবহু রাখতে PNG; ছোট ফাইল চাইলে JPG বা WebP ভালো।` },
         { q: `কোন ফাইল চলবে?`, a: `শুধু .heic বা .heif ছবি। অন্য ফরম্যাট দিলে টুলটি জানিয়ে দেবে।` },
         { q: `ছবি খুলতে না পারলে কী হবে?`, a: `ফাইলটি নষ্ট হলে বা HEIC না হলে সৎভাবে ভুল দেখাবে, ভুয়া ফাইল বানাবে না।` },
-        { q: `আকারের সীমা কত?`, a: `একটি ফাইল সর্বোচ্চ ১০ MB।` },
+        { q: `আকারের কোনো সীমা আছে কি?`, a: `না — একটি ফাইল যেকোনো আকারের হতে পারে, বড় ফাইলে সময় বেশি লাগতে পারে।` },
         { q: `HEIC ছবি অন্য ডিভাইসে খোলে না কেন?`, a: `HEIC আইফোনের নিজস্ব ফরম্যাট, যা কম জায়গায় ভালো মান রাখে, কিন্তু অনেক উইন্ডোজ কম্পিউটার, পুরনো ফোন ও ওয়েবসাইট এটি সমর্থন করে না। তাই ছবি পাঠানোর আগে PNG বা JPG-তে বদলে নিলে সব জায়গায় খোলে। আবেদনপত্র বা ওয়েবসাইটে আপলোডের ক্ষেত্রে প্রায়ই JPG/PNG চাওয়া হয়। মূল HEIC ফাইলটি রেখে বদলানো কপি পাঠান, যাতে মানের মূল সংস্করণ থাকে।` },
         { q: `PNG বদলালে ফাইলের আকার বাড়ে কেন?`, a: `PNG লসলেস ফরম্যাট — ছবির প্রতিটি বিবরণ হুবহু রাখে, তাই ফাইল বড় হয়। HEIC ও JPG সংকোচনে কিছু তথ্য ফেলে দিয়ে ছোট থাকে। ছবি শেয়ার বা আপলোডের জন্য আকার গুরুত্বপূর্ণ হলে JPG বেছে নিলে ফাইল ছোট হবে। সম্পাদনা বা ছাপার জন্য মান ধরে রাখতে PNG ভালো। কোনটি বাছবেন তা কাজের ওপর নির্ভর করে — দুটোই বদলে আকার তুলনা করে দেখতে পারেন।` },
       ],
@@ -16753,7 +16753,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `HEIC to PNG`,
       intro: `Use this tool to convert HEIC or HEIF photos from an iPhone into PNG files. Many websites and apps do not accept HEIC, while PNG works everywhere. PNG keeps every pixel exactly, so quality does not drop — but the file is larger than a JPG.`,
       howTo: [
-        `Choose, drag in or paste a HEIC or HEIF photo (up to 10 MB).`,
+        `Choose, drag in or paste a HEIC or HEIF photo (any file size works).`,
         `Press the convert button.`,
         `Wait a moment — large photos can take a little time.`,
         `Download the PNG file; the name stays the same with a .png ending.`,
@@ -16764,7 +16764,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Why choose PNG instead of JPG?`, a: `PNG keeps detail exactly; choose JPG or WebP when a smaller file matters more.` },
         { q: `Which files work?`, a: `Only .heic or .heif photos. Other formats get a clear message.` },
         { q: `What if the photo cannot be opened?`, a: `If the file is corrupt or not really HEIC, the tool shows an honest error instead of making a fake file.` },
-        { q: `What is the size limit?`, a: `One file of up to 10 MB.` },
+        { q: `Is there a size limit?`, a: `No — one file of any size works, though large files may take longer.` },
         { q: `Why do HEIC photos not open on other devices?`, a: `HEIC is Apple's format, keeping good quality in less space, but many Windows computers, older phones and websites do not support it. Converting to PNG or JPG before sending makes the photo open everywhere. Applications and websites usually ask for JPG or PNG uploads. Keep the original HEIC and send the converted copy, preserving the master version.` },
         { q: `Why does the file grow when converting to PNG?`, a: `PNG is lossless — it keeps every detail exactly, so files are large. HEIC and JPG discard some information to stay small. If size matters for sharing or uploading, JPG gives a smaller file. For editing or printing where quality must hold, PNG is better. The choice depends on the job; convert both ways and compare sizes.` },
       ],
@@ -16775,7 +16775,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এইচইআইসি থেকে ওয়েবপি`,
       intro: `আইফোনের HEIC ছবিকে ছোট WebP ফাইলে রূপান্তর করতে এই টুল ব্যবহার করুন। WebP ওয়েবসাইট ও অ্যাপের জন্য ভালো — একই মানের ছবি JPG-র চেয়ে ছোট ফাইলে পাওয়া যায়। কোয়ালিটি নিজে বেছে নেওয়া যায়, শুরুতে ৮৫% থাকে।`,
       howTo: [
-        `HEIC বা HEIF ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)।`,
+        `HEIC বা HEIF ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (যেকোনো আকারের ফাইল চলবে)।`,
         `WebP কোয়ালিটি ঠিক করুন (৪০–১০০%)।`,
         `রূপান্তরের বোতাম চাপুন ও কিছুক্ষণ অপেক্ষা করুন।`,
         `WebP ফাইলটি ডাউনলোড করুন; নাম একই থাকবে, শেষাংশ হবে .webp।`,
@@ -16785,7 +16785,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `WebP কোথায় চলবে?`, a: `আধুনিক ব্রাউজার ও বেশিরভাগ অ্যাপে চলে। পুরনো সফটওয়্যারে না চললে JPG বা PNG ব্যবহার করুন।` },
         { q: `কোয়ালিটি কত রাখব?`, a: `সাধারণ কাজে ৮৫% ভালো। ছাপার জন্য বেশি, ওয়েবের জন্য কম রাখা যায়।` },
-        { q: `কোন ফাইল চলবে?`, a: `শুধু .heic বা .heif ছবি, সর্বোচ্চ ১০ MB।` },
+        { q: `কোন ফাইল চলবে?`, a: `শুধু .heic বা .heif ছবি, যেকোনো আকারের হতে পারে।` },
         { q: `ছবি খুলতে না পারলে কী হবে?`, a: `ফাইলটি নষ্ট হলে বা HEIC না হলে সৎভাবে ভুল দেখাবে, ভুয়া ফাইল বানাবে না।` },
         { q: `WebP ছবি কোথায় ব্যবহার করা ভালো?`, a: `ওয়েবসাইট ও ব্লগে WebP ব্যবহার করলে একই মানে JPG-এর চেয়ে ছোট ফাইল পাওয়া যায়, পাতা দ্রুত খোলে। তবে সব পুরনো সফটওয়্যার বা প্রিন্টের দোকান WebP নাও নিতে পারে। জমা দেওয়া বা ছাপার কাজে JPG/PNG নিরাপদ। নিজের ওয়েবসাইটের জন্য WebP, অন্যের কাছে পাঠানোর জন্য JPG — এই নিয়ম মেনে চললে ঝামেলা কমে। মূল HEIC ফাইলটি সংরক্ষণে রাখুন।` },
         { q: `আইফোনের ছবি সরাসরি JPG তোলার উপায় আছে কি?`, a: `আইফোনের ক্যামেরা সেটিংসে ফরম্যাট বদলে সবচেয়ে সামঞ্জস্যপূর্ণ অপশন বাছলে ছবি JPG আকারে ওঠে, তবে ফাইলের আকার বড় হয় এবং জায়গা বেশি লাগে। যারা প্রায়ই উইন্ডোজে ছবি পাঠান, তাদের জন্য এটি সুবিধাজনক। মাঝে মাঝে পাঠালে HEIC রেখে দরকারমতো বদলে নেওয়াই ভালো, জায়গা বাঁচে। কোনটি বাছবেন তা নিজের ব্যবহারের ধরনের ওপর নির্ভর করে।` },
@@ -16795,7 +16795,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `HEIC to WebP`,
       intro: `Use this tool to convert an iPhone HEIC photo to a small WebP file. WebP suits websites and apps — the same quality in a smaller file than JPG. You choose the quality yourself; it starts at 85%.`,
       howTo: [
-        `Choose, drag in or paste a HEIC or HEIF photo (up to 10 MB).`,
+        `Choose, drag in or paste a HEIC or HEIF photo (any file size works).`,
         `Set the WebP quality (40–100%).`,
         `Press convert and wait a moment.`,
         `Download the WebP file; the name stays the same with a .webp ending.`,
@@ -16805,7 +16805,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Where does WebP work?`, a: `In modern browsers and most apps. If older software cannot open it, use JPG or PNG instead.` },
         { q: `What quality should I choose?`, a: `85% suits most uses. Higher for printing, lower for the web.` },
-        { q: `Which files work?`, a: `Only .heic or .heif photos, up to 10 MB.` },
+        { q: `Which files work?`, a: `Only .heic or .heif photos, of any size.` },
         { q: `What if the photo cannot be opened?`, a: `If the file is corrupt or not really HEIC, the tool shows an honest error instead of making a fake file.` },
         { q: `Where is WebP the right choice?`, a: `On websites and blogs, WebP gives a smaller file than JPG at the same quality, so pages load faster. Older software and print shops may not accept it, though. For submissions and printing, JPG or PNG is safer. WebP for your own website, JPG for sending to others — following that rule avoids trouble. Keep the original HEIC archived.` },
         { q: `Can an iPhone shoot JPG directly?`, a: `Changing the camera format setting to the most compatible option makes photos save as JPG, at the cost of larger files and more storage. That suits people who often send photos to Windows users. If you send only occasionally, keeping HEIC and converting when needed saves space. The right choice depends on your habits.` },
@@ -16817,7 +16817,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ রিডার`,
       intro: `PDF ফাইলটি এখানেই খুলে পড়তে এই টুল ব্যবহার করুন — পাশের ছোট ছবি থেকে যেকোনো পাতায় যাওয়া যায়, আগের-পরের পাতার বোতাম আছে, আর জুম ৪০% থেকে ২৫০% পর্যন্ত বাড়ানো-কমানো যায়। এটি শুধু পড়ার জন্য: ফাইলে কিছু বদলায় না, কিছু যোগও করে না।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন বা বেছে নিন (সর্বোচ্চ ৫০ MB), অথবা নমুনা PDF দিয়ে চেষ্টা করুন।`,
+        `PDF ফাইলটি ছাড়ুন বা বেছে নিন (যেকোনো আকারের ফাইল চলবে), অথবা নমুনা PDF দিয়ে চেষ্টা করুন।`,
         `পাশের ছোট ছবিতে ক্লিক করে সরাসরি সেই পাতায় যান, বা আগের-পরের বোতামে পাতা বদলান।`,
         `− ও + বোতামে জুম কমান-বাড়ান; ছোট লেখা পড়তে ১৫০% বা ২০০% সুবিধাজনক।`,
         `ছাপাতে চাইলে ছাপান বোতাম চাপুন — ফাইলটি নতুন ট্যাবে খুলবে। শেষে বন্ধ করুন চাপুন।`,
@@ -16835,7 +16835,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Reader`,
       intro: `Use this tool to open and read a PDF right here — jump to any page from the thumbnails on the side, move with the previous and next buttons, and zoom from 40% to 250%. It is for reading only: nothing in the file is changed and nothing is added.`,
       howTo: [
-        `Drop or choose your PDF file (up to 50 MB), or try the sample PDF first.`,
+        `Drop or choose your PDF file (any file size works), or try the sample PDF first.`,
         `Click a thumbnail to jump to that page, or use previous/next.`,
         `Zoom out and in with the − and + buttons; 150% or 200% suits small print.`,
         `Press Print to open the file in a new tab; Close when done.`,
@@ -16855,7 +16855,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ এডিটর`,
       intro: `PDF-এর যেকোনো পাতার ওপরে নতুন লেখা, ছবি, আয়তক্ষেত্র, হাইলাইট ও হাতের দাগ বসাতে এই টুল ব্যবহার করুন। আসল লেখা আবার টাইপ করা বা সরানো হয় না — নতুন জিনিসগুলো পাতার ওপরে বসে।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন (সর্বোচ্চ ৫০ MB) — প্রথম পাতা এডিটরে আসবে, তীর চিহ্নে পাতা বদলান।`,
+        `PDF ফাইলটি ছাড়ুন (যেকোনো আকারের ফাইল চলবে) — প্রথম পাতা এডিটরে আসবে, তীর চিহ্নে পাতা বদলান।`,
         `টুলবার থেকে বাছুন: লেখা যোগ, ছবি বসান, আয়তক্ষেত্র, হাইলাইট বা হাতে আঁকা।`,
         `পাতায় ক্লিক করে জিনিস বসান, টেনে সরান, কোণের হাতলে ছোট-বড় করুন; আকার ও রং পাশের প্যানেলে ঠিক করুন।`,
         `সংরক্ষণ ও ডাউনলোড চাপুন — জিনিসগুলো পাতার ভেতরে বসে যাবে, ফাইলের নামে -edited যোগ হবে।`,
@@ -16873,7 +16873,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Editor`,
       intro: `Place new text, pictures, rectangles, highlights and freehand ink on any PDF page. Original text is never retyped or moved — items sit on top. Undo mistakes, or delete a whole page.`,
       howTo: [
-        `Drop your PDF (up to 50 MB); use the arrows to change pages.`,
+        `Drop your PDF (any file size works); use the arrows to change pages.`,
         `Pick from the toolbar: add text, place an image, rectangle, highlight or freehand ink.`,
         `Click to place an item, drag to move, pull the corner to resize; set size and colour in the side panel.`,
         `Press Save & download — items are drawn in; the name gains -edited.`,
@@ -16893,7 +16893,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ অ্যানোটেটর`,
       intro: `পড়ার সময় মনে রাখার কথা পাতার ওপরেই লিখে রাখতে এই টুল ব্যবহার করুন — নোট লেখা, হাইলাইট, আয়তক্ষেত্র, ছবি ও হাতের দাগ যোগ করা যায়। এখানে নোট মানে পাতায় আঁকা লেখা, আলাদা মন্তব্য বা স্টিকি নোট নয়, তাই সংরক্ষণের পর নোট সব রিডারেই দেখা যায়।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন (সর্বোচ্চ ৫০ MB) — প্রথম পাতা এডিটরে আসবে, তীর চিহ্নে পাতা বদলান।`,
+        `PDF ফাইলটি ছাড়ুন (যেকোনো আকারের ফাইল চলবে) — প্রথম পাতা এডিটরে আসবে, তীর চিহ্নে পাতা বদলান।`,
         `টুলবার থেকে বাছুন: নোট লেখা, ছবি বসান, আয়তক্ষেত্র, হাইলাইট, হাতে আঁকা বা মোছা।`,
         `পাতায় ক্লিক করে নোট বসান, টেনে জায়গা চিহ্নিত করুন; আকার, রং ও মোটা ভাব পাশের প্যানেলে ঠিক করুন।`,
         `সংরক্ষণ ও ডাউনলোড চাপুন — নোট ও চিহ্ন পাতায় বসে যাবে, ফাইলের নামে -annotated যোগ হবে।`,
@@ -16911,7 +16911,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Annotator`,
       intro: `Write what you want to remember on the page as you read — notes, highlights, rectangles, pictures and freehand marks. A note is text drawn onto the page, not a sticky comment, so notes show in every reader.`,
       howTo: [
-        `Drop your PDF (up to 50 MB); use the arrows to change pages.`,
+        `Drop your PDF (any file size works); use the arrows to change pages.`,
         `Pick from the toolbar: write a note, place an image, rectangle, highlight, freehand ink, or erase.`,
         `Click to place a note, drag to mark an area; set size, colour and line width in the side panel.`,
         `Press Save & download — marks are drawn in; the name gains -annotated.`,
@@ -16931,7 +16931,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ সাইনার`,
       intro: `PDF-এর যেকোনো পাতায় নিজের স্বাক্ষর বসাতে এই টুল ব্যবহার করুন। স্বাক্ষর তিনভাবে বানানো যায় — প্যাডে হাতে এঁকে, নাম টাইপ করে হাতের লেখার মতো ফন্টে, অথবা হাতে লেখা স্বাক্ষরের ছবি দিয়ে। পাতায় ক্লিক করে বসান, টেনে সরান, কোণের হাতলে ছোট-বড় করুন, আর আজকের তারিখও যোগ করা যায়।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন বা আটকে দিন (সর্বোচ্চ ৫০ MB)।`,
+        `PDF ফাইলটি ছাড়ুন বা আটকে দিন (যেকোনো আকারের ফাইল চলবে)।`,
         `স্বাক্ষর বানান: প্যাডে আঁকুন, নাম টাইপ করুন, বা স্বাক্ষরের ছবি (PNG, JPG, WebP) দিন।`,
         `পাতায় ক্লিক করে স্বাক্ষর বসান, টেনে জায়গা ঠিক করুন, দরকার হলে তারিখ যোগ করুন।`,
         `স্বাক্ষর করে ডাউনলোড চাপুন — ফাইলের নামে -signed যোগ হয়; চাইলে নিজের নামও দেওয়া যায়। WebP স্বাক্ষর PNG করে বসানো হয়।`,
@@ -16949,7 +16949,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Signer`,
       intro: `Place your signature on any PDF page. Make it three ways — draw on the pad, type your name in a handwriting-style font, or upload a signature photo. Click to place, drag to move, resize by the corner, and add today's date.`,
       howTo: [
-        `Drop or paste your PDF file (up to 50 MB).`,
+        `Drop or paste your PDF file (any file size works).`,
         `Draw, type your name, or give a signature image (PNG, JPG, WebP).`,
         `Click the page to place it, drag into position, add the date if needed.`,
         `Press Sign & download — the file name gains -signed, or set your own name. A WebP signature is placed as PNG.`,
@@ -16969,7 +16969,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ রিড্যাক্টর`,
       intro: `PDF থেকে গোপন লেখা বা ছবি সত্যিই মুছে ফেলতে এই টুল ব্যবহার করুন। গোপন অংশের ওপর বাক্স টানুন — ডাউনলোডের সময় চিহ্নিত পাতা ছবি হয়ে যাবে এবং কালো বাক্স ছবির ভেতরেই বসে যাবে, তাই নিচের লেখা আর ফাইলে থাকবে না। চিহ্ন না দেওয়া পাতা হুবহু আগের মতোই থাকে।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন বা আটকে দিন (সর্বোচ্চ ৫০ MB) — প্রথম পাতা এডিটরে আসবে, তীর চিহ্নে পাতা বদলান।`,
+        `PDF ফাইলটি ছাড়ুন বা আটকে দিন (যেকোনো আকারের ফাইল চলবে) — প্রথম পাতা এডিটরে আসবে, তীর চিহ্নে পাতা বদলান।`,
         `গোপন লেখা বা ছবির ওপর টেনে বাক্স আঁকুন; প্রতিটি গোপন অংশের জন্য আলাদা বাক্স দিন।`,
         `সব পাতা ঘুরে দেখুন কোথাও গোপন তথ্য বাকি আছে কি না।`,
         `মুছে ডাউনলোড চাপুন — ফাইলের নামে -redacted যোগ হয়; চাইলে নিজের নামও দেওয়া যায়। বাক্স বদলালে আগের তৈরি ফাইল আর ডাউনলোড হবে না, আবার বানাতে হবে।`,
@@ -16987,7 +16987,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Redactor`,
       intro: `Truly remove private text or pictures from a PDF. Drag boxes over them — marked pages become pictures with black boxes painted in, so the words underneath no longer exist. Unmarked pages stay unchanged.`,
       howTo: [
-        `Drop or paste your PDF (up to 50 MB); use the arrows to change pages.`,
+        `Drop or paste your PDF (any file size works); use the arrows to change pages.`,
         `Drag a box over each private part, one box per part.`,
         `Check every page for uncovered private information.`,
         `Press Redact & download — the file name gains -redacted, or set your own name. Changing a box invalidates the built file, so build it again.`,
@@ -17007,7 +17007,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এইচটিএমএল থেকে পিডিএফ`,
       intro: `HTML কোড বা .html ফাইল থেকে PDF বানাতে এই টুল ব্যবহার করুন। কোড আটকে দিন অথবা ফাইল দিন — ফাইল দিলে সেটাই ব্যবহৃত হবে। পাতার আকার A4 বা Letter বাছা যায়। বাংলা লেখা ও ইমোজিও ঠিকমতো দেখা যায়, কারণ পাতাগুলো ছবি হিসেবে তৈরি হয়।`,
       howTo: [
-        `.html বা .htm ফাইল ছাড়ুন (সর্বোচ্চ ১০ MB), অথবা নিচের বাক্সে HTML কোড লিখুন বা আটকান।`,
+        `.html বা .htm ফাইল ছাড়ুন (যেকোনো আকারের ফাইল চলবে), অথবা নিচের বাক্সে HTML কোড লিখুন বা আটকান।`,
         `পাতার আকার বাছুন — A4 বা Letter।`,
         `PDF বানানোর বোতাম চাপুন এবং কিছুক্ষণ অপেক্ষা করুন।`,
         `তৈরি PDF নতুন ট্যাবে খুলে পাতা ভাঙার জায়গা দেখে নিন, তারপর ডাউনলোড করুন।`,
@@ -17025,7 +17025,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `HTML to PDF`,
       intro: `Make a PDF from HTML code or an .html file. Paste code or give a file — a file wins over pasted code. Page size: A4 or Letter. Bangla and emoji render correctly, as pages are pictures.`,
       howTo: [
-        `Drop an .html/.htm file (up to 10 MB), or paste HTML in the box.`,
+        `Drop an .html/.htm file (any file size works), or paste HTML in the box.`,
         `Choose the page size — A4 or Letter.`,
         `Press the build button and wait a moment.`,
         `Open the PDF in a new tab, check page breaks, then download.`,
@@ -17121,7 +17121,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ ক্রপার`,
       intro: `PDF পাতার সাদা কিনারা কেটে ফেলতে বা নির্দিষ্ট অংশটুকুই রাখতে এই টুল ব্যবহার করুন। তিনভাবে কাটা যায় — নিজে থেকে বিষয়বস্তু খুঁজে, প্রতিটি দিক থেকে নির্দিষ্ট পরিমাণ কেটে, অথবা একটি আয়তক্ষেত্র রেখে। কোন কোন পাতায় কাটা হবে তাও বেছে দেওয়া যায়।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন (সর্বোচ্চ ৫০ MB) এবং প্রিভিউতে প্রথম পাতা দেখে নিন।`,
+        `PDF ফাইলটি ছাড়ুন (যেকোনো আকারের ফাইল চলবে) এবং প্রিভিউতে প্রথম পাতা দেখে নিন।`,
         `কাটার ধরন বাছুন: স্বয়ংক্রিয়, কিনারা কাটুন, বা নির্দিষ্ট অংশ রাখুন।`,
         `দরকার হলে পরিমাণ ও একক (মিলিমিটার, পয়েন্ট বা শতাংশ) এবং পাতার তালিকা দিন, যেমন 1, 3-5 — পরিমাণে বাংলা সংখ্যাও চলবে। সেটিং বদলালে আগের ফলাফল মুছে যায়।`,
         `কেটে ডাউনলোড করুন — ফাইলের নামে -cropped যোগ হবে।`,
@@ -17139,7 +17139,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Cropper`,
       intro: `Trim white edges off PDF pages or keep one part of a page. Crop three ways — auto-detect content, cut a set amount off each side, or keep one rectangle — on chosen pages.`,
       howTo: [
-        `Drop your PDF (up to 50 MB); check the preview.`,
+        `Drop your PDF (any file size works); check the preview.`,
         `Choose the crop type: auto-detect, cut the margins, or keep a region.`,
         `Set amounts, unit (mm, points, percent) and a page list such as 1, 3-5 if needed — Bangla digits work in the amounts too. Changing a setting clears the old result.`,
         `Crop and download — the file name gains -cropped.`,
@@ -17159,7 +17159,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ ফর্ম ফিলার`,
       intro: `পূরণযোগ্য PDF ফর্মের ঘরগুলো এখানেই পূরণ করতে এই টুল ব্যবহার করুন। লেখার ঘর, টিক চিহ্ন, একটি বাছাই ও তালিকা থেকে বাছাই — প্রতিটি ঘরের জন্য মানানসই ব্যবস্থা আসে। পূরণ শেষে দুইভাবে সংরক্ষণ করা যায়: ঘর সম্পাদনাযোগ্য রেখে, অথবা উত্তর পাতায় বসিয়ে।`,
       howTo: [
-        `PDF ফর্মটি ছাড়ুন (সর্বোচ্চ ৫০ MB) — পূরণযোগ্য ঘরগুলো তালিকা হয়ে আসবে।`,
+        `PDF ফর্মটি ছাড়ুন (যেকোনো আকারের ফাইল চলবে) — পূরণযোগ্য ঘরগুলো তালিকা হয়ে আসবে।`,
         `প্রতিটি ঘরে উত্তর লিখুন, টিক দিন বা তালিকা থেকে বাছুন।`,
         `ঘর পরে আবার বদলাতে চাইলে পূরণ করা অবস্থায় সংরক্ষণ করুন।`,
         `উত্তর স্থায়ী করতে ফ্ল্যাটেন করে সংরক্ষণ করুন — এটি একমুখী, মূল ফর্মটি রেখে দিন।`,
@@ -17177,7 +17177,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Form Filler`,
       intro: `Use this tool to fill in the fields of a fillable PDF form right here. Text fields, checkboxes, radio choices and dropdown lists each get a matching control. When you finish, save two ways: keep the fields editable, or bake the answers into the page.`,
       howTo: [
-        `Drop the PDF form (up to 50 MB) — its fillable fields appear as a list.`,
+        `Drop the PDF form (any file size works) — its fillable fields appear as a list.`,
         `Type answers, tick boxes, or choose from the lists for each field.`,
         `Save filled if the fields may need changing again later.`,
         `Save flattened to make answers permanent — this is one-way, so keep the original form.`,
@@ -17197,7 +17197,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ হেডার ও ফুটার`,
       intro: `PDF-এর প্রতিটি পাতার ওপরে ও নিচে এক লাইন লেখা যোগ করতে এই টুল ব্যবহার করুন — যেমন প্রতিবেদনের নাম ও পাতার নম্বর। অবস্থান বাঁয়ে, মাঝখানে বা ডানে রাখা যায়, লেখার আকার ও রং বাছা যায়, আর প্রথম পাতা (প্রচ্ছদ) খালি রাখা যায়।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন (সর্বোচ্চ ৫০ MB)।`,
+        `PDF ফাইলটি ছাড়ুন (যেকোনো আকারের ফাইল চলবে)।`,
         `হেডার ও ফুটারের লেখা লিখুন; ফুটারে শুরুতে Page {page} of {total} দেওয়া থাকে।`,
         `অবস্থান, লেখার আকার (৬–২৪ পয়েন্ট, বাংলা সংখ্যাও চলবে) ও রং বাছুন; দরকার হলে প্রথম পাতা বাদ দিন বা পাতার তালিকা দিন। সেটিং বদলালে আগের ফলাফল মুছে যায়।`,
         `বসিয়ে ডাউনলোড করুন — ফাইলের নামে -header-footer যোগ হবে।`,
@@ -17215,7 +17215,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `PDF Header and Footer`,
       intro: `Add a line of text at the top and bottom of every PDF page — a report name, page numbers. Choose position, size and colour; the cover page can stay clean.`,
       howTo: [
-        `Drop your PDF file (up to 50 MB).`,
+        `Drop your PDF file (any file size works).`,
         `Write header and footer text; the footer starts as Page {page} of {total}.`,
         `Choose position, size (6–24 pt, Bangla digits work too) and colour; skip page one or list pages if needed. Changing a setting clears the old result.`,
         `Stamp and download — the file name gains -header-footer.`,
@@ -17235,7 +17235,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `বেটস নম্বরিং`,
       intro: `এক বা একাধিক PDF-এর প্রতিটি পাতায় ধারাবাহিক নম্বর বসাতে এই টুল ব্যবহার করুন — আইনি নথি ও প্রমাণের সেটে যেমন SMITH000001 ধরনের নম্বর দেওয়া হয়। নম্বর ফাইল থেকে ফাইলে চলতে থাকে, তালিকার ক্রম অনুযায়ী। প্রতিটি ফাইল আলাদাভাবে ডাউনলোড হয়।`,
       howTo: [
-        `এক বা একাধিক PDF ফাইল বাছুন (প্রতিটি সর্বোচ্চ ৫০ MB) এবং তালিকার ক্রম ঠিক করুন।`,
+        `এক বা একাধিক PDF ফাইল বাছুন (প্রতিটি যেকোনো আকারের হতে পারে) এবং তালিকার ক্রম ঠিক করুন।`,
         `উপসর্গ, শুরুর নম্বর, অঙ্কের সংখ্যা ও চাইলে প্রত্যয় দিন; নমুনা নম্বরটি দেখে নিন।`,
         `নম্বরের অবস্থান ও লেখার আকার (৬–২৪ পয়েন্ট) বাছুন।`,
         `নম্বর বসান — প্রতিটি ফাইল -bates নামে ডাউনলোড হবে, সঙ্গে কোন ফাইলে কোন নম্বর গেল তার হিসাব পাবেন।`,
@@ -17253,7 +17253,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Bates Numbering`,
       intro: `Use this tool to stamp sequential numbers on every page of one or many PDFs — the SMITH000001 style of numbering used for legal documents and evidence sets. Numbering continues from file to file, following the list order. Each file downloads separately.`,
       howTo: [
-        `Choose one or several PDF files (each up to 50 MB) and put the list in order.`,
+        `Choose one or several PDF files (each of any size) and put the list in order.`,
         `Set the prefix, first number, number of digits and an optional suffix; check the sample number.`,
         `Choose the stamp position and text size (6–24 pt).`,
         `Stamp the numbers — each file downloads with -bates in its name, with a log of which numbers went on which file.`,
@@ -17273,7 +17273,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফে ছবি বসান`,
       intro: `লোগো, সিল বা স্ক্যান করা স্বাক্ষরের ছবি PDF-এর বেছে নেওয়া পাতায় বসাতে এই টুল ব্যবহার করুন। ছবি নির্দিষ্ট জায়গায় বসে — ওপরে বা নিচে বাঁয়ে, মাঝখানে, ডানে, অথবা পাতার ঠিক মাঝখানে। প্রস্থ মিলিমিটারে দেওয়া যায়, স্বচ্ছতাও ঠিক করা যায়।`,
       howTo: [
-        `PDF ফাইলটি ছাড়ুন (সর্বোচ্চ ৫০ MB), তারপর PNG বা JPG ছবিটি বাছুন (সর্বোচ্চ ২০ MB)।`,
+        `PDF ফাইলটি ছাড়ুন (যেকোনো আকারের ফাইল চলবে), তারপর PNG বা JPG ছবিটি বাছুন (যেকোনো আকারের ফাইল চলবে)।`,
         `ছবির অবস্থান বাছুন — শুরুতে নিচে ডানে থাকে।`,
         `প্রস্থ (মিলিমিটার), স্বচ্ছতা (১০–১০০%) ও পাতার তালিকা দিন; খালি রাখলে সব পাতায় বসবে।`,
         `বসিয়ে ডাউনলোড করুন — ফাইলের নামে -stamped যোগ হবে।`,
@@ -17282,7 +17282,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ৬০×৩০ মিলিমিটার অনুপাতের একটি লোগো ৩০ মিলিমিটার প্রস্থে বসালে উচ্চতা হবে ১৫ মিলিমিটার, অনুপাত ঠিক রেখে। শুধু প্রথম পাতায় চাইলে পাতার তালিকায় 1 বা ১ লিখুন।`,
       faq: [
         { q: `ছবি টেনে যেকোনো জায়গায় বসানো যাবে?`, a: `না — শুধু নির্দিষ্ট জায়গাগুলোতে বসে।মুক্তভাবে বসাতে PDF Editor ব্যবহার করুন।` },
-        { q: `কোন ছবি চলবে?`, a: `শুধু PNG বা JPG, সর্বোচ্চ ২০ MB।` },
+        { q: `কোন ছবি চলবে?`, a: `শুধু PNG বা JPG, যেকোনো আকারের ফাইল চলবে।` },
         { q: `স্বচ্ছ লোগো কি স্বচ্ছ থাকবে?`, a: `হ্যাঁ — স্বচ্ছ PNG-এর স্বচ্ছতা বজায় থাকে। JPG-তে সাদা বাক্স আসবে।` },
         { q: `সিল হালকা করে বসানো যাবে?`, a: `হ্যাঁ — স্বচ্ছতা কমিয়ে দিন, যেমন ৫০% রাখলে ছবি অর্ধেক হালকা দেখাবে।` },
       ],
@@ -17291,7 +17291,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Add Image to PDF`,
       intro: `Place a logo, stamp or scanned signature on chosen PDF pages, in a set position — corners, edges or centre. Set width in millimetres and adjust opacity.`,
       howTo: [
-        `Drop your PDF (up to 50 MB), then choose a PNG/JPG image (up to 20 MB).`,
+        `Drop your PDF (any file size works), then choose a PNG/JPG image (any file size works).`,
         `Choose the image position — it starts at bottom right.`,
         `Set the width in millimetres, opacity (10–100%) and a page list; leave the list empty for every page.`,
         `Stamp and download — the file name gains -stamped.`,
@@ -17300,7 +17300,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: a logo with a 60×30 mm shape placed at 30 mm wide comes out 15 mm tall, keeping its proportions. To stamp only the first page, write 1 (or ১) in the page list.`,
       faq: [
         { q: `Can I drag the image anywhere?`, a: `No — it goes in set positions only. Use the PDF Editor for free placement.` },
-        { q: `Which images work?`, a: `Only PNG or JPG, up to 20 MB.` },
+        { q: `Which images work?`, a: `Only PNG or JPG, any size.` },
         { q: `Will a transparent logo stay transparent?`, a: `Yes — a transparent PNG keeps its transparency. A JPG will show a white box.` },
         { q: `Can a stamp be placed faintly?`, a: `Yes — lower the opacity; at 50% the image appears half as strong.` },
       ],
@@ -17311,8 +17311,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিডিএফ থেকে টেক্সট`,
       intro: `PDF ফাইলের সব লেখা বের করে সাধারণ টেক্সট হিসেবে পেতে এই টুল ব্যবহার করুন। লেখা পাতা অনুযায়ী আলাদা করে দেখানো হয়, সবটা একবারে কপি করা যায়, আর .txt ফাইল হিসেবে ডাউনলোডও করা যায়। নোট নেওয়া বা অন্য জায়গায় লেখা বসানোর জন্য সুবিধাজনক।`,
       howTo: [
-        `PDF ফাইলটি বেছে নিন (সর্বোচ্চ ২০ MB)।`,
-        `চাইলে পাতার পরিসর লিখুন, যেমন 1,3-5 বা ১,৩-৫; খালি রাখলে সব পাতা। একবারে সর্বোচ্চ ৫০ পাতা বের করা যায়, তাই বড় ফাইলে পরিসর বেছে নিন।`,
+        `PDF ফাইলটি বেছে নিন (যেকোনো আকারের ফাইল চলবে)।`,
+        `চাইলে পাতার পরিসর লিখুন, যেমন 1,3-5 বা ১,৩-৫; খালি রাখলে সব পাতা। একবারে সব পাতা বের করা যায়, চাইলে পরিসর বেছে শুধু দরকারি পাতাও নিন।`,
         `লেখা বের করুন বোতাম চাপুন — লাইনের ভাঙন ঠিক রেখে লেখা আসে, সঙ্গে পাতা, শব্দ ও অক্ষরের হিসাব থাকে।`,
         `সব লেখা কপি করুন, অথবা .txt হিসেবে ডাউনলোড করুন।`,
       ],
@@ -17322,15 +17322,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `স্ক্যান করা PDF থেকে লেখা বের হবে?`, a: `না — ছবির পাতা থেকে লেখা বের করা যায় না। টুলটি জানিয়ে দেবে লেখা পাওয়া যায়নি।` },
         { q: `টেবিলের সাজানো কি থাকবে?`, a: `না — টেবিলের লেখা সাধারণ টেক্সট হিসেবে আসে, কলামের সাজানো থাকে না।` },
         { q: `পাসওয়ার্ড দেওয়া ফাইল চলবে?`, a: `না — আগে পাসওয়ার্ড সরিয়ে নিন, তারপর লেখা বের করুন।` },
-        { q: `৫০ পাতার বেশি হলে কী হবে?`, a: `একবারে সর্বোচ্চ ৫০ পাতা বের করা যায় — বড় ফাইলে পাতার পরিসর বেছে নিন, যেমন 1-50, তারপর 51-100।` },
+        { q: `অনেক পাতার ফাইল হলে কী হবে?`, a: `সব পাতাই একবারে বের করা যায় — চাইলে পাতার পরিসর বেছে শুধু দরকারি পাতাও নেওয়া যায়, যেমন 1-50।` },
       ],
     },
     en: {
       title: `PDF to Text Converter`,
       intro: `Use this tool to extract all the text from a PDF as plain text. The text is shown page by page, can be copied all at once, and can be downloaded as a .txt file. Handy for taking notes or reusing the words somewhere else.`,
       howTo: [
-        `Choose your PDF file (up to 20 MB).`,
-        `Optionally type a page range, e.g. 1,3-5; leave it empty for every page. At most 50 pages are extracted at a time, so choose a range for a longer file.`,
+        `Choose your PDF file (any file size works).`,
+        `Optionally type a page range, e.g. 1,3-5; leave it empty for every page. All pages are extracted at once, or choose a range for just the pages you need.`,
         `Press Extract text — the text keeps its line breaks, with page, word and character counts.`,
         `Copy all the text, or download it as a .txt file.`,
       ],
@@ -17340,7 +17340,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will a scanned PDF give text?`, a: `No — text cannot be extracted from pictures of pages. The tool tells you no text was found.` },
         { q: `Will table layout be kept?`, a: `No — table words come out as plain text without the column layout.` },
         { q: `Does a password-protected file work?`, a: `No — remove the password first, then extract the text.` },
-        { q: `What about more than 50 pages?`, a: `At most 50 pages are extracted at a time — choose a page range for a longer file, e.g. 1-50, then 51-100.` },
+        { q: `What about a file with many pages?`, a: `All pages are extracted at once — or choose a page range for just the pages you need, e.g. 1-50.` },
       ],
     },
   },
@@ -17349,7 +17349,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এআই পিডিএফ সারাংশ`,
       intro: `লম্বা PDF-এর সারাংশ পেতে এবং নথি নিয়ে প্রশ্ন করতে এই টুল ব্যবহার করুন। ফাইলের লেখা বের করে একটি অনলাইন AI সেবায় পাঠানো হয়, সেখান থেকে সারাংশ ও উত্তর আসে। সারাংশ কপি করা যায়, .txt ফাইল হিসেবে ডাউনলোডও করা যায়।`,
       howTo: [
-        `PDF ফাইলটি বেছে নিন (সর্বোচ্চ ১০ MB, সর্বোচ্চ ৫০ পাতা)।`,
+        `PDF ফাইলটি বেছে নিন (যেকোনো আকার ও যেকোনো পাতার ফাইল চলবে)।`,
         `সারাংশ বানানোর বোতাম চাপুন এবং কিছুক্ষণ অপেক্ষা করুন।`,
         `সারাংশ পড়ে নিন; চাইলে নথি নিয়ে প্রশ্ন লিখে উত্তর নিন।`,
         `সারাংশ কপি করুন বা .txt হিসেবে ডাউনলোড করুন।`,
@@ -17367,7 +17367,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `AI PDF Summarizer`,
       intro: `Get a summary of a long PDF and ask questions about it. Extracted text is sent to an online AI service, which returns the summary and answers. Copy it or download a .txt.`,
       howTo: [
-        `Choose your PDF file (up to 10 MB, up to 50 pages).`,
+        `Choose your PDF file (any file size, any number of pages).`,
         `Press the summarise button and wait a moment.`,
         `Read the summary; ask a question about the document if you wish.`,
         `Copy the summary or download it as a .txt file.`,
@@ -18037,7 +18037,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এআই মেটাডেটা সরান`,
       intro: `এই টুল ছবির দৃশ্যমান পিক্সেল দিয়ে নতুন কপি বানায়, যাতে EXIF, IPTC, XMP ও C2PA-র মতো লুকানো রেকর্ড নতুন ফাইলে না থাকে। ক্যামেরা, সময় বা অবস্থানের তথ্য সরাতে এটি কাজে লাগে। আসল ফাইল বদলায় না; কপির নামে -clean যোগ হয়।`,
       howTo: [
-        `PNG, JPG, WebP, GIF বা BMP ছবি বাছুন; একসঙ্গে একাধিক ছবি দেওয়া যায়, প্রতিটি সর্বোচ্চ ১০ MB।`,
+        `PNG, JPG, WebP, GIF বা BMP ছবি বাছুন; একসঙ্গে একাধিক ছবি দেওয়া যায়, প্রতিটি যেকোনো আকারের হতে পারে।`,
         `আউটপুট ফরম্যাট বাছুন — PNG, JPG বা WebP; JPG ও WebP হলে কোয়ালিটি ঠিক করুন।`,
         `মেটাডেটা মুছুন বোতাম চাপুন এবং প্রতিটি ছবিতে কী পাওয়া গিয়েছিল তা দেখুন।`,
         `নতুন -clean কপিটি ডাউনলোড করুন।`,
@@ -18055,7 +18055,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Remove AI Metadata`,
       intro: `This tool makes a fresh copy of an image from its visible pixels, leaving hidden EXIF, IPTC, XMP and C2PA records out of the new file. It is useful before sharing a photo that may carry camera, time or location details. The original is unchanged; the copy gets -clean in its name.`,
       howTo: [
-        `Choose PNG, JPG, WebP, GIF or BMP images, several at once, each at most 10 MB.`,
+        `Choose PNG, JPG, WebP, GIF or BMP images, several at once, each of any size.`,
         `Pick PNG, JPG or WebP output, and set quality for JPG or WebP.`,
         `Press Remove metadata and read what was found.`,
         `Download the new -clean copy.`,
@@ -18075,7 +18075,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি থেকে ASCII আর্ট`,
       intro: `ছবি থেকে ASCII আর্ট টুল ছবির প্রতিটি ছোট অংশের উজ্জ্বলতা অনুযায়ী একটি করে অক্ষর বসিয়ে লেখা দিয়ে ছবি আঁকে। হালকা জায়গায় ফাঁকা বা বিন্দু আর গাঢ় জায়গায় # বা @ আসে। তৈরি লেখা কপি করা যায় বা .txt ফাইল হিসেবে নামানো যায়।`,
       howTo: [
-        `একটি ছবি বাছুন, সর্বোচ্চ ১০ MB; বেশি কনট্রাস্ট ও সহজ আকারের ছবিতে ফল পরিষ্কার হয়।`,
+        `একটি ছবি বাছুন, যেকোনো আকারের ফাইল চলবে; বেশি কনট্রাস্ট ও সহজ আকারের ছবিতে ফল পরিষ্কার হয়।`,
         `প্রস্থ বাছুন ২০ থেকে ৩০০ অক্ষরের মধ্যে; শুরুতে ১০০ অক্ষর থাকে।`,
         `সাধারণ, বিস্তারিত বা ব্লক ছায়া অক্ষর-সেট বাছুন; গাঢ় পটভূমির জন্য উল্টো মোড চালু করুন।`,
         `আর্ট তৈরি করে কপি করুন বা ascii-art.txt ফাইলটি ডাউনলোড করুন।`,
@@ -18093,7 +18093,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Image to ASCII`,
       intro: `Image to ASCII redraws a picture with text, one character per small cell, matched to brightness. Light areas get a space or dot; dark areas get # or @. Copy the text or save it as a .txt file.`,
       howTo: [
-        `Choose one image up to 10 MB; high contrast gives the clearest result.`,
+        `Choose one image any size; high contrast gives the clearest result.`,
         `Set the width between 20 and 300 characters; it starts at 100.`,
         `Pick Simple, Detailed or Block shading; turn on invert for a dark background.`,
         `Create the art, then copy it or download the ascii-art.txt file.`,
@@ -18113,7 +18113,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি থেকে পেন্সিল স্কেচ`,
       intro: `এই টুল ছবিকে পেন্সিলে আঁকা স্কেচের মতো সাদা-কালো ছবিতে বদলে দেয়। সমতল জায়গা কাগজের মতো সাদা হয়ে যায়, শুধু কিনারাগুলো লাইনের মতো থেকে যায়। এটি একটি নির্দিষ্ট ফিল্টার, AI নয় — একই ছবি ও একই সেটিংয়ে সবসময় একই ফল আসে।`,
       howTo: [
-        `পরিষ্কার, ভালো আলোর ছবি বাছুন; একসঙ্গে একাধিক চলবে, প্রতিটি সর্বোচ্চ ১০ MB।`,
+        `পরিষ্কার, ভালো আলোর ছবি বাছুন; একসঙ্গে একাধিক চলবে, প্রতিটি যেকোনো আকারের হতে পারে।`,
         `লাইনের নরমতা ঠিক করুন ১ থেকে ২০-এর মধ্যে; ছোট মানে সরু লাইন, বড় মানে চওড়া ছায়া।`,
         `লাইনের গাঢ়ত্ব ঠিক করুন ০.৫ থেকে ২.০-এর মধ্যে; বেশি মানে গাঢ় লাইন।`,
         `স্কেচ বানিয়ে PNG ফাইলটি ডাউনলোড করুন; নামের শেষে -sketch যোগ হয়।`,
@@ -18131,7 +18131,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Photo to Sketch`,
       intro: `This tool turns a photo into a black-and-white pencil-style sketch. Flat areas become white like paper; only edges remain as lines. It is a fixed filter, not AI — the same settings always give the same sketch.`,
       howTo: [
-        `Choose clear, well-lit photos; several can be added at once, each at most 10 MB.`,
+        `Choose clear, well-lit photos; several can be added at once, each of any size.`,
         `Set line softness from 1 to 20; small values give fine lines, larger values broad shading.`,
         `Set line darkness from 0.5 to 2.0; higher means bolder lines.`,
         `Make the sketch and download the PNG; -sketch is added to the file name.`,
@@ -18151,7 +18151,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `এসভিজি থেকে জেপিজি`,
       intro: `এসভিজি থেকে জেপিজি টুল SVG লোগো বা আঁকা ছবিকে JPG ছবিতে রূপান্তর করে, যেখানে ফর্ম, ইমেইল বা অ্যাপ ভেক্টর ফাইল নেয় না। আউটপুটের আকার ও কোয়ালিটি নিজে বেছে নেওয়া যায়। JPG-তে স্বচ্ছতা থাকে না, তাই স্বচ্ছ অংশ সাদা হয়ে যায়।`,
       howTo: [
-        `.svg ফাইল বাছুন অথবা SVG কোড বসান; ফাইল সর্বোচ্চ ১০ MB।`,
+        `.svg ফাইল বাছুন অথবা SVG কোড বসান; ফাইল যেকোনো আকারের হতে পারে।`,
         `আউটপুটের প্রস্থ লিখুন; অনুপাত ধরে রাখা চালু থাকলে উচ্চতা নিজে থেকে হিসাব হয়।`,
         `JPG কোয়ালিটি ঠিক করুন; বেশি কোয়ালিটিতে বিস্তারিত বেশি থাকে, ফাইলও বড় হয়।`,
         `রূপান্তর করে JPG ফাইলটি ডাউনলোড করুন।`,
@@ -18169,7 +18169,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `SVG to JPG`,
       intro: `SVG to JPG converts an SVG logo or drawing into a JPG for forms, email or apps that do not accept vector files. You choose the size and quality. JPG cannot store transparency, so transparent areas become white.`,
       howTo: [
-        `Choose an .svg file or paste SVG code; the file can be at most 10 MB.`,
+        `Choose an .svg file or paste SVG code; the file can be any size.`,
         `Enter the output width; with keep-aspect on, the height is worked out for you.`,
         `Set the JPG quality; higher quality keeps more detail and makes a larger file.`,
         `Convert and download the JPG file.`,
@@ -18417,7 +18417,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `মক ডেটা জেনারেটর`,
       intro: `মক ডেটা জেনারেটর পরীক্ষা ও ডেমোর জন্য বাস্তবসম্মত নমুনা সারি বানায় — নাম, ইমেইল, ফোন, শহর, দেশ, কোম্পানি, পদের নাম, তারিখ, দাম, সত্য-মিথ্যা মান ও UUID। ডেটা সম্পূর্ণ বানানো, কোনো আসল ব্যক্তির তথ্য নয়। ফলাফল CSV বা JSON হিসেবে নেওয়া যায়।`,
       howTo: [
-        `কত সারি লাগবে তা লিখুন, ১ থেকে ১০,০০০ পর্যন্ত।`,
+        `কত সারি লাগবে তা লিখুন, ১ থেকে ১,০০,০০০ পর্যন্ত।`,
         `কোন কোন কলাম থাকবে তা বেছে নিন এবং ফরম্যাট CSV বা JSON ঠিক করুন।`,
         `একই ডেটা আবার পেতে চাইলে পুনরাবৃত্তির অপশন চালু করে সিড লিখুন।`,
         `ডেটা বানিয়ে কপি করুন বা ফাইলটি ডাউনলোড করুন।`,
@@ -18427,7 +18427,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `এই ডেটা কি আসল মানুষের?`, a: `না। নাম ছোট একটি ভেতরের তালিকা থেকে জোড়া লাগানো হয় এবং ইমেইল সংরক্ষিত উদাহরণ ডোমেইনে থাকে।` },
         { q: `সিড দিলে কী লাভ?`, a: `পরীক্ষা আবার চালালে একই ডেটা পাওয়া যায়, তাই ফলাফলের তুলনা করা সহজ হয়। সিড ০-ও চলবে।` },
-        { q: `সর্বোচ্চ কত সারি বানানো যায়?`, a: `একবারে সর্বোচ্চ ১০,০০০ সারি বানানো যায়।` },
+        { q: `সর্বোচ্চ কত সারি বানানো যায়?`, a: `একবারে সর্বোচ্চ ১,০০,০০০ সারি বানানো যায়।` },
         { q: `তারিখ ও দাম কোন সীমায় থাকে?`, a: `তারিখ ২০২০ থেকে ২০২৫ সালের মধ্যে এবং দাম প্রায় ১ থেকে ১০০০-এর মধ্যে থাকে।` },
       ],
     },
@@ -18435,7 +18435,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Mock Data Generator`,
       intro: `Mock Data Generator makes sample rows for testing and demos — names, emails, phones, cities, countries, companies, job titles, dates, prices, true/false values and UUIDs. The data is entirely made up. Take it as CSV or JSON.`,
       howTo: [
-        `Enter how many rows you need, from 1 to 10,000.`,
+        `Enter how many rows you need, from 1 to 100,000.`,
         `Tick the columns to include and choose CSV or JSON format.`,
         `To get the same data again, turn on the repeatable option and enter a seed.`,
         `Generate the data, then copy it or download the file.`,
@@ -18445,7 +18445,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Is this data about real people?`, a: `No. Names are combined from a small built-in list and emails stay on domains reserved for examples.` },
         { q: `What is the seed for?`, a: `Running a test again gives the same data, so results are easy to compare. A seed of 0 works too.` },
-        { q: `How many rows can I make at once?`, a: `Up to 10,000 rows in one run.` },
+        { q: `How many rows can I make at once?`, a: `Up to 100,000 rows in one run.` },
         { q: `What ranges do dates and prices fall in?`, a: `Dates fall between 2020 and 2025, and prices roughly between 1 and 1000.` },
       ],
     },
@@ -18836,14 +18836,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `ভিডিও থেকে JPG টুল দিয়ে একটি ভিডিওর যেকোনো মুহূর্তের ফ্রেম ছবি হিসেবে বের করা যায়। সমান বিরতিতে কয়েকটি ফ্রেম নেওয়া যায়, অথবা নিজের পছন্দের সেকেন্ড বসিয়ে ঠিক সেই মুহূর্তের ছবি নেওয়া যায়। প্রতিটি ফ্রেম আলাদা JPG ফাইল হিসেবে ডাউনলোড হয়।`,
       howTo: [
         `ভিডিও ফাইলটি বেছে নিন; টুলটি ভিডিওর মোট দৈর্ঘ্য দেখাবে।`,
-        `সমান বিরতির পদ্ধতি বাছলে ফ্রেমের সংখ্যা দিন (১ থেকে ১০), অথবা নিজের সময়ের পদ্ধতিতে সেকেন্ডের তালিকা লিখুন, যেমন 1, 2.5, 10।`,
+        `সমান বিরতির পদ্ধতি বাছলে ফ্রেমের সংখ্যা দিন (১ থেকে ১০০), অথবা নিজের সময়ের পদ্ধতিতে সেকেন্ডের তালিকা লিখুন, যেমন 1, 2.5, 10।`,
         `ফ্রেম বের করুন চাপুন এবং প্রতিটি ফ্রেমের প্রিভিউ দেখুন।`,
         `পছন্দের ফ্রেমগুলো JPG হিসেবে ডাউনলোড করুন।`,
       ],
       formula: `নিয়ম: সমান বিরতিতে ভিডিওকে সমান ভাগে ভাগ করে প্রতিটি ভাগের মাঝখানের মুহূর্ত নেওয়া হয়, যাতে প্রথম ফ্রেম কালো শুরুর ফ্রেম না হয় আর শেষ ফ্রেম শেষের বাইরে না যায়। নিজের সময় ভিডিওর দৈর্ঘ্যের ভেতরে হতে হয়।`,
       example: `উদাহরণ: ৬০ সেকেন্ডের ভিডিওতে ৪টি ফ্রেম চাইলে ফ্রেম আসে ৭.৫, ২২.৫, ৩৭.৫ ও ৫২.৫ সেকেন্ডে — প্রতিটি ১৫ সেকেন্ডের ভাগের মাঝখানে। ফাইলের নাম হয় যেমন clip-frame-01-7.50s.jpg।`,
       faq: [
-        { q: `একবারে সর্বোচ্চ কয়টি ফ্রেম নেওয়া যায়?`, a: `সর্বোচ্চ ১০টি, দুই পদ্ধতিতেই। আরও লাগলে আলাদা সময় দিয়ে আবার চালান।` },
+        { q: `একবারে সর্বোচ্চ কয়টি ফ্রেম নেওয়া যায়?`, a: `সর্বোচ্চ ১০০টি, দুই পদ্ধতিতেই। আরও লাগলে আলাদা সময় দিয়ে আবার চালান।` },
         { q: `ফ্রেমের মান কেমন হবে?`, a: `ফ্রেম ভিডিওর নিজের রেজোলিউশনেই আসে, JPG মান ০.৯২-তে সংরক্ষণ হয়। ভিডিও ঝাপসা হলে ফ্রেমও ঝাপসা হবে।` },
         { q: `ভিডিওর শেষের সময় দিলে কী হয়?`, a: `সময় ভিডিওর দৈর্ঘ্যের সমান বা বেশি হলে টুলটি ভুল দেখায়; তার চেয়ে ছোট সময় দিন।` },
         { q: `কোন ভিডিও ফরম্যাট চলবে?`, a: `ব্রাউজার যে ভিডিও চালাতে পারে সেটাই চলবে, সাধারণত MP4 ও WebM। যে ফাইল তার দৈর্ঘ্য জানায় না (কিছু রেকর্ড করা WebM), সেটি থেকে ফ্রেম বের করা যায় না।` },
@@ -18854,14 +18854,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       intro: `The Video to JPG tool pulls still frames out of a video as pictures. Take frames at even intervals or enter your own seconds for exact moments; each downloads as a JPG.`,
       howTo: [
         `Choose the video file; the tool shows the video's total length.`,
-        `With the even method, enter how many frames (1 to 10); with custom times, type a list of seconds such as 1, 2.5, 10.`,
+        `With the even method, enter how many frames (1 to 100); with custom times, type a list of seconds such as 1, 2.5, 10.`,
         `Press the extract button and look at each frame preview.`,
         `Download the frames you want as JPG files.`,
       ],
       formula: `Rule: the even method takes the midpoint of each equal slice, avoiding a black first frame or overshooting the end. Custom times must fall inside the video's length.`,
       example: `Example: asking for 4 frames from a 60-second video gives frames at 7.5, 22.5, 37.5 and 52.5 seconds — the midpoint of each 15-second slice. Files are named like clip-frame-01-7.50s.jpg.`,
       faq: [
-        { q: `How many frames can I take at once?`, a: `At most 10, in either method. Run it again with different times if you need more.` },
+        { q: `How many frames can I take at once?`, a: `At most 100, in either method. Run it again with different times if you need more.` },
         { q: `What quality are the frames?`, a: `Frames come at the video's own resolution, saved as JPG at 0.92 quality. A blurry video gives blurry frames.` },
         { q: `What if I enter the video's end time?`, a: `A time equal to or past the video's length shows an error; enter a smaller time.` },
         { q: `Which video formats work?`, a: `Any video your browser can play, usually MP4 and WebM. A file that does not report its length (some recorded WebM files) cannot be used for frame extraction.` },
@@ -18873,8 +18873,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ছবি থেকে ভিডিও`,
       intro: `ছবি থেকে ভিডিও টুল দিয়ে কয়েকটি ছবি পরপর সাজিয়ে ছোট স্লাইডশো ভিডিও বানানো যায়। প্রতিটি ছবি কয়েক সেকেন্ড করে পর্দায় থাকে, আর ভিডিওর আকার 720p বা 1080p বাছা যায়। জন্মদিনের ছবি, ক্লাসের উপস্থাপনা বা পণ্যের ছবি দেখাতে এটি কাজে লাগে।`,
       howTo: [
-        `২ থেকে ১০টি ছবি বেছে নিন; ছবিগুলো বেছে নেওয়ার ক্রমেই ভিডিওতে আসে।`,
-        `প্রতিটি ছবি কত সেকেন্ড দেখাবে তা ঠিক করুন (১ থেকে ৫ সেকেন্ড)।`,
+        `২ থেকে ১০০টি ছবি বেছে নিন; ছবিগুলো বেছে নেওয়ার ক্রমেই ভিডিওতে আসে।`,
+        `প্রতিটি ছবি কত সেকেন্ড দেখাবে তা ঠিক করুন (১ থেকে ১০ সেকেন্ড)।`,
         `রেজোলিউশন বাছুন — 720p (1280×720) বা 1080p (1920×1080)।`,
         `ভিডিও বানান চাপুন, প্রিভিউ দেখুন, তারপর ফাইলটি ডাউনলোড করুন।`,
       ],
@@ -18884,15 +18884,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ভিডিও কোন ফরম্যাটে নামবে?`, a: `ব্রাউজার MP4 রেকর্ড করতে পারলে MP4, নইলে WebM। ফলাফলের লেবেল ও ফাইলের এক্সটেনশন আসল ফরম্যাটই দেখায়।` },
         { q: `ছবিতে গান বা লেখা যোগ করা যায় কি?`, a: `না, এই টুল শুধু ছবির স্লাইডশো বানায় — গান, লেখা বা ট্রানজিশন যোগের অপশন নেই।` },
         { q: `ছবির ধার কাটা পড়ে কেন?`, a: `ছবি ফ্রেম ভরাট করে বসে; ছবির অনুপাত ১৬:৯ না হলে উপরে-নিচে বা পাশে কিছুটা কাটা পড়ে।` },
-        { q: `সর্বোচ্চ কত লম্বা ভিডিও হয়?`, a: `১০টি ছবি × ৫ সেকেন্ড = সর্বোচ্চ ৫০ সেকেন্ডের ভিডিও হয়।` },
+        { q: `সর্বোচ্চ কত লম্বা ভিডিও হয়?`, a: `১০০টি ছবি × ১০ সেকেন্ড = সর্বোচ্চ ১,০০০ সেকেন্ডের ভিডিও হয়।` },
       ],
     },
     en: {
       title: `Photos to Video`,
       intro: `The Photos to Video tool arranges several photos into a short slideshow video. Each photo stays on screen for a few seconds, and the video size can be 720p or 1080p. It suits birthday photos, class presentations or showing product pictures.`,
       howTo: [
-        `Choose 2 to 10 photos; they appear in the video in the order you pick them.`,
-        `Set how many seconds each photo shows (1 to 5 seconds).`,
+        `Choose 2 to 100 photos; they appear in the video in the order you pick them.`,
+        `Set how many seconds each photo shows (1 to 10 seconds).`,
         `Pick the resolution — 720p (1280×720) or 1080p (1920×1080).`,
         `Press make video, watch the preview, then download the file.`,
       ],
@@ -18902,7 +18902,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Which format does the video download in?`, a: `MP4 where the browser can record MP4, otherwise WebM. The result label and file extension always match the real format.` },
         { q: `Can I add music or text?`, a: `No, this tool only makes a photo slideshow — there is no music, text or transition option.` },
         { q: `Why are photo edges cropped?`, a: `Photos fill the frame; if a photo is not 16:9 in shape, a little is cropped from the top and bottom or the sides.` },
-        { q: `What is the longest video possible?`, a: `10 photos × 5 seconds = a maximum of 50 seconds.` },
+        { q: `What is the longest video possible?`, a: `100 photos × 10 seconds = a maximum of 1,000 seconds.` },
       ],
     },
   },
@@ -19371,7 +19371,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `AI টেক্সট হিউম্যানাইজার`,
       intro: `এই টুল লেখার যান্ত্রিক শোনানো বাক্যাংশ বদলে সহজ ভাষায় সাজায় এবং বাক্যের দৈর্ঘ্য থেকে পাঠযোগ্যতার একটি আনুমানিক স্কোর দেখায়। এটি কোনো ডিটেক্টর এড়ানোর টুল নয়; স্কোরটি ডিটেক্টরের স্কোরও নয়, শুধু পড়তে কতটা সহজ তার হিসাব।`,
       howTo: [
-        `লেখাটি বসান, সর্বোচ্চ ১০,০০০ অক্ষর; বাংলা ও ইংরেজি দুটোই চলে।`,
+        `লেখাটি বসান, যেকোনো দৈর্ঘ্যের লেখা চলবে; বাংলা ও ইংরেজি দুটোই চলে।`,
         `বদলানো লেখাটি পড়ুন এবং কোন বাক্যাংশ কতবার বদলেছে তা দেখুন।`,
         `আগের ও পরের পাঠযোগ্যতার স্কোর এবং বারবার আসা শব্দগুলো মিলিয়ে দেখুন।`,
         `পছন্দ হলে বদলানো লেখাটি নিজের মতো করে আবার সাজিয়ে নিন।`,
@@ -19391,7 +19391,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `AI Text Humanizer`,
       intro: `This tool swaps robotic phrases for plainer words and estimates readability from sentence length. It is not a detector-bypass tool, and its score is not a detector score.`,
       howTo: [
-        `Paste your text, at most 10,000 characters; Bangla and English both work.`,
+        `Paste your text, of any length; Bangla and English both work.`,
         `Read the rewritten text and see which phrases changed, and how often.`,
         `Compare the before and after readability scores and repeated words.`,
         `Adapt the result in your own words before using it.`,
@@ -19894,7 +19894,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `ZIP ফাইলের নাম লিখুন; শুরুতে তারিখসহ eduvelto-files নাম থাকে।`,
         `ZIP বানান ও ডাউনলোড করুন বোতাম চাপুন, তারপর তৈরি ফাইলটি নামান।`,
       ],
-      formula: `নিয়ম: ফাইলগুলো ভেতরে সমতল তালিকা হিসেবে থাকে, ফোল্ডারের পথ থাকে না। ফাইলগুলো DEFLATE পদ্ধতিতে চেপে রাখা হয়, তাই লেখা বা ডকুমেন্টের ZIP মোট আকারের চেয়ে ছোট হতে পারে; ছবি বা ভিডিওতে তেমন কমে না। সব ফাইল মিলে সর্বোচ্চ ২০০ MB।`,
+      formula: `নিয়ম: ফাইলগুলো ভেতরে সমতল তালিকা হিসেবে থাকে, ফোল্ডারের পথ থাকে না। ফাইলগুলো DEFLATE পদ্ধতিতে চেপে রাখা হয়, তাই লেখা বা ডকুমেন্টের ZIP মোট আকারের চেয়ে ছোট হতে পারে; ছবি বা ভিডিওতে তেমন কমে না। সব ফাইল মিলে যেকোনো আকারের হতে পারে — খুব বড় হলে সময় বেশি লাগতে পারে।`,
       example: `উদাহরণ: দুটি report.pdf বাছলে ভেতরে নাম হয় report.pdf ও report (2).pdf। একটি ৩০০ KB ও অন্যটি ২০০ KB হলে তালিকায় মোট ৫০০ KB দেখাবে, ZIP-টি চেপে রাখায় এর চেয়ে ছোটও হতে পারে।`,
       faq: [
         { q: `ফোল্ডারসহ ফাইল কি রাখা যাবে?`, a: `না, শুধু ফাইলের নাম থাকে; ফোল্ডারের ভেতরের ফাইল আলাদা করে বাছতে হয়।` },
@@ -19912,7 +19912,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Type the ZIP file name; it starts as eduvelto-files with today's date.`,
         `Press Make & download ZIP, then save the finished file.`,
       ],
-      formula: `Rule: files sit inside as a flat list, with no folder paths. Files are squeezed with DEFLATE, so text and documents can come out smaller than their combined size; photos and video barely shrink. Up to 200 MB in total.`,
+      formula: `Rule: files sit inside as a flat list, with no folder paths. Files are squeezed with DEFLATE, so text and documents can come out smaller than their combined size; photos and video barely shrink. Any total size works — very large totals may take longer.`,
       example: `Example: picking two files both named report.pdf puts report.pdf and report (2).pdf inside. At 300 KB and 200 KB the list shows 500 KB in total, and the squeezed ZIP may come out smaller than that.`,
       faq: [
         { q: `Can I keep folders inside?`, a: `No, only file names are kept; pick the files inside a folder separately.` },
@@ -20077,9 +20077,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'file-to-base64': {
     bn: {
       title: `ফাইল থেকে Base64`,
-      intro: `এই টুল যেকোনো ফাইলকে Base64 লেখায় বদলে দেয়, যাতে ফাইলটি কোড, ইমেইল বা লেখার ভেতরে বসানো যায়। আউটপুট সাধারণ লেখা, data URL, CSS url() বা HTML img ট্যাগ হিসেবে নেওয়া যায়। সর্বোচ্চ ২৫ MB আকারের ফাইল চলবে।`,
+      intro: `এই টুল যেকোনো ফাইলকে Base64 লেখায় বদলে দেয়, যাতে ফাইলটি কোড, ইমেইল বা লেখার ভেতরে বসানো যায়। আউটপুট সাধারণ লেখা, data URL, CSS url() বা HTML img ট্যাগ হিসেবে নেওয়া যায়। যেকোনো আকারের ফাইল চলবে — আকারের কোনো সীমা নেই।`,
       howTo: [
-        `একটি ফাইল বাছুন, সর্বোচ্চ ২৫ MB।`,
+        `একটি ফাইল বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `আউটপুটের ধরন বাছুন — সাধারণ Base64, data URL, CSS বা HTML।`,
         `সাধারণ লেখা হলে চাইলে প্রতি লাইনে ৭৬ অক্ষরে ভাগ করে নিন।`,
         `লেখাটি কপি করুন বা .base64.txt ফাইল হিসেবে নামান।`,
@@ -20089,15 +20089,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Base64 কি ফাইল ছোট করে বা লুকিয়ে রাখে?`, a: `না, এটি শুধু লেখার রূপ; আকার বাড়ে, আর যে কেউ এটি আবার ফাইলে ফেরাতে পারে।` },
         { q: `data URL-এ ধরন কোথা থেকে আসে?`, a: `ফাইলের MIME ধরন থেকে; না জানা থাকলে ফাইলের শুরুর বাইট দেখে বোঝা হয়।` },
-        { q: `২৫ MB-এর বড় ফাইল দিলে কী হবে?`, a: `ভুল জানানো হয়; ছোট ফাইল বাছতে হয়।` },
+        { q: `বড় ফাইল দিলে কী হবে?`, a: `যেকোনো আকারের ফাইলই চলবে — আকারের কোনো সীমা নেই, তবে খুব বড় ফাইলে সময় বেশি লাগতে পারে।` },
         { q: `লাইন ভাগ করা কখন লাগে?`, a: `ইমেইলের মতো জায়গায় লম্বা লাইন সমস্যা করলে ৭৬ অক্ষরে ভাগ করা কাজে লাগে।` },
       ],
     },
     en: {
       title: `File to Base64`,
-      intro: `This tool turns any file into Base64 text for use inside code, email or other text: plain text, a data URL, a CSS url() or an HTML img tag. Files up to 25 MB work.`,
+      intro: `This tool turns any file into Base64 text for use inside code, email or other text: plain text, a data URL, a CSS url() or an HTML img tag. Files of any size work — there is no size limit.`,
       howTo: [
-        `Choose one file, at most 25 MB.`,
+        `Choose one file, any size.`,
         `Pick the output format: plain Base64, data URL, CSS or HTML.`,
         `For plain text, optionally wrap lines at 76 characters.`,
         `Copy the text or download it as a .base64.txt file.`,
@@ -20107,7 +20107,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Does Base64 shrink or hide a file?`, a: `No, it is only a text form; it grows the size, and anyone can turn it back into a file.` },
         { q: `Where does the type in a data URL come from?`, a: `From the file's MIME type, or from its first bytes when that is unknown.` },
-        { q: `What happens with a file over 25 MB?`, a: `You get an error; choose a smaller file.` },
+        { q: `Is there a size limit?`, a: `No — a file of any size works, though very large files may take longer to encode.` },
         { q: `When is line wrapping useful?`, a: `Where long lines cause trouble, such as email, wrapping at 76 characters helps.` },
       ],
     },
@@ -20115,7 +20115,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'base64-to-file': {
     bn: {
       title: `Base64 থেকে ফাইল`,
-      intro: `এই টুল Base64 লেখা বা data URL আবার আসল ফাইলে ফিরিয়ে দেয়। লেখাটি HTML বা CSS-এর ভেতরে থাকলেও চলবে। ফাইলের আসল ধরন ডিকোড করা বাইট দেখে বোঝা হয়, তাই সঠিক এক্সটেনশন নিজে বসে। লেখা সর্বোচ্চ ৫০,০০,০০০ অক্ষর হতে পারে।`,
+      intro: `এই টুল Base64 লেখা বা data URL আবার আসল ফাইলে ফিরিয়ে দেয়। লেখাটি HTML বা CSS-এর ভেতরে থাকলেও চলবে। ফাইলের আসল ধরন ডিকোড করা বাইট দেখে বোঝা হয়, তাই সঠিক এক্সটেনশন নিজে বসে। লেখা যেকোনো দৈর্ঘ্যের হতে পারে — দৈর্ঘ্যের কোনো সীমা নেই।`,
       howTo: [
         `Base64 লেখা বা পুরো data URL-টি বসান।`,
         `চাইলে ফাইলের নাম লিখুন; খালি রাখলে decoded নাম হয়।`,
@@ -20127,7 +20127,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `ধরন চেনা না গেলে কী হয়?`, a: `ফাইলটি .bin এক্সটেনশন দিয়ে নামে; আসল ধরন জানলে নাম বদলে নিন।` },
         { q: `data URL-এ ভুল ধরন লেখা থাকলে?`, a: `ডিকোড করা বাইট দেখে আসল ধরন বসে, লেবেলের কথা ধরা হয় না।` },
-        { q: `লেখা বেশি লম্বা হলে কী হবে?`, a: `৫০,০০,০০০ অক্ষরের বেশি হলে ভুল জানানো হয়।` },
+        { q: `লেখা বেশি লম্বা হলে কী হবে?`, a: `যেকোনো দৈর্ঘ্যের লেখাই চলবে — খুব লম্বা হলে সময় বেশি লাগতে পারে।` },
         { q: `মাঝখানে ফাঁকা লাইন থাকলে চলবে?`, a: `হ্যাঁ, ফাঁকা জায়গা ও লাইন ভাঙা উপেক্ষা করা হয়।` },
         { q: `Base64 লেখা থেকে ফাইল বানানো কখন দরকার হয়?`, a: `ওয়েবসাইটের কোড, ইমেইল বা ডেটাবেসে ছবি ও ফাইল অনেক সময় Base64 লেখা আকারে থাকে। সেটিকে আবার আসল ফাইলে ফেরাতে এই টুল লাগে — যেমন কোডে বসানো লোগো বের করে ছবি হিসেবে পাওয়া। লেখাটি পুরোপুরি কপি করা জরুরি, মাঝখান থেকে কিছু বাদ গেলে ফাইল নষ্ট হবে। অজানা উৎসের ফাইল খোলার আগে সতর্ক থাকুন, ক্ষতিকর ফাইলও এভাবে লুকানো থাকতে পারে।` },
         { q: `ফাইল তৈরি হলেও খুলছে না কেন?`, a: `লেখা অসম্পূর্ণ কপি হলে, মাঝে অতিরিক্ত অক্ষর ঢুকলে, বা ধরন ভুল চেনা হলে ফাইল খুলতে পারে না। প্রথমে মূল লেখাটি আবার পুরোপুরি কপি করে চেষ্টা করুন। data URL আকারে থাকলে পুরোটাই বসান, যাতে ধরন ঠিকমতো চেনা যায়। তবু না খুললে মূল উৎসের লেখাটিই হয়তো নষ্ট বা অসম্পূর্ণ। ফাইলের আকার শূন্যের কাছাকাছি হলে বুঝবেন কিছুই ঠিকমতো আসেনি।` },
@@ -20135,7 +20135,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
     },
     en: {
       title: `Base64 to File`,
-      intro: `This tool turns Base64 text or a data URL back into the original file, even inside HTML or CSS. The real type is read from the decoded bytes, so the right extension is added. Limit: 5,000,000 characters.`,
+      intro: `This tool turns Base64 text or a data URL back into the original file, even inside HTML or CSS. The real type is read from the decoded bytes, so the right extension is added. There is no length limit.`,
       howTo: [
         `Paste the Base64 text or a whole data URL.`,
         `Type a file name if you like; left empty, it is called decoded.`,
@@ -20939,7 +20939,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `অডিও ট্রিমার`,
       intro: `অডিও ট্রিমার একটি অডিও ফাইলের নির্দিষ্ট অংশ শুরু ও শেষের সময় দিয়ে কেটে নেয়। চাইলে কাটা অংশের শুরুতে ফেইড-ইন ও শেষে ফেইড-আউট দেওয়া যায়। ফলাফল WAV ফাইল হিসেবে নামে; এখানে টেনে বাছার ওয়েভফর্ম নেই, সময় লিখতে হয়।`,
       howTo: [
-        `অডিও ফাইল বাছুন, সর্বোচ্চ ২০০ MB; MP3, M4A, WAV, OGG বা FLAC চলতে পারে।`,
+        `অডিও ফাইল বাছুন, যেকোনো আকারের ফাইল চলবে; MP3, M4A, WAV, OGG বা FLAC চলতে পারে।`,
         `শুরু ও শেষের সময় লিখুন, সেকেন্ডে বা মিনিট:সেকেন্ড আকারে, যেমন 0:12।`,
         `চাইলে ফেইড-ইন ও ফেইড-আউটের দৈর্ঘ্য ঠিক করুন, প্রতিটি সর্বোচ্চ ৩০ সেকেন্ড।`,
         `অডিও কেটে WAV ডাউনলোড করুন চাপুন।`,
@@ -20957,7 +20957,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Audio Trimmer`,
       intro: `Audio Trimmer cuts part of an audio file by start and end times, with optional fade-in and fade-out. The result is a WAV file; you type the times, there is no draggable waveform.`,
       howTo: [
-        `Choose audio up to 200 MB; MP3, M4A, WAV, OGG or FLAC may work.`,
+        `Choose audio of any size; MP3, M4A, WAV, OGG or FLAC may work.`,
         `Enter start and end, in seconds or minutes:seconds, such as 0:12.`,
         `Set fades if wanted, each up to 30 seconds.`,
         `Press Trim the audio and download the WAV.`,
@@ -20977,7 +20977,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `অডিও ভলিউম বুস্টার`,
       intro: `অডিও ভলিউম বুস্টার একটি অডিও ফাইলের শব্দ ১২ dB পর্যন্ত বাড়ায় বা কমায়, অথবা নরমালাইজ করে সবচেয়ে জোরালো অংশটিকে নির্দিষ্ট মাত্রায় আনে। একটি লিমিটার থাকে, যাতে বাড়াতে গিয়ে শব্দ ফেটে বা কর্কশ না হয়ে যায়।`,
       howTo: [
-        `অডিও ফাইল বাছুন, সর্বোচ্চ ২০০ MB।`,
+        `অডিও ফাইল বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `ভলিউমের বদল ঠিক করুন −১২ থেকে +১২ dB-এর মধ্যে; শুরুতে +৬ dB থাকে।`,
         `অথবা নরমালাইজ চালু করুন, তখন dB-এর মান ধরা হয় না।`,
         `ভলিউম বদলে WAV ডাউনলোড করুন চাপুন।`,
@@ -20995,7 +20995,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Audio Volume Booster`,
       intro: `Audio Volume Booster raises or lowers audio by up to 12 dB, or normalises the loudest peak to a set level. A limiter stops clipping.`,
       howTo: [
-        `Choose an audio file up to 200 MB.`,
+        `Choose an audio file of any size.`,
         `Set −12 to +12 dB; it starts at +6 dB.`,
         `Or turn on normalise; the dB value is then ignored.`,
         `Press Change the volume and download the WAV.`,
@@ -21015,7 +21015,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `অডিও স্পিড চেঞ্জার`,
       intro: `অডিও স্পিড চেঞ্জার একটি অডিও ফাইলকে অর্ধেক থেকে দ্বিগুণ গতিতে চালানোর মতো করে বদলে দেয়। এটি টেপ বা রেকর্ডের মতো কাজ করে — গতির সঙ্গে পিচও বদলায়, দ্রুত করলে গলা চিকন আর ধীর করলে ভারী শোনায়।`,
       howTo: [
-        `অডিও ফাইল বাছুন, সর্বোচ্চ ২০০ MB।`,
+        `অডিও ফাইল বাছুন, যেকোনো আকারের ফাইল চলবে।`,
         `গতি ঠিক করুন ০.৫× থেকে ২×-এর মধ্যে (বাংলা সংখ্যাও চলবে); শুরুতে ১.২৫× থাকে।`,
         `গতি বদলে WAV ডাউনলোড করুন চাপুন।`,
         `আগের ও নতুন দৈর্ঘ্য মিলিয়ে ফাইলটি নামান।`,
@@ -21035,7 +21035,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Audio Speed Changer`,
       intro: `Audio Speed Changer remakes an audio file at anywhere from half speed to double speed. Like tape, the pitch moves with the speed.`,
       howTo: [
-        `Choose an audio file up to 200 MB.`,
+        `Choose an audio file of any size.`,
         `Set the speed between 0.5× and 2× (Bangla digits work too); it starts at 1.25×.`,
         `Press Change the speed and download the WAV.`,
         `Check the old and new lengths, then save the file.`,
@@ -21095,7 +21095,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `ভিডিও থেকে GIF`,
       intro: `ভিডিও থেকে GIF একটি ভিডিওর ছোট অংশকে লুপ করা অ্যানিমেটেড GIF-এ বদলে দেয়। শুরুর সময়, দৈর্ঘ্য, ফ্রেম রেট ও প্রস্থ নিজে বেছে নেওয়া যায়। GIF-এ শব্দ থাকে না, প্রতি ফ্রেমে সর্বোচ্চ ২৫৬টি রং থাকে।`,
       howTo: [
-        `ভিডিও ফাইল বাছুন, সর্বোচ্চ ২০০ MB; MP4, WebM বা MOV চলতে পারে।`,
+        `ভিডিও ফাইল বাছুন, যেকোনো আকারের ফাইল চলবে; MP4, WebM বা MOV চলতে পারে।`,
         `শুরুর সময় ও দৈর্ঘ্য ঠিক করুন; দৈর্ঘ্য সর্বোচ্চ ১৫ সেকেন্ড।`,
         `ফ্রেম রেট বাছুন ৫, ১০ বা ১৫ fps এবং প্রস্থ ২৪০ থেকে ৬৪০ পিক্সেলের মধ্যে।`,
         `GIF বানিয়ে ডাউনলোড করুন চাপুন; চাইলে ডিদারিং চালু বা বন্ধ রাখুন।`,
@@ -21113,7 +21113,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Video to GIF`,
       intro: `Video to GIF turns part of a video into a looping animated GIF. You choose start, length, frame rate and width. GIFs hold no sound and at most 256 colours per frame.`,
       howTo: [
-        `Choose video up to 200 MB; MP4, WebM or MOV may work.`,
+        `Choose video of any size; MP4, WebM or MOV may work.`,
         `Set start and length; length is at most 15 seconds.`,
         `Pick 5, 10 or 15 fps and width 240 to 640 pixels.`,
         `Make and download the GIF; dithering is optional.`,

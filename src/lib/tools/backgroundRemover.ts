@@ -16,9 +16,6 @@
 /** Maximum possible RGB distance: sqrt(3 x 255^2) ≈ 441.67. */
 export const MAX_COLOR_DISTANCE = Math.sqrt(3 * 255 * 255);
 
-/** Hard file-size limit for uploads (10 MB). */
-export const BACKGROUND_REMOVER_MAX_BYTES = 10 * 1024 * 1024;
-
 export interface RgbColor {
   r: number;
   g: number;
@@ -163,18 +160,17 @@ export function flattenOnBackground(
 }
 
 /**
- * Validate an uploaded file for this tool. Returns an error key
- * ('not-image' | 'too-large') or null when the file is acceptable.
- * The limit is 10 MB — larger images risk freezing a low-end phone.
+ * Validate an uploaded file for this tool. Returns 'not-image' or
+ * null when the file is acceptable. Any file size is accepted; the
+ * output is downscaled to a crash-safe canvas size when needed.
  */
 export function validateBackgroundImageFile(file: {
   type: string;
   size: number;
-}): 'not-image' | 'too-large' | null {
+}): 'not-image' | null {
   if (typeof file.type !== 'string' || !file.type.startsWith('image/')) {
     return 'not-image';
   }
-  if (file.size > BACKGROUND_REMOVER_MAX_BYTES) return 'too-large';
   if (file.size === 0) return 'not-image';
   return null;
 }

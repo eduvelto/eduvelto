@@ -18,7 +18,7 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { bijoyToUnicode, unicodeToBijoy } from '../../tools/bijoy';
 import {
   BANGLA_FONTS, DEFAULT_BANGLA_FONT, DEFAULT_ENGLISH_FONT, ENGLISH_FONTS,
-  PDF_TO_WORD_MAX_PAGES, PDF_TO_WORD_MIN_TEXT_CHARS,
+  PDF_TO_WORD_MIN_TEXT_CHARS,
   buildWordDocument, convertPdfToWord, docxFileName, extractPdfText,
   splitLineIntoRuns, styleLineRuns, triggerBlobDownload,
   type ExtractedPdfText,
@@ -237,12 +237,11 @@ describe('extractPdfText', () => {
     ).rejects.toThrow(/non-empty PDF/);
   });
 
-  it('refuses more pages than the limit', async () => {
+  it('refuses more pages than an explicitly passed maxPages', async () => {
     const pdf = await makeEnglishPdf([['p1'], ['p2'], ['p3']]);
     await expect(
       extractPdfText(pdf, { maxPages: 2, standardFontDataUrl: STANDARD_FONTS }),
     ).rejects.toThrow(/up to 2 pages/);
-    expect(PDF_TO_WORD_MAX_PAGES).toBe(50);
   });
 });
 

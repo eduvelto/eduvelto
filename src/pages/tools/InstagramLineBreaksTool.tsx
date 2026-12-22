@@ -52,6 +52,8 @@ const resultStyle: CSSProperties = {
 
 const EXAMPLE_TEXT = 'আমার প্রথম লাইন\nএই লাইনটি দ্বিতীয় অনুচ্ছেদের শুরু\n\nএখানে একটি নতুন অনুচ্ছেদ\n\n#eduvelto #bangla';
 
+const EXAMPLE_TEXT_EN = 'My first line\nThis line starts the second paragraph\n\nHere is a new paragraph\n\n#eduvelto #study';
+
 export function InstagramLineBreaksTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -74,7 +76,7 @@ export function InstagramLineBreaksTool() {
 
   function loadExample(): void {
     clearResults();
-    setInput(EXAMPLE_TEXT);
+    setInput(lang === 'bn' ? EXAMPLE_TEXT : EXAMPLE_TEXT_EN);
     setFiller('invisible');
   }
 

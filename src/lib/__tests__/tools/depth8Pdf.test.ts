@@ -174,12 +174,14 @@ describe('pdfCropper (depth8)', () => {
 });
 
 describe('pdfPasswordProtector + pdfUnlocker (depth8)', () => {
-  it('protectPdf enforces the size limit and rejects non-PDFs clearly', async () => {
+  it('protectPdf accepts any size and rejects non-PDFs clearly', async () => {
     const big = new Blob([new Uint8Array(11 * 1024 * 1024)], {
       type: 'application/pdf',
     });
+    // 11 MB of zeros is not refused for its size — it fails only
+    // because it is not a PDF at all.
     await expect(protectPdf(big, 'abcd', '', { wasmUrl: QPDF_WASM })).rejects.toThrow(
-      /larger than 10 MB/,
+      /Could not read this file as a PDF/,
     );
     const notPdf = new Blob(['not a pdf at all'], { type: 'application/pdf' });
     await expect(protectPdf(notPdf, 'abcd', '', { wasmUrl: QPDF_WASM })).rejects.toThrow(
@@ -212,7 +214,7 @@ describe('localizePdfError depth8 mappings', () => {
       localizePdfError(new Error('Text size must be between 6 and 24 pt, got 99'), 'bn'),
     ).toContain('৬ থেকে ২৪');
     expect(
-      localizePdfError(new Error('This PDF is larger than 50 MB — choose a smaller file'), 'bn'),
-    ).toContain('50 MB');
+      localizePdfError(new Error('One file is empty or not a file'), 'bn'),
+    ).toContain('খালি');
   });
 });

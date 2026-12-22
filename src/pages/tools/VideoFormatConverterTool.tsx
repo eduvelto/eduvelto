@@ -23,7 +23,6 @@ import {
   assertVideoFile,
   formatBytes,
   isMediaRecorderSupported,
-  MAX_VIDEO_FILE_BYTES,
   sanitizeOutputBase,
 } from '../../lib/tools/videoCommon';
 
@@ -224,9 +223,9 @@ export function VideoFormatConverterTool() {
     }
     try {
       assertVideoFile(next);
-    } catch (e) {
+    } catch {
       setFile(null);
-      setError(e instanceof Error && /too large/.test(e.message) ? 'too-large' : 'not-video');
+      setError('not-video');
       return;
     }
     setFile(next);
@@ -307,8 +306,7 @@ export function VideoFormatConverterTool() {
           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
         />
         <p style={noteStyle}>
-          {t({ bn: 'সর্বোচ্চ ফাইল সাইজ: ', en: 'Maximum file size: ' })}
-          {formatBytes(MAX_VIDEO_FILE_BYTES)}
+          {t({ bn: 'যেকোনো সাইজের ফাইল চলবে — খুব বড় ফাইলে সময় বেশি লাগতে পারে।', en: 'Any file size works — very large files may take longer.' })}
         </p>
       </div>
       {file ? (
@@ -379,11 +377,6 @@ export function VideoFormatConverterTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-video'
             ? t({ bn: 'একটি ভিডিও ফাইল বাছুন (MP4, WebM বা এ জাতীয়)।', en: 'Choose a video file (MP4, WebM or similar).' })
-            : error === 'too-large'
-              ? t({
-                  bn: 'ফাইলটি অনেক বড় — সর্বোচ্চ 200 MB পর্যন্ত ভিডিও নেওয়া হয়।',
-                  en: 'The file is too large — videos up to 200 MB are accepted.',
-                })
               : t({ bn: 'ভিডিওটি রূপান্তর করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত ধরনের হতে পারে।', en: 'Could not convert this video — it may be corrupt or in an unsupported format.' })}
         </p>
       ) : null}

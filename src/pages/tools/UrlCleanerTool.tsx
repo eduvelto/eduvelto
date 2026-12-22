@@ -51,6 +51,8 @@ const resultStyle: CSSProperties = {
 
 const EXAMPLE_TEXT = 'https://example.com/product?id=42&utm_source=newsletter&utm_medium=email\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123\nদেখুন এই লিংকটি: https://example.com/page?fbclid=IwAR0&id=5 — খুব ভালো।';
 
+const EXAMPLE_TEXT_EN = 'https://example.com/product?id=42&utm_source=newsletter&utm_medium=email\nhttps://www.youtube.com/watch?v=dQw4w9WgXcQ&si=abc123\nSee this link: https://example.com/page?fbclid=IwAR0&id=5 — very good.';
+
 export function UrlCleanerTool() {
   const { t, lang } = useLanguage();
   const [input, setInput] = useState('');
@@ -66,7 +68,7 @@ export function UrlCleanerTool() {
 
   function loadExample(): void {
     clearResults();
-    setInput(EXAMPLE_TEXT);
+    setInput(lang === 'bn' ? EXAMPLE_TEXT : EXAMPLE_TEXT_EN);
   }
 
   function handleRun(): void {

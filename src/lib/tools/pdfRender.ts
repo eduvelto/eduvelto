@@ -28,8 +28,6 @@ import {
 
 export type { PdfCanvas, PdfDomDeps } from './pdfToJpg';
 
-export const PDF_RENDER_MAX_PAGES = 50;
-
 export interface ImageDataLike {
   data: Uint8ClampedArray;
   width: number;
@@ -150,8 +148,8 @@ export async function renderPdfPages(
   if (!Number.isFinite(options.scale) || options.scale < 0.25 || options.scale > 4) {
     throw new Error('Render scale must be between 0.25 and 4');
   }
-  const maxPages = options.maxPages ?? PDF_RENDER_MAX_PAGES;
-  if (!Number.isInteger(maxPages) || maxPages < 1) {
+  const maxPages = options.maxPages ?? Number.POSITIVE_INFINITY;
+  if (maxPages !== Number.POSITIVE_INFINITY && (!Number.isInteger(maxPages) || maxPages < 1)) {
     throw new Error(`maxPages must be a whole number of 1 or more, got ${options.maxPages}`);
   }
   const deps = options.deps ?? defaultPdfDomDeps();

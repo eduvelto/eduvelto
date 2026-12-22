@@ -12,8 +12,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { computePadLayout, padImage, PAD_ASPECTS, type PadAspectName, type PadStyle } from '../../lib/tools/imagePadNoCrop';
 import { ToolSection } from './eduToolUi';
 import {
-  gridStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle,
+  gridStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle,
 } from './toolShared';
 import {
   ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, usePasteFiles,
@@ -54,7 +54,6 @@ export function ImagePadNoCropTool() {
     if (!next) { setFile(null); return; }
     if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
     if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
     const img = new Image();
@@ -200,7 +199,6 @@ export function ImagePadNoCropTool() {
           {t({ bn: 'প্যাডিং দিন', en: 'Add padding' })}
         </Button>
       </div>
-      <PrivacyNote />
       <ImageErrorText error={error} failedBn="প্যাডিং দেওয়া যায়নি — আবার চেষ্টা করুন।" failedEn="Could not add padding — please try again." />
       {resultUrl && result ? (
         <div style={resultStyle} role="status">

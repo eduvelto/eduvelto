@@ -24,9 +24,11 @@ const resultStyle: CSSProperties = {
 
 const EXAMPLE = 'Eduvelto is a free learning platform for Bangladesh. এখানে পড়াশোনা, চাকরির প্রস্তুতি ও দরকারি টুলস — সব এক জায়গায়। প্রতিদিন একটু একটু করে পড়লে বড় লক্ষ্যেও পৌঁছানো যায়। Reading a little every day builds a habit that lasts.';
 
+const EXAMPLE_EN = 'Eduvelto is a free learning platform for Bangladesh. Reading a little every day builds a habit that lasts, and small steady progress adds up over time.';
+
 export function ReadingTimeTool() {
   const { t, lang } = useLanguage();
-  const [input, setInput] = useState(EXAMPLE);
+  const [input, setInput] = useState(lang === 'bn' ? EXAMPLE : EXAMPLE_EN);
   const [wpm, setWpm] = useState(200);
   const [wpmText, setWpmText] = useState('200');
   const counts = useMemo(() => countText(input), [input]);
@@ -43,7 +45,7 @@ export function ReadingTimeTool() {
         <textarea id="rt-input" style={{ ...inputStyle, minHeight: 140 }} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন বা পেস্ট করুন…', en: 'Type or paste text here…' })} />
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => setInput(EXAMPLE)} />
+        <ExampleButton onLoad={() => setInput(lang === 'bn' ? EXAMPLE : EXAMPLE_EN)} />
         <ClearButton onClear={() => { setInput(''); setSpeed(200); }} disabled={input === ''} />
       </ButtonRow>
       <div style={{ marginTop: 14 }}>

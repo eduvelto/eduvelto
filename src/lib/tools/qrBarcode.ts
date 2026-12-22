@@ -521,7 +521,9 @@ export interface BatchQrParse {
   errors: { line: number; message: string }[];
 }
 
-export const BATCH_QR_MAX = 100;
+// Raised 100 -> 500 (22 Dec 2026); kept only to bound how many QR
+// images one click renders/zips in the tab.
+export const BATCH_QR_MAX = 500;
 
 /** Split one CSV line honouring double-quoted fields and "" escapes. */
 function splitCsvLine(line: string): string[] {

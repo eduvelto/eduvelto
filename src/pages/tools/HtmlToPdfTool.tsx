@@ -127,10 +127,6 @@ export function HtmlToPdfTool() {
       setError(t({ bn: 'একটি .html বা .htm ফাইল বাছুন।', en: 'Choose an .html or .htm file.' }));
       return;
     }
-    if (selected.size > 10 * 1024 * 1024) {
-      setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const text = await selected.text();
       if (text.trim() === '') {
@@ -212,8 +208,8 @@ export function HtmlToPdfTool() {
               inputId="html-pdf-file"
               labelBn="HTML ফাইল এখানে ছাড়ুন"
               labelEn="Drop your HTML file here"
-              hintBn="অথবা ক্লিক করে .html / .htm ফাইল বাছুন — সর্বোচ্চ ১০ MB। ফাইল থাকলে সেটাই ব্যবহৃত হবে, লেখা কোড নয়।"
-              hintEn="Or click to choose an .html / .htm file — at most 10 MB. If a file is given, it is used instead of pasted code."
+              hintBn="অথবা ক্লিক করে .html / .htm ফাইল বাছুন। ফাইল থাকলে সেটাই ব্যবহৃত হবে, লেখা কোড নয়।"
+              hintEn="Or click to choose an .html / .htm file. If a file is given, it is used instead of pasted code."
               accept=".html,.htm,text/html"
               onFiles={(files) => void handleFiles(files)}
               below={

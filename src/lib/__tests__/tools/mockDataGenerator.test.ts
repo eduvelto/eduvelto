@@ -39,8 +39,8 @@ describe('generateMockData', () => {
     }
     expect(r.rows[0].id).toBe(1);
   });
-  it('caps rows at 10,000', () => {
-    const r = generateMockData({ rows: 99999, columns: ['name'] });
+  it('caps rows at 100,000', () => {
+    const r = generateMockData({ rows: 999999, columns: ['name'] });
     expect(r.rows).toHaveLength(MOCK_DATA_MAX_ROWS);
   });
   it('emits valid JSON output', () => {

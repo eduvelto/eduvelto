@@ -104,8 +104,15 @@ describe('computeNameDobLayout', () => {
       computeNameDobLayout(0, 600, { fontSize: 36, position: 'bottom-left', darkStrip: true, lineCount: 1 }),
     ).toThrow(/positive numbers/);
     expect(() =>
-      computeNameDobLayout(800, 600, { fontSize: 8, position: 'bottom-left', darkStrip: true, lineCount: 1 }),
-    ).toThrow(/between 12 and 200/);
+      computeNameDobLayout(800, 600, { fontSize: 0, position: 'bottom-left', darkStrip: true, lineCount: 1 }),
+    ).toThrow(/above 0/);
+    // No 12–200 cap: small and large font sizes are accepted when they fit.
+    expect(
+      computeNameDobLayout(800, 600, { fontSize: 8, position: 'bottom-left', darkStrip: true, lineCount: 1 }).strip,
+    ).not.toBeNull();
+    expect(
+      computeNameDobLayout(4000, 3000, { fontSize: 250, position: 'bottom-left', darkStrip: true, lineCount: 1 }).strip,
+    ).not.toBeNull();
   });
 });
 

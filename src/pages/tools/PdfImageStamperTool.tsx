@@ -144,12 +144,6 @@ export function PdfImageStamperTool() {
     const selected = files?.[0];
     if (!selected) return;
     clearResults();
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -167,10 +161,6 @@ export function PdfImageStamperTool() {
     if (!/^image\/(png|jpe?g)$/i.test(selected.type) && !/\.(png|jpe?g)$/i.test(selected.name)) {
       setImage(null);
       setError(t({ bn: 'ছবিটি PNG বা JPG হতে হবে।', en: 'The image must be a PNG or JPG file.' }));
-      return;
-    }
-    if (selected.size > 20 * 1024 * 1024) {
-      setError(t({ bn: 'ছবিটি ২০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The image is over 20 MB — choose a smaller image.' }));
       return;
     }
     setImage(selected);
@@ -248,8 +238,8 @@ export function PdfImageStamperTool() {
               inputId="pdf-image-stamp-pdf"
               labelBn="PDF ফাইল এখানে ছাড়ুন"
               labelEn="Drop your PDF here"
-              hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-              hintEn="Or click to choose a file — at most 50 MB."
+              hintBn="অথবা ক্লিক করে ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে।"
+              hintEn="Or click to choose a file — any file size works."
               onFiles={(files) => void handlePdfFiles(files)}
               below={
                 file && pageCount > 0 ? (
@@ -272,7 +262,7 @@ export function PdfImageStamperTool() {
                   {t({ bn: 'ছবি এখানে ছাড়ুন (PNG বা JPG)', en: 'Drop your image here (PNG or JPG)' })}
                 </span>
                 <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>
-                  {t({ bn: 'অথবা ক্লিক করে ছবি বাছুন — সর্বোচ্চ ২০ MB। স্বচ্ছ PNG-এর স্বচ্ছতা বজায় থাকে।', en: 'Or click to choose an image — at most 20 MB. A transparent PNG keeps its transparency.' })}
+                  {t({ bn: 'অথবা ক্লিক করে ছবি বাছুন — যেকোনো আকারের ফাইল চলবে। স্বচ্ছ PNG-এর স্বচ্ছতা বজায় থাকে।', en: 'Or click to choose an image — any file size works. A transparent PNG keeps its transparency.' })}
                 </span>
                 <input
                   id="pdf-image-stamp-image"

@@ -14,8 +14,8 @@ import { buildIco, FAVICON_SIZES, faviconCropRect } from '../../lib/tools/favico
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import {
   cardStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import {
   ClearButton, DropArea, ImageErrorText, isAcceptedImage, isHeicLike, localNum, usePasteFiles,
@@ -62,7 +62,6 @@ export function FaviconGeneratorTool() {
     if (!next) { setFile(null); return; }
     if (isHeicLike(next)) { setFile(null); setError('heic'); return; }
     if (!isAcceptedImage(next)) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setPreview(URL.createObjectURL(next));
     const url = URL.createObjectURL(next);
@@ -164,7 +163,6 @@ export function FaviconGeneratorTool() {
         </Button>
         <Button onClick={() => { invalidate(); setSizes(new Set([16, 32, 48])); }}>{t({ bn: 'সাধারণ আকার (১৬/৩২/৪৮)', en: 'Standard sizes (16/32/48)' })}</Button>
       </div>
-      <PrivacyNote />
       <ImageErrorText error={error} failedBn="ফ্যাভিকন বানানো যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।" failedEn="Could not make the favicon — the file may be corrupt or unsupported." />
       {pngUrls.length > 0 ? (
         <div style={resultStyle} role="status">

@@ -10,13 +10,12 @@
 //
 // Pure colour logic lives in src/lib/tools/backgroundRemover.ts;
 // the AI loader lives in src/lib/tools/bgRemoverOnnx.ts.
-// File limit is 10 MB, with a clear error above it.
+// Any file size is accepted; output is downscaled to a crash-safe size.
 
 import { useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
-  BACKGROUND_REMOVER_MAX_BYTES,
   flattenOnBackground,
   parseHexColor,
   removeBackgroundPixels,
@@ -491,7 +490,7 @@ export function BackgroundRemoverTool() {
         }}
       >
         <label style={labelStyle} htmlFor="bg-file">
-          {t({ bn: 'ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন (সর্বোচ্চ ১০ MB)', en: 'Choose, drag & drop or paste an image (max 10 MB)' })}
+          {t({ bn: 'ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন', en: 'Choose, drag & drop or paste an image' })}
         </label>
         <input
           id="bg-file"
@@ -636,11 +635,7 @@ export function BackgroundRemoverTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'শুধু ছবির ফাইল চলবে — একটি JPG, PNG বা WebP ছবি বাছুন।', en: 'Only image files work — choose a JPG, PNG or WebP image.' })
-            : error === 'too-large'
-              ? t({
-                  bn: `ফাইলটি ১০ MB-এর বেশি — ${formatBytes(BACKGROUND_REMOVER_MAX_BYTES)} বা তার কম আকারের ছবি বাছুন।`,
-                  en: `The file is over 10 MB — choose an image of ${formatBytes(BACKGROUND_REMOVER_MAX_BYTES)} or less.`,
-                })
+
               : error === 'unreadable'
                 ? t({ bn: 'এই ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'This image could not be read — it may be corrupt or unsupported.' })
                 : t({ bn: 'ব্যাকগ্রাউন্ড সরানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not remove the background — please try again.' })}

@@ -11,14 +11,11 @@ import { localizePdfError, looksLikePdf } from '../../lib/tools/pdfErrorText';
 import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 
-
 const errorStyle: CSSProperties = {
   marginTop: 14,
   color: '#b3261e',
   fontSize: 14,
 };
-
-
 
 // v0.2.7 (A1): downloadBlob is the canonical app-aware helper from
 // pdfSample (native path: cache + share sheet) — no local copy.
@@ -76,11 +73,6 @@ export function PdfPageNumberTool() {
     if (!looksLikePdf(selected)) {
       setFile(null); setPageCount(0);
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
-      return;
-    }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null); setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
       return;
     }
     try {
@@ -150,7 +142,7 @@ export function PdfPageNumberTool() {
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="PDF পাতায় নম্বর বসান" titleEn="PDF Page Number Adder" descBn="PDF-এর প্রতিটি পাতায় নম্বর বসান — অবস্থান, ধরন ও শুরুর নম্বর বেছে নিন।" descEn="Add page numbers to every page of a PDF — choose the position, format and starting number." chipBn="নম্বর লেখা হিসেবে বসে — ফাইলের আকার প্রায় বাড়ে না" chipEn="Numbers are stamped as text — file size barely changes" />
-      <PdfFilePicker id="pn-file" labelBn="PDF ফাইল (সর্বোচ্চ ৫০ MB)" labelEn="PDF file (at most 50 MB)" file={file} pageCount={pageCount || null} maxMb={50} onFile={(f) => void handleFile(f)} onClear={clearFile} />
+      <PdfFilePicker id="pn-file" labelBn="PDF ফাইল (যেকোনো আকার)" labelEn="PDF file (any size)" file={file} pageCount={pageCount || null} onFile={(f) => void handleFile(f)} onClear={clearFile} />
       {error ? <p style={errorStyle} role="alert">{error}</p> : null}
       {file && pageCount > 0 ? (
         <>

@@ -5,7 +5,6 @@
 // the browser, where the real extraction is verified.
 import { describe, it, expect } from 'vitest';
 import {
-  PDF_TO_TEXT_MAX_MB,
   extractPdfText,
   joinPages,
   joinTextItems,
@@ -99,11 +98,11 @@ describe('validatePdfTextFile — input guard (no pdf.js load)', () => {
     expect(() => validatePdfTextFile(file)).toThrow(/non-empty/);
   });
 
-  it('rejects a file over the size limit', () => {
-    const big = new File([new Uint8Array(PDF_TO_TEXT_MAX_MB * 1024 * 1024 + 1)], 'big.pdf', {
+  it('accepts a file of any size (owner order 22 Dec 2026)', () => {
+    const big = new File([new Uint8Array(64 * 1024 * 1024)], 'big.pdf', {
       type: 'application/pdf',
     });
-    expect(() => validatePdfTextFile(big)).toThrow(/larger than/);
+    expect(() => validatePdfTextFile(big)).not.toThrow();
   });
 });
 

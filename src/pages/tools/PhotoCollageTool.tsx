@@ -1,5 +1,5 @@
 // Eduvelto — Photo Collage Maker tool UI (pi7 image-tools build, 5 Dec 2026).
-// Renders inside ToolsDetailPage's PageShell (no own h1). 2–6 photos are
+// Renders inside ToolsDetailPage's PageShell (no own h1). 2 or more photos are
 // composed on a canvas. Depth-8: append/remove/reorder-free list,
 // drag/drop + paste, empty-MIME + HEIC intake, Bangla-digit gap,
 // layout/count error named honestly, stale-result invalidation, and
@@ -9,7 +9,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolSection } from './eduToolUi';
-import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
+import { errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './toolShared';
 import { canvasToBlob, formatBytes, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { COLLAGE_LAYOUTS, computeCollageLayout, coverCropRect, type CollageLayoutName } from '../../lib/tools/photoCollage';
 import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
@@ -41,7 +41,7 @@ export function PhotoCollageTool() {
   const [bg, setBg] = useState('#ffffff');
   const [format, setFormat] = useState<'image/jpeg' | 'image/png'>('image/jpeg');
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<ImageToolError | 'need-two' | 'bad-gap' | 'bad-count' | 'too-many'>(null);
+  const [error, setError] = useState<ImageToolError | 'need-two' | 'bad-gap' | 'bad-count'>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultInfo, setResultInfo] = useState<{ width: number; height: number; size: number; format: 'image/jpeg' | 'image/png' } | null>(null);
   const downloadRef = useRef<HTMLAnchorElement | null>(null);
@@ -60,8 +60,6 @@ export function PhotoCollageTool() {
     setError(null);
     if (picked.some((f) => isHeicLike(f))) { setError('heic'); return; }
     if (picked.some((f) => !isAcceptedImage(f))) { setError('not-image'); return; }
-    if (picked.some((f) => isOverLimit(f))) { setError('too-big'); return; }
-    if (files.length + picked.length > 6) { setError('too-many'); return; }
     setFiles((prev) => [...prev, ...picked]);
   }
 
@@ -73,7 +71,7 @@ export function PhotoCollageTool() {
       return;
     }
     const gapPx = parseLocalizedNumber(gap);
-    if (gapPx === null || gapPx < 0 || gapPx > 100) {
+    if (gapPx === null || gapPx < 0) {
       setError('bad-gap');
       return;
     }
@@ -96,7 +94,8 @@ export function PhotoCollageTool() {
       if (!ctx) throw new Error('no context');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, spec.w, spec.h);
-      const images = await Promise.all(files.map((f) => loadImageFromFile(f)));
+      const images: HTMLImageElement[] = [];
+      for (const f of files) images.push(await loadImageFromFile(f));
       images.forEach((img, i) => {
         const r = rects[i];
         if (r) drawCover(ctx, img, r.x, r.y, r.width, r.height);
@@ -116,12 +115,12 @@ export function PhotoCollageTool() {
       id="photo-collage-title"
       titleBn="ছবির কোলাজ বানান"
       titleEn="Photo Collage Maker"
-      descBn="২–৬টি ছবি বেছে লেআউট দিন — একটাই কোলাজ ছবি বানান।"
-      descEn="Pick 2–6 photos and a layout to make one collage image."
+      descBn="যত খুশি ছবি (অন্তত ২টি) বেছে লেআউট দিন — একটাই কোলাজ ছবি বানান।"
+      descEn="Pick as many photos as you like (at least 2) and a layout to make one collage image."
     >
       <div style={gridStyle}>
         <div>
-          <label style={labelStyle} htmlFor="collage-files">{t({ bn: 'ছবিগুলো (২–৬টি)', en: 'Photos (2–6)' })}</label>
+          <label style={labelStyle} htmlFor="collage-files">{t({ bn: 'ছবিগুলো (অন্তত ২টি, যত খুশি)', en: 'Photos (at least 2, as many as you like)' })}</label>
           <DropArea multiple onFiles={handleFiles}>
             <input id="collage-files" style={inputStyle} type="file" accept="image/*" multiple onChange={(e) => { handleFiles(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
           </DropArea>
@@ -153,7 +152,7 @@ export function PhotoCollageTool() {
         <div>
           <label style={labelStyle} htmlFor="collage-gap">{t({ bn: 'ফাঁক (পিক্সেল)', en: 'Gap (pixels)' })}</label>
           <input id="collage-gap" style={inputStyle} type="text" inputMode="numeric" value={gap} onChange={(e) => { invalidate(); setGap(e.target.value); }} />
-          <p style={noteStyle}>{t({ bn: '০–১০০ পিক্সেল; বাংলা সংখ্যাও চলবে।', en: '0–100 pixels; Bangla digits work too.' })}</p>
+          <p style={noteStyle}>{t({ bn: '০ বা তার বেশি পিক্সেল; বাংলা সংখ্যাও চলবে।', en: '0 or more pixels; Bangla digits work too.' })}</p>
         </div>
         <div>
           <label style={labelStyle} htmlFor="collage-bg">{t({ bn: 'পেছনের রং', en: 'Background colour' })}</label>
@@ -172,17 +171,19 @@ export function PhotoCollageTool() {
           {t({ bn: 'কোলাজ বানান', en: 'Make collage' })}
         </Button>
       </div>
-      {error === 'need-two' || error === 'bad-gap' || error === 'bad-count' || error === 'too-many' ? (
+      {error === 'need-two' || error === 'bad-gap' || error === 'bad-count' ? (
         <p style={errorStyle} role="alert">
           {error === 'need-two'
             ? t({ bn: 'কোলাজের জন্য অন্তত ২টি ছবি লাগবে।', en: 'A collage needs at least 2 photos.' })
             : error === 'bad-gap'
-              ? t({ bn: 'ফাঁক ০–১০০ পিক্সেলের মধ্যে দিন।', en: 'Gap must be between 0 and 100 pixels.' })
-              : error === 'too-many'
-                ? t({ bn: 'সর্বোচ্চ ৬টি ছবি নেওয়া যায় — বাড়তি ছবি যোগ হয়নি।', en: 'At most 6 photos — the extra photos were not added.' })
+              ? t({ bn: 'ফাঁক ০ বা তার বেশি পিক্সেল দিন।', en: 'Gap must be 0 or more pixels.' })
                 : t({
-                    bn: `এই নকশায় ${localNum(lang, COLLAGE_LAYOUTS[layout].min === COLLAGE_LAYOUTS[layout].max ? COLLAGE_LAYOUTS[layout].min : `${COLLAGE_LAYOUTS[layout].min}–${COLLAGE_LAYOUTS[layout].max}`)}টি ছবি লাগে — ছবি যোগ করুন, সরান, বা অন্য নকশা বাছুন।`,
-                    en: `This layout needs ${COLLAGE_LAYOUTS[layout].min === COLLAGE_LAYOUTS[layout].max ? COLLAGE_LAYOUTS[layout].min : `${COLLAGE_LAYOUTS[layout].min}–${COLLAGE_LAYOUTS[layout].max}`} photos — add or remove photos, or pick another layout.`,
+                    bn: COLLAGE_LAYOUTS[layout].min === COLLAGE_LAYOUTS[layout].max
+                      ? `এই নকশায় ঠিক ${localNum(lang, COLLAGE_LAYOUTS[layout].min)}টি ছবি লাগে — ছবি যোগ করুন, সরান, বা অন্য নকশা বাছুন।`
+                      : `এই নকশায় অন্তত ${localNum(lang, COLLAGE_LAYOUTS[layout].min)}টি ছবি লাগে — আরও ছবি যোগ করুন।`,
+                    en: COLLAGE_LAYOUTS[layout].min === COLLAGE_LAYOUTS[layout].max
+                      ? `This layout needs exactly ${COLLAGE_LAYOUTS[layout].min} photos — add or remove photos, or pick another layout.`
+                      : `This layout needs at least ${COLLAGE_LAYOUTS[layout].min} photos — add more photos.`,
                   })}
         </p>
       ) : (
@@ -203,7 +204,6 @@ export function PhotoCollageTool() {
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}
-      <PrivacyNote />
     </ToolSection>
   );
 }

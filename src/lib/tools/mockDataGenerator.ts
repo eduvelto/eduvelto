@@ -27,7 +27,9 @@ export const MOCK_DATA_COLUMNS = [
 
 export type MockDataColumn = (typeof MOCK_DATA_COLUMNS)[number];
 
-export const MOCK_DATA_MAX_ROWS = 10000;
+// Raised 10,000 -> 100,000 (22 Dec 2026); generation is local, the
+// cap only bounds the in-memory CSV/JSON string the tab must hold.
+export const MOCK_DATA_MAX_ROWS = 100000;
 
 export interface MockDataOptions {
   rows?: number;

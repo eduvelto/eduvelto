@@ -20,8 +20,8 @@ import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 interface PickedImage extends PdfImageInput {
@@ -96,7 +96,6 @@ export function ImageToPdfTool() {
     for (const file of Array.from(list)) {
       if (isHeicInput(file)) { setError('heic'); continue; }
       if (!file.type.startsWith('image/')) { setError('not-image'); continue; }
-      if (isOverLimit(file)) { setError('too-big'); continue; }
       try {
         let dataUrl: string;
         let dims: { width: number; height: number };
@@ -261,12 +260,11 @@ export function ImageToPdfTool() {
           </p>
         ) : null}
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
             : error === 'heic' ? t({ bn: 'HEIC/HEIF ছবি এখানে খোলে না — আগে HEIC থেকে JPG টুলে JPG বানিয়ে নিন।', en: 'HEIC/HEIF photos do not open here — convert them to JPG with the HEIC to JPG tool first.' })
-            : error === 'too-big' ? t({ bn: 'একটি ছবি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One image is over 10 MB — choose a smaller image.' })
+
             : error === 'bad-margin' ? t({ bn: 'মার্জিন ০ থেকে ৫০ মিমির মধ্যে একটি সংখ্যা লিখুন।', en: 'Enter a margin number between 0 and 50 mm.' })
             : error === 'unreadable' ? t({ bn: 'একটি ছবি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'One image could not be read — it may be corrupt or unsupported.' })
             : t({ bn: 'পিডিএফ বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the PDF — please try again.' })}

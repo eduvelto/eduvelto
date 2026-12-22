@@ -25,8 +25,6 @@
 
 import { baseNameOf, isPdfFile } from './pdfToJpg';
 
-export const PDF_TO_EXCEL_MAX_MB = 10;
-export const PDF_TO_EXCEL_MAX_PAGES = 50;
 /** Fewer readable characters than this in the whole PDF = no text layer. */
 export const PDF_TO_EXCEL_MIN_TEXT_CHARS = 20;
 
@@ -226,7 +224,7 @@ export async function extractPdfRows(
   if (!isPdfFile(pdf, (pdf as File).name) || pdf.size === 0) {
     throw new Error('extractPdfRows needs a non-empty PDF file');
   }
-  const maxPages = options?.maxPages ?? PDF_TO_EXCEL_MAX_PAGES;
+  const maxPages = options?.maxPages ?? Number.POSITIVE_INFINITY;
   const { pdfjs, standardFontDataUrl } = await loadPdfJs(options?.standardFontDataUrl);
   let doc: PdfDocumentProxy;
   try {

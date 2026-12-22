@@ -193,22 +193,6 @@ export function fmtBytes(n: number): string {
   return `${(n / 1024 / 1024).toFixed(2)} MB`;
 }
 
-/** Honest in-browser limit note shown on every file tool. */
-export function PrivacyNote({ limitMb = 10 }: { limitMb?: number }) {
-  const { t } = useLanguage();
-  return (
-    <p style={noteStyle}>
-      {t({
-        bn: `${limitMb} MB পর্যন্ত ফাইল চলে।`,
-        en: `Files up to ${limitMb} MB.`,
-      })}
-    </p>
-  );
-}
-
-export function isOverLimit(file: File, limitMb = 10): boolean {
-  return file.size > limitMb * 1024 * 1024;
-}
 
 /** Small copy button for text outputs (copies via navigator.clipboard). */
 export function CopyButton({ text, label }: { text: string; label?: string }) {

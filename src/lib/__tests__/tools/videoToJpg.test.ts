@@ -22,11 +22,11 @@ describe('computeEvenTimestamps', () => {
     expect(times).toHaveLength(10);
   });
 
-  it('rejects bad durations and counts outside 1–10', () => {
+  it('rejects bad durations and counts outside 1–100', () => {
     expect(() => computeEvenTimestamps(0, 3)).toThrow(/above 0/);
-    expect(() => computeEvenTimestamps(60, 0)).toThrow(/1 to 10/);
-    expect(() => computeEvenTimestamps(60, 11)).toThrow(/1 to 10/);
-    expect(() => computeEvenTimestamps(60, 2.5)).toThrow(/1 to 10/);
+    expect(() => computeEvenTimestamps(60, 0)).toThrow(/1 to 100/);
+    expect(() => computeEvenTimestamps(60, 101)).toThrow(/1 to 100/);
+    expect(() => computeEvenTimestamps(60, 2.5)).toThrow(/1 to 100/);
   });
 });
 
@@ -47,8 +47,9 @@ describe('parseTimestamps', () => {
     expect(() => parseTimestamps('61', 60)).toThrow(/past the end/);
   });
 
-  it('rejects more than 10 times', () => {
-    expect(() => parseTimestamps('1,2,3,4,5,6,7,8,9,10,11', 60)).toThrow(/At most 10/);
+  it('rejects more than 100 times', () => {
+    const many = Array.from({ length: 101 }, (_, i) => String(i + 1)).join(',');
+    expect(() => parseTimestamps(many, 200)).toThrow(/At most 100/);
   });
 });
 

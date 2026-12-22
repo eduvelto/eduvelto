@@ -17,12 +17,15 @@ export interface CollageLayout {
   rects: CollageRect[];
 }
 
+// No photo-count cap (owner order 22 Dec 2026): grid/strip layouts grow
+// rows/columns for any count. Only bigPlus2 is a true spec — exactly 3
+// (1 big + 2 small) by construction.
 export const COLLAGE_LAYOUTS: Record<CollageLayoutName, { min: number; max: number }> = {
-  grid2x2: { min: 2, max: 4 },
-  grid3x2: { min: 2, max: 6 },
-  grid2x3: { min: 2, max: 6 },
-  sideBySide: { min: 2, max: 6 },
-  verticalStrip: { min: 2, max: 6 },
+  grid2x2: { min: 2, max: Number.POSITIVE_INFINITY },
+  grid3x2: { min: 2, max: Number.POSITIVE_INFINITY },
+  grid2x3: { min: 2, max: Number.POSITIVE_INFINITY },
+  sideBySide: { min: 2, max: Number.POSITIVE_INFINITY },
+  verticalStrip: { min: 2, max: Number.POSITIVE_INFINITY },
   bigPlus2: { min: 3, max: 3 },
 };
 
@@ -40,7 +43,8 @@ function gridRects(count: number, cols: number, w: number, h: number, gap: numbe
 }
 
 /**
- * Compute collage rects for `count` photos (2–6) in the given layout on a
+ * Compute collage rects for `count` photos (2 or more; bigPlus2 exactly 3)
+ * in the given layout on a
  * w×h canvas with `gap` px between photos. Pure.
  * Hand-check: 4 photos, grid2x2, 800×800, gap 10 → four 385×385 cells.
  */
@@ -51,8 +55,8 @@ export function computeCollageLayout(
   h: number,
   gap: number,
 ): CollageLayout {
-  if (!Number.isInteger(count) || count < 2 || count > 6) {
-    throw new Error('Collage needs 2 to 6 photos');
+  if (!Number.isInteger(count) || count < 2) {
+    throw new Error('Collage needs at least 2 photos');
   }
   if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(h) || h <= 0) {
     throw new Error('Canvas width and height must be above 0');
@@ -61,7 +65,7 @@ export function computeCollageLayout(
   const spec = COLLAGE_LAYOUTS[layout];
   if (!spec) throw new Error(`Unknown collage layout: ${String(layout)}`);
   if (count < spec.min || count > spec.max) {
-    throw new Error(`Layout ${layout} needs ${spec.min === spec.max ? spec.min : `${spec.min}–${spec.max}`} photos`);
+    throw new Error(`Layout ${layout} needs ${spec.min === spec.max ? spec.min : `at least ${spec.min}`} photos`);
   }
   let rects: CollageRect[];
   switch (layout) {

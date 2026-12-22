@@ -17,6 +17,8 @@ export type TranslateResult =
 
 const MYMEMORY_URL = 'https://api.mymemory.translated.net/get';
 const GOOGLE_URL = 'https://translate.googleapis.com/translate_a/single';
+// KEPT (22 Dec 2026): external translation API request/quota limit
+// (MyMemory free tier + Google endpoint), not a local-processing cap.
 export const TRANSLATE_MAX_CHARS = 500;
 
 function decodeEntities(s: string): string {

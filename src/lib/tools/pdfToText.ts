@@ -25,8 +25,6 @@
 
 import { isPdfFile } from './pdfToJpg';
 
-export const PDF_TO_TEXT_MAX_MB = 20;
-export const PDF_TO_TEXT_MAX_PAGES = 50;
 /** Fewer readable characters than this in the whole PDF = no text layer. */
 export const PDF_TO_TEXT_MIN_TEXT_CHARS = 1;
 
@@ -206,20 +204,16 @@ export function validatePdfTextFile(file: File): void {
   if (!isPdfFile(file, file.name)) {
     throw new Error('This tool works on PDF files only — choose a file ending in .pdf');
   }
-  if (file.size > PDF_TO_TEXT_MAX_MB * 1024 * 1024) {
-    throw new Error(
-      `This PDF is larger than ${PDF_TO_TEXT_MAX_MB} MB — choose a smaller file`,
-    );
-  }
 }
 
 /**
  * Extract text from a PDF, page by page — every page, or only the
  * 1-based `pages` selection when given.
  *
- * @throws on empty/non-PDF input, files over the size limit,
- *   password-protected PDFs, an empty/out-of-range page selection,
- *   or more pages to extract than `maxPages`.
+ * @throws on empty/non-PDF input, password-protected PDFs, an
+ *   empty/out-of-range page selection, or more pages to extract
+ *   than an explicitly passed `maxPages`. Any file size and any
+ *   page count are accepted by default (owner order 22 Dec 2026).
  * A scanned / image PDF extracts successfully but yields empty text —
  * the caller checks `charCount` and tells the user honestly.
  */
@@ -228,7 +222,7 @@ export async function extractPdfText(
   options?: ExtractPdfTextOptions,
 ): Promise<PdfTextResult> {
   validatePdfTextFile(file);
-  const maxPages = options?.maxPages ?? PDF_TO_TEXT_MAX_PAGES;
+  const maxPages = options?.maxPages ?? Number.POSITIVE_INFINITY;
   const { pdfjs, standardFontDataUrl } = await loadPdfJs(options?.standardFontDataUrl);
   let doc: PdfDocumentProxy;
   try {

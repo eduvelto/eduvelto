@@ -2,7 +2,6 @@
 // Every expected value below is hand-computed; see the comments.
 import { describe, it, expect } from 'vitest';
 import {
-  MAX_IMAGE_FILE_BYTES,
   clampDimension,
   gridCells,
   looksLikeSvg,
@@ -95,8 +94,3 @@ describe('looksLikeSvg', () => {
   });
 });
 
-describe('MAX_IMAGE_FILE_BYTES', () => {
-  it('is a 10 MB guard', () => {
-    expect(MAX_IMAGE_FILE_BYTES).toBe(10 * 1024 * 1024);
-  });
-});

@@ -54,11 +54,6 @@ export function PdfMetadataRemoverTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null); setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -112,7 +107,7 @@ export function PdfMetadataRemoverTool() {
   return (
     <section className="ev-card" style={cardStyle}>
       <ToolHero titleBn="PDF তথ্য মুছুন" titleEn="Remove PDF Metadata" descBn="PDF-এর ভেতরে লুকানো সব তথ্য মুছে ফেলুন: শিরোনাম, লেখক, বিষয়, কীওয়ার্ড, বানিয়েছে কে, তারিখ — এমনকি XMP তথ্য-ব্লকটিও।" descEn="Clear the hidden details stored in a PDF: title, author, subject, keywords, creator, producer, dates — and the XMP block too." />
-      <PdfFilePicker id="pdf-mr-file" labelBn="PDF ফাইল (সর্বোচ্চ ৫০ MB)" labelEn="PDF file (at most 50 MB)" file={file} pageCount={pageCount || null} maxMb={50} onFile={(f) => void handleFile(f)} onClear={clearFile} />
+      <PdfFilePicker id="pdf-mr-file" labelBn="PDF ফাইল (যেকোনো আকার)" labelEn="PDF file (any size)" file={file} pageCount={pageCount || null} onFile={(f) => void handleFile(f)} onClear={clearFile} />
       <ButtonRow>
         <button type="button" style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600 }} onClick={() => void makeSample()}>
           {t({ bn: 'নমুনা PDF দিয়ে চেষ্টা করুন', en: 'Try with a sample PDF' })}

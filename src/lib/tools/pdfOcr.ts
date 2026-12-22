@@ -23,9 +23,7 @@
 import { defaultPdfDomDeps, type PdfDomDeps } from './pdfToJpg';
 import { openPdfForRender } from './pdfRender';
 import { extractPdfText } from './pdfToText';
-import { PDF_TO_TEXT_MAX_PAGES } from './pdfToText';
 
-export const PDF_OCR_MAX_PAGES = PDF_TO_TEXT_MAX_PAGES;
 /**
  * A page whose text layer holds fewer non-whitespace characters
  * than this is treated as a scan and OCR'd anyway (phase2 fix,
@@ -243,7 +241,7 @@ export async function ocrPdf(
     throw new Error('ocrPdf needs a non-empty PDF file');
   }
   const language = options.language ?? 'eng';
-  const maxPages = options.maxPages ?? PDF_OCR_MAX_PAGES;
+  const maxPages = options.maxPages;
 
   // Phase 1 — the text layer, page by page (fast, exact).
   const extracted = await extractPdfText(pdf, {

@@ -10,8 +10,8 @@ import { Button } from '../../components/ui';
 import { dataUrlToBlob, fileToDataUrl, looksLikeBase64, sniffImageMime } from '../../lib/tools/imageConvert';
 import {
   cardStyle, CopyButton, downloadStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 export function ImageToBase64Tool() {
@@ -33,7 +33,6 @@ export function ImageToBase64Tool() {
     if (!next) { setFile(null); return; }
     if (next.size === 0) { setFile(null); setError('empty-file'); return; }
     if (!next.type.startsWith('image/') && !/\.(jpe?g|png|webp|gif|bmp|svg|avif)$/i.test(next.name)) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setBusy(true);
     try {
@@ -133,12 +132,11 @@ export function ImageToBase64Tool() {
           ) : null}
         </>
       )}
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
             : error === 'empty-file' ? t({ bn: 'ফাইলটি খালি (০ বাইট) — অন্য ফাইল বাছুন।', en: 'The file is empty (0 bytes) — choose another file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
+
             : error === 'empty' ? t({ bn: 'Base64 লেখা খালি — লেখা বসান।', en: 'The Base64 text is empty — paste some text.' })
             : error === 'bad-base64' ? t({ bn: 'এটি সঠিক Base64 লেখা মনে হচ্ছে না — লেখাটি ঠিক আছে কি না দেখুন।', en: 'This does not look like valid Base64 — please check the text.' })
             : error === 'not-image-out' ? t({ bn: 'এই Base64 লেখাটি ছবির নয় — ছবির data URL দিন।', en: 'This Base64 text is not an image — give an image data URL.' })

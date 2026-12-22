@@ -11,7 +11,6 @@ import { ToolHero, noteStyle, ButtonRow } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { canvasToBlob, loadImageFromFile } from '../../lib/tools/imageCanvas';
-import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
 import { makeSampleImageFile } from '../../lib/tools/imageRoundCorners';
 import {
   SKETCH_MAX_BLUR, SKETCH_MAX_DARKNESS, SKETCH_MIN_BLUR, SKETCH_MIN_DARKNESS, sketchImageData,
@@ -79,11 +78,6 @@ export function PhotoToSketchTool() {
       setError(t({ bn: `“${bad.name}” ছবি নয় — একটি ছবির ফাইল বাছুন।`, en: `“${bad.name}” is not an image — choose an image file.` }));
       return;
     }
-    const big = picked.find((f) => f.size > MAX_IMAGE_FILE_BYTES);
-    if (big) {
-      setError(t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One file is over 10 MB — choose a smaller photo.' }));
-      return;
-    }
     setFiles((prev) => [...prev, ...picked]);
   }
 
@@ -124,22 +118,25 @@ export function PhotoToSketchTool() {
     clearResults();
     setBusy(true);
     const out: SketchResult[] = [];
+    let downscaled = false;
     const usedNames = new Set<string>();
     try {
       for (const file of files) {
         setProgress(t({ bn: `স্কেচ বানানো হচ্ছে: ${file.name}…`, en: `Sketching: ${file.name}…` }));
         const img = await loadImageFromFile(file);
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
-        // A 10 MB file can still decode to 100+ megapixels; the pixel
-        // loops would freeze/OOM the tab. Fail that file honestly.
-        if (w * h > 40_000_000) throw new Error('too-many-pixels');
+        // A photo can decode to 100+ megapixels; the pixel loops
+        // would freeze/OOM the tab, so very large photos are
+        // downscaled to 40 megapixels instead of being rejected.
+        const pxScale = Math.min(1, Math.sqrt(40_000_000 / (img.naturalWidth * img.naturalHeight)));
+        if (pxScale < 1) downscaled = true;
+        const w = Math.max(1, Math.floor(img.naturalWidth * pxScale));
+        const h = Math.max(1, Math.floor(img.naturalHeight * pxScale));
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
         if (!ctx) throw new Error('no-canvas');
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(img, 0, 0, w, h);
         const imageData = ctx.getImageData(0, 0, w, h);
         sketchImageData(imageData.data, w, h, blur, darkness);
         ctx.putImageData(imageData, 0, 0);
@@ -167,8 +164,8 @@ export function PhotoToSketchTool() {
       setResults(out);
       setDone(
         t({
-          bn: `${out.length}টি ছবি পেন্সিল স্কেচ হয়েছে — সমতল জায়গা কাগজের মতো সাদা, শুধু কিনারাগুলো লাইন হয়ে আছে।`,
-          en: `${out.length} photo${out.length === 1 ? '' : 's'} sketched — flat areas are white like paper, only the edges remain as pencil lines.`,
+          bn: `${out.length}টি ছবি পেন্সিল স্কেচ হয়েছে — সমতল জায়গা কাগজের মতো সাদা, শুধু কিনারাগুলো লাইন হয়ে আছে।${downscaled ? ' অনেক বড় ছবি ৪ কোটি পিক্সেলে ছোট করে করা হয়েছে।' : ''}`,
+          en: `${out.length} photo${out.length === 1 ? '' : 's'} sketched — flat areas are white like paper, only the edges remain as pencil lines.${downscaled ? ' Very large photos were downscaled to 40 megapixels.' : ''}`,
         }),
       );
     } catch {
@@ -178,11 +175,11 @@ export function PhotoToSketchTool() {
       if (out.length > 0) {
         setResults(out);
         setDone(t({
-          bn: `${out.length}টি ছবি স্কেচ হয়েছে, কিন্তু একটি ফাইল করা যায়নি — সেটি নষ্ট, অসমর্থিত বা অনেক বড় (৪ কোটি পিক্সেলের বেশি) হতে পারে।`,
-          en: `${out.length} photo${out.length === 1 ? '' : 's'} sketched, but one file could not be done — it may be corrupt, unsupported or very large (over 40 megapixels).`,
+          bn: `${out.length}টি ছবি স্কেচ হয়েছে, কিন্তু একটি ফাইল করা যায়নি — সেটি নষ্ট বা অসমর্থিত হতে পারে।`,
+          en: `${out.length} photo${out.length === 1 ? '' : 's'} sketched, but one file could not be done — it may be corrupt or unsupported.`,
         }));
       } else {
-        setError(t({ bn: 'স্কেচ বানানো যায়নি — ছবিটি সঠিক কি না দেখুন। অনেক বড় ছবি (৪ কোটি পিক্সেলের বেশি) চলবে না।', en: 'Could not make the sketch — check the file is a valid image. Very large photos (over 40 megapixels) are not accepted.' }));
+        setError(t({ bn: 'স্কেচ বানানো যায়নি — ছবিটি সঠিক কি না দেখুন।', en: 'Could not make the sketch — check the file is a valid image.' }));
       }
     } finally {
       setBusy(false);
@@ -209,8 +206,8 @@ export function PhotoToSketchTool() {
             inputId="sketch-files"
             labelBn="ছবিগুলো এখানে ছাড়ুন"
             labelEn="Drop your photos here"
-            hintBn="পরিষ্কার, ভালো আলোর ছবি, যার কিনারা স্পষ্ট — সেগুলোই সবচেয়ে ভালো স্কেচ দেয়। একসাথে একাধিক চলবে, প্রতিটি সর্বোচ্চ ১০ MB।"
-            hintEn="Clear, well-lit photos with distinct edges give the best drawings. Several at once, each at most 10 MB."
+            hintBn="পরিষ্কার, ভালো আলোর ছবি, যার কিনারা স্পষ্ট — সেগুলোই সবচেয়ে ভালো স্কেচ দেয়। একসাথে একাধিক চলবে, একে একে করা হবে।"
+            hintEn="Clear, well-lit photos with distinct edges give the best drawings. Several at once, done one by one."
             accept="image/*"
             onFiles={(list) => addFiles(list)}
             below={

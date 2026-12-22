@@ -66,15 +66,16 @@ function fakeDeps(): PdfDomDeps {
   };
 }
 
-describe('pdf-to-jpg page cap applies to selected pages', () => {
-  it('51-page PDF, page 1 selected, converts; all 51 and empty selection throw', async () => {
+describe('pdf-to-jpg has no page cap (owner order 22 Dec 2026)', () => {
+  it('51-page PDF converts all 51 pages; page 1 selected converts 1; empty selection throws', async () => {
     const doc = await PDFDocument.create();
     for (let i = 0; i < 51; i++) doc.addPage([200, 200]);
     const pdf = new Blob([(await doc.save()) as BlobPart], { type: 'application/pdf' });
     const out = await renderPdfToJpegs(pdf, { scale: 1, quality: 0.9, pages: [1] }, fakeDeps());
     expect(out).toHaveLength(1);
     expect(out[0].pageNumber).toBe(1);
-    await expect(renderPdfToJpegs(pdf, { scale: 1, quality: 0.9 }, fakeDeps())).rejects.toThrow(/up to 50 pages/);
+    const all = await renderPdfToJpegs(pdf, { scale: 1, quality: 0.9 }, fakeDeps());
+    expect(all).toHaveLength(51);
     await expect(
       renderPdfToJpegs(pdf, { scale: 1, quality: 0.9, pages: [] }, fakeDeps()),
     ).rejects.toThrow(/at least one page/);

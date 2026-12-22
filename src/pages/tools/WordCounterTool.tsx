@@ -53,7 +53,7 @@ export function WordCounterTool() {
         <textarea id="wc-input" style={inputStyle} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t({ bn: 'এখানে লিখুন বা পেস্ট করুন…', en: 'Type or paste text here…' })} />
       </div>
       <ButtonRow>
-        <ExampleButton onLoad={() => setInput('আমি বাংলা ভালোবাসি। Eduvelto is a free learning platform for Bangladesh.')} />
+        <ExampleButton onLoad={() => setInput(lang === 'bn' ? 'আমি বাংলা ভালোবাসি। Eduvelto is a free learning platform for Bangladesh.' : 'Eduvelto is a free learning platform for Bangladesh.')} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
       <Tiles items={[

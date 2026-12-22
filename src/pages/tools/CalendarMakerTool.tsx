@@ -408,7 +408,7 @@ export function CalendarMakerTool() {
                   if (dayNum === null) return <td key={ci} style={{ border: '1px solid #e5e0cf' }} />;
                   const d = m.days[dayNum - 1];
                   const holidayText = d.holidays
-                    .map((h) => `${holidayName(h)}${h.islamic ? ' *' : ''}${h.estimated ? ' (আনুমানিক)' : ''}`)
+                    .map((h) => `${holidayName(h)}${h.islamic ? ' *' : ''}${h.estimated ? (mainLang === 'bn' ? ' (আনুমানিক)' : mainLang === 'ar' ? ' (تقديري)' : ' (estimated)') : ''}`)
                     .join(', ');
                   const customText = d.customs.map((c) => c.title).join(', ');
                   return (

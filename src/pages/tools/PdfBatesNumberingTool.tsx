@@ -135,11 +135,6 @@ export function PdfBatesNumberingTool() {
     const picked = list ? Array.from(list as File[]) : [];
     if (picked.length === 0) return;
     clearResults();
-    const tooBig = picked.find((f) => f.size > 50 * 1024 * 1024);
-    if (tooBig) {
-      setError(t({ bn: 'একটি ফাইল ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'One file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     for (const selected of picked) {
       try {
         const pages = await getPdfPageCount(selected);
@@ -289,7 +284,7 @@ export function PdfBatesNumberingTool() {
                 {t({ bn: 'PDF ফাইলগুলো এখানে ছাড়ুন', en: 'Drop your PDFs here' })}
               </span>
               <span style={{ display: 'block', fontSize: 14, lineHeight: 1.6, color: 'var(--muted)' }}>
-                {t({ bn: 'অথবা ক্লিক করে একাধিক ফাইল বাছুন — প্রতিটি সর্বোচ্চ ৫০ MB। নম্বর তালিকার ক্রমেই বসবে।', en: 'Or click to choose several files — each at most 50 MB. Numbering follows the list order.' })}
+                {t({ bn: 'অথবা ক্লিক করে একাধিক ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে। নম্বর তালিকার ক্রমেই বসবে।', en: 'Or click to choose several files — any file size works. Numbering follows the list order.' })}
               </span>
               <input
                 id="pdf-bates-files"

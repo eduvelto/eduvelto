@@ -7,12 +7,10 @@
 // Accepts standard or URL-safe Base64, with or without padding and
 // line breaks; data URLs without ";base64" hold percent-encoded
 // text and are decoded too. Pure except for the file-type sniffing
-// it reuses; unit-testable in Node. Nothing is uploaded.
+// it reuses; unit-testable in Node. No length cap (22 Dec 2026).
 
 import { decodeBase64ToBytes } from './base64ToImage';
 import { detectFileType, type DetectedFileType } from './fileTypeDetector';
-
-export const BASE64_TO_FILE_MAX_CHARS = 5_000_000;
 
 export interface DecodedFile {
   bytes: Uint8Array;
@@ -72,9 +70,6 @@ export function sanitizeFileStem(stem: string): string {
 export function decodeBase64ToFile(text: string, fileStem = ''): DecodedFile {
   const trimmed = text.trim();
   if (trimmed.length === 0) throw new Error('Paste a Base64 string or data URL first');
-  if (trimmed.length > BASE64_TO_FILE_MAX_CHARS) {
-    throw new Error('The text is too long — keep it under 5,000,000 characters');
-  }
   const extracted = extractBase64Payload(trimmed);
   if (!extracted) throw new Error('No Base64 found in this text — check the pasted text');
   let bytes: Uint8Array;

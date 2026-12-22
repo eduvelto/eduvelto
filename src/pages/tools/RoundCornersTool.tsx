@@ -11,7 +11,6 @@ import { ToolHero, noteStyle, ButtonRow } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { canvasToBlob, loadImageFromFile } from '../../lib/tools/imageCanvas';
-import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
 import {
   applyRoundedCorners, makeSampleImageFile, radiusPxFor, roundedMime, roundedOutputName,
   type RadiusUnit, type RoundedFormat,
@@ -72,7 +71,6 @@ export function RoundCornersTool() {
   const [error, setError] = useState<
     | { kind: 'not-image'; name: string }
     | { kind: 'heic'; name: string }
-    | { kind: 'too-big' }
     | { kind: 'sample' }
     | { kind: 'failed'; names: string[] }
     | null
@@ -98,8 +96,6 @@ export function RoundCornersTool() {
     if (heic) { setError({ kind: 'heic', name: heic.name }); return; }
     const bad = picked.find((f) => !isAcceptedImage(f));
     if (bad) { setError({ kind: 'not-image', name: bad.name }); return; }
-    const big = picked.find((f) => f.size > MAX_IMAGE_FILE_BYTES);
-    if (big) { setError({ kind: 'too-big' }); return; }
     setFiles((prev) => [...prev, ...picked]);
   }
 
@@ -192,8 +188,8 @@ export function RoundCornersTool() {
             inputId="round-corners-files"
             labelBn="ছবিগুলো এখানে ছাড়ুন"
             labelEn="Drop your images here"
-            hintBn="একসাথে একাধিক ছবি চলবে, প্রতিটি সর্বোচ্চ ১০ MB।"
-            hintEn="Several at once, each at most 10 MB."
+            hintBn="একসাথে একাধিক ছবি চলবে — একে একে করা হবে।"
+            hintEn="Several at once — they are done one by one."
             accept="image/*"
             onFiles={(list) => addFiles(list)}
             below={
@@ -272,8 +268,7 @@ export function RoundCornersTool() {
               ? t({ bn: `“${error.name}” ছবি নয় — একটি ছবির ফাইল বাছুন।`, en: `“${error.name}” is not an image — choose an image file.` })
               : error.kind === 'heic'
                 ? t({ bn: `“${error.name}” HEIC ছবি — আগে HEIC to JPG টুল দিয়ে JPG করে নিন।`, en: `“${error.name}” is a HEIC photo — convert it to JPG first with the HEIC to JPG tool.` })
-                : error.kind === 'too-big'
-                  ? t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One file is over 10 MB — choose a smaller photo.' })
+
                   : error.kind === 'sample'
                     ? t({ bn: 'নমুনা ছবি বানানো যায়নি।', en: 'Could not create the sample photo.' })
                     : t({

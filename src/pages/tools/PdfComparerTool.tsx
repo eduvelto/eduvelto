@@ -107,12 +107,6 @@ export function PdfComparerTool() {
   function acceptFile(selected: File | undefined, slot: 'a' | 'b'): void {
     if (!selected) return;
     clearResults();
-    if (selected.size > 50 * 1024 * 1024) {
-      if (slot === 'a') setFileA(null);
-      else setFileB(null);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     if (slot === 'a') setFileA(selected);
     else setFileB(selected);
   }
@@ -205,8 +199,8 @@ export function PdfComparerTool() {
               inputId="pdf-compare-file-a"
               labelBn="পুরনো ফাইল (A) এখানে ছাড়ুন"
               labelEn="Drop the old file (A) here"
-              hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-              hintEn="Or click to choose a file — at most 50 MB."
+              hintBn="অথবা ক্লিক করে ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে।"
+              hintEn="Or click to choose a file — any file size works."
               onFiles={(files) => acceptFile(files?.[0], 'a')}
               below={
                 fileA ? (
@@ -219,8 +213,8 @@ export function PdfComparerTool() {
                 inputId="pdf-compare-file-b"
                 labelBn="নতুন ফাইল (B) এখানে ছাড়ুন"
                 labelEn="Drop the new file (B) here"
-                hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-                hintEn="Or click to choose a file — at most 50 MB."
+                hintBn="অথবা ক্লিক করে ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে।"
+                hintEn="Or click to choose a file — any file size works."
                 onFiles={(files) => acceptFile(files?.[0], 'b')}
                 below={
                   fileB ? (

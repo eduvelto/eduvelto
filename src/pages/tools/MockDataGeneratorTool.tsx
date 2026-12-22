@@ -3,7 +3,7 @@
 // (no own h1 / Breadcrumb). Engine: generateMockData() in
 // src/lib/tools/mockDataGenerator.ts. Realistic fake rows for
 // testing: names, emails, phones, cities, companies, dates, prices
-// and UUIDs, as CSV or JSON. Up to 10,000 rows, repeatable from a
+// and UUIDs, as CSV or JSON. Up to 100,000 rows, repeatable from a
 // seed.
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -95,7 +95,7 @@ export function MockDataGeneratorTool() {
           <div>
             <label style={optionLabelStyle} htmlFor="mock-rows">{t({ bn: 'কত সারি', en: 'Rows' })}</label>
             <input id="mock-rows" style={inputStyle} type="number" min={1} max={MOCK_DATA_MAX_ROWS} value={rowCount} onChange={(e) => setRowCount(e.target.value)} />
-            <p style={noteStyle}>{t({ bn: '১ থেকে ১০,০০০ সারি পর্যন্ত। প্রতিটি সারি একজন মানুষ: ইমেইল নামের সঙ্গে মেলে, আর শহর দেশের সঙ্গে মেলে।', en: 'Choose from 1 to 10,000 rows. Each row is one person: the email matches the name, and the city matches the country.' })}</p>
+            <p style={noteStyle}>{t({ bn: '১ থেকে ১,০০,০০০ সারি পর্যন্ত। প্রতিটি সারি একজন মানুষ: ইমেইল নামের সঙ্গে মেলে, আর শহর দেশের সঙ্গে মেলে।', en: 'Choose from 1 to 100,000 rows. Each row is one person: the email matches the name, and the city matches the country.' })}</p>
             <label style={optionLabelStyle} htmlFor="mock-format">{t({ bn: 'ফরম্যাট', en: 'Format' })}</label>
             <select id="mock-format" value={format} onChange={(e) => setFormat(e.target.value as 'csv' | 'json')} style={selectStyle}>
               <option value="csv">CSV</option>
@@ -143,7 +143,7 @@ export function MockDataGeneratorTool() {
       <div style={infoSectionStyle}>
         <h3 style={infoTitleStyle}>{t({ bn: 'কীভাবে করবেন', en: 'How to do it' })}</h3>
         <ol style={infoListStyle}>
-          <li>{t({ bn: 'সারির সংখ্যা ঠিক করুন — ১ থেকে ১০,০০০ পর্যন্ত।', en: 'Set the rows in Mock Data Generator. Choose from 1 to 10,000.' })}</li>
+          <li>{t({ bn: 'সারির সংখ্যা ঠিক করুন — ১ থেকে ১,০০,০০০ পর্যন্ত।', en: 'Set the rows in Mock Data Generator. Choose from 1 to 100,000.' })}</li>
           <li>{t({ bn: 'দরকারি কলামগুলোতে টিক দিন — CSV না JSON বেছে নিন, আর পুনরাবৃত্তি চাইলে সিড দিন।', en: 'Tick the columns you need. Pick CSV or JSON, and tick Repeatable to set a seed.' })}</li>
           <li>{t({ bn: 'বানিয়ে ডাউনলোড করুন — ডেটা বানান চাপুন, তারপর CSV ডাউনলোড করুন বা JSON কপি করুন।', en: 'Generate and download. Press Generate data, then download the CSV or copy the JSON.' })}</li>
         </ol>

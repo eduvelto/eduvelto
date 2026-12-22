@@ -45,7 +45,6 @@ export function ExcelToCsvTool() {
       setError(t({ bn: '.xls (Excel ৯৭–২০০৩) সমর্থিত নয় — Excel বা Sheets-এ খুলে .xlsx হিসেবে সংরক্ষণ করুন।', en: '.xls (Excel 97–2003) is not supported — open it in Excel or Sheets and save as .xlsx first.' }));
       return;
     }
-    if (file.size > 5 * 1024 * 1024) { setError(t({ bn: 'ফাইলটি ৫ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 5 MB — choose a smaller file.' })); return; }
     setBusy(true);
     try {
       const XLSX = await import('xlsx');
@@ -135,7 +134,7 @@ export function ExcelToCsvTool() {
           )}
         </>
       ) : null}
-      <p style={noteStyle}>{t({ bn: 'সংখ্যা মূল মানেই থাকে — অঙ্কের শেষের ঘর কেটে ফেলা হয় না। ফাইলটি ৫ MB পর্যন্ত; বড় ফাইলে সময় লাগতে পারে।', en: 'Numbers keep their raw values — trailing digits are not rounded away. Files up to 5 MB; larger files may take a while.' })}</p>
+      <p style={noteStyle}>{t({ bn: 'সংখ্যা মূল মানেই থাকে — অঙ্কের শেষের ঘর কেটে ফেলা হয় না। যেকোনো সাইজের ফাইল চলবে; খুব বড় ফাইলে সময় বেশি লাগতে পারে।', en: 'Numbers keep their raw values — trailing digits are not rounded away. Any file size works; very large files may take longer.' })}</p>
     </section>
   );
 }

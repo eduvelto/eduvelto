@@ -108,8 +108,9 @@ describe('compressImageBatch — exact-KB target per file + ZIP', () => {
       { quality: 0.8, maxDimension: 1920, outputType: 'image/jpeg', targetBytes: null },
       fakeDeps(10 * 1024),
     );
-    expect(items.map((i) => i.ok)).toEqual([true, true, false, false, false]);
-    expect(items.map((i) => i.error)).toEqual([undefined, undefined, 'heic', 'not-image', 'too-big']);
+    // The 11 MB file is accepted too — there is no file-size limit.
+    expect(items.map((i) => i.ok)).toEqual([true, true, false, false, true]);
+    expect(items.map((i) => i.error)).toEqual([undefined, undefined, 'heic', 'not-image', undefined]);
     expect(items[0].outputName).toBe('photo-compressed.jpg');
     expect(items[1].outputName).toBe('photo-compressed-2.jpg');
   });
@@ -153,7 +154,7 @@ describe('convertHeicBatch — batch + ZIP', () => {
     expect(progress).toEqual([[1, 3], [2, 3], [3, 3]]);
   });
 
-  it('non-HEIC, oversized and undecodable files fail per-file', async () => {
+  it('non-HEIC and undecodable files fail per-file; oversized files convert', async () => {
     const files = [
       imgFile('ok.heic', 2000, 'image/heic'),
       imgFile('photo.jpg', 2000, 'image/jpeg'),
@@ -166,8 +167,8 @@ describe('convertHeicBatch — batch + ZIP', () => {
         return fakeConvert(blob);
       },
     });
-    expect(items.map((i) => i.ok)).toEqual([true, false, false, false]);
-    expect(items.map((i) => i.error)).toEqual([undefined, 'not-heic', 'too-big', 'failed']);
+    expect(items.map((i) => i.ok)).toEqual([true, false, true, false]);
+    expect(items.map((i) => i.error)).toEqual([undefined, 'not-heic', undefined, 'failed']);
   });
 
   it('rejects a bad quality before converting anything', async () => {

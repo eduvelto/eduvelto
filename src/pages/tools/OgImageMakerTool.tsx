@@ -79,6 +79,8 @@ const previewStyle: CSSProperties = {
 const EXAMPLE_TITLE = 'ভর্তি পরীক্ষার প্রস্তুতি — এক জায়গায় সবকিছু';
 const EXAMPLE_SUBTITLE = 'প্রশ্নব্যাংক, মডেল টেস্ট আর গাইডলাইন';
 const EXAMPLE_SITE = 'eduvelto.com';
+const EXAMPLE_TITLE_EN = 'Admission test preparation — everything in one place';
+const EXAMPLE_SUBTITLE_EN = 'Question bank, model tests and guidelines';
 
 export function OgImageMakerTool() {
   const { t, lang } = useLanguage();
@@ -119,8 +121,8 @@ export function OgImageMakerTool() {
 
   function loadExample(): void {
     clearResults();
-    setTitle(EXAMPLE_TITLE);
-    setSubtitle(EXAMPLE_SUBTITLE);
+    setTitle(lang === 'bn' ? EXAMPLE_TITLE : EXAMPLE_TITLE_EN);
+    setSubtitle(lang === 'bn' ? EXAMPLE_SUBTITLE : EXAMPLE_SUBTITLE_EN);
     setSiteName(EXAMPLE_SITE);
     setLayout('left');
     setBackground('#0a3d2c');

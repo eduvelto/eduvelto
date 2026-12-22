@@ -66,12 +66,6 @@ export interface ImageCompressionResult {
  *  target can always be typed instead. */
 export const IMAGE_TARGET_PRESETS_KB = [20, 50, 100, 200] as const;
 
-/** Largest single input the tool accepts, in MB (per file in a batch). */
-export const IMAGE_COMPRESS_MAX_MB = 10;
-
-/** Most images one batch run accepts. */
-export const IMAGE_COMPRESS_MAX_BATCH = 20;
-
 /** Lowest encode quality target mode will use. Below ~0.3 a JPEG
  *  turns visibly blocky, so a tighter target downscales the image
  *  further instead of destroying quality at a large size. */
@@ -548,7 +542,7 @@ export interface BatchCompressItem {
   ok: boolean;
   result?: ImageCompressionResult;
   /** Per-file failure kind when ok is false. */
-  error?: 'heic' | 'not-image' | 'too-big' | 'failed';
+  error?: 'heic' | 'not-image' | 'failed';
 }
 
 /**
@@ -571,8 +565,6 @@ export async function compressImageBatch(
     const inputName = file.name ?? 'image';
     if (isHeicImageFile(file)) {
       items.push({ inputName, outputName: '', ok: false, error: 'heic' });
-    } else if (file.size > IMAGE_COMPRESS_MAX_MB * 1024 * 1024) {
-      items.push({ inputName, outputName: '', ok: false, error: 'too-big' });
     } else {
       try {
         assertImageFile(file);

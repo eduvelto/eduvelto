@@ -4,8 +4,8 @@
 import type { CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 
-export const TEXT_FILE_LIMIT_BYTES = 10 * 1024 * 1024;
-
+// No text-file size cap (22 Dec 2026): any size is attempted and a
+// read failure is reported honestly by the catch below.
 const buttonStyle: CSSProperties = {
   minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--line)',
   background: 'var(--surface)', color: 'var(--heading)', cursor: 'pointer', fontWeight: 600,
@@ -31,10 +31,6 @@ export function TextFileButton(props: {
           const file = e.target.files?.[0];
           e.target.value = '';
           if (!file) return;
-          if (file.size > TEXT_FILE_LIMIT_BYTES) {
-            props.onError(t({ bn: 'ফাইলটি খুব বড় — সর্বোচ্চ ১০ MB।', en: 'The file is too large — 10 MB maximum.' }));
-            return;
-          }
           file.text().then(props.onText).catch(() =>
             props.onError(t({ bn: 'ফাইলটি পড়া যায়নি।', en: 'The file could not be read.' })));
         }}

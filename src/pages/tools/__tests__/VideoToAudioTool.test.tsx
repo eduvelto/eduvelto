@@ -58,7 +58,8 @@ describe('VideoToAudioTool rendered HTML', () => {
     expect(html).toContain('অডিও বের করুন (WAV)');
     expect(html).toContain('WAV');
     expect(html).not.toContain('MP3');
-    expect(html).toContain('200 MB');
+    expect(html).toContain('যেকোনো সাইজের ফাইল চলবে');
+    expect(html).not.toContain('200 MB');
   });
 
   it('shows the honest Web Audio-unsupported message where there is no AudioContext', async () => {

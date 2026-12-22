@@ -78,7 +78,6 @@ export function QrCodeReaderTool() {
     if (!file) return;
     if (file.size === 0) { setError(t({ bn: 'ফাইলটি খালি (০ বাইট) — অন্য ফাইল বাছুন।', en: 'The file is empty (0 bytes) — choose another file.' })); return; }
     if (!file.type.startsWith('image/') && !/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name)) { setError(t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP)।', en: 'Choose an image file (JPG, PNG, WebP).' })); return; }
-    if (file.size > 10 * 1024 * 1024) { setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })); return; }
     const url = URL.createObjectURL(file);
     previewUrlsRef.current.push(url);
     setPreviewUrl(url);

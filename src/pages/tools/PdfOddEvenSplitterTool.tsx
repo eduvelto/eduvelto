@@ -65,12 +65,6 @@ export function PdfOddEvenSplitterTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -132,11 +126,10 @@ export function PdfOddEvenSplitterTool() {
       <ToolHero titleBn="বিজোড় ও জোড় পাতা" titleEn="Odd & Even Pages" descBn="PDF থেকে বিজোড় পাতা (১, ৩, ৫) বা জোড় পাতা (২, ৪, ৬) আলাদা করুন — অথবা দুটোই দুটি ফাইল হিসেবে নিন। একদিকের প্রিন্টারের জন্য দুই পাশে ছাপার কাজে লাগে।" descEn="Pull the odd pages (1, 3, 5) or even pages (2, 4, 6) out of a PDF — or both as two files. For manual duplex printing on a simplex printer." />
       <PdfFilePicker
         id="pdf-oe-file"
-        labelBn="PDF ফাইল (সর্বোচ্চ ৫০ MB)"
-        labelEn="PDF file (at most 50 MB)"
+        labelBn="PDF ফাইল (যেকোনো আকার)"
+        labelEn="PDF file (any size)"
         file={file}
         pageCount={pageCount || null}
-        maxMb={50}
         onFile={(f) => void handleFile(f)}
         onClear={clearFile}
       />

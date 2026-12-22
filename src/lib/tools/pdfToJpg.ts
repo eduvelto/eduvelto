@@ -19,8 +19,6 @@
  * Node tests can supply a fake canvas; the browser uses a real one.
  */
 
-export const PDF_TO_JPG_MAX_MB = 10;
-export const PDF_TO_JPG_MAX_PAGES = 50;
 /**
  * Canvas safety cap (phase2 fix, 18 Dec 2026): an A0/A1 poster page
  * at 300 DPI is a ~140-megapixel canvas, which mobile browsers
@@ -252,8 +250,8 @@ export async function renderPdfToJpegs(
   if (format !== 'jpeg' && format !== 'png') {
     throw new Error(`Image format must be "jpeg" or "png", got "${format}"`);
   }
-  const maxPages = options.maxPages ?? PDF_TO_JPG_MAX_PAGES;
-  if (!Number.isInteger(maxPages) || maxPages < 1) {
+  const maxPages = options.maxPages ?? Number.POSITIVE_INFINITY;
+  if (maxPages !== Number.POSITIVE_INFINITY && (!Number.isInteger(maxPages) || maxPages < 1)) {
     throw new Error(`maxPages must be a whole number of 1 or more, got ${options.maxPages}`);
   }
   const pdfjs = await loadPdfJs();

@@ -60,12 +60,6 @@ export function PdfReverserTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -121,11 +115,10 @@ export function PdfReverserTool() {
       <ToolHero titleBn="পিডিএফ উল্টান" titleEn="Reverse PDF" descBn="PDF-এর পাতার ক্রম উল্টে দিন — শেষ পাতা প্রথমে আসবে। উল্টো করে স্ক্যান করা ফাইলের সমাধান।" descEn="Flip the page order of a PDF — the last page comes first. The fix for a stack scanned back-to-front." />
       <PdfFilePicker
         id="pdf-rev-file"
-        labelBn="PDF ফাইল (সর্বোচ্চ ৫০ MB)"
-        labelEn="PDF file (at most 50 MB)"
+        labelBn="PDF ফাইল (যেকোনো আকার)"
+        labelEn="PDF file (any size)"
         file={file}
         pageCount={pageCount || null}
-        maxMb={50}
         onFile={(f) => void handleFile(f)}
         onClear={clearFile}
       />

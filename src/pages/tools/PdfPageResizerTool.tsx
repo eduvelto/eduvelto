@@ -118,12 +118,6 @@ export function PdfPageResizerTool() {
     setError(null);
     setDone(null);
     setResultBlob(null);
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       const sizes = await getPdfPageSizes(selected);
@@ -264,7 +258,7 @@ export function PdfPageResizerTool() {
         {/* Options panel — RIGHT */}
         <div className="ev-pdf2b-opts" style={optionsCardStyle}>
           <ToolStepHeader step="2" titleBn="সেটিংস ঠিক করুন" titleEn="Set your options" />
-          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'একটি PDF — সর্বোচ্চ ৫০ MB। সব পাতার আকার বদলাবে; শুধু কিছু পাতা বদলাতে চাইলে আগে পাতা আলাদা করে নিন।', en: 'One PDF — at most 50 MB. Every page will be resized; to resize only some pages, extract them first.' })}</p>
+          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'একটি PDF — যেকোনো আকারের ফাইল চলবে। সব পাতার আকার বদলাবে; শুধু কিছু পাতা বদলাতে চাইলে আগে পাতা আলাদা করে নিন।', en: 'One PDF — any file size works. Every page will be resized; to resize only some pages, extract them first.' })}</p>
           <div style={optionRowStyle}>
             <label style={labelStyle} htmlFor="pdf-resize-size">{t({ bn: 'নতুন পাতার আকার', en: 'New page size' })}</label>
             <select id="pdf-resize-size" style={shortInputStyle} value={size} onChange={(e) => { setSize(e.target.value as SizeChoice); optionChanged(); }}>

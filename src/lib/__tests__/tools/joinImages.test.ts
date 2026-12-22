@@ -4,7 +4,6 @@ import {
   computeJoinLayout,
   renderJoinedImages,
   JOIN_MIN_IMAGES,
-  JOIN_MAX_IMAGES,
   type JoinImagesDeps,
 } from '../../tools/joinImages';
 
@@ -84,11 +83,12 @@ describe('computeJoinLayout', () => {
       { x: 100, y: 310, w: 200, h: 200 },
     ]);
   });
-  it('rejects 1 image, 7 images and bad gaps', () => {
-    expect(() => computeJoinLayout([{ width: 10, height: 10 }], 'horizontal', 8)).toThrow(/2–6 images/);
-    expect(() =>
-      computeJoinLayout(Array.from({ length: 7 }, () => ({ width: 10, height: 10 })), 'horizontal', 8),
-    ).toThrow(/2–6 images/);
+  it('rejects 1 image and bad gaps; any count from 2 up works', () => {
+    expect(() => computeJoinLayout([{ width: 10, height: 10 }], 'horizontal', 8)).toThrow(/at least 2 images/);
+    // 7 images of 10x10, gap 8: width 7*10 + 6*8 = 118.
+    expect(
+      computeJoinLayout(Array.from({ length: 7 }, () => ({ width: 10, height: 10 })), 'horizontal', 8).canvas,
+    ).toEqual({ width: 118, height: 10 });
     expect(() =>
       computeJoinLayout(
         [
@@ -100,7 +100,6 @@ describe('computeJoinLayout', () => {
       ),
     ).toThrow(/between 0 and 100/);
     expect(JOIN_MIN_IMAGES).toBe(2);
-    expect(JOIN_MAX_IMAGES).toBe(6);
   });
 });
 
@@ -144,6 +143,6 @@ describe('renderJoinedImages (fake-DOM wiring)', () => {
     const { deps } = fakeDeps([]);
     await expect(
       renderJoinedImages([new Blob([new Uint8Array(10)], { type: 'image/jpeg' })], {}, deps),
-    ).rejects.toThrow(/2–6 images/);
+    ).rejects.toThrow(/at least 2 images/);
   });
 });

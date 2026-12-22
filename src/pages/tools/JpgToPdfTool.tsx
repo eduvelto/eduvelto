@@ -1,6 +1,6 @@
 // Eduvelto — JPG to PDF tool UI (Batch 3, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Logic in src/lib/tools/textPdf.ts (jsPDF, lazy). Files stay on device.
+// Logic in src/lib/tools/textPdf.ts (jsPDF, lazy).
 
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -10,8 +10,8 @@ import { buildImagesPdf, type PdfImageInput } from '../../lib/tools/textPdf';
 import { fileToDataUrl } from '../../lib/tools/imageConvert';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 interface PickedImage extends PdfImageInput {
@@ -38,7 +38,6 @@ export function JpgToPdfTool() {
     const picked: PickedImage[] = [...images];
     for (const file of Array.from(list)) {
       if (!isJpg(file)) { setError('not-jpg'); continue; }
-      if (isOverLimit(file)) { setError('too-big'); continue; }
       try {
         const dataUrl = await fileToDataUrl(file);
         const img = new Image();
@@ -87,7 +86,7 @@ export function JpgToPdfTool() {
       <div style={heroStyle}>
         <h2 id="jpg-to-pdf-title" style={heroTitleStyle}>{t({ bn: 'জেপিজি থেকে পিডিএফ', en: 'JPG to PDF' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'JPG ছবি থেকে PDF ফাইল তৈরি করুন।', en: 'Create a PDF file from JPG images.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: 'প্রতিটি ছবি ১০ MB পর্যন্ত', en: 'Each image up to 10 MB' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকারের ছবি, যত খুশি', en: 'Any image size, as many as you like' })}</span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="jpg-pdf-files">{t({ bn: 'JPG ছবি (একাধিক বাছা যায়)', en: 'JPG images (you can pick several)' })}</label>
@@ -114,11 +113,9 @@ export function JpgToPdfTool() {
           {t({ bn: 'পিডিএফ বানান', en: 'Make PDF' })}
         </Button>
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-jpg' ? t({ bn: 'শুধু JPG ছবি চলবে — .jpg বা .jpeg ফাইল বাছুন।', en: 'Only JPG images work — choose .jpg or .jpeg files.' })
-            : error === 'too-big' ? t({ bn: 'একটি ছবি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One image is over 10 MB — choose a smaller image.' })
             : error === 'unreadable' ? t({ bn: 'একটি ছবি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'One image could not be read — it may be corrupt or unsupported.' })
             : error === 'not-really-jpg' ? t({ bn: 'একটি ছবি আসলে JPG নয় — ভেতরে অন্য ধরনের ছবি (যেমন WebP) আছে। আগে ছবিটিকে JPG-তে রূপান্তর করে আবার চেষ্টা করুন।', en: 'One image is not really a JPG — inside it is a different format (such as WebP). Convert it to JPG first, then try again.' })
             : t({ bn: 'পিডিএফ বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the PDF — please try again.' })}

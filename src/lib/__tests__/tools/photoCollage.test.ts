@@ -24,11 +24,14 @@ describe('computeCollageLayout', () => {
     expect(rects[2].y).toBeGreaterThan(rects[1].y);
     expect(rects[1].height).toBe(rects[2].height);
   });
-  it('grid3x2 holds 6 photos; grid2x2 rejects 5', () => {
+  it('no photo-count cap: grids/strips grow past 6; bigPlus2 stays exactly 3', () => {
     expect(computeCollageLayout(6, 'grid3x2', 900, 600, 10).rects).toHaveLength(6);
-    expect(() => computeCollageLayout(5, 'grid2x2', 800, 800, 10)).toThrow(/needs 2/);
+    expect(computeCollageLayout(5, 'grid2x2', 800, 800, 10).rects).toHaveLength(5);
+    expect(computeCollageLayout(12, 'grid3x2', 1200, 800, 10).rects).toHaveLength(12);
+    expect(computeCollageLayout(20, 'sideBySide', 2000, 400, 0).rects).toHaveLength(20);
+    expect(computeCollageLayout(9, 'verticalStrip', 400, 1800, 0).rects).toHaveLength(9);
     expect(() => computeCollageLayout(2, 'bigPlus2', 800, 800, 10)).toThrow(/needs 3/);
-    expect(() => computeCollageLayout(1, 'sideBySide', 800, 800, 10)).toThrow(/2 to 6/);
-    expect(() => computeCollageLayout(7, 'sideBySide', 800, 800, 10)).toThrow(/2 to 6/);
+    expect(() => computeCollageLayout(4, 'bigPlus2', 800, 800, 10)).toThrow(/needs 3/);
+    expect(() => computeCollageLayout(1, 'sideBySide', 800, 800, 10)).toThrow(/at least 2/);
   });
 });

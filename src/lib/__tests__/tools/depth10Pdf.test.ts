@@ -236,7 +236,7 @@ describe('pdf-inspector (depth10)', () => {
     ]);
   });
 
-  it('image counting is flagged as not done past the page cap, not reported as 0', async () => {
+  it('images are counted on every page, even past 100 pages (no cap)', async () => {
     const doc = await PDFDocument.create();
     for (let i = 0; i < 101; i++) doc.addPage([595, 842]);
     const pdf = new File([(await doc.save()) as BlobPart], 'long.pdf', {
@@ -244,7 +244,7 @@ describe('pdf-inspector (depth10)', () => {
     });
     const out = await inspectPdf(pdf);
     expect(out.pageCount).toBe(101);
-    expect(out.imagesCounted).toBe(false);
+    expect(out.imagesCounted).toBe(true);
   });
 });
 

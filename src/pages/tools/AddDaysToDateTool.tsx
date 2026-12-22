@@ -5,7 +5,7 @@
 // shared banglaDate.ts (never re-derived). Add or subtract days,
 // business days, weeks, months or years from a date and get the
 // weekday.
-import { useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyButton, ToolHero, Tiles } from './toolUi';
 import { PdfBatchLayout, ToolStepHeader, infoSectionStyle, infoTitleStyle, infoTextStyle, infoListStyle, faqSummaryStyle, faqAnswerStyle, toolCardStyle } from './PdfBatchLayout';
@@ -35,36 +35,49 @@ export function AddDaysToDateTool() {
   const [amount, setAmount] = useState('30');
   const [direction, setDirection] = useState<DateDirection>('add');
   const [unit, setUnit] = useState<DateUnit>('days');
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<ReturnType<typeof addToDate> | null>(null);
 
-  function run(): void {
-    setError(null);
-    setResult(null);
+  // Live-derived result (22 Dec 2026 audit fix): every field has a
+  // default (today, 30, add, days), so the result shows on load and
+  // updates as fields change — like the other calculators. Before,
+  // result was null state set only by the run button, so the page
+  // looked broken until the button was pressed.
+  const outcome = useMemo(():
+    | { kind: 'ok'; result: ReturnType<typeof addToDate> }
+    | { kind: 'error'; message: { bn: string; en: string } } => {
     const start = parseIsoDate(startDate);
     if (!start) {
-      setError(t({ bn: 'শুরুর তারিখটি ঠিক নয় — ক্যালেন্ডার থেকে বেছে নিন।', en: 'The start date is not valid — pick one from the calendar.' }));
-      return;
+      return { kind: 'error', message: { bn: 'শুরুর তারিখটি ঠিক নয় — ক্যালেন্ডার থেকে বেছে নিন।', en: 'The start date is not valid — pick one from the calendar.' } };
     }
     // Bangla digits accepted (depth-7: type="number" rejected them,
     // and the library's English error leaked into the Bangla UI).
     const n = parseLocalizedNumber(amount);
     if (n === null || !Number.isInteger(n) || n < 0 || n > 100000) {
-      setError(t({
-        bn: 'পরিমাণ ০ থেকে ১,০০,০০০-এর মধ্যে পূর্ণ সংখ্যায় লিখুন (বাংলা সংখ্যাও চলবে)।',
-        en: 'Write the amount as a whole number from 0 to 100,000 (Bangla digits work too).',
-      }));
-      return;
+      return {
+        kind: 'error',
+        message: {
+          bn: 'পরিমাণ ০ থেকে ১,০০,০০০-এর মধ্যে পূর্ণ সংখ্যায় লিখুন (বাংলা সংখ্যাও চলবে)।',
+          en: 'Write the amount as a whole number from 0 to 100,000 (Bangla digits work too).',
+        },
+      };
     }
     try {
-      setResult(addToDate(start, n, unit, direction));
+      return { kind: 'ok', result: addToDate(start, n, unit, direction) };
     } catch {
-      setError(t({
-        bn: 'ফলাফলের তারিখ ০০০১–৯৯৯৯ সালের বাইরে চলে যাচ্ছে — পরিমাণ কমিয়ে আবার চেষ্টা করুন।',
-        en: 'The result falls outside the years 0001–9999 — try a smaller amount.',
-      }));
+      return {
+        kind: 'error',
+        message: {
+          bn: 'ফলাফলের তারিখ ০০০১–৯৯৯৯ সালের বাইরে চলে যাচ্ছে — পরিমাণ কমিয়ে আবার চেষ্টা করুন।',
+          en: 'The result falls outside the years 0001–9999 — try a smaller amount.',
+        },
+      };
     }
-  }
+  }, [startDate, amount, unit, direction]);
+  const result = outcome.kind === 'ok' ? outcome.result : null;
+  const error = outcome.kind === 'error' ? t(outcome.message) : null;
+
+  // The layout's run button stays for consistency; the result is
+  // already live, so pressing it changes nothing.
+  function run(): void {}
 
   const resultText = result
     ? `${formatGregorian(result.date, bnEn)} — ${weekdayName(result.weekday, bnEn)} (${formatIso(result.date)})`
@@ -151,7 +164,7 @@ export function AddDaysToDateTool() {
         <ol style={infoListStyle}>
           <li>{t({ bn: 'শুরুর তারিখ বাছুন — প্রথমে আজকের তারিখ থাকে।', en: 'Pick a start date in Add Days to a Date. It begins at today.' })}</li>
           <li>{t({ bn: 'যোগ না বিয়োগ বাছুন আর পরিমাণ লিখুন — ১,০০,০০০ পর্যন্ত পূর্ণ সংখ্যা।', en: 'Choose add or subtract and an amount. Whole numbers up to 100,000.' })}</li>
-          <li>{t({ bn: 'একক বাছুন — দিন, কর্মদিবস, সপ্তাহ, মাস বা বছর। তারপর তারিখ বের করুন চাপুন।', en: 'Pick the unit. Days, business days, weeks, months or years.' })}</li>
+          <li>{t({ bn: 'একক বাছুন — দিন, কর্মদিবস, সপ্তাহ, মাস বা বছর। ফলাফল সঙ্গে সঙ্গে দেখাবে।', en: 'Pick the unit. Days, business days, weeks, months or years. The result shows at once.' })}</li>
         </ol>
         <h3 style={infoTitleStyle}>{t({ bn: 'এই টুল সম্পর্কে', en: 'About this tool' })}</h3>
         <p style={infoTextStyle}>{t({ bn: 'শুরুর তারিখ থেকে নির্দিষ্ট দিন, কর্মদিবস, সপ্তাহ, মাস বা বছর আগে বা পরের তারিখ বের করুন — সপ্তাহের দিনসহ। ৩১ জানুয়ারিতে এক মাস যোগ করলে ফেব্রুয়ারির শেষ দিন পাওয়া যায়।', en: 'Add Days to a Date finds the date a number of days, business days, weeks, months or years before or after a start date, with the weekday. Adding a month to 31 January gives the last day of February.' })}</p>

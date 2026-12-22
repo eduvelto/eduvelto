@@ -45,11 +45,6 @@ export function PdfWordCounterTool() {
     if (!selected) return;
     setError(null);
     setResult(null);
-    if (selected.size > 20 * 1024 * 1024) {
-      setFile(null);
-      setError(t({ bn: 'ফাইলটি ২০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 20 MB — choose a smaller file.' }));
-      return;
-    }
     setFile(selected);
     setBusy(true);
     try {
@@ -94,10 +89,9 @@ export function PdfWordCounterTool() {
       <ToolHero titleBn="PDF শব্দ গুনুন" titleEn="PDF Word Counter" descBn="PDF-এর শব্দ, অক্ষর ও বাক্য গুনুন এবং পড়তে কতক্ষণ লাগবে দেখুন।" descEn="Count the words, characters and sentences in a PDF and see how long it takes to read." />
       <PdfFilePicker
         id="pdf-wc-file"
-        labelBn="PDF ফাইল (সর্বোচ্চ ২০ MB, ৫০ পাতা পর্যন্ত)"
-        labelEn="PDF file (at most 20 MB, up to 50 pages)"
+        labelBn="PDF ফাইল (যেকোনো আকার, যত পাতাই হোক)"
+        labelEn="PDF file (any size, any number of pages)"
         file={file}
-        maxMb={20}
         onFile={(f) => void handleFile(f)}
         onClear={clearAll}
       />

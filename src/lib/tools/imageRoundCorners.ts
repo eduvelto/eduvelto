@@ -12,8 +12,6 @@ export type RadiusUnit = 'percent' | 'px';
 
 export type RoundedFormat = 'png' | 'webp';
 
-export const ROUND_MAX_MB = 10;
-
 /**
  * Corner radius in pixels. Percent is measured against the shorter
  * side, so a batch of different sizes gets the same look; 50% on a

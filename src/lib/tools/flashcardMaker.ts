@@ -36,7 +36,6 @@ export function makeId(): string {
 
 export function createDeck(title: string, subject: string, examTag: FlashDeck['examTag']): FlashDeck {
   if (title.trim() === '') throw new Error('Give the deck a title first');
-  if (title.trim().length > 80) throw new Error('Deck title must be 80 characters or fewer');
   const now = new Date().toISOString();
   return { id: makeId(), title: title.trim(), subject: subject.trim(), examTag, cards: [], createdAt: now, updatedAt: now };
 }
@@ -44,9 +43,6 @@ export function createDeck(title: string, subject: string, examTag: FlashDeck['e
 export function addCard(deck: FlashDeck, front: string, back: string): FlashDeck {
   if (front.trim() === '') throw new Error('The front of the card cannot be empty');
   if (back.trim() === '') throw new Error('The back of the card cannot be empty');
-  if (front.trim().length > 500 || back.trim().length > 1000) {
-    throw new Error('Card text is too long (front 500, back 1000 characters)');
-  }
   const now = new Date().toISOString();
   return {
     ...deck,
@@ -111,7 +107,6 @@ export function importDeck(jsonText: string): FlashDeck {
     cards.push({ id: typeof c.id === 'string' ? c.id : makeId(), front: c.front.trim(), back: c.back.trim() });
   }
   if (cards.length === 0) throw new Error('The deck file has no cards');
-  if (cards.length > 500) throw new Error(`The deck has ${cards.length} cards — the limit is 500 per deck`);
   const now = new Date().toISOString();
   return {
     id: makeId(),
@@ -130,7 +125,9 @@ export function exportDeck(deck: FlashDeck): string {
   return JSON.stringify({ title: deck.title, subject: deck.subject, examTag: deck.examTag, cards: deck.cards }, null, 2);
 }
 
-/** Share-link limits: a URL hash must stay short enough for chat apps. */
+/** Share-link limits KEPT (22 Dec 2026): a URL hash must stay short
+ * enough for chat apps/browsers; big decks use JSON export instead.
+ * Local decks themselves have no card/title/text caps. */
 export const FLASHCARD_SHARE_MAX_ENCODED = 8000;
 export const FLASHCARD_SHARE_MAX_CARDS = 50;
 

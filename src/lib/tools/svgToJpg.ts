@@ -9,8 +9,6 @@
 
 import { looksLikeSvg, parseSvgSize } from './imageTools';
 
-export const SVG_JPG_MAX_MB = 10;
-
 export function validateSvgJpgSize(width: number, height: number): void {
   if (!Number.isInteger(width) || width < 1 || width > 8192) {
     throw new Error('JPG width must be 1–8192 pixels');

@@ -55,11 +55,6 @@ export function PdfRepairerTool() {
     if (!selected) return;
     clearResults();
     setOutputName('');
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     if (!/\.pdf$/i.test(selected.name) && selected.type !== 'application/pdf') {
       setFile(null);
       setError(t({ bn: 'শুধু PDF ফাইল মেরামত করা যায়।', en: 'Only PDF files can be repaired.' }));
@@ -129,7 +124,7 @@ export function PdfRepairerTool() {
       }
     } catch (e) {
       setProgress('');
-      setError(t({ bn: 'ফাইলটি মেরামত করা যায়নি — এটি খুব বেশি নষ্ট হতে পারে, PDF নাও হতে পারে, অথবা পাসওয়ার্ড দেওয়া থাকতে পারে (আগে আনলক করুন)। একবারে সর্বোচ্চ ৫০ পাতা মেরামত হয়।', en: 'Could not repair the file — it may be too damaged, not a PDF, or password-protected (unlock it first). Up to 50 pages are repaired at a time.' }));
+      setError(t({ bn: 'ফাইলটি মেরামত করা যায়নি — এটি খুব বেশি নষ্ট হতে পারে, PDF নাও হতে পারে, অথবা পাসওয়ার্ড দেওয়া থাকতে পারে (আগে আনলক করুন)।', en: 'Could not repair the file — it may be too damaged, not a PDF, or password-protected (unlock it first).' }));
     } finally {
       setBusy(false);
     }
@@ -155,8 +150,8 @@ export function PdfRepairerTool() {
             inputId="pdf-repair-file"
             labelBn="নষ্ট PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your damaged PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-            hintEn="Or click to choose a file — at most 50 MB."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে।"
+            hintEn="Or click to choose a file — any file size works."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

@@ -54,10 +54,10 @@ describe('PhotosToVideoTool rendered HTML', () => {
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Photos to Video');
-    expect(html).toContain('ছবির ফাইল (২–১০টি)');
+    expect(html).toContain('ছবির ফাইল (২–১০০টি)');
     expect(html).toContain('id="photos-video-files"');
     expect(html).toContain('multiple');
-    expect(html).toContain('প্রতি ছবিতে সেকেন্ড (১–৫)');
+    expect(html).toContain('প্রতি ছবিতে সেকেন্ড (১–১০)');
     expect(html).toContain('id="photos-video-seconds"');
     expect(html).toContain('রেজোলিউশন');
     expect(html).toContain('720p (1280×720)');
@@ -79,8 +79,8 @@ describe('PhotosToVideoTool rendered HTML', () => {
   it('follows the selected language (English)', async () => {
     const html = await renderTool('en');
     expect(html).toContain('Photos to Video');
-    expect(html).toContain('Photo files (2–10)');
-    expect(html).toContain('Seconds per photo (1–5)');
+    expect(html).toContain('Photo files (2–100)');
+    expect(html).toContain('Seconds per photo (1–10)');
     expect(html).toContain('Resolution');
     expect(html).toContain('Make video');
     expect(html).toContain('takes real time');

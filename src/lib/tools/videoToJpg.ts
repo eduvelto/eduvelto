@@ -2,7 +2,7 @@
  * Video to JPG — pure logic (pi7 image-tools build, 5 Dec 2026).
  *
  * Frame timestamps for extracting stills from a video: either N evenly
- * spaced frames (1–10) or a custom comma-separated list of seconds.
+ * spaced frames (1–100) or a custom comma-separated list of seconds.
  * The actual seeking/drawing lives in the UI (a <video> element +
  * canvas); this module only computes and validates the timestamps, so
  * it is unit-testable in Node with no DOM.
@@ -11,7 +11,7 @@
 import { normalizeBanglaDigits } from './banglaDigits';
 
 export const MIN_FRAME_COUNT = 1;
-export const MAX_FRAME_COUNT = 10;
+export const MAX_FRAME_COUNT = 100;
 
 /**
  * N evenly spaced frame times across the video, using the midpoint of

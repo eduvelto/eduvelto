@@ -5,15 +5,14 @@
 // browser's report for the file, or from the file's first bytes
 // (fileTypeDetector.ts) when the browser does not know. Turn any
 // file into Base64 text, a data URL, a CSS url() or an HTML img
-// tag, ready to paste into code or email. Files up to 25 MB are
-// encoded in your browser. Nothing is uploaded.
+// tag, ready to paste into code or email. No size cap (22 Dec 2026).
 import { useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle, CopyButton } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
-  base64OutputSize, bytesToBase64, formatBase64Output, FILE_TO_BASE64_MAX_MB,
+  base64OutputSize, bytesToBase64, formatBase64Output,
   type Base64OutputFormat,
 } from '../../lib/tools/fileToBase64';
 import { detectFileType } from '../../lib/tools/fileTypeDetector';
@@ -103,10 +102,6 @@ export function FileToBase64Tool() {
   async function handleEncode(): Promise<void> {
     clearResults();
     if (!file) return;
-    if (file.size > FILE_TO_BASE64_MAX_MB * 1024 * 1024) {
-      setError(t({ bn: `ফাইলটি ${FILE_TO_BASE64_MAX_MB} MB-এর বেশি — ছোট ফাইল বেছে নিন।`, en: `This file is larger than ${FILE_TO_BASE64_MAX_MB} MB — choose a smaller file.` }));
-      return;
-    }
     setBusy(true);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
@@ -122,7 +117,7 @@ export function FileToBase64Tool() {
         }),
       );
     } catch {
-      setError(t({ bn: 'ফাইলটি এনকোড করা যায়নি — আবার চেষ্টা করুন।', en: 'The file could not be encoded — try again.' }));
+      setError(t({ bn: 'ফাইলটি এনকোড করা যায়নি — ফাইলটি এই ডিভাইসের জন্য খুব বড় হতে পারে। আবার চেষ্টা করুন।', en: 'The file could not be encoded — it may be too large for this device. Try again.' }));
     } finally {
       setBusy(false);
     }
@@ -141,15 +136,15 @@ export function FileToBase64Tool() {
         runLabelEn="Encode to Base64"
         busyLabelBn="এনকোড করা হচ্ছে…"
         busyLabelEn="Encoding…"
-        noteBn="ফাইলটি আপনার কম্পিউটারেই এনকোড হয়"
-        noteEn=""
+        noteBn="যেকোনো সাইজের ফাইল চলবে — খুব বড় ফাইলে সময় বেশি লাগতে পারে"
+        noteEn="Any file size works — very large files may take longer"
         dropZone={
           <PdfBatchDropZone
             inputId="file-to-base64-file"
             labelBn="ফাইল এখানে ছাড়ুন"
             labelEn="Drop a file here"
-            hintBn="যেকোনো ধরনের ফাইল চলবে — সর্বোচ্চ ২৫ MB।"
-            hintEn="Any type works — up to 25 MB."
+            hintBn="যেকোনো ধরনের ফাইল চলবে, যেকোনো সাইজে।"
+            hintEn="Any type works, at any size."
             accept="*/*"
             onFiles={(list) => addFile(list)}
             below={

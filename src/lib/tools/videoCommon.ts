@@ -5,11 +5,9 @@
  * WebM (MP4 only where the browser reports it), audio extraction is WAV.
  */
 
-/** Maximum video/audio file accepted by the video tools (200 MB). */
-export const MAX_VIDEO_FILE_BYTES = 200 * 1024 * 1024;
-
-/** Maximum audio file accepted by the music player (200 MB). */
-export const MAX_AUDIO_FILE_BYTES = 200 * 1024 * 1024;
+// No file-size cap (owner order, 22 Dec 2026): any size is accepted
+// and processing is attempted; a file too large for the device fails
+// with the tool's honest read/decode error instead of a hard reject.
 
 /** The MIME type MediaRecorder produces in every modern browser. */
 export const WEBM_MIME_TYPE = 'video/webm' as const;
@@ -59,7 +57,7 @@ function hasMediaKind(file: Blob, kind: 'video' | 'audio', extensions: Set<strin
   return extensions.has((match[2] as string).toLowerCase());
 }
 
-/** Throw unless the file is a non-empty video file within the size limit. */
+/** Throw unless the file is a non-empty video file (no size cap). */
 export function assertVideoFile(file: unknown): asserts file is Blob {
   if (!(file instanceof Blob) || file.size === 0) {
     throw new Error('A video file is required (got an empty or missing file)');
@@ -69,14 +67,9 @@ export function assertVideoFile(file: unknown): asserts file is Blob {
       `Expected a video file, got "${(file as Blob).type || 'unknown type'}" — choose an MP4, WebM or similar video`,
     );
   }
-  if (file.size > MAX_VIDEO_FILE_BYTES) {
-    throw new Error(
-      `Video file is too large (${formatBytes(file.size)}); the limit is ${formatBytes(MAX_VIDEO_FILE_BYTES)}`,
-    );
-  }
 }
 
-/** Throw unless the file is a non-empty audio file within the size limit. */
+/** Throw unless the file is a non-empty audio file (no size cap). */
 export function assertAudioFile(file: unknown): asserts file is Blob {
   if (!(file instanceof Blob) || file.size === 0) {
     throw new Error('An audio file is required (got an empty or missing file)');
@@ -84,11 +77,6 @@ export function assertAudioFile(file: unknown): asserts file is Blob {
   if (!hasMediaKind(file, 'audio', AUDIO_EXTENSIONS)) {
     throw new Error(
       `Expected an audio file, got "${(file as Blob).type || 'unknown type'}" — choose an MP3, WAV, OGG or similar audio file`,
-    );
-  }
-  if (file.size > MAX_AUDIO_FILE_BYTES) {
-    throw new Error(
-      `Audio file is too large (${formatBytes(file.size)}); the limit is ${formatBytes(MAX_AUDIO_FILE_BYTES)}`,
     );
   }
 }

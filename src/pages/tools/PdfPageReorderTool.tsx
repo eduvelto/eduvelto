@@ -28,8 +28,8 @@ import { pdfOutputName } from '../../lib/tools/pdfSample';
 import { toBanglaDigits } from '../../lib/tools/banglaDigits';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle,
 } from './toolShared';
 
 const smallBtnStyle = (disabled = false): CSSProperties => ({
@@ -113,7 +113,6 @@ export function PdfPageReorderTool() {
     if (next.type !== 'application/pdf' && !next.name.toLowerCase().endsWith('.pdf')) {
       setFile(null); setError('not-pdf'); return;
     }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setOutputName(pdfOutputName(next.name, 'organized'));
     try {
@@ -178,7 +177,7 @@ export function PdfPageReorderTool() {
     <section className="ev-card" style={cardStyle} aria-labelledby="pdf-page-reorder-title">
       <div style={heroStyle}>
         <h2 id="pdf-page-reorder-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ পাতা সাজানো', en: 'PDF Page Reorder' })}</h2>
-        <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতা টেনে সাজান, ঘোরান, মুছুন বা কপি করুন — তারপর নতুন PDF বানান। সর্বোচ্চ ১০ MB।', en: 'Drag PDF pages into a new order, rotate, delete or duplicate them — then build the new PDF. Up to 10 MB.' })}</p>
+        <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতা টেনে সাজান, ঘোরান, মুছুন বা কপি করুন — তারপর নতুন PDF বানান। যেকোনো আকারের ফাইল চলবে।', en: 'Drag PDF pages into a new order, rotate, delete or duplicate them — then build the new PDF. Any file size works.' })}</p>
       </div>
       <div
         onDragOver={(e) => { e.preventDefault(); setFileDragOver(true); }}
@@ -349,11 +348,9 @@ export function PdfPageReorderTool() {
           ) : null}
         </div>
       ) : null}
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
             : error === 'unreadable' ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })
             : error}
         </p>

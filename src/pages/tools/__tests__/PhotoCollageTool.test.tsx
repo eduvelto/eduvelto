@@ -33,7 +33,8 @@ describe('PhotoCollageTool rendered HTML', () => {
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Photo Collage Maker');
-    expect(html).toContain('ছবিগুলো (২–৬টি)');
+    expect(html).toContain('ছবিগুলো (অন্তত ২টি, যত খুশি)');
+    expect(html).not.toContain('১০ MB');
     expect(html).toContain('লেআউট');
     expect(html).toContain('ফাঁক (পিক্সেল)');
     expect(html).toContain('পেছনের রং');
@@ -51,7 +52,7 @@ describe('PhotoCollageTool rendered HTML', () => {
   it('follows the selected language (English)', async () => {
     const html = await renderTool('en');
     expect(html).toContain('Photo Collage Maker');
-    expect(html).toContain('Photos (2–6)');
+    expect(html).toContain('Photos (at least 2, as many as you like)');
     expect(html).toContain('Layout');
     expect(html).toContain('Make collage');
     expect(html).not.toContain('ছবির কোলাজ বানান');

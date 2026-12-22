@@ -110,11 +110,6 @@ export function PdfToMarkdownTool() {
     if (!selected) return;
     clearResults();
     setOutputName('');
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null); setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -188,7 +183,7 @@ export function PdfToMarkdownTool() {
       );
     } catch (e) {
       setProgress('');
-      setError(t({ bn: 'Markdown করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন। একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর হয়।', en: 'Could not convert to Markdown — check the file is a valid PDF. Unlock it first if it is password-protected. Up to 50 pages are converted at a time.' }));
+      setError(t({ bn: 'Markdown করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন। পাসওয়ার্ড দেওয়া ফাইল হলে আগে আনলক করুন।', en: 'Could not convert to Markdown — check the file is a valid PDF. Unlock it first if it is password-protected.' }));
     } finally {
       setBusy(false);
     }
@@ -214,8 +209,8 @@ export function PdfToMarkdownTool() {
             inputId="pdf-md-file"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-            hintEn="Or click to choose a file — at most 50 MB."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে।"
+            hintEn="Or click to choose a file — any file size works."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

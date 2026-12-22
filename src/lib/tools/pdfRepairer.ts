@@ -25,11 +25,8 @@
 import { defaultPdfDomDeps, type PdfDomDeps } from './pdfToJpg';
 import { openPdfForRender } from './pdfRender';
 import { assembleImagePdf, canvasToJpegBytes } from './pdfPageImages';
-import { PDF_BATCH_MAX_MB } from './pdfSample';
 
-export const PDF_REPAIR_MAX_MB = PDF_BATCH_MAX_MB;
 /** Max pages to recover (render path is slow on long files). */
-export const PDF_REPAIR_MAX_PAGES = 50;
 /** Render scale for recovered pages: 150 DPI, same as the grayscale tool's High preset. */
 export const PDF_REPAIR_RENDER_SCALE = 150 / 72;
 /** JPEG quality for recovered pages. */
@@ -57,8 +54,8 @@ export interface RepairPdfOptions {
 /**
  * Repair a damaged PDF.
  *
- * @throws on empty/non-PDF input, password-protected PDFs, files
- *   over the page cap, or files neither reader can open.
+ * @throws on empty/non-PDF input, password-protected PDFs, or
+ *   files neither reader can open. Any size / page count.
  */
 export async function repairPdf(
   pdf: Blob,
@@ -67,11 +64,8 @@ export async function repairPdf(
   if (!(pdf instanceof Blob) || pdf.size === 0) {
     throw new Error('repairPdf needs a non-empty PDF file');
   }
-  if (pdf.size > PDF_REPAIR_MAX_MB * 1024 * 1024) {
-    throw new Error(`This PDF is larger than ${PDF_REPAIR_MAX_MB} MB — choose a smaller file`);
-  }
-  const maxPages = options.maxPages ?? PDF_REPAIR_MAX_PAGES;
-  if (!Number.isInteger(maxPages) || maxPages < 1) {
+  const maxPages = options.maxPages ?? Number.POSITIVE_INFINITY;
+  if (maxPages !== Number.POSITIVE_INFINITY && (!Number.isInteger(maxPages) || maxPages < 1)) {
     throw new Error('repairPdf maxPages must be a positive whole number');
   }
 

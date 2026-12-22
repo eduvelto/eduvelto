@@ -31,11 +31,8 @@ import { openPdfForRender, type ImageDataLike } from './pdfRender';
 
 export type { ImageDataLike } from './pdfRender';
 import { assembleImagePdf, canvasToJpegBytes } from './pdfPageImages';
-import { PDF_BATCH_MAX_MB } from './pdfSample';
 
-export const PDF_COMPARE_MAX_MB = PDF_BATCH_MAX_MB;
 /** Max pages per file (render loop is slow on long files). */
-export const PDF_COMPARE_MAX_PAGES = 50;
 /** Fixed render scale for both files: 150 DPI, so sizes match. */
 export const PDF_COMPARE_RENDER_SCALE = 150 / 72;
 /** JPEG quality for the diff / preview pictures. */
@@ -241,8 +238,8 @@ export function toRealImageData(
 /**
  * Compare two PDFs page by page.
  *
- * @throws on empty/non-PDF input, password-protected PDFs, files
- *   over the page cap, or a bad tolerance.
+ * @throws on empty/non-PDF input, password-protected PDFs, or a
+ *   bad tolerance. Any file size / page count (owner 22 Dec 2026).
  */
 export async function comparePdfs(
   a: Blob,
@@ -252,15 +249,10 @@ export async function comparePdfs(
   if (!(a instanceof Blob) || a.size === 0 || !(b instanceof Blob) || b.size === 0) {
     throw new Error('comparePdfs needs two non-empty PDF files');
   }
-  for (const f of [a, b]) {
-    if (f.size > PDF_COMPARE_MAX_MB * 1024 * 1024) {
-      throw new Error(`A PDF is larger than ${PDF_COMPARE_MAX_MB} MB — choose a smaller file`);
-    }
-  }
   const tolerance = options.tolerance ?? 10;
   validateTolerance(tolerance);
-  const maxPages = options.maxPages ?? PDF_COMPARE_MAX_PAGES;
-  if (!Number.isInteger(maxPages) || maxPages < 1) {
+  const maxPages = options.maxPages ?? Number.POSITIVE_INFINITY;
+  if (maxPages !== Number.POSITIVE_INFINITY && (!Number.isInteger(maxPages) || maxPages < 1)) {
     throw new Error(`Compare page limit must be a whole number of 1 or more, got ${maxPages}`);
   }
   const deps = options.deps ?? defaultPdfDomDeps();

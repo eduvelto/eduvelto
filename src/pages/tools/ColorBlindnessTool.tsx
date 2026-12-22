@@ -16,7 +16,6 @@ import {
   BLINDNESS_TYPES,
   type BlindnessType,
 } from '../../lib/tools/colorBlindness';
-import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
 const errorStyle: CSSProperties = { marginTop: 14, color: '#b3261e', fontSize: 14 };
@@ -53,15 +52,6 @@ export function ColorBlindnessTool() {
     const file = files[0];
     if (!file) return;
     clearResults();
-    if (file.size > MAX_IMAGE_FILE_BYTES) {
-      setOriginalUrl(null);
-      setFileName(null);
-      setError(t({
-        bn: 'ছবিটি ১০ MB-এর চেয়ে বড় — ছোট ছবি দিন, যাতে ব্রাউজার আটকে না যায়।',
-        en: 'The image is larger than 10 MB — use a smaller image so the browser does not freeze.',
-      }));
-      return;
-    }
     setFileName(file.name);
     const reader = new FileReader();
     reader.onload = () => {

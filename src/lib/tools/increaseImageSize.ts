@@ -106,17 +106,14 @@ export function refineUpscaleScale(
   );
 }
 
-/** Largest target the tool accepts: 10 MB in KB (the input limit). */
-export const MAX_INCREASE_TARGET_KB = 10240;
-
 /**
- * Validate a target-KB entry (18 Dec 2026). Returns the target in KB
- * or null when invalid: not a number, zero/negative, or above
- * MAX_INCREASE_TARGET_KB — an unbounded target (e.g. 999999) used to
- * run the full 3x ladder and only then report failure. Pure.
+ * Validate a target-KB entry. Returns the target in KB or null when
+ * invalid (not a number, or zero/negative). Any positive target is
+ * accepted; the upscale ladder is bounded (max 3x), so a target it
+ * cannot reach is reported honestly after the ladder. Pure.
  */
 export function validateIncreaseTargetKb(value: number): number | null {
-  if (!Number.isFinite(value) || value <= 0 || value > MAX_INCREASE_TARGET_KB) return null;
+  if (!Number.isFinite(value) || value <= 0) return null;
   return value;
 }
 

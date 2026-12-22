@@ -14,7 +14,7 @@ import { Button } from '../../components/ui';
 import AdSlot from '../../components/AdSlot';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
-  PDF_TO_EXCEL_MAX_MB, PDF_TO_EXCEL_MAX_PAGES, PDF_TO_EXCEL_MIN_TEXT_CHARS,
+  PDF_TO_EXCEL_MIN_TEXT_CHARS,
   buildExcelWorkbook, extractPdfRows, xlsxFileName,
   type ExtractedPdfRows,
 } from '../../lib/tools/pdfToExcel';
@@ -22,12 +22,12 @@ import { baseNameOf, isPdfFile } from '../../lib/tools/pdfToJpg';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, isOverLimit,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 
-type ErrorKind = 'not-pdf' | 'too-big' | 'too-many-pages' | 'password' | 'unreadable' | 'no-text' | 'failed';
+type ErrorKind = 'not-pdf' | 'password' | 'unreadable' | 'no-text' | 'failed';
 
 export function PdfToExcelTool() {
   const { t, lang } = useLanguage();
@@ -46,7 +46,6 @@ export function PdfToExcelTool() {
     setProgress('');
     if (!next) { setFile(null); setOutputName(''); return; }
     if (!isPdfFile(next, next.name)) { setFile(null); setError('not-pdf'); return; }
-    if (isOverLimit(next, PDF_TO_EXCEL_MAX_MB)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setOutputName(xlsxFileName(baseNameOf(next.name)));
     setBusy(true);
@@ -60,7 +59,6 @@ export function PdfToExcelTool() {
       const message = e instanceof Error ? e.message : '';
       setError(
         message.includes('password-protected') ? 'password'
-          : message.includes('pages — this tool converts') ? 'too-many-pages'
             : message.includes('Could not read') ? 'unreadable'
               : 'failed',
       );
@@ -94,7 +92,7 @@ export function PdfToExcelTool() {
         <h2 id="pdf-to-excel-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ থেকে এক্সেল', en: 'PDF to Excel' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'পিডিএফের টেবিল ও লেখা Excel (.xlsx) ফাইলে রূপান্তর করুন — প্রতিটি পাতা আলাদা শিট, সংখ্যা সংখ্যাই থাকে।', en: 'Convert a PDF’s tables and text into an Excel (.xlsx) file — one sheet per page, and numbers stay numbers.' })}</p>
         <span style={trustChipStyle}>PDF.js (Mozilla) • SheetJS</span>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকার, যত পাতাই হোক', en: 'Any size, any number of pages' })}</span>
       </div>
       <AdSlot placement="in-content" />
       <PdfFilePicker
@@ -103,7 +101,6 @@ export function PdfToExcelTool() {
         labelEn="PDF file"
         file={file}
         pageCount={extracted?.pageCount ?? null}
-        maxMb={PDF_TO_EXCEL_MAX_MB}
         onFile={(f) => void handleFile(f)}
         onClear={() => void handleFile(null)}
       />
@@ -159,12 +156,9 @@ export function PdfToExcelTool() {
           </div>
         </div>
       ) : null}
-      <PrivacyNote limitMb={PDF_TO_EXCEL_MAX_MB} />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট পিডিএফ বাছুন।', en: 'The file is over 10 MB — choose a smaller PDF.' })
-            : error === 'too-many-pages' ? t({ bn: `এই পিডিএফে ${PDF_TO_EXCEL_MAX_PAGES}টির বেশি পাতা আছে — একবারে সর্বোচ্চ ${PDF_TO_EXCEL_MAX_PAGES} পাতা রূপান্তর করা যায়।`, en: `This PDF has more than ${PDF_TO_EXCEL_MAX_PAGES} pages — at most ${PDF_TO_EXCEL_MAX_PAGES} pages can be converted at once.` })
             : error === 'password' ? t({ bn: 'এই পিডিএফে পাসওয়ার্ড দেওয়া আছে — আগে পাসওয়ার্ড সরিয়ে নিন।', en: 'This PDF is password-protected — remove the password first.' })
             : error === 'unreadable' ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })
             : error === 'no-text' ? t({ bn: 'এই পিডিএফে পড়ার মতো লেখা পাওয়া যায়নি — এটি সম্ভবত স্ক্যান করা বা ছবির পিডিএফ। ছবির পাতা থেকে টেবিল বের করা যায় না, তাই খালি Excel ফাইল দেওয়া হচ্ছে না।', en: 'No readable text was found in this PDF — it is probably a scanned or image PDF. Tables cannot be extracted from pictures of pages, so no empty Excel file is given.' })

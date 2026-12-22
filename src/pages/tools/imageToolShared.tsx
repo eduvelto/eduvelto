@@ -176,7 +176,6 @@ export function QualityField({
 export type ImageToolError =
   | 'not-image'
   | 'heic'
-  | 'too-big'
   | 'unreadable'
   | 'failed'
   | null;
@@ -205,11 +204,7 @@ export function ImageErrorText({
               bn: 'HEIC ছবি এই টুলে সরাসরি খোলে না — আগে HEIC to JPG টুল দিয়ে JPG করে নিন।',
               en: 'HEIC photos do not open directly in this tool — convert to JPG first with the HEIC to JPG tool.',
             })
-          : error === 'too-big'
-            ? t({
-                bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।',
-                en: 'The file is over 10 MB — choose a smaller file.',
-              })
+
             : error === 'unreadable'
               ? t({
                   bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।',

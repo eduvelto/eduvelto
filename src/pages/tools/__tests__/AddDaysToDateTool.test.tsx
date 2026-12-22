@@ -3,8 +3,10 @@
 //
 // renderToString runs in plain node (no jsdom): it proves the form
 // renders (input + options panel + run button) in bn AND en, and
-// that the empty state shows no result. The date logic is covered
-// by the lib tests; this file covers the UI wiring only.
+// that the default values (today + 30 days) already show a result
+// on load (22 Dec 2026 audit fix — before, result was null until
+// the run button was pressed). The date logic is covered by the
+// lib tests; this file covers the UI wiring only.
 
 import { describe, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -63,11 +65,22 @@ describe('AddDaysToDateTool rendered HTML', () => {
     expect(html).toContain('সচরাচর জিজ্ঞাসা');
   });
 
-  it('empty state shows no result', async () => {
+  it('default values show the result on load (today + 30 days)', async () => {
+    const { addToDate, formatGregorian, parseIsoDate } = await import(
+      '../../../lib/tools/addDaysToDate'
+    );
+    const { todayIso } = await import('../../../lib/tools/businessDocs');
+    const start = parseIsoDate(todayIso());
+    expect(start).not.toBeNull();
+    const expected = formatGregorian(
+      addToDate(start as NonNullable<typeof start>, 30, 'days', 'add').date,
+      'bn',
+    );
     const html = await renderTool();
-    expect(html).not.toContain('role="status"');
+    expect(html).toContain('role="status"');
     expect(html).not.toContain('role="alert"');
-    expect(html).not.toContain('ফলাফলের তারিখ');
+    expect(html).toContain('ফলাফলের তারিখ');
+    expect(html).toContain(expected);
   });
 
   it('follows the selected language (English)', async () => {

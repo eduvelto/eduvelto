@@ -13,8 +13,6 @@
 
 import { isHeicFile } from './heicToJpg';
 
-export const HEIC_CONVERT_MAX_MB = 10;
-
 export type HeicOutputFormat = 'png' | 'webp';
 
 /** "photo.HEIC" -> "photo.png" / "photo.webp"; strips directories too. */

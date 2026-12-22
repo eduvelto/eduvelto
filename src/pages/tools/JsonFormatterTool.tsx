@@ -12,8 +12,6 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, Tiles, CopyButton, ButtonRow, ClearButton, ExampleButton, inputStyle, labelStyle, cardStyle, noteStyle, buttonStyle, activeButtonStyle } from './toolUi';
 import { validateJson, formatJson, minifyJson, sortJsonKeys, jsonStats, findDuplicateKeys } from '../../lib/tools/jsonFormatter';
 
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
-
 const selectStyle: CSSProperties = {
   minHeight: 44,
   padding: '10px 12px',
@@ -92,13 +90,6 @@ export function JsonFormatterTool() {
 
   const loadFile = async (file: File | undefined) => {
     if (!file) return;
-    if (file.size > MAX_FILE_BYTES) {
-      setFileError(t({
-        bn: 'ফাইলটি ২ MB-এর চেয়ে বড় — ছোট JSON ফাইল দিন।',
-        en: 'That file is larger than 2 MB — please choose a smaller JSON file.',
-      }));
-      return;
-    }
     try {
       setInput(await file.text());
       setFileError('');

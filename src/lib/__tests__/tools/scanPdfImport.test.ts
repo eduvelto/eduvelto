@@ -7,7 +7,6 @@ import { describe, it, expect } from 'vitest';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import {
   importPdfAsPages,
-  SCAN_PDF_IMPORT_MAX_PAGES,
   SCAN_PDF_IMPORT_SCALE,
 } from '../../tools/scanPdfImport';
 import type { PdfCanvas, PdfDomDeps } from '../../tools/pdfToJpg';
@@ -123,8 +122,7 @@ describe('importPdfAsPages', () => {
 });
 
 describe('import constants', () => {
-  it('renders at 200 DPI and caps at 50 pages', () => {
+  it('renders at 200 DPI, no page cap by default', () => {
     expect(SCAN_PDF_IMPORT_SCALE).toBeCloseTo(200 / 72, 6);
-    expect(SCAN_PDF_IMPORT_MAX_PAGES).toBe(50);
   });
 });

@@ -113,20 +113,11 @@ export function PdfBlankPageRemoverTool() {
       setError(t({ bn: 'শুধু PDF ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' }));
       return;
     }
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
       setPageCount(pages);
       setOutputName(pdfOutputName(selected.name, 'no-blank-pages'));
-      if (pages > 50) {
-        setError(t({ bn: `এই PDF-এ ${pages}টি পাতা আছে — একবারে সর্বোচ্চ ৫০ পাতা যাচাই করা যায়। ফাইলটি ভাগ করে নিন।`, en: `This PDF has ${pages} pages — at most 50 pages can be checked at a time. Split the file first.` }));
-      }
     } catch (e) {
       setFile(null);
       setPageCount(0);
@@ -225,8 +216,8 @@ export function PdfBlankPageRemoverTool() {
             inputId="pdf-blank-file"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন বা পেস্ট করুন — সর্বোচ্চ ৫০ MB, ৫০ পাতা।"
-            hintEn="Or click to choose a file, or paste it — at most 50 MB, 50 pages."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন বা পেস্ট করুন — যেকোনো আকারের ফাইল, যত পাতাই হোক।"
+            hintEn="Or click to choose a file, or paste it — any file size, any number of pages."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

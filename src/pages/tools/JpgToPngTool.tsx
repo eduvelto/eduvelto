@@ -1,6 +1,6 @@
 // Eduvelto — JPG to PNG tool UI (Batch 3, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Logic in src/lib/tools/imageConvert.ts (canvas). File stays on device.
+// Logic in src/lib/tools/imageConvert.ts (canvas).
 
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -9,8 +9,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertImage, realImageDeps } from '../../lib/tools/imageConvert';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 export function JpgToPngTool() {
@@ -34,7 +34,6 @@ export function JpgToPngTool() {
     if (!(next.type === 'image/jpeg' || /\.jpe?g$/i.test(next.name))) {
       setFile(null); setError('not-jpg'); return;
     }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setPreview(trackUrl(URL.createObjectURL(next)));
   }
@@ -58,7 +57,7 @@ export function JpgToPngTool() {
       <div style={heroStyle}>
         <h2 id="jpg-to-png-title" style={heroTitleStyle}>{t({ bn: 'জেপিজি থেকে পিএনজি', en: 'JPG to PNG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'JPG ছবিকে PNG ফরম্যাটে রূপান্তর করুন।', en: 'Convert a JPG image to PNG format.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকারের ফাইল', en: 'Any file size' })}</span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="jpg-png-file">{t({ bn: 'JPG ছবি', en: 'JPG image' })}</label>
@@ -71,12 +70,10 @@ export function JpgToPngTool() {
           {t({ bn: 'PNG-তে রূপান্তর করুন', en: 'Convert to PNG' })}
         </Button>
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-jpg' ? t({ bn: 'শুধু JPG ছবি চলবে — .jpg বা .jpeg ফাইল বাছুন।', en: 'Only JPG images work — choose a .jpg or .jpeg file.' })
             : error === 'empty' ? t({ bn: 'ফাইলটি খালি (০ বাইট) — অন্য ফাইল বাছুন।', en: 'The file is empty (0 bytes) — choose another file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
             : t({ bn: 'রূপান্তর করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not convert — the file may be corrupt or unsupported.' })}
         </p>
       ) : null}

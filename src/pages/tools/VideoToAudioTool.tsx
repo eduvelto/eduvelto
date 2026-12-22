@@ -20,7 +20,6 @@ import {
   assertVideoFile,
   formatBytes,
   formatSeconds,
-  MAX_VIDEO_FILE_BYTES,
   sanitizeOutputBase,
 } from '../../lib/tools/videoCommon';
 
@@ -187,9 +186,9 @@ export function VideoToAudioTool() {
     }
     try {
       assertVideoFile(next);
-    } catch (e) {
+    } catch {
       setFile(null);
-      setError(e instanceof Error && /too large/.test(e.message) ? 'too-large' : 'not-video');
+      setError('not-video');
       return;
     }
     setFile(next);
@@ -265,8 +264,7 @@ export function VideoToAudioTool() {
           onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
         />
         <p style={noteStyle}>
-          {t({ bn: 'সর্বোচ্চ ফাইল সাইজ: ', en: 'Maximum file size: ' })}
-          {formatBytes(MAX_VIDEO_FILE_BYTES)}
+          {t({ bn: 'যেকোনো সাইজের ফাইল চলবে — খুব বড় ফাইলে সময় বেশি লাগতে পারে।', en: 'Any file size works — very large files may take longer.' })}
         </p>
       </div>
       {file ? (
@@ -286,11 +284,6 @@ export function VideoToAudioTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-video'
             ? t({ bn: 'একটি ভিডিও ফাইল বাছুন (MP4, WebM বা এ জাতীয়)।', en: 'Choose a video file (MP4, WebM or similar).' })
-            : error === 'too-large'
-              ? t({
-                  bn: 'ফাইলটি অনেক বড় — সর্বোচ্চ 200 MB পর্যন্ত ভিডিও নেওয়া হয়।',
-                  en: 'The file is too large — videos up to 200 MB are accepted.',
-                })
               : t({
                   bn: 'অডিও বের করা যায়নি — ভিডিওতে কোনো সাউন্ড নাও থাকতে পারে, বা এই ব্রাউজারে এই ধরনটি সমর্থিত নয়।',
                   en: 'Could not extract the audio — the video may have no sound track, or this format is not supported in this browser.',

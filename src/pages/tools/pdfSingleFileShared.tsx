@@ -41,7 +41,6 @@ export interface PdfFilePickerProps {
   labelEn: string;
   file: File | null;
   pageCount?: number | null;
-  maxMb: number;
   onFile: (file: File) => void;
   onClear: () => void;
   /** Turn the paste listener off (second picker on a two-file tool,
@@ -108,11 +107,11 @@ export function PdfFilePicker(props: PdfFilePickerProps) {
         <p id={`${props.id}-hint`} style={noteStyle}>
           {t({
             bn: disablePaste
-              ? `ফাইলটি এখানে টেনে ছাড়তেও পারেন — সর্বোচ্চ ${props.maxMb} MB।`
-              : `ফাইলটি এখানে টেনে ছাড়তে বা পেস্টও করতে পারেন — সর্বোচ্চ ${props.maxMb} MB।`,
+              ? 'ফাইলটি এখানে টেনে ছাড়তেও পারেন — যেকোনো আকারের ফাইল চলবে।'
+              : 'ফাইলটি এখানে টেনে ছাড়তে বা পেস্টও করতে পারেন — যেকোনো আকারের ফাইল চলবে।',
             en: disablePaste
-              ? `You can also drag the file here — at most ${props.maxMb} MB.`
-              : `You can also drag the file here or paste it — at most ${props.maxMb} MB.`,
+              ? 'You can also drag the file here — any file size works.'
+              : 'You can also drag the file here or paste it — any file size works.',
           })}
         </p>
         {props.file ? (

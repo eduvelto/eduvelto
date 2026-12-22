@@ -1,6 +1,6 @@
 // Eduvelto — PNG to JPG tool UI (Batch 3, 27 Nov 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Logic in src/lib/tools/imageConvert.ts (canvas). File stays on device.
+// Logic in src/lib/tools/imageConvert.ts (canvas).
 // JPG has no transparency: transparent areas become white (stated here).
 
 import { useEffect, useRef, useState } from 'react';
@@ -10,8 +10,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertImage, realImageDeps } from '../../lib/tools/imageConvert';
 import {
   cardStyle, errorStyle, fmtBytes, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 export function PngToJpgTool() {
@@ -36,7 +36,6 @@ export function PngToJpgTool() {
     if (!(next.type === 'image/png' || /\.png$/i.test(next.name))) {
       setFile(null); setError('not-png'); return;
     }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     setPreview(trackUrl(URL.createObjectURL(next)));
   }
@@ -60,7 +59,7 @@ export function PngToJpgTool() {
       <div style={heroStyle}>
         <h2 id="png-to-jpg-title" style={heroTitleStyle}>{t({ bn: 'পিএনজি থেকে জেপিজি', en: 'PNG to JPG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PNG ছবিকে JPG ফরম্যাটে রূপান্তর করুন।', en: 'Convert a PNG image to JPG format.' })}</p>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত', en: 'Up to 10 MB' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকারের ফাইল', en: 'Any file size' })}</span>
       </div>
       <div>
         <label style={labelStyle} htmlFor="png-jpg-file">{t({ bn: 'PNG ছবি', en: 'PNG image' })}</label>
@@ -77,12 +76,10 @@ export function PngToJpgTool() {
           {t({ bn: 'JPG-তে রূপান্তর করুন', en: 'Convert to JPG' })}
         </Button>
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-png' ? t({ bn: 'শুধু PNG ছবি চলবে — .png ফাইল বাছুন।', en: 'Only PNG images work — choose a .png file.' })
             : error === 'empty' ? t({ bn: 'ফাইলটি খালি (০ বাইট) — অন্য ফাইল বাছুন।', en: 'The file is empty (0 bytes) — choose another file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
             : t({ bn: 'রূপান্তর করা যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not convert — the file may be corrupt or unsupported.' })}
         </p>
       ) : null}

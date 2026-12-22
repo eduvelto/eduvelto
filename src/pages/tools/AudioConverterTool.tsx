@@ -83,8 +83,8 @@ export function AudioConverterTool() {
       setChannels(0);
       setSampleRate(0);
       setError(t({
-        bn: 'একটি অডিও ফাইল বাছুন (MP3, WAV, OGG, M4A বা FLAC; সর্বোচ্চ ২০০ MB)।',
-        en: 'Choose an audio file (MP3, WAV, OGG, M4A or FLAC; at most 200 MB).',
+        bn: 'একটি অডিও ফাইল বাছুন (MP3, WAV, OGG, M4A বা FLAC)। যেকোনো সাইজ চলবে — খুব বড় ফাইলে সময় বেশি লাগতে পারে।',
+        en: 'Choose an audio file (MP3, WAV, OGG, M4A or FLAC). Any size works — very large files may take longer.',
       }));
       return;
     }

@@ -13,11 +13,6 @@
  * real HEIC sample becomes a real JPG.
  */
 
-export const HEIC_MAX_MB = 10;
-
-/** Most photos one batch run accepts. */
-export const HEIC_MAX_BATCH = 20;
-
 export function isHeicFile(file: Blob, name?: string): boolean {
   if (file.type === 'image/heic' || file.type === 'image/heif') return true;
   return typeof name === 'string' && /\.hei[cf]$/i.test(name);
@@ -76,7 +71,7 @@ export interface BatchHeicItem {
   ok: boolean;
   blob?: Blob;
   /** Per-file failure kind when ok is false. */
-  error?: 'not-heic' | 'too-big' | 'failed';
+  error?: 'not-heic' | 'failed';
 }
 
 export interface HeicBatchDeps {
@@ -106,8 +101,6 @@ export async function convertHeicBatch(
     const inputName = file.name ?? 'photo.heic';
     if (!isHeicFile(file, inputName)) {
       items.push({ inputName, outputName: '', ok: false, error: 'not-heic' });
-    } else if (file.size > HEIC_MAX_MB * 1024 * 1024) {
-      items.push({ inputName, outputName: '', ok: false, error: 'too-big' });
     } else if (file.size === 0) {
       items.push({ inputName, outputName: '', ok: false, error: 'failed' });
     } else {

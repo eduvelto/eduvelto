@@ -61,8 +61,8 @@ export const CLICHE_MAP_BN: ClicheReplacement[] = [
 /** A sentence longer than this many words counts as "long". */
 export const LONG_SENTENCE_WORDS = 25;
 
-/** Longest input accepted (characters) — keeps the tool instant. */
-export const MAX_INPUT_LENGTH = 10000;
+// No input-length cap (22 Dec 2026): the analysis is local and scales
+// with the text; very long text simply takes proportionally longer.
 
 export type SentenceVariation = 'single' | 'uniform' | 'varied';
 
@@ -145,9 +145,6 @@ function escapeRegExp(value: string): string {
 function validateInput(input: string): string {
   if (typeof input !== 'string' || input.trim() === '') {
     throw new Error('text must not be empty');
-  }
-  if (input.length > MAX_INPUT_LENGTH) {
-    throw new Error(`text must be ${MAX_INPUT_LENGTH} characters or fewer`);
   }
   return input;
 }

@@ -58,7 +58,7 @@ describe('VideoToJpgTool rendered HTML', () => {
     expect(html).toContain('id="vid-jpg-file"');
     expect(html).toContain('ফ্রেম বাছাই');
     expect(html).toContain('সমান বিরতিতে');
-    expect(html).toContain('ফ্রেমের সংখ্যা (১–১০)');
+    expect(html).toContain('ফ্রেমের সংখ্যা (১–১০০)');
     expect(html).toContain('id="vid-jpg-count"');
     expect(html).toContain('value="3"');
     expect(html).toContain('ফ্রেম বের করুন');
@@ -79,7 +79,7 @@ describe('VideoToJpgTool rendered HTML', () => {
     expect(html).toContain('Video file (MP4, WebM)');
     expect(html).toContain('Frame selection');
     expect(html).toContain('Evenly spaced');
-    expect(html).toContain('Number of frames (1–10)');
+    expect(html).toContain('Number of frames (1–100)');
     expect(html).toContain('Extract frames');
     expect(html).not.toContain('ভিডিও থেকে JPG');
   });

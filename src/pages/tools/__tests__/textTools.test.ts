@@ -200,6 +200,14 @@ describe('emoji picker data', () => {
     expect(searchEmojis('lov')).toContain('❤️');
     expect(searchEmojis('eid')).toContain('🌙');
   });
+  it('search "love" filters down to love emojis only (audit claim check)', () => {
+    const love = searchEmojis('love');
+    expect(love).toEqual(['❤️', '😍', '😘', '🥰', '💕', '💖', '💗', '💓', '💞', '😻']);
+    expect(love.length).toBeLessThan(searchEmojis('').length);
+    expect(love).not.toContain('🐶');
+    expect(love).not.toContain('🍕');
+    expect(searchEmojis(' Love ')).toEqual(love);
+  });
 });
 
 describe('invisibleString', () => {

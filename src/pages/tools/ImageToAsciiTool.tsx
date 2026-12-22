@@ -13,7 +13,6 @@ import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import { CopyBtn } from './eduToolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { loadImageFromFile } from '../../lib/tools/imageCanvas';
-import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
 import { makeSampleImageFile } from '../../lib/tools/imageRoundCorners';
 import {
   ASCII_CHARSETS, ASCII_DEFAULT_WIDTH, ASCII_MAX_WIDTH, ASCII_MIN_WIDTH,
@@ -98,11 +97,6 @@ export function ImageToAsciiTool() {
       setError(t({ bn: 'একটি ছবির ফাইল বাছুন।', en: 'Choose an image file.' }));
       return;
     }
-    if (next.size > MAX_IMAGE_FILE_BYTES) {
-      setFile(null);
-      setError(t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' }));
-      return;
-    }
     setFile(next);
   }
 
@@ -174,8 +168,8 @@ export function ImageToAsciiTool() {
             inputId="ascii-image-file"
             labelBn="ছবিটি এখানে ছাড়ুন"
             labelEn="Drop your image here"
-            hintBn="যেকোনো ছবি চলবে, সর্বোচ্চ ১০ MB। বেশি কনট্রাস্টের ছবি ও সাধারণ আকার সবচেয়ে পরিষ্কার ফল দেয়।"
-            hintEn="Any image up to 10 MB. High-contrast pictures and simple shapes give the clearest results."
+            hintBn="যেকোনো ছবি চলবে। বেশি কনট্রাস্টের ছবি ও সাধারণ আকার সবচেয়ে পরিষ্কার ফল দেয়।"
+            hintEn="Any image works. High-contrast pictures and simple shapes give the clearest results."
             accept="image/*"
             onFiles={(list) => handleFile(list[0] ?? null)}
             below={

@@ -12,7 +12,6 @@ import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import { ButtonRow } from './toolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { canvasToBlob, loadImageFromFile } from '../../lib/tools/imageCanvas';
-import { MAX_IMAGE_FILE_BYTES } from '../../lib/tools/imageTools';
 import { makeSampleImageFile } from '../../lib/tools/imageRoundCorners';
 import {
   detectMetadataMarkers, hasAnyMetadata, isSupportedStripImage, metadataSummary,
@@ -91,11 +90,6 @@ export function RemoveAiMetadataTool() {
     const bad = picked.find((f) => !isSupportedStripImage(f, f.name));
     if (bad) {
       setError(t({ bn: `“${bad.name}” চলবে না — PNG, JPG, WebP, GIF বা BMP ছবি বাছুন। HEIC ছবি আগে HEIC থেকে PNG টুলে রূপান্তর করে নিন।`, en: `“${bad.name}” will not work — choose a PNG, JPG, WebP, GIF or BMP photo. Convert HEIC photos first with the HEIC to PNG tool.` }));
-      return;
-    }
-    const big = picked.find((f) => f.size > MAX_IMAGE_FILE_BYTES);
-    if (big) {
-      setError(t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'One file is over 10 MB — choose a smaller photo.' }));
       return;
     }
     setFiles((prev) => [...prev, ...picked]);
@@ -183,8 +177,8 @@ export function RemoveAiMetadataTool() {
             inputId="ai-metadata-files"
             labelBn="ছবিগুলো এখানে ছাড়ুন"
             labelEn="Drop your images here"
-            hintBn="PNG, JPG, WebP, GIF বা BMP — একসাথে একাধিক ছবি চলবে, প্রতিটি সর্বোচ্চ ১০ MB।"
-            hintEn="PNG, JPG, WebP, GIF or BMP — several at once, each at most 10 MB."
+            hintBn="PNG, JPG, WebP, GIF বা BMP — একসাথে একাধিক ছবি চলবে, একে একে করা হবে।"
+            hintEn="PNG, JPG, WebP, GIF or BMP — several at once, done one by one."
             accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp"
             onFiles={(list) => addFiles(list)}
             below={

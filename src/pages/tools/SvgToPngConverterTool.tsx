@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CopyBtn, LoadExampleBtn, Tiles, ToolSection, errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './eduToolUi';
-import { MAX_IMAGE_FILE_BYTES, looksLikeSvg, parseSvgSize, svgPngSize } from '../../lib/tools/imageTools';
+import { looksLikeSvg, parseSvgSize, svgPngSize } from '../../lib/tools/imageTools';
 import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 
 const EXAMPLE_SVG = `<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
@@ -60,10 +60,6 @@ export function SvgToPngConverterTool() {
     const seq = ++readSeq.current;
     if (!next) return;
     if (next.size === 0) { setError('invalid-svg'); return; }
-    if (next.size > MAX_IMAGE_FILE_BYTES) {
-      setError('too-big');
-      return;
-    }
     const name = next.name.toLowerCase();
     if (!name.endsWith('.svg') && next.type !== 'image/svg+xml') {
       setError('not-svg');
@@ -232,9 +228,7 @@ export function SvgToPngConverterTool() {
 
       {error ? (
         <p style={errorStyle} role="alert">
-          {error === 'too-big'
-            ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
-            : error === 'not-svg'
+          {error === 'not-svg'
               ? t({ bn: 'একটি .svg ফাইল বাছুন।', en: 'Choose a .svg file.' })
               : error === 'read-failed'
                 ? t({ bn: 'ফাইলটি পড়া যায়নি — আবার চেষ্টা করুন।', en: 'Could not read the file — try again.' })

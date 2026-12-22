@@ -21,7 +21,6 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { mergePdfs, getPdfPageCount, parsePageSelection, sanitizePdfFileName, selectedPageCount, type MergeFileInput } from '../../lib/tools/pdfPageOps';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 
-
 const errorStyle: CSSProperties = {
   marginTop: 14,
   color: '#b3261e',
@@ -84,24 +83,7 @@ export function PdfMergerTool() {
     if (pdfs.length < selected.length) {
       setError(t({ bn: 'শুধু PDF ফাইল যোগ করা হয়েছে; অন্য ফাইলগুলো বাদ দেওয়া হয়েছে।', en: 'Only PDF files were added; other files were skipped.' }));
     }
-    if (entries.length + pdfs.length > 25) {
-      setError(t({ bn: 'একসঙ্গে সর্বোচ্চ ২৫টি ফাইল মার্জ করা যায়।', en: 'At most 25 files can be merged at once.' }));
-      return;
-    }
-    const oversize = pdfs.find((f) => f.size > 50 * 1024 * 1024);
-    if (oversize) {
-      setError(t({ bn: `"${oversize.name}" ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।`, en: `"${oversize.name}" is over 50 MB — choose a smaller file.` }));
-      return;
-    }
-    // Total cap (phase2 fix): 25 files x 50 MB could ask the tab
-    // for over a gigabyte of copies and crash it mid-merge.
-    const totalBytes =
-      entries.reduce((sum, e) => sum + e.file.size, 0) +
-      pdfs.reduce((sum, f) => sum + f.size, 0);
-    if (totalBytes > 200 * 1024 * 1024) {
-      setError(t({ bn: 'সব ফাইল মিলিয়ে ২০০ MB-এর বেশি — কম ফাইল বেছে ধাপে ধাপে মার্জ করুন।', en: 'The files add up to over 200 MB — merge fewer files at a time, in steps.' }));
-      return;
-    }
+    // Any number of files, any size (owner order 22 Dec 2026).
     const added: MergeEntry[] = [];
     for (const file of pdfs) {
       try {
@@ -230,7 +212,7 @@ export function PdfMergerTool() {
         {/* Options panel — RIGHT */}
         <div className="ev-pdf2b-opts" style={optionsCardStyle}>
           <ToolStepHeader step="2" titleBn="সেটিংস ঠিক করুন" titleEn="Set your options" />
-          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম। দুই বা ততোধিক PDF — একসাথে সর্বোচ্চ ২৫টি, প্রতিটি সর্বোচ্চ ৫০ MB, সব মিলিয়ে সর্বোচ্চ ২০০ MB।', en: 'The order you set is the order in the final PDF. Two or more PDFs — up to 25 at once, each up to 50 MB, 200 MB in total.' })}</p>
+          <p style={{ ...noteStyle, margin: '0 0 14px' }}>{t({ bn: 'ফাইলের ক্রমই চূড়ান্ত PDF-এর ক্রম। দুই বা ততোধিক PDF — যতগুলো ফাইলই হোক, যেকোনো আকারেরই হোক।', en: 'The order you set is the order in the final PDF. Two or more PDFs — any number of files, any size.' })}</p>
           {entries.length > 0 ? (
             <>
               <Tiles items={[

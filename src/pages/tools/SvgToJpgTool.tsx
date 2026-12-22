@@ -12,7 +12,7 @@ import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
 import { LoadExampleBtn } from './eduToolUi';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { MAX_IMAGE_FILE_BYTES, looksLikeSvg, parseSvgSize, svgPngSize } from '../../lib/tools/imageTools';
+import { looksLikeSvg, parseSvgSize, svgPngSize } from '../../lib/tools/imageTools';
 import {
   rasterizeSvgToJpeg, svgJpgFileName, validateSvgJpgQuality, validateSvgJpgSize,
 } from '../../lib/tools/svgToJpg';
@@ -104,10 +104,6 @@ export function SvgToJpgTool() {
   function handleFile(next: File | null): void {
     clearResults();
     if (!next) return;
-    if (next.size > MAX_IMAGE_FILE_BYTES) {
-      setError(t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' }));
-      return;
-    }
     const name = next.name.toLowerCase();
     if (!name.endsWith('.svg') && next.type !== 'image/svg+xml') {
       setError(t({ bn: 'একটি .svg ফাইল বাছুন।', en: 'Choose a .svg file.' }));

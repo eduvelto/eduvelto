@@ -1,13 +1,12 @@
 // Eduvelto — Resize Signature tool UI (pi7 image-tools build, 5 Dec 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1). Transparent PNG
-// input stays PNG by default; JPG input can output JPG or PNG. All work is
-// in the browser — nothing is uploaded.
+// input stays PNG by default; JPG input can output JPG or PNG.
 import { useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import { ToolSection } from './eduToolUi';
-import { errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle, PrivacyNote, resultStyle } from './toolShared';
+import { errorStyle, gridStyle, inputStyle, labelStyle, noteStyle, resultStyle } from './toolShared';
 import { formatBytes } from '../../lib/tools/imageCanvas';
 import { realImageDeps } from '../../lib/tools/imageConvert';
 import { getSignaturePresetDims, renderSignatureExactBox, signatureDimsFromMm, type SignaturePresetName } from '../../lib/tools/resizeSignature';
@@ -63,11 +62,6 @@ export function ResizeSignatureTool() {
     if (!next.type.startsWith('image/')) {
       setFile(null);
       setError('not-image');
-      return;
-    }
-    if (isOverLimit(next)) {
-      setFile(null);
-      setError('too-big');
       return;
     }
     setFile(next);
@@ -243,8 +237,6 @@ export function ResizeSignatureTool() {
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
               : error === 'bad-target'
                 ? t({ bn: 'সর্বোচ্চ আকার ঠিক নেই — ০-এর বেশি একটি সংখ্যা দিন (যেমন 60), অথবা ফাঁকা রাখুন।', en: 'The maximum size is not valid — enter a number above 0 (e.g. 60), or leave it blank.' })
                 : error === 'target-needs-jpg'
@@ -278,7 +270,6 @@ export function ResizeSignatureTool() {
           <RewardedAdButton lang={lang} durationSeconds={15} onFreeDownload={() => downloadRef.current?.click()} />
         </div>
       ) : null}
-      <PrivacyNote />
     </ToolSection>
   );
 }

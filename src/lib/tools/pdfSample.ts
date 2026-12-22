@@ -9,8 +9,6 @@
 import { downloadBlobInApp } from '../nativeFileDownload';
 import { isNativeApp } from '../isNativeApp';
 
-export const PDF_BATCH_MAX_MB = 50;
-
 /**
  * Trigger a download of a Blob under the given file name.
  *
@@ -96,13 +94,10 @@ export function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-/** Guard shared by the batch-1 file tools: non-empty PDF, size cap. */
+/** Guard shared by the batch-1 file tools: non-empty PDF. Any file size is accepted (owner order 22 Dec 2026). */
 export function validatePdfInput(file: File | Blob | null, name?: string): void {
   if (!(file instanceof Blob) || file.size === 0) {
     throw new Error('Choose a non-empty PDF file first');
-  }
-  if (file.size > PDF_BATCH_MAX_MB * 1024 * 1024) {
-    throw new Error(`This PDF is larger than ${PDF_BATCH_MAX_MB} MB — choose a smaller file`);
   }
   if (typeof name === 'string' && name && !/\.pdf$/i.test(name) && file.type !== 'application/pdf') {
     throw new Error('This tool works on PDF files only — choose a file ending in .pdf');

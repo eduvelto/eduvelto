@@ -1,6 +1,6 @@
 // Eduvelto — Video to JPG tool UI (pi7 image-tools build, 5 Dec 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// Upload a video, pick N evenly spaced frames (1–10) or custom times in
+// Upload a video, pick N evenly spaced frames (1–100) or custom times in
 // seconds, then extract each frame via <video> seek -> canvas -> JPG.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -13,7 +13,7 @@ import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { ToolSection } from './eduToolUi';
 import {
   errorStyle, gridStyle, inputStyle, labelStyle, noteStyle,
-  PrivacyNote, resultStyle,
+  resultStyle,
 } from './toolShared';
 
 interface FrameResult {
@@ -21,8 +21,6 @@ interface FrameResult {
   filename: string;
   time: number;
 }
-
-const VIDEO_LIMIT_MB = 200;
 
 function seekVideo(video: HTMLVideoElement, time: number): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -115,9 +113,9 @@ export function VideoToJpgTool() {
     // ends in a known video extension (Android downloads).
     try {
       assertVideoFile(next);
-    } catch (e) {
+    } catch {
       setFile(null);
-      setError(e instanceof Error && /too large/.test(e.message) ? 'too-big' : 'not-video');
+      setError('not-video');
       return;
     }
     setFile(next);
@@ -231,7 +229,7 @@ export function VideoToJpgTool() {
         {mode === 'even' ? (
           <div>
             <label style={labelStyle} htmlFor="vid-jpg-count">
-              {t({ bn: 'ফ্রেমের সংখ্যা (১–১০)', en: 'Number of frames (1–10)' })}
+              {t({ bn: 'ফ্রেমের সংখ্যা (১–১০০)', en: 'Number of frames (1–100)' })}
             </label>
             <input
               id="vid-jpg-count"
@@ -292,13 +290,11 @@ export function VideoToJpgTool() {
           {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
         </button>
       </div>
-      <PrivacyNote limitMb={VIDEO_LIMIT_MB} />
+      <p style={noteStyle}>{t({ bn: 'যেকোনো সাইজের ফাইল চলবে — খুব বড় ফাইলে সময় বেশি লাগতে পারে।', en: 'Any file size works — very large files may take longer.' })}</p>
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-video'
             ? t({ bn: 'একটি ভিডিও ফাইল বাছুন (MP4, WebM বা এ জাতীয়)।', en: 'Choose a video file (MP4, WebM or similar).' })
-            : error === 'too-big'
-              ? t({ bn: `ভিডিওটি ${VIDEO_LIMIT_MB} MB-এর বেশি — ছোট ফাইল বাছুন।`, en: `The video is over ${VIDEO_LIMIT_MB} MB — choose a smaller file.` })
               : error === 'unreadable'
                 ? t({ bn: 'ভিডিওটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The video could not be read — it may be corrupt or unsupported.' })
                 : error === 'no-duration'
@@ -306,9 +302,9 @@ export function VideoToJpgTool() {
                   : error === 'past-end'
                     ? t({ bn: 'একটি সময় ভিডিওর শেষের পরে — ভিডিওর দৈর্ঘ্যের চেয়ে ছোট সময় দিন।', en: 'One time is past the end of the video — use a smaller time.' })
                     : error === 'bad-count'
-                      ? t({ bn: 'ফ্রেমের সংখ্যা ১ থেকে ১০-এর মধ্যে পূর্ণসংখ্যা দিন।', en: 'Enter a whole number of frames from 1 to 10.' })
+                      ? t({ bn: 'ফ্রেমের সংখ্যা ১ থেকে ১০০-এর মধ্যে পূর্ণসংখ্যা দিন।', en: 'Enter a whole number of frames from 1 to 100.' })
                       : error === 'bad-times'
-                        ? t({ bn: 'সময়গুলো সেকেন্ডে কমা দিয়ে লিখুন, যেমন 1, 2.5, 10 — সর্বোচ্চ ১০টি।', en: 'Write the times in seconds, comma-separated, like 1, 2.5, 10 — at most 10.' })
+                        ? t({ bn: 'সময়গুলো সেকেন্ডে কমা দিয়ে লিখুন, যেমন 1, 2.5, 10 — সর্বোচ্চ ১০০টি।', en: 'Write the times in seconds, comma-separated, like 1, 2.5, 10 — at most 100.' })
                         : t({ bn: 'ফ্রেম বের করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not extract frames — please try again.' })}
         </p>
       ) : null}

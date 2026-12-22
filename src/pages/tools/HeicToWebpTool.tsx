@@ -12,7 +12,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout, PdfBatchDropZone } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { HEIC_CONVERT_MAX_MB, convertHeicToWebp, heicOutputFileName } from '../../lib/tools/heicConvert';
+import { convertHeicToWebp, heicOutputFileName } from '../../lib/tools/heicConvert';
 import { isHeicFile } from '../../lib/tools/heicToJpg';
 import { downloadBlob } from '../../lib/tools/pdfSample';
 import { fmtBytes } from './toolShared';
@@ -45,7 +45,7 @@ export function HeicToWebpTool() {
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(0.85);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<'not-heic' | 'too-big' | 'failed' | null>(null);
+  const [error, setError] = useState<'not-heic' | 'failed' | null>(null);
   const [done, setDone] = useState<boolean>(false);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
@@ -74,11 +74,6 @@ export function HeicToWebpTool() {
     if (!isHeicFile(next, next.name)) {
       setFile(null);
       setError('not-heic');
-      return;
-    }
-    if (next.size > HEIC_CONVERT_MAX_MB * 1024 * 1024) {
-      setFile(null);
-      setError('too-big');
       return;
     }
     setFile(next);
@@ -137,8 +132,8 @@ export function HeicToWebpTool() {
             inputId="heic-webp-file"
             labelBn="HEIC ছবি এখানে ছাড়ুন"
             labelEn="Drop your HEIC photo here"
-            hintBn="একটি .heic বা .heif ফাইল, সর্বোচ্চ ১০ MB।"
-            hintEn="One .heic or .heif file, at most 10 MB. You can also paste one (Ctrl+V)."
+            hintBn="একটি .heic বা .heif ফাইল।"
+            hintEn="One .heic or .heif file. You can also paste one (Ctrl+V)."
             accept=".heic,.heif,image/heic,image/heif"
             onFiles={(list) => handleFile(list[0] ?? null)}
             below={
@@ -175,8 +170,7 @@ export function HeicToWebpTool() {
             <p style={errorStyle} role="alert">
               {error === 'not-heic'
                 ? t({ bn: 'শুধু HEIC/HEIF ছবি চলবে — .heic বা .heif ফাইল বাছুন।', en: 'Only HEIC/HEIF photos work — choose a .heic or .heif file.' })
-                : error === 'too-big'
-                  ? t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The photo is over 10 MB — choose a smaller photo.' })
+
                   : t({ bn: 'রূপান্তর করা যায়নি — ছবিটি নষ্ট হতে পারে বা HEIC নয়। আবার চেষ্টা করুন।', en: 'Could not convert — the photo may be corrupt or not a HEIC file. Please try again.' })}
             </p>
           ) : null}

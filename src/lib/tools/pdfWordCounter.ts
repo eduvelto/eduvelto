@@ -22,7 +22,6 @@ import { extractPdfText } from './pdfToText';
 import { countText } from './textUtils';
 
 export const PDF_WORD_COUNTER_READING_WPM = 238;
-export const PDF_WORD_COUNTER_MAX_PAGES = 50;
 
 export interface TextStats {
   words: number;
@@ -67,7 +66,7 @@ export async function countPdfWords(
   options?: { maxPages?: number },
 ): Promise<PdfWordCountResult> {
   const result = await extractPdfText(file, {
-    maxPages: options?.maxPages ?? PDF_WORD_COUNTER_MAX_PAGES,
+    maxPages: options?.maxPages,
   });
   const stats = countTextStats(result.text);
   return {

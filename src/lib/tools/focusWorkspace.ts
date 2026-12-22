@@ -30,9 +30,12 @@ export interface FocusTask {
 export const FOCUS_TASKS_STORAGE_KEY = 'eduvelto.focusWorkspace.tasks.v1';
 export const FOCUS_NOTES_STORAGE_KEY = 'eduvelto.focusWorkspace.notes.v1';
 
-export const MAX_TASKS = 100;
-export const MAX_TASK_TEXT_LENGTH = 200;
-export const MAX_NOTES_LENGTH = 10000;
+// Raised generously (22 Dec 2026: 100/200/10,000 -> below). Kept at
+// all only because tasks/notes persist in localStorage (~5 MB quota
+// per origin); the caps stop one tool from filling that quota.
+export const MAX_TASKS = 1000;
+export const MAX_TASK_TEXT_LENGTH = 1000;
+export const MAX_NOTES_LENGTH = 100000;
 
 function sanitizeTask(value: unknown): FocusTask | null {
   if (typeof value !== 'object' || value === null) return null;

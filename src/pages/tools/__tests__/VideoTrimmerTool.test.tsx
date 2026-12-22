@@ -62,7 +62,8 @@ describe('VideoTrimmerTool rendered HTML', () => {
     expect(html).toContain('id="video-trim-end-range"');
     expect(html).toContain('কাটুন');
     expect(html).toContain('WebM');
-    expect(html).toContain('200 MB');
+    expect(html).toContain('যেকোনো সাইজের ফাইল চলবে');
+    expect(html).not.toContain('200 MB');
   });
 
   it('empty state shows no download link or result, and start/end are disabled without a video', async () => {

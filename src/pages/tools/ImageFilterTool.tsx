@@ -10,8 +10,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { convertImage, FILTER_LABELS, IMAGE_FILTERS, PIXEL_FILTERS, pixelBlockSize, realImageDeps } from '../../lib/tools/imageConvert';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 export function ImageFilterTool() {
@@ -48,7 +48,6 @@ export function ImageFilterTool() {
     const seq = ++loadSeq.current;
     if (!next) { setFile(null); return; }
     if (next.size === 0 || !next.type.startsWith('image/')) { setFile(null); setError('not-image'); return; }
-    if (isOverLimit(next)) { setFile(null); setError('too-big'); return; }
     setFile(next);
     const url = URL.createObjectURL(next);
     const img = new Image();
@@ -214,11 +213,10 @@ export function ImageFilterTool() {
           {t({ bn: 'মুছে আবার শুরু করুন', en: 'Clear / reset' })}
         </button>
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
+
             : error === 'unreadable' ? t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The image could not be read — it may be corrupt or unsupported.' })
             : t({ bn: 'ফিল্টার প্রয়োগ করা যায়নি — আবার চেষ্টা করুন।', en: 'Could not apply the filter — please try again.' })}
         </p>

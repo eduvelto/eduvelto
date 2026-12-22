@@ -56,10 +56,6 @@ export function ExcelToJsonTool() {
       setError(t({ bn: 'শুধু .xlsx, .xls, .xlsb বা .ods ফাইল দিন।', en: 'Give an .xlsx, .xls, .xlsb or .ods file.' }));
       return;
     }
-    if (file.size > 20 * 1024 * 1024) {
-      setError(t({ bn: 'ফাইলটি খুব বড় — সর্বোচ্চ ২০ MB।', en: 'The file is too large — 20 MB maximum.' }));
-      return;
-    }
     setBusy(true);
     try {
       const buffer = await file.arrayBuffer();

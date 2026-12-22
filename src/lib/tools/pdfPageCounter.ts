@@ -26,9 +26,6 @@ export interface PdfPageCountResult {
   totalSizeBytes: number;
 }
 
-export const PDF_PAGE_COUNTER_MAX_FILES = 100;
-export const PDF_PAGE_COUNTER_MAX_MB = 50;
-
 /** Sheets for double-sided printing: each document starts on a fresh sheet. */
 export function sheetsFor(pages: number): number {
   if (!Number.isInteger(pages) || pages < 0) {
@@ -38,9 +35,10 @@ export function sheetsFor(pages: number): number {
 }
 
 /**
- * Count pages across many PDFs. Never throws for a single bad file —
+ * Count pages across many PDFs — any number of files, any size
+ * (owner order 22 Dec 2026). Never throws for a single bad file —
  * that file gets a null count and an error note. Throws only when
- * the file list itself is empty or over the cap.
+ * the file list itself is empty.
  */
 export async function countPdfPages(
   files: File[],
@@ -48,9 +46,6 @@ export async function countPdfPages(
 ): Promise<PdfPageCountResult> {
   if (!Array.isArray(files) || files.length === 0) {
     throw new Error('Choose at least one PDF file');
-  }
-  if (files.length > PDF_PAGE_COUNTER_MAX_FILES) {
-    throw new Error(`Count up to ${PDF_PAGE_COUNTER_MAX_FILES} files at a time`);
   }
   const { PDFDocument } = await import('pdf-lib');
   const rows: PdfPageCountRow[] = [];
@@ -60,16 +55,6 @@ export async function countPdfPages(
     onProgress?.(done, files.length);
     if (!(file instanceof Blob) || file.size === 0) {
       rows.push({ name: file?.name ?? 'file', pages: null, sheets: null, sizeBytes: 0, error: 'Empty file' });
-      continue;
-    }
-    if (file.size > PDF_PAGE_COUNTER_MAX_MB * 1024 * 1024) {
-      rows.push({
-        name: file.name,
-        pages: null,
-        sheets: null,
-        sizeBytes: file.size,
-        error: `Over ${PDF_PAGE_COUNTER_MAX_MB} MB`,
-      });
       continue;
     }
     try {

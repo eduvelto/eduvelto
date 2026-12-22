@@ -63,7 +63,7 @@ export function WhatsappLinkGeneratorTool() {
         </div>
       ) : null}
       <ButtonRow>
-        <ExampleButton onLoad={() => { setPhone('01712345678'); setMessage('আসসালামু আলাইকুম, Eduvelto সম্পর্কে জানতে চাই।'); }} />
+        <ExampleButton onLoad={() => { setPhone('01712345678'); setMessage(lang === 'bn' ? 'আসসালামু আলাইকুম, Eduvelto সম্পর্কে জানতে চাই।' : 'Assalamu alaikum, I would like to know about Eduvelto.'); }} />
         <ClearButton onClear={() => { setPhone(''); setMessage(''); }} disabled={phone === '' && message === ''} />
       </ButtonRow>
     </section>

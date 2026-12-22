@@ -1,6 +1,6 @@
 // Eduvelto — Photos to Video tool UI (pi7 image-tools build, 5 Dec 2026).
 // Renders inside ToolsDetailPage's PageShell (no own h1 / Breadcrumb).
-// 2–10 photos become a short video: each photo is drawn cover-fit on a
+// 2–100 photos become a short video: each photo is drawn cover-fit on a
 // canvas for 1–5 seconds while canvas.captureStream(30) + MediaRecorder
 // records it. Recording takes real time (photos x seconds) and the
 // progress line says so honestly. The output format is whatever the
@@ -20,8 +20,8 @@ import { parseLocalizedNumber } from '../../lib/tools/banglaDigits';
 import { isMediaRecorderSupported } from '../../lib/tools/videoCommon';
 import { ToolSection } from './eduToolUi';
 import {
-  errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle,
-  PrivacyNote, resultStyle,
+  errorStyle, gridStyle, inputStyle, labelStyle, noteStyle,
+  resultStyle,
 } from './toolShared';
 
 function sleep(ms: number): Promise<void> {
@@ -77,13 +77,7 @@ export function PhotosToVideoTool() {
       setError('not-image');
       return;
     }
-    const big = list.find((f) => isOverLimit(f));
-    if (big) {
-      setFiles([]);
-      setError('too-big');
-      return;
-    }
-    if (list.length < 2 || list.length > 10) {
+    if (list.length < 2 || list.length > 100) {
       setFiles([]);
       setError('count');
       return;
@@ -98,7 +92,7 @@ export function PhotosToVideoTool() {
       return;
     }
     const seconds = parseLocalizedNumber(secondsPerPhoto);
-    if (seconds === null || seconds < 1 || seconds > 5) {
+    if (seconds === null || seconds < 1 || seconds > 10) {
       setError('bad-seconds');
       return;
     }
@@ -168,8 +162,8 @@ export function PhotosToVideoTool() {
       id="photos-to-video-title"
       titleBn="ছবি থেকে ভিডিও"
       titleEn="Photos to Video"
-      descBn="২–১০টি ছবি দিয়ে ছোট ভিডিও বানান — প্রতিটি ছবি ১–৫ সেকেন্ড করে দেখাবে। রেকর্ড হতে আসল সময় লাগে (ছবি × সেকেন্ড), তাই ধৈর্য ধরুন।"
-      descEn="Make a short video from 2–10 photos — each photo shows for 1–5 seconds. Recording takes real time (photos × seconds), so please wait."
+      descBn="২–১০০টি ছবি দিয়ে ভিডিও বানান — প্রতিটি ছবি ১–১০ সেকেন্ড করে দেখাবে। রেকর্ড হতে আসল সময় লাগে (ছবি × সেকেন্ড), তাই ধৈর্য ধরুন।"
+      descEn="Make a video from 2–100 photos — each photo shows for 1–10 seconds. Recording takes real time (photos × seconds), so please wait."
     >
       <div style={gridStyle}>
         <div
@@ -179,7 +173,7 @@ export function PhotosToVideoTool() {
           style={dragOver ? { outline: '2px dashed var(--teal)', outlineOffset: 4, borderRadius: 8 } : undefined}
         >
           <label style={labelStyle} htmlFor="photos-video-files">
-            {t({ bn: 'ছবির ফাইল (২–১০টি)', en: 'Photo files (2–10)' })}
+            {t({ bn: 'ছবির ফাইল (২–১০০টি)', en: 'Photo files (2–100)' })}
           </label>
           <input
             id="photos-video-files"
@@ -194,7 +188,7 @@ export function PhotosToVideoTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="photos-video-seconds">
-            {t({ bn: 'প্রতি ছবিতে সেকেন্ড (১–৫)', en: 'Seconds per photo (1–5)' })}
+            {t({ bn: 'প্রতি ছবিতে সেকেন্ড (১–১০)', en: 'Seconds per photo (1–10)' })}
           </label>
           <input
             id="photos-video-seconds"
@@ -253,17 +247,15 @@ export function PhotosToVideoTool() {
           {progress}
         </p>
       ) : null}
-      <PrivacyNote />
+      <p style={noteStyle}>{t({ bn: 'যেকোনো সাইজের ফাইল চলবে — খুব বড় ফাইলে সময় বেশি লাগতে পারে।', en: 'Any file size works — very large files may take longer.' })}</p>
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'শুধু ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose image files only (JPG, PNG, WebP or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'One file is over 10 MB — choose a smaller file.' })
               : error === 'count'
-                ? t({ bn: '২ থেকে ১০টি ছবি বাছুন।', en: 'Choose 2 to 10 photos.' })
+                ? t({ bn: '২ থেকে ১০০টি ছবি বাছুন।', en: 'Choose 2 to 100 photos.' })
                 : error === 'bad-seconds'
-                  ? t({ bn: 'প্রতি ছবিতে ১ থেকে ৫ সেকেন্ড দিন।', en: 'Enter 1 to 5 seconds per photo.' })
+                  ? t({ bn: 'প্রতি ছবিতে ১ থেকে ১০ সেকেন্ড দিন।', en: 'Enter 1 to 10 seconds per photo.' })
                   : error === 'no-recorder'
                   ? t({ bn: 'এই ব্রাউজারে ভিডিও রেকর্ড করা যায় না — আধুনিক ব্রাউজার (Chrome/Firefox) ব্যবহার করুন।', en: 'This browser cannot record video — use a modern browser (Chrome/Firefox).' })
                   : t({ bn: 'ভিডিও বানানো যায়নি — আবার চেষ্টা করুন।', en: 'Could not make the video — please try again.' })}

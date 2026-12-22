@@ -15,8 +15,8 @@ import {
   maxImageEdgePx,
   presetSettings,
   resolveCompressSettings,
-  targetLadderSteps,
-  targetQualitySteps,
+  adjustTargetSettings,
+  planTargetSettings,
   type PdfCompressProgress,
 } from '../../tools/pdfCompressor';
 
@@ -97,7 +97,9 @@ describe('compressPdf', () => {
     const result = await compressPdf(pdf, { targetBytes: 100 });
     expect(result.targetBytes).toBe(100);
     expect(result.targetMet).toBe(false);
-    expect(result.attempts).toBeGreaterThan(1);
+    // One planned pass only: no images to re-encode, so a second
+    // pass could not help (old ladder ran up to 6).
+    expect(result.attempts).toBe(1);
     expect(result.newBytes).toBeLessThanOrEqual(result.originalBytes);
   });
 
@@ -200,33 +202,65 @@ describe('compression levels and presets (pure)', () => {
     expect(clampDpi(150)).toBe(150);
   });
 
-  it('targetQualitySteps starts at the requested quality, then steps down in fine 0.1 steps, max 6', () => {
-    expect(targetQualitySteps(0.7)).toEqual([0.7, 0.6, 0.5, 0.4, 0.3, 0.2]);
-    expect(targetQualitySteps(0.85)).toEqual([0.85, 0.8, 0.7, 0.6, 0.5, 0.4]);
-    expect(targetQualitySteps(0.5)).toEqual([0.5, 0.4, 0.3, 0.2, 0.1]);
-    expect(targetQualitySteps(0.1)).toEqual([0.1]);
+  it('planTargetSettings: generous target keeps the chosen settings (one pass, best quality)', () => {
+    const plan = planTargetSettings({
+      originalBytes: 10_000_000,
+      effectiveTargetBytes: 9_000_000,
+      images: [{ width: 1200, height: 1600, pageLongPt: 842 }],
+      imageBytes: 9_500_000,
+      bytesPerPixel: 0.3,
+      referenceQuality: 0.72,
+      startQuality: 0.85,
+      startDpi: 300,
+    });
+    expect(plan.imageQuality).toBe(0.85);
+    expect(plan.maxDpi).toBe(300);
   });
 
-  it('targetLadderSteps steps DPI down alongside quality (P1-1)', () => {
-    expect(targetLadderSteps(0.85, 300)).toEqual([
-      { imageQuality: 0.85, maxDpi: 300 },
-      { imageQuality: 0.8, maxDpi: 300 },
-      { imageQuality: 0.7, maxDpi: 150 },
-      { imageQuality: 0.6, maxDpi: 150 },
-      { imageQuality: 0.5, maxDpi: 72 },
-      { imageQuality: 0.4, maxDpi: 72 },
-    ]);
-    expect(targetLadderSteps(0.7, 150)).toEqual([
-      { imageQuality: 0.7, maxDpi: 150 },
-      { imageQuality: 0.6, maxDpi: 150 },
-      { imageQuality: 0.5, maxDpi: 72 },
-      { imageQuality: 0.4, maxDpi: 72 },
-      { imageQuality: 0.3, maxDpi: 72 },
-      { imageQuality: 0.2, maxDpi: 72 },
-    ]);
-    // DPI never rises above the start DPI, even at the top rung.
-    expect(targetLadderSteps(0.85, 200)[0]).toEqual({ imageQuality: 0.85, maxDpi: 200 });
-    expect(targetLadderSteps(0.85, 200)[2]).toEqual({ imageQuality: 0.7, maxDpi: 150 });
+  it('planTargetSettings: tight target computes lower DPI/quality up front, estimate near target', () => {
+    // 100 scanned pages, A4, 1700x2200 images (~200 DPI), 80 MB file,
+    // target 15 MB (owner screenshot case, scaled down).
+    const images = Array.from({ length: 100 }, () => ({ width: 1700, height: 2200, pageLongPt: 842 }));
+    const plan = planTargetSettings({
+      originalBytes: 80_000_000,
+      effectiveTargetBytes: 15_000_000,
+      images,
+      imageBytes: 79_000_000,
+      bytesPerPixel: 0.25,
+      referenceQuality: 0.72,
+      startQuality: 0.85,
+      startDpi: 300,
+    });
+    expect(plan.maxDpi).toBeLessThan(300);
+    expect(plan.maxDpi).toBeGreaterThanOrEqual(36);
+    expect(plan.imageQuality).toBeLessThanOrEqual(0.85);
+    expect(plan.imageQuality).toBeGreaterThan(0.4);
+    // Model estimate lands at/under the target, not wildly under.
+    expect(plan.estimatedBytes).toBeLessThanOrEqual(15_000_000);
+    expect(plan.estimatedBytes).toBeGreaterThan(10_000_000);
+  });
+
+  it('planTargetSettings: hopeless target goes to the floor in one pass', () => {
+    const plan = planTargetSettings({
+      originalBytes: 50_000_000,
+      effectiveTargetBytes: 100_000,
+      images: [{ width: 2000, height: 2800, pageLongPt: 842 }],
+      imageBytes: 10_000_000,
+      bytesPerPixel: 0.3,
+      referenceQuality: 0.72,
+      startQuality: 0.85,
+      startDpi: 300,
+    });
+    expect(plan.maxDpi).toBe(36);
+    expect(plan.imageQuality).toBe(0.1);
+  });
+
+  it('adjustTargetSettings scales down by the miss ratio, never up', () => {
+    const adjusted = adjustTargetSettings({ imageQuality: 0.72, maxDpi: 150 }, 20_000_000, 15_000_000);
+    expect(adjusted.maxDpi).toBeLessThan(150);
+    expect(adjusted.maxDpi).toBeGreaterThan(100);
+    expect(adjusted.imageQuality).toBeLessThan(0.72);
+    expect(adjusted.imageQuality).toBeGreaterThan(0.6);
   });
 
   it('stripMetadata clears title/author and keeps the PDF readable', async () => {
@@ -302,14 +336,14 @@ describe('compressPdf progress callback (17 Dec 2026 depth slice)', () => {
     expect(saving?.pagesDone).toBe(2);
   });
 
-  it('target mode reports the ladder length as attemptsTotal', async () => {
+  it('target mode runs one planned pass, never a 6-rung ladder', async () => {
     const pdf = await makePdf(1);
     const seen: PdfCompressProgress[] = [];
-    // Unreachable target: the whole ladder runs.
+    // Unreachable target, no images: exactly one pass.
     const result = await compressPdf(pdf, { targetBytes: 10, onProgress: (p) => seen.push(p) });
-    expect(result.attempts).toBeGreaterThan(1);
-    expect(Math.max(...seen.map((p) => p.attemptsTotal))).toBe(result.attempts);
-    expect(Math.max(...seen.map((p) => p.attempt))).toBe(result.attempts);
+    expect(result.attempts).toBe(1);
+    expect(Math.max(...seen.map((p) => p.attemptsTotal))).toBe(1);
+    expect(Math.max(...seen.map((p) => p.attempt))).toBe(1);
   });
 });
 

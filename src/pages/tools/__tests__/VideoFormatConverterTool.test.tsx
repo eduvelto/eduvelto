@@ -60,7 +60,8 @@ describe('VideoFormatConverterTool rendered HTML', () => {
     expect(html).toContain('id="video-convert-format"');
     expect(html).toContain('রূপান্তর করুন');
     expect(html).toContain('এই ব্রাউজারে যা করা যায়');
-    expect(html).toContain('200 MB');
+    expect(html).toContain('যেকোনো সাইজের ফাইল চলবে');
+    expect(html).not.toContain('200 MB');
   });
 
   it('reports honestly that nothing is supported where there is no MediaRecorder', async () => {

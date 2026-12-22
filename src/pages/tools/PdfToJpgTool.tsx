@@ -14,15 +14,15 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   baseNameOf, getPdfInfo, imageFileName, isPdfFile, renderPdfToJpegs, scaleForDpi,
-  PDF_TO_JPG_MAX_MB, PDF_TO_JPG_MAX_PAGES, type PdfInfo, type RenderedPage,
+  type PdfInfo, type RenderedPage,
 } from '../../lib/tools/pdfToJpg';
 import { parsePageSelection } from '../../lib/tools/pdfSplitter';
 import { PdfFilePicker } from './pdfSingleFileShared';
 import { formatFileSize } from '../../lib/tools/pdfSample';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 interface RenderedJpg {
@@ -122,9 +122,7 @@ export function PdfToJpgTool() {
     } catch (e) {
       const message = e instanceof Error ? e.message : 'failed';
       setError(
-        message.includes('converts up to')
-          ? 'too-many-pages'
-          : message.includes('password-protected')
+        message.includes('password-protected')
             ? 'password-protected'
             : message.includes('Invalid') || message.includes('out of range') || message.includes('Select at least')
               ? 'bad-range'
@@ -169,22 +167,13 @@ export function PdfToJpgTool() {
       setError('not-pdf');
       return;
     }
-    if (isOverLimit(next, PDF_TO_JPG_MAX_MB)) {
-      setFile(null);
-      setError('too-big');
-      return;
-    }
     setFile(next);
     setOutputBase(baseNameOf(next.name));
     try {
       const pdfInfo = await getPdfInfo(next);
       setInfo(pdfInfo);
-      if (pdfInfo.pageCount > PDF_TO_JPG_MAX_PAGES) {
-        // Too many to convert all at once — show the range box and
-        // let the user pick up to 50 pages instead of refusing.
-        setError('pick-range');
-        return;
-      }
+      // Every page converts, however many there are; the range box
+      // below can narrow it afterwards.
       await renderAll(next, scale, quality, pdfInfo.pageCount, '');
     } catch (e) {
       const message = e instanceof Error ? e.message : 'failed';
@@ -206,7 +195,7 @@ export function PdfToJpgTool() {
         <h2 id="pdf-to-jpg-title" style={heroTitleStyle}>{t({ bn: 'পিডিএফ থেকে জেপিজি', en: 'PDF to JPG' })}</h2>
         <p style={heroDescStyle}>{t({ bn: 'PDF-এর পাতাগুলোকে JPG ছবিতে রূপান্তর করুন।', en: 'Convert PDF pages into JPG images.' })}</p>
         <span style={trustChipStyle}>PDF.js (Mozilla) • 5.4.624</span>
-        <span style={trustChipStyle}>{t({ bn: '১০ MB পর্যন্ত, একবারে সর্বোচ্চ ৫০ পাতা', en: 'Up to 10 MB, max 50 pages at a time' })}</span>
+        <span style={trustChipStyle}>{t({ bn: 'যেকোনো আকার, যত পাতাই হোক', en: 'Any size, any number of pages' })}</span>
       </div>
       <PdfFilePicker
         id="pdf-jpg-file"
@@ -214,7 +203,6 @@ export function PdfToJpgTool() {
         labelEn="PDF file"
         file={file}
         pageCount={info?.pageCount ?? null}
-        maxMb={PDF_TO_JPG_MAX_MB}
         onFile={(f) => void handleFile(f)}
         onClear={() => void handleFile(null)}
       />
@@ -334,13 +322,9 @@ export function PdfToJpgTool() {
           </div>
         </div>
       ) : null}
-      <PrivacyNote limitMb={PDF_TO_JPG_MAX_MB} />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট পিডিএফ বাছুন।', en: 'The file is over 10 MB — choose a smaller PDF.' })
-            : error === 'pick-range' ? t({ bn: 'এই পিডিএফে ৫০টির বেশি পাতা আছে — নিচে পাতার পরিসর লিখে একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর করুন (যেমন 1-50)।', en: 'This PDF has more than 50 pages — enter a page range below to convert up to 50 pages at a time (e.g. 1-50).' })
-            : error === 'too-many-pages' ? t({ bn: 'একবারে সর্বোচ্চ ৫০ পাতা রূপান্তর করা যায় — ৫০ পাতা বা তার কমের পরিসর বাছুন (যেমন 1-50)।', en: 'At most 50 pages can be converted at once — choose a range of 50 pages or fewer (e.g. 1-50).' })
             : error === 'bad-range' ? t({ bn: 'পাতার পরিসর ঠিক নেই — এই পিডিএফের পাতা অনুযায়ী যেমন "1-3, 5" বা "১-৩, ৫" লিখুন।', en: 'The page range is not valid — write it like "1-3, 5" within this PDF’s pages.' })
             : error === 'password-protected' ? t({ bn: 'এই পিডিএফে পাসওয়ার্ড দেওয়া আছে — আগে পাসওয়ার্ড সরিয়ে নিন।', en: 'This PDF is password-protected — remove the password first.' })
             : error === 'unreadable' ? t({ bn: 'এই ফাইলটি পিডিএফ হিসেবে পড়া যায়নি — ফাইলটি নষ্ট বা পিডিএফ নয়।', en: 'This file could not be read as a PDF — it may be corrupt or not a PDF.' })

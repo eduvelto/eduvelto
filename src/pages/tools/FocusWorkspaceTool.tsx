@@ -383,7 +383,7 @@ export function FocusWorkspaceTool() {
         <div>
           <p style={labelStyle}>{t({ bn: 'কাজের তালিকা', en: 'To-do list' })}</p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input id="fw-new-task" style={{ ...inputStyle, flex: '1 1 180px', width: 'auto' }} type="text" maxLength={200}
+            <input id="fw-new-task" style={{ ...inputStyle, flex: '1 1 180px', width: 'auto' }} type="text" maxLength={1000}
               value={newTask} onChange={(e) => setNewTask(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); submitTask(); } }}
               placeholder={t({ bn: 'নতুন কাজ লিখুন', en: 'Write a new task' })}
@@ -421,7 +421,7 @@ export function FocusWorkspaceTool() {
         <div>
           <label style={labelStyle} htmlFor="fw-notes">{t({ bn: 'দ্রুত নোট', en: 'Quick notes' })}</label>
           <textarea id="fw-notes" style={{ ...inputStyle, minHeight: 160, resize: 'vertical', lineHeight: 1.6 }}
-            value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={10000}
+            value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={100000}
             placeholder={t({ bn: 'এখানে নোট লিখুন — লেখা নিজে থেকে সংরক্ষিত হয়', en: 'Write notes here — they save as you type' })} />
           <p style={noteStyle}>{t({
             bn: 'কাজের তালিকা ও নোট এই ব্রাউজারেই সংরক্ষিত থাকে; অন্য ডিভাইস বা অন্য ব্রাউজারে এগুলো দেখা যাবে না।',

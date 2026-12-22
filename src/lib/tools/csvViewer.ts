@@ -7,6 +7,8 @@
 
 import { csvOverview, parseCsv, serializeCsv, summarizeColumns, type ColumnSummary, type CsvOverview, type CsvTable } from './csvData';
 
+// Display-only cap KEPT: rendering more table rows than this makes
+// the page unusable; the full file is still parsed (no size cap).
 export const CSV_VIEWER_DISPLAY_LIMIT = 500;
 
 export interface CsvViewerResult {

@@ -10,8 +10,8 @@ import RewardedAdButton from '../../components/RewardedAdButton';
 import { containPickPoint, hexToRgb, rgbToHex, rgbToHsl } from '../../lib/tools/imageConvert';
 import {
   cardStyle, CopyButton, errorStyle, gridStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, previewStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, previewStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 
 interface Picked { r: number; g: number; b: number; x: number; y: number; a?: number; }
@@ -37,7 +37,6 @@ export function ImageColorPickerTool() {
     setImgUrl(null);
     if (!next) return;
     if (!next.type.startsWith('image/')) { setError('not-image'); return; }
-    if (isOverLimit(next)) { setError('too-big'); return; }
     const url = URL.createObjectURL(next);
     const img = new Image();
     img.onload = () => {
@@ -155,7 +154,7 @@ export function ImageColorPickerTool() {
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image' ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 10 MB — choose a smaller file.' })
+
             : t({ bn: 'ছবিটি পড়া যায়নি — ফাইলটি নষ্ট বা অসমর্থিত হতে পারে।', en: 'The image could not be read — it may be corrupt or unsupported.' })}
         </p>
       ) : null}
@@ -212,7 +211,6 @@ export function ImageColorPickerTool() {
           </div>
         </div>
       ) : null}
-      <PrivacyNote />
     </section>
   );
 }

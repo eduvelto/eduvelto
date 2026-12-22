@@ -14,16 +14,16 @@ describe('computeTotalDuration', () => {
     expect(computeTotalDuration(5, 2)).toBe(10);
   });
 
-  it('accepts the edges: 2 photos x 1s and 10 photos x 5s', () => {
+  it('accepts the edges: 2 photos x 1s and 100 photos x 10s', () => {
     expect(computeTotalDuration(2, 1)).toBe(2);
-    expect(computeTotalDuration(10, 5)).toBe(50);
+    expect(computeTotalDuration(100, 10)).toBe(1000);
   });
 
-  it('rejects fewer than 2 / more than 10 photos and seconds outside 1–5', () => {
-    expect(() => computeTotalDuration(1, 2)).toThrow(/2 to 10/);
-    expect(() => computeTotalDuration(11, 2)).toThrow(/2 to 10/);
-    expect(() => computeTotalDuration(3, 0)).toThrow(/1 to 5/);
-    expect(() => computeTotalDuration(3, 6)).toThrow(/1 to 5/);
+  it('rejects fewer than 2 / more than 100 photos and seconds outside 1–10', () => {
+    expect(() => computeTotalDuration(1, 2)).toThrow(/2 to 100/);
+    expect(() => computeTotalDuration(101, 2)).toThrow(/2 to 100/);
+    expect(() => computeTotalDuration(3, 0)).toThrow(/1 to 10/);
+    expect(() => computeTotalDuration(3, 11)).toThrow(/1 to 10/);
   });
 });
 

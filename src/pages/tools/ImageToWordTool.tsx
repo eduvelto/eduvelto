@@ -13,8 +13,8 @@ import { buildImagesDocx, docxImageType, type DocxImageEntry } from '../../lib/t
 import { canvasToBlob, loadImageFromFile } from '../../lib/tools/imageCanvas';
 import { ToolSection } from './eduToolUi';
 import {
-  errorStyle, gridStyle, inputStyle, isOverLimit, labelStyle, noteStyle,
-  PrivacyNote, resultStyle,
+  errorStyle, gridStyle, inputStyle, labelStyle, noteStyle,
+  resultStyle,
 } from './toolShared';
 
 export function ImageToWordTool() {
@@ -39,12 +39,6 @@ export function ImageToWordTool() {
     if (bad) {
       setFiles([]);
       setError('not-image');
-      return;
-    }
-    const big = list.find((f) => isOverLimit(f));
-    if (big) {
-      setFiles([]);
-      setError('too-big');
       return;
     }
     setFiles(list);
@@ -74,7 +68,9 @@ export function ImageToWordTool() {
     setResultUrl(null);
     setResult(null);
     try {
-      const entries = await Promise.all(files.map((f) => toDocxEntry(f)));
+      // One by one, so a long batch does not decode every photo at once.
+      const entries = [];
+      for (const f of files) entries.push(await toDocxEntry(f));
       const blob = await buildImagesDocx(entries);
       setResult({ count: entries.length, bytes: blob.size });
       setResultUrl(URL.createObjectURL(blob));
@@ -119,13 +115,11 @@ export function ImageToWordTool() {
           {t({ bn: 'Word ফাইল বানান', en: 'Build Word file' })}
         </Button>
       </div>
-      <PrivacyNote />
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-image'
             ? t({ bn: 'একটি ছবির ফাইল বাছুন (JPG, PNG, WebP বা এ জাতীয়)।', en: 'Choose an image file (JPG, PNG, WebP or similar).' })
-            : error === 'too-big'
-              ? t({ bn: 'একটি ফাইল ১০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'One file is over 10 MB — choose a smaller file.' })
+
               : t({ bn: 'Word ফাইল বানানো যায়নি — ফাইলগুলো নষ্ট বা অসমর্থিত হতে পারে।', en: 'Could not build the Word file — the files may be corrupt or unsupported.' })}
         </p>
       ) : null}

@@ -2,8 +2,7 @@
 // tools batch 2).
 //
 // Pick files, list them with sizes, remove any, and download one
-// valid .zip — everything in the browser with JSZip, nothing
-// uploaded. Entry names are sanitised and de-duplicated by the
+// valid .zip with JSZip. Entry names are sanitised and de-duplicated by the
 // pure helpers in lib/tools/zipMaker.ts.
 import { useEffect, useRef, useState } from 'react';
 import JSZip from 'jszip';
@@ -38,11 +37,8 @@ export function ZipMakerTool() {
     setError('');
     setDoneUrl('');
     const incoming = Array.from(list);
-    const newTotal = files.reduce((sum, f) => sum + f.file.size, 0) + incoming.reduce((sum, f) => sum + f.size, 0);
-    if (newTotal > 200 * 1024 * 1024) {
-      setError(t({ bn: 'সব ফাইল মিলে ২০০ MB-এর বেশি — কম ফাইল বাছুন, নইলে ট্যাব আটকে যেতে পারে।', en: 'The files together are over 200 MB — pick fewer files so the tab does not freeze.' }));
-      return;
-    }
+    // No total-size cap (22 Dec 2026): zipping is attempted at any
+    // size; makeZip reports honestly if the device runs out of memory.
     setFiles((prev) => {
       const all = [...prev.map((p) => p.file), ...incoming];
       const names = dedupeEntryNames(all.map((f) => f.name));
@@ -107,7 +103,7 @@ export function ZipMakerTool() {
             e.target.value = '';
           }}
         />
-        <p style={noteStyle}>{t({ bn: 'একসাথে অনেক ফাইল বাছতে পারেন। ছবি, ডকুমেন্ট, যেকোনো ফাইলই চলবে। সব মিলে সর্বোচ্চ ২০০ MB।', en: 'You can pick many files at once. Images, documents, any file works. Up to 200 MB in total.' })}</p>
+        <p style={noteStyle}>{t({ bn: 'একসাথে অনেক ফাইল বাছতে পারেন। ছবি, ডকুমেন্ট, যেকোনো ফাইলই চলবে, যেকোনো সাইজে — খুব বড় ফাইলে সময় বেশি লাগতে পারে।', en: 'You can pick many files at once. Images, documents, any file works, at any size — very large files may take longer.' })}</p>
       </div>
 
       {files.length > 0 ? (

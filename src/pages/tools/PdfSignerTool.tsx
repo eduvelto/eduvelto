@@ -167,11 +167,6 @@ export function PdfSignerTool() {
     clearResults();
     setItems(emptyItems());
     setOutputName('');
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null); setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -300,10 +295,6 @@ export function PdfSignerTool() {
       setError(t({ bn: 'স্বাক্ষরের ছবি PNG, JPG বা WebP হতে হবে।', en: 'The signature image must be PNG, JPG or WebP.' }));
       return;
     }
-    if (f.size > 10 * 1024 * 1024) {
-      setError(t({ bn: 'ছবিটি ১০ MB-এর বেশি — ছোট ছবি বাছুন।', en: 'The image is over 10 MB — choose a smaller image.' }));
-      return;
-    }
     void fileToStampImage(f)
       .then((img) => {
         clearResults();
@@ -357,8 +348,8 @@ export function PdfSignerTool() {
           inputId="pdf-sign-file"
           labelBn="PDF ফাইল এখানে ছাড়ুন"
           labelEn="Drop your PDF here"
-          hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-          hintEn="Or click to choose a file — at most 50 MB."
+          hintBn="অথবা ক্লিক করে ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে।"
+          hintEn="Or click to choose a file — any file size works."
           onFiles={(files) => void handleFiles(files)}
           below={
             <ButtonRow>

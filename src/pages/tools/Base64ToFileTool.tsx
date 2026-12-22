@@ -11,7 +11,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, noteStyle } from './toolUi';
 import { PdfBatchLayout } from './PdfBatchLayout';
 import RewardedAdButton from '../../components/RewardedAdButton';
-import { decodeBase64ToFile, BASE64_TO_FILE_MAX_CHARS, type DecodedFile } from '../../lib/tools/base64ToFile';
+import { decodeBase64ToFile, type DecodedFile } from '../../lib/tools/base64ToFile';
 import { downloadBlob, formatFileSize } from '../../lib/tools/pdfSample';
 
 /** A 1x1 red PNG, for the "Try an example" button. */
@@ -84,10 +84,6 @@ export function Base64ToFileTool() {
     const text = input.trim();
     if (text.length === 0) {
       setError(t({ bn: 'আগে Base64 লেখা বা data URL বসান।', en: 'Paste a Base64 string or data URL first.' }));
-      return;
-    }
-    if (text.length > BASE64_TO_FILE_MAX_CHARS) {
-      setError(t({ bn: 'লেখাটি অনেক বড় — ৫০ লাখ অক্ষরের মধ্যে রাখুন।', en: 'The text is too long — keep it under 5,000,000 characters.' }));
       return;
     }
     setBusy(true);

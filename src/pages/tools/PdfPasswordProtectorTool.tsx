@@ -12,12 +12,12 @@ import { Button } from '../../components/ui';
 import RewardedAdButton from '../../components/RewardedAdButton';
 import {
   checkProtectedPdf, isPdfFile, protectPdf, validateProtectOptions,
-  PDF_PROTECT_MAX_MB, PDF_PROTECT_MIN_PASSWORD,
+  PDF_PROTECT_MIN_PASSWORD,
 } from '../../lib/tools/pdfPasswordProtector';
 import {
   cardStyle, errorStyle, headlineLabelStyle, headlineStyle,
-  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, isOverLimit, labelStyle,
-  noteStyle, PrivacyNote, resultStyle, Tile, tileGridStyle, trustChipStyle,
+  heroDescStyle, heroStyle, heroTitleStyle, inputStyle, labelStyle,
+  noteStyle, resultStyle, Tile, tileGridStyle, trustChipStyle,
 } from './toolShared';
 import { PdfFilePicker, PdfOutputNameField } from './pdfSingleFileShared';
 import { sanitizePdfFileName } from '../../lib/tools/pdfPageOps';
@@ -64,11 +64,6 @@ export function PdfPasswordProtectorTool() {
     if (!isPdfFile(next, next.name)) {
       setFile(null);
       setError('not-pdf');
-      return;
-    }
-    if (isOverLimit(next, PDF_PROTECT_MAX_MB)) {
-      setFile(null);
-      setError('too-big');
       return;
     }
     setFile(next);
@@ -126,7 +121,6 @@ export function PdfPasswordProtectorTool() {
         labelBn="পিডিএফ ফাইল"
         labelEn="PDF file"
         file={file}
-        maxMb={PDF_PROTECT_MAX_MB}
         onFile={(f) => handleFile(f)}
         onClear={() => handleFile(null)}
       />
@@ -172,7 +166,6 @@ export function PdfPasswordProtectorTool() {
           {t({ bn: 'পাসওয়ার্ড বসান', en: 'Protect PDF' })}
         </Button>
       </div>
-      <PrivacyNote limitMb={PDF_PROTECT_MAX_MB} />
       <p style={noteStyle}>
         {t({
           bn: 'পাসওয়ার্ড ভুলে গেলে ফাইলটি আর খোলা যাবে না, তাই কোথাও লিখে রাখুন।',
@@ -182,7 +175,6 @@ export function PdfPasswordProtectorTool() {
       {error ? (
         <p style={errorStyle} role="alert">
           {error === 'not-pdf' ? t({ bn: 'শুধু পিডিএফ ফাইল চলবে — একটি .pdf ফাইল বাছুন।', en: 'Only PDF files work — choose a .pdf file.' })
-            : error === 'too-big' ? t({ bn: 'ফাইলটি ১০ MB-এর বেশি — ছোট পিডিএফ বাছুন।', en: 'The file is over 10 MB — choose a smaller PDF.' })
             : error === 'mismatch' ? t({ bn: 'দুইবার লেখা পাসওয়ার্ড মিলছে না — আবার লিখুন।', en: 'The two passwords do not match — please type them again.' })
             : error === 'short' ? t({ bn: `পাসওয়ার্ড কমপক্ষে ${PDF_PROTECT_MIN_PASSWORD} অক্ষরের হতে হবে।`, en: `The password must be at least ${PDF_PROTECT_MIN_PASSWORD} characters.` })
             : error === 'too-long' ? t({ bn: 'পাসওয়ার্ডটি বেশি লম্বা — সর্বোচ্চ প্রায় ১২৭টি ইংরেজি অক্ষর বা ৪২টি বাংলা অক্ষর চলবে। এর চেয়ে লম্বা পাসওয়ার্ড দিলে ফাইলটি আর খোলা যাবে না, তাই ছোট পাসওয়ার্ড দিন।', en: 'The password is too long — at most about 127 English characters or 42 Bangla characters work. A longer password would make a file that cannot be opened, so please use a shorter one.' })

@@ -63,10 +63,6 @@ export function CsvViewerTool() {
   }
 
   function loadFile(file: File): void {
-    if (file.size > 10 * 1024 * 1024) {
-      setError(t({ bn: 'ফাইলটি খুব বড় — সর্বোচ্চ ১০ MB।', en: 'The file is too large — 10 MB maximum.' }));
-      return;
-    }
     file.text().then((text) => {
       setInput(text);
       run(text);

@@ -118,10 +118,6 @@ export function PdfOcrTool() {
     const selected = files?.[0];
     if (!selected) return;
     clearResults();
-    if (selected.size > 50 * 1024 * 1024) {
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     setFile(selected);
   }
 
@@ -170,9 +166,7 @@ export function PdfOcrTool() {
       setProgress('');
       const msg = e instanceof Error ? e.message : '';
       setError(
-        /pages — this tool|up to \d+ pages/i.test(msg)
-          ? t({ bn: 'ফাইলটিতে অনেক পাতা — একবারে সর্বোচ্চ ৫০ পাতা পড়া যায়। ফাইলটি ভাগ করে আবার চেষ্টা করুন।', en: 'This file has too many pages — at most 50 pages can be read at a time. Split the file and try again.' })
-          : /password-protected/i.test(msg)
+        /password-protected/i.test(msg)
             ? t({ bn: 'এই PDF-এ পাসওয়ার্ড দেওয়া আছে — আগে PDF Unlocker দিয়ে লক খুলুন।', en: 'This PDF is password-protected — unlock it with the PDF Unlocker first.' })
             : t({ bn: 'লেখা বের করা যায়নি — ফাইলটি সঠিক PDF কি না দেখুন।', en: 'Could not extract the text — check the file is a valid PDF.' }),
       );
@@ -201,8 +195,8 @@ export function PdfOcrTool() {
             inputId="pdf-ocr-file"
             labelBn="PDF ফাইল এখানে ছাড়ুন"
             labelEn="Drop your PDF here"
-            hintBn="অথবা ক্লিক করে ফাইল বাছুন — সর্বোচ্চ ৫০ MB।"
-            hintEn="Or click to choose a file — at most 50 MB."
+            hintBn="অথবা ক্লিক করে ফাইল বাছুন — যেকোনো আকারের ফাইল চলবে।"
+            hintEn="Or click to choose a file — any file size works."
             onFiles={(files) => void handleFiles(files)}
             below={
               <>

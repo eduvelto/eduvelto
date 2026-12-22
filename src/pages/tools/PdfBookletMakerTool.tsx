@@ -84,12 +84,6 @@ export function PdfBookletMakerTool() {
     setError(null);
     setDone(null);
     setResultBlob(null);
-    if (selected.size > 50 * 1024 * 1024) {
-      setFile(null);
-      setPageCount(0);
-      setError(t({ bn: 'ফাইলটি ৫০ MB-এর বেশি — ছোট ফাইল বাছুন।', en: 'The file is over 50 MB — choose a smaller file.' }));
-      return;
-    }
     try {
       const pages = await getPdfPageCount(selected);
       setFile(selected);
@@ -176,7 +170,7 @@ export function PdfBookletMakerTool() {
             onDragLeave={() => setDragOver(false)}
             onDrop={(e) => { e.preventDefault(); setDragOver(false); void handleFile(e.dataTransfer.files?.[0] ?? null); }}
           >
-            <label style={labelStyle} htmlFor="pdf-booklet-file">{t({ bn: 'PDF ফাইল — পড়ার ক্রমে, প্রচ্ছদ প্রথমে (সর্বোচ্চ ৫০ MB)', en: 'PDF file — in reading order, cover first (at most 50 MB)' })}</label>
+            <label style={labelStyle} htmlFor="pdf-booklet-file">{t({ bn: 'PDF ফাইল — পড়ার ক্রমে, প্রচ্ছদ প্রথমে (যেকোনো আকার)', en: 'PDF file — in reading order, cover first (any size)' })}</label>
             <input key={fileKey} id="pdf-booklet-file" style={shortInputStyle} type="file" accept="application/pdf,.pdf" onChange={(e) => void handleFile(e.target.files?.[0] ?? null)} />
             <ButtonRow>
               <button type="button" style={buttonStyle} onClick={() => void makeSample()}>

@@ -86,7 +86,7 @@ describe('PdfCompressorTool rendered HTML', () => {
     expect(html).toContain('লক্ষ্য ছাড়া');
     expect(html).toContain('২০০ KB');
     expect(html).toContain('৫০০ KB');
-    expect(html).toContain('লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে');
+    expect(html).toContain('লক্ষ্য দিলে টুলটি আগে ফাইলটি মেপে হিসাব করে একবারেই');
     // Presets, levels, sliders live behind Advanced — not default.
     expect(html).not.toContain('প্রিসেট');
     expect(html).not.toContain('id="pdf-compress-quality"');

@@ -27,8 +27,6 @@ import {
   type ExtractedPdfRows,
 } from './pdfToExcel';
 
-export const PDF_TO_PPT_MAX_MB = 10;
-export const PDF_TO_PPT_MAX_PAGES = 50;
 export const PDF_TO_PPT_MIN_TEXT_CHARS = 20;
 
 export interface SlideContent {
@@ -346,7 +344,7 @@ export async function convertPdfToPpt(
   },
 ): Promise<ConvertedPpt> {
   const extracted = await extractPdfRows(pdf, {
-    maxPages: options?.maxPages ?? PDF_TO_PPT_MAX_PAGES,
+    maxPages: options?.maxPages,
     onProgress: options?.onProgress,
     standardFontDataUrl: options?.standardFontDataUrl,
   });

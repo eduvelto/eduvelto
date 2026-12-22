@@ -9,8 +9,8 @@
 // 5 Dec 2026 (pi7 model, owner order): the target-size section is
 // ALWAYS visible at the top with 100/200/300/500 KB + 1 MB preset
 // chips and a custom KB/MB input — the old "Custom size" chip hid
-// it and users could not find it. Target mode starts at the best
-// quality (90%) and only steps down as far as the target forces.
+// it and users could not find it. Target mode measures the file
+// and compresses in one planned pass (22 Dec 2026).
 // Advanced options: strip metadata, convert images to grayscale.
 
 import { useRef, useState, type CSSProperties } from 'react';
@@ -398,8 +398,8 @@ export function PdfCompressorTool({
         </div>
         <p style={noteStyle}>
           {t({
-            bn: 'লক্ষ্য দিলে টুলটি মান ধাপে ধাপে কমিয়ে লক্ষ্যে পৌঁছানোর চেষ্টা করে — সবচেয়ে ভালো মান থেকে শুরু করে, যতটুকু কমানো দরকার ততটুকুই কমায়। না পারলে সবচেয়ে ছোট সংস্করণটি দেয় ও জানিয়ে দেয়।',
-            en: 'With a target, the tool steps the quality down to try to hit it — starting from the best quality and lowering only as far as needed. If it cannot, it gives the smallest version and says so.',
+            bn: 'লক্ষ্য দিলে টুলটি আগে ফাইলটি মেপে হিসাব করে একবারেই লক্ষ্য আকারে ছোট করে — মান যতটা সম্ভব ভালো রাখে। না পারলে সবচেয়ে ছোট সংস্করণটি দেয় ও জানিয়ে দেয়।',
+            en: 'With a target, the tool measures the file first and compresses it to the target size in one pass, keeping quality as high as possible. If it cannot, it gives the smallest version and says so.',
           })}
         </p>
       </div>
@@ -616,8 +616,8 @@ export function PdfCompressorTool({
                 : progress.stage === 'done'
                   ? t({ bn: 'শেষ হচ্ছে…', en: 'Finishing…' })
                   : t({ bn: 'ছোট করা হচ্ছে…', en: 'Compressing…' })}
-            {progress.attemptsTotal > 1 && progress.attempt > 0
-              ? ` ${t({ bn: `চেষ্টা ${progress.attempt}/${progress.attemptsTotal}`, en: `Attempt ${progress.attempt} of up to ${progress.attemptsTotal}` })}`
+            {progress.attempt > 1
+              ? ` ${t({ bn: 'শেষ ধাপে আরেকবার ঠিক করা হচ্ছে', en: 'One final adjustment pass' })}`
               : ''}
             {progress.pagesTotal > 0
               ? ` · ${t({ bn: `পাতা ${progress.pagesDone}/${progress.pagesTotal}`, en: `Page ${progress.pagesDone} of ${progress.pagesTotal}` })}`

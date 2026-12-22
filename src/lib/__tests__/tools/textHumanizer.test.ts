@@ -157,8 +157,8 @@ describe('humanizeText — validation', () => {
     expect(() => findRepetitions('')).toThrow(/empty/);
   });
 
-  it('rejects text over 10,000 characters', () => {
-    expect(() => humanizeText('x'.repeat(10001))).toThrow(/10000/);
+  it('accepts text over 10,000 characters (no input cap, 22 Dec 2026)', () => {
+    expect(() => humanizeText('word '.repeat(3000))).not.toThrow();
   });
 
   it('applyReplacements alone also rewrites', () => {

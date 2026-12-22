@@ -3,7 +3,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   MAX_COLOR_DISTANCE,
-  BACKGROUND_REMOVER_MAX_BYTES,
   parseHexColor,
   colorDistance,
   shouldRemovePixel,
@@ -189,19 +188,9 @@ describe('validateBackgroundImageFile', () => {
     );
   });
 
-  it('rejects files over the 10 MB limit', () => {
-    expect(BACKGROUND_REMOVER_MAX_BYTES).toBe(10 * 1024 * 1024);
+  it('accepts files of any size (no file-size limit)', () => {
     expect(
-      validateBackgroundImageFile({
-        type: 'image/jpeg',
-        size: BACKGROUND_REMOVER_MAX_BYTES + 1,
-      }),
-    ).toBe('too-large');
-    expect(
-      validateBackgroundImageFile({
-        type: 'image/jpeg',
-        size: BACKGROUND_REMOVER_MAX_BYTES,
-      }),
+      validateBackgroundImageFile({ type: 'image/jpeg', size: 500 * 1024 * 1024 }),
     ).toBeNull();
   });
 });

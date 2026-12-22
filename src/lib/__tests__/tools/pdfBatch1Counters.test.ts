@@ -115,6 +115,13 @@ describe('countPdfPages', () => {
     expect(r.countedFiles).toBe(1);
   });
 
+  it('counts more than 100 files (no file-count cap)', async () => {
+    const one = await makePdf(2, 'many.pdf');
+    const r = await countPdfPages(Array.from({ length: 101 }, () => one));
+    expect(r.countedFiles).toBe(101);
+    expect(r.totalPages).toBe(202);
+  });
+
   it('CSV parses with the right columns and a total row', async () => {
     const r = await countPdfPages([await makePdf(3, 'x.pdf')]);
     const csv = pageCountCsv(r);

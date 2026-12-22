@@ -9,8 +9,6 @@
 // (so the UI can say what was found), input validation and output
 // naming. The original file is never changed.
 
-export const STRIP_MAX_MB = 10;
-
 export type StripFormat = 'png' | 'jpeg' | 'webp';
 
 export interface MetadataMarkers {

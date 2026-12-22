@@ -72,7 +72,7 @@ export function Base64EncoderDecoderTool() {
         <CopyButton text={output.text} />
         <button type="button" style={buttonStyle} disabled={output.text === ''} onClick={() => { setInput(output.text); setMode(mode === 'encode' ? 'decode' : 'encode'); }}>{t({ bn: 'ফলাফল ইনপুটে নিন', en: 'Use result as input' })}</button>
         <button type="button" style={buttonStyle} disabled={output.text === ''} onClick={() => downloadBlob('base64-result.txt', new Blob([output.text], { type: 'text/plain;charset=utf-8' }))}>{t({ bn: 'টেক্সট ফাইল নামান', en: 'Download .txt' })}</button>
-        <ExampleButton onLoad={() => { setMode('encode'); setVariant('standard'); setInput('আমি বাংলা ভালোবাসি'); }} />
+        <ExampleButton onLoad={() => { setMode('encode'); setVariant('standard'); setInput(lang === 'bn' ? 'আমি বাংলা ভালোবাসি' : 'Eduvelto — Learn Without Limits'); }} />
         <ClearButton onClear={() => setInput('')} disabled={input === ''} />
       </ButtonRow>
       <p style={noteStyle}>{t({ bn: 'Base64 এনকোড করা এনক্রিপশন নয় — যে কেউ ডিকোড করতে পারে। গোপন তথ্য এভাবে লুকাবেন না। শেষের = চিহ্ন ছাড়া কপি করা Base64-ও ডিকোড করা যায়।', en: 'Base64 is not encryption — anyone can decode it. Do not use it to hide secrets. Base64 copied without its trailing = padding still decodes.' })}</p>
