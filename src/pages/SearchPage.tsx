@@ -127,7 +127,7 @@ export default function SearchPage() {
   return (
     <PageShell titleBn="খুঁজুন" titleEn="Search" wide hideTitle maxWidth={960}>
       <h1 className="ev-search-title">{t({ bn: 'খুঁজুন', en: 'Search' })}</h1>
-      <form className="ev-search-form" onSubmit={runSearch} role="search">
+      <form className="ev-search-form" onSubmit={runSearch} role="search" aria-label={t({ bn: 'Eduvelto-তে খুঁজুন', en: 'Search Eduvelto' })}>
         <label htmlFor="ev-search-input" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
           {t({ bn: 'বই, চাকরি, সুযোগ বা সেবা খুঁজুন', en: 'Search books, jobs, opportunities or services' })}
         </label>

@@ -869,7 +869,7 @@ export default function HomePage() {
               })}
             </span>
           </p>
-          <form className="ev-hero3-search" onSubmit={runSearch} role="search">
+          <form className="ev-hero3-search" onSubmit={runSearch} role="search" aria-label={t({ bn: 'হোমপেজে খুঁজুন', en: 'Homepage search' })}>
             <label htmlFor="ev-hero3-search" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
               {t({ bn: 'যে কোনো বিষয়, টপিক বা সার্ভিস খুঁজুন', en: 'Search any subject, topic or service' })}
             </label>

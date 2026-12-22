@@ -159,7 +159,7 @@ export default function ToolCategoryHubPage({ hubSlug }: { hubSlug: string }) {
         >
           {bn ? 'এই বিভাগের সব টুল' : 'All tools in this category'}
         </h2>
-        <div role="search" style={{ maxWidth: 560, marginBottom: 16 }}>
+        <div role="search" aria-label={bn ? 'এই বিভাগের টুল খুঁজুন' : 'Search tools in this category'} style={{ maxWidth: 560, marginBottom: 16 }}>
           <label
             htmlFor="category-tool-search"
             style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}

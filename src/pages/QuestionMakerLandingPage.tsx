@@ -65,7 +65,11 @@ export default function QuestionMakerLandingPage() {
           </p>
         </div>
         <div className="ev-qm-mockup" aria-hidden="true">
-          <span className="ev-qm-mockup-wm">eduvelto.com</span>
+          {/* Decorative watermark only (mockup is aria-hidden): the
+              text is CSS generated content (.ev-qm-mockup-wm::after),
+              not a text node — pure decoration has no WCAG contrast
+              requirement and must not read as page content. */}
+          <span className="ev-qm-mockup-wm" aria-hidden="true" />
           <p className="ev-qm-mockup-title">প্রশ্নপত্র — English (BCS)</p>
           <p className="ev-qm-mockup-meta">বিষয়: English • পূর্ণমান: 10 • সময়: 30 মিনিট • সেট: খ</p>
           <hr className="ev-qm-mockup-rule" />

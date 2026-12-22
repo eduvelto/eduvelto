@@ -129,6 +129,22 @@ describe('AdSlot rendered HTML', () => {
     expect(html).not.toContain('adsbygoogle');
   });
 
+  it('placeholder landmark labels are unique per placement (axe landmark-unique)', async () => {
+    // A page carries several placeholder slots at once (home
+    // top+bottom, tool in-content+in-content-2+bottom): identical
+    // complementary-landmark labels are indistinguishable to AT.
+    const labels: string[] = [];
+    for (const placement of ['top-banner', 'bottom-banner', 'in-content', 'in-content-2'] as const) {
+      const html = await renderSlot(PREVIEW_HOST, placement, { stored: 'en' });
+      const m = html.match(/role="complementary" aria-label="([^"]+)"/);
+      expect(m, placement).not.toBeNull();
+      labels.push(m![1]);
+    }
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(labels[0]).toContain('Top banner');
+    expect(labels[1]).toContain('Bottom banner');
+  });
+
   it('placeholder labels follow the selected language (English)', async () => {
     const html = await renderSlot(PREVIEW_HOST, 'top-banner', { stored: 'en' });
     expect(html).toContain('Ad space');
