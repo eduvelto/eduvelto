@@ -1288,6 +1288,7 @@ export function buildStoreReceiptMessage(receipt: StoreReceipt, lang: 'bn' | 'en
       `মূল্য: ৳${receipt.amount}\n` +
       `পেমেন্ট মাধ্যম: ${method}\n` +
       `TrxID: ${receipt.trxId}\n` +
+      (receipt.orderId ? `অর্ডার আইডি: ${receipt.orderId}\n` : '') +
       `নাম: ${receipt.name}\n` +
       `মোবাইল: ${receipt.mobile}\n` +
       `সময়: ${receipt.time}`
@@ -1299,6 +1300,7 @@ export function buildStoreReceiptMessage(receipt: StoreReceipt, lang: 'bn' | 'en
     `Price: ৳${receipt.amount}\n` +
     `Payment method: ${method}\n` +
     `TrxID: ${receipt.trxId}\n` +
+    (receipt.orderId ? `Order ID: ${receipt.orderId}\n` : '') +
     `Name: ${receipt.name}\n` +
     `Mobile: ${receipt.mobile}\n` +
     `Time: ${receipt.time}`
@@ -1316,7 +1318,7 @@ export function buildStoreReceiptWhatsAppUrl(receipt: StoreReceipt, lang: 'bn' |
  *  Prefills product + TrxID so the owner can check and send the
  *  file manually. Buyer still presses Send in WhatsApp. */
 export function buildStoreHelpWhatsAppUrl(
-  help: { productName: string; trxId: string; method: PaymentMethod; mobile?: string; name?: string },
+  help: { productName: string; trxId: string; method: PaymentMethod; mobile?: string; name?: string; amount?: number },
   lang: 'bn' | 'en',
 ): string {
   const method = help.method === 'bkash' ? 'bKash' : 'Nagad';
@@ -1334,6 +1336,7 @@ export function buildStoreHelpWhatsAppUrl(
           `Payment method: ${method}`,
           `TrxID: ${help.trxId}`,
         ];
+  if (help.amount) lines.push(lang === 'bn' ? `পরিমাণ: ৳${help.amount}` : `Amount: ৳${help.amount}`);
   if (help.name?.trim()) lines.push(lang === 'bn' ? `নাম: ${help.name.trim()}` : `Name: ${help.name.trim()}`);
   if (help.mobile?.trim()) lines.push(lang === 'bn' ? `মোবাইল: ${help.mobile.trim()}` : `Mobile: ${help.mobile.trim()}`);
   return `https://wa.me/${EDUVELTO_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;

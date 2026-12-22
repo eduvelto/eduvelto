@@ -325,6 +325,7 @@ describe('receipt (localStorage)', () => {
     expect(msg).toContain('AB12CD34EF');
     expect(msg).toContain('Rahim Uddin');
     expect(msg).toContain('01712345678');
+    expect(msg).toContain(receipt.orderId);
     expect(msg).toContain('2026-11-29T06:00:00.000Z');
     expect(msg.toLowerCase()).not.toContain('verified');
     expect(msg).not.toContain('যাচাই হয়েছে');

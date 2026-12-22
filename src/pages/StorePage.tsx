@@ -209,6 +209,7 @@ export function PaymentModal({
   const [error, setError] = useState('');
   const [showHelp, setShowHelp] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [doneReceipt, setDoneReceipt] = useState<StoreReceipt | null>(null);
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
 
   // Withdrawn products are never sold — no payment form, even if
@@ -302,6 +303,44 @@ export function PaymentModal({
     // order).
     void requestStoreReceiptViaApi(receipt);
     onSuccess(receipt);
+    setDoneReceipt(receipt);
+  }
+
+  if (doneReceipt) {
+    return (
+      <StoreModal label={t({ bn: 'পেমেন্ট সম্পন্ন', en: 'Payment complete' })} onClose={onClose}>
+        <div data-payment-success={product.id}>
+          <p style={{ margin: '12px 0 8px', fontWeight: 800, fontSize: 19 }}>
+            {t({ bn: '✅ ডাউনলোড শুরু হয়েছে!', en: '✅ Your download has started!' })}
+          </p>
+          <p style={{ margin: '0 0 14px', lineHeight: 1.8 }}>
+            {t({
+              bn: 'এবার এক চাপেই পেমেন্টের সব তথ্য WhatsApp-এ পাঠিয়ে দিন — প্রোডাক্ট, পরিমাণ, TrxID, অর্ডার আইডি সব লেখা থাকবে, শুধু Send চাপলেই হবে।',
+              en: 'Now send all your payment details on WhatsApp in one tap — product, amount, TrxID and order ID are already written, just press Send.',
+            })}
+          </p>
+          <a
+            className="ev-btn"
+            data-whatsapp-send-details
+            href={buildStoreReceiptWhatsAppUrl(doneReceipt, lang === 'bn' ? 'bn' : 'en')}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: 56, fontWeight: 800, fontSize: 17, textAlign: 'center', boxSizing: 'border-box' }}
+          >
+            {t({ bn: '💬 WhatsApp-এ তথ্য পাঠান', en: '💬 Send details on WhatsApp' })}
+          </a>
+          <button type="button" className="ev-btn" data-payment-done onClick={onClose} style={{ width: '100%', minHeight: 48, marginTop: 12, fontWeight: 700 }}>
+            {t({ bn: 'সম্পন্ন', en: 'Done' })}
+          </button>
+          <p style={{ margin: '12px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+            {t({
+              bn: 'WhatsApp-এ পাঠানো ঐচ্ছিক — না পাঠালেও ডাউনলোড সম্পূর্ণ। সমস্যা হলে এই তথ্যই আমাদের দ্রুত সাহায্য করতে সাহায্য করবে।',
+              en: 'Sending on WhatsApp is optional — your download is complete either way. These details help us assist you quickly if anything goes wrong.',
+            })}
+          </p>
+        </div>
+      </StoreModal>
+    );
   }
 
   return (
@@ -405,7 +444,7 @@ export function PaymentModal({
             className="ev-btn"
             data-whatsapp-help
             href={buildStoreHelpWhatsAppUrl(
-              { productName: product.nameEn, trxId: normalizeStoreTrxId(trxId), method, mobile, name },
+              { productName: product.nameEn, trxId: normalizeStoreTrxId(trxId), method, mobile, name, amount: priceBdt },
               lang === 'bn' ? 'bn' : 'en',
             )}
             target="_blank"
@@ -922,9 +961,9 @@ export default function StorePage() {
   }, [location.hash]);
 
   function onOrderSuccess(receipt: StoreReceipt) {
-    setBuyProduct(null);
+    // Keep the modal open: it now shows the one-tap WhatsApp
+    // send-details step; Done/close dismisses it (22 Dec 2026).
     setReceipts((prev) => [receipt, ...prev]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (

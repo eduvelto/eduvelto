@@ -87,9 +87,9 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
   }, [product.id]);
 
   function onOrderSuccess(receipt: StoreReceipt) {
-    setBuyProduct(null);
+    // Keep the modal open: it now shows the one-tap WhatsApp
+    // send-details step; Done/close dismisses it (22 Dec 2026).
     setReceipts((prev) => [receipt, ...prev]);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
