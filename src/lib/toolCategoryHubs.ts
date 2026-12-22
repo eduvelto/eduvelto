@@ -512,8 +512,8 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
     seoTitleEn: 'Business Tools — Quotes & Invoices | Eduvelto',
     descriptionBn: 'কোটেশন, ক্রয়াদেশ, প্যাকিং স্লিপ, ক্রেডিট নোট ও টাইমশিট চালান তৈরির ফ্রি টুল ছোট ব্যবসার জন্য। Eduvelto।',
     descriptionEn: 'Free tools for quotations, purchase orders, packing slips, credit notes and timesheet invoices for small businesses. Eduvelto.',
-    introBn: 'ছোট ব্যবসায় কোটেশন, অর্ডার আর চালানের কাগজপত্র গোছানো থাকলে ক্রেতার আস্থা বাড়ে ও হিসাব মেলানো সহজ হয়। এখানে সেই নথিগুলো দ্রুত তৈরির টুল আছে। কর ও হিসাবের নিয়মের জন্য নিজের হিসাবরক্ষকের সঙ্গে মিলিয়ে নিন।',
-    introEn: 'Tidy quotations, orders and delivery papers build buyer trust and make accounts easier to reconcile. These tools create those documents quickly. Confirm tax and accounting rules with your own accountant.',
+    introBn: 'ছোট ব্যবসায় কোটেশন, অর্ডার আর চালানের কাগজপত্র গোছানো থাকলে ক্রেতার আস্থা বাড়ে ও হিসাব মেলানো সহজ হয়। এখানে সেই নথিগুলো দ্রুত তৈরির টুল আছে। কর ও হিসাবের নিয়মের জন্য নিজের হিসাবরক্ষকের সঙ্গে মিলিয়ে নিন। কাজের ধারাটা সাধারণত এমন: আগে কোটেশনে দাম ও শর্ত ঠিক হয়, ক্রেতা রাজি হলে অর্ডার নিশ্চিত হয়, পণ্য পাঠানোর সময় প্যাকিং তালিকা যায়, আর শেষে চালান বা প্রয়োজনে ক্রেডিট নোট দিয়ে হিসাব বন্ধ হয়। প্রতিটি ধাপে একই পণ্যের নাম, পরিমাণ ও একক ব্যবহার করলে পরে কোনো অমিল খুঁজে বের করা সহজ থাকে।',
+    introEn: 'Tidy quotations, orders and delivery papers build buyer trust and make accounts easier to reconcile. These tools create those documents quickly. Confirm tax and accounting rules with your own accountant. The usual flow runs like this: a quotation fixes the price and terms first, the order is confirmed once the buyer agrees, a packing list travels with the goods, and an invoice — or a credit note when needed — closes the account. Using the same item names, quantities and units at every step makes any later mismatch easy to trace.',
     tasks: [
       { slug: 'quote-generator', noteBn: 'ক্রেতাকে দামের কোটেশন পাঠাতে।', noteEn: 'Send a price quotation to a buyer.' },
       { slug: 'purchase-order-generator', noteBn: 'সরবরাহকারীকে ক্রয়াদেশ দিতে।', noteEn: 'Issue a purchase order to a supplier.' },
@@ -524,11 +524,15 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
       'প্রতিটি নথিতে তারিখ, নম্বর ও দুই পক্ষের নাম-ঠিকানা স্পষ্ট রাখুন।',
       'মোট টাকার পাশাপাশি কথায় লেখা অঙ্ক মিলিয়ে দেখুন।',
       'পাঠানো নথির কপি নিজের কাছে সংরক্ষণ করুন।',
+      'পরিশোধের সময়সীমা ও বিলম্বে কী হবে, তা আগেই লিখে রাখুন — পরে মুখের কথায় বিবাদ বাড়ে।',
+      'ছাড় বা ভ্যাট থাকলে তা আলাদা লাইনে দেখান, মোটের ভেতরে লুকিয়ে রাখবেন না।',
     ],
     tipsEn: [
       'Keep the date, document number and both parties’ names and addresses clear on every document.',
       'Check the amount in words against the numeric total.',
       'Keep a copy of every document you send.',
+      'Write the payment deadline and what happens if it slips down in advance — verbal promises breed disputes later.',
+      'Show any discount or VAT on its own line instead of hiding it inside the total.',
     ],
     faq: [
       {
@@ -543,6 +547,12 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
         aBn: 'পণ্য ফেরত, ভুল চালান বা পরে ছাড় দিলে আগের চালানের বিপরীতে ক্রেডিট নোট দেওয়া হয়।',
         aEn: 'When goods are returned, an invoice was wrong, or a discount is given later, a credit note offsets the earlier invoice.',
       },
+      {
+        qBn: 'কোটেশনের মেয়াদ কেন লিখতে হয়?',
+        qEn: 'Why put an expiry date on a quotation?',
+        aBn: 'কাঁচামাল বা ডলারের দাম বদলালে পুরোনো দামে কাজ করা লোকসান হতে পারে। মেয়াদ লিখে রাখলে কোন তারিখ পর্যন্ত দামটি প্রযোজ্য তা দুই পক্ষের কাছেই পরিষ্কার থাকে, আর মেয়াদ শেষে নতুন করে দাম জানানো যায়।',
+        aEn: 'If material or currency prices move, honouring an old price can mean a loss. An expiry date makes clear to both sides how long the price holds, and lets you quote afresh once it passes.',
+      },
     ],
   },
   {
@@ -554,8 +564,8 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
     seoTitleEn: 'Security Tools — Passphrase & Encryption | Eduvelto',
     descriptionBn: 'শক্তিশালী পাসফ্রেজ, লেখা এনক্রিপ্ট-ডিক্রিপ্ট, সংবেদনশীল তথ্য ঢাকা ও TOTP কোডের ফ্রি টুল। Eduvelto।',
     descriptionEn: 'Free tools for strong passphrases, encrypting and decrypting text, redacting sensitive details and TOTP codes. Eduvelto.',
-    introBn: 'শক্তিশালী পাসওয়ার্ড, সংবেদনশীল লেখা ঢাকা আর দুই-ধাপ যাচাই — নিজের তথ্য রক্ষার মূল অভ্যাসগুলো এখানে। কোনো টুলই সতর্কতার বিকল্প নয়: পাসওয়ার্ড কারও সঙ্গে ভাগ করবেন না, আর একই পাসওয়ার্ড সব জায়গায় ব্যবহার করবেন না।',
-    introEn: 'Strong passwords, hiding sensitive text and two-step verification are the core habits that protect your information. No tool replaces caution: never share passwords, and never reuse the same one everywhere.',
+    introBn: 'শক্তিশালী পাসওয়ার্ড, সংবেদনশীল লেখা ঢাকা আর দুই-ধাপ যাচাই — নিজের তথ্য রক্ষার মূল অভ্যাসগুলো এখানে। কোনো টুলই সতর্কতার বিকল্প নয়: পাসওয়ার্ড কারও সঙ্গে ভাগ করবেন না, আর একই পাসওয়ার্ড সব জায়গায় ব্যবহার করবেন না। সবচেয়ে ঝুঁকির জায়গা সাধারণত ইমেইল অ্যাকাউন্ট, কারণ অন্য সব সেবার পাসওয়ার্ড বদলানোর লিংক সেখানেই যায়; তাই ইমেইলের পাসওয়ার্ড সবচেয়ে শক্তিশালী রাখুন এবং সেখানে দুই-ধাপ যাচাই আগে চালু করুন। তারপর ব্যাংক ও মোবাইল ব্যাংকিং, তারপর বাকি অ্যাকাউন্টগুলো একে একে গুছিয়ে নিন।',
+    introEn: 'Strong passwords, hiding sensitive text and two-step verification are the core habits that protect your information. No tool replaces caution: never share passwords, and never reuse the same one everywhere. The riskiest account is usually email, because password-reset links for every other service land there; give email your strongest password and switch on two-step verification there first. Then do banking and mobile banking, and tidy the remaining accounts one by one.',
     tasks: [
       { slug: 'passphrase-generator', noteBn: 'মনে রাখা সহজ, শক্তিশালী পাসফ্রেজ বানাতে।', noteEn: 'Create a strong passphrase that is easy to remember.' },
       { slug: 'encrypt-text', noteBn: 'পাসওয়ার্ড দিয়ে লেখা গোপন করতে।', noteEn: 'Protect text with a password.' },
@@ -566,11 +576,15 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
       'এনক্রিপ্ট করা লেখার পাসওয়ার্ড হারালে তা ফেরত পাওয়া যায় না — নিরাপদ জায়গায় রাখুন।',
       'ঢাকা অংশ যেন মূল লেখা থেকে সত্যিই সরানো হয়, শুধু রঙে ঢাকা না থাকে।',
       'যাচাইয়ের কোড কেউ ফোনে চাইলে দেবেন না — ব্যাংক বা প্রতিষ্ঠান কখনো চায় না।',
+      'জন্মতারিখ, ফোন নম্বর বা প্রিয় দলের নাম পাসওয়ার্ডে রাখবেন না — এগুলো অনুমান করা সহজ।',
+      'কোনো সেবায় তথ্য ফাঁসের খবর পেলে সেই পাসওয়ার্ড ব্যবহার করা সব অ্যাকাউন্টের পাসওয়ার্ড বদলে ফেলুন।',
     ],
     tipsEn: [
       'Lose the password to encrypted text and it cannot be recovered — store it safely.',
       'Make sure redacted parts are truly removed, not merely covered with colour.',
       'Never read a verification code to a caller — banks and institutions never ask for it.',
+      'Keep birth dates, phone numbers and favourite team names out of passwords — they are easy to guess.',
+      'If a service reports a data leak, change the password everywhere you reused that same one.',
     ],
     faq: [
       {
@@ -585,6 +599,12 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
         aBn: 'পাসওয়ার্ড ফাঁস হলেও কোড ছাড়া ঢোকা যায় না। গুরুত্বপূর্ণ অ্যাকাউন্টে এটি চালু রাখুন।',
         aEn: 'Even if a password leaks, nobody gets in without the code. Keep it on for important accounts.',
       },
+      {
+        qBn: 'স্ক্রিনশট শেয়ারের আগে কী ঢাকব?',
+        qEn: 'What should I hide before sharing a screenshot?',
+        aBn: 'অ্যাকাউন্ট নম্বর, ফোন নম্বর, ঠিকানা, লেনদেনের নম্বর ও যেকোনো কোড ঢেকে দিন। ছবির কোণে থাকা নোটিফিকেশনেও ব্যক্তিগত তথ্য থাকতে পারে, তাই পুরো ছবিটা একবার ভালো করে দেখে তারপর পাঠান।',
+        aEn: 'Hide account numbers, phone numbers, addresses, transaction IDs and any codes. Notifications at the edge of the image can also carry private details, so look over the whole picture once before sending it.',
+      },
     ],
   },
   {
@@ -596,8 +616,8 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
     seoTitleEn: 'Social Tools — Captions, Threads & UTM | Eduvelto',
     descriptionBn: 'ইনস্টাগ্রাম লাইন ব্রেক, থ্রেড ভাগ করা, লিংক পরিষ্কার, UTM তৈরি ও OG ছবির ফ্রি টুল। Eduvelto।',
     descriptionEn: 'Free tools for Instagram line breaks, splitting threads, cleaning links, building UTM tags and OG images. Eduvelto.',
-    introBn: 'পোস্টের লাইন ভাঙা, লম্বা লেখা থ্রেডে ভাগ করা আর শেয়ারের লিংক গোছানো — সোশ্যাল মিডিয়ার ছোট কিন্তু বিরক্তিকর কাজগুলো এখানে সহজ করা হয়েছে।',
-    introEn: 'Line breaks that survive posting, long text split into threads and tidy share links — the small, annoying social media jobs are made simple here.',
+    introBn: 'পোস্টের লাইন ভাঙা, লম্বা লেখা থ্রেডে ভাগ করা আর শেয়ারের লিংক গোছানো — সোশ্যাল মিডিয়ার ছোট কিন্তু বিরক্তিকর কাজগুলো এখানে সহজ করা হয়েছে। ভালো পোস্টের গঠন সাধারণত সহজ: প্রথম লাইনে মূল কথা, তারপর ছোট ছোট অনুচ্ছেদে বিস্তারিত, শেষে পাঠকের জন্য একটি স্পষ্ট প্রশ্ন বা পরবর্তী পদক্ষেপ। লিংক শেয়ার করলে তার সঙ্গে কোন ছবি ও শিরোনাম দেখাবে, সেটাও আগে থেকে ঠিক করে রাখা যায়, যাতে পোস্টটি অর্ধেক কাটা বা ভুল ছবিসহ না যায়।',
+    introEn: 'Line breaks that survive posting, long text split into threads and tidy share links — the small, annoying social media jobs are made simple here. A good post usually has a simple shape: the main point in the first line, the detail in short paragraphs, and one clear question or next step for the reader at the end. When you share a link, the image and title shown with it can also be set in advance, so the post does not go out half-cut or with the wrong picture.',
     tasks: [
       { slug: 'instagram-line-breaks', noteBn: 'ক্যাপশনের লাইন ব্রেক ঠিক রাখতে।', noteEn: 'Keep line breaks in captions.' },
       { slug: 'thread-splitter', noteBn: 'লম্বা লেখা ধারাবাহিক পোস্টে ভাগ করতে।', noteEn: 'Split long text into a thread of posts.' },
@@ -608,11 +628,15 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
       'পোস্টের আগে প্রিভিউতে লাইন ও হ্যাশট্যাগ ঠিক দেখাচ্ছে কি না দেখুন।',
       'UTM নামে ছোট হাতের অক্ষর ও হাইফেন ব্যবহার করলে রিপোর্ট পরিষ্কার থাকে।',
       'অন্যের ছবি বা লেখা অনুমতি ছাড়া নিজের বলে চালাবেন না।',
+      'একই লেখা সব প্ল্যাটফর্মে হুবহু না দিয়ে প্রতিটির ধরন অনুযায়ী ছোট করে সাজান।',
+      'থ্রেডের প্রতিটি পোস্ট যেন আলাদাভাবেও বোঝা যায় — মাঝখান থেকে পড়া শুরু করেন অনেকেই।',
     ],
     tipsEn: [
       'Check the preview for line breaks and hashtags before posting.',
       'Lowercase UTM names with hyphens keep reports clean.',
       'Never pass off someone else’s photo or writing as your own.',
+      'Instead of pasting the same text everywhere, trim it to fit each platform’s style.',
+      'Make every post in a thread understandable on its own — many readers start in the middle.',
     ],
     faq: [
       {
@@ -626,6 +650,12 @@ export const TOOL_CATEGORY_HUBS: ToolCategoryHub[] = [
         qEn: 'Will cleaning a link break it?',
         aBn: 'সাধারণত না — শুধু ট্র্যাকিং অংশ সরানো হয়। তবু শেয়ারের আগে একবার খুলে দেখুন।',
         aEn: 'Usually not — only tracking parts are removed. Still, open it once before sharing.',
+      },
+      {
+        qBn: 'হ্যাশট্যাগ কয়টি দেওয়া ভালো?',
+        qEn: 'How many hashtags should a post carry?',
+        aBn: 'বিষয়ের সঙ্গে সত্যিই মেলে এমন অল্প কয়েকটি হ্যাশট্যাগই যথেষ্ট। অপ্রাসঙ্গিক হ্যাশট্যাগ ভরে দিলে পোস্টটি স্প্যাম মনে হয় এবং আসল পাঠকের কাছে পৌঁছানো কঠিন হয়ে যায়।',
+        aEn: 'A few hashtags that genuinely match the topic are enough. Stuffing in unrelated ones makes a post look like spam and harder for real readers to find.',
       },
     ],
   },
