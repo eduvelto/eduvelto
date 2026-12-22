@@ -19,6 +19,7 @@ import { Link } from '../../components/LangLink';
 import { TOOLS_META, type ToolCategory, type ToolMeta } from '../../lib/toolsMeta';
 import { APP_SECTION_NAMES } from './appLabels';
 import { APP_COLORS } from './appStyles';
+import { isHubDelistedToolSlug } from '../../lib/riskyTools';
 
 type ChipKey = 'all' | 'pdf' | 'image' | 'ai' | 'calc' | 'education' | 'text';
 
@@ -38,10 +39,11 @@ const NEW_TOOL_SLUGS = new Set(['scan-to-pdf']);
 function sectionTools(key: ChipKey, query: string): ToolMeta[] {
   const q = query.trim().toLowerCase();
   const matches = (t: ToolMeta) =>
-    !q ||
+    !isHubDelistedToolSlug(t.slug) &&
+    (!q ||
     t.titleEn.toLowerCase().includes(q) ||
     t.titleBn.includes(q) ||
-    t.descriptionEn.toLowerCase().includes(q);
+    t.descriptionEn.toLowerCase().includes(q));
   switch (key) {
     case 'pdf':
       return TOOLS_META.filter((t) => t.category === 'pdf' && matches(t));
@@ -132,10 +134,11 @@ export default function AppToolsPage() {
     const q = query.trim().toLowerCase();
     return TOOLS_META.filter(
       (t) =>
-        !q ||
+        !isHubDelistedToolSlug(t.slug) &&
+        (!q ||
         t.titleEn.toLowerCase().includes(q) ||
         t.titleBn.includes(q) ||
-        t.descriptionEn.toLowerCase().includes(q),
+        t.descriptionEn.toLowerCase().includes(q)),
     );
   }, [query]);
 

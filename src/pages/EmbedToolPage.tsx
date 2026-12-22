@@ -27,6 +27,7 @@ import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SeoHead } from '../components/SeoHead';
 import { toolBySlug } from '../lib/toolsMeta';
+import { isHubDelistedToolSlug } from '../lib/riskyTools';
 import { SITE_URL } from '../lib/langRouting';
 import { TOOL_COMPONENTS } from './tools/toolComponents';
 import { toolDisplayName } from './tools/toolPageShell';
@@ -46,7 +47,7 @@ export default function EmbedToolPage() {
   }, [lang, setLanguage]);
 
   const meta = toolBySlug(slug);
-  const ToolUI = meta ? TOOL_COMPONENTS[meta.slug] : undefined;
+  const ToolUI = meta && !isHubDelistedToolSlug(meta.slug) ? TOOL_COMPONENTS[meta.slug] : undefined;
 
   if (!meta || !ToolUI) {
     return (

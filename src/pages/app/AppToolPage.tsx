@@ -18,6 +18,7 @@ import { Link } from '../../components/LangLink';
 import { resolveToolSlug, toolBySlug } from '../../lib/toolsMeta';
 import { TOOL_COMPONENTS } from '../tools/toolComponents';
 import { hasGeneratedTool } from '../../lib/tools/specs/loaders';
+import { isHubDelistedToolSlug } from '../../lib/riskyTools';
 
 // Speed split (15 Dec 2026): see ToolsDetailPage — generated specs
 // load per slug only, hand-built tools download none of them.
@@ -53,6 +54,7 @@ export default function AppToolPage() {
   const canonical = resolveToolSlug(slug);
   if (canonical !== slug) return <Navigate to={`/app/tools/${canonical}`} replace />;
 
+  if (isHubDelistedToolSlug(slug)) return <Navigate to="/app/tools" replace />;
   const meta = toolBySlug(slug); // slim meta is enough in-app (speed, 15 Dec 2026)
   const ToolUI = meta
     ? TOOL_COMPONENTS[meta.slug] ?? (hasGeneratedTool(meta.slug) ? GeneratedToolPage : undefined)

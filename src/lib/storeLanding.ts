@@ -177,8 +177,8 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
     {
       q: { bn: 'ফেরত পাওয়া যাবে?', en: 'Can I get a refund?' },
       a: {
-        bn: 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ফেরতের বিষয়টি মালিক যাচাই করে সিদ্ধান্ত জানাবেন। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।',
-        en: 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the owner will review and decide on a refund. Refunds are not given for a change of mind after a digital file has been downloaded.',
+        bn: 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।',
+        en: 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.',
       },
     },
   );

@@ -13,9 +13,6 @@ import { useLanguage } from '../i18n/LanguageContext';
 const YoutubeThumbnailDownloaderTool = lazy(() =>
   import('./tools/YoutubeThumbnailDownloaderTool').then((m) => ({ default: m.YoutubeThumbnailDownloaderTool })),
 );
-const InvisibleCharacterGeneratorTool = lazy(() =>
-  import('./tools/InvisibleCharacterGeneratorTool').then((m) => ({ default: m.InvisibleCharacterGeneratorTool })),
-);
 const TextCaseConverterTool = lazy(() =>
   import('./tools/TextCaseConverterTool').then((m) => ({ default: m.TextCaseConverterTool })),
 );
@@ -45,15 +42,6 @@ const TABS: CreatorTab[] = [
     descBn: 'YouTube ভিডিওর থাম্বনেইল ছবি ডাউনলোড করুন — শুধু ছবি, ভিডিও নয়।',
     descEn: 'Download the thumbnail image of a YouTube video — the image only, not the video.',
     Tool: YoutubeThumbnailDownloaderTool,
-  },
-  {
-    id: 'invisible',
-    slug: 'invisible-character-generator',
-    labelBn: 'অদৃশ্য লেখা',
-    labelEn: 'Invisible text',
-    descBn: 'অদৃশ্য ফাঁকা Unicode অক্ষর কপি করুন — ফাঁকা নাম বা খালি মেসেজের জন্য।',
-    descEn: 'Copy invisible blank Unicode characters — for blank names or empty messages.',
-    Tool: InvisibleCharacterGeneratorTool,
   },
   {
     id: 'case',
@@ -157,7 +145,7 @@ export default function CreatorHubPage() {
         {t({ bn: 'কনটেন্ট প্রকাশের আগে যেভাবে ব্যবহার করবেন', en: 'How to use these tools before you publish' })}
       </h2>
       <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{t({ bn: 'একটি ভিডিও বা পোস্ট প্রকাশের আগে ধাপে ধাপে এগোন: প্রথমে থাম্বনেইলটি ছোট আকারে দেখে নিন লেখা পড়া যাচ্ছে কি না, তারপর ক্যাপশন বা স্ক্রিপ্টের শব্দ গুনে দেখুন তা প্রয়োজনের চেয়ে লম্বা হয়ে গেছে কি না, শেষে শিরোনামের বড়-ছোট হাতের অক্ষর ঠিক করুন। প্রতিটি টুলের নিজের পেজে উদাহরণসহ গাইড আছে — কোনো টুলে আটকে গেলে আগে সেই গাইডটি পড়ুন।', en: 'Work through a video or post in steps before publishing: first check the thumbnail at a small size to see whether its text stays readable, then count the words in your caption or script to see whether it has grown longer than it needs to be, and finally fix the capitalisation in your title. Each tool has a guide with examples on its own page — if you get stuck, read that guide first.' })}</p>
-      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{t({ bn: 'দুটি সতর্কতা মনে রাখুন। অন্যের ভিডিওর থাম্বনেইল ডাউনলোড করা মানেই তা নিজের কনটেন্টে ব্যবহারের অনুমতি নয় — ছবির অধিকার মূল নির্মাতার কাছেই থাকে, তাই নিজের থাম্বনেইল নিজে বানানোই নিরাপদ। আর অদৃশ্য অক্ষর দিয়ে ফাঁকা নাম বানালে স্ক্রিন রিডার ব্যবহারকারীরা সেই নাম শুনতে পান না; যেখানে পরিচয় গুরুত্বপূর্ণ, সেখানে আসল নামই ব্যবহার করুন।', en: 'Keep two cautions in mind. Downloading another creator’s thumbnail does not give you permission to use it in your own content — the rights stay with the original creator, so making your own thumbnail is the safe choice. And a blank name built from invisible characters cannot be heard by screen-reader users; where identity matters, use a real name.' })}</p>
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{t({ bn: 'দুটি সতর্কতা মনে রাখুন। অন্যের ভিডিওর থাম্বনেইল ডাউনলোড করা মানেই তা নিজের কনটেন্টে ব্যবহারের অনুমতি নয় — ছবির অধিকার মূল নির্মাতার কাছেই থাকে, তাই নিজের থাম্বনেইল নিজে বানানোই নিরাপদ।', en: 'Keep two cautions in mind. Downloading another creator’s thumbnail does not give you permission to use it in your own content — the rights stay with the original creator, so making your own thumbnail is the safe choice.' })}</p>
     <ThinGuideSection guide={HUB_GUIDES['creator']} />
     </PageShell>
   );

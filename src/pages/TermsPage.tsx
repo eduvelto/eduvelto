@@ -79,8 +79,11 @@ export default function TermsPage() {
               পাঠ পড়া, পরীক্ষা দেওয়া ও লাইব্রেরি ব্যবহার সম্পূর্ণ বিনামূল্যে — এর জন্য কোনো
               ফি নেই। পেইড জিনিস শুধু এগুলো: ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳৩৯৯),
               প্রশ্নপত্র জেনারেটরের Pro সুবিধা ও কাস্টম প্রশ্নপত্র সেবা — বিস্তারিত পরের
-              অংশে। পেমেন্ট বিকাশ/নগদ Send Money-তে হয়, আর প্রমাণ হিসেবে TrxID জমা দিতে
-              হয়। আমরা কার্ডের তথ্য সংগ্রহ করি না, আর কোনো পেমেন্ট স্বয়ংক্রিয়ভাবে
+              অংশে। বাংলাদেশে পেমেন্ট বিকাশ/নগদ Send Money-তে হয়, আর প্রমাণ হিসেবে
+              TrxID জমা দিতে হয়। নির্বাচিত কিছু পণ্যে Gumroad-এর বাইরের USD চেকআউটও
+              আছে; সেই কেনাকাটা Gumroad-এ সম্পন্ন হয়, দাম আগেই দেখানো হয়, ডেলিভারি
+              Gumroad দেয় এবং সেই চেকআউটে Gumroad-এর শর্ত ও ফেরত প্রক্রিয়া প্রযোজ্য।
+              Eduvelto নিজে কার্ডের তথ্য সংগ্রহ করে না, আর কোনো পেমেন্ট স্বয়ংক্রিয়ভাবে
               নবায়নও হয় না।
             </p>
           </>
@@ -95,8 +98,12 @@ export default function TermsPage() {
               there is no fee for them. The only paid things are: digital question-bank
               PDFs in the store (৳49–৳399), the Question Paper Generator Pro features,
               and the custom question-paper service — details in the next section.
-              Payment is by bKash/Nagad Send Money, with the TrxID submitted as proof.
-              We do not collect card information, and no payment renews automatically.
+              Bangladesh payment is by bKash/Nagad Send Money, with the TrxID submitted as
+              proof. Selected products also offer an external USD checkout handled by
+              Gumroad; that purchase is completed on Gumroad, its price is shown before you
+              pay, delivery is by Gumroad, and Gumroad&apos;s terms and refund process apply
+              to that checkout. Eduvelto itself does not collect card information, and no
+              payment renews automatically.
             </p>
           </>
         )}
