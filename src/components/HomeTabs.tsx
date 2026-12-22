@@ -22,8 +22,9 @@
 // tabs (WAI-ARIA tabs pattern). The description is aria-hidden so
 // the accessible tab name stays the title only.
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { Link } from './LangLink';
 
 export type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' | 'opportunities' | 'services' | 'tools' | 'store' | 'dictionary' | 'academy' | 'news';
 
@@ -34,6 +35,7 @@ export type HomeTabDef = {
   en: string;
   descBn: string;
   descEn: string;
+  href: string;
 };
 
 // The eight tabs — only sections that really exist on the homepage.
@@ -43,17 +45,17 @@ export type HomeTabDef = {
 // sits right after Education — the generator is the core education
 // tool — and links into the full generator at /question-maker.
 export const HOME_TABS: HomeTabDef[] = [
-  { id: 'tools', icon: '🛠️', bn: 'টুলস', en: 'Tools', descBn: 'PDF, ছবি ও হিসাবের টুল', descEn: 'PDF, image & calculator tools' },
-  { id: 'store', icon: '🛒', bn: 'স্টোর', en: 'Store', descBn: 'নোট ও প্রশ্নব্যাংক PDF', descEn: 'Notes & question bank PDFs' },
-  { id: 'jobs', icon: '💼', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', descBn: 'চাকরির পরীক্ষার প্রস্তুতি', descEn: 'Job exam preparation' },
-  { id: 'admissions', icon: '🎓', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', descBn: 'ভর্তি পরীক্ষার প্রস্তুতি', descEn: 'Admission test preparation' },
-  { id: 'dictionary', icon: '📖', bn: 'World Dictionary', en: 'World Dictionary', descBn: 'ইংরেজি শব্দের বাংলা অর্থ', descEn: 'English to Bangla meanings' },
-  { id: 'academy', icon: '🗣️', bn: 'Language Academy', en: 'Language Academy', descBn: 'স্পোকেন ইংলিশ ধাপে ধাপে', descEn: 'Spoken English step by step' },
-  { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers' },
-  { id: 'education', icon: '📚', bn: 'লাইব্রেরি', en: 'Library', descBn: 'বই, পাঠ ও বিষয়', descEn: 'Books, lessons & subjects' },
-  { id: 'news', icon: '📰', bn: 'খবর', en: 'News', descBn: 'শিক্ষা ও পরীক্ষার খবর', descEn: 'Education & exam news' },
-  { id: 'opportunities', icon: '🌟', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more' },
-  { id: 'services', icon: '🤖', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'AI সহায়ক ও দৈনন্দিন সেবা', descEn: 'AI assistant & everyday services' },
+  { id: 'tools', icon: '🛠️', bn: 'টুলস', en: 'Tools', descBn: 'PDF, ছবি ও হিসাবের টুল', descEn: 'PDF, image & calculator tools', href: '/tools' },
+  { id: 'store', icon: '🛒', bn: 'স্টোর', en: 'Store', descBn: 'নোট ও প্রশ্নব্যাংক PDF', descEn: 'Notes & question bank PDFs', href: '/store' },
+  { id: 'jobs', icon: '💼', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', descBn: 'চাকরির পরীক্ষার প্রস্তুতি', descEn: 'Job exam preparation', href: '/jobs' },
+  { id: 'admissions', icon: '🎓', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', descBn: 'ভর্তি পরীক্ষার প্রস্তুতি', descEn: 'Admission test preparation', href: '/admissions' },
+  { id: 'dictionary', icon: '📖', bn: 'World Dictionary', en: 'World Dictionary', descBn: 'ইংরেজি শব্দের বাংলা অর্থ', descEn: 'English to Bangla meanings', href: '/dictionary' },
+  { id: 'academy', icon: '🗣️', bn: 'Language Academy', en: 'Language Academy', descBn: 'স্পোকেন ইংলিশ ধাপে ধাপে', descEn: 'Spoken English step by step', href: '/english-course' },
+  { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers', href: '/question-maker' },
+  { id: 'education', icon: '📚', bn: 'লাইব্রেরি', en: 'Library', descBn: 'বই, পাঠ ও বিষয়', descEn: 'Books, lessons & subjects', href: '/library' },
+  { id: 'news', icon: '📰', bn: 'খবর', en: 'News', descBn: 'শিক্ষা ও পরীক্ষার খবর', descEn: 'Education & exam news', href: '/news' },
+  { id: 'opportunities', icon: '🌟', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more', href: '/opportunities' },
+  { id: 'services', icon: '🤖', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'AI সহায়ক ও দৈনন্দিন সেবা', descEn: 'AI assistant & everyday services', href: '/services' },
 ];
 
 /** Pure arrow-key navigation over the tab list (wrap-around). */
@@ -65,110 +67,34 @@ export function getNextTabId(tabs: HomeTabDef[], currentId: HomeTabId, direction
 
 export default function HomeTabs(props: {
   tabs: HomeTabDef[];
-  activeId: HomeTabId;
-  onActiveChange: (id: HomeTabId) => void;
-  panels: Record<HomeTabId, ReactNode>;
+  activeId?: HomeTabId;
+  onActiveChange?: (id: HomeTabId) => void;
+  panels?: Record<HomeTabId, ReactNode>;
 }) {
   const { t } = useLanguage();
-  const { tabs, activeId, onActiveChange, panels } = props;
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  // Panels mount on first activation and stay mounted (state kept);
-  // the server render mounts all for prerendered SEO content.
-  const [visited, setVisited] = useState<ReadonlySet<HomeTabId>>(() => new Set([activeId]));
-  useEffect(() => {
-    setVisited((prev) => (prev.has(activeId) ? prev : new Set(prev).add(activeId)));
-  }, [activeId]);
-  const isServerRender = typeof window === 'undefined';
-
-  function focusTab(id: HomeTabId) {
-    const idx = tabs.findIndex((tab) => tab.id === id);
-    tabRefs.current[idx]?.focus();
-  }
-
-  // Owner 22 Dec 18:13: the panel opens below the cards, but nobody
-  // was seeing it — so a tab click also smooth-scrolls the opened
-  // panel into view (sticky-header offset). Cards inside the panel
-  // still open their own pages.
-  function openTab(id: HomeTabId) {
-    onActiveChange(id);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const panel = document.getElementById(`ev-home-panel-${id}`);
-        if (!panel) return;
-        const header = document.querySelector('header');
-        const offset = (header?.getBoundingClientRect().height ?? 84) + 12;
-        const top = panel.getBoundingClientRect().top + window.scrollY - offset;
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-      });
-    });
-  }
-
-  function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, currentId: HomeTabId) {
-    let next: HomeTabId | null = null;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = getNextTabId(tabs, currentId, 1);
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = getNextTabId(tabs, currentId, -1);
-    else if (e.key === 'Home') next = tabs[0].id;
-    else if (e.key === 'End') next = tabs[tabs.length - 1].id;
-    if (next) {
-      e.preventDefault();
-      onActiveChange(next);
-      focusTab(next);
-    }
-  }
-
+  const { tabs } = props;
+  // Redesign preview 22 Dec 2026: cards go straight to their own
+  // page — no tab panel (extra click removed).
   return (
     <section className="ev-home-tabs" aria-label={t({ bn: 'Eduvelto-র সব সেবা', en: "All of Eduvelto's services" })}>
       <div className="ev-rd-head">
-        <h2>{t({ bn: '✨ সবকিছু এক জায়গায়', en: '✨ Everything in one place' })}</h2>
+        <h2>{t({ bn: 'সবকিছু এক জায়গায়', en: 'Everything in one place' })}</h2>
       </div>
       <p className="ev-rd-sub">
         {t({
-          bn: 'টুলস, স্টোর, চাকরি, ভর্তি, World Dictionary, Language Academy, প্রশ্নপত্র, লাইব্রেরি আর খবর — কার্ডে ক্লিক করলেই নিচে খুলবে।',
-          en: 'Tools, store, jobs, admission, World Dictionary, Language Academy, question maker, library and news — click a card and it opens below.',
+          bn: 'কার্ডে ক্লিক করলেই সরাসরি সেই পেজে যাবেন।',
+          en: 'Click a card to go straight to that page.',
         })}
       </p>
-      <div className="ev-home-tabbar" role="tablist" aria-label={t({ bn: 'প্রধান বিভাগ', en: 'Main sections' })}>
-        {tabs.map((tab, idx) => {
-          const active = tab.id === activeId;
-          return (
-            <button
-              key={tab.id}
-              ref={(el) => {
-                tabRefs.current[idx] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`ev-home-tab-${tab.id}`}
-              aria-selected={active}
-              aria-controls={`ev-home-panel-${tab.id}`}
-              tabIndex={active ? 0 : -1}
-              className="ev-home-tab"
-              onClick={() => openTab(tab.id)}
-              onKeyDown={(e) => handleKeyDown(e, tab.id)}
-            >
-              <span className="ev-home-tab-icon" aria-hidden="true">{tab.icon}</span>
-              <span className="ev-home-tab-title">{t({ bn: tab.bn, en: tab.en })}</span>
-              <span className="ev-home-tab-desc" aria-hidden="true">{t({ bn: tab.descBn, en: tab.descEn })}</span>
-            </button>
-          );
-        })}
-      </div>
-      {tabs.map((tab) => {
-        const active = tab.id === activeId;
-        return (
-          <div
-            key={tab.id}
-            role="tabpanel"
-            id={`ev-home-panel-${tab.id}`}
-            aria-labelledby={`ev-home-tab-${tab.id}`}
-            hidden={!active}
-            className="ev-home-tabpanel"
-          >
-            {isServerRender || active || visited.has(tab.id) ? panels[tab.id] : null}
-          </div>
-        );
-      })}
+      <nav className="ev-home-tabbar" aria-label={t({ bn: 'প্রধান বিভাগ', en: 'Main sections' })}>
+        {tabs.map((tab) => (
+          <Link key={tab.id} to={tab.href} className="ev-home-tab" style={{ textDecoration: 'none' }}>
+            <span className="ev-home-tab-icon" aria-hidden="true">{tab.icon}</span>
+            <span className="ev-home-tab-title">{t({ bn: tab.bn, en: tab.en })}</span>
+            <span className="ev-home-tab-desc">{t({ bn: tab.descBn, en: tab.descEn })}</span>
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }
