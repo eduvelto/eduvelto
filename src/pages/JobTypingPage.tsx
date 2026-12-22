@@ -73,6 +73,19 @@ export default function JobTypingPage({ variant = 'tool' }: { variant?: 'tool' |
           <strong>{t({ bn: 'ফলাফল সার্টিফিকেটের কোডটি কী?', en: 'What is the code on the result certificate?' })}</strong>{' '}
           {t({ bn: 'কোডটি কার্ডে ছাপা নাম, গতি, নির্ভুলতা ও তারিখ থেকে তৈরি, তাই কোডটি কার্ডের তথ্যের সঙ্গে মেলে। এটি সরকারি বা সার্ভার-যাচাইকৃত সনদ নয় এবং পরিচয় যাচাই করে না।', en: 'The code is made from the name, speed, accuracy and date printed on the card, so it matches the card’s data. It is not an official or server-verified certificate and does not verify identity.' })}
         </p>
+        <h3 style={{ fontSize: 16, margin: '16px 0 6px' }}>{t({ bn: 'ফলাফল পড়বেন কীভাবে, গতি বাড়াবেন কীভাবে', en: 'How to read your result and build speed' })}</h3>
+        <p style={{ margin: '0 0 8px' }}>
+          {t({
+            bn: 'শুধু শব্দ/মিনিটের সংখ্যাটি দেখবেন না, নির্ভুলতার সঙ্গে মিলিয়ে পড়ুন। গতি বেশি কিন্তু ভুলও বেশি হলে ব্যবহারিক পরীক্ষায় সেই গতি কাজে আসে না, কারণ ভুল সংশোধনেই সময় চলে যায়। অনুশীলনের সময় প্রথমে নির্ভুলতাকে লক্ষ্য করুন: ধীরে, কিবোর্ডের দিকে না তাকিয়ে, সঠিক আঙুলে সঠিক চাবি চাপার অভ্যাস করুন। ভুল হলে থেমে ফিরে গিয়ে ঠিক করার বদলে এগিয়ে যাওয়ার অভ্যাস করুন, কারণ পরীক্ষায় পেছনে ফেরা সময় নষ্ট করে। প্রতিদিন অল্প সময়ের নিয়মিত অনুশীলন সপ্তাহে একদিনের লম্বা অনুশীলনের চেয়ে বেশি কাজে দেয়, আর একই অনুচ্ছেদ বারবার টাইপ করলে মুখস্থ হয়ে গতি বাড়তি দেখায় বলে অনুচ্ছেদ বদলে বদলে অনুশীলন করুন।',
+            en: 'Do not read the words-per-minute figure alone; read it together with accuracy. High speed with many errors does not help in a practical test, because the time goes into correcting mistakes. In practice, aim at accuracy first: type slowly, without looking at the keyboard, building the habit of the right finger on the right key. When you make a mistake, practise moving on instead of stopping to go back and fix it, because going back wastes time in a test. A short daily practice helps more than one long session a week, and typing the same passage repeatedly inflates speed through memorisation, so rotate passages as you practise.',
+          })}
+        </p>
+        <p style={{ margin: 0 }}>
+          {t({
+            bn: 'বাংলা ও ইংরেজি দুটোতেই পরীক্ষা থাকলে দুটোই আলাদা করে অনুশীলন করুন, কারণ এক ভাষার গতি অন্য ভাষায় সরাসরি কাজে আসে না — যুক্তাক্ষর ও মাত্রার কারণে বাংলা টাইপিংয়ের ছন্দ আলাদা। ফলাফল লিখে রাখুন তারিখসহ, তাহলে কয়েক সপ্তাহে অগ্রগতি নিজেই দেখতে পাবেন এবং কোন ধরনের অনুচ্ছেদে ভুল বেশি হচ্ছে তাও ধরা পড়বে। পরীক্ষার আগে সংশ্লিষ্ট বিজ্ঞপ্তিতে সময়, ভাষা ও বিন্যাসের শর্ত আবার মিলিয়ে নিন, কারণ কর্তৃপক্ষভেদে নিয়ম বদলাতে পারে।',
+            en: 'If your test covers both Bangla and English, practise each separately, because speed in one language does not transfer directly to the other — conjunct letters and the headline give Bangla typing a different rhythm. Keep a dated record of your results, so over a few weeks you can see the progress yourself and notice which kinds of passage produce the most errors. Before the test, check the time, language and layout conditions in the relevant circular again, because rules can differ by authority.',
+          })}
+        </p>
       </section>
     </PageShell>
   );
