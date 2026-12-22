@@ -1580,7 +1580,7 @@ export function isNoindexFollowPath(cleanPath) {
  *  so the URL cannot be treated as a duplicate home page. A real
  *  prerendered phased page keeps its self-canonical + real title.
  *  Either way the robots meta is guaranteed present. */
-export function applyNoindexToHtml(html, cleanPath) {
+export function applyNoindexToHtml(html, cleanPath, robotsOverride) {
   // SSR head tags carry data-rh="true" BEFORE rel/name/property
   // (react-helmet), so every pattern below allows leading
   // attributes — the anchored forms silently missed live on
@@ -1599,9 +1599,9 @@ export function applyNoindexToHtml(html, cleanPath) {
       .replace(/<title[^>]*>[\s\S]*?<\/title>/, '<title>Eduvelto</title>');
   }
   if (!/<meta[^>]*name="robots"[^>]*noindex/.test(out)) {
-    const robots = isNoindexFollowPath(cleanPath)
+    const robots = robotsOverride ?? (isNoindexFollowPath(cleanPath)
       ? 'noindex, follow'
-      : 'noindex, nofollow';
+      : 'noindex, nofollow');
     out = out.replace(/<\/head>/, `<meta name="robots" content="${robots}" /></head>`);
   }
   return out;
@@ -1642,6 +1642,27 @@ export async function withSecurityHeaders(response, cleanPath) {
     const body = applyNoindexToHtml(await response.text(), cleanPath);
     headers.delete('Content-Length');
     headers.delete('ETag');
+    return new Response(body, { status: response.status, headers });
+  }
+  // SPA-shell duplicate guard (22 Dec 2026 AdSense crawl): a known
+  // client-side route with no prerendered file serves the bn-home
+  // shell (canonical /bn, homepage title/body) at its own URL with
+  // no robots signal — hundreds of duplicate-homepage URLs (jobs
+  // subpages, library books, admissions subjects). Any non-home
+  // 200 HTML whose canonical is the bn home is that shell: mark it
+  // noindex, follow and strip the home identity. Prerendered pages
+  // carry a self-canonical and pass through unchanged.
+  if (isHtml && response.status === 200 && cleanPath !== '/' && cleanPath !== '/bn' && cleanPath !== '/en') {
+    const body = await response.text();
+    if (/<link[^>]*rel="canonical" href="https:\/\/eduvelto\.com\/bn"\s*\/?>/.test(body)) {
+      headers.set('X-Robots-Tag', 'noindex, follow');
+      headers.delete('Content-Length');
+      headers.delete('ETag');
+      return new Response(applyNoindexToHtml(body, cleanPath, 'noindex, follow'), {
+        status: response.status,
+        headers,
+      });
+    }
     return new Response(body, { status: response.status, headers });
   }
   return new Response(response.body, { status: response.status, headers });
