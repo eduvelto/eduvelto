@@ -1043,7 +1043,7 @@ export default function HomePage() {
     { to: '/exam', icon: '📝', bn: 'Exams', en: 'Exams', descBn: 'মডেল টেস্ট ও MCQ পরীক্ষা', descEn: 'Model tests and MCQ exams', count: null, notReady: false },
   ];
 
-  // Homepage tabs (owner 25 Nov 2026 17:40): the six tab panels.
+  // Homepage tabs (owner 25 Nov 2026 17:40): the seven tab panels.
   // Each panel reuses the homepage's own sections verbatim — nothing
   // new is invented here except the admissions panel, which reuses the
   // real /admissions destinations (ADMISSION_TILES above), and the
@@ -1140,6 +1140,40 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <HomeQuestionMakerPanel />
       </Suspense>
+    ),
+    tools: (
+      <section className="ev-rd-section" aria-label={t({ bn: 'টুলস', en: 'Tools' })}>
+        <div className="ev-rd-head">
+          <h2>{t({ bn: '🛠️ টুলস', en: '🛠️ Tools' })}</h2>
+          <Link to="/tools">{t({ bn: 'সব টুল দেখুন →', en: 'See all tools →' })}</Link>
+        </div>
+        <p className="ev-rd-sub">
+          {t({
+            bn: 'PDF, ছবি, হিসাব আর দৈনন্দিন কাজের দরকারি টুল — ফ্রি ব্যবহার করুন।',
+            en: 'Useful tools for PDF, image, calculator and everyday tasks — free to use.',
+          })}
+        </p>
+        <div className="ev-rd-opp-tiles">
+          {USEFUL_TOOLS.map((tool) => (
+            <Link key={tool.slug} to={tool.to ?? `/tools/${tool.slug}`} className="ev-rd-opp-tile">
+              <span aria-hidden="true">{tool.icon}</span>
+              {t({ bn: tool.bn, en: tool.en })}
+            </Link>
+          ))}
+          <Link to="/tools/pdf-compressor" className="ev-rd-opp-tile">
+            <span aria-hidden="true">📄</span>
+            {t({ bn: 'PDF ছোট করুন', en: 'PDF Compressor' })}
+          </Link>
+          <Link to="/tools/image-compressor" className="ev-rd-opp-tile">
+            <span aria-hidden="true">🖼️</span>
+            {t({ bn: 'ছবি ছোট করুন', en: 'Image Compressor' })}
+          </Link>
+          <Link to="/tools" className="ev-rd-opp-tile">
+            <span aria-hidden="true">🧰</span>
+            {t({ bn: 'সব টুল', en: 'All Tools' })}
+          </Link>
+        </div>
+      </section>
     ),
     // Job Preparation section — preserved verbatim (Step 5 regrouping).
     jobs: (
@@ -1904,7 +1938,7 @@ export default function HomePage() {
         </section>
 
         {/* Homepage tabs (owner 25 Nov 2026 17:40): the main content
-            sections live in six tabs — education, question maker,
+            sections live in seven tabs — education, question maker, tools,
             job preparation, admission preparation, opportunity hub,
             AI & services.
             Hero, ticker, search, hubs, section cards and the feature
