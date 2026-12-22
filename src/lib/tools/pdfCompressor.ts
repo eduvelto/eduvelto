@@ -185,6 +185,8 @@ export interface TargetPlanInput {
   referenceQuality: number;
   startQuality: number;
   startDpi: number;
+  /** Pages in the document (rebuild overhead grows per page). */
+  pageCount?: number;
 }
 
 export interface TargetPlan {
@@ -217,7 +219,11 @@ export function planTargetSettings(input: TargetPlanInput): TargetPlan {
   const startDpi = clampDpi(input.startDpi);
   // Everything that is not a re-encodable image survives roughly
   // as-is (the re-save may shave a little; 0.95 allows for that).
-  const overhead = Math.max(0, input.originalBytes - input.imageBytes) * 0.95;
+  const overhead =
+    Math.max(0, input.originalBytes - input.imageBytes) * 0.95 +
+    // The rebuild writes a fresh page/content structure per page;
+    // measured ~2.5 KB/page on the 600-page synthetic book.
+    (input.pageCount ?? 0) * 2500;
   const estimate = (quality: number, dpi: number): number =>
     overhead + pixelsAtDpi(input.images, dpi) * bytesPerPixelAt(input, quality);
 
@@ -226,7 +232,13 @@ export function planTargetSettings(input: TargetPlanInput): TargetPlan {
   }
   // Aim a touch under the effective target: the model is calibrated
   // on samples, and landing just over would cost a second pass.
-  const budget = input.effectiveTargetBytes * 0.97 - overhead;
+  // 0.88, not 0.97: measured on a 600-page synthetic book
+  // (22 Dec 2026), the sample-calibrated model underestimated the
+  // real output by ~15% (JPEG bytes-per-pixel rises as images get
+  // smaller, and the rebuild adds per-page overhead). Aiming lower
+  // keeps the single pass on target; the correction pass is the
+  // fallback, not the plan.
+  const budget = input.effectiveTargetBytes * 0.88 - overhead;
   if (budget <= 0) {
     // Even the non-image part alone busts the target — go as small
     // as the settings allow in the single pass.
@@ -280,10 +292,10 @@ export function adjustTargetSettings(
   outputBytes: number,
   effectiveTargetBytes: number,
 ): { imageQuality: number; maxDpi: number } {
-  const ratio = Math.min(1, (effectiveTargetBytes * 0.97) / Math.max(1, outputBytes));
+  const ratio = Math.min(1, (effectiveTargetBytes * 0.94) / Math.max(1, outputBytes));
   return {
-    imageQuality: clampQuality(step.imageQuality * Math.pow(ratio, 0.19)),
-    maxDpi: clampDpi(Math.floor(step.maxDpi * Math.pow(ratio, 0.35))),
+    imageQuality: clampQuality(step.imageQuality * Math.pow(ratio, 0.3)),
+    maxDpi: clampDpi(Math.floor(step.maxDpi * Math.pow(ratio, 0.5))),
   };
 }
 
@@ -853,7 +865,11 @@ async function probeForTarget(
       try {
         const obj = doc.context.lookup(pick.ref as never);
         if (!(obj instanceof PDFRawStream)) continue;
-        const target = fitWithin(pick.width, pick.height, 1200);
+        // Sample near the likely operating size, not full size:
+        // JPEG bytes-per-pixel at 1200 px badly underestimates the
+        // rate at the few-hundred-px sizes tight targets need
+        // (measured 22 Dec 2026, 600-page synthetic book).
+        const target = fitWithin(pick.width, pick.height, 640);
         const canvas = await decodeImageToCanvas(
           obj, obj.dict, pick.filters, pick.width, pick.height, target, pdfLib, grayscale,
         );
@@ -868,7 +884,9 @@ async function probeForTarget(
         // A failed sample just leaves the fallback calibration.
       }
     }
-    if (samplePixels > 0) bytesPerPixel = sampleBytes / samplePixels;
+    // Samples encode at up to 1200 px edge; the real pass usually
+    // encodes smaller, where JPEG bytes-per-pixel is higher.
+    if (samplePixels > 0) bytesPerPixel = (sampleBytes / samplePixels) * 1.1;
   }
   return {
     images: images.map(({ width, height, pageLongPt }) => ({ width, height, pageLongPt })),
@@ -1043,6 +1061,7 @@ export async function compressPdf(pdf: Blob, options: PdfCompressOptions = {}): 
         referenceQuality: probe.referenceQuality,
         startQuality: settings.imageQuality,
         startDpi: settings.maxDpi,
+        pageCount: preloadedDoc.getPageCount(),
       });
       step = { imageQuality: plan.imageQuality, maxDpi: plan.maxDpi };
     }
