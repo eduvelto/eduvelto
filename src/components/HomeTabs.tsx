@@ -30,7 +30,6 @@ export type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' |
 
 export type HomeTabDef = {
   id: HomeTabId;
-  icon: string;
   bn: string;
   en: string;
   descBn: string;
@@ -45,17 +44,17 @@ export type HomeTabDef = {
 // sits right after Education — the generator is the core education
 // tool — and links into the full generator at /question-maker.
 export const HOME_TABS: HomeTabDef[] = [
-  { id: 'tools', icon: '🛠️', bn: 'টুলস', en: 'Tools', descBn: 'PDF, ছবি ও হিসাবের টুল', descEn: 'PDF, image & calculator tools', href: '/tools' },
-  { id: 'store', icon: '🛒', bn: 'স্টোর', en: 'Store', descBn: 'নোট ও প্রশ্নব্যাংক PDF', descEn: 'Notes & question bank PDFs', href: '/store' },
-  { id: 'jobs', icon: '💼', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', descBn: 'চাকরির পরীক্ষার প্রস্তুতি', descEn: 'Job exam preparation', href: '/jobs' },
-  { id: 'admissions', icon: '🎓', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', descBn: 'ভর্তি পরীক্ষার প্রস্তুতি', descEn: 'Admission test preparation', href: '/admissions' },
-  { id: 'dictionary', icon: '📖', bn: 'World Dictionary', en: 'World Dictionary', descBn: 'ইংরেজি শব্দের বাংলা অর্থ', descEn: 'English to Bangla meanings', href: '/dictionary' },
-  { id: 'academy', icon: '🗣️', bn: 'Language Academy', en: 'Language Academy', descBn: 'স্পোকেন ইংলিশ ধাপে ধাপে', descEn: 'Spoken English step by step', href: '/english-course' },
-  { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers', href: '/question-maker' },
-  { id: 'education', icon: '📚', bn: 'লাইব্রেরি', en: 'Library', descBn: 'বই, পাঠ ও বিষয়', descEn: 'Books, lessons & subjects', href: '/library' },
-  { id: 'news', icon: '📰', bn: 'খবর', en: 'News', descBn: 'শিক্ষা ও পরীক্ষার খবর', descEn: 'Education & exam news', href: '/news' },
-  { id: 'opportunities', icon: '🌟', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more', href: '/opportunities' },
-  { id: 'services', icon: '🤖', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'AI সহায়ক ও দৈনন্দিন সেবা', descEn: 'AI assistant & everyday services', href: '/services' },
+  { id: 'tools', bn: 'টুলস', en: 'Tools', descBn: 'PDF, ছবি ও হিসাবের টুল', descEn: 'PDF, image & calculator tools', href: '/tools' },
+  { id: 'store', bn: 'স্টোর', en: 'Store', descBn: 'নোট ও প্রশ্নব্যাংক PDF', descEn: 'Notes & question bank PDFs', href: '/store' },
+  { id: 'jobs', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', descBn: 'চাকরির পরীক্ষার প্রস্তুতি', descEn: 'Job exam preparation', href: '/jobs' },
+  { id: 'admissions', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', descBn: 'ভর্তি পরীক্ষার প্রস্তুতি', descEn: 'Admission test preparation', href: '/admissions' },
+  { id: 'dictionary', bn: 'World Dictionary', en: 'World Dictionary', descBn: 'ইংরেজি শব্দের বাংলা অর্থ', descEn: 'English to Bangla meanings', href: '/dictionary' },
+  { id: 'academy', bn: 'Language Academy', en: 'Language Academy', descBn: 'স্পোকেন ইংলিশ ধাপে ধাপে', descEn: 'Spoken English step by step', href: '/english-course' },
+  { id: 'question-maker', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers', href: '/question-maker' },
+  { id: 'education', bn: 'লাইব্রেরি', en: 'Library', descBn: 'বই, পাঠ ও বিষয়', descEn: 'Books, lessons & subjects', href: '/library' },
+  { id: 'news', bn: 'খবর', en: 'News', descBn: 'শিক্ষা ও পরীক্ষার খবর', descEn: 'Education & exam news', href: '/news' },
+  { id: 'opportunities', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more', href: '/opportunities' },
+  { id: 'services', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'AI সহায়ক ও দৈনন্দিন সেবা', descEn: 'AI assistant & everyday services', href: '/services' },
 ];
 
 /** Pure arrow-key navigation over the tab list (wrap-around). */
