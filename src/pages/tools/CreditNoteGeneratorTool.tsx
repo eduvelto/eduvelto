@@ -39,7 +39,7 @@ export function CreditNoteGeneratorTool() {
   const [date, setDate] = useState(todayIso());
   const [originalInvoiceNumber, setOriginalInvoiceNumber] = useState('INV-2026-100');
   const [reason, setReason] = useState('');
-  const [currencyCode, setCurrencyCode] = useState('BDT');
+  const [currencyCode, setCurrencyCode] = useState(lang === 'bn' ? 'BDT' : 'USD');
   const [taxPercent, setTaxPercent] = useState('0');
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);

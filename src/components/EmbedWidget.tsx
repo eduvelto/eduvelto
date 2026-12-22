@@ -53,9 +53,12 @@ export function isEmbeddableTool(slug: string): boolean {
 /** The exact iframe snippet for a tool page. One builder, shared by the
  *  widget and the tests, so the copied string never drifts from the
  *  documented embed URL pattern. */
-export function buildEmbedSnippet(slug: string, title: string): string {
+export function buildEmbedSnippet(slug: string, title: string, lang: 'bn' | 'en' = 'bn'): string {
   const safeTitle = title.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  return `<iframe src="${SITE_URL}/embed/${slug}" width="100%" height="${EMBED_DEFAULT_HEIGHT}" style="border:0" loading="lazy" title="${safeTitle}"></iframe>`;
+  // Hybrid silo (22 Dec 2026): an English tool page hands out an
+  // English embed (?lang=en); Bangla keeps the bare short URL.
+  const src = lang === 'en' ? `${SITE_URL}/embed/${slug}?lang=en` : `${SITE_URL}/embed/${slug}`;
+  return `<iframe src="${src}" width="100%" height="${EMBED_DEFAULT_HEIGHT}" style="border:0" loading="lazy" title="${safeTitle}"></iframe>`;
 }
 
 async function copyText(text: string): Promise<boolean> {
@@ -96,7 +99,7 @@ export function EmbedWidget(props: {
 }) {
   const { slug, title, lang } = props;
   const [copied, setCopied] = useState(false);
-  const snippet = buildEmbedSnippet(slug, title);
+  const snippet = buildEmbedSnippet(slug, title, lang);
   const heading = lang === 'bn' ? 'আপনার ওয়েবসাইটে এমবেড করুন' : 'Embed on Your Website';
   const note =
     lang === 'bn'

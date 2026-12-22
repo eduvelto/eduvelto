@@ -23,10 +23,14 @@ const errorStyle: CSSProperties = {
 
 const parseNum = parseLocalizedNumber;
 
-const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+const fmtMoneyBase = (n: number, cur = '৳'): string => `${cur}${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
 export function InflationCalculatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+  const fmtMoney = (n: number): string => fmtMoneyBase(n, cur);
+
   const [direction, setDirection] = useState<'future' | 'past'>('future');
   const [amount, setAmount] = useState('10000');
   const [rate, setRate] = useState('6');

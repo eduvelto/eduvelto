@@ -26,11 +26,15 @@ function parseNum(s: string): number | null {
   return parseLocalizedNumber(s);
 }
 
-const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+const fmtMoneyBase = (n: number, cur = '৳'): string => `${cur}${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
 
 export function SimpleInterestTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+  const fmtMoney = (n: number): string => fmtMoneyBase(n, cur);
+
   const [mode, setMode] = useState<'forward' | 'reverse'>('forward');
   const [principal, setPrincipal] = useState('10000');
   const [rate, setRate] = useState('10');

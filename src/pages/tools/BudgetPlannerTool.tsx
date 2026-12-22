@@ -195,7 +195,10 @@ const SPLIT_PRESETS: { key: string; needs: number; wants: number; savings: numbe
 ];
 
 export function BudgetPlannerTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [income, setIncome] = useState('');
   const [housing, setHousing] = useState('');
   const [food, setFood] = useState('');
@@ -260,8 +263,8 @@ export function BudgetPlannerTool() {
   async function copySummary(): Promise<void> {
     if (!result) return;
     const text = t({
-      bn: `মাসিক আয় ৳${fmtMoney(incomeV)}, মোট খরচ ৳${fmtMoney(result.totalExpenses)}, হাতে থাকবে ৳${fmtMoney(result.remaining)}, সঞ্চয়ের হার ${result.savingsRate}%।`,
-      en: `Monthly income ৳${fmtMoney(incomeV)}, total expenses ৳${fmtMoney(result.totalExpenses)}, remaining ৳${fmtMoney(result.remaining)}, savings rate ${result.savingsRate}%.`,
+      bn: `মাসিক আয় ${cur}${fmtMoney(incomeV)}, মোট খরচ ${cur}${fmtMoney(result.totalExpenses)}, হাতে থাকবে ${cur}${fmtMoney(result.remaining)}, সঞ্চয়ের হার ${result.savingsRate}%।`,
+      en: `Monthly income ${cur}${fmtMoney(incomeV)}, total expenses ${cur}${fmtMoney(result.totalExpenses)}, remaining ${cur}${fmtMoney(result.remaining)}, savings rate ${result.savingsRate}%.`,
     });
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -411,13 +414,13 @@ export function BudgetPlannerTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (আয় ৳৩০,০০০)', en: 'Load example (income ৳30,000)' })}
+          {t({ bn: 'উদাহরণ বসান (আয় ৳৩০,০০০)', en: 'Load example (income $30,000)' })}
         </button>
       </div>
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'হাতে থাকবে', en: 'Remaining' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(result.remaining)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(result.remaining)}</p>
           <div style={buttonRowStyle}>
             <button type="button" className="ev-btn-outline" onClick={() => void copySummary()}>
               {copied
@@ -428,7 +431,7 @@ export function BudgetPlannerTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট খরচ', en: 'Total expenses' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.totalExpenses)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.totalExpenses)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'সঞ্চয়ের হার', en: 'Savings rate' })}</p>
@@ -436,16 +439,16 @@ export function BudgetPlannerTool() {
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মাসিক আয়', en: 'Monthly income' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(incomeV)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(incomeV)}</p>
             </div>
             {needsActual > 0 ? (
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'জরুরি তহবিলের লক্ষ্য (প্রয়োজন × ৩ / × ৬)', en: 'Emergency fund goal (needs × 3 / × 6)' })}</p>
-                <p style={tileValueStyle}>৳{fmtMoney(emergency3x)} / ৳{fmtMoney(emergency6x)}</p>
+                <p style={tileValueStyle}>{cur}{fmtMoney(emergency3x)} / ৳{fmtMoney(emergency6x)}</p>
                 <p style={tileSubStyle}>
                   {t({
-                    bn: `মাসিক প্রয়োজন ৳${fmtMoney(needsActual)} — ৩ মাসের তহবিল গড়তে ${savingsActual > 0 ? `প্রায় ${Math.ceil(emergency3x / savingsActual)} মাস লাগবে` : 'সঞ্চয় থেকে টাকা রাখতে হবে'}।`,
-                    en: `Monthly needs ৳${fmtMoney(needsActual)} — funding 3 months takes ${savingsActual > 0 ? `about ${Math.ceil(emergency3x / savingsActual)} months` : 'money set aside from savings'}.`,
+                    bn: `মাসিক প্রয়োজন ${cur}${fmtMoney(needsActual)} — ৩ মাসের তহবিল গড়তে ${savingsActual > 0 ? `প্রায় ${Math.ceil(emergency3x / savingsActual)} মাস লাগবে` : 'সঞ্চয় থেকে টাকা রাখতে হবে'}।`,
+                    en: `Monthly needs ${cur}${fmtMoney(needsActual)} — funding 3 months takes ${savingsActual > 0 ? `about ${Math.ceil(emergency3x / savingsActual)} months` : 'money set aside from savings'}.`,
                   })}
                 </p>
               </div>
@@ -465,14 +468,14 @@ export function BudgetPlannerTool() {
                     <p style={tileLabelStyle}>
                       {b.label} — {t({ bn: 'লক্ষ্য', en: 'target' })} {b.pct}%
                     </p>
-                    <p style={tileValueStyle}>৳{fmtMoney(b.actual)}</p>
+                    <p style={tileValueStyle}>{cur}{fmtMoney(b.actual)}</p>
                     <p style={tileSubStyle}>
                       {t({ bn: 'লক্ষ্য: ', en: 'Target: ' })}৳{fmtMoney(target)}
                       {' · '}
                       {diff > 0
-                        ? t({ bn: `৳${fmtMoney(diff)} বেশি`, en: `৳${fmtMoney(diff)} over` })
+                        ? t({ bn: `${cur}${fmtMoney(diff)} বেশি`, en: `${cur}${fmtMoney(diff)} over` })
                         : diff < 0
-                          ? t({ bn: `৳${fmtMoney(-diff)} কম`, en: `৳${fmtMoney(-diff)} under` })
+                          ? t({ bn: `${cur}${fmtMoney(-diff)} কম`, en: `${cur}${fmtMoney(-diff)} under` })
                           : t({ bn: 'লক্ষ্য মতো', en: 'On target' })}
                     </p>
                   </div>
@@ -495,12 +498,12 @@ export function BudgetPlannerTool() {
             <p style={formulaStyle}>
               {incomeV > 0
                 ? t({
-                    bn: `সূত্র: মোট খরচ = ৳${fmtMoney(result.totalExpenses)}; হাতে থাকবে = ৳${fmtMoney(incomeV)} − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}; সঞ্চয়ের হার = ৳${fmtMoney(result.remaining)} ÷ ৳${fmtMoney(incomeV)} × ১০০ = ${result.savingsRate}%।`,
-                  en: `Formula: total expenses = ৳${fmtMoney(result.totalExpenses)}; remaining = ৳${fmtMoney(incomeV)} − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}; savings rate = ৳${fmtMoney(result.remaining)} ÷ ৳${fmtMoney(incomeV)} × 100 = ${result.savingsRate}%.`,
+                    bn: `সূত্র: মোট খরচ = ${cur}${fmtMoney(result.totalExpenses)}; হাতে থাকবে = ${cur}${fmtMoney(incomeV)} − ${cur}${fmtMoney(result.totalExpenses)} = ${cur}${fmtMoney(result.remaining)}; সঞ্চয়ের হার = ${cur}${fmtMoney(result.remaining)} ÷ ${cur}${fmtMoney(incomeV)} × ১০০ = ${result.savingsRate}%।`,
+                  en: `Formula: total expenses = ${cur}${fmtMoney(result.totalExpenses)}; remaining = ${cur}${fmtMoney(incomeV)} − ${cur}${fmtMoney(result.totalExpenses)} = ${cur}${fmtMoney(result.remaining)}; savings rate = ${cur}${fmtMoney(result.remaining)} ÷ ${cur}${fmtMoney(incomeV)} × 100 = ${result.savingsRate}%.`,
                   })
                 : t({
-                    bn: `সূত্র: মোট খরচ = ৳${fmtMoney(result.totalExpenses)}; হাতে থাকবে = ৳০ − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}। আয় ০ হলে সঞ্চয়ের হার বের করা যায় না, তাই ০% দেখানো হয়।`,
-                  en: `Formula: total expenses = ৳${fmtMoney(result.totalExpenses)}; remaining = ৳0 − ৳${fmtMoney(result.totalExpenses)} = ৳${fmtMoney(result.remaining)}. With no income the savings rate cannot be worked out, so it shows 0%.`,
+                    bn: `সূত্র: মোট খরচ = ${cur}${fmtMoney(result.totalExpenses)}; হাতে থাকবে = ৳০ − ${cur}${fmtMoney(result.totalExpenses)} = ${cur}${fmtMoney(result.remaining)}। আয় ০ হলে সঞ্চয়ের হার বের করা যায় না, তাই ০% দেখানো হয়।`,
+                  en: `Formula: total expenses = ${cur}${fmtMoney(result.totalExpenses)}; remaining = $0 − ${cur}${fmtMoney(result.totalExpenses)} = ${cur}${fmtMoney(result.remaining)}. With no income the savings rate cannot be worked out, so it shows 0%.`,
                 })}
           </p>
         </div>

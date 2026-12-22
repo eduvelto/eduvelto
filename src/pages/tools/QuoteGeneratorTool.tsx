@@ -38,7 +38,7 @@ export function QuoteGeneratorTool() {
   const [docNumber, setDocNumber] = useState('Q-2026-001');
   const [date, setDate] = useState(todayIso());
   const [validUntil, setValidUntil] = useState(isoPlusDays(todayIso(), 30));
-  const [currencyCode, setCurrencyCode] = useState('BDT');
+  const [currencyCode, setCurrencyCode] = useState(lang === 'bn' ? 'BDT' : 'USD');
   const [discountPercent, setDiscountPercent] = useState('0');
   const [taxPercent, setTaxPercent] = useState('0');
   const [terms, setTerms] = useState('');

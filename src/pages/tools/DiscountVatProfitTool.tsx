@@ -42,7 +42,10 @@ import {
 type DvpMode = 'discount' | 'vat' | 'profit';
 
 export function DiscountVatProfitTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [mode, setMode] = useState<DvpMode>('discount');
   // Discount fields
   const [price, setPrice] = useState('');
@@ -119,18 +122,18 @@ export function DiscountVatProfitTool() {
   });
   const summary = discountResult
     ? t({
-        bn: `ছাড় (আনুমানিক): দাম ৳${fmtMoney(priceV as number)}, ছাড় ${discountV}% — বাঁচবে ৳${fmtMoney(discountResult.discountAmount)}, দিতে হবে ৳${fmtMoney(discountResult.finalPrice)}।`,
-        en: `Discount (estimate): price ৳${fmtMoney(priceV as number)}, ${discountV}% off — you save ৳${fmtMoney(discountResult.discountAmount)}, pay ৳${fmtMoney(discountResult.finalPrice)}.`,
+        bn: `ছাড় (আনুমানিক): দাম ${cur}${fmtMoney(priceV as number)}, ছাড় ${discountV}% — বাঁচবে ${cur}${fmtMoney(discountResult.discountAmount)}, দিতে হবে ${cur}${fmtMoney(discountResult.finalPrice)}।`,
+        en: `Discount (estimate): price ${cur}${fmtMoney(priceV as number)}, ${discountV}% off — you save ${cur}${fmtMoney(discountResult.discountAmount)}, pay ${cur}${fmtMoney(discountResult.finalPrice)}.`,
       })
     : vatResult
       ? t({
-          bn: `ভ্যাট (আনুমানিক): দাম ৳${fmtMoney(vatPriceV as number)}, ভ্যাট ${vatPctV}% — ভ্যাটের পরিমাণ ৳${fmtMoney(vatResult.vatAmount)}, ভ্যাট ছাড়া ৳${fmtMoney(vatResult.priceExVat)}, ভ্যাটসহ ৳${fmtMoney(vatResult.priceIncVat)}।`,
-          en: `VAT (estimate): price ৳${fmtMoney(vatPriceV as number)}, VAT ${vatPctV}% — VAT amount ৳${fmtMoney(vatResult.vatAmount)}, excluding VAT ৳${fmtMoney(vatResult.priceExVat)}, including VAT ৳${fmtMoney(vatResult.priceIncVat)}.`,
+          bn: `ভ্যাট (আনুমানিক): দাম ${cur}${fmtMoney(vatPriceV as number)}, ভ্যাট ${vatPctV}% — ভ্যাটের পরিমাণ ${cur}${fmtMoney(vatResult.vatAmount)}, ভ্যাট ছাড়া ${cur}${fmtMoney(vatResult.priceExVat)}, ভ্যাটসহ ${cur}${fmtMoney(vatResult.priceIncVat)}।`,
+          en: `VAT (estimate): price ${cur}${fmtMoney(vatPriceV as number)}, VAT ${vatPctV}% — VAT amount ${cur}${fmtMoney(vatResult.vatAmount)}, excluding VAT ${cur}${fmtMoney(vatResult.priceExVat)}, including VAT ${cur}${fmtMoney(vatResult.priceIncVat)}.`,
         })
       : profitResult
         ? t({
-            bn: `লাভ (আনুমানিক): কেনা ৳${fmtMoney(costV as number)}, বিক্রি ৳${fmtMoney(sellingV as number)} — লাভ ৳${fmtMoney(profitResult.profit)}, মার্জিন ${profitResult.profitMarginPercent === null ? '— (বিক্রির দাম ০ হলে মার্জিন হয় না)' : `${profitResult.profitMarginPercent}%`}, মার্কআপ ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}।`,
-            en: `Profit (estimate): cost ৳${fmtMoney(costV as number)}, selling ৳${fmtMoney(sellingV as number)} — profit ৳${fmtMoney(profitResult.profit)}, margin ${profitResult.profitMarginPercent === null ? '— (undefined when the selling price is 0)' : `${profitResult.profitMarginPercent}%`}, markup ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}.`,
+            bn: `লাভ (আনুমানিক): কেনা ${cur}${fmtMoney(costV as number)}, বিক্রি ${cur}${fmtMoney(sellingV as number)} — লাভ ${cur}${fmtMoney(profitResult.profit)}, মার্জিন ${profitResult.profitMarginPercent === null ? '— (বিক্রির দাম ০ হলে মার্জিন হয় না)' : `${profitResult.profitMarginPercent}%`}, মার্কআপ ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}।`,
+            en: `Profit (estimate): cost ${cur}${fmtMoney(costV as number)}, selling ${cur}${fmtMoney(sellingV as number)} — profit ${cur}${fmtMoney(profitResult.profit)}, margin ${profitResult.profitMarginPercent === null ? '— (undefined when the selling price is 0)' : `${profitResult.profitMarginPercent}%`}, markup ${profitResult.markupPercent === null ? '—' : `${profitResult.markupPercent}%`}.`,
           })
         : null;
 
@@ -289,12 +292,12 @@ export function DiscountVatProfitTool() {
       {discountResult ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'ছাড়ের পর দাম — আনুমানিক', en: 'Price after discount — estimate' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(discountResult.finalPrice)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(discountResult.finalPrice)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(discountResult.finalPrice)}`, 'final')}
+              onClick={() => void copyText(`${cur}${fmtMoney(discountResult.finalPrice)}`, 'final')}
             >
               {copied === 'final' ? t({ bn: 'কপি হয়েছে', en: 'Copied' }) : t({ bn: 'দাম কপি করুন', en: 'Copy price' })}
             </button>
@@ -309,17 +312,17 @@ export function DiscountVatProfitTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'ছাড়ের পরিমাণ', en: 'Discount amount' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(discountResult.discountAmount)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(discountResult.discountAmount)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'আসল দাম', en: 'Original price' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(priceV as number)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(priceV as number)}</p>
             </div>
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: ছাড় = ৳${fmtMoney(priceV as number)} × ${discountV}% ÷ ১০০ = ৳${fmtMoney(discountResult.discountAmount)}; দিতে হবে = ৳${fmtMoney(priceV as number)} − ৳${fmtMoney(discountResult.discountAmount)} = ৳${fmtMoney(discountResult.finalPrice)}।`,
-              en: `Formula: discount = ৳${fmtMoney(priceV as number)} × ${discountV}% ÷ 100 = ৳${fmtMoney(discountResult.discountAmount)}; pay = ৳${fmtMoney(priceV as number)} − ৳${fmtMoney(discountResult.discountAmount)} = ৳${fmtMoney(discountResult.finalPrice)}.`,
+              bn: `সূত্র: ছাড় = ${cur}${fmtMoney(priceV as number)} × ${discountV}% ÷ ১০০ = ${cur}${fmtMoney(discountResult.discountAmount)}; দিতে হবে = ${cur}${fmtMoney(priceV as number)} − ${cur}${fmtMoney(discountResult.discountAmount)} = ${cur}${fmtMoney(discountResult.finalPrice)}।`,
+              en: `Formula: discount = ${cur}${fmtMoney(priceV as number)} × ${discountV}% ÷ 100 = ${cur}${fmtMoney(discountResult.discountAmount)}; pay = ${cur}${fmtMoney(priceV as number)} − ${cur}${fmtMoney(discountResult.discountAmount)} = ${cur}${fmtMoney(discountResult.finalPrice)}.`,
             })}
           </p>
           <SummaryDownload filename="discount-summary.txt" text={summary} durationSeconds={15} />
@@ -327,12 +330,12 @@ export function DiscountVatProfitTool() {
       ) : vatResult ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'ভ্যাটের পরিমাণ — আনুমানিক', en: 'VAT amount — estimate' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(vatResult.vatAmount)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(vatResult.vatAmount)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(vatResult.vatAmount)}`, 'vat')}
+              onClick={() => void copyText(`${cur}${fmtMoney(vatResult.vatAmount)}`, 'vat')}
             >
               {copied === 'vat' ? t({ bn: 'কপি হয়েছে', en: 'Copied' }) : t({ bn: 'ভ্যাট কপি করুন', en: 'Copy VAT' })}
             </button>
@@ -347,22 +350,22 @@ export function DiscountVatProfitTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'ভ্যাট ছাড়া দাম', en: 'Price excluding VAT' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(vatResult.priceExVat)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(vatResult.priceExVat)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'ভ্যাটসহ দাম', en: 'Price including VAT' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(vatResult.priceIncVat)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(vatResult.priceIncVat)}</p>
             </div>
           </div>
           <p style={formulaStyle}>
             {vatIncluded
               ? t({
-                  bn: `সূত্র: ভ্যাটসহ দাম ৳${fmtMoney(vatPriceV as number)}; ভ্যাট = ৳${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ (১০০ + ${vatPctV}) = ৳${fmtMoney(vatResult.vatAmount)}; ভ্যাট ছাড়া = ৳${fmtMoney(vatResult.priceExVat)}।`,
-                  en: `Formula: price including VAT ৳${fmtMoney(vatPriceV as number)}; VAT = ৳${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ (100 + ${vatPctV}) = ৳${fmtMoney(vatResult.vatAmount)}; excluding VAT = ৳${fmtMoney(vatResult.priceExVat)}.`,
+                  bn: `সূত্র: ভ্যাটসহ দাম ${cur}${fmtMoney(vatPriceV as number)}; ভ্যাট = ${cur}${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ (১০০ + ${vatPctV}) = ${cur}${fmtMoney(vatResult.vatAmount)}; ভ্যাট ছাড়া = ${cur}${fmtMoney(vatResult.priceExVat)}।`,
+                  en: `Formula: price including VAT ${cur}${fmtMoney(vatPriceV as number)}; VAT = ${cur}${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ (100 + ${vatPctV}) = ${cur}${fmtMoney(vatResult.vatAmount)}; excluding VAT = ${cur}${fmtMoney(vatResult.priceExVat)}.`,
                 })
               : t({
-                  bn: `সূত্র: ভ্যাট = ৳${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ ১০০ = ৳${fmtMoney(vatResult.vatAmount)}; ভ্যাটসহ মোট = ৳${fmtMoney(vatResult.priceIncVat)}।`,
-                  en: `Formula: VAT = ৳${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ 100 = ৳${fmtMoney(vatResult.vatAmount)}; total including VAT = ৳${fmtMoney(vatResult.priceIncVat)}.`,
+                  bn: `সূত্র: ভ্যাট = ${cur}${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ ১০০ = ${cur}${fmtMoney(vatResult.vatAmount)}; ভ্যাটসহ মোট = ${cur}${fmtMoney(vatResult.priceIncVat)}।`,
+                  en: `Formula: VAT = ${cur}${fmtMoney(vatPriceV as number)} × ${vatPctV}% ÷ 100 = ${cur}${fmtMoney(vatResult.vatAmount)}; total including VAT = ${cur}${fmtMoney(vatResult.priceIncVat)}.`,
                 })}
           </p>
           <p style={formulaStyle}>
@@ -380,12 +383,12 @@ export function DiscountVatProfitTool() {
               ? t({ bn: 'লাভ — আনুমানিক', en: 'Profit — estimate' })
               : t({ bn: 'ক্ষতি — আনুমানিক', en: 'Loss — estimate' })}
           </p>
-          <p style={headlineStyle}>৳{fmtMoney(profitResult.profit)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(profitResult.profit)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(profitResult.profit)}`, 'profit')}
+              onClick={() => void copyText(`${cur}${fmtMoney(profitResult.profit)}`, 'profit')}
             >
               {copied === 'profit' ? t({ bn: 'কপি হয়েছে', en: 'Copied' }) : t({ bn: 'লাভ কপি করুন', en: 'Copy profit' })}
             </button>
@@ -412,12 +415,12 @@ export function DiscountVatProfitTool() {
           <p style={formulaStyle}>
             {profitResult.profitMarginPercent === null
               ? t({
-                  bn: `সূত্র: লাভ = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}। বিক্রির দাম ০ হলে মার্জিন বের করা যায় না (০ দিয়ে ভাগ হয় না), তাই মার্জিন দেখানো হচ্ছে না।`,
-                  en: `Formula: profit = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}. Margin cannot be worked out when the selling price is 0 (division by zero), so no margin is shown.`,
+                  bn: `সূত্র: লাভ = ${cur}${fmtMoney(sellingV as number)} − ${cur}${fmtMoney(costV as number)} = ${cur}${fmtMoney(profitResult.profit)}। বিক্রির দাম ০ হলে মার্জিন বের করা যায় না (০ দিয়ে ভাগ হয় না), তাই মার্জিন দেখানো হচ্ছে না।`,
+                  en: `Formula: profit = ${cur}${fmtMoney(sellingV as number)} − ${cur}${fmtMoney(costV as number)} = ${cur}${fmtMoney(profitResult.profit)}. Margin cannot be worked out when the selling price is 0 (division by zero), so no margin is shown.`,
                 })
               : t({
-                  bn: `সূত্র: লাভ = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}; মার্জিন = ৳${fmtMoney(profitResult.profit)} ÷ ৳${fmtMoney(sellingV as number)} × ১০০ = ${profitResult.profitMarginPercent}%।`,
-                  en: `Formula: profit = ৳${fmtMoney(sellingV as number)} − ৳${fmtMoney(costV as number)} = ৳${fmtMoney(profitResult.profit)}; margin = ৳${fmtMoney(profitResult.profit)} ÷ ৳${fmtMoney(sellingV as number)} × 100 = ${profitResult.profitMarginPercent}%.`,
+                  bn: `সূত্র: লাভ = ${cur}${fmtMoney(sellingV as number)} − ${cur}${fmtMoney(costV as number)} = ${cur}${fmtMoney(profitResult.profit)}; মার্জিন = ${cur}${fmtMoney(profitResult.profit)} ÷ ${cur}${fmtMoney(sellingV as number)} × ১০০ = ${profitResult.profitMarginPercent}%।`,
+                  en: `Formula: profit = ${cur}${fmtMoney(sellingV as number)} − ${cur}${fmtMoney(costV as number)} = ${cur}${fmtMoney(profitResult.profit)}; margin = ${cur}${fmtMoney(profitResult.profit)} ÷ ${cur}${fmtMoney(sellingV as number)} × 100 = ${profitResult.profitMarginPercent}%.`,
                 })}
           </p>
           <SummaryDownload filename="profit-summary.txt" text={summary} durationSeconds={15} />

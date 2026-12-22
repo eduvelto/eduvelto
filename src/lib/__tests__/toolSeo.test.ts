@@ -55,6 +55,8 @@ describe('toolWebApplicationJsonLd', () => {
     );
     expect(obj.name).toBe(meta.titleEn);
     expect(obj.applicationCategory).toBe('HealthApplication');
+    // Hybrid silo (22 Dec 2026): en tool schema carries USD, bn BDT.
+    expect(obj.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'USD' });
   });
 });
 

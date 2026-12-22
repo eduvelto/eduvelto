@@ -73,4 +73,7 @@ Disallow: /en/jobs/dashboard
 Disallow: /bn/admissions/dashboard
 Disallow: /en/admissions/dashboard
 
+Sitemap: https://eduvelto.com/sitemap-index.xml
 Sitemap: https://eduvelto.com/sitemap.xml
+Sitemap: https://eduvelto.com/sitemap-tools.xml
+Sitemap: https://eduvelto.com/sitemap-bd.xml

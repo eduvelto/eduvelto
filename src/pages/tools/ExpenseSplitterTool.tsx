@@ -56,7 +56,10 @@ function parseNumberList(raw: string): number[] | null {
 }
 
 export function ExpenseSplitterTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [total, setTotal] = useState('');
   const [peopleCount, setPeopleCount] = useState('3');
   const [mode, setMode] = useState<'equal' | 'shares'>('equal');
@@ -127,13 +130,13 @@ export function ExpenseSplitterTool() {
   const summary =
     equalResult && totalV !== null
       ? t({
-          bn: `খরচ ভাগাভাগি: মোট ৳${fmtMoney(totalV)} ${equalResult.peopleCount} জনের মধ্যে সমান ভাগে — জনপ্রতি ৳${fmtMoney(equalResult.perPerson)}।`,
-          en: `Expense split: total ৳${fmtMoney(totalV)} split equally among ${equalResult.peopleCount} people — ৳${fmtMoney(equalResult.perPerson)} each.`,
+          bn: `খরচ ভাগাভাগি: মোট ${cur}${fmtMoney(totalV)} ${equalResult.peopleCount} জনের মধ্যে সমান ভাগে — জনপ্রতি ${cur}${fmtMoney(equalResult.perPerson)}।`,
+          en: `Expense split: total ${cur}${fmtMoney(totalV)} split equally among ${equalResult.peopleCount} people — ${cur}${fmtMoney(equalResult.perPerson)} each.`,
         })
       : sharesResult && totalV !== null
         ? t({
-            bn: `খরচ ভাগাভাগি (ভিন্ন ভাগে): মোট ৳${fmtMoney(totalV)} — ভাগগুলো: ${sharesResult.amounts.map((a) => `৳${fmtMoney(a)}`).join(', ')}।`,
-            en: `Expense split (unequal shares): total ৳${fmtMoney(totalV)} — shares: ${sharesResult.amounts.map((a) => `৳${fmtMoney(a)}`).join(', ')}.`,
+            bn: `খরচ ভাগাভাগি (ভিন্ন ভাগে): মোট ${cur}${fmtMoney(totalV)} — ভাগগুলো: ${sharesResult.amounts.map((a) => `${cur}${fmtMoney(a)}`).join(', ')}।`,
+            en: `Expense split (unequal shares): total ${cur}${fmtMoney(totalV)} — shares: ${sharesResult.amounts.map((a) => `${cur}${fmtMoney(a)}`).join(', ')}.`,
           })
         : null;
 
@@ -236,7 +239,7 @@ export function ExpenseSplitterTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (মোট ৳৩,০০০, ৩ জন)', en: 'Load example (total ৳3,000, 3 people)' })}
+          {t({ bn: 'উদাহরণ বসান (মোট ৳৩,০০০, ৩ জন)', en: 'Load example (total $3,000, 3 people)' })}
         </button>
         <button type="button" className="ev-btn-outline" onClick={() => { setTotal(''); setPeopleCount('3'); setSharesRaw(''); setPaidRaw(''); }}>
           {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
@@ -257,7 +260,7 @@ export function ExpenseSplitterTool() {
                 {settleResult.transfers.map((tr, i) => (
                   <tr key={i}>
                     <td style={cellStyle}>{tr.from} → {tr.to}</td>
-                    <td style={cellStyle}>৳{fmtMoney(tr.amount)}</td>
+                    <td style={cellStyle}>{cur}{fmtMoney(tr.amount)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -265,8 +268,8 @@ export function ExpenseSplitterTool() {
           )}
           <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--muted)' }}>
             {t({
-              bn: `মোট ৳${fmtMoney(settleResult.total)} — জনপ্রতি ভাগ ৳${fmtMoney(settleResult.sharePerPerson)}।`,
-              en: `Total ৳${fmtMoney(settleResult.total)} — share per person ৳${fmtMoney(settleResult.sharePerPerson)}.`,
+              bn: `মোট ${cur}${fmtMoney(settleResult.total)} — জনপ্রতি ভাগ ${cur}${fmtMoney(settleResult.sharePerPerson)}।`,
+              en: `Total ${cur}${fmtMoney(settleResult.total)} — share per person ${cur}${fmtMoney(settleResult.sharePerPerson)}.`,
             })}
           </p>
         </div>
@@ -278,12 +281,12 @@ export function ExpenseSplitterTool() {
               ? t({ bn: 'জনপ্রতি — আনুমানিক', en: 'Per person — estimate' })
               : t({ bn: 'প্রথম ভাগ — আনুমানিক', en: 'First share — estimate' })}
           </p>
-          <p style={headlineStyle}>৳{fmtMoney(headline as number)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(headline as number)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(headline as number)}`, 'share')}
+              onClick={() => void copyText(`${cur}${fmtMoney(headline as number)}`, 'share')}
             >
               {copied === 'share'
                 ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -302,7 +305,7 @@ export function ExpenseSplitterTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট খরচ', en: 'Total expense' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(totalV as number)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(totalV as number)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'কতজন', en: 'People' })}</p>
@@ -321,7 +324,7 @@ export function ExpenseSplitterTool() {
                 {sharesResult.amounts.map((a, i) => (
                   <tr key={i}>
                     <td style={cellStyle}>{t({ bn: `ব্যক্তি ${i + 1}`, en: `Person ${i + 1}` })}</td>
-                    <td style={cellStyle}>৳{fmtMoney(a)}</td>
+                    <td style={cellStyle}>{cur}{fmtMoney(a)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -330,12 +333,12 @@ export function ExpenseSplitterTool() {
           <p style={formulaStyle}>
             {mode === 'equal'
               ? t({
-                  bn: `সূত্র: জনপ্রতি = ৳${fmtMoney(totalV as number)} ÷ ${peopleV} = ৳${fmtMoney((equalResult as { perPerson: number }).perPerson)}।${equalResult && new Set(equalResult.amounts).size > 1 ? ` পয়সা মেলাতে ভাগগুলো: ${equalResult.amounts.map((a) => `৳${fmtMoney(a)}`).join(', ')} — যোগফল মোটের সমান।` : ''}`,
-                  en: `Formula: per person = ৳${fmtMoney(totalV as number)} ÷ ${peopleV} = ৳${fmtMoney((equalResult as { perPerson: number }).perPerson)}.${equalResult && new Set(equalResult.amounts).size > 1 ? ` To the paisa the shares are: ${equalResult.amounts.map((a) => `৳${fmtMoney(a)}`).join(', ')} — they add up to the total.` : ''}`,
+                  bn: `সূত্র: জনপ্রতি = ${cur}${fmtMoney(totalV as number)} ÷ ${peopleV} = ${cur}${fmtMoney((equalResult as { perPerson: number }).perPerson)}।${equalResult && new Set(equalResult.amounts).size > 1 ? ` পয়সা মেলাতে ভাগগুলো: ${equalResult.amounts.map((a) => `${cur}${fmtMoney(a)}`).join(', ')} — যোগফল মোটের সমান।` : ''}`,
+                  en: `Formula: per person = ${cur}${fmtMoney(totalV as number)} ÷ ${peopleV} = ${cur}${fmtMoney((equalResult as { perPerson: number }).perPerson)}.${equalResult && new Set(equalResult.amounts).size > 1 ? ` To the paisa the shares are: ${equalResult.amounts.map((a) => `${cur}${fmtMoney(a)}`).join(', ')} — they add up to the total.` : ''}`,
                 })
               : t({
-                  bn: `সূত্র: প্রতিটি ভাগ = মোট ৳${fmtMoney(totalV as number)} × (নিজের অনুপাত ÷ সব অনুপাতের যোগফল)। ভাগগুলোর যোগফল মোটের সমান হয়।`,
-                  en: `Formula: each share = total ৳${fmtMoney(totalV as number)} × (own ratio ÷ sum of all ratios). The shares add up to the total exactly.`,
+                  bn: `সূত্র: প্রতিটি ভাগ = মোট ${cur}${fmtMoney(totalV as number)} × (নিজের অনুপাত ÷ সব অনুপাতের যোগফল)। ভাগগুলোর যোগফল মোটের সমান হয়।`,
+                  en: `Formula: each share = total ${cur}${fmtMoney(totalV as number)} × (own ratio ÷ sum of all ratios). The shares add up to the total exactly.`,
                 })}
           </p>
           <SummaryDownload filename="expense-split-summary.txt" text={summary} durationSeconds={15} />

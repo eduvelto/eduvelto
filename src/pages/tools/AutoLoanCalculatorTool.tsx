@@ -23,10 +23,13 @@ const errorStyle: CSSProperties = {
 
 export function AutoLoanCalculatorTool() {
   const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const bn = lang === 'bn';
   const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
   const fmtMoney = (n: number): string =>
-    `৳${num(n.toLocaleString('en-IN', { maximumFractionDigits: 2 }))}`;
+    `${cur}${num(n.toLocaleString('en-IN', { maximumFractionDigits: 2 }))}`;
   const [price, setPrice] = useState('1000000');
   const [down, setDown] = useState('100000');
   const [rate, setRate] = useState('10');

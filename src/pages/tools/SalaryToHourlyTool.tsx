@@ -43,7 +43,10 @@ import {
 const HOURS_PRESETS = [40, 45, 48];
 
 export function SalaryToHourlyTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [amount, setAmount] = useState('');
   const [period, setPeriod] = useState<SalaryPeriod>('monthly');
   const [hoursPerWeek, setHoursPerWeek] = useState('40');
@@ -95,8 +98,8 @@ export function SalaryToHourlyTool() {
 
   const summary = result
     ? t({
-        bn: `বেতন রূপান্তর (আনুমানিক): ${periodLabel} বেতন ৳${fmtMoney(amountV as number)}, সপ্তাহে ${hoursV} ঘণ্টা — ঘণ্টাপ্রতি ৳${fmtMoney(result.hourly)}, দৈনিক ৳${fmtMoney(result.daily)}, সাপ্তাহিক ৳${fmtMoney(result.weekly)}, মাসিক ৳${fmtMoney(result.monthly)}, বার্ষিক ৳${fmtMoney(result.yearly)}।`,
-        en: `Salary conversion (estimate): ${period} salary ৳${fmtMoney(amountV as number)}, ${hoursV} hours/week — hourly ৳${fmtMoney(result.hourly)}, daily ৳${fmtMoney(result.daily)}, weekly ৳${fmtMoney(result.weekly)}, monthly ৳${fmtMoney(result.monthly)}, yearly ৳${fmtMoney(result.yearly)}.`,
+        bn: `বেতন রূপান্তর (আনুমানিক): ${periodLabel} বেতন ${cur}${fmtMoney(amountV as number)}, সপ্তাহে ${hoursV} ঘণ্টা — ঘণ্টাপ্রতি ${cur}${fmtMoney(result.hourly)}, দৈনিক ${cur}${fmtMoney(result.daily)}, সাপ্তাহিক ${cur}${fmtMoney(result.weekly)}, মাসিক ${cur}${fmtMoney(result.monthly)}, বার্ষিক ${cur}${fmtMoney(result.yearly)}।`,
+        en: `Salary conversion (estimate): ${period} salary ${cur}${fmtMoney(amountV as number)}, ${hoursV} hours/week — hourly ${cur}${fmtMoney(result.hourly)}, daily ${cur}${fmtMoney(result.daily)}, weekly ${cur}${fmtMoney(result.weekly)}, monthly ${cur}${fmtMoney(result.monthly)}, yearly ${cur}${fmtMoney(result.yearly)}.`,
       })
     : null;
 
@@ -190,7 +193,7 @@ export function SalaryToHourlyTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (মাসিক ৳৫০,০০০, সপ্তাহে ৪০ ঘণ্টা)', en: 'Load example (৳50,000/month, 40 hours/week)' })}
+          {t({ bn: 'উদাহরণ বসান (মাসিক ৳৫০,০০০, সপ্তাহে ৪০ ঘণ্টা)', en: 'Load example ($50,000/month, 40 hours/week)' })}
         </button>
         <button type="button" className="ev-btn-outline" disabled={amount === '' && hourlyRate === ''}
           onClick={() => { setAmount(''); setHourlyRate(''); setHoursPerWeek('40'); setPeriod('monthly'); }}>
@@ -201,8 +204,8 @@ export function SalaryToHourlyTool() {
         <div style={{ ...resultStyle, background: 'var(--amber-soft)' }}>
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
-              bn: `ঘণ্টায় ৳${fmtMoney(hourlyV)} হলে মাসিক বেতন ৳${fmtMoney(reverse.monthly)}, বার্ষিক ৳${fmtMoney(reverse.yearly)} (আনুমানিক)।`,
-              en: `At ৳${fmtMoney(hourlyV)}/hour, the monthly salary is ৳${fmtMoney(reverse.monthly)} and yearly ৳${fmtMoney(reverse.yearly)} (estimate).`,
+              bn: `ঘণ্টায় ${cur}${fmtMoney(hourlyV)} হলে মাসিক বেতন ${cur}${fmtMoney(reverse.monthly)}, বার্ষিক ${cur}${fmtMoney(reverse.yearly)} (আনুমানিক)।`,
+              en: `At ${cur}${fmtMoney(hourlyV)}/hour, the monthly salary is ${cur}${fmtMoney(reverse.monthly)} and yearly ${cur}${fmtMoney(reverse.yearly)} (estimate).`,
             })}
           </p>
         </div>
@@ -210,12 +213,12 @@ export function SalaryToHourlyTool() {
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'ঘণ্টাপ্রতি হার — আনুমানিক', en: 'Hourly rate — estimate' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(result.hourly)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(result.hourly)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(result.hourly)}`, 'hourly')}
+              onClick={() => void copyText(`${cur}${fmtMoney(result.hourly)}`, 'hourly')}
             >
               {copied === 'hourly'
                 ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -234,25 +237,25 @@ export function SalaryToHourlyTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'দৈনিক', en: 'Daily' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.daily)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.daily)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'সাপ্তাহিক', en: 'Weekly' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.weekly)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.weekly)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মাসিক', en: 'Monthly' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.monthly)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.monthly)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'বার্ষিক', en: 'Yearly' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.yearly)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.yearly)}</p>
             </div>
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: বার্ষিক বেতন = ৳${fmtMoney(result.yearly)}; বছরে কাজের ঘণ্টা = ${hoursV} × ৫২ = ${(hoursV as number) * 52}; ঘণ্টাপ্রতি = ৳${fmtMoney(result.yearly)} ÷ ${(hoursV as number) * 52} = ৳${fmtMoney(result.hourly)}। দৈনিক হার ৫ দিনের কর্মসপ্তাহ ধরে হিসাব করা হয়েছে।`,
-              en: `Formula: yearly salary = ৳${fmtMoney(result.yearly)}; working hours per year = ${hoursV} × 52 = ${(hoursV as number) * 52}; hourly = ৳${fmtMoney(result.yearly)} ÷ ${(hoursV as number) * 52} = ৳${fmtMoney(result.hourly)}. The daily rate assumes a 5-day working week.`,
+              bn: `সূত্র: বার্ষিক বেতন = ${cur}${fmtMoney(result.yearly)}; বছরে কাজের ঘণ্টা = ${hoursV} × ৫২ = ${(hoursV as number) * 52}; ঘণ্টাপ্রতি = ${cur}${fmtMoney(result.yearly)} ÷ ${(hoursV as number) * 52} = ${cur}${fmtMoney(result.hourly)}। দৈনিক হার ৫ দিনের কর্মসপ্তাহ ধরে হিসাব করা হয়েছে।`,
+              en: `Formula: yearly salary = ${cur}${fmtMoney(result.yearly)}; working hours per year = ${hoursV} × 52 = ${(hoursV as number) * 52}; hourly = ${cur}${fmtMoney(result.yearly)} ÷ ${(hoursV as number) * 52} = ${cur}${fmtMoney(result.hourly)}. The daily rate assumes a 5-day working week.`,
             })}
           </p>
           <SummaryDownload filename="salary-to-hourly-summary.txt" text={summary} durationSeconds={15} />

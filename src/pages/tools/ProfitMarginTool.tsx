@@ -26,13 +26,17 @@ function parseNum(s: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+const fmtMoneyBase = (n: number, cur = '৳'): string => `${cur}${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 
 
 type Mode = 'cost-selling' | 'cost-margin' | 'selling-margin';
 
 export function ProfitMarginTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+  const fmtMoney = (n: number): string => fmtMoneyBase(n, cur);
+
   const [mode, setMode] = useState<Mode>('cost-selling');
   const [cost, setCost] = useState('800');
   const [selling, setSelling] = useState('1000');

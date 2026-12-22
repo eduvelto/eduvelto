@@ -32,6 +32,8 @@ import {
   buildBookPayload,
   buildRobotsTxt,
   buildSitemapXml,
+  buildSitemapIndexXml,
+  splitSitemapUrls,
   parseSlugVerifiedDates,
   loadSitemapLastmods,
   fetchBooksFromRest,
@@ -93,19 +95,7 @@ describe('PRERENDER_STATIC_PATHS', () => {
     // getToolPaths(), not hand-listed in PRERENDER_STATIC_PATHS.
     const toolsSource = readFileSync(join(process.cwd(), 'src', 'lib', 'toolsMeta.ts'), 'utf8');
     const practiceGroupSource = readFileSync(join(process.cwd(), 'src', 'lib', 'practiceGroupSeo.ts'), 'utf8');
-    const academicFiles = readdirSync(join(process.cwd(), 'src', 'lib')).filter(
-      (f) =>
-        f.startsWith('publicAcademic') &&
-        !f.startsWith('publicAcademicCq') &&
-        f.endsWith('.ts') &&
-        f !== 'publicAcademic.ts' &&
-        // Derived chapters lookup (6 Dec 2026, performance split) —
-        // not a pool file; its chapters are already in the files above.
-        f !== 'publicAcademicChaptersSlim.ts',
-    );
-    const academicSource = academicFiles
-      .map((f) => readFileSync(join(process.cwd(), 'src', 'lib', f), 'utf8'))
-      .join('\n');
+    // Class-wise practice removed 22 Dec 2026 — academic pool no longer sitemapped.
     // F1 (8 Dec 2026): the sitemap must NOT list noindexed pages.
     // Practice chapter pages (all of them, 19 Dec 2026; derived from
     // publicAcademicChaptersSlim.ts the same way prerender.mjs does)
@@ -122,7 +112,8 @@ describe('PRERENDER_STATIC_PATHS', () => {
     const coreSlugs = getIndexableDictionarySlugs(readFileSync(join(process.cwd(), 'src', 'lib', 'dictionaryThinWords.ts'), 'utf8'));
     const prerendered = new Set([
       ...PRERENDER_STATIC_PATHS,
-      ...getAcademicPracticePaths(academicSource).filter((p) => !thinPracticePaths.has(p)),
+      // Class-wise practice removed 22 Dec 2026: getAcademicPracticePaths
+      // paths are no longer prerendered/sitemapped (301 to admissions).
       ...getToolPaths(toolsSource),
       // Question SEO Phase B (4 Dec 2026): one prerendered + sitemapped
       // page per practice group, derived from the committed table the
@@ -217,15 +208,15 @@ describe('PRERENDER_STATIC_PATHS', () => {
     // 82 + 8 new guides from coordinator #7 (6–7 Dec 2026): the 7 PDF
     // guides (rotate, remove pages, watermark, protect, scan-to-pdf,
     // sign, OCR) + the VWB application guide.
-    expect(slugs.length).toBe(90);
+    expect(slugs.length).toBe(91); // + Lane E BCS written marks guide (22 Dec 2026)
     for (const slug of slugs) expect(typeof slug).toBe('string');
     // Phase 2 (25 Nov 2026) + trust/content batch (28 Nov 2026) +
     // finish batches A + B (28 Nov 2026):
     // the 41 Study Guides live at /guides/<slug>, not /learn/<slug>
     // — the coverage check uses each guide's own path.
     const paths = getGuidePaths(source);
-    expect(paths.length).toBe(90);
-    expect(new Set(paths).size).toBe(90);
+    expect(paths.length).toBe(91);
+    expect(new Set(paths).size).toBe(91);
     for (const p of paths) {
       expect(PRERENDER_STATIC_PATHS, `guide not prerendered: ${p}`).toContain(p);
     }
@@ -508,6 +499,24 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     expect(xml).toContain('<lastmod>2026-12-20</lastmod>');
   });
 
+  it('splitSitemapUrls partitions tools vs bd; index lists all three (hybrid silo, 22 Dec 2026)', () => {
+    const urls = [
+      { loc: 'https://eduvelto.com/bn/tools/word-counter', bn: 'https://eduvelto.com/bn/tools/word-counter', en: 'https://eduvelto.com/en/tools/word-counter' },
+      { loc: 'https://eduvelto.com/bn/jobs/bcs', bn: 'https://eduvelto.com/bn/jobs/bcs', en: 'https://eduvelto.com/en/jobs/bcs' },
+      { loc: 'https://eduvelto.com/bn/dictionary/be', bn: 'https://eduvelto.com/bn/dictionary/be' },
+    ];
+    const { tools, bd } = splitSitemapUrls(urls);
+    expect(tools.map((u) => u.loc)).toEqual(['https://eduvelto.com/bn/tools/word-counter']);
+    expect(bd.map((u) => u.loc)).toEqual([
+      'https://eduvelto.com/bn/jobs/bcs',
+      'https://eduvelto.com/bn/dictionary/be',
+    ]);
+    const index = buildSitemapIndexXml();
+    for (const n of ['sitemap.xml', 'sitemap-tools.xml', 'sitemap-bd.xml']) {
+      expect(index).toContain(`<loc>https://eduvelto.com/${n}</loc>`);
+    }
+  });
+
   it('parseSlugVerifiedDates never borrows the next entry date', () => {
     const map = parseSlugVerifiedDates(
       "slug: 'a', verifiedDate: '2026-12-01', slug: 'b', headline: 'x', slug: 'c', verifiedDate: '2026-12-19'",
@@ -537,6 +546,10 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     expect(robots).not.toContain('Disallow: /login');
     expect(robots).not.toContain('Disallow: /register');
     expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap.xml');
+    // Hybrid silo (22 Dec 2026): index + tools + bd sitemaps in robots.
+    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-index.xml');
+    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-tools.xml');
+    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-bd.xml');
     expect(robots).not.toContain('Disallow: /books/');
   });
 

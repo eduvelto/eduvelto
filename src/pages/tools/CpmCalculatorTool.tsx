@@ -34,7 +34,10 @@ function fmtRate(n: number): string {
 }
 
 export function CpmCalculatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [spend, setSpend] = useState('500');
   const [impressions, setImpressions] = useState('100000');
   const s = parseNum(spend);
@@ -61,13 +64,13 @@ export function CpmCalculatorTool() {
         <>
           <div style={resultStyle} role="status">
             <p style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>{t({ bn: 'সিপিএম — প্রতি ১,০০০ ইমপ্রেশনে খরচ', en: 'CPM — cost per 1,000 impressions' })}</p>
-            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>৳{fmtRate(result.cpm)}</p>
+            <p style={{ margin: 0, fontSize: '2rem', fontFamily: 'var(--font-head)', color: 'var(--teal-text)' }}>{cur}{fmtRate(result.cpm)}</p>
             <p style={{ margin: '8px 0 0', fontSize: 14, color: 'var(--muted)' }}>{t({ bn: `সূত্র: সিপিএম = খরচ ÷ ইমপ্রেশন × ১,০০০`, en: 'Formula: CPM = spend ÷ impressions × 1,000' })}</p>
           </div>
           <Tiles items={[
-            { labelBn: 'মোট খরচ', labelEn: 'Total spend', value: `৳${(s ?? 0).toLocaleString('en-IN')}` },
+            { labelBn: 'মোট খরচ', labelEn: 'Total spend', value: `${cur}${(s ?? 0).toLocaleString('en-IN')}` },
             { labelBn: 'ইমপ্রেশন', labelEn: 'Impressions', value: (imp ?? 0).toLocaleString('en-IN') },
-            { labelBn: 'সিপিএম', labelEn: 'CPM', value: `৳${fmtRate(result.cpm)}` },
+            { labelBn: 'সিপিএম', labelEn: 'CPM', value: `${cur}${fmtRate(result.cpm)}` },
           ]} />
         </>
       ) : blank ? (

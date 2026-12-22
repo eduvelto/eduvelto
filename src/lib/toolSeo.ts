@@ -71,7 +71,7 @@ export function toolWebApplicationJsonLd(
     operatingSystem: 'Web',
     inLanguage: [lang],
     isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BDT' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'bn' ? 'BDT' : 'USD' },
   };
 }
 

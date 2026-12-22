@@ -47,7 +47,10 @@ import {
 const RETIREMENT_AGE_PRESETS = [55, 60, 65];
 
 export function RetirementSavingsTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [currentAge, setCurrentAge] = useState('');
   const [retirementAge, setRetirementAge] = useState('60');
   const [currentSavings, setCurrentSavings] = useState('');
@@ -131,8 +134,8 @@ export function RetirementSavingsTool() {
 
   const summary = result
     ? t({
-        bn: `অবসর সঞ্চয় (আনুমানিক): বয়স ${currentAgeV} থেকে ${retirementAgeV} (${result.yearsToRetirement} বছর), বর্তমান সঞ্চয় ৳${fmtMoney(savingsV ?? 0)}, মাসে ৳${fmtMoney(monthlyV ?? 0)} করে, হার ${rateV}% — অবসরে মোট হবে ৳${fmtMoney(result.futureValue)}। মোট জমা ৳${fmtMoney(result.totalContributed)}, মুনাফা ৳${fmtMoney(result.interestEarned)}।`,
-        en: `Retirement savings (estimate): age ${currentAgeV} to ${retirementAgeV} (${result.yearsToRetirement} years), current savings ৳${fmtMoney(savingsV ?? 0)}, ৳${fmtMoney(monthlyV ?? 0)}/month, rate ${rateV}% — fund at retirement ৳${fmtMoney(result.futureValue)}. Total paid in ৳${fmtMoney(result.totalContributed)}, growth ৳${fmtMoney(result.interestEarned)}.`,
+        bn: `অবসর সঞ্চয় (আনুমানিক): বয়স ${currentAgeV} থেকে ${retirementAgeV} (${result.yearsToRetirement} বছর), বর্তমান সঞ্চয় ${cur}${fmtMoney(savingsV ?? 0)}, মাসে ${cur}${fmtMoney(monthlyV ?? 0)} করে, হার ${rateV}% — অবসরে মোট হবে ${cur}${fmtMoney(result.futureValue)}। মোট জমা ${cur}${fmtMoney(result.totalContributed)}, মুনাফা ${cur}${fmtMoney(result.interestEarned)}।`,
+        en: `Retirement savings (estimate): age ${currentAgeV} to ${retirementAgeV} (${result.yearsToRetirement} years), current savings ${cur}${fmtMoney(savingsV ?? 0)}, ${cur}${fmtMoney(monthlyV ?? 0)}/month, rate ${rateV}% — fund at retirement ${cur}${fmtMoney(result.futureValue)}. Total paid in ${cur}${fmtMoney(result.totalContributed)}, growth ${cur}${fmtMoney(result.interestEarned)}.`,
       })
     : null;
 
@@ -265,7 +268,7 @@ export function RetirementSavingsTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (বয়স ৩০ → ৬০, সঞ্চয় ৳২ লাখ, মাসে ৳৫,০০০, ৮%)', en: 'Load example (age 30 → 60, savings ৳200,000, ৳5,000/month, 8%)' })}
+          {t({ bn: 'উদাহরণ বসান (বয়স ৩০ → ৬০, সঞ্চয় ৳২ লাখ, মাসে ৳৫,০০০, ৮%)', en: 'Load example (age 30 → 60, savings $200,000, $5,000/month, 8%)' })}
         </button>
       </div>
       {reverse !== null && targetV !== null && result ? (
@@ -273,12 +276,12 @@ export function RetirementSavingsTool() {
           <p style={{ margin: 0, fontSize: 15 }}>
             {reverse === 0
               ? t({
-                  bn: `বর্তমান সঞ্চয়ই ৳${fmtMoney(targetV)} ছাড়িয়ে যাবে — আলাদা মাসিক জমা লাগবে না।`,
-                  en: `Your current savings alone will pass ৳${fmtMoney(targetV)} — no extra monthly saving needed.`,
+                  bn: `বর্তমান সঞ্চয়ই ${cur}${fmtMoney(targetV)} ছাড়িয়ে যাবে — আলাদা মাসিক জমা লাগবে না।`,
+                  en: `Your current savings alone will pass ${cur}${fmtMoney(targetV)} — no extra monthly saving needed.`,
                 })
               : t({
-                  bn: `অবসরে ৳${fmtMoney(targetV)} পেতে প্রতি মাসে ৳${fmtMoney(reverse)} করে জমাতে হবে (আনুমানিক)।`,
-                  en: `To have ৳${fmtMoney(targetV)} at retirement, save ৳${fmtMoney(reverse)} every month (estimate).`,
+                  bn: `অবসরে ${cur}${fmtMoney(targetV)} পেতে প্রতি মাসে ${cur}${fmtMoney(reverse)} করে জমাতে হবে (আনুমানিক)।`,
+                  en: `To have ${cur}${fmtMoney(targetV)} at retirement, save ${cur}${fmtMoney(reverse)} every month (estimate).`,
                 })}
           </p>
         </div>
@@ -286,12 +289,12 @@ export function RetirementSavingsTool() {
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'অবসরে মোট তহবিল — আনুমানিক', en: 'Fund at retirement — estimate' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(result.futureValue)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(result.futureValue)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(result.futureValue)}`, 'fund')}
+              onClick={() => void copyText(`${cur}${fmtMoney(result.futureValue)}`, 'fund')}
             >
               {copied === 'fund'
                 ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -310,11 +313,11 @@ export function RetirementSavingsTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট জমা', en: 'Total paid in' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.totalContributed)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.totalContributed)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মুনাফা', en: 'Growth' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.interestEarned)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.interestEarned)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'হাতে সময়', en: 'Years left' })}</p>
@@ -340,7 +343,7 @@ export function RetirementSavingsTool() {
                   {growthRows.map((row) => (
                     <tr key={row.year}>
                       <td style={cellStyle}>{(currentAgeV as number) + row.year}</td>
-                      <td style={cellStyle}>৳{fmtMoney(row.balance)}</td>
+                      <td style={cellStyle}>{cur}{fmtMoney(row.balance)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -349,8 +352,8 @@ export function RetirementSavingsTool() {
           ) : null}
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: ${result.yearsToRetirement} বছরে (${result.months} মাস) ৳${fmtMoney(savingsV ?? 0)}-এর চক্রবৃদ্ধি + মাসিক ৳${fmtMoney(monthlyV ?? 0)}-এর চক্রবৃদ্ধি (${rateV}% বার্ষিক) = ৳${fmtMoney(result.futureValue)}।`,
-              en: `Formula: over ${result.yearsToRetirement} years (${result.months} months), compound growth of ৳${fmtMoney(savingsV ?? 0)} + compound growth of ৳${fmtMoney(monthlyV ?? 0)}/month (at ${rateV}% yearly) = ৳${fmtMoney(result.futureValue)}.`,
+              bn: `সূত্র: ${result.yearsToRetirement} বছরে (${result.months} মাস) ${cur}${fmtMoney(savingsV ?? 0)}-এর চক্রবৃদ্ধি + মাসিক ${cur}${fmtMoney(monthlyV ?? 0)}-এর চক্রবৃদ্ধি (${rateV}% বার্ষিক) = ${cur}${fmtMoney(result.futureValue)}।`,
+              en: `Formula: over ${result.yearsToRetirement} years (${result.months} months), compound growth of ${cur}${fmtMoney(savingsV ?? 0)} + compound growth of ${cur}${fmtMoney(monthlyV ?? 0)}/month (at ${rateV}% yearly) = ${cur}${fmtMoney(result.futureValue)}.`,
             })}
           </p>
           <p style={formulaStyle}>

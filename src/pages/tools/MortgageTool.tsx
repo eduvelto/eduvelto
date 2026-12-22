@@ -44,7 +44,10 @@ import {
 const YEAR_PRESETS = [10, 15, 20, 25, 30];
 
 export function MortgageTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [homePrice, setHomePrice] = useState('');
   const [downPayment, setDownPayment] = useState('');
   const [rate, setRate] = useState('9');
@@ -116,8 +119,8 @@ export function MortgageTool() {
 
   const summary = result
     ? t({
-        bn: `মর্টগেজ হিসাব (আনুমানিক): বাড়ির দাম ৳${fmtMoney(homePriceV as number)}, ডাউন পেমেন্ট ৳${fmtMoney(downPaymentV ?? 0)}, লোন ৳${fmtMoney(result.loanAmount)}, হার ${rateV}%, মেয়াদ ${yearsV} বছর। মাসিক কিস্তি (EMI) ৳${fmtMoney(result.emi)}, মোট সুদ ৳${fmtMoney(result.totalInterest)}, মোট পরিশোধ ৳${fmtMoney(result.totalPayment)}।`,
-        en: `Mortgage estimate: home price ৳${fmtMoney(homePriceV as number)}, down payment ৳${fmtMoney(downPaymentV ?? 0)}, loan ৳${fmtMoney(result.loanAmount)}, rate ${rateV}%, term ${yearsV} years. Monthly EMI ৳${fmtMoney(result.emi)}, total interest ৳${fmtMoney(result.totalInterest)}, total payment ৳${fmtMoney(result.totalPayment)}.`,
+        bn: `মর্টগেজ হিসাব (আনুমানিক): বাড়ির দাম ${cur}${fmtMoney(homePriceV as number)}, ডাউন পেমেন্ট ${cur}${fmtMoney(downPaymentV ?? 0)}, লোন ${cur}${fmtMoney(result.loanAmount)}, হার ${rateV}%, মেয়াদ ${yearsV} বছর। মাসিক কিস্তি (EMI) ${cur}${fmtMoney(result.emi)}, মোট সুদ ${cur}${fmtMoney(result.totalInterest)}, মোট পরিশোধ ${cur}${fmtMoney(result.totalPayment)}।`,
+        en: `Mortgage estimate: home price ${cur}${fmtMoney(homePriceV as number)}, down payment ${cur}${fmtMoney(downPaymentV ?? 0)}, loan ${cur}${fmtMoney(result.loanAmount)}, rate ${rateV}%, term ${yearsV} years. Monthly EMI ${cur}${fmtMoney(result.emi)}, total interest ${cur}${fmtMoney(result.totalInterest)}, total payment ${cur}${fmtMoney(result.totalPayment)}.`,
       })
     : null;
 
@@ -224,7 +227,7 @@ export function MortgageTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (দাম ৳৫০ লাখ, ডাউন ৳১০ লাখ, ৯%, ২০ বছর)', en: 'Load example (price ৳5,000,000, down ৳1,000,000, 9%, 20 years)' })}
+          {t({ bn: 'উদাহরণ বসান (দাম ৳৫০ লাখ, ডাউন ৳১০ লাখ, ৯%, ২০ বছর)', en: 'Load example (price $5,000,000, down $1,000,000, 9%, 20 years)' })}
         </button>
         <button type="button" className="ev-btn-outline" onClick={() => { setHomePrice(''); setDownPayment(''); setRate('9'); setYears('20'); setMonthlyBudget(''); }}>
           {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
@@ -234,8 +237,8 @@ export function MortgageTool() {
         <div style={{ ...resultStyle, background: 'var(--amber-soft)' }}>
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
-              bn: `মাসে ৳${fmtMoney(budgetV as number)} কিস্তি দিতে পারলে সর্বোচ্চ লোন ৳${fmtMoney(reverse.maxLoanAmount)} — অর্থাৎ সর্বোচ্চ ৳${fmtMoney(reverse.maxHomePrice)} দামের বাড়ি কিনতে পারবেন (আনুমানিক)।`,
-              en: `With ৳${fmtMoney(budgetV as number)}/month you can borrow up to ৳${fmtMoney(reverse.maxLoanAmount)} — a home up to ৳${fmtMoney(reverse.maxHomePrice)} (estimate).`,
+              bn: `মাসে ${cur}${fmtMoney(budgetV as number)} কিস্তি দিতে পারলে সর্বোচ্চ লোন ${cur}${fmtMoney(reverse.maxLoanAmount)} — অর্থাৎ সর্বোচ্চ ${cur}${fmtMoney(reverse.maxHomePrice)} দামের বাড়ি কিনতে পারবেন (আনুমানিক)।`,
+              en: `With ${cur}${fmtMoney(budgetV as number)}/month you can borrow up to ${cur}${fmtMoney(reverse.maxLoanAmount)} — a home up to ${cur}${fmtMoney(reverse.maxHomePrice)} (estimate).`,
             })}
           </p>
         </div>
@@ -243,12 +246,12 @@ export function MortgageTool() {
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'মাসিক কিস্তি (EMI) — আনুমানিক', en: 'Monthly EMI — estimate' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(result.emi)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(result.emi)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(result.emi)}`, 'emi')}
+              onClick={() => void copyText(`${cur}${fmtMoney(result.emi)}`, 'emi')}
             >
               {copied === 'emi'
                 ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -267,26 +270,26 @@ export function MortgageTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'লোনের পরিমাণ', en: 'Loan amount' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.loanAmount)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.loanAmount)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট সুদ', en: 'Total interest' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.totalInterest)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.totalInterest)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট পরিশোধ', en: 'Total payment' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.totalPayment)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.totalPayment)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'ডাউন পেমেন্ট', en: 'Down payment' })}</p>
               <p style={tileValueStyle}>{result.downPaymentPercent}%</p>
-              <p style={tileSubStyle}>৳{fmtMoney(downPaymentV ?? 0)}</p>
+              <p style={tileSubStyle}>{cur}{fmtMoney(downPaymentV ?? 0)}</p>
             </div>
           </div>
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: লোন = ৳${fmtMoney(homePriceV as number)} − ৳${fmtMoney(downPaymentV ?? 0)} = ৳${fmtMoney(result.loanAmount)}; মাসিক হার = ${rateV}% ÷ ১২; ${result.months} কিস্তিতে EMI = ৳${fmtMoney(result.emi)}। মোট সুদ = ৳${fmtMoney(result.totalPayment)} − ৳${fmtMoney(result.loanAmount)} = ৳${fmtMoney(result.totalInterest)}।`,
-              en: `Formula: loan = ৳${fmtMoney(homePriceV as number)} − ৳${fmtMoney(downPaymentV ?? 0)} = ৳${fmtMoney(result.loanAmount)}; monthly rate = ${rateV}% ÷ 12; EMI over ${result.months} payments = ৳${fmtMoney(result.emi)}. Total interest = ৳${fmtMoney(result.totalPayment)} − ৳${fmtMoney(result.loanAmount)} = ৳${fmtMoney(result.totalInterest)}.`,
+              bn: `সূত্র: লোন = ${cur}${fmtMoney(homePriceV as number)} − ${cur}${fmtMoney(downPaymentV ?? 0)} = ${cur}${fmtMoney(result.loanAmount)}; মাসিক হার = ${rateV}% ÷ ১২; ${result.months} কিস্তিতে EMI = ${cur}${fmtMoney(result.emi)}। মোট সুদ = ${cur}${fmtMoney(result.totalPayment)} − ${cur}${fmtMoney(result.loanAmount)} = ${cur}${fmtMoney(result.totalInterest)}।`,
+              en: `Formula: loan = ${cur}${fmtMoney(homePriceV as number)} − ${cur}${fmtMoney(downPaymentV ?? 0)} = ${cur}${fmtMoney(result.loanAmount)}; monthly rate = ${rateV}% ÷ 12; EMI over ${result.months} payments = ${cur}${fmtMoney(result.emi)}. Total interest = ${cur}${fmtMoney(result.totalPayment)} − ${cur}${fmtMoney(result.loanAmount)} = ${cur}${fmtMoney(result.totalInterest)}.`,
             })}
           </p>
           <p style={formulaStyle}>

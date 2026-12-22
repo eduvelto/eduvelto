@@ -42,6 +42,9 @@ import {
 
 export function CreditCardPayoffTool() {
   const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const bn = lang === 'bn';
   const num = (v: number | string): string => (bn ? toBanglaDigits(v) : String(v));
   const money = (v: number): string => num(fmtMoney(v));
@@ -108,8 +111,8 @@ export function CreditCardPayoffTool() {
   const summary =
     result && result.payoffPossible
       ? t({
-          bn: `ক্রেডিট কার্ড পরিশোধ (আনুমানিক): বকেয়া ৳${money(balanceV as number)}, APR ${num(aprV as number)}%, মাসে ৳${money(paymentV as number)} করে দিলে ${num(result.months as number)} মাসে শোধ হবে। মোট দিতে হবে ৳${money(result.totalPaid)}, সুদ ৳${money(result.totalInterest)}।`,
-          en: `Credit card payoff (estimate): balance ৳${money(balanceV as number)}, APR ${num(aprV as number)}%, paying ৳${money(paymentV as number)}/month clears it in ${result.months} months. Total paid ৳${money(result.totalPaid)}, interest ৳${money(result.totalInterest)}.`,
+          bn: `ক্রেডিট কার্ড পরিশোধ (আনুমানিক): বকেয়া ${cur}${money(balanceV as number)}, APR ${num(aprV as number)}%, মাসে ${cur}${money(paymentV as number)} করে দিলে ${num(result.months as number)} মাসে শোধ হবে। মোট দিতে হবে ${cur}${money(result.totalPaid)}, সুদ ${cur}${money(result.totalInterest)}।`,
+          en: `Credit card payoff (estimate): balance ${cur}${money(balanceV as number)}, APR ${num(aprV as number)}%, paying ${cur}${money(paymentV as number)}/month clears it in ${result.months} months. Total paid ${cur}${money(result.totalPaid)}, interest ${cur}${money(result.totalInterest)}.`,
         })
       : null;
 
@@ -183,7 +186,7 @@ export function CreditCardPayoffTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (বকেয়া ৳১ লাখ, APR ২৪%, মাসে ৳৫,০০০)', en: 'Load example (balance ৳100,000, APR 24%, ৳5,000/month)' })}
+          {t({ bn: 'উদাহরণ বসান (বকেয়া ৳১ লাখ, APR ২৪%, মাসে ৳৫,০০০)', en: 'Load example (balance $100,000, APR 24%, $5,000/month)' })}
         </button>
         <button type="button" className="ev-btn-outline" onClick={() => { setBalance(''); setApr('24'); setPayment(''); setTargetMonths(''); }}>
           {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
@@ -193,8 +196,8 @@ export function CreditCardPayoffTool() {
         <div style={{ ...resultStyle, background: 'var(--amber-soft)' }}>
           <p style={{ margin: 0, fontSize: 15 }}>
             {t({
-              bn: `${num(targetMonthsV)} মাসে শোধ করতে প্রতি মাসে ৳${money(reverse)} করে দিতে হবে (আনুমানিক)।`,
-              en: `To clear it in ${targetMonthsV} months, pay ৳${money(reverse)} every month (estimate).`,
+              bn: `${num(targetMonthsV)} মাসে শোধ করতে প্রতি মাসে ${cur}${money(reverse)} করে দিতে হবে (আনুমানিক)।`,
+              en: `To clear it in ${targetMonthsV} months, pay ${cur}${money(reverse)} every month (estimate).`,
             })}
           </p>
         </div>
@@ -231,21 +234,21 @@ export function CreditCardPayoffTool() {
             <div style={tileGridStyle}>
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'মোট পরিশোধ', en: 'Total paid' })}</p>
-                <p style={tileValueStyle}>৳{money(result.totalPaid)}</p>
+                <p style={tileValueStyle}>{cur}{money(result.totalPaid)}</p>
               </div>
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'মোট সুদ', en: 'Total interest' })}</p>
-                <p style={tileValueStyle}>৳{money(result.totalInterest)}</p>
+                <p style={tileValueStyle}>{cur}{money(result.totalInterest)}</p>
               </div>
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'প্রথম মাসের সুদ', en: 'First month interest' })}</p>
-                <p style={tileValueStyle}>৳{money(result.firstMonthInterest)}</p>
+                <p style={tileValueStyle}>{cur}{money(result.firstMonthInterest)}</p>
               </div>
             </div>
             <p style={formulaStyle}>
               {t({
-                bn: `সূত্র: মাসিক হার = ${num(aprV as number)}% ÷ ১২; প্রথম মাসের সুদ = ৳${money(balanceV as number)} × মাসিক হার = ৳${money(result.firstMonthInterest)}। প্রতি মাসে সুদ যোগ হয়ে ৳${money(paymentV as number)} পরিশোধ ধরা হয়েছে — শেষ মাসের পরিশোধ বাকি টাকার সমান।`,
-                en: `Formula: monthly rate = ${aprV}% ÷ 12; first-month interest = ৳${money(balanceV as number)} × monthly rate = ৳${money(result.firstMonthInterest)}. Each month interest is added and ৳${money(paymentV as number)} is paid — the last payment equals the remaining balance.`,
+                bn: `সূত্র: মাসিক হার = ${num(aprV as number)}% ÷ ১২; প্রথম মাসের সুদ = ${cur}${money(balanceV as number)} × মাসিক হার = ${cur}${money(result.firstMonthInterest)}। প্রতি মাসে সুদ যোগ হয়ে ${cur}${money(paymentV as number)} পরিশোধ ধরা হয়েছে — শেষ মাসের পরিশোধ বাকি টাকার সমান।`,
+                en: `Formula: monthly rate = ${aprV}% ÷ 12; first-month interest = ${cur}${money(balanceV as number)} × monthly rate = ${cur}${money(result.firstMonthInterest)}. Each month interest is added and ${cur}${money(paymentV as number)} is paid — the last payment equals the remaining balance.`,
               })}
             </p>
             <p style={formulaStyle}>
@@ -266,11 +269,11 @@ export function CreditCardPayoffTool() {
             <p style={{ margin: 0, fontSize: 15 }}>
               {t({
                 bn: result.impossibleReason === 'over-1200-months'
-                  ? `মাসিক পরিশোধ ৳${money(paymentV as number)} প্রথম মাসের সুদ ৳${money(result.firstMonthInterest)}-এর চেয়ে বেশি, কিন্তু এত কম বেশি যে শোধ হতে ১,২০০ মাসের (১০০ বছর) বেশি লাগবে। পরিশোধ বাড়ান।`
-                  : `প্রথম মাসের সুদই ৳${money(result.firstMonthInterest)} — আপনার মাসিক পরিশোধ ৳${money(paymentV as number)} তার চেয়ে বেশি নয়, তাই বকেয়া কমবে না। পরিশোধ বাড়ান (প্রথম মাসের সুদের চেয়ে বেশি হতে হবে)।`,
+                  ? `মাসিক পরিশোধ ${cur}${money(paymentV as number)} প্রথম মাসের সুদ ${cur}${money(result.firstMonthInterest)}-এর চেয়ে বেশি, কিন্তু এত কম বেশি যে শোধ হতে ১,২০০ মাসের (১০০ বছর) বেশি লাগবে। পরিশোধ বাড়ান।`
+                  : `প্রথম মাসের সুদই ${cur}${money(result.firstMonthInterest)} — আপনার মাসিক পরিশোধ ${cur}${money(paymentV as number)} তার চেয়ে বেশি নয়, তাই বকেয়া কমবে না। পরিশোধ বাড়ান (প্রথম মাসের সুদের চেয়ে বেশি হতে হবে)।`,
                 en: result.impossibleReason === 'over-1200-months'
-                  ? `Your monthly payment of ৳${money(paymentV as number)} is above the first month's interest of ৳${money(result.firstMonthInterest)}, but by so little that payoff would take over 1,200 months (100 years). Raise the payment.`
-                  : `The first month's interest alone is ৳${money(result.firstMonthInterest)} — your monthly payment of ৳${money(paymentV as number)} is not above it, so the balance will not fall. Raise the payment (it must be above the first month's interest).`,
+                  ? `Your monthly payment of ${cur}${money(paymentV as number)} is above the first month's interest of ${cur}${money(result.firstMonthInterest)}, but by so little that payoff would take over 1,200 months (100 years). Raise the payment.`
+                  : `The first month's interest alone is ${cur}${money(result.firstMonthInterest)} — your monthly payment of ${cur}${money(paymentV as number)} is not above it, so the balance will not fall. Raise the payment (it must be above the first month's interest).`,
               })}
             </p>
           </div>

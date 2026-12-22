@@ -46,7 +46,10 @@ import {
 const YEAR_PRESETS = [5, 10, 15, 20];
 
 export function CompoundInterestTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [principal, setPrincipal] = useState('');
   const [monthly, setMonthly] = useState('');
   const [rate, setRate] = useState('8');
@@ -111,8 +114,8 @@ export function CompoundInterestTool() {
 
   const summary = result
     ? t({
-        bn: `চক্রবৃদ্ধি সুদ (আনুমানিক): শুরুর টাকা ৳${fmtMoney(principalV as number)}, মাসে ৳${fmtMoney(monthlyV ?? 0)} করে (প্রতি মাসের শেষে জমা ধরা হয়েছে), হার ${rateV}%, ${result.months} মাস পর মোট হবে ৳${fmtMoney(result.futureValue)}। মোট জমা ৳${fmtMoney(result.totalContributed)}, সুদ/মুনাফা ৳${fmtMoney(result.interestEarned)}।`,
-        en: `Compound interest (estimate): starting ৳${fmtMoney(principalV as number)}, ৳${fmtMoney(monthlyV ?? 0)}/month (deposits at the end of each month), rate ${rateV}%, after ${result.months} months the total is ৳${fmtMoney(result.futureValue)}. Total paid in ৳${fmtMoney(result.totalContributed)}, interest earned ৳${fmtMoney(result.interestEarned)}.`,
+        bn: `চক্রবৃদ্ধি সুদ (আনুমানিক): শুরুর টাকা ${cur}${fmtMoney(principalV as number)}, মাসে ${cur}${fmtMoney(monthlyV ?? 0)} করে (প্রতি মাসের শেষে জমা ধরা হয়েছে), হার ${rateV}%, ${result.months} মাস পর মোট হবে ${cur}${fmtMoney(result.futureValue)}। মোট জমা ${cur}${fmtMoney(result.totalContributed)}, সুদ/মুনাফা ${cur}${fmtMoney(result.interestEarned)}।`,
+        en: `Compound interest (estimate): starting ${cur}${fmtMoney(principalV as number)}, ${cur}${fmtMoney(monthlyV ?? 0)}/month (deposits at the end of each month), rate ${rateV}%, after ${result.months} months the total is ${cur}${fmtMoney(result.futureValue)}. Total paid in ${cur}${fmtMoney(result.totalContributed)}, interest earned ${cur}${fmtMoney(result.interestEarned)}.`,
       })
     : null;
 
@@ -229,7 +232,7 @@ export function CompoundInterestTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (৳১ লাখ + মাসে ৳৫,০০০, ৮%, ১০ বছর)', en: 'Load example (৳100,000 + ৳5,000/month, 8%, 10 years)' })}
+          {t({ bn: 'উদাহরণ বসান (৳১ লাখ + মাসে ৳৫,০০০, ৮%, ১০ বছর)', en: 'Load example ($100,000 + $5,000/month, 8%, 10 years)' })}
         </button>
       </div>
       {reverse !== null && targetV !== null ? (
@@ -237,12 +240,12 @@ export function CompoundInterestTool() {
           <p style={{ margin: 0, fontSize: 15 }}>
             {reverse === 0
               ? t({
-                  bn: `শুরুর টাকাতেই ৳${fmtMoney(targetV)} হয়ে যাবে — আলাদা মাসিক জমা লাগবে না।`,
-                  en: `Your starting amount alone reaches ৳${fmtMoney(targetV)} — no extra monthly contribution needed.`,
+                  bn: `শুরুর টাকাতেই ${cur}${fmtMoney(targetV)} হয়ে যাবে — আলাদা মাসিক জমা লাগবে না।`,
+                  en: `Your starting amount alone reaches ${cur}${fmtMoney(targetV)} — no extra monthly contribution needed.`,
                 })
               : t({
-                  bn: `${yearsV} বছরে ৳${fmtMoney(targetV)} পেতে প্রতি মাসে ৳${fmtMoney(reverse)} করে জমাতে হবে (আনুমানিক)।`,
-                  en: `To reach ৳${fmtMoney(targetV)} in ${yearsV} years, save ৳${fmtMoney(reverse)} every month (estimate).`,
+                  bn: `${yearsV} বছরে ${cur}${fmtMoney(targetV)} পেতে প্রতি মাসে ${cur}${fmtMoney(reverse)} করে জমাতে হবে (আনুমানিক)।`,
+                  en: `To reach ${cur}${fmtMoney(targetV)} in ${yearsV} years, save ${cur}${fmtMoney(reverse)} every month (estimate).`,
                 })}
           </p>
         </div>
@@ -250,12 +253,12 @@ export function CompoundInterestTool() {
       {result ? (
         <div style={resultStyle} role="status">
           <p style={headlineLabelStyle}>{t({ bn: 'মেয়াদ শেষে মোট — আনুমানিক', en: 'Total at maturity — estimate' })}</p>
-          <p style={headlineStyle}>৳{fmtMoney(result.futureValue)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(result.futureValue)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(result.futureValue)}`, 'future')}
+              onClick={() => void copyText(`${cur}${fmtMoney(result.futureValue)}`, 'future')}
             >
               {copied === 'future'
                 ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -274,11 +277,11 @@ export function CompoundInterestTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট জমা', en: 'Total paid in' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.totalContributed)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.totalContributed)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'সুদ / মুনাফা', en: 'Interest earned' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(result.interestEarned)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(result.interestEarned)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মাসিক জমার সংখ্যা', en: 'Monthly deposits' })}</p>
@@ -301,7 +304,7 @@ export function CompoundInterestTool() {
                   {result.yearlyBalances.map((row) => (
                     <tr key={row.year}>
                       <td style={cellStyle}>{row.year}</td>
-                      <td style={cellStyle}>৳{fmtMoney(row.balance)}</td>
+                      <td style={cellStyle}>{cur}{fmtMoney(row.balance)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -310,8 +313,8 @@ export function CompoundInterestTool() {
           ) : null}
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: প্রতি মাসে হার = ${rateV}% ÷ ১২; ${result.months} মাস পর মোট = ৳${fmtMoney(principalV as number)}-এর চক্রবৃদ্ধি + মাসিক ৳${fmtMoney(monthlyV ?? 0)}-এর চক্রবৃদ্ধি = ৳${fmtMoney(result.futureValue)}। মুনাফা = ৳${fmtMoney(result.futureValue)} − ৳${fmtMoney(result.totalContributed)} = ৳${fmtMoney(result.interestEarned)}।`,
-              en: `Formula: monthly rate = ${rateV}% ÷ 12; after ${result.months} months the total = compound growth of ৳${fmtMoney(principalV as number)} + compound growth of ৳${fmtMoney(monthlyV ?? 0)}/month = ৳${fmtMoney(result.futureValue)}. Interest = ৳${fmtMoney(result.futureValue)} − ৳${fmtMoney(result.totalContributed)} = ৳${fmtMoney(result.interestEarned)}.`,
+              bn: `সূত্র: প্রতি মাসে হার = ${rateV}% ÷ ১২; ${result.months} মাস পর মোট = ${cur}${fmtMoney(principalV as number)}-এর চক্রবৃদ্ধি + মাসিক ${cur}${fmtMoney(monthlyV ?? 0)}-এর চক্রবৃদ্ধি = ${cur}${fmtMoney(result.futureValue)}। মুনাফা = ${cur}${fmtMoney(result.futureValue)} − ${cur}${fmtMoney(result.totalContributed)} = ${cur}${fmtMoney(result.interestEarned)}।`,
+              en: `Formula: monthly rate = ${rateV}% ÷ 12; after ${result.months} months the total = compound growth of ${cur}${fmtMoney(principalV as number)} + compound growth of ${cur}${fmtMoney(monthlyV ?? 0)}/month = ${cur}${fmtMoney(result.futureValue)}. Interest = ${cur}${fmtMoney(result.futureValue)} − ${cur}${fmtMoney(result.totalContributed)} = ${cur}${fmtMoney(result.interestEarned)}.`,
             })}
           </p>
           <p style={formulaStyle}>

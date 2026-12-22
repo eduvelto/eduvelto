@@ -182,7 +182,10 @@ const TIP_PRESETS = [5, 10, 15, 18, 20, 25];
 const QUICK_TABLE_PERCENTS = [10, 15, 20, 25];
 
 export function TipCalculatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+
   const [bill, setBill] = useState('');
   const [tipPercent, setTipPercent] = useState('10');
   const [people, setPeople] = useState('1');
@@ -385,7 +388,7 @@ export function TipCalculatorTool() {
       </div>
       <div style={buttonRowStyle}>
         <button type="button" className="ev-btn-outline" onClick={loadExample}>
-          {t({ bn: 'উদাহরণ বসান (৳১০০০ বিল, ১৫%, ২ জন)', en: 'Load example (৳1000 bill, 15%, 2 people)' })}
+          {t({ bn: 'উদাহরণ বসান (৳১০০০ বিল, ১৫%, ২ জন)', en: 'Load example ($1000 bill, 15%, 2 people)' })}
         </button>
         <button type="button" className="ev-btn-outline" onClick={() => { setBill(''); setTipPercent('10'); setPeople('1'); setTaxPercent(''); }}>
           {t({ bn: 'মুছে ফেলুন', en: 'Clear' })}
@@ -396,12 +399,12 @@ export function TipCalculatorTool() {
           <p style={headlineLabelStyle}>
             {t({ bn: 'টিপ', en: 'Tip' })}
           </p>
-          <p style={headlineStyle}>৳{fmtMoney(result.tip)}</p>
+          <p style={headlineStyle}>{cur}{fmtMoney(result.tip)}</p>
           <div style={buttonRowStyle}>
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(result.tip)}`, 'tip')}
+              onClick={() => void copyText(`${cur}${fmtMoney(result.tip)}`, 'tip')}
             >
               {copied === 'tip'
                 ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -410,7 +413,7 @@ export function TipCalculatorTool() {
             <button
               type="button"
               className="ev-btn-outline"
-              onClick={() => void copyText(`৳${fmtMoney(displayTotal ?? result.total)}`, 'total')}
+              onClick={() => void copyText(`${cur}${fmtMoney(displayTotal ?? result.total)}`, 'total')}
             >
               {copied === 'total'
                 ? t({ bn: 'কপি হয়েছে', en: 'Copied' })
@@ -420,43 +423,43 @@ export function TipCalculatorTool() {
           <div style={tileGridStyle}>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'মোট', en: 'Total' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(displayTotal ?? result.total)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(displayTotal ?? result.total)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'প্রত্যেকে দেবে', en: 'Per person' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(displayPerPerson ?? result.perPerson)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(displayPerPerson ?? result.perPerson)}</p>
             </div>
             <div style={tileStyle}>
               <p style={tileLabelStyle}>{t({ bn: 'প্রত্যেকের টিপ', en: 'Tip per person' })}</p>
-              <p style={tileValueStyle}>৳{fmtMoney(tipPerPerson ?? 0)}</p>
+              <p style={tileValueStyle}>{cur}{fmtMoney(tipPerPerson ?? 0)}</p>
             </div>
             {taxAmount > 0 ? (
               <div style={tileStyle}>
                 <p style={tileLabelStyle}>{t({ bn: 'কর', en: 'Tax' })}</p>
-                <p style={tileValueStyle}>৳{fmtMoney(taxAmount)}</p>
+                <p style={tileValueStyle}>{cur}{fmtMoney(taxAmount)}</p>
               </div>
             ) : null}
           </div>
           {perPersonRemainder !== 0 ? (
             <p style={{ fontSize: 14, margin: '12px 0 0' }}>
               {t({
-                bn: `পয়সার হিসাব: প্রত্যেকে ৳${fmtMoney(displayPerPerson ?? 0)} দিলে মোটের চেয়ে ৳${fmtMoney(Math.abs(perPersonRemainder))} ${perPersonRemainder > 0 ? 'কম পড়বে — একজনকে ওইটুকু বেশি দিতে হবে' : 'বেশি হবে'}।`,
-                en: `Paisa note: collecting ৳${fmtMoney(displayPerPerson ?? 0)} from everyone leaves ৳${fmtMoney(Math.abs(perPersonRemainder))} ${perPersonRemainder > 0 ? 'short — one person pays that much extra' : 'over'}.`,
+                bn: `পয়সার হিসাব: প্রত্যেকে ${cur}${fmtMoney(displayPerPerson ?? 0)} দিলে মোটের চেয়ে ${cur}${fmtMoney(Math.abs(perPersonRemainder))} ${perPersonRemainder > 0 ? 'কম পড়বে — একজনকে ওইটুকু বেশি দিতে হবে' : 'বেশি হবে'}।`,
+                en: `Paisa note: collecting ${cur}${fmtMoney(displayPerPerson ?? 0)} from everyone leaves ${cur}${fmtMoney(Math.abs(perPersonRemainder))} ${perPersonRemainder > 0 ? 'short — one person pays that much extra' : 'over'}.`,
               })}
             </p>
           ) : null}
           {preTaxTip !== null && postTaxTip !== null ? (
             <p style={{ fontSize: 14, margin: '12px 0 0' }}>
               {t({
-                bn: `তুলনা: করের আগে টিপ ৳${fmtMoney(preTaxTip)}; করের পরে টিপ ৳${fmtMoney(postTaxTip)} — পার্থক্য ৳${fmtMoney(postTaxTip - preTaxTip)}।`,
-                en: `Comparison: pre-tax tip ৳${fmtMoney(preTaxTip)}; post-tax tip ৳${fmtMoney(postTaxTip)} — a difference of ৳${fmtMoney(postTaxTip - preTaxTip)}.`,
+                bn: `তুলনা: করের আগে টিপ ${cur}${fmtMoney(preTaxTip)}; করের পরে টিপ ${cur}${fmtMoney(postTaxTip)} — পার্থক্য ${cur}${fmtMoney(postTaxTip - preTaxTip)}।`,
+                en: `Comparison: pre-tax tip ${cur}${fmtMoney(preTaxTip)}; post-tax tip ${cur}${fmtMoney(postTaxTip)} — a difference of ${cur}${fmtMoney(postTaxTip - preTaxTip)}.`,
               })}
             </p>
           ) : null}
           <p style={formulaStyle}>
             {t({
-              bn: `সূত্র: টিপ = ${fmtMoney(effectiveBill ?? 0)} × ${tipV ?? 0}% ÷ ১০০ = ৳${fmtMoney(result.tip)}; মোট = বিল ৳${fmtMoney(billV ?? 0)} + কর ৳${fmtMoney(taxAmount)} + টিপ ৳${fmtMoney(result.tip)} = ৳${fmtMoney(displayTotal ?? 0)}; প্রত্যেকে = মোট ÷ ${peopleV ?? 1} জন।`,
-              en: `Formula: tip = ${fmtMoney(effectiveBill ?? 0)} × ${tipV ?? 0}% ÷ 100 = ৳${fmtMoney(result.tip)}; total = bill ৳${fmtMoney(billV ?? 0)} + tax ৳${fmtMoney(taxAmount)} + tip ৳${fmtMoney(result.tip)} = ৳${fmtMoney(displayTotal ?? 0)}; per person = total ÷ ${peopleV ?? 1}.`,
+              bn: `সূত্র: টিপ = ${fmtMoney(effectiveBill ?? 0)} × ${tipV ?? 0}% ÷ ১০০ = ${cur}${fmtMoney(result.tip)}; মোট = বিল ${cur}${fmtMoney(billV ?? 0)} + কর ${cur}${fmtMoney(taxAmount)} + টিপ ${cur}${fmtMoney(result.tip)} = ${cur}${fmtMoney(displayTotal ?? 0)}; প্রত্যেকে = মোট ÷ ${peopleV ?? 1} জন।`,
+              en: `Formula: tip = ${fmtMoney(effectiveBill ?? 0)} × ${tipV ?? 0}% ÷ 100 = ${cur}${fmtMoney(result.tip)}; total = bill ${cur}${fmtMoney(billV ?? 0)} + tax ${cur}${fmtMoney(taxAmount)} + tip ${cur}${fmtMoney(result.tip)} = ${cur}${fmtMoney(displayTotal ?? 0)}; per person = total ÷ ${peopleV ?? 1}.`,
             })}
           </p>
           <table style={tableStyle}>
@@ -473,8 +476,8 @@ export function TipCalculatorTool() {
                 return (
                   <tr key={p}>
                     <td style={cellStyle}>{p}%</td>
-                    <td style={cellStyle}>৳{fmtMoney(quickTip)}</td>
-                    <td style={cellStyle}>৳{fmtMoney((billV as number) + taxAmount + quickTip)}</td>
+                    <td style={cellStyle}>{cur}{fmtMoney(quickTip)}</td>
+                    <td style={cellStyle}>{cur}{fmtMoney((billV as number) + taxAmount + quickTip)}</td>
                   </tr>
                 );
               })}

@@ -33,10 +33,14 @@ function fmtRate(n: number): string {
   return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: digits });
 }
 
-const fmtMoney = (n: number): string => `৳${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+const fmtMoneyBase = (n: number, cur = '৳'): string => `${cur}${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
 export function RoiCalculatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+  const fmtMoney = (n: number): string => fmtMoneyBase(n, cur);
+
   const [cost, setCost] = useState('10000');
   const [gain, setGain] = useState('12000');
   const [years, setYears] = useState('2');

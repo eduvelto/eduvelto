@@ -179,6 +179,8 @@ export function rewriteInternalHrefs(html: string, lang: string): string;
 export type SitemapEntry = { loc: string; bn: string; en?: string; lastmod?: string; [lang: string]: string | undefined };
 export function expandSitemapEntries(urls: SitemapEntry[]): SitemapEntry[];
 export function buildSitemapXml(urls: SitemapEntry[]): string;
+export function splitSitemapUrls(urls: SitemapEntry[]): { tools: SitemapEntry[]; bd: SitemapEntry[] };
+export function buildSitemapIndexXml(): string;
 export function parseSlugVerifiedDates(text: string): Map<string, string>;
 export function loadSitemapLastmods(root: string): Map<string, string>;
 export function buildRobotsTxt(): string;

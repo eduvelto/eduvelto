@@ -38,7 +38,7 @@ export function PurchaseOrderGeneratorTool() {
   const [docNumber, setDocNumber] = useState('PO-2026-001');
   const [orderDate, setOrderDate] = useState(todayIso());
   const [deliveryDate, setDeliveryDate] = useState(isoPlusDays(todayIso(), 7));
-  const [currencyCode, setCurrencyCode] = useState('BDT');
+  const [currencyCode, setCurrencyCode] = useState(lang === 'bn' ? 'BDT' : 'USD');
   const [taxPercent, setTaxPercent] = useState('0');
   const [shipping, setShipping] = useState('0');
   const [error, setError] = useState<string | null>(null);

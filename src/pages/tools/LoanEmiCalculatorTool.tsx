@@ -54,14 +54,18 @@ const tdStyle: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
-const fmtMoney = (n: number): string =>
-  Number.isFinite(n) ? `৳${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '—';
+const fmtMoneyBase = (n: number, cur = '৳'): string =>
+  Number.isFinite(n) ? `${cur}${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '—';
 
 const fmtNum = (n: number): string =>
   Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '—';
 
 export function LoanEmiCalculatorTool() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // Hybrid silo (22 Dec 2026): generic tool — BDT on /bn, USD on /en.
+  const cur = lang === 'bn' ? '৳' : '$';
+  const fmtMoney = (n: number): string => fmtMoneyBase(n, cur);
+
   const [principal, setPrincipal] = useState('100000');
   const [rate, setRate] = useState('12');
   const [months, setMonths] = useState('12');

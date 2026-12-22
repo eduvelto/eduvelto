@@ -38,7 +38,7 @@ export function TimesheetInvoiceTool() {
   const [date, setDate] = useState(todayIso());
   const [dueDate, setDueDate] = useState(isoPlusDays(todayIso(), 14));
   const [hourlyRate, setHourlyRate] = useState('1000');
-  const [currencyCode, setCurrencyCode] = useState('BDT');
+  const [currencyCode, setCurrencyCode] = useState(lang === 'bn' ? 'BDT' : 'USD');
   const [taxPercent, setTaxPercent] = useState('0');
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);

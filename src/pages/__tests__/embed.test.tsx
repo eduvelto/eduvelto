@@ -150,6 +150,12 @@ describe('buildEmbedSnippet', () => {
     );
   });
 
+  it('en snippet carries ?lang=en (hybrid silo, 22 Dec 2026)', () => {
+    expect(buildEmbedSnippet('bmi-calculator', 'BMI Calculator', 'en')).toBe(
+      '<iframe src="https://eduvelto.com/embed/bmi-calculator?lang=en" width="100%" height="600" style="border:0" loading="lazy" title="BMI Calculator"></iframe>',
+    );
+  });
+
   it('produces the exact iframe string (pdf tool, bn title)', () => {
     expect(buildEmbedSnippet('pdf-to-word', 'পিডিএফ থেকে ওয়ার্ড')).toBe(
       '<iframe src="https://eduvelto.com/embed/pdf-to-word" width="100%" height="600" style="border:0" loading="lazy" title="পিডিএফ থেকে ওয়ার্ড"></iframe>',
