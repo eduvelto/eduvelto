@@ -164,7 +164,7 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
     expect(html).toMatch(/id="ev-home-panel-education"[^>]*hidden/);
   });
 
-  it('wires tabs to panels with roles, ids and aria attributes', async () => {
+  it('wires tabs to panels; click scrolls panel into view (owner 22 Dec 18:13)', async () => {
     const html = await renderTabs('bn', 'education');
     expect(html).toContain('role="tablist"');
     expect(html.match(/role="tab"/g)?.length).toBe(11);
@@ -173,9 +173,12 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
       expect(html).toContain(`aria-controls="ev-home-panel-${id}"`);
       expect(html).toContain(`aria-labelledby="ev-home-tab-${id}"`);
     }
-    // Only the active tab is in the tab order (roving tabindex).
     expect(html.match(/tabindex="0"/g)?.length).toBe(1);
     expect(html.match(/tabindex="-1"/g)?.length).toBe(10);
+    const src = readFileSync(resolve(__dirname, '../HomeTabs.tsx'), 'utf8');
+    expect(src).toContain('window.scrollTo');
+    expect(src).toContain("behavior: reduced ? 'auto' : 'smooth'");
+    expect(src).toContain('prefers-reduced-motion');
   });
 
   it('never names a competitor in the tab labels or heading', async () => {

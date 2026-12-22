@@ -73,7 +73,7 @@ export default function HomeTabs(props: {
   const { tabs, activeId, onActiveChange, panels } = props;
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   // Panels mount on first activation and stay mounted (state kept);
-  // the server render mounts all eight for prerendered SEO content.
+  // the server render mounts all for prerendered SEO content.
   const [visited, setVisited] = useState<ReadonlySet<HomeTabId>>(() => new Set([activeId]));
   useEffect(() => {
     setVisited((prev) => (prev.has(activeId) ? prev : new Set(prev).add(activeId)));
@@ -83,6 +83,25 @@ export default function HomeTabs(props: {
   function focusTab(id: HomeTabId) {
     const idx = tabs.findIndex((tab) => tab.id === id);
     tabRefs.current[idx]?.focus();
+  }
+
+  // Owner 22 Dec 18:13: the panel opens below the cards, but nobody
+  // was seeing it — so a tab click also smooth-scrolls the opened
+  // panel into view (sticky-header offset). Cards inside the panel
+  // still open their own pages.
+  function openTab(id: HomeTabId) {
+    onActiveChange(id);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const panel = document.getElementById(`ev-home-panel-${id}`);
+        if (!panel) return;
+        const header = document.querySelector('header');
+        const offset = (header?.getBoundingClientRect().height ?? 84) + 12;
+        const top = panel.getBoundingClientRect().top + window.scrollY - offset;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    });
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, currentId: HomeTabId) {
@@ -105,8 +124,8 @@ export default function HomeTabs(props: {
       </div>
       <p className="ev-rd-sub">
         {t({
-          bn: 'টুলস, স্টোর, চাকরি, ভর্তি, World Dictionary, Language Academy, প্রশ্নপত্র, লাইব্রেরি আর খবর — সব ট্যাব উপরে, এক জায়গায়।',
-          en: 'Tools, store, jobs, admission, World Dictionary, Language Academy, question maker, library and news — every tab at the top, in one place.',
+          bn: 'টুলস, স্টোর, চাকরি, ভর্তি, World Dictionary, Language Academy, প্রশ্নপত্র, লাইব্রেরি আর খবর — কার্ডে ক্লিক করলেই নিচে খুলবে।',
+          en: 'Tools, store, jobs, admission, World Dictionary, Language Academy, question maker, library and news — click a card and it opens below.',
         })}
       </p>
       <div className="ev-home-tabbar" role="tablist" aria-label={t({ bn: 'প্রধান বিভাগ', en: 'Main sections' })}>
@@ -125,7 +144,7 @@ export default function HomeTabs(props: {
               aria-controls={`ev-home-panel-${tab.id}`}
               tabIndex={active ? 0 : -1}
               className="ev-home-tab"
-              onClick={() => onActiveChange(tab.id)}
+              onClick={() => openTab(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, tab.id)}
             >
               <span className="ev-home-tab-icon" aria-hidden="true">{tab.icon}</span>
