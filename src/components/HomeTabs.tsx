@@ -2,17 +2,17 @@
 // koro sudnor kore sajiye" — make tabs on the home page and decorate
 // it beautifully).
 //
-// The tab bar organises the homepage's main content sections into seven
-// tabs (Education, Question Maker, Tools, Job Preparation, Admission
+// The tab bar organises the homepage's main content sections into eight
+// tabs (Education, Question Maker, Tools, Store, Job Preparation, Admission
 // Preparation, Opportunity Hub, AI & Services). The hero, ticker,
 // search, hub cards, section cards and feature strip stay above the
 // tabs; the Daily Quiz, stats, panels, founder message and footer
 // banner stay below them, always visible.
 //
-// All seven panels render in the PRERENDERED DOM (inactive ones
+// All eight panels render in the PRERENDERED DOM (inactive ones
 // hidden) so SEO content is unchanged. In the browser only the
 // active (and previously visited) panels mount — PageSpeed phase 2
-// (17 Dec 2026): mounting all seven hidden panels up front parsed
+// (17 Dec 2026): mounting all eight hidden panels up front parsed
 // the jobs/question-maker chunks and built hundreds of hidden DOM
 // nodes during first paint. Labels are bilingual via useLanguage.
 // The tab bar is a
@@ -25,7 +25,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' | 'opportunities' | 'services' | 'tools';
+export type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' | 'opportunities' | 'services' | 'tools' | 'store';
 
 export type HomeTabDef = {
   id: HomeTabId;
@@ -36,7 +36,7 @@ export type HomeTabDef = {
   descEn: string;
 };
 
-// The seven tabs — only sections that really exist on the homepage.
+// The eight tabs — only sections that really exist on the homepage.
 // No invented tabs, no invented content: every panel reuses the
 // homepage's own sections and links. The question-maker tab (owner
 // 25 Nov 2026 18:26: "question banai j setar akta tab dite bolci j")
@@ -46,6 +46,7 @@ export const HOME_TABS: HomeTabDef[] = [
   { id: 'education', icon: '📖', bn: 'শিক্ষা', en: 'Education', descBn: 'শ্রেণি, বই ও বিষয়', descEn: 'Classes, books & subjects' },
   { id: 'question-maker', icon: '📝', bn: 'প্রশ্নপত্র তৈরি', en: 'Question Maker', descBn: 'প্রশ্নপত্র তৈরি করুন', descEn: 'Create question papers' },
   { id: 'tools', icon: '🛠️', bn: 'টুলস', en: 'Tools', descBn: 'PDF, ছবি ও হিসাবের টুল', descEn: 'PDF, image & calculator tools' },
+  { id: 'store', icon: '🛒', bn: 'স্টোর', en: 'Store', descBn: 'নোট ও প্রশ্নব্যাংক PDF', descEn: 'Notes & question bank PDFs' },
   { id: 'jobs', icon: '💼', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation', descBn: 'চাকরির পরীক্ষার প্রস্তুতি', descEn: 'Job exam preparation' },
   { id: 'admissions', icon: '🎓', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation', descBn: 'ভর্তি পরীক্ষার প্রস্তুতি', descEn: 'Admission test preparation' },
   { id: 'opportunities', icon: '🌟', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more' },
@@ -69,7 +70,7 @@ export default function HomeTabs(props: {
   const { tabs, activeId, onActiveChange, panels } = props;
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   // Panels mount on first activation and stay mounted (state kept);
-  // the server render mounts all seven for prerendered SEO content.
+  // the server render mounts all eight for prerendered SEO content.
   const [visited, setVisited] = useState<ReadonlySet<HomeTabId>>(() => new Set([activeId]));
   useEffect(() => {
     setVisited((prev) => (prev.has(activeId) ? prev : new Set(prev).add(activeId)));
@@ -101,8 +102,8 @@ export default function HomeTabs(props: {
       </div>
       <p className="ev-rd-sub">
         {t({
-          bn: 'শিক্ষা, প্রশ্নপত্র তৈরি, টুলস, চাকরি প্রস্তুতি, ভর্তি, সুযোগ আর সেবা — ট্যাবে ট্যাবে ঘুরে দেখুন।',
-          en: 'Education, question papers, tools, job preparation, admission, opportunities and services — browse them tab by tab.',
+          bn: 'শিক্ষা, প্রশ্নপত্র তৈরি, টুলস, স্টোর, চাকরি প্রস্তুতি, ভর্তি, সুযোগ আর সেবা — ট্যাবে ট্যাবে ঘুরে দেখুন।',
+          en: 'Education, question papers, tools, store, job preparation, admission, opportunities and services — browse them tab by tab.',
         })}
       </p>
       <div className="ev-home-tabbar" role="tablist" aria-label={t({ bn: 'প্রধান বিভাগ', en: 'Main sections' })}>

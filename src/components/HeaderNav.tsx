@@ -474,6 +474,22 @@ const MENUS: Menu[] = [
     ],
   },
   {
+    id: 'store',
+    bn: 'স্টোর',
+    en: 'Store',
+    sections: [
+      {
+        bn: 'ডিজিটাল স্টোর',
+        en: 'Digital Store',
+        items: [
+          { to: '/store', bn: 'সব PDF দেখুন', en: 'All PDFs', localized: true },
+          { to: '/admissions', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' },
+          { to: '/jobs', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'discover',
     bn: 'আবিষ্কার',
     en: 'Discover',

@@ -1043,7 +1043,7 @@ export default function HomePage() {
     { to: '/exam', icon: '📝', bn: 'Exams', en: 'Exams', descBn: 'মডেল টেস্ট ও MCQ পরীক্ষা', descEn: 'Model tests and MCQ exams', count: null, notReady: false },
   ];
 
-  // Homepage tabs (owner 25 Nov 2026 17:40): the seven tab panels.
+  // Homepage tabs (owner 25 Nov 2026 17:40): the eight tab panels.
   // Each panel reuses the homepage's own sections verbatim — nothing
   // new is invented here except the admissions panel, which reuses the
   // real /admissions destinations (ADMISSION_TILES above), and the
@@ -1172,6 +1172,25 @@ export default function HomePage() {
             <span aria-hidden="true">🧰</span>
             {t({ bn: 'সব টুল', en: 'All Tools' })}
           </Link>
+        </div>
+      </section>
+    ),
+    store: (
+      <section className="ev-rd-section" aria-label={t({ bn: 'স্টোর', en: 'Store' })}>
+        <div className="ev-rd-head">
+          <h2>{t({ bn: '🛒 ডিজিটাল স্টোর', en: '🛒 Digital Store' })}</h2>
+          <Link to="/store">{t({ bn: 'স্টোরে যান →', en: 'Go to Store →' })}</Link>
+        </div>
+        <p className="ev-rd-sub">
+          {t({
+            bn: 'ভর্তি ও চাকরির প্রশ্নব্যাংক, নোট ও প্রস্তুতির PDF — ফ্রি নমুনা দেখে কিনুন।',
+            en: 'Admission and job question banks, notes and preparation PDFs — see a free sample before buying.',
+          })}
+        </p>
+        <div className="ev-rd-opp-tiles">
+          <Link to="/store" className="ev-rd-opp-tile"><span aria-hidden="true">🛒</span>{t({ bn: 'সব PDF', en: 'All PDFs' })}</Link>
+          <Link to="/admissions" className="ev-rd-opp-tile"><span aria-hidden="true">🎓</span>{t({ bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' })}</Link>
+          <Link to="/jobs" className="ev-rd-opp-tile"><span aria-hidden="true">💼</span>{t({ bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' })}</Link>
         </div>
       </section>
     ),
@@ -1445,6 +1464,29 @@ export default function HomePage() {
       </Suspense>
       <PageShell titleBn="হোম" titleEn="Home" wide hideHomeLink hideTitle maxWidth={1240}>
 
+        {/* World Dictionary + Language Academy (owner order 22 Dec
+            2026): both keep a clear, named place on the homepage —
+            explicit cards with the exact English names in both
+            languages, linking to the existing /dictionary and
+            /english-course (Eduvelto Speak) pages. No URL change,
+            nothing deleted or redirected. */}
+        <section className="ev-rd-section" aria-label={t({ bn: 'World Dictionary ও Language Academy', en: 'World Dictionary and Language Academy' })}>
+          <div className="ev-core-cats">
+            <div className="ev-core-cat">
+              <span className="ev-core-cat-icon" aria-hidden="true"><BookIcon /></span>
+              <h3><Link to="/dictionary">World Dictionary</Link></h3>
+              <p>{t({ bn: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি শব্দের বাংলা অর্থ, উদাহরণ, সমার্থক ও বিপরীত শব্দ।', en: 'English to Bangla meanings, examples, synonyms and antonyms.' })}</p>
+              <Link to="/dictionary" className="ev-core-cat-cta">{t({ bn: 'World Dictionary খুলুন →', en: 'Open World Dictionary →' })}</Link>
+            </div>
+            <div className="ev-core-cat">
+              <span className="ev-core-cat-icon" aria-hidden="true"><ChatIcon /></span>
+              <h3><Link to="/english-course">Language Academy</Link></h3>
+              <p>{t({ bn: 'ল্যাঙ্গুয়েজ একাডেমি — স্পোকেন ইংলিশ (Eduvelto Speak), ধাপে ধাপে ইংরেজি শিখুন।', en: 'Spoken English (Eduvelto Speak) — learn English step by step.' })}</p>
+              <Link to="/english-course" className="ev-core-cat-cta">{t({ bn: 'Language Academy খুলুন →', en: 'Open Language Academy →' })}</Link>
+            </div>
+          </div>
+        </section>
+
         {/* Core categories (owner brief, 22 Dec 2026): the four
             main categories of the homepage niche — Job Circular
             & Notice, Admission Corner, Question Bank, Education
@@ -1485,29 +1527,6 @@ export default function HomePage() {
             right after the four core categories; same component as
             the News hub, slim static data (no news-bank import). */}
         <CurrentAffairsSection />
-
-        {/* World Dictionary + Language Academy (owner order 22 Dec
-            2026): both keep a clear, named place on the homepage —
-            explicit cards with the exact English names in both
-            languages, linking to the existing /dictionary and
-            /english-course (Eduvelto Speak) pages. No URL change,
-            nothing deleted or redirected. */}
-        <section className="ev-rd-section" aria-label={t({ bn: 'World Dictionary ও Language Academy', en: 'World Dictionary and Language Academy' })}>
-          <div className="ev-core-cats">
-            <div className="ev-core-cat">
-              <span className="ev-core-cat-icon" aria-hidden="true"><BookIcon /></span>
-              <h3><Link to="/dictionary">World Dictionary</Link></h3>
-              <p>{t({ bn: 'ওয়ার্ল্ড ডিকশনারি — ইংরেজি শব্দের বাংলা অর্থ, উদাহরণ, সমার্থক ও বিপরীত শব্দ।', en: 'English to Bangla meanings, examples, synonyms and antonyms.' })}</p>
-              <Link to="/dictionary" className="ev-core-cat-cta">{t({ bn: 'World Dictionary খুলুন →', en: 'Open World Dictionary →' })}</Link>
-            </div>
-            <div className="ev-core-cat">
-              <span className="ev-core-cat-icon" aria-hidden="true"><ChatIcon /></span>
-              <h3><Link to="/english-course">Language Academy</Link></h3>
-              <p>{t({ bn: 'ল্যাঙ্গুয়েজ একাডেমি — স্পোকেন ইংলিশ (Eduvelto Speak), ধাপে ধাপে ইংরেজি শিখুন।', en: 'Spoken English (Eduvelto Speak) — learn English step by step.' })}</p>
-              <Link to="/english-course" className="ev-core-cat-cta">{t({ bn: 'Language Academy খুলুন →', en: 'Open Language Academy →' })}</Link>
-            </div>
-          </div>
-        </section>
 
         {/* Explore Eduvelto — the eight REAL pillar cards (owner
             mockup 3, 30 Nov 2026 + Verified Answers, Day 4, 1 Dec 2026): the mockup's pastel row, bilingual
@@ -1938,7 +1957,7 @@ export default function HomePage() {
         </section>
 
         {/* Homepage tabs (owner 25 Nov 2026 17:40): the main content
-            sections live in seven tabs — education, question maker, tools,
+            sections live in eight tabs — education, question maker, tools, store,
             job preparation, admission preparation, opportunity hub,
             AI & services.
             Hero, ticker, search, hubs, section cards and the feature
