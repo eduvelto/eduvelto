@@ -22,6 +22,8 @@
 //   question counts, time limits or negative marking for them.
 //   Every hub carries a basis note saying the circular governs.
 // - NO fabricated questions and NO public counts of any bank.
+// Deepened 22 Dec 2026 (fast3 lane2): one further genuine lesson
+// per hub (32 -> 40 lessons), same honesty rules.
 // - it-professional lessons are foundational computer literacy,
 //   explicitly labelled as such — not a syllabus, because that
 //   hub's scope is still an owner decision (Step 2 §13.8).
@@ -168,6 +170,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         taskBn: 'সব সনদ ও পরিচয়পত্রের একটি ফোল্ডার তৈরি করে রাখুন, যাতে বিজ্ঞপ্তি এলেই আবেদন করা যায়।',
         taskEn: 'Prepare one folder with all certificates and ID so you can apply as soon as a circular appears.',
       },
+      {
+        slug: 'written-answer-writing',
+        titleBn: 'লিখিত পরীক্ষায় উত্তর লেখার কৌশল',
+        titleEn: 'How to write answers in a written test',
+        bodyBn: [
+          'জানা উত্তরও খারাপভাবে লিখলে নম্বর হারায়। ভালো উত্তরের তিনটি অংশ থাকে: শুরুতে প্রশ্নের সরাসরি জবাব, মাঝখানে যুক্তি বা উদাহরণ দিয়ে ব্যাখ্যা, আর শেষে ছোট উপসংহার। প্রশ্নে যা চাওয়া হয়েছে ঠিক ততটুকুই লিখুন — ‘ব্যাখ্যা করুন’ বললে কারণসহ বুঝিয়ে লিখতে হয়, ‘তালিকা করুন’ বললে পয়েন্ট আকারে সাজাতে হয়। অপ্রাসঙ্গিক তথ্য দিয়ে উত্তর লম্বা করলে পরীক্ষকের সময় নষ্ট হয় এবং মূল পয়েন্ট চাপা পড়ে যায়।',
+          'পরীক্ষার হলে প্রথমে সব প্রশ্ন পড়ে সহজগুলো আগে শেষ করুন, তারপর কঠিনগুলোতে যান। প্রতিটি উত্তরের জন্য মোটামুটি সময় ভাগ করে নিন এবং একটি প্রশ্নে আটকে গেলে সেটি ছেড়ে পরেরটিতে যান — শেষে সময় থাকলে ফিরে আসুন। হাতের লেখা পরিষ্কার রাখা, অনুচ্ছেদ ভাগ করা এবং গুরুত্বপূর্ণ শব্দ আন্ডারলাইন করা পরীক্ষকের পড়া সহজ করে। বাড়িতে ঘড়ি ধরে লেখার অভ্যাস করলেই এই দক্ষতা তৈরি হয়।',
+        ],
+        bodyEn: [
+          'A known answer still loses marks if it is written badly. A good answer has three parts: a direct reply to the question at the start, explanation with reasons or examples in the middle, and a short conclusion at the end. Write exactly what the question asks — ‘explain’ means giving reasons, ‘list’ means arranging points. Padding an answer with irrelevant information wastes the examiner’s time and buries the main point.',
+          'In the exam hall, first read all the questions and finish the easy ones before the hard ones. Divide your time roughly between answers, and if you get stuck on one question, leave it and move on — return at the end if time remains. Clear handwriting, separate paragraphs and underlining key words make the examiner’s reading easier. Practising timed writing at home is what builds this skill.',
+        ],
+        pointsBn: [
+          'শুরুতে সরাসরি জবাব, মাঝে ব্যাখ্যা, শেষে উপসংহার',
+          'প্রশ্নের নির্দেশনা অনুযায়ী লিখুন — ব্যাখ্যা, তালিকা বা তুলনা',
+          'সহজ প্রশ্ন আগে, কঠিন প্রশ্নে আটকে থাকবেন না',
+          'পরিষ্কার লেখা ও অনুচ্ছেদ ভাগ পরীক্ষকের পড়া সহজ করে',
+        ],
+        pointsEn: [
+          'Direct answer first, explanation in the middle, conclusion last',
+          'Follow the question’s instruction — explain, list or compare',
+          'Easy questions first; never stay stuck on a hard one',
+          'Clear writing and paragraphs help the examiner',
+        ],
+        taskBn: 'আজ একটি পরিচিত বিষয়ে ঘড়ি ধরে একটি উত্তর লিখুন — সরাসরি জবাব, ব্যাখ্যা ও উপসংহারসহ।',
+        taskEn: 'Write one timed answer on a familiar topic today — direct reply, explanation and conclusion included.',
+      },
     ],
   },
 
@@ -282,6 +311,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         taskBn: 'বাংলা ও ইংরেজিতে একটি করে ছোট অফিসিয়াল চিঠির খসড়া লিখুন।',
         taskEn: 'Draft one short official letter in Bangla and one in English.',
       },
+      {
+        slug: 'vouchers-and-audit-trail',
+        titleBn: 'ভাউচার, রেকর্ড ও অডিট ট্রেইল',
+        titleEn: 'Vouchers, records and the audit trail',
+        bodyBn: [
+          'সরকারি অর্থ ব্যয়ের প্রতিটি ধাপের প্রমাণ থাকতে হয়। ভাউচার হলো সেই প্রমাণপত্র — বিল, রসিদ, চালান বা অনুমোদনের কাগজ, যা দেখায় টাকা কেন, কাকে এবং কার অনুমতিতে দেওয়া হয়েছে। শুধু টাকা খরচ করলেই হয় না; খরচের আগে যথাযথ কর্তৃপক্ষের অনুমোদন, খরচের সময় সঠিক ভাউচার সংগ্রহ এবং পরে সেগুলো তারিখ ও ক্রম অনুযায়ী সংরক্ষণ — এই তিনটি মিলেই একটি সম্পূর্ণ রেকর্ড তৈরি হয়।',
+          'অডিট ট্রেইল বলতে বোঝায় এমন ধারাবাহিক কাগজপত্রের শৃঙ্খল, যা অনুসরণ করে একজন নিরীক্ষক বাজেট অনুমোদন থেকে শুরু করে চূড়ান্ত পরিশোধ পর্যন্ত প্রতিটি ধাপ যাচাই করতে পারেন। কোনো একটি ধাপের কাগজ হারিয়ে গেলে পুরো ব্যয়টাই প্রশ্নের মুখে পড়ে, যদিও কাজটি সৎভাবে হয়ে থাকতে পারে। তাই অডিট বিভাগের কাজে নির্ভুল রেকর্ড রাখা, নথি সাজানো এবং পুরনো কাগজ খুঁজে বের করার দক্ষতা হিসাব জানার মতোই গুরুত্বপূর্ণ।',
+        ],
+        bodyEn: [
+          'Every step of spending public money must leave proof. A voucher is that proof — a bill, receipt, invoice or approval paper showing why money was paid, to whom, and with whose permission. Spending alone is not enough; approval by the proper authority before spending, collecting the right voucher at the time of payment, and preserving them in date and serial order afterwards — these three together make a complete record.',
+          'An audit trail is the continuous chain of documents that lets an auditor verify every step from budget approval to final payment. If the paper for one step is lost, the whole expense comes under question, even if the work was done honestly. So in audit work, keeping accurate records, organising files and retrieving old papers are as important as knowing accounts.',
+        ],
+        pointsBn: [
+          'ভাউচার = ব্যয়ের প্রমাণ: কেন, কাকে, কার অনুমতিতে',
+          'অনুমোদন → পরিশোধ → সংরক্ষণ, এই ক্রম ভাঙা যাবে না',
+          'অডিট ট্রেইল দিয়ে প্রতিটি ধাপ যাচাই করা যায়',
+          'একটি কাগজ হারালে পুরো ব্যয় প্রশ্নের মুখে পড়ে',
+        ],
+        pointsEn: [
+          'Voucher = proof of spending: why, to whom, with whose permission',
+          'Approval, payment, preservation — never break this order',
+          'The audit trail lets every step be verified',
+          'One lost paper puts the whole expense in question',
+        ],
+        taskBn: 'বাড়ির একটি খরচের জন্য ভাউচার-শৃঙ্খল সাজান: অনুমোদন, বিল ও পরিশোধের প্রমাণ এক ফাইলে রাখুন।',
+        taskEn: 'Build a voucher chain for one household expense: keep approval, bill and payment proof in one file.',
+      },
     ],
   },
 
@@ -393,6 +449,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         ],
         taskBn: 'বাসার তিনটি প্যাকেটজাত খাদ্যের লেবেল পড়ে কোন তথ্য আছে ও কোনটি নেই, তা লিখুন।',
         taskEn: 'Read the labels of three packaged foods at home and note which information is present or missing.',
+      },
+      {
+        slug: 'licensing-and-inspection',
+        titleBn: 'খাদ্য ব্যবসার লাইসেন্স ও পরিদর্শন',
+        titleEn: 'Food business licensing and inspection',
+        bodyBn: [
+          'খাদ্য তৈরি, সংরক্ষণ, পরিবহন বা বিক্রির ব্যবসা শুরু করতে হলে সাধারণত সংশ্লিষ্ট কর্তৃপক্ষের লাইসেন্স বা নিবন্ধন লাগে। লাইসেন্স মানে শুধু একটি সনদ নয় — এর মাধ্যমে ব্যবসাটি কর্তৃপক্ষের নজরদারির আওতায় আসে এবং ব্যবসায়ীকে খাদ্য নিরাপত্তার শর্ত মেনে চলার অঙ্গীকার করতে হয়। কোন ব্যবসার জন্য কোন ধরনের অনুমতি লাগবে, তা ব্যবসার ধরন ও আকার অনুযায়ী বদলায়, তাই নির্দিষ্ট তথ্যের জন্য সবসময় কর্তৃপক্ষের প্রকাশিত নির্দেশনা দেখতে হয়।',
+          'পরিদর্শনে কর্মকর্তারা প্রতিষ্ঠানের পরিচ্ছন্নতা, কর্মীদের স্বাস্থ্য ও প্রশিক্ষণ, কাঁচামালের উৎস, সংরক্ষণের তাপমাত্রা এবং লেবেলের সত্যতা যাচাই করেন। প্রয়োজনে খাদ্যের নমুনা সংগ্রহ করে পরীক্ষাগারে পাঠানো হয়। ত্রুটি পাওয়া গেলে প্রথমে সংশোধনের সুযোগ দেওয়া হতে পারে, কিন্তু গুরুতর বা বারবার লঙ্ঘনে জরিমানা, লাইসেন্স স্থগিত এমনকি ব্যবসা বন্ধের মতো ব্যবস্থাও আইনে রয়েছে। এই প্রক্রিয়াগুলো জানা থাকলে মাঠপর্যায়ের কাজের ধারণা পরিষ্কার হয়।',
+        ],
+        bodyEn: [
+          'Starting a business that produces, stores, transports or sells food usually requires a licence or registration from the relevant authority. A licence is not just a certificate — it brings the business under the authority’s supervision and commits the owner to follow food safety conditions. Which permission a business needs depends on its type and size, so for specific information always check the authority’s published guidance.',
+          'During inspection, officers check the premises’ cleanliness, workers’ health and training, the source of raw materials, storage temperature and the truthfulness of labels. Food samples may be collected and sent to a laboratory when needed. If faults are found, a chance to correct them may come first, but for serious or repeated violations the law provides fines, licence suspension and even closure. Knowing these processes clarifies what field-level work involves.',
+        ],
+        pointsBn: [
+          'লাইসেন্স মানে নজরদারির আওতায় আসা ও শর্ত মানার অঙ্গীকার',
+          'পরিদর্শনে পরিচ্ছন্নতা, সংরক্ষণ, লেবেল ও কর্মী যাচাই হয়',
+          'প্রয়োজনে নমুনা পরীক্ষাগারে পাঠানো হয়',
+          'গুরুতর লঙ্ঘনে জরিমানা থেকে ব্যবসা বন্ধ পর্যন্ত ব্যবস্থা আছে',
+        ],
+        pointsEn: [
+          'A licence means supervision plus a commitment to conditions',
+          'Inspection checks cleanliness, storage, labels and workers',
+          'Samples go to a laboratory when needed',
+          'Serious violations can bring fines up to closure',
+        ],
+        taskBn: 'আপনার এলাকার একটি খাদ্যের দোকান পর্যবেক্ষণ করে পরিচ্ছন্নতা ও সংরক্ষণের তিনটি ভালো ও তিনটি দুর্বল দিক লিখুন।',
+        taskEn: 'Observe one food shop in your area and write three strengths and three weaknesses in cleanliness and storage.',
       },
     ],
   },
@@ -506,6 +589,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         taskBn: 'নিজের পরিচয় ও আবেদনের কারণ আয়নার সামনে দাঁড়িয়ে উচ্চারণ করে অনুশীলন করুন।',
         taskEn: 'Practise your introduction and reason for applying aloud in front of a mirror.',
       },
+      {
+        slug: 'exam-day-and-results',
+        titleBn: 'পরীক্ষার দিনের প্রস্তুতি ও ফলাফল যাচাই',
+        titleEn: 'Exam-day readiness and checking results',
+        bodyBn: [
+          'ভালো প্রস্তুতির পরেও পরীক্ষার দিনের ছোট ভুলে অনেকের পরীক্ষা নষ্ট হয়। প্রবেশপত্রে দেওয়া কেন্দ্র, তারিখ ও সময় আগের দিনই যাচাই করুন এবং কেন্দ্রে পৌঁছানোর পথ ও সময় হাতে রেখে বের হন। প্রবেশপত্র, জাতীয় পরিচয়পত্র, কলমসহ প্রয়োজনীয় জিনিস আগের রাতে গুছিয়ে রাখুন। পরীক্ষার হলে মোবাইল ফোন বা নিষিদ্ধ জিনিস নেওয়ার চেষ্টা করবেন না — এতে পরীক্ষা বাতিল পর্যন্ত হতে পারে।',
+          'ফলাফল ও পরবর্তী ধাপের খবর সবসময় নিয়োগকারী প্রতিষ্ঠানের অফিসিয়াল ওয়েবসাইট বা বিজ্ঞপ্তি থেকে যাচাই করুন। সামাজিক মাধ্যমে ছড়ানো স্ক্রিনশট বা তালিকা ভুয়া হতে পারে, এবং ভুয়া খবরে বিশ্বাস করে অনেকে গুরুত্বপূর্ণ তারিখ মিস করেন। ফলাফল প্রকাশের পর লিখিত, ব্যবহারিক বা ভাইভা — পরের ধাপের তারিখ ও প্রয়োজনীয় কাগজপত্রের তালিকা অফিসিয়াল নোটিশ থেকেই সংগ্রহ করুন এবং ক্যালেন্ডারে লিখে রাখুন।',
+        ],
+        bodyEn: [
+          'Even after good preparation, small exam-day mistakes ruin many candidates’ tests. Check the centre, date and time on your admit card the day before, and leave with enough time for the journey. Pack the admit card, national ID, pens and other required items the night before. Never try to carry a mobile phone or prohibited items into the hall — it can lead to cancellation of your exam.',
+          'Always verify results and next-step news from the recruiting organisation’s official website or notice. Screenshots and lists spreading on social media can be fake, and trusting them makes many candidates miss important dates. After results, collect the next stage’s date — written, practical or viva — and the list of required documents from the official notice, and write them in your calendar.',
+        ],
+        pointsBn: [
+          'আগের দিন কেন্দ্র, তারিখ, সময় ও পথ যাচাই করুন',
+          'প্রবেশপত্র ও পরিচয়পত্র আগের রাতে গুছিয়ে রাখুন',
+          'নিষিদ্ধ জিনিস নিলে পরীক্ষা বাতিল হতে পারে',
+          'ফলাফল শুধু অফিসিয়াল ওয়েবসাইট/নোটিশে যাচাই করুন',
+        ],
+        pointsEn: [
+          'Check centre, date, time and route the day before',
+          'Pack admit card and ID the night before',
+          'Prohibited items can cancel your exam',
+          'Verify results only on the official website or notice',
+        ],
+        taskBn: 'আপনার পরবর্তী পরীক্ষার জন্য একটি চেকলিস্ট বানান: কাগজপত্র, যাতায়াতের সময় ও অফিসিয়াল ওয়েবসাইটের ঠিকানা।',
+        taskEn: 'Make a checklist for your next exam: documents, travel time and the official website address.',
+      },
     ],
   },
 
@@ -618,6 +728,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         taskBn: 'প্রতিদিন নির্দিষ্ট সময়ে ঘুম থেকে ওঠা ও অনুশীলনের অভ্যাস গড়ে তুলুন।',
         taskEn: 'Build the habit of waking and exercising at a fixed time every day.',
       },
+      {
+        slug: 'training-life-and-teamwork',
+        titleBn: 'প্রশিক্ষণ জীবন ও দলগত কাজ',
+        titleEn: 'Training life and teamwork',
+        bodyBn: [
+          'বাহিনীতে যোগ দেওয়ার পর প্রথম বড় ধাপ হলো প্রশিক্ষণ। প্রশিক্ষণ জীবনে দিন শুরু হয় ভোরে, নির্দিষ্ট রুটিনে শারীরিক অনুশীলন, ড্রিল, ক্লাস ও দায়িত্ব ভাগ করে দেওয়া থাকে। বাড়ির স্বাধীন জীবন থেকে এই কঠোর রুটিনে মানিয়ে নেওয়াটাই অনেকের জন্য সবচেয়ে কঠিন অংশ। আগে থেকে ভোরে ওঠা, নিজের কাজ নিজে করা এবং সময় মেনে চলার অভ্যাস থাকলে এই পরিবর্তন অনেক সহজ হয়।',
+          'বাহিনীর কাজ প্রায় সবসময়ই দলগত। একটি দলের সাফল্য নির্ভর করে প্রত্যেক সদস্যের নিজের দায়িত্ব ঠিকমতো পালন এবং সঙ্গীদের সহায়তা করার ওপর। প্রশিক্ষণে শেখানো হয় নির্দেশ মন দিয়ে শোনা, স্পষ্টভাবে যোগাযোগ করা এবং কঠিন পরিস্থিতিতে শান্ত থাকা। খেলাধুলা, সামাজিক কাজ বা যেকোনো দলীয় কর্মকাণ্ডে অংশ নেওয়ার অভিজ্ঞতা এই গুণগুলো গড়তে সাহায্য করে এবং ভাইভাতেও ইতিবাচক ছাপ ফেলে।',
+        ],
+        bodyEn: [
+          'The first big stage after joining a force is training. Training life starts at dawn, with physical exercise, drill, classes and assigned duties in a fixed routine. Adjusting from free life at home to this strict routine is the hardest part for many. Habits formed beforehand — waking early, doing your own work yourself and keeping time — make this change much easier.',
+          'Work in the forces is almost always teamwork. A team’s success depends on every member doing their own duty properly and supporting their companions. Training teaches listening to instructions carefully, communicating clearly and staying calm in difficult situations. Experience in sports, social work or any team activity builds these qualities and also leaves a positive impression at the viva.',
+        ],
+        pointsBn: [
+          'প্রশিক্ষণে ভোর থেকে নির্দিষ্ট রুটিন মেনে চলতে হয়',
+          'ভোরে ওঠা ও সময় মানার অভ্যাস আগে থেকে গড়ুন',
+          'দলের সাফল্য প্রত্যেকের দায়িত্ব ও সহায়তার ওপর নির্ভর করে',
+          'দলীয় কর্মকাণ্ডের অভিজ্ঞতা ভাইভাতেও কাজে লাগে',
+        ],
+        pointsEn: [
+          'Training follows a fixed routine from dawn',
+          'Build early waking and time-keeping habits beforehand',
+          'Team success depends on each member’s duty and support',
+          'Team activity experience also helps at the viva',
+        ],
+        taskBn: 'আগামী সাত দিন ভোরে উঠে নির্দিষ্ট রুটিন মেনে চলুন এবং প্রতিদিনের অভিজ্ঞতা খাতায় লিখুন।',
+        taskEn: 'Wake at dawn and follow a fixed routine for the next seven days, noting each day’s experience.',
+      },
     ],
   },
 
@@ -729,6 +866,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         ],
         taskBn: '“কেন এই প্রতিষ্ঠানে চাকরি করতে চাই” — এই প্রশ্নের উত্তর নিজের ভাষায় লিখুন।',
         taskEn: 'Write your answer to “Why do I want to work at this institution?” in your own words.',
+      },
+      {
+        slug: 'governance-and-accountability',
+        titleBn: 'পরিচালনা পর্ষদ ও জবাবদিহি',
+        titleEn: 'Governing boards and accountability',
+        bodyBn: [
+          'স্বায়ত্তশাসিত প্রতিষ্ঠান নিজের সিদ্ধান্ত নিজে নিলেও তা কারও কাছে জবাবদিহির বাইরে নয়। সাধারণত একটি পরিচালনা পর্ষদ বা সিন্ডিকেট প্রতিষ্ঠানের বড় সিদ্ধান্ত — বাজেট, নিয়োগ নীতি, নতুন কর্মসূচি — অনুমোদন করে, আর প্রধান নির্বাহী বা উপাচার্য দৈনন্দিন পরিচালনা করেন। পর্ষদে সরকারি প্রতিনিধি, বিশেষজ্ঞ ও প্রতিষ্ঠানের নিজস্ব সদস্যরা থাকতে পারেন, যাতে সিদ্ধান্তে ভারসাম্য থাকে।',
+          'জবাবদিহির আরেকটি দিক হলো হিসাব ও প্রতিবেদন। প্রতিষ্ঠানকে তার আয়-ব্যয়ের হিসাব নিরীক্ষার জন্য উপস্থাপন করতে হয় এবং বার্ষিক প্রতিবেদনে কাজের অগ্রগতি প্রকাশ করতে হয়। কর্মী হিসেবে এর অর্থ হলো প্রতিটি সিদ্ধান্তের লিখিত রেকর্ড রাখা, আর্থিক নিয়ম মেনে চলা এবং নিজের কাজের ফলাফল ব্যাখ্যা করতে পারা। যে প্রতিষ্ঠানে আবেদন করছেন, তার পর্ষদ কাঠামো ও বার্ষিক প্রতিবেদন দেখলে প্রতিষ্ঠানটির কাজের ধরন অনেকটা বোঝা যায়।',
+        ],
+        bodyEn: [
+          'An autonomous institution takes its own decisions, but it is not beyond accountability. Usually a governing board or syndicate approves the big decisions — budget, recruitment policy, new programmes — while the chief executive or vice-chancellor runs daily operations. The board may include government representatives, experts and the institution’s own members, so decisions stay balanced.',
+          'Another side of accountability is accounts and reporting. The institution must present its income and expenditure for audit and publish progress in an annual report. For an employee this means keeping a written record of every decision, following financial rules, and being able to explain the results of your work. Looking at the board structure and annual report of the institution you apply to reveals much about how it works.',
+        ],
+        pointsBn: [
+          'পর্ষদ বড় সিদ্ধান্ত অনুমোদন করে, প্রধান নির্বাহী দৈনন্দিন কাজ চালান',
+          'হিসাব নিরীক্ষা ও বার্ষিক প্রতিবেদন জবাবদিহির অংশ',
+          'কর্মীর দায়িত্ব: লিখিত রেকর্ড ও আর্থিক নিয়ম মানা',
+          'আবেদনের আগে প্রতিষ্ঠানের বার্ষিক প্রতিবেদন পড়ুন',
+        ],
+        pointsEn: [
+          'The board approves big decisions; the chief executive runs daily work',
+          'Audit of accounts and annual reports are part of accountability',
+          'Employee duty: written records and financial rules',
+          'Read the institution’s annual report before applying',
+        ],
+        taskBn: 'একটি স্বায়ত্তশাসিত প্রতিষ্ঠানের ওয়েবসাইট থেকে তার পরিচালনা পর্ষদের গঠন ও সর্বশেষ বার্ষিক প্রতিবেদনের মূল বিষয়গুলো লিখুন।',
+        taskEn: 'From one autonomous institution’s website, note its board structure and the main points of its latest annual report.',
       },
     ],
   },
@@ -844,6 +1008,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         taskBn: 'প্রতিদিন ইংরেজি পড়া ও স্প্রেডশিট অনুশীলনের জন্য নির্দিষ্ট সময় ঠিক করুন।',
         taskEn: 'Fix a daily time for English reading and spreadsheet practice.',
       },
+      {
+        slug: 'project-cycle-and-reporting',
+        titleBn: 'প্রকল্প চক্র ও রিপোর্টিং',
+        titleEn: 'The project cycle and reporting',
+        bodyBn: [
+          'এনজিও ও উন্নয়ন সংস্থার বেশিরভাগ কাজ প্রকল্প আকারে চলে। প্রকল্প চক্রের ধাপগুলো হলো: প্রথমে মাঠে গিয়ে মানুষের প্রকৃত প্রয়োজন বোঝা, তারপর সেই অনুযায়ী পরিকল্পনা ও বাজেট তৈরি, এরপর কার্যক্রম বাস্তবায়ন, চলমান অবস্থায় পর্যবেক্ষণ, এবং শেষে ফলাফল মূল্যায়ন। প্রতিটি ধাপেই লিখিত নথি থাকে, কারণ দাতা সংস্থা ও সুবিধাভোগী — দুই পক্ষের কাছেই কাজের হিসাব দিতে হয়।',
+          'রিপোর্টিং এই কাজের অবিচ্ছেদ্য অংশ। মাঠকর্মীকে কার্যক্রমের তারিখ, অংশগ্রহণকারী, ব্যয় ও অর্জন সঠিকভাবে লিখতে হয়; ভুল বা বাড়িয়ে লেখা তথ্য পুরো সংস্থার বিশ্বাসযোগ্যতা নষ্ট করে। ভালো রিপোর্টে থাকে কী করা হয়েছে, কী ফল এসেছে, কী সমস্যা হয়েছে এবং পরবর্তী পরিকল্পনা কী — সংক্ষেপে কিন্তু প্রমাণসহ। বাংলা ও ইংরেজি দুই ভাষাতেই পরিষ্কার করে লেখার দক্ষতা তাই এই খাতে সরাসরি কাজে লাগে।',
+        ],
+        bodyEn: [
+          'Most work in NGOs and development organisations runs as projects. The project cycle steps are: first understanding people’s real needs in the field, then planning and budgeting accordingly, then implementing activities, monitoring while work continues, and finally evaluating results. Every step has written documents, because the organisation must account for its work to both donors and beneficiaries.',
+          'Reporting is an inseparable part of this work. Field staff must record activity dates, participants, spending and achievements accurately; wrong or inflated information destroys the whole organisation’s credibility. A good report states what was done, what resulted, what problems arose and what comes next — briefly but with evidence. Writing clearly in both Bangla and English is therefore directly useful in this sector.',
+        ],
+        pointsBn: [
+          'প্রকল্প চক্র: প্রয়োজন বোঝা → পরিকল্পনা → বাস্তবায়ন → পর্যবেক্ষণ → মূল্যায়ন',
+          'প্রতিটি ধাপে লিখিত নথি ও হিসাব রাখতে হয়',
+          'ভুল বা বাড়ানো তথ্য সংস্থার বিশ্বাসযোগ্যতা নষ্ট করে',
+          'ভালো রিপোর্ট: কাজ, ফল, সমস্যা ও পরবর্তী পরিকল্পনা',
+        ],
+        pointsEn: [
+          'Project cycle: needs, planning, implementation, monitoring, evaluation',
+          'Every step needs written documents and accounts',
+          'Wrong or inflated data destroys organisational credibility',
+          'A good report: work, results, problems, next plan',
+        ],
+        taskBn: 'আপনার এলাকার একটি ছোট সমস্যা নিয়ে এক পৃষ্ঠার প্রকল্প পরিকল্পনা লিখুন: প্রয়োজন, কাজ, বাজেটের খাত ও প্রত্যাশিত ফল।',
+        taskEn: 'Write a one-page project plan for a small problem in your area: need, activities, budget heads and expected result.',
+      },
     ],
   },
 
@@ -957,6 +1148,33 @@ export const JOB_HUB_LESSONS: Record<string, JobHubLessons> = {
         ],
         taskBn: 'দৈনন্দিন একটি কাজকে ধাপে ধাপে নির্দেশের আকারে লিখুন, যেন কম্পিউটারকে বোঝাচ্ছেন।',
         taskEn: 'Write one everyday task as step-by-step instructions, as if explaining to a computer.',
+      },
+      {
+        slug: 'data-and-spreadsheets',
+        titleBn: 'ডেটা সাজানো ও স্প্রেডশিট চিন্তা',
+        titleEn: 'Organising data and spreadsheet thinking',
+        bodyBn: [
+          'কম্পিউটারে কাজের বড় অংশই হলো তথ্য বা ডেটা সাজানো। স্প্রেডশিটে প্রতিটি সারি একটি রেকর্ড — যেমন একজন ছাত্র বা একটি পণ্য — আর প্রতিটি কলাম সেই রেকর্ডের একটি তথ্য, যেমন নাম, বয়স বা দাম। ডেটা এইভাবে সাজানো থাকলে সাজানো (sort), ছাঁকনি (filter) এবং হিসাব করা সহজ হয়। একই তথ্য বারবার হাতে লিখলে ভুল বাড়ে; বরং একবার ঠিকভাবে তুলে সূত্র দিয়ে হিসাব বের করাই সঠিক পদ্ধতি।',
+          'ভালো ডেটা অভ্যাসের মধ্যে আছে: প্রতিটি কলামের স্পষ্ট শিরোনাম দেওয়া, একই ধরনের তথ্য একই ফরম্যাটে লেখা, খালি ঘর ও দ্বৈত রেকর্ড যাচাই করা এবং নিয়মিত ব্যাকআপ রাখা। যোগ, গড়, সর্বোচ্চ-সর্বনিম্নের মতো মৌলিক সূত্র এবং শর্ত দিয়ে খোঁজার কৌশল শিখলে অফিসের বেশিরভাগ হিসাবের কাজ নিজে করা যায়। এই দক্ষতা যেকোনো পদের জন্যই কাজে লাগে, শুধু আইটি পদের জন্য নয়।',
+        ],
+        bodyEn: [
+          'A large part of computer work is organising information, or data. In a spreadsheet each row is one record — such as one student or one product — and each column is one piece of information about that record, such as name, age or price. Data arranged this way is easy to sort, filter and calculate with. Typing the same information repeatedly by hand increases errors; entering it once correctly and deriving results with formulas is the right method.',
+          'Good data habits include giving every column a clear heading, writing the same kind of information in the same format, checking for blank cells and duplicate records, and keeping regular backups. Learning basic formulas such as sum, average, maximum and minimum, plus searching with conditions, lets you handle most office calculation work yourself. This skill is useful for any post, not only IT posts.',
+        ],
+        pointsBn: [
+          'সারি = একটি রেকর্ড, কলাম = একটি তথ্যের ধরন',
+          'একবার তুলুন, সূত্র দিয়ে হিসাব বের করুন',
+          'শিরোনাম, একই ফরম্যাট, দ্বৈত রেকর্ড যাচাই ও ব্যাকআপ',
+          'যোগ, গড়, সর্বোচ্চ-সর্বনিম্ন সূত্র আগে শিখুন',
+        ],
+        pointsEn: [
+          'Row = one record, column = one kind of information',
+          'Enter once, derive results with formulas',
+          'Headings, consistent format, duplicate checks, backups',
+          'Learn sum, average, maximum and minimum first',
+        ],
+        taskBn: 'দশজন পরিচিত মানুষের নাম, পেশা ও জেলা স্প্রেডশিটে তুলে জেলা অনুযায়ী সাজান ও ছাঁকনি দিয়ে একটি জেলার তালিকা বের করুন।',
+        taskEn: 'Enter ten known people’s name, profession and district in a spreadsheet, sort by district and filter one district’s list.',
       },
     ],
   },
