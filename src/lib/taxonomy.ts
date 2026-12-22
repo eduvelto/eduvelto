@@ -16,6 +16,20 @@
 // Counts: 170 books — Technical 72, HSC 37, Madrasa 35,
 // SSC 26. 9 class levels, 7 departments, 3 boards, 10 programs.
 //
+// UPDATE 22 Dec 2026 (Lane5 NCTB Class 1–7 audit): the live index
+// (scripts/fixtures/books.json, exported 4 Dec 2026) holds 182 books —
+// the 170 above plus 12 Class 8 books (educationType 'Class 8',
+// classLevel 'Class 8'). This file had never been regenerated for
+// them, so the Library type dropdown and the Directory cascade could
+// not select the Class 6–8 level at all. 'Class 8' / 'Class 6' /
+// 'Class 7' are now listed: Class 8 is backed by the 12 live rows;
+// Class 6/7 are matcher-ready values with ZERO live rows (no NCTB
+// metadata manifest has been imported yet — see
+// docs/nctb-class6-7-activation.md). Selecting Class 6/7 therefore
+// shows the honest empty state, never fake books. Classes 1–5 stay
+// absent: removed from the platform 27 Nov 2026 (owner order); their
+// Question Maker primary pools are a separate surface.
+//
 // --- CASCADING FILTERS v2 (21 Nov 2026) ---
 // Source of truth: the live 170-book inventory (content packs in
 // ~/workspace/eduorbit/content). NO option
@@ -43,14 +57,18 @@
 // When live rows carry the new fields, flip the one-line switch there to
 // query them directly.
 
-export const EDUCATION_TYPES: string[] = ['HSC', 'Madrasa', 'SSC', 'Technical'];
+export const EDUCATION_TYPES: string[] = ['Class 8', 'HSC', 'Madrasa', 'SSC', 'Technical'];
 
-export const ALL_CLASS_LEVELS: string[] = ['Alim', 'Bmt', 'Dakhil', 'Fazil', 'HSC', 'Hsc Vocational', 'Kamil', 'SSC', 'Ssc Vocational'];
+export const ALL_CLASS_LEVELS: string[] = ['Alim', 'Bmt', 'Class 6', 'Class 7', 'Class 8', 'Dakhil', 'Fazil', 'HSC', 'Hsc Vocational', 'Kamil', 'SSC', 'Ssc Vocational'];
 
 export const ALL_DEPARTMENTS: string[] = ['Bmt', 'Commerce', 'Hsc Vocational', 'Humanities', 'Madrasa', 'Science', 'Ssc Vocational'];
 
 // Library: educationType -> classLevel -> departments.
 export const LIBRARY_CLASSES: Record<string, string[]> = {
+  // 'Class 8' is the educationType the 12 live Class 8 books carry and
+  // the value scripts/import-nctb-metadata.mjs assigns to future
+  // Class 6/7 NCTB rows (ALLOWED_PAIRS) — one type, three classLevels.
+  'Class 8': ['Class 6', 'Class 7', 'Class 8'],
   'HSC': ['HSC'],
   'Madrasa': ['Alim', 'Dakhil', 'Fazil', 'Kamil'],
   'SSC': ['SSC'],
@@ -58,6 +76,16 @@ export const LIBRARY_CLASSES: Record<string, string[]> = {
 };
 
 export const LIBRARY_DEPARTMENTS: Record<string, Record<string, string[]>> = {
+  // Department values are the subject names themselves on the live
+  // Class 8 rows (scripts/fixtures/books.json). Class 6/7 reuse the
+  // same list as matcher-ready values only — 0 live rows today; the
+  // import manifest must confirm each department against the official
+  // NCTB list before any Class 6/7 row is written.
+  'Class 8': {
+    'Class 6': ['English', 'ইসলাম ও নৈতিক শিক্ষা', 'কৃষিশিক্ষা', 'গণিত', 'গার্হস্থ্য বিজ্ঞান', 'তথ্য ও যোগাযোগ প্রযুক্তি', 'বাংলা', 'বাংলাদেশ ও বিশ্বপরিচয়', 'বিজ্ঞান', 'বৌদ্ধধর্ম ও নৈতিক শিক্ষা', 'খ্রিষ্টধর্ম ও নৈতিক শিক্ষা', 'হিন্দুধর্ম ও নৈতিক শিক্ষা'],
+    'Class 7': ['English', 'ইসলাম ও নৈতিক শিক্ষা', 'কৃষিশিক্ষা', 'গণিত', 'গার্হস্থ্য বিজ্ঞান', 'তথ্য ও যোগাযোগ প্রযুক্তি', 'বাংলা', 'বাংলাদেশ ও বিশ্বপরিচয়', 'বিজ্ঞান', 'বৌদ্ধধর্ম ও নৈতিক শিক্ষা', 'খ্রিষ্টধর্ম ও নৈতিক শিক্ষা', 'হিন্দুধর্ম ও নৈতিক শিক্ষা'],
+    'Class 8': ['English', 'ইসলাম ও নৈতিক শিক্ষা', 'কৃষিশিক্ষা', 'গণিত', 'গার্হস্থ্য বিজ্ঞান', 'তথ্য ও যোগাযোগ প্রযুক্তি', 'বাংলা', 'বাংলাদেশ ও বিশ্বপরিচয়', 'বিজ্ঞান', 'বৌদ্ধধর্ম ও নৈতিক শিক্ষা', 'খ্রিষ্টধর্ম ও নৈতিক শিক্ষা', 'হিন্দুধর্ম ও নৈতিক শিক্ষা'],
+  },
   'HSC': {
     'HSC': ['Commerce', 'Humanities', 'Science'],
   },
@@ -139,12 +167,17 @@ const GENERAL_GROUPS: CascadeOption[] = [
 
 /**
  * The full cascade, derived from the live inventory:
- *  - General: SSC (26) + HSC (37) = 63 books; groups Science/Commerce/Humanities.
+ *  - General: Lower Secondary (12 Class 8 books live; Class 6/7
+ *    matcher-ready, 0 rows) + SSC (26) + HSC (37); groups
+ *    Science/Commerce/Humanities for SSC/HSC only — Lower Secondary
+ *    has no group step (department == subject on its rows).
  *  - Madrasa: Dakhil/Alim/Fazil/Kamil = 35 books; class == group == level.
  *  - Technical: Bmt / Hsc Vocational / Ssc Vocational = 72 books; class == group == level.
  * (Honours removed 30 Nov 2026, owner order — the Higher stream is gone.)
- * Class 1–5 and Class 6–8 have ZERO books — they are NOT cascade options here
- * (they keep their Coming Soon state in the Library).
+ * Class 1–5 have ZERO books and were removed 27 Nov 2026 (owner
+ * order) — they are NOT cascade options here. Class 6–8 IS an option
+ * since 22 Dec 2026: 12 Class 8 books are live, Class 6/7 select to
+ * the honest empty state until the NCTB metadata import lands.
  */
 export const CASCADE_STREAMS: CascadeStreamDef[] = [
   {
@@ -152,6 +185,19 @@ export const CASCADE_STREAMS: CascadeStreamDef[] = [
     bn: 'সাধারণ শিক্ষা',
     en: 'General Education',
     levels: [
+      {
+        value: 'Lower Secondary',
+        bn: 'নিম্ন মাধ্যমিক',
+        en: 'Lower Secondary',
+        classes: [
+          { value: 'Class 6', bn: 'শ্রেণি ৬', en: 'Class 6' },
+          { value: 'Class 7', bn: 'শ্রেণি ৭', en: 'Class 7' },
+          { value: 'Class 8', bn: 'শ্রেণি ৮', en: 'Class 8' },
+        ],
+        // No group step: department/program on these rows is the
+        // subject name itself, so a group list would duplicate the
+        // book list. cascadeGroups() returns [] and the step collapses.
+      },
       {
         value: 'Secondary',
         bn: 'মাধ্যমিক',

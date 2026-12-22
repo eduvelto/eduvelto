@@ -323,9 +323,14 @@ function directoryConstraints(filters: DirectoryFilters): QueryConstraint[] {
 // never builds DirectoryFilters by hand.
 //
 // Translation table (verified against the live inventory, 170 books):
+//   general + level Lower Secondary  -> type 'Class 8' (22 Dec 2026:
+//                                       the 12 live Class 8 books and
+//                                       future Class 6/7 NCTB rows all
+//                                       carry educationType 'Class 8')
 //   general + level Secondary        -> type 'SSC'
 //   general + level Higher Secondary -> type 'HSC'
-//   general + level All              -> type IN ['SSC','HSC']  (needs the V-1 probe)
+//   general + level All              -> type IN ['Class 8','SSC','HSC']
+//   general + class 'Class 6/7/8'    -> type 'Class 8', classLevel as chosen
 //   general + class 'SSC'/'HSC'      -> classLevel 'SSC'/'HSC' (also fixes type)
 //   general + group                  -> program 'Science'/'Commerce'/'Humanities'
 //   madrasa + level                  -> type 'Madrasa', program == classLevel == level
@@ -359,17 +364,28 @@ export function cascadeToDirectoryFilters(sel: CascadeSelection): DirectoryFilte
   if (!sel.stream) return f;
   switch (sel.stream) {
     case 'general': {
-      if (sel.classLevel === 'SSC' || sel.classLevel === 'HSC') {
+      if (
+        sel.classLevel === 'Class 6' ||
+        sel.classLevel === 'Class 7' ||
+        sel.classLevel === 'Class 8'
+      ) {
+        // Lower Secondary rows (live Class 8 + future Class 6/7 NCTB
+        // imports) all carry type 'Class 8' — see taxonomy.ts.
+        f.type = 'Class 8';
+        f.classLevel = sel.classLevel;
+      } else if (sel.classLevel === 'SSC' || sel.classLevel === 'HSC') {
         // A class selection fixes the type exactly — no `in` needed.
         f.type = sel.classLevel;
         f.classLevel = sel.classLevel;
+      } else if (sel.level === 'Lower Secondary') {
+        f.type = 'Class 8';
       } else if (sel.level === 'Secondary') {
         f.type = 'SSC';
       } else if (sel.level === 'Higher Secondary') {
         f.type = 'HSC';
       } else {
-        // Stream chosen, level All: both general types.
-        f.types = ['SSC', 'HSC'];
+        // Stream chosen, level All: every general type.
+        f.types = ['Class 8', 'SSC', 'HSC'];
       }
       if (sel.group) f.program = sel.group;
       break;
