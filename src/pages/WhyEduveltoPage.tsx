@@ -10,7 +10,7 @@
 // partnerships or reviews anywhere on this page.
 //  - Every feature is labelled honestly: what works NOW vs what is
 //    coming soon (কাজ চলছে / শীঘ্রই আসছে). Verified live facts only:
-//    the digital library holds 600+ books (609 live, 22 Nov 2026);
+//    the digital library holds books (no public count claim);
 //    NU admission prep follows the verified 100-MCQ pattern; exams
 //    are MCQ-only and need login (auth-gating live 22 Nov 2026).
 
@@ -80,8 +80,8 @@ export default function WhyEduveltoPage() {
           </Link>
           <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
             {t({
-              bn: '৬০০-র বেশি বই, পাঠ ও প্রশ্নোত্তর — এখনই পড়া যায়, বিনামূল্যে।',
-              en: '600+ books, lessons and Q&A — available to read now, free.',
+              bn: 'বই, পাঠ ও প্রশ্নোত্তর — এখনই পড়া যায়, বিনামূল্যে।',
+              en: 'Books, lessons and Q&A — available to read now, free.',
             })}
           </p>
         </div>
@@ -130,6 +130,16 @@ export default function WhyEduveltoPage() {
           {t({
             bn: 'বিনামূল্যে অ্যাকাউন্ট খুলুন, তারপর চাকরি প্রস্তুতি বা ভর্তি প্রস্তুতি থেকে আপনার পরীক্ষা বেছে নিন। লাইব্রেরি লগইন ছাড়াই দেখা যায়।',
             en: 'Create a free account, then pick your exam from Job Preparation or Admission Preparation. The library can be browsed without signing in.',
+          })}
+        </p>
+        <p>
+          <strong style={{ color: NAVY }}>
+            {t({ bn: 'ভুল তথ্য পেলে কী করব?', en: 'What if I find wrong information?' })}
+          </strong>
+          <br />
+          {t({
+            bn: 'যোগাযোগের পাতা দিয়ে পাতার নাম ও ভুলটি জানান। পরীক্ষার তারিখ, ফি বা আবেদনের নিয়মের মতো অফিসিয়াল তথ্য সবসময় সংশ্লিষ্ট কর্তৃপক্ষের বিজ্ঞপ্তিতে যাচাই করুন — Eduvelto সরকারি ওয়েবসাইট নয়, এটি শিক্ষার্থীদের জন্য তৈরি একটি শিক্ষা প্ল্যাটফর্ম।',
+            en: 'Tell us the page name and the mistake through the contact page. Always verify official information such as exam dates, fees or application rules against the authority’s own circular — Eduvelto is not a government website; it is an education platform built for students.',
           })}
         </p>
       </div>

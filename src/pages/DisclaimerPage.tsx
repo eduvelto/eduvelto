@@ -38,7 +38,7 @@ export default function DisclaimerPage() {
   return (
     <PageShell titleBn="দায়বর্জন" titleEn="Disclaimer — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
-        {t({ bn: 'সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬।', en: 'Last updated: 21 December 2026.' })}
+        {t({ bn: 'সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬।', en: 'Last updated: 22 December 2026.' })}
       </p>
 
       <Section
@@ -138,6 +138,25 @@ export default function DisclaimerPage() {
         <p style={{ margin: 0 }}>
           Eduvelto সেবা &ldquo;যেমন আছে&rdquo; (as-is) ভিত্তিতে দেওয়া হয় — সেবা সবসময় নিরবচ্ছিন্ন বা ত্রুটিমুক্ত থাকবে, এমন নিশ্চয়তা দেওয়া হয় না। কোনো তথ্যের ভুল বা সেবার সাময়িক বন্ধের জন্য Eduvelto দায়ী থাকবে না।
         </p>
+      </Section>
+      <Section
+        bn="৭. অফিসিয়াল তথ্য যাচাইয়ের ধাপ"
+        en="7. Steps for checking official information"
+        childrenEn={
+          <ol style={{ margin: 0, paddingLeft: 20 }}>
+            <li>Find the original circular on the authority’s own website or notice board — a screenshot or a shared post is not the original.</li>
+            <li>Check the date on the circular and whether a newer correction notice has replaced it.</li>
+            <li>Match the details that decide your case: eligibility, fee, deadline, and where and how to apply or pay.</li>
+            <li>If Eduvelto’s page and the official circular disagree, follow the official circular — and tell us through the contact page so the page can be corrected.</li>
+          </ol>
+        }
+      >
+        <ol style={{ margin: 0, paddingLeft: 20 }}>
+          <li>মূল বিজ্ঞপ্তিটি কর্তৃপক্ষের নিজের ওয়েবসাইট বা নোটিশ বোর্ডে খুঁজুন — স্ক্রিনশট বা শেয়ার করা পোস্ট মূল বিজ্ঞপ্তি নয়।</li>
+          <li>বিজ্ঞপ্তির তারিখ দেখুন এবং এর পরে কোনো সংশোধনী বিজ্ঞপ্তি এসেছে কি না যাচাই করুন।</li>
+          <li>আপনার ক্ষেত্রে যা যা সিদ্ধান্ত নেবে তা মিলিয়ে দেখুন: যোগ্যতা, ফি, শেষ তারিখ, আর কোথায় ও কীভাবে আবেদন বা পেমেন্ট করতে হবে।</li>
+          <li>Eduvelto-র পাতা ও অফিসিয়াল বিজ্ঞপ্তির মধ্যে অমিল থাকলে অফিসিয়াল বিজ্ঞপ্তিই অনুসরণ করুন — আর যোগাযোগের পাতা দিয়ে আমাদের জানান, যাতে পাতাটি ঠিক করা যায়।</li>
+        </ol>
       </Section>
     </PageShell>
   );

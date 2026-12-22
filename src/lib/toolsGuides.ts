@@ -1183,6 +1183,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `PNG করলে ছবির মান কি বাড়বে?`, a: `না, JPG-তে যা হারিয়েছে তা ফিরে আসে না। PNG শুধু আর মান কমতে দেয় না।` },
         { q: `স্বচ্ছ পটভূমি কি পাব?`, a: `না, JPG-তে স্বচ্ছতা থাকে না, তাই বদলানো PNG-তেও সাদা পটভূমিই থাকে।` },
         { q: `ফাইল বড় হলে কী করব?`, a: `PNG দরকার না হলে JPG-তেই রাখুন। PNG ছোট করতে Image Compressor ব্যবহার করুন।` },
+        { q: `কখন PNG করা উচিত?`, a: `লেখা, লোগো বা স্ক্রিনশটের ধারালো রেখা ঠিক রাখতে এবং বারবার সম্পাদনা করলে মান না কমাতে PNG ভালো। ছবি (ফটো) পাঠানো বা ওয়েবসাইটে দেওয়ার জন্য সাধারণত JPG-ই হালকা ও যথেষ্ট।` },
         ],
     },
     en: {
@@ -1200,6 +1201,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the quality improve as PNG?`, a: `No. Detail already lost in the JPG does not come back. PNG only stops further quality loss.` },
         { q: `Will I get a transparent background?`, a: `No. JPG has no transparency, so the converted PNG keeps a solid background.` },
         { q: `What if the file gets too big?`, a: `Keep it as JPG if PNG is not needed. To shrink a PNG, use the Image Compressor.` },
+        { q: `When is PNG the right choice?`, a: `PNG suits text, logos and screenshots where sharp lines matter, and repeated editing without quality loss. For photographs sent or published online, JPG is usually lighter and quite enough.` },
         ],
     },
   },
@@ -2055,34 +2057,35 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'vocabulary-trainer': {
     bn: {
       title: `শব্দভান্ডার প্রশিক্ষক`,
-      intro: `এই টুলে ৩০টি প্রচলিত ইংরেজি শব্দ আছে, প্রতিটির বাংলা অর্থসহ। কার্ডে ইংরেজি শব্দ, উল্টালে বাংলা অর্থ। চাকরির পরীক্ষা ও ইংরেজি পড়ার শব্দভান্ডার বাড়াতে এটি কাজে লাগে।`,
+      intro: `এই টুলে প্রচলিত ইংরেজি শব্দের কার্ড আছে, প্রতিটির বাংলা অর্থসহ। কার্ডে ইংরেজি শব্দ, উল্টালে বাংলা অর্থ, ইংরেজি অর্থ ও উদাহরণ বাক্য। চাকরির পরীক্ষা ও ইংরেজি পড়ার শব্দভান্ডার বাড়াতে এটি কাজে লাগে। যে শব্দ জানা হয়ে গেছে, তা চিহ্নিত করে রাখা যায়।`,
       howTo: [
         `কার্ডের ইংরেজি শব্দটি পড়ুন।`,
         `বাংলা অর্থ ভাবুন, তারপর কার্ডে চাপ দিয়ে অর্থ দেখুন।`,
         `পরের কার্ডে যেতে পরের বোতাম চাপুন।`,
         `চাইলে কার্ডগুলো এলোমেলো করে নিন।`,
       ],
-      formula: `নিয়ম: মোট ৩০টি শব্দ, প্রতিটিতে একটি ইংরেজি শব্দ ও তার বাংলা অর্থ। কার্ডের সংখ্যা টুলে সত্যি করে লেখা আছে। অর্থ দেখার আগে নিজে ভাবলে মনে রাখা সহজ হয়।`,
-      example: `উদাহরণ: কার্ডে "Diligent" — অর্থ ভেবে কার্ড উল্টালে দেখায় "পরিশ্রমী"। এভাবে ৩০টি শব্দ শেষ করলে একবার পূর্ণ ঝালাই হয়।`,
+      formula: `নিয়ম: প্রতিটি কার্ডে একটি ইংরেজি শব্দ ও তার বাংলা অর্থ। অর্থ দেখার আগে নিজে ভাবলে মনে রাখা সহজ হয় — এটিকে সক্রিয় স্মরণ (active recall) বলে। জানা শব্দ চিহ্নিত করলে অগ্রগতি দেখা যায়; সব জানা হলে এলোমেলো করে আবার অনুশীলন করুন।`,
+      example: `উদাহরণ: কার্ডে "Diligent" — অর্থ ভেবে কার্ড উল্টালে দেখায় "পরিশ্রমী" ও উদাহরণ বাক্য। অর্থ মনে পড়লে শব্দটি জানা হিসেবে চিহ্নিত করুন; না পড়লে পরের বার আবার দেখুন। এভাবে পুরো কার্ডের সেট শেষ করলে একবার পূর্ণ ঝালাই হয়।`,
       faq: [
-        { q: `শব্দ কয়টি আছে?`, a: `মোট ৩০টি শব্দ আছে। সংখ্যাটি টুলে সত্যি করে লেখা আছে।` },
+        { q: `জানা শব্দ কি চিহ্নিত করা যায়?`, a: `হ্যাঁ, যে শব্দের অর্থ মনে পড়ে তা জানা হিসেবে চিহ্নিত করা যায়। কয়টি জানা হয়েছে তা টুলে দেখায়।` },
+        { q: `আমার অগ্রগতি কি সংরক্ষণ হয়?`, a: `না, কার্ড পড়ার অগ্রগতি কোথাও সংরক্ষণ হয় না। পাতা নতুন করে লোড করলে আবার শুরু থেকে আসে।` },
         { q: `শুধু অর্থ নাকি উদাহরণও আছে?`, a: `কার্ড উল্টালে বাংলা অর্থ, ইংরেজি অর্থ ও একটি ইংরেজি উদাহরণ বাক্য দেখায়।` },
         { q: `কার্ড কি এলোমেলো করা যাবে?`, a: `হ্যাঁ, এলোমেলো করলে কার্ডের ক্রম বদলে যায়।` },
         ],
     },
     en: {
       title: `Vocabulary Trainer`,
-      intro: `This tool has 30 common English words, each with its Bangla meaning. The card shows the English word; flip it to see the Bangla meaning. It helps build vocabulary for job exams and English reading.`,
+      intro: `This tool has flashcards of common English words, each with its Bangla meaning. The card shows the English word; flip it to see the Bangla meaning, the English meaning and an example sentence. It helps build vocabulary for job exams and English reading, and words you know can be marked as known.`,
       howTo: [
         `Read the English word on the card.`,
         `Think of the Bangla meaning, then tap the card to see it.`,
         `Tap next to go to the next card.`,
         `Shuffle the cards if you like.`,
       ],
-      formula: `Rule: 30 words in total, each with one English word and its Bangla meaning. The deck size is labelled honestly in the tool. Thinking of the meaning before flipping helps you remember it.`,
-      example: `Example: the card shows "Diligent" — think, then flip to see "পরিশ্রমী" (hardworking). Finishing all 30 words completes one full revision.`,
+      formula: `Rule: each card holds one English word and its Bangla meaning. Thinking of the meaning before flipping helps you remember it — this is called active recall. Marking known words shows your progress; when every word is known, shuffle and practise again.`,
+      example: `Example: the card shows "Diligent" — think, then flip to see "পরিশ্রমী" (hardworking) with an example sentence. If you recalled it, mark the word as known; if not, meet it again next round. Finishing the whole deck completes one full revision.`,
       faq: [
-        { q: `How many words are there?`, a: `30 words in total. The number is labelled honestly in the tool.` },
+        { q: `Can I mark words I know?`, a: `Yes, a word whose meaning you recall can be marked as known. The tool shows how many you know.` },
         { q: `Is there only the meaning, or examples too?`, a: `Flipping a card shows the Bangla meaning, the English meaning and an English example sentence.` },
         { q: `Can I shuffle the cards?`, a: `Yes, shuffling changes the order of the cards.` },
         { q: `Is my progress saved?`, a: `No, your card-reading progress is not stored anywhere.` },
@@ -2735,11 +2738,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `টাকার অঙ্ক হলে শেষে নিজে "টাকা" যোগ করুন।`,
       ],
       formula: `নিয়ম: বাংলায় হাজার / লক্ষ / কোটি পদ্ধতি, ইংরেজিতে thousand / million / billion। দশমিকের পরের অঙ্ক একে একে পড়া হয় — 12.5 = "বারো দশমিক পাঁচ"।`,
-      example: `উদাহরণ: ১২৫০ — ইংরেজিতে "one thousand two hundred fifty", বাংলায় "এক হাজার দুইশত পঞ্চাশ"।`,
+      example: `উদাহরণ: ১২৫০ — ইংরেজিতে "one thousand two hundred fifty", বাংলায় "এক হাজার দুইশত পঞ্চাশ"। বড় অঙ্কে পার্থক্য দেখুন: ১০,০০,০০০ বাংলায় "দশ লক্ষ", ইংরেজিতে "one million" — দুটি পদ্ধতির ধাপ আলাদা।`,
       faq: [
         { q: `দশমিক সংখ্যা কি লেখা যাবে?`, a: `হ্যাঁ। দশমিকের পরের অঙ্ক একে একে পড়া হয় — 12.50 হয় "বারো দশমিক পাঁচ শূন্য"।` },
         { q: `কত বড় সংখ্যা দেওয়া যাবে?`, a: `সাধারণ বড় সংখ্যা চলে, তবে খুব বড় সংখ্যায় লেখা অনেক লম্বা হয়।` },
         { q: `টাকার ক্ষেত্রে কীভাবে লিখব?`, a: `সংখ্যাটি লিখে কথায় পাওয়া লেখার শেষে নিজে "টাকা" যোগ করুন।` },
+        { q: `ঋণাত্মক সংখ্যা কি লেখা যাবে?`, a: `না, চেকের অঙ্ক ঋণাত্মক হতে পারে না — ০ বা তার বেশি সংখ্যা লিখুন। শূন্য লিখলে কথায় "শূন্য" ও "zero" দেখায়।` },
         ],
     },
     en: {
@@ -2752,11 +2756,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `For money, add "taka" yourself at the end.`,
       ],
       formula: `Rule: Bangla uses the হাজার / লক্ষ / কোটি (thousand / lakh / crore) system; English uses thousand / million / billion. Digits after the decimal point are read one by one — 12.5 = "twelve point five".`,
-      example: `Example: 1250 — in English "one thousand two hundred fifty", in Bangla "এক হাজার দুইশত পঞ্চাশ"।`,
+      example: `Example: 1250 — in English "one thousand two hundred fifty", in Bangla "এক হাজার দুইশত পঞ্চাশ"। For a larger amount the systems differ: 10,00,000 is "দশ লক্ষ" (ten lakh) in Bangla but "one million" in English.`,
       faq: [
         { q: `Can I convert a decimal number?`, a: `Yes. The digits after the point are read one by one — 12.50 becomes "twelve point five zero".` },
         { q: `How large a number can I enter?`, a: `Ordinary large numbers work, but the words get very long for huge numbers.` },
         { q: `How do I write a money amount?`, a: `Convert the number, then add "taka" yourself at the end of the words.` },
+        { q: `Can I convert a negative number?`, a: `No, a cheque amount cannot be negative — enter 0 or more. Entering zero gives "zero" and "শূন্য".` },
         ],
     },
   },
@@ -2810,7 +2815,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: "Diligent" খুঁজলে অর্থ দেখায় "পরিশ্রমী" — যেমন "a diligent student" মানে "একজন পরিশ্রমী ছাত্র"।`,
       faq: [
         { q: `সব শব্দ কি এখানে আছে?`, a: `এটি বাছাই করা প্রয়োজনীয় শব্দের তালিকা এবং নিয়মিত বাড়ছে। শব্দ না পেলে শব্দটি জমা দিতে পারেন।` },
-        { q: `বাংলা থেকে ইংরেজি কি খোঁজা যাবে?`, a: `না, খোঁজা হয় ইংরেজি শব্দ দিয়ে। বাংলা অর্থ দেখানো হয়।` },
+        { q: `বাংলা থেকে ইংরেজি কি খোঁজা যাবে?`, a: `হ্যাঁ, বাংলা শব্দ লিখেও খোঁজা যায় — যেমন "শিক্ষা" বা "পরীক্ষা" লিখলে মিলে যাওয়া ইংরেজি শব্দ দেখায়। ইংরেজি শব্দ লিখলে বাংলা অর্থ, সংজ্ঞা ও উদাহরণ আসে।` },
+        { q: `শব্দের পুরো বিবরণ কোথায় পাব?`, a: `ফলাফল থেকে শব্দটি বেছে নিলে তার পুরো পাতায় অর্থ, উচ্চারণ, উদাহরণ ও ব্যবহার দেখা যায়। বানান একটু ভুল হলেও কাছাকাছি শব্দের পরামর্শ আসতে পারে।` },
         { q: `উচ্চারণ কি শোনা যাবে?`, a: `না, উচ্চারণ লেখায় দেখানো হয়। শুনতে Text to Speech টুল ব্যবহার করুন।` },
         ],
     },
@@ -2827,7 +2833,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: searching "Diligent" shows the meaning "পরিশ্রমী" (hardworking) — as in "a diligent student".`,
       faq: [
         { q: `Are new words added?`, a: `Yes — the wordlist grows regularly with meanings, pronunciation and examples.` },
-        { q: `Can I search from Bangla to English?`, a: `No, search is by English word. The Bangla meaning is shown.` },
+        { q: `Can I search from Bangla to English?`, a: `Yes, typing a Bangla word such as "শিক্ষা" or "পরীক্ষা" shows matching English words. Typing an English word shows its Bangla meaning, definition and example.` },
+        { q: `Where do I see a word in full?`, a: `Choosing a result opens the word's full page with meaning, pronunciation, examples and usage. A slightly wrong spelling can still bring up close suggestions.` },
         { q: `Can I hear the pronunciation?`, a: `No, pronunciation is shown in writing. Use the Text to Speech tool to hear it.` },
         ],
     },
@@ -2921,6 +2928,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `আমার কথা কি কোথাও পাঠানো হয়?`, a: `কথা শনাক্তকরণ ব্রাউজারের সেবায় হতে পারে। গোপন কথা এই টুলে বলবেন না।` },
         { q: `ভুল শব্দ এলে কী করব?`, a: `লেখাটি মিলিয়ে ভুল ঠিক করে নিন। পরিষ্কার ও ধীরে বললে ভুল কম হয়।` },
         { q: `মাইক্রোফোন ছাড়া কি চলবে?`, a: `না, কথা বলতে মাইক্রোফোন লাগে।` },
+        { q: `যতিচিহ্ন কি নিজে থেকে আসে?`, a: `সবসময় নয়। বাক্য শেষে থামলে কিছু ব্রাউজার দাঁড়ি বসায়; না বসলে কপি করার পর নিজে যতিচিহ্ন ঠিক করে নিন। সংখ্যা ও নামের বানান মিলিয়ে দেখা জরুরি।` },
       ],
     },
     en: {
@@ -2937,7 +2945,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Does Bangla work?`, a: `It depends on the browser and device. Bangla usually works in Chrome. If not, use English.` },
         { q: `What if a word is wrong?`, a: `Check the text and fix mistakes. Clear, slow speech makes fewer mistakes.` },
+        { q: `Is my speech sent anywhere?`, a: `Speech recognition may run through your browser's service. Do not say anything private into this tool.` },
         { q: `Can it work without a microphone?`, a: `No, speaking needs a microphone.` },
+        { q: `Does punctuation appear by itself?`, a: `Not always. Pausing at the end of a sentence adds a full stop in some browsers; otherwise fix punctuation after copying. Always check numbers and the spelling of names.` },
       ],
     },
   },
@@ -3203,7 +3213,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
   'css-gradient-generator': {
     bn: {
       title: `সিএসএস গ্রেডিয়েন্ট জেনারেটর`,
-      intro: `এই টুল দিয়ে দুই বা ততোধিক রঙের মসৃণ মিশ্রণ (গ্রেডিয়েন্ট) বানিয়ে CSS কোড পাওয়া যায়। ওয়েবসাইটের পটভূমি, বোতাম বা শিরোনামে এটি ব্যবহার করা যায়। প্রিসেট আছে, নিজের রংও বসানো যায়।`,
+      intro: `এই টুল দিয়ে দুই বা ততোধিক রঙের মসৃণ মিশ্রণ (গ্রেডিয়েন্ট) বানিয়ে CSS কোড পাওয়া যায়, সঙ্গে বক্স শ্যাডোর কোডও। ওয়েবসাইটের পটভূমি, বোতাম বা শিরোনামে এটি ব্যবহার করা যায়। প্রিসেট আছে, নিজের রংও বসানো যায়। ছায়ার ঝাপসা ও নিচের দূরত্ব স্লাইডার দিয়ে বদলানো যায়।`,
       howTo: [
         `গ্রেডিয়েন্টের ধরন বেছে নিন — সরলরেখা বা বৃত্তাকার।`,
         `রংগুলো বেছে নিন ও কোণ ঠিক করুন।`,
@@ -3216,11 +3226,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `গ্রেডিয়েন্ট কোথায় ব্যবহার করব?`, a: `ওয়েবসাইটের CSS-এ background হিসেবে বসান। বোতাম, শিরোনাম বা পটভূমিতে চলে।` },
         { q: `তিনটি রং কি ব্যবহার করা যাবে?`, a: `হ্যাঁ, দুটির বেশি রং যোগ করা যায়। প্রতিটি রং একটি অবস্থানে বসে।` },
         { q: `সরলরেখা আর বৃত্তাকার গ্রেডিয়েন্টের পার্থক্য কী?`, a: `সরলরেখা এক দিকে মেশে; বৃত্তাকার মাঝখান থেকে চারদিকে মেশে।` },
+        { q: `বক্স শ্যাডোর কোড কি পাওয়া যায়?`, a: `হ্যাঁ, গ্রেডিয়েন্টের সঙ্গে box-shadow কোডও তৈরি হয়। ছায়ার ঝাপসা (blur) ও নিচের দূরত্ব স্লাইডার দিয়ে ঠিক করে দুটি কোড একসঙ্গে কপি করা যায়। কার্ড বা বোতামে গভীরতা আনতে ছায়া কাজে লাগে।` },
         ],
     },
     en: {
       title: `CSS Gradient Generator`,
-      intro: `This tool builds a smooth blend (gradient) of two or more colours and gives you the CSS code. It can be used for a website's background, buttons or headings. Presets are built in, and your own colours can be added.`,
+      intro: `This tool builds a smooth blend (gradient) of two or more colours and gives you the CSS code, together with box-shadow code. It can be used for a website's background, buttons or headings. Presets are built in, your own colours can be added, and the shadow blur and offset can be set with sliders.`,
       howTo: [
         `Choose the gradient type — linear or radial.`,
         `Pick the colours and set the angle.`,
@@ -3233,6 +3244,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Where do I use the gradient?`, a: `Put it in a website's CSS as a background. It works on buttons, headings or backgrounds.` },
         { q: `Can I use three colours?`, a: `Yes, more than two colours can be added. Each colour sits at a position.` },
         { q: `What is the difference between linear and radial?`, a: `Linear blends in one direction; radial blends outwards from the centre.` },
+        { q: `Can I get box-shadow code too?`, a: `Yes, box-shadow code is generated alongside the gradient. Set the shadow blur and downward offset with the sliders, then copy both lines together. A soft shadow adds depth to cards and buttons.` },
         ],
     },
   },
@@ -3842,6 +3854,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `ফলাফল কি MP3 হবে?`, a: `না, ফলাফল WAV ফাইল হয়। MP3-তে বদলাতে অন্য টুল ব্যবহার করুন।` },
         { q: `WAV ফাইল বড় হয় কেন?`, a: `WAV অসংকুচিত অডিও — মান ভালো, তবে ফাইল বড় হয়।` },
         { q: `ভিডিওতে অডিও না থাকলে কী হবে?`, a: `টুলটি ভুল বার্তা দেখাবে। অডিও আছে এমন ভিডিও বাছুন।` },
+        { q: `কোন ভিডিও ফরম্যাট চলবে?`, a: `MP4, WebM, MOV, MKV ও M4Vসহ সাধারণ ভিডিও ফরম্যাট বাছা যায়। ফাইল সর্বোচ্চ ২০০ MB হতে হবে; বড় ফাইল হলে আগে ভিডিও ছোট করে নিন।` },
         ],
     },
     en: {
@@ -3859,13 +3872,14 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `Will the result be an MP3?`, a: `No, the result is a WAV file. Use another tool to convert it to MP3.` },
         { q: `Why is the WAV file large?`, a: `WAV is uncompressed audio — good quality, but a large file.` },
         { q: `What if the video has no audio?`, a: `The tool shows an error. Choose a video that has audio.` },
+        { q: `Which video formats work?`, a: `Common video formats such as MP4, WebM, MOV, MKV and M4V can be chosen. The file may be at most 200 MB; shrink a larger video first.` },
         ],
     },
   },
   'music-player': {
     bn: {
       title: `মিউজিক প্লেয়ার`,
-      intro: `এই টুল দিয়ে আপনার ডিভাইসের অডিও ফাইল চালানো যায় — গান, বক্তৃতা বা রেকর্ডিং; চালানো, থামানো ও সময় বদলানো যায়।`,
+      intro: `এই টুল দিয়ে আপনার ডিভাইসের অডিও ফাইল চালানো যায় — গান, বক্তৃতা বা রেকর্ডিং। একসঙ্গে একাধিক ফাইল বেছে প্লেলিস্ট বানানো যায়; চালানো, থামানো, সময় বদলানো, ভলিউম ঠিক করা এবং পরের বা আগের গানে যাওয়া যায়।`,
       howTo: [
         `অডিও ফাইল বাছুন (সর্বোচ্চ ২০০ MB)।`,
         `চালান বোতামে চাপ দিন।`,
@@ -3876,14 +3890,15 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `উদাহরণ: ৫ MB-এর MP3 গান বেছে চালান চাপলে গানটি বাজতে থাকে। স্লাইডার টেনে গানের মাঝখান থেকে শোনা যায়।`,
       faq: [
         { q: `কোন ফরম্যাট চলবে?`, a: `MP3, WAV ও OGG সাধারণত চলে। ব্রাউজারভেদে আলাদা হতে পারে।` },
-        { q: `একসঙ্গে অনেক গান কি চালানো যাবে?`, a: `না, একবারে একটি ফাইল চালানো যায়।` },
+        { q: `একসঙ্গে অনেক গান কি চালানো যাবে?`, a: `হ্যাঁ, একাধিক অডিও ফাইল একসঙ্গে বেছে প্লেলিস্ট বানানো যায়। তালিকা থেকে যেকোনো গান বেছে চালানো যায়, আর পরের/আগের বোতামে গান বদলানো যায়।` },
+        { q: `ভলিউম কি বদলানো যায়?`, a: `হ্যাঁ, ভলিউম স্লাইডার দিয়ে শব্দ কম-বেশি করা যায়। ডিভাইসের মূল ভলিউমের সঙ্গে মিলিয়ে শুনুন।` },
         { q: `গানের তালিকা কি সংরক্ষণ হয়?`, a: `না, পাতা বন্ধ করলে ফাইলটি আর থাকে না।` },
         { q: `চালানোর সময় অন্য কাজ করা যাবে?`, a: `হ্যাঁ, গান চলতে থাকা অবস্থায় পাতার অন্য অংশে কাজ করা যায়। তবে পাতাটি বন্ধ করলে বা নতুন করে লোড করলে চালানো থেমে যাবে।` },
       ],
     },
     en: {
       title: `Music Player`,
-      intro: `This tool plays an audio file from your device — a song, a speech or a recording; you can play, pause and seek through it.`,
+      intro: `This tool plays audio files from your device — songs, speeches or recordings. Choose several files at once to build a playlist; you can play, pause, seek, set the volume and move to the next or previous track.`,
       howTo: [
         `Choose an audio file (at most 200 MB).`,
         `Tap play.`,
@@ -3894,7 +3909,8 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       example: `Example: choosing a 5 MB MP3 song and tapping play starts the song. Dragging the slider plays it from the middle.`,
       faq: [
         { q: `Which formats play?`, a: `MP3, WAV and OGG usually play. It can differ by browser.` },
-        { q: `Can I play many songs at once?`, a: `No, one file at a time.` },
+        { q: `Can I play many songs in a row?`, a: `Yes, choose several audio files at once to build a playlist. Pick any track from the list, or use the next and previous buttons to move between tracks.` },
+        { q: `Can I change the volume?`, a: `Yes, the volume slider makes the sound softer or louder, together with your device volume.` },
         { q: `Is the playlist saved?`, a: `No, closing the page clears the file.` },
         { q: `Can I do other things while it plays?`, a: `Yes, you can use other parts of the page while the audio keeps playing. Closing or reloading the page stops the playback.` },
       ],
@@ -4217,12 +4233,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `নোট কি অন্য ডিভাইসে দেখা যাবে?`, a: `না, নোট শুধু এই ব্রাউজারেই সংরক্ষণ হয়। অন্য ফোন বা কম্পিউটারে দেখা যাবে না।` },
         { q: `ব্রাউজার বন্ধ করলে কি নোট মুছে যাবে?`, a: `না, ব্রাউজার বন্ধ করলেও নোট থাকে। তবে ব্রাউজারের তথ্য মুছলে নোটও মুছে যাবে।` },
-        { q: `নোট কি কপি করা যাবে?`, a: `হ্যাঁ, নোটের লেখা কপি করে অন্য জায়গায় নেওয়া যায়।` },
+        { q: `নোট কি কপি করা যাবে?`, a: `হ্যাঁ, "তালিকা কপি করুন" বোতামে পুরো তালিকা কপি করে মেসেজ বা নথিতে বসানো যায়। গুরুত্বপূর্ণ তালিকার কপি অন্য জায়গায় রেখে দিন, কারণ ব্রাউজারের তথ্য মুছলে তালিকাও মুছে যাবে।` },
         ],
     },
     en: {
       title: `Notes & To-Do List`,
-      intro: `This tool makes short notes and to-do lists. Tick a task when it is done; It is handy for study tasks, shopping or daily chores.`,
+      intro: `This tool makes short notes and to-do lists. Tick a task when it is done, and copy the whole list to share it. It is handy for study tasks, shopping or daily chores, and the list is saved in your browser.`,
       howTo: [
         `Type a new note or task.`,
         `Add it to the list.`,
@@ -4234,7 +4250,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       faq: [
         { q: `Will my notes appear on another device?`, a: `No, notes are saved only in this browser. They do not appear on another phone or computer.` },
         { q: `Will closing the browser delete my notes?`, a: `No, notes stay after the browser closes. But clearing the browser's data deletes them.` },
-        { q: `Can I copy a note?`, a: `Yes, a note's text can be copied elsewhere.` },
+        { q: `Can I copy the list?`, a: `Yes, the "Copy list" button copies the whole list to paste into a message or document. Keep a copy of an important list elsewhere, because clearing browser data deletes the list too.` },
         ],
     },
   },
@@ -8331,6 +8347,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `খাবারের ক্যালরি কোন একক?`, a: `খাবারের "ক্যালরি" আসলে কিলোক্যালরি (kcal); ১ kcal = ৪১৮৪ J।` },
         { q: `১ জুল কত ক্যালরি?`, a: `১ J = ০.২৩৯ ক্যালরি (প্রায়)।` },
         { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `ফলাফল সর্বোচ্চ ৬ দশমিক পর্যন্ত দেখানো হয়।` },
+        { q: `বিদ্যুৎ বিলের এক ইউনিট মানে কী?`, a: `এক ইউনিট মানে ১ kWh শক্তি। ১০০ ওয়াটের বাল্ব ১০ ঘণ্টা জ্বললে ১০০ × ১০ = ১০০০ Wh = ১ kWh, অর্থাৎ এক ইউনিট খরচ হয়।` },
       ],
     },
     en: {
@@ -8343,7 +8360,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the result.`,
       ],
       formula: `Rule: result = (value × from-unit value in joules) ÷ to-unit value in joules. For example, 1 kWh = 3,600,000 J, 1 kcal = 4184 J, 1 cal = 4.184 J, 1 BTU = 1055.06 J.`,
-      example: `Example: 100 kcal = 100 × 4184 = 418400 J. And 1 kWh = 3600 kJ.`,
+      example: `Example: 100 kcal = 100 × 4184 = 418400 J. And 1 kWh = 3600 kJ. One unit on an electricity bill is 1 kWh: a 100-watt bulb burning for 10 hours uses 100 × 10 = 1000 Wh = 1 kWh.`,
       faq: [
         { q: `Are kWh and kW the same?`, a: `No, kWh is an amount of energy and kW is a rate of power; this tool converts energy.` },
         { q: `Which unit are food calories?`, a: `Food "calories" are really kilocalories (kcal); 1 kcal = 4184 J.` },
@@ -8369,6 +8386,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `১০০ ওয়াটের বাল্ব কত kW?`, a: `১০০ ÷ ১০০০ = ০.১ kW।` },
         { q: `১ MW কত kW?`, a: `১ MW = ১০০০ kW; আর ১ kW = ১০০০ W।` },
         { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `ফলাফল সর্বোচ্চ ৬ দশমিক পর্যন্ত দেখানো হয়।` },
+        { q: `এসির এক টন মানে কত BTU?`, a: `এসির ঠান্ডা করার ক্ষমতায় ১ টন = ১২,০০০ BTU/ঘণ্টা। এই টুলে ১২,০০০ BTU/h বদলালে প্রায় ৩.৫২ kW পাওয়া যায় — এটি ঠান্ডা করার ক্ষমতা, বিদ্যুৎ খরচ নয়।` },
       ],
     },
     en: {
@@ -8381,7 +8399,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         `Read the result.`,
       ],
       formula: `Rule: result = (value × from-unit value in watts) ÷ to-unit value in watts. For example, 1 kW = 1000 W, 1 MW = 1,000,000 W, 1 hp = 745.7 W, 1 BTU/h = 0.29307107 W.`,
-      example: `Example: 2 kW = 2000 W. And 1 hp = 745.7 W, so 2 hp = 1491.4 W.`,
+      example: `Example: 2 kW = 2000 W. And 1 hp = 745.7 W, so 2 hp = 1491.4 W. For air conditioners, 1 ton of cooling is 12,000 BTU/h, which this tool converts to about 3.52 kW — that is cooling capacity, not electricity use.`,
       faq: [
         { q: `What is horsepower?`, a: `An older unit for motor power; in this tool 1 hp = 745.7 W.` },
         { q: `How many kW is a 100-watt bulb?`, a: `100 ÷ 1000 = 0.1 kW.` },
@@ -8483,6 +8501,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `১ GHz কত MHz?`, a: `১ GHz = ১০০০ MHz।` },
         { q: `১ THz কত GHz?`, a: `১ THz = ১০০০ GHz। টেরাহার্জ এই টুলের সবচেয়ে বড় একক।` },
         { q: `ফলাফল কত দশমিক পর্যন্ত দেখায়?`, a: `ফলাফল সর্বোচ্চ ৬ দশমিক পর্যন্ত দেখানো হয়।` },
+        { q: `রেডিওর FM সংখ্যা কোন এককে থাকে?`, a: `FM রেডিও স্টেশনের কম্পাঙ্ক মেগাহার্জে (MHz) লেখা থাকে, সাধারণত ৮৮–১০৮ MHz-এর মধ্যে। যেমন ১০০ MHz মানে ১০০,০০০,০০০ Hz।` },
       ],
     },
     en: {
@@ -8501,6 +8520,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How many MHz is 1 GHz?`, a: `1 GHz = 1000 MHz.` },
         { q: `How many GHz is 1 THz?`, a: `1 THz = 1000 GHz.` },
         { q: `How many decimals does the result show?`, a: `Results are shown to at most 6 decimal places.` },
+        { q: `Which unit are FM radio numbers in?`, a: `FM radio stations are given in megahertz (MHz), usually between 88 and 108 MHz. For example, 100 MHz is 100,000,000 Hz.` },
       ],
     },
   },

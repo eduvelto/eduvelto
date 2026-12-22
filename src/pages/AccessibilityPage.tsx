@@ -26,8 +26,8 @@ export default function AccessibilityPage() {
     <PageShell titleBn="অ্যাক্সেসিবিলিটি বিবৃতি" titleEn="Accessibility Statement — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ৮ ডিসেম্বর ২০২৬। Eduvelto চায় সব শিক্ষার্থী — দৃষ্টি, শ্রবণ বা চলাফেরার সীমাবদ্ধতা যাই থাকুক — যেন এই সাইটটি ব্যবহার করতে পারে।',
-          en: 'Last updated: 8 December 2026. Eduvelto wants every student — whatever their sight, hearing or mobility limits — to be able to use this site.',
+          bn: 'সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬। Eduvelto চায় সব শিক্ষার্থী — দৃষ্টি, শ্রবণ বা চলাফেরার সীমাবদ্ধতা যাই থাকুক — যেন এই সাইটটি ব্যবহার করতে পারে।',
+          en: 'Last updated: 22 December 2026. Eduvelto wants every student — whatever their sight, hearing or mobility limits — to be able to use this site.',
         })}
       </p>
 
@@ -99,7 +99,25 @@ export default function AccessibilityPage() {
         )}
       </Section>
 
-      <Section bn="৫. নীতির পরিবর্তন" en="5. Changes to this statement">
+      <Section bn="৫. নিজে যা চেষ্টা করতে পারেন" en="5. Things you can try yourself">
+        {lang === 'bn' ? (
+          <ul style={{ margin: 0, paddingLeft: 20 }}>
+            <li>লেখা ছোট মনে হলে ব্রাউজারের জুম বাড়ান — পাতা ভাঙা ছাড়াই অক্ষর বড় হবে।</li>
+            <li>কীবোর্ডে Tab চেপে লিংক ও বোতামে যাওয়া যায়; Enter চাপলে সেটি খুলবে।</li>
+            <li>স্ক্রিন রিডারে শিরোনাম ধরে ধরে এগোলে পাতার গঠন বোঝা সহজ হয় — প্রতিটি পাতায় একটি প্রধান শিরোনাম থাকে।</li>
+            <li>কোনো বোতাম বা লেবেল পড়া না গেলে সেই পাতার নামসহ আমাদের জানান; ঠিক করা আমাদের দায়িত্ব, আপনার নয়।</li>
+          </ul>
+        ) : (
+          <ul style={{ margin: 0, paddingLeft: 20 }}>
+            <li>If text looks small, increase your browser zoom — letters grow without breaking the page.</li>
+            <li>Press Tab on the keyboard to move between links and buttons; Enter opens the one you are on.</li>
+            <li>Moving heading by heading in a screen reader makes a page’s structure easier to follow — every page has one main heading.</li>
+            <li>If a button or label cannot be read, tell us the page name; fixing it is our job, not yours.</li>
+          </ul>
+        )}
+      </Section>
+
+      <Section bn="৬. নীতির পরিবর্তন" en="6. Changes to this statement">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             এই বিবৃতি বদলালে নতুন সংস্করণ এখানেই প্রকাশ করা হবে, তারিখসহ।
@@ -111,7 +129,7 @@ export default function AccessibilityPage() {
         )}
       </Section>
 
-      <Section bn="৬. যোগাযোগ" en="6. Contact">
+      <Section bn="৭. যোগাযোগ" en="7. Contact">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             অ্যাক্সেসিবিলিটি নিয়ে কোনো প্রশ্ন থাকলে লিখুন: <strong>ahmmizan23@gmail.com</strong>

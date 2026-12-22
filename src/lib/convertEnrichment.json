@@ -183,10 +183,10 @@
     "workEn": "100 × 0.621371 = 62.1371 mi."
    }
   ],
-  "useNoteBn": "কিলোমিটার থেকে মাইল রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting kilometre to mile helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "গাড়ির গতি ও দূরত্ব মাইলে দেওয়া থাকলে কিলোমিটার থেকে মিলিয়ে বুঝতে কাজে লাগে; ১০০ কিমি ≈ ৬২ মাইল।",
+  "useNoteEn": "Useful when road distances or speeds are given in miles; 100 km is about 62 miles.",
+  "cautionBn": "মাইল আর নটিক্যাল মাইল এক নয় — সমুদ্র ও বিমান চলাচলে নটিক্যাল মাইল ব্যবহৃত হয়, যা বড়।",
+  "cautionEn": "A mile is not a nautical mile — sea and air navigation use the larger nautical mile."
  },
  {
   "slug": "in-to-cm",
@@ -246,10 +246,10 @@
     "workEn": "750 × 0.0833333 = 62.5 ft."
    }
   ],
-  "useNoteBn": "ইঞ্চি থেকে ফুট রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting inch to foot helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "টিভি, ল্যাপটপ ও পর্দার মাপ ইঞ্চিতে দেওয়া থাকে; ফুটে বুঝলে ঘরের জায়গার সঙ্গে মেলানো সহজ হয়।",
+  "useNoteEn": "TV, laptop and screen sizes are given in inches; converting to feet helps judge whether they fit a room.",
+  "cautionBn": "পর্দার ইঞ্চি হলো কর্ণের মাপ, প্রস্থ নয় — ফুটে রূপান্তর করলেও তা কর্ণই থাকে।",
+  "cautionEn": "Screen inches measure the diagonal, not the width — converting to feet still gives the diagonal."
  },
  {
   "slug": "ft-to-cm",
@@ -309,10 +309,10 @@
     "workEn": "5 × 12 = 60 in."
    }
   ],
-  "useNoteBn": "ফুট থেকে ইঞ্চি রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting foot to inch helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "মানুষের উচ্চতা ও আসবাবের মাপ ফুট-ইঞ্চিতে বলা হয়; শুধু ইঞ্চিতে নিলে তুলনা সহজ হয়। ৫ ফুট ৬ ইঞ্চি = ৬৬ ইঞ্চি।",
+  "useNoteEn": "Height and furniture sizes are often given in feet and inches; converting to inches alone makes comparison easier. 5 ft 6 in is 66 inches.",
+  "cautionBn": "৫.৫ ফুট মানে ৫ ফুট ৫ ইঞ্চি নয় — দশমিক অংশকে ১২ দিয়ে গুণ করতে হয়, ০.৫ ফুট = ৬ ইঞ্চি।",
+  "cautionEn": "5.5 feet is not 5 feet 5 inches — multiply the decimal part by 12, so 0.5 ft is 6 inches."
  },
  {
   "slug": "mi-to-m",
@@ -351,10 +351,10 @@
     "workEn": "12 × 1.60934 = 19.3121 km."
    }
   ],
-  "useNoteBn": "মাইল থেকে কিলোমিটার রূপান্তর দৈনন্দিন মাপের সঙ্গে মিলিয়ে বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting mile to kilometre helps to compare with an everyday measurement; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "বিদেশি মানচিত্র ও গাড়ির স্পিডোমিটারে দূরত্ব মাইলে থাকলে কিলোমিটারে বুঝতে এই রূপান্তর দরকার; ৬০ মাইল ≈ ৯৭ কিমি।",
+  "useNoteEn": "Foreign maps and speedometers often show miles; convert to kilometres to judge distance and speed. 60 miles is about 97 km.",
+  "cautionBn": "গতির ক্ষেত্রে mph আর km/h গুলিয়ে ফেললে জরিমানার ঝুঁকি থাকে — সাইনবোর্ডের একক আগে দেখুন।",
+  "cautionEn": "Confusing mph with km/h risks a speeding fine — check the unit on the sign first."
  },
  {
   "slug": "mi-to-ft",
@@ -477,10 +477,10 @@
     "workEn": "250 × 0.0857354 = 21.4338 tola."
    }
   ],
-  "useNoteBn": "গ্রাম থেকে তোলা রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting gram to tola helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "সোনার ওজন গ্রামে মাপা হলেও দাম সাধারণত ভরি/তোলা হিসাবে বলা হয়; গয়না কেনার সময় এই রূপান্তর কাজে লাগে।",
+  "useNoteEn": "Gold is weighed in grams but priced by bhori/tola; this conversion helps when buying jewellery.",
+  "cautionBn": "গয়নার দামে শুধু ওজন নয়, খাদ (ক্যারাট) ও মজুরিও থাকে — রূপান্তর দিয়ে শুধু ওজন মিলবে, মোট দাম নয়।",
+  "cautionEn": "Jewellery price includes purity (karat) and making charges, not weight alone — this conversion matches weight, not total price."
  },
  {
   "slug": "kg-to-g",
@@ -540,10 +540,10 @@
     "workEn": "10 × 2.20462 = 22.0462 lb."
    }
   ],
-  "useNoteBn": "কিলোগ্রাম থেকে পাউন্ড রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting kilogram to pound helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "বিমানের লাগেজ ও শরীরের ওজন পাউন্ডে দেওয়া থাকলে কেজি থেকে রূপান্তর কাজে লাগে; ১ কেজি ≈ ২.২০৫ পাউন্ড মনে রাখলে দ্রুত হিসাব করা যায়।",
+  "useNoteEn": "Useful when airline baggage limits or body weight are given in pounds; remembering 1 kg ≈ 2.205 lb makes quick mental checks easy.",
+  "cautionBn": "লাগেজের সীমা কেজিতে থাকলে পাউন্ডে রূপান্তর করে গোল সংখ্যায় নামাবেন না — সামান্য বেশি হলেই অতিরিক্ত ফি লাগতে পারে।",
+  "cautionEn": "If a baggage limit is set in kilograms, do not round the pound figure down — even slightly over can mean an excess fee."
  },
  {
   "slug": "kg-to-mon",
@@ -561,10 +561,10 @@
     "workEn": "750 × 0.0267923 = 20.0942 mon."
    }
   ],
-  "useNoteBn": "কিলোগ্রাম থেকে মণ রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting kilogram to maund helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "ধান, চাল ও পাটের বড় লেনদেনে এখনো মণ ব্যবহৃত হয়; কেজি থেকে মণে নিলে বাজারের হিসাব মেলানো যায়।",
+  "useNoteEn": "Bulk trade in paddy, rice and jute still uses maund (mon); converting kilograms to maund matches market calculations.",
+  "cautionBn": "মণের হিসাব পণ্যভেদে ও এলাকাভেদে বদলাতে পারে — লেনদেনের আগে কোন মাপে ওজন হবে তা নিশ্চিত করুন।",
+  "cautionEn": "Maund reckoning can vary by commodity and area — confirm which measure will be used before a transaction."
  },
  {
   "slug": "kg-to-ser",
@@ -687,10 +687,10 @@
     "workEn": "120 × 0.453592 = 54.4311 kg."
    }
   ],
-  "useNoteBn": "পাউন্ড থেকে কিলোগ্রাম রূপান্তর বাজার বা রেসিপির হিসাবের সঙ্গে মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting pound to kilogram helps to match market or recipe calculations; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "যুক্তরাষ্ট্রের পণ্যের ওজন, ব্যায়ামের ডাম্বেল ও শরীরের ওজন পাউন্ডে লেখা থাকে; কেজিতে বুঝতে এই রূপান্তর দরকার।",
+  "useNoteEn": "US product weights, dumbbells and body weight are often labelled in pounds; convert to kilograms to compare with local scales.",
+  "cautionBn": "পাউন্ড (lb) আর আউন্স (oz) গুলিয়ে ফেলবেন না — ১ পাউন্ড = ১৬ আউন্স, দুটো আলাদা একক।",
+  "cautionEn": "Do not confuse pounds (lb) with ounces (oz) — 1 pound is 16 ounces, a different unit."
  },
  {
   "slug": "lb-to-oz",
@@ -855,10 +855,10 @@
     "workEn": "75 × 0.264172 = 19.8129 gal."
    }
   ],
-  "useNoteBn": "লিটার থেকে গ্যালন রূপান্তর রান্না বা ধারণক্ষমতার হিসাব মেলাতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting litre to gallon (us) helps to match cooking or capacity calculations; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "পানির ট্যাংক ও জ্বালানির ধারণক্ষমতা গ্যালনে দেওয়া থাকলে লিটার থেকে মিলিয়ে বুঝতে কাজে লাগে।",
+  "useNoteEn": "Useful when tank or fuel capacity is given in gallons and you need to compare it with litres.",
+  "cautionBn": "এখানে মার্কিন (US) গ্যালন ধরা হয়েছে (১ গ্যালন ≈ ৩.৭৮৫ লিটার); ব্রিটিশ ইম্পেরিয়াল গ্যালন বড় (≈ ৪.৫৪৬ লিটার), দুটো গুলিয়ে ফেলবেন না।",
+  "cautionEn": "This uses the US gallon (1 gallon ≈ 3.785 litres); the British imperial gallon is larger (≈ 4.546 litres) — do not mix them up."
  },
  {
   "slug": "cup-to-ml",
@@ -1233,10 +1233,10 @@
     "workEn": "100 × 0.604999 = 60.4999 katha."
    }
   ],
-  "useNoteBn": "শতাংশ থেকে কাঠা রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting decimal to katha helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "জমি কেনাবেচায় কাঠা প্রচলিত, কিন্তু রেকর্ডে শতাংশ থাকে; দাম তুলনা করতে দুটো একক মেলানো দরকার।",
+  "useNoteEn": "Katha is common in land buying and selling while records use decimal; matching the two units helps compare prices.",
+  "cautionBn": "কাঠার মাপও এলাকাভেদে ভিন্ন হতে পারে — চুক্তির আগে কোন মাপ ধরা হচ্ছে তা লিখিতভাবে নিশ্চিত করুন।",
+  "cautionEn": "Katha size can also differ by area — confirm in writing which measure a deal uses before agreeing."
  },
  {
   "slug": "decimal-to-bigha",
@@ -1359,10 +1359,10 @@
     "workEn": "1.5 × 33.0579 = 49.5868 decimal."
    }
   ],
-  "useNoteBn": "বিঘা থেকে শতাংশ রূপান্তর জমি বা ফ্ল্যাটের হিসাব যাচাই করতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting bigha to decimal helps to check land or flat calculations; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "জমির দলিলে বিঘা থাকলেও খতিয়ানে শতাংশ (ডেসিমেল) ব্যবহৃত হয়; দুটো মিলিয়ে দেখতে এই রূপান্তর কাজে লাগে।",
+  "useNoteEn": "Land deeds may state bigha while records use decimal (shotangsho); converting lets you cross-check the two.",
+  "cautionBn": "বিঘার মাপ অঞ্চলভেদে বদলাতে পারে — দলিলের মাপের সঙ্গে এই হিসাব না মিললে সার্ভেয়ার দিয়ে জমি মেপে নিন, শুধু রূপান্তরের ওপর ভরসা করবেন না।",
+  "cautionEn": "Bigha size can vary by region — if this calculation does not match the deed, have the land surveyed instead of trusting the conversion alone."
  },
  {
   "slug": "bigha-to-katha",
@@ -1485,10 +1485,10 @@
     "workEn": "Using °F = °C × 9/5 + 32: 37 c = 98.6 f."
    }
   ],
-  "useNoteBn": "সেলসিয়াস থেকে ফারেনহাইট রূপান্তর আবহাওয়া বা বিজ্ঞানের মান বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting celsius to fahrenheit helps to understand weather or science values; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "আবহাওয়ার খবর ও শরীরের তাপমাত্রা ফারেনহাইটে দেওয়া থাকলে সেলসিয়াস থেকে মিলিয়ে বুঝতে এই রূপান্তর কাজে লাগে; ৩৭°C ≈ ৯৮.৬°F স্বাভাবিক শরীরের তাপমাত্রা।",
+  "useNoteEn": "Useful when weather reports or body temperature are given in Fahrenheit; 37°C ≈ 98.6°F is normal body temperature.",
+  "cautionBn": "তাপমাত্রায় শুধু গুণ করলেই হয় না, +৩২ যোগ করতে হয় — ০°C মানে ০°F নয়, ৩২°F। জ্বরের সিদ্ধান্তে থার্মোমিটারের নিজের স্কেলই ব্যবহার করুন।",
+  "cautionEn": "Temperature is not a simple multiplication — you must add 32, so 0°C is 32°F, not 0°F. For fever decisions, use the scale your thermometer shows."
  },
  {
   "slug": "c-to-k",
@@ -1527,10 +1527,10 @@
     "workEn": "Using °C = (°F − 32) × 5/9: 98.6 f = 37 c."
    }
   ],
-  "useNoteBn": "ফারেনহাইট থেকে সেলসিয়াস রূপান্তর আবহাওয়া বা বিজ্ঞানের মান বুঝতে কাজে লাগে; ফলাফল নির্দিষ্ট ধ্রুবক থেকে হিসাব করা, অনুমান নয়।",
-  "useNoteEn": "Converting fahrenheit to celsius helps to understand weather or science values; the result uses fixed constants, not an estimate.",
-  "cautionBn": "একক দুটি একই ধরনের কি না আগে দেখুন; দশমিকের পরের ঘর প্রয়োজন অনুযায়ী রাখুন।",
-  "cautionEn": "Check both units measure the same quantity; keep decimal places as your task needs."
+  "useNoteBn": "যুক্তরাষ্ট্রের আবহাওয়া ও ওভেনের তাপমাত্রা ফারেনহাইটে থাকে; সেলসিয়াসে বুঝতে এই রূপান্তর দরকার। ১০০.৪°F = ৩৮°C, যাকে সাধারণত জ্বর ধরা হয়।",
+  "useNoteEn": "US weather and oven temperatures use Fahrenheit; convert to Celsius to understand them. 100.4°F equals 38°C, the level generally counted as fever.",
+  "cautionBn": "আগে ৩২ বিয়োগ, তারপর ৫/৯ দিয়ে গুণ — ক্রম উল্টালে ফল ভুল হবে।",
+  "cautionEn": "Subtract 32 first, then multiply by 5/9 — reversing the order gives a wrong result."
  },
  {
   "slug": "k-to-c",

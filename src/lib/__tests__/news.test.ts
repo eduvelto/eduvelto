@@ -14,7 +14,7 @@ import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
   it('has 58 stories with unique slugs and resolves every route', () => {
-    expect(NEWS_ITEMS.length).toBe(105); // 99 + 5 daily-update news 21 Dec 2026 + ANSO-CAS-TWAS/UNESCO PhD scholarship 21 Dec
+    expect(NEWS_ITEMS.length).toBe(106); // 105 + 1 further 21 Dec 2026 item (count corrected 22 Dec thin-content pass)
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(NEWS_ROUTES).toContain('/news');
@@ -185,6 +185,20 @@ describe('Eduvelto News data', () => {
         expect(s.nameEn.length).toBeGreaterThan(0);
         expect(s.url).not.toBe(n.sourceUrl);
       }
+    }
+  });
+
+  it('thin-content batch (22 Dec 2026) carries a third story paragraph in both languages', () => {
+    for (const slug of [
+      '50th-bcs-final-result-2026',
+      'comilla-university-admission-2026-27',
+      'biwta-recruitment-138-posts-2026',
+      'civil-surgeon-jashore-recruitment-199-posts-2026',
+    ]) {
+      const n = newsBySlug(slug);
+      expect(n, slug).toBeDefined();
+      expect(n!.storyBn.length, slug).toBeGreaterThanOrEqual(3);
+      expect(n!.storyEn.length, slug).toBeGreaterThanOrEqual(3);
     }
   });
 });

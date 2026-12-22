@@ -217,6 +217,7 @@ const ColorBlindGamePage = lazy(() => import('./pages/games/ColorBlindGamePage')
 const Drive3DGamePage = lazy(() => import('./pages/games/Drive3DGamePage'));
 const NumberMemoryGamePage = lazy(() => import('./pages/games/NumberMemoryGamePage'));
 const WordScrambleGamePage = lazy(() => import('./pages/games/WordScrambleGamePage'));
+const GameGuide = lazy(() => import('./pages/games/GameGuide'));
 const CreatorHubPage = lazy(() => import('./pages/CreatorHubPage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
@@ -1462,28 +1463,28 @@ export default function App() {
             (server + client, 7 Dec 2026, coordinator #8) — the old
             page was removed. */}
         <Route path="games" element={<GamesHubPage />} />
-        <Route path="games/wordle" element={<WordleGamePage />} />
+        <Route path="games/wordle" element={<><WordleGamePage /><GameGuide slug="wordle" /></>} />
         <Route path="games/circle" element={<Navigate to="../games/perfect-circle" replace />} />
-        <Route path="games/amar-jibon" element={<AmarJibonGamePage />} />
-        <Route path="games/amar-jibon-3d" element={<AmarJibon3DGamePage />} />
+        <Route path="games/amar-jibon" element={<><AmarJibonGamePage /><GameGuide slug="amar-jibon" /></>} />
+        <Route path="games/amar-jibon-3d" element={<><AmarJibon3DGamePage /><GameGuide slug="amar-jibon-3d" /></>} />
         <Route path="games/life" element={<Navigate to="../games/amar-jibon" replace />} />
-        <Route path="games/2048" element={<Game2048Page />} />
-        <Route path="games/sudoku" element={<SudokuGamePage />} />
-        <Route path="games/reaction" element={<ReactionGamePage />} />
-        <Route path="games/math-duel" element={<MathDuelGamePage />} />
-        <Route path="games/perfect-circle" element={<PerfectCircleGamePage />} />
-        <Route path="games/infinite-alchemy" element={<InfiniteAlchemyGamePage />} />
-        <Route path="games/human-benchmark" element={<HumanBenchmarkGamePage />} />
-        <Route path="games/spend-billionaire-money" element={<SpendBillionGamePage />} />
-        <Route path="games/suika" element={<SuikaGamePage />} />
-        <Route path="games/password-game" element={<PasswordGamePage />} />
-        <Route path="games/higher-or-lower" element={<HigherLowerGamePage />} />
-        <Route path="games/map-pin" element={<MapPinGamePage />} />
-        <Route path="games/runner" element={<RunnerGamePage />} />
-        <Route path="games/color-blind" element={<ColorBlindGamePage />} />
-        <Route path="games/drive-3d" element={<Drive3DGamePage />} />
-        <Route path="games/number-memory" element={<NumberMemoryGamePage />} />
-        <Route path="games/word-scramble" element={<WordScrambleGamePage />} />
+        <Route path="games/2048" element={<><Game2048Page /><GameGuide slug="2048" /></>} />
+        <Route path="games/sudoku" element={<><SudokuGamePage /><GameGuide slug="sudoku" /></>} />
+        <Route path="games/reaction" element={<><ReactionGamePage /><GameGuide slug="reaction" /></>} />
+        <Route path="games/math-duel" element={<><MathDuelGamePage /><GameGuide slug="math-duel" /></>} />
+        <Route path="games/perfect-circle" element={<><PerfectCircleGamePage /><GameGuide slug="perfect-circle" /></>} />
+        <Route path="games/infinite-alchemy" element={<><InfiniteAlchemyGamePage /><GameGuide slug="infinite-alchemy" /></>} />
+        <Route path="games/human-benchmark" element={<><HumanBenchmarkGamePage /><GameGuide slug="human-benchmark" /></>} />
+        <Route path="games/spend-billionaire-money" element={<><SpendBillionGamePage /><GameGuide slug="spend-billionaire-money" /></>} />
+        <Route path="games/suika" element={<><SuikaGamePage /><GameGuide slug="suika" /></>} />
+        <Route path="games/password-game" element={<><PasswordGamePage /><GameGuide slug="password-game" /></>} />
+        <Route path="games/higher-or-lower" element={<><HigherLowerGamePage /><GameGuide slug="higher-or-lower" /></>} />
+        <Route path="games/map-pin" element={<><MapPinGamePage /><GameGuide slug="map-pin" /></>} />
+        <Route path="games/runner" element={<><RunnerGamePage /><GameGuide slug="runner" /></>} />
+        <Route path="games/color-blind" element={<><ColorBlindGamePage /><GameGuide slug="color-blind" /></>} />
+        <Route path="games/drive-3d" element={<><Drive3DGamePage /><GameGuide slug="drive-3d" /></>} />
+        <Route path="games/number-memory" element={<><NumberMemoryGamePage /><GameGuide slug="number-memory" /></>} />
+        <Route path="games/word-scramble" element={<><WordScrambleGamePage /><GameGuide slug="word-scramble" /></>} />
         <Route path="creator" element={<CreatorHubPage />} />
         <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
         <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />

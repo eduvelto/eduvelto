@@ -18,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  CONVERT_ENRICHMENT_BY_SLUG,
   CONVERT_PAIRS,
   CONVERT_PAIR_COUNTS,
   SITEMAP_PAIRS,
@@ -201,5 +202,12 @@ describe('CONVERT_PAIRS', () => {
       expect(allIds.has(id)).toBe(true);
       expect(alias).not.toBe(id);
     }
+  });
+
+  it('enriched pairs do not all share one templated caution (22 Dec 2026 thin pass)', () => {
+    const cautions = [...CONVERT_ENRICHMENT_BY_SLUG.values()].map((e) => e.cautionEn);
+    expect(new Set(cautions).size).toBeGreaterThanOrEqual(13);
+    const useNotes = [...CONVERT_ENRICHMENT_BY_SLUG.values()].map((e) => e.useNoteEn);
+    expect(new Set(useNotes).size).toBe(useNotes.length);
   });
 });

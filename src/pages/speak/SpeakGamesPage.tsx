@@ -109,6 +109,11 @@ export default function SpeakGamesPage() {
           </Card>
         ))}
       </div>
+      <h2 style={{ fontSize: 19, margin: '28px 0 8px', color: 'var(--heading)' }}>
+        {lang === 'bn' ? 'কোন খেলা কখন খেলবেন' : 'Which game to play, and when'}
+      </h2>
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{lang === 'bn' ? 'প্রতিটি খেলা আলাদা দক্ষতা অনুশীলন করায়। নতুন শব্দ শিখতে শব্দ মেলানো ও বানান চ্যালেঞ্জ ভালো, বাক্যের গঠন বুঝতে বাক্য গঠন, আর শোনার অভ্যাস গড়তে শুনে বেছে নাও। দ্রুত প্রশ্ন দৌড় ও শব্দ ধরা সময়ের চাপে উত্তর দেওয়ার অভ্যাস তৈরি করে — এগুলো তখনই খেলুন যখন শব্দগুলো আগে থেকে চেনা। একদিনে সব খেলা শেষ করার চেয়ে প্রতিদিন অল্প সময় ধরে দুই-তিনটি খেলা ঘুরিয়ে খেললে শেখা বেশি দিন মনে থাকে।' : 'Each game practises a different skill. Word Matching and Spelling Challenge are good for new vocabulary, Sentence Builder for understanding sentence structure, and Listen & Choose for building a listening habit. Speed Quiz Race and Word Catch train you to answer under time pressure — play those once the words are already familiar. Rotating two or three games for a short session every day is remembered longer than finishing every game in one day.'}</p>
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{lang === 'bn' ? 'ভুল উত্তর পেলে সেটি এড়িয়ে যাবেন না। সঠিক উত্তরটি মুখে একবার বলুন, তারপর খাতায় শব্দ বা বাক্যটি লিখে রাখুন। পরের দিন খেলা শুরুর আগে সেই লেখাগুলো একবার দেখে নিন — নিজের ভুল থেকে শেখাই সবচেয়ে দ্রুত এগোনোর উপায়। খেলা পাঠের বিকল্প নয়; পাঠে শেখা বিষয় খেলায় অনুশীলন করলেই তা ব্যবহারের অভ্যাসে পরিণত হয়।' : 'Do not skip past a wrong answer. Say the correct answer out loud once, then write the word or sentence in a notebook. Look over those notes before playing the next day — learning from your own mistakes is the fastest way forward. Games are not a substitute for lessons; practising in a game what a lesson taught is what turns it into a usable habit.'}</p>
     </PageShell>
   );
 }

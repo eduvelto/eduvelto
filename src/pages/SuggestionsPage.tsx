@@ -90,6 +90,12 @@ export default function SuggestionsPage() {
           })}
         </p>
 
+        <h2 style={{ fontSize: 20, margin: '28px 0 10px' }}>
+          {t({ bn: 'সাজেশন যেভাবে কাজে লাগাবেন', en: 'How to make a suggestion work for you' })}
+        </h2>
+        <p style={{ lineHeight: 1.8 }}>{t({ bn: 'সাজেশন হলো শেষ মুহূর্তের গোছানো অনুশীলন — পুরো সিলেবাসের বিকল্প নয়। প্রথমে নিজের পরীক্ষার অফিসিয়াল সিলেবাস ও বিজ্ঞপ্তি দেখে নিন কোন বিষয় থেকে প্রশ্ন আসে, তারপর সাজেশনের বিষয়গুলো সেই তালিকার সঙ্গে মিলিয়ে পড়ুন। প্রতিটি মডেল টেস্ট সময় ধরে দিন, উত্তর মেলানোর সময় ভুলগুলো আলাদা খাতায় লিখুন, আর পরীক্ষার আগের দিন নতুন কিছু না পড়ে সেই ভুলের খাতাটাই আবার দেখুন।', en: 'A suggestion is organised last-minute practice — not a substitute for the full syllabus. First check your exam’s official syllabus and circular to see which subjects questions come from, then study the suggestion topics against that list. Take each model test against the clock, write your mistakes in a separate notebook while checking answers, and on the day before the exam revise that notebook instead of starting anything new.' })}</p>
+        <p style={{ lineHeight: 1.8 }}>{t({ bn: 'কোনো সাজেশনই প্রশ্ন কমন পাওয়ার নিশ্চয়তা দেয় না — পরীক্ষায় কী আসবে তা ঠিক করে পরীক্ষা কর্তৃপক্ষ। তাই সাজেশনকে দেখুন প্রস্তুতি যাচাইয়ের উপায় হিসেবে: কোন বিষয়ে দুর্বলতা আছে তা বের করা, সময়ের মধ্যে উত্তর দেওয়ার অভ্যাস করা, আর আত্মবিশ্বাস নিয়ে পরীক্ষার হলে যাওয়া। কেনার আগে নমুনা দেখে নিন বিষয়বস্তু আপনার পরীক্ষার সঙ্গে মেলে কি না, আর কোনো প্রশ্ন থাকলে যোগাযোগের পাতা দিয়ে জিজ্ঞেস করুন।', en: 'No suggestion can guarantee that questions will be common — what appears in the exam is decided by the exam authority. Treat a suggestion as a way to check your preparation: find which subjects are weak, build the habit of answering within time, and walk into the hall with confidence. Before buying, look at the sample to see whether the content matches your exam, and ask through the contact page if anything is unclear.' })}</p>
+
         <p style={{ marginTop: 20 }}>
           <Link to="/jobs" style={{ fontWeight: 600 }}>
             {t({ bn: 'চাকরির প্রস্তুতি দেখুন →', en: 'See job preparation →' })}

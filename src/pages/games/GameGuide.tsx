@@ -1,0 +1,71 @@
+// Guide section rendered under every game detail page (22 Dec
+// 2026 thin-page enrichment). Content lives in src/lib/gameGuides.ts
+// — original, game-specific how-to-play + strategy text in Bangla
+// and English, so each interactive page also carries real,
+// readable help. Pure presentation; no state, no data fetching.
+
+import { useLanguage } from '../../i18n/LanguageContext';
+import { gameGuideBySlug } from '../../lib/gameGuides';
+import { gameBySlug } from '../../lib/games';
+
+export default function GameGuide({ slug }: { slug: string }) {
+  const { lang } = useLanguage();
+  const bn = lang === 'bn';
+  const guide = gameGuideBySlug(slug);
+  const game = gameBySlug(slug);
+  if (!guide || !game) return null;
+
+  const name = bn ? game.nameBn : game.nameEn;
+  const about = bn ? guide.aboutBn : guide.aboutEn;
+  const how = bn ? guide.howBn : guide.howEn;
+  const tips = bn ? guide.tipsBn : guide.tipsEn;
+
+  return (
+    <section
+      aria-label={bn ? `${name} — খেলার নিয়ম ও কৌশল` : `${name} — how to play and tips`}
+      style={{
+        maxWidth: 880,
+        margin: '8px auto 40px',
+        padding: '0 16px',
+        fontFamily: 'system-ui, sans-serif',
+      }}
+    >
+      <div
+        style={{
+          background: '#ffffff',
+          border: '1px solid #e7e0cd',
+          borderTop: '4px solid #d9a441',
+          borderRadius: 16,
+          padding: '24px 22px',
+          color: '#1f2937',
+          lineHeight: 1.75,
+        }}
+      >
+        <h2 style={{ margin: '0 0 10px', fontSize: 22, color: '#0a3d2c' }}>
+          {bn ? `${name} — খেলার নিয়ম ও কৌশল` : `${name} — How to Play & Tips`}
+        </h2>
+        <p style={{ margin: '0 0 18px', fontSize: 16 }}>{about}</p>
+        <h3 style={{ margin: '0 0 8px', fontSize: 17, color: '#0a3d2c' }}>
+          {bn ? 'কীভাবে খেলবেন' : 'How to play'}
+        </h3>
+        <ol style={{ margin: '0 0 18px', paddingLeft: 22, fontSize: 15.5 }}>
+          {how.map((step) => (
+            <li key={step} style={{ marginBottom: 6 }}>
+              {step}
+            </li>
+          ))}
+        </ol>
+        <h3 style={{ margin: '0 0 8px', fontSize: 17, color: '#0a3d2c' }}>
+          {bn ? 'ভালো খেলার কৌশল' : 'Tips to play better'}
+        </h3>
+        <ul style={{ margin: 0, paddingLeft: 22, fontSize: 15.5 }}>
+          {tips.map((tip) => (
+            <li key={tip} style={{ marginBottom: 6 }}>
+              {tip}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

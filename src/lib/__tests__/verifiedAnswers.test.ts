@@ -155,6 +155,48 @@ describe('Verified Answers Hub data', () => {
     expect(verifiedAnswerBySlug('perplexity-use-research')!.sourceUrl).toContain('perplexity.ai/help-center');
   });
 
+  it('the 35 thinnest indexable answers (22 Dec 2026 batch) carry depth in both languages', () => {
+    // Measured on 22 Dec 2026: these 35 were the only indexable
+    // answers under 150 Bangla main-content words (110-149, incl.
+    // question/details/warning/uncertainty). Each gained one
+    // original practical paragraph per language, plus a 3-row
+    // details list where it had none — now >=201 bn / >=216 en
+    // words, and no indexable answer is under 150 in either
+    // language. Guard against regression.
+    const enriched = [
+      'book-bangladesh-railway-ticket-online', 'clicked-phishing-link',
+      'check-time-another-country', 'phone-lost-stolen-bangladesh',
+      'register-mygov-bangladesh', 'what-causes-rain', 'why-is-ocean-blue',
+      'get-e-tin-certificate-online', 'why-is-sky-blue',
+      'when-gst-admission-circular-out',
+      'calculate-number-days-between-two-dates',
+      'use-ai-generated-content-commercially',
+      'uncle-aunt-sponsor-study-abroad-instead-parents',
+      'turn-login-alerts-facebook-google', 'salary-requirements-interview',
+      'get-bin-vat-registration-online', 'remove-stains-clothes',
+      'convert-pdf-word', 'how-is-honey-made', 'vpn-should-i-use-one',
+      'chatgpt', 'how-is-glass-made', 'combine-two-scholarships',
+      'update-phone-s-software', 'negotiate-salary',
+      'take-screenshot-windows', 'how-to-write-cover-letter',
+      'make-family-budget', 'sleep-better', 'how-is-pearl-formed',
+      'safe-use-public-wi-fi-banking',
+      'requirements-commonwealth-scholarship', 'lose-weight-fast',
+      'what-causes-seasons', 'create-strong-password',
+    ];
+    expect(enriched).toHaveLength(35);
+    const words = (parts: string[]) => parts.join(' ').split(/\s+/).filter(Boolean).length;
+    for (const slug of enriched) {
+      const a = verifiedAnswerBySlug(slug);
+      expect(a, slug).toBeDefined();
+      expect(NOINDEX_THIN_ANSWER_PATHS.has(`/answers/${slug}`), slug).toBe(false);
+      const bnAll = words([a!.questionBn, ...a!.answerBn, ...(a!.details ?? []).flatMap((d) => [d.labelBn, d.valueBn]), a!.warningBn ?? '', a!.uncertaintyBn ?? '']);
+      const enAll = words([a!.questionEn, ...a!.answerEn, ...(a!.details ?? []).flatMap((d) => [d.labelEn, d.valueEn]), a!.warningEn ?? '', a!.uncertaintyEn ?? '']);
+      expect(bnAll, slug).toBeGreaterThanOrEqual(200);
+      expect(enAll, slug).toBeGreaterThanOrEqual(200);
+      expect(a!.details?.length ?? 0, slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('details labels and values are present in both languages', () => {
     for (const a of VERIFIED_ANSWERS) {
       for (const d of a.details ?? []) {

@@ -90,6 +90,12 @@ export default function StudyHubPage() {
         })}
       </p>
 
+      <h2 style={{ fontSize: 19, margin: '0 0 8px', color: 'var(--heading)' }}>
+        {t({ bn: 'লক্ষ্য অনুযায়ী কোথা থেকে শুরু করবেন', en: 'Where to start, by your goal' })}
+      </h2>
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{t({ bn: 'স্কুল বা কলেজের পড়ার জন্য প্রথমে নিজের শ্রেণি বেছে বইয়ের অধ্যায় ধরে এগোন, তারপর একই অধ্যায়ের অনুশীলনে নিজেকে যাচাই করুন। পরীক্ষার প্রস্তুতিতে স্টাডি গাইড দিয়ে বিষয়টি গুছিয়ে নিন, এরপর মডেল পরীক্ষায় সময় ধরে উত্তর দেওয়ার অভ্যাস করুন। ইংরেজিতে দুর্বল হলে ইংরেজি কোর্সের পাঠ ধাপে ধাপে শেষ করুন এবং অজানা শব্দ অভিধানে দেখে খাতায় লিখে রাখুন — প্রতিদিনের এই ছোট অভ্যাসই সবচেয়ে বেশি কাজ করে।', en: 'For school or college study, choose your class first and work through the book chapter by chapter, then test yourself with practice from the same chapter. For exam preparation, organise the topic with a study guide, then build timed answering habits with model tests. If English is your weak point, finish the English course lessons step by step and write unknown words from the dictionary in a notebook — that small daily habit does the most work.' })}</p>
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>{t({ bn: 'শিক্ষকদের জন্য প্রশ্নপত্র তৈরি দিয়ে অধ্যায় অনুযায়ী পরীক্ষার পেপার বানানো যায়, আর শিক্ষার্থীদের জন্য অধ্যায়ভিত্তিক অনুশীলনে উত্তর দিলেই সঠিক উত্তর ও ব্যাখ্যা দেখা যায়। কোন জায়গা থেকে শুরু করবেন বুঝতে না পারলে নিজের সবচেয়ে কাছের পরীক্ষাটিকে লক্ষ্য ধরুন এবং সেই পরীক্ষার বিষয়গুলো দিয়েই শুরু করুন।', en: 'Teachers can build chapter-wise exam papers with the Question Maker, and students answering chapter practice see the correct answer and explanation right away. If you are unsure where to begin, take your nearest exam as the target and start with its subjects.' })}</p>
+
       {CLASS_LEVELS.length > 0 ? (
         <>
           <h2 style={{ fontSize: 19, margin: '0 0 12px', color: 'var(--heading)' }}>
