@@ -62,6 +62,7 @@ import {
 } from '../lib/store';
 import { storeLandingPath } from '../lib/storeLanding';
 import { STORE_CATEGORIES } from '../lib/storeCategories';
+import { STORE_LANDING } from '../lib/storeLandingMeta';
 
 export function bnNum(n: number): string {
   return String(n)
@@ -309,14 +310,17 @@ export function PaymentModal({
       onClose={onClose}
     >
       <div data-payment-modal={product.id}>
-        <p style={{ margin: '12px 0 4px', fontWeight: 700 }}>{product.nameEn}</p>
+        <p style={{ margin: '12px 0 4px', fontWeight: 700 }}>{lang === 'bn' ? STORE_LANDING[product.id].titleBn : product.nameEn}</p>
         <p style={{ margin: '0 0 14px', color: 'var(--muted)' }}>
           {product.fileKind === 'zip'
             ? t({ bn: `মূল্য: ${priceShown} — ZIP ডাউনলোড`, en: `Price: ${priceShown} — ZIP download` })
             : t({ bn: `মূল্য: ${priceShown} — PDF ডাউনলোড`, en: `Price: ${priceShown} — PDF download` })}
         </p>
         <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
-          {t({ bn: '১. এই নম্বরে Send Money করুন', en: '1. Send Money to this number' })}
+          {t({ bn: `১. এই নম্বরে ঠিক ${priceShown} Send Money করুন`, en: `1. Send Money exactly ${priceShown} to this number` })}
+        </p>
+        <p data-send-money-warning style={{ margin: '0 0 12px', lineHeight: 1.7, border: '1px solid #D9A441', borderRadius: 10, padding: '8px 12px', fontWeight: 700 }}>
+          {t({ bn: `শুধু Send Money করুন — Payment বা Cash Out করবেন না। পাঠানোর পরিমাণ: ${priceShown}।`, en: `Use Send Money only — do not use Payment or Cash Out. Amount to send: ${priceShown}.` })}
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
           <PayMethodCard nameBn="বিকাশ" nameEn="bKash" />
@@ -800,9 +804,11 @@ export function ProductCard({
         flexDirection: 'column',
         gap: 8,
         background: 'var(--surface, #fff)',
+        scrollMarginTop: 150,
       }}
     >
-      <h2 style={{ margin: 0, fontSize: 17, lineHeight: 1.5 }}>{product.nameEn}</h2>
+      <h2 style={{ margin: 0, fontSize: 17, lineHeight: 1.5 }}>{lang === 'bn' ? STORE_LANDING[product.id].titleBn : product.nameEn}</h2>
+      {lang === 'bn' ? (<p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{product.nameEn}</p>) : null}
       <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--muted)' }}>
         {t({ bn: product.lineBn, en: product.lineEn })}
       </p>
@@ -857,6 +863,9 @@ export function ProductCard({
               en: `For international buyers: Buy in USD — $${product.priceUsd} (opens an external checkout page)`,
             })}
           </a>
+          <span style={{ display: 'block', color: 'var(--muted)' }}>
+            {t({ bn: 'USD দাম আন্তর্জাতিক চেকআউটের জন্য আলাদাভাবে নির্ধারিত; বাংলাদেশ থেকে কিনলে উপরের টাকার দামই প্রযোজ্য।', en: 'The USD price is set separately for international checkout; buyers in Bangladesh pay the taka price above.' })}
+          </span>
         </p>
       ) : null}
     </article>
@@ -876,6 +885,27 @@ export default function StorePage() {
   const [receipts, setReceipts] = useState<StoreReceipt[]>([]);
   const [buyProduct, setBuyProduct] = useState<StoreProduct | null>(null);
   const [complaintProduct, setComplaintProduct] = useState<StoreProduct | null>(null);
+  const [query, setQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [priceFilter, setPriceFilter] = useState('all');
+  const filtering = query.trim() !== '' || categoryFilter !== 'all' || priceFilter !== 'all';
+  const filteredProducts = DISPLAY_PRODUCTS.filter((product) => {
+    if (categoryFilter !== 'all') {
+      const cat = STORE_CATEGORIES.find((c) => c.id === categoryFilter);
+      if (!cat || !cat.productIds.includes(product.id)) return false;
+    }
+    const price = STORE_BDT[product.id];
+    if (priceFilter === 'low' && price > 100) return false;
+    if (priceFilter === 'mid' && (price <= 100 || price > 200)) return false;
+    if (priceFilter === 'high' && price <= 200) return false;
+    const q = query.trim().toLowerCase();
+    if (q) {
+      const meta = STORE_LANDING[product.id];
+      const hay = `${product.nameEn} ${meta.titleBn} ${meta.titleEn} ${product.lineBn} ${product.lineEn}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 
   useEffect(() => {
     setReceipts(loadStoreReceipts());
@@ -906,6 +936,116 @@ export default function StorePage() {
         })}
       </p>
       <p style={{ lineHeight: 1.8 }}>
+      {/* Search + filters first (owner 22 Dec 2026 store audit):
+          products before FAQ/SEO text on mobile. No public product
+          count is shown (owner ban). */}
+      <div data-store-search style={{ display: 'grid', gap: 10, margin: '0 0 20px' }}>
+        <label>
+          <span style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>{t({ bn: 'প্রোডাক্ট খুঁজুন', en: 'Search products' })}</span>
+          <input data-store-query type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t({ bn: 'যেমন: ঢাবি, বিসিএস, ব্যাংক…', en: 'e.g. DU, BCS, Bank…' })} style={inputStyle} />
+        </label>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 10 }}>
+          <label>
+            <span style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>{t({ bn: 'বিভাগ', en: 'Category' })}</span>
+            <select data-store-category value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} style={inputStyle}>
+              <option value="all">{t({ bn: 'সব বিভাগ', en: 'All categories' })}</option>
+              {STORE_CATEGORIES.map((cat) => (<option key={cat.id} value={cat.id}>{t({ bn: cat.titleBn, en: cat.titleEn })}</option>))}
+            </select>
+          </label>
+          <label>
+            <span style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>{t({ bn: 'দাম', en: 'Price' })}</span>
+            <select data-store-price value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)} style={inputStyle}>
+              <option value="all">{t({ bn: 'সব দাম', en: 'All prices' })}</option>
+              <option value="low">{t({ bn: '৳১০০ পর্যন্ত', en: 'Up to ৳100' })}</option>
+              <option value="mid">{t({ bn: '৳১০১–২০০', en: '৳101–200' })}</option>
+              <option value="high">{t({ bn: '৳২০০-এর বেশি', en: 'Over ৳200' })}</option>
+            </select>
+          </label>
+        </div>
+        {filtering ? (
+          <button type="button" className="ev-btn ev-btn-sm" data-store-clear onClick={() => { setQuery(''); setCategoryFilter('all'); setPriceFilter('all'); }} style={{ justifySelf: 'start' }}>
+            {t({ bn: 'খোঁজা মুছে সব দেখুন', en: 'Clear search and show all' })}
+          </button>
+        ) : null}
+      </div>
+
+      {receipts.length > 0 ? (
+        <section aria-label={t({ bn: 'আপনার রিসিপ্ট', en: 'Your receipts' })}>
+          <ReceiptCard receipt={receipts[0]} onComplaint={setComplaintProduct} />
+          {receipts.length > 1 ? (
+            <details style={{ marginBottom: 20 }}>
+              <summary style={{ cursor: 'pointer' }}>
+                {t({
+                  bn: `আগের রিসিপ্ট (${lang === 'bn' ? bnNum(receipts.length - 1) : receipts.length - 1}টি)`,
+                  en: `Previous receipts (${receipts.length - 1})`,
+                })}
+              </summary>
+              <ul style={{ lineHeight: 1.9, marginTop: 8 }}>
+                {receipts.slice(1).map((r) => (
+                  <li key={r.orderId}>
+                    {r.productName} — {r.trxId} —{' '}
+                    {new Date(r.time).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </section>
+      ) : null}
+
+      {filtering ? (
+        <section aria-label={t({ bn: 'খোঁজার ফলাফল', en: 'Search results' })} style={{ marginBottom: 36 }}>
+          {filteredProducts.length === 0 ? (
+            <p data-store-empty style={{ lineHeight: 1.8 }}>{t({ bn: 'এই খোঁজে কোনো প্রোডাক্ট পাওয়া যায়নি — অন্য নামে খুঁজুন বা খোঁজা মুছে সব দেখুন।', en: 'No product matched this search — try another name or clear the search to see everything.' })}</p>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} onBuy={setBuyProduct} onComplaint={setComplaintProduct} />
+              ))}
+            </div>
+          )}
+        </section>
+      ) : (
+        <>
+
+      {/* Category sections in the owner's final order (21 Dec 2026):
+          MBBS, BDS, DU, RU, CU, JU, JnU, GST one combined, agriculture
+          cluster one combined, BUET, CKRUET, other engineering, BUP,
+          NU, then the remaining sections. */}
+      <nav aria-label={t({ bn: 'স্টোরের বিভাগ', en: 'Store categories' })} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 24px' }}>
+        {STORE_CATEGORIES.map((cat) => (
+          <a key={cat.id} href={`#cat-${cat.id}`} style={{ border: '1px solid var(--line)', borderRadius: 999, padding: '6px 14px', fontSize: 14, fontWeight: 600, color: 'inherit', textDecoration: 'none' }}>
+            {t({ bn: cat.titleBn, en: cat.titleEn })}
+          </a>
+        ))}
+      </nav>
+      {STORE_CATEGORIES.map((cat) => (
+        <section key={cat.id} id={`cat-${cat.id}`} aria-label={t({ bn: cat.titleBn, en: cat.titleEn })} style={{ marginBottom: 36, scrollMarginTop: 150 }}>
+          <h2 style={{ fontSize: 24, margin: '0 0 6px' }}>{t({ bn: cat.titleBn, en: cat.titleEn })}</h2>
+          {cat.noteBn ? (
+            <p style={{ lineHeight: 1.8, margin: '0 0 14px', color: 'var(--muted)' }}>
+              {t({ bn: cat.noteBn, en: cat.noteEn ?? cat.noteBn })}{' '}
+              {cat.id === 'dental-bds' ? (
+                <Link to="/store/medical-admission-question-bank" style={{ fontWeight: 700 }}>
+                  {t({ bn: 'মেডিকেল (MBBS/BDS) প্রশ্নব্যাংক দেখুন', en: 'View the Medical (MBBS/BDS) question bank' })}
+                </Link>
+              ) : null}
+            </p>
+          ) : null}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+            {cat.productIds.map((id) => (
+              <ProductCard key={id} product={storeProductById(id)} onBuy={setBuyProduct} onComplaint={setComplaintProduct} />
+            ))}
+          </div>
+        </section>
+      ))}
+
+        </>
+      )}
+
         {t({
           bn: 'বাংলাদেশ থেকে বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF বা ZIP ডাউনলোড করুন। দেশের বাইরের ক্রেতাদের জন্য নির্দিষ্ট কিছু প্রোডাক্টে USD-তে আন্তর্জাতিক চেকআউটের লিংকও আছে।',
           en: 'In Bangladesh, pay with bKash/Nagad and enter the TrxID — the PDF or ZIP downloads after the check. For buyers outside Bangladesh, selected products also have a USD international checkout link.',
@@ -996,6 +1136,7 @@ export default function StorePage() {
       <section aria-label={t({ bn: 'সহায়তা ও ফেরত', en: 'Support and refunds' })} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '12px 14px', marginBottom: 20, lineHeight: 1.8 }}>
         <h2 style={{ fontSize: 20, marginTop: 0 }}>{t({ bn: 'সহায়তা ও ফেরত', en: 'Support and refunds' })}</h2>
         <p>{t({ bn: 'যে প্রোডাক্টে ফ্রি স্যাম্পল আছে, কেনার আগে সেটি দেখে নিন। ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান, অথবা WhatsApp-এ মেসেজ করুন। যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।', en: 'Where a product has a free sample, please view it before buying. For a download problem, wrong file or damaged file, use the “File a Complaint” button beside the product with payment proof, or message us on WhatsApp. After checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.' })}</p>
+        <p>{t({ bn: 'ফেরতের সময়: অভিযোগ পাওয়ার পর ৩ কর্মদিবসের মধ্যে যাচাই করে জানানো হবে; ফেরত অনুমোদিত হলে ৭ কর্মদিবসের মধ্যে যাচাই করা বিকাশ/নগদ নম্বরেই টাকা পাঠানো হবে। বিস্তারিত নিয়ম: ', en: 'Refund timeline: we check and reply within 3 working days of a complaint; if a refund is approved, it is sent within 7 working days to the verified bKash/Nagad number. Full rules: ' })}<Link to="/terms#paid-refunds" style={{ fontWeight: 700 }}>{t({ bn: 'শর্তাবলীর ফেরত অংশ', en: 'the refunds section of the Terms' })}</Link>{t({ bn: '।', en: '.' })}</p>
         <p>{t({ bn: 'কেনা PDF-এর প্রতিটি পৃষ্ঠায় eduvelto.com ওয়াটারমার্ক এবং ক্রেতার আইডি থাকবে। রিসিপ্ট থেকে আবার ডাউনলোডের সুযোগ সীমিত সময়ের জন্য থাকে; সময় শেষ হলে রিসিপ্টসহ WhatsApp-এ জানান।', en: 'Every page of a purchased PDF carries an eduvelto.com watermark and the buyer ID. Re-download from the receipt is available for a limited time; after that, message us on WhatsApp with your receipt.' })}</p>
       </section>
 
@@ -1029,65 +1170,6 @@ export default function StorePage() {
           <Link to="/news" style={{ fontWeight: 700 }}>{t({ bn: 'শিক্ষা সংবাদ', en: 'Education News' })}</Link>
         </p>
       </section>
-
-      {receipts.length > 0 ? (
-        <section aria-label={t({ bn: 'আপনার রিসিপ্ট', en: 'Your receipts' })}>
-          <ReceiptCard receipt={receipts[0]} onComplaint={setComplaintProduct} />
-          {receipts.length > 1 ? (
-            <details style={{ marginBottom: 20 }}>
-              <summary style={{ cursor: 'pointer' }}>
-                {t({
-                  bn: `আগের রিসিপ্ট (${lang === 'bn' ? bnNum(receipts.length - 1) : receipts.length - 1}টি)`,
-                  en: `Previous receipts (${receipts.length - 1})`,
-                })}
-              </summary>
-              <ul style={{ lineHeight: 1.9, marginTop: 8 }}>
-                {receipts.slice(1).map((r) => (
-                  <li key={r.orderId}>
-                    {r.productName} — {r.trxId} —{' '}
-                    {new Date(r.time).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
-                    })}
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ) : null}
-        </section>
-      ) : null}
-
-      {/* Category sections in the owner's final order (21 Dec 2026):
-          MBBS, BDS, DU, RU, CU, JU, JnU, GST one combined, agriculture
-          cluster one combined, BUET, CKRUET, other engineering, BUP,
-          NU, then the remaining sections. */}
-      <nav aria-label={t({ bn: 'স্টোরের বিভাগ', en: 'Store categories' })} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 24px' }}>
-        {STORE_CATEGORIES.map((cat) => (
-          <a key={cat.id} href={`#cat-${cat.id}`} style={{ border: '1px solid var(--line)', borderRadius: 999, padding: '6px 14px', fontSize: 14, fontWeight: 600, color: 'inherit', textDecoration: 'none' }}>
-            {t({ bn: cat.titleBn, en: cat.titleEn })}
-          </a>
-        ))}
-      </nav>
-      {STORE_CATEGORIES.map((cat) => (
-        <section key={cat.id} id={`cat-${cat.id}`} aria-label={t({ bn: cat.titleBn, en: cat.titleEn })} style={{ marginBottom: 36, scrollMarginTop: 90 }}>
-          <h2 style={{ fontSize: 24, margin: '0 0 6px' }}>{t({ bn: cat.titleBn, en: cat.titleEn })}</h2>
-          {cat.noteBn ? (
-            <p style={{ lineHeight: 1.8, margin: '0 0 14px', color: 'var(--muted)' }}>
-              {t({ bn: cat.noteBn, en: cat.noteEn ?? cat.noteBn })}{' '}
-              {cat.id === 'dental-bds' ? (
-                <Link to="/store/medical-admission-question-bank" style={{ fontWeight: 700 }}>
-                  {t({ bn: 'মেডিকেল (MBBS/BDS) প্রশ্নব্যাংক দেখুন', en: 'View the Medical (MBBS/BDS) question bank' })}
-                </Link>
-              ) : null}
-            </p>
-          ) : null}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
-            {cat.productIds.map((id) => (
-              <ProductCard key={id} product={storeProductById(id)} onBuy={setBuyProduct} onComplaint={setComplaintProduct} />
-            ))}
-          </div>
-        </section>
-      ))}
 
       {buyProduct ? (
         <PaymentModal

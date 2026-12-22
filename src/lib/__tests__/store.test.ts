@@ -166,11 +166,9 @@ describe('one landing page per product (owner 15 Dec 2026)', () => {
     expect(STORE_LANDING.p46.slug).toBe('medical-last-minute-note');
   });
 
-  it('every PDF product has a real free sample file; ZIP packs honestly have none', () => {
+  it('every product has a real free sample file (ZIP packs included, 22 Dec 2026)', () => {
     for (const p of STORE_PRODUCTS) {
-      if (p.fileKind === 'zip') {
-        expect(p.samplePath, p.id).toBeUndefined();
-      } else {
+      {
         expect(p.samplePath, p.id).toBe(`/samples/${p.id}-sample.pdf`);
         expect(
           existsSync(resolve(__dirname, '../../../public', p.samplePath!.slice(1))),

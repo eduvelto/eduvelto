@@ -94,6 +94,7 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
 
   return (
     <PageShell titleBn={meta.titleBn} titleEn={meta.titleEn} wide>
+      {lang === 'bn' ? (<p style={{ margin: '0 0 4px', color: 'var(--muted)', fontSize: 14 }}>{product.nameEn}</p>) : null}
       <p style={{ lineHeight: 1.8, fontSize: 17 }}>
         {t({ bn: product.lineBn, en: product.lineEn })}
       </p>
@@ -184,6 +185,9 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
                 en: `For international buyers: Buy in USD — $${product.priceUsd} (opens an external checkout page)`,
               })}
             </a>
+            <span style={{ display: 'block', color: 'var(--muted)' }}>
+              {t({ bn: 'USD দাম আন্তর্জাতিক চেকআউটের জন্য আলাদাভাবে নির্ধারিত; বাংলাদেশ থেকে কিনলে উপরের টাকার দামই প্রযোজ্য।', en: 'The USD price is set separately for international checkout; buyers in Bangladesh pay the taka price above.' })}
+            </span>
           </p>
         ) : null}
       </section>
@@ -207,6 +211,14 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
                   bn: 'নমুনা পৃষ্ঠাগুলো এখানেই দেখা যাচ্ছে। পুরো ফাইলে একইভাবে সাজানো ছিল।',
                   en: 'The sample pages are shown here. The full file was arranged the same way.',
                 })}
+          </p>
+          <p style={{ lineHeight: 1.8 }}>
+            <a className="ev-btn" data-sample-open={product.id} href={product.samplePath} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+              {t({ bn: 'Sample PDF খুলুন', en: 'Open sample PDF' })}
+            </a>
+          </p>
+          <p style={{ lineHeight: 1.8, color: 'var(--muted)', fontSize: 14 }}>
+            {t({ bn: 'নিচের বাক্সে নমুনা লোড হতে একটু সময় লাগতে পারে; সাদা দেখালে উপরের “Sample PDF খুলুন” বোতামে সরাসরি খুলুন।', en: 'The preview below may take a moment to load; if it stays blank, open it directly with the “Open sample PDF” button above.' })}
           </p>
           <iframe
             title={t({ bn: `${meta.titleBn} — ফ্রি নমুনা`, en: `${meta.titleEn} — free sample` })}

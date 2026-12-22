@@ -177,6 +177,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p9',
+    samplePath: '/samples/p9-sample.pdf',
     nameEn: 'Bangla Excel Hisab Template Pack — Family Budget, Shop Khata & Study Cost Planner',
     fileKind: 'zip',
     pdfPath: '/products/p9-9b9bb278af5d6b75cad7.zip',
@@ -199,6 +200,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p11',
+    samplePath: '/samples/p11-sample.pdf',
     nameEn: 'CV Template Pack — Fresh Graduate, Experienced Teacher & General Job',
     fileKind: 'zip',
     pdfPath: '/products/p11-296bcacdda2d0de55c09.zip',
