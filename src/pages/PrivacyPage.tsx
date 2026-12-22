@@ -391,7 +391,7 @@ export default function PrivacyPage() {
                 admin, or store payment/download pages.
               </li>
               <li>
-                <strong>Every ad is clearly recognisable:</strong> &ldquo;বিজ্ঞাপন&rdquo; is
+                <strong>Every ad is clearly recognisable:</strong> &ldquo;Advertisement&rdquo; is
                 written above the ad, and no ad looks like a download or next-step button.
                 If no ad is available, the space collapses instead of staying empty.
               </li>

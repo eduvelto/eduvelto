@@ -18,6 +18,9 @@
 // Owner decisions recorded here (23 Nov 2026): an account is needed
 // to read/study ("porar jnno o login kortr hobe") and to take exams
 // ("exam dite obossoi login korte hobe"); hub/listing pages are public.
+// Updated 22 Dec 2026 (owner cleanup order): free model test/quiz is
+// guest-accessible with instant results; lessons, saved exams and
+// saved progress still need an account — §3 wording aligned bn+en.
 // No promises the platform cannot keep: no guaranteed exam results,
 // admission, or any outcome; official circulars govern.
 //
@@ -213,8 +216,8 @@ export default function TermsPage() {
         {lang === 'bn' ? (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>
-              পাঠ পড়তে ও পরীক্ষা দিতে অ্যাকাউন্ট লাগে — লগইন ছাড়া পাঠ পড়া বা পরীক্ষা দেওয়া
-              যায় না।
+              ফ্রি মডেল টেস্ট ও কুইজ লগইন ছাড়াই দেওয়া যায়, সাথে সাথে ফলাফল ও ব্যাখ্যাসহ।
+              পাঠ পড়তে, সংরক্ষিত পরীক্ষা দিতে ও নিজের অগ্রগতি সংরক্ষণ করতে অ্যাকাউন্ট লাগে।
             </li>
             <li>
               হাব ও তালিকার পাতা (যেমন বিষয়, বইয়ের তালিকা) সবার জন্য উন্মুক্ত — সেগুলো দেখতে
@@ -237,8 +240,9 @@ export default function TermsPage() {
         ) : (
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>
-              An account is needed to read lessons and take exams — without login, lessons
-              cannot be read and exams cannot be taken.
+              Free model tests and quizzes can be taken without login, with instant results
+              and explanations. An account is needed to read lessons, take saved exams and
+              keep your progress saved.
             </li>
             <li>
               Hub and listing pages (such as subjects and book lists) are open to everyone —

@@ -49,7 +49,10 @@ export default function NewsHubPage() {
       ) : null}
       {/* Daily Current Affairs (22 Dec 2026, Lane D): dated bullet
           list from src/lib/currentAffairs.ts, above the full feed. */}
-      <CurrentAffairsSection />
+      {/* hideSummaries: the same items appear with summaries in the
+          full list below — rendering them here too duplicated the
+          summary text on one page (AdSense lane G, 22 Dec 2026). */}
+      <CurrentAffairsSection hideSummaries />
       <div style={{ display: 'grid', gap: 12 }}>
         {items.slice(0, visible).map((n) => (
           <Card key={n.slug}>

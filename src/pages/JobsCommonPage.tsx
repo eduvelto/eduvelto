@@ -307,7 +307,7 @@ export default function JobsCommonPage() {
             <Card>
               <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>{t({ bn: topic.bn, en: topic.en })}</div>
               <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-                {t({ bn: `৪টি প্রধান পরীক্ষার মধ্যে: ${topic.exams}`, en: `In ${topic.exams} of the 4 main exams` })}
+                {t({ bn: `৪টি প্রধান পরীক্ষার মধ্যে: ${topic.exams}`, en: `In ${topic.examsEn} of the 4 main exams` })}
               </p>
               {topic.noteBn ? (
                 <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 13 }}>

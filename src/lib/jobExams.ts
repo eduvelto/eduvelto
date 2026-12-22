@@ -1035,29 +1035,32 @@ export const JOB_ELEMENTS: Array<{ bn: string; en: string; descBn: string; descE
 export interface CommonTopic {
   bn: string;
   en: string;
-  /** How many of the 4 main exams the topic appears in (per the preliminary map). */
+  /** How many of the 4 main exams the topic appears in (per the preliminary map), Bangla label. */
   exams: string;
+  /** Same coverage, English label with English digits (22 Dec 2026: no Bangla numerals on /en pages). */
+  examsEn: string;
   /** Preliminary note, e.g. "সাহিত্যের মৌলিক অংশ মাত্র". */
   noteBn?: string;
   noteEn?: string;
 }
 
 export const COMMON_TOPICS: CommonTopic[] = [
-  { bn: 'বাংলা ভাষা ও ব্যাকরণ', en: 'Bangla Language & Grammar', exams: '৪/৪' },
+  { bn: 'বাংলা ভাষা ও ব্যাকরণ', en: 'Bangla Language & Grammar', exams: '৪/৪', examsEn: '4/4' },
   {
     bn: 'বাংলা সাহিত্যের মৌলিক অংশ',
     en: 'Bangla Literature — Basics',
     exams: '১ পূর্ণ + ৩ আংশিক',
+    examsEn: '1 full + 3 partial',
     noteBn: 'সাহিত্যের মৌলিক অংশ মাত্র — সীমা সিলেবাস দিয়ে ঠিক হবে',
     noteEn: 'Basics only — scope to be fixed from the syllabuses',
   },
-  { bn: 'English Grammar', en: 'English Grammar', exams: '৪/৪' },
-  { bn: 'English Vocabulary', en: 'English Vocabulary', exams: '৪/৪' },
-  { bn: 'গণিত — পাটিগণিত', en: 'Math — Arithmetic', exams: '৪/৪' },
-  { bn: 'গণিত — বীজগণিত ও জ্যামিতি', en: 'Math — Algebra & Geometry', exams: '৪/৪' },
-  { bn: 'সাধারণ জ্ঞান — বাংলাদেশ', en: 'General Knowledge — Bangladesh', exams: '৪/৪' },
-  { bn: 'সাধারণ জ্ঞান — আন্তর্জাতিক', en: 'General Knowledge — International', exams: '৪/৪' },
-  { bn: 'সাম্প্রতিক ঘটনা', en: 'Current Affairs', exams: '৪/৪', noteBn: 'সময়-সংবেদনশীল — মাসিক আপডেট লাগবে', noteEn: 'Time-sensitive — needs monthly updates' },
+  { bn: 'English Grammar', en: 'English Grammar', exams: '৪/৪', examsEn: '4/4' },
+  { bn: 'English Vocabulary', en: 'English Vocabulary', exams: '৪/৪', examsEn: '4/4' },
+  { bn: 'গণিত — পাটিগণিত', en: 'Math — Arithmetic', exams: '৪/৪', examsEn: '4/4' },
+  { bn: 'গণিত — বীজগণিত ও জ্যামিতি', en: 'Math — Algebra & Geometry', exams: '৪/৪', examsEn: '4/4' },
+  { bn: 'সাধারণ জ্ঞান — বাংলাদেশ', en: 'General Knowledge — Bangladesh', exams: '৪/৪', examsEn: '4/4' },
+  { bn: 'সাধারণ জ্ঞান — আন্তর্জাতিক', en: 'General Knowledge — International', exams: '৪/৪', examsEn: '4/4' },
+  { bn: 'সাম্প্রতিক ঘটনা', en: 'Current Affairs', exams: '৪/৪', examsEn: '4/4', noteBn: 'সময়-সংবেদনশীল — মাসিক আপডেট লাগবে', noteEn: 'Time-sensitive — needs monthly updates' },
 ];
 
 /** Target questions per common topic (design plan §7.5 proposed default — a target, not a count). */

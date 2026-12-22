@@ -33,7 +33,7 @@ function formatListDate(iso: string, lang: 'bn' | 'en'): string {
   }).format(new Date(`${iso}T00:00:00+06:00`));
 }
 
-export default function CurrentAffairsSection() {
+export default function CurrentAffairsSection({ hideSummaries = false }: { hideSummaries?: boolean } = {}) {
   const { lang } = useLanguage();
   const bn = lang === 'bn';
   const freshness = currentAffairsFreshness(dhakaDayKey(Date.now()));
@@ -85,9 +85,11 @@ export default function CurrentAffairsSection() {
                 </strong>
                 <Chip tone="gold">{bn ? item.categoryBn : item.categoryEn}</Chip>
               </span>
-              <span style={{ display: 'block', color: 'var(--muted)', fontSize: 14, marginTop: 2 }}>
-                {bn ? item.summaryBn : item.summaryEn}
-              </span>
+              {hideSummaries ? null : (
+                <span style={{ display: 'block', color: 'var(--muted)', fontSize: 14, marginTop: 2 }}>
+                  {bn ? item.summaryBn : item.summaryEn}
+                </span>
+              )}
               <span style={{ display: 'block', color: 'var(--muted)', fontSize: 13, marginTop: 2 }}>
                 {bn ? 'উৎস: ' : 'Source: '}
                 <a href={item.sourceUrl} target="_blank" rel="noreferrer">

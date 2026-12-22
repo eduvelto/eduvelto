@@ -506,9 +506,9 @@ export default function AdSlot(props: {
   }
 
   return (
-    <div className={wrapperClass} style={wrapperStyle} data-ad-placement={placement} aria-label={filled ? t({ bn: 'বিজ্ঞাপন (Advertisement)', en: 'বিজ্ঞাপন (Advertisement)' }) : undefined}>
+    <div className={wrapperClass} style={wrapperStyle} data-ad-placement={placement} aria-label={filled ? t({ bn: 'বিজ্ঞাপন (Advertisement)', en: 'Advertisement' }) : undefined}>
       {filled ? (
-        <div style={AD_LABEL_STYLE}>{t({ bn: 'বিজ্ঞাপন (Advertisement)', en: 'বিজ্ঞাপন (Advertisement)' })}</div>
+        <div style={AD_LABEL_STYLE}>{t({ bn: 'বিজ্ঞাপন (Advertisement)', en: 'Advertisement' })}</div>
       ) : null}
       <ins
         ref={(el) => {
