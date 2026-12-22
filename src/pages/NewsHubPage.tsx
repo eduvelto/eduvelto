@@ -95,6 +95,33 @@ export default function NewsHubPage() {
           {lang === 'bn' ? 'আরও খবর দেখুন' : 'Show more stories'}
         </button>
       ) : null}
+      {/* SEO internal-links audit (22 Dec 2026): only the first
+          PAGE_SIZE cards are in the prerendered HTML, so every older
+          sitemap article was reachable only after a JS button click.
+          This compact archive links every remaining article (headline
+          + date only, no summary duplication) so the hub HTML carries
+          an inbound link to each article in its own language. */}
+      {items.length > PAGE_SIZE ? (
+        <nav
+          aria-label={lang === 'bn' ? 'আগের সব খবর' : 'All earlier stories'}
+          style={{ marginTop: 28 }}
+        >
+          <h2 style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 8px' }}>
+            {lang === 'bn' ? 'আগের সব খবর' : 'All earlier stories'}
+          </h2>
+          <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 2, fontSize: 15 }}>
+            {items.slice(PAGE_SIZE).map((n) => (
+              <li key={n.slug}>
+                <Link to={newsPath(n.slug)}>{lang === 'bn' ? n.headlineBn : n.headlineEn}</Link>
+                {' · '}
+                <span style={{ color: 'var(--muted)', fontSize: 13 }}>
+                  {formatNewsDate(n.date, lang === 'bn' ? 'bn' : 'en')}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 20 }}>
         {lang === 'bn'
           ? 'কোনো খবরে ভুল দেখলে বা নতুন খবরের পরামর্শ থাকলে '

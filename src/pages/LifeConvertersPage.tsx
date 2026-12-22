@@ -21,6 +21,13 @@ import {
   unitsForCategory,
   type UnitCategory,
 } from '../lib/lifeConverters';
+import {
+  CATEGORY_LABELS,
+  CONVERT_PAIR_CATEGORIES,
+  SITEMAP_PAIRS,
+  findUnitDef,
+} from '../lib/convertPairs';
+import { langUrl } from '../lib/langRouting';
 
 const inputStyle: CSSProperties = {
   width: '100%',
@@ -354,6 +361,67 @@ function UnitSection() {
   );
 }
 
+/**
+ * SEO internal-links audit (22 Dec 2026): the sitemap convert-pair
+ * pages (/{lang}/convert/<from>-to-<to>) had no inbound link from
+ * any hub — only each other's related-pairs lists. This section
+ * links every sitemap pair (SITEMAP_PAIRS only, never the noindex
+ * registry pairs) grouped by category, from both variants of this
+ * page (/life/converters and /tools/unit-converter), so each pair
+ * page is reachable from a hub in its own language.
+ */
+function ConvertPairLinks() {
+  const { t, lang } = useLanguage();
+  return (
+    <section className="ev-card" style={cardStyle} aria-labelledby="convert-pairs-title">
+      <div id="convert-pairs-title">
+        <SectionTitle bn="সাধারণ একক রূপান্তর" en="Common Unit Conversions" />
+      </div>
+      <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px', lineHeight: 1.7 }}>
+        {t({
+          bn: 'প্রতিটি রূপান্তরের জন্য আলাদা পাতা আছে — সূত্র, উদাহরণ ও সাধারণ প্রশ্নসহ।',
+          en: 'Each conversion has its own page with the formula, examples and common questions.',
+        })}
+      </p>
+      {CONVERT_PAIR_CATEGORIES.map((category) => {
+        const pairs = SITEMAP_PAIRS.filter((p) => p.category === category);
+        if (pairs.length === 0) return null;
+        return (
+          <div key={category} style={{ marginBottom: 14 }}>
+            <h3 style={{ fontSize: 16, color: 'var(--heading)', margin: '0 0 6px' }}>
+              {t(CATEGORY_LABELS[category])}
+            </h3>
+            <ul
+              style={{
+                margin: 0,
+                paddingLeft: 20,
+                lineHeight: 2,
+                fontSize: 15,
+                columns: '2',
+                columnGap: 32,
+              }}
+            >
+              {pairs.map((pair) => {
+                const fromDef = findUnitDef(pair.category, pair.from);
+                const toDef = findUnitDef(pair.category, pair.to);
+                const fromName = fromDef ? (lang === 'bn' ? fromDef.bn : fromDef.en) : pair.from;
+                const toName = toDef ? (lang === 'bn' ? toDef.bn : toDef.en) : pair.to;
+                return (
+                  <li key={pair.slug} style={{ breakInside: 'avoid' }}>
+                    <Link to={langUrl(`/convert/${pair.slug}`, lang)}>
+                      {lang === 'bn' ? `${fromName} থেকে ${toName}` : `${fromName} to ${toName}`}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'life' | 'tool' }) {
   const { t, lang } = useLanguage();
   const isTool = variant === 'tool';
@@ -385,6 +453,7 @@ export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'li
       </p>
       {isTool ? null : <CurrencySection />}
       <UnitSection />
+      <ConvertPairLinks />
       {isTool ? (
         <>
           <p style={{ marginTop: 16 }}>
