@@ -98,12 +98,11 @@ export interface StoreProduct {
    *  and the buy modal show "PDF ডাউনলোড" or "ZIP ডাউনলোড" from
    *  this. Absent = 'pdf'. */
   fileKind?: 'pdf' | 'zip';
-  /** Sale status. ABSENT = on sale. 'withdrawn' = no longer sold
-   *  (e.g. p46, made for the 18 Dec 2026 medical test, withdrawn
-   *  22 Dec 2026 after the test): the landing URL stays live and
-   *  honest about it, but no price, buy button, order or InStock
-   *  offer is shown anywhere. No reference/market price is shown
-   *  for any product — only the real selling price (STORE_BDT). */
+  /** Sale status. ABSENT = on sale. 'withdrawn' = no longer sold:
+   *  the landing URL stays live and honest about it, but no price,
+   *  buy button, order or InStock offer is shown anywhere. No
+   *  reference/market price is shown for any product — only the
+   *  real selling price (STORE_BDT). */
   saleStatus?: 'on-sale' | 'withdrawn';
   samplePath?: string;
   lineBn: string;
@@ -576,17 +575,15 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'p46',
-    // Withdrawn 22 Dec 2026: made for the 18 Dec 2026 MBBS/BDS
-    // test, which has already been held — no longer sold. The
-    // landing page stays live (past buyers keep their receipt /
-    // complaint route); price, buy flow and offers are removed.
-    saleStatus: 'withdrawn',
+    // Made for the 18 Dec 2026 MBBS/BDS test; owner decision
+    // 22 Dec 2026: keep it on sale for next year's candidates,
+    // with the original exam date stated honestly.
     samplePath: '/samples/p46-sample.pdf',
     nameEn: 'Medical Admission Last-Minute Preparation Note (MBBS & BDS) — Questions with Answers',
     pdfPath: '/products/p46-93af32f4ec59863bf7cb.pdf',
     pdfFilename: 'Medical-Last-Minute-Note.pdf',
-    lineBn: 'মেডিকেল ভর্তি (MBBS ও BDS) শেষ মুহূর্তের প্রস্তুতি নোট — ১৮ ডিসেম্বর ২০২৬-এর পরীক্ষার জন্য তৈরি হয়েছিল। পরীক্ষা শেষ হয়ে যাওয়ায় নোটটি আর বিক্রি হয় না। এতে ছিল বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন অফিসিয়াল মানবণ্টন অনুযায়ী: জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, English ও সাধারণ জ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য।',
-    lineEn: 'Medical admission (MBBS & BDS) last-minute preparation note — made for the 18 December 2026 test. That test has been held, so this note is no longer sold. It contained selected questions from the most-tested chapters in the official marks distribution: Biology, Chemistry, Physics, English and General Knowledge — every question with answer and explanation, plus quick notes and exam information.',
+    lineBn: 'মেডিকেল ভর্তি (MBBS ও BDS) শেষ মুহূর্তের প্রস্তুতি নোট — ১৮ ডিসেম্বর ২০২৬-এর পরীক্ষার জন্য তৈরি, আগামী বছরের পরীক্ষার্থীদের প্রস্তুতির জন্য রাখা হয়েছে। বেশি-আসা অধ্যায়ের বাছাই প্রশ্ন তৎকালীন অফিসিয়াল মানবণ্টন অনুযায়ী: জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, English ও সাধারণ জ্ঞান — প্রতিটি প্রশ্নের উত্তর ও ব্যাখ্যাসহ, সঙ্গে দ্রুত নোট ও পরীক্ষার তথ্য। নতুন সিলেবাস অফিসিয়াল বিজ্ঞপ্তি থেকে মিলিয়ে নিন।',
+    lineEn: 'Medical admission (MBBS & BDS) note for next year’s candidates — made for the 18 December 2026 test and kept for their preparation. Selected questions from the most-tested chapters in that session’s official marks distribution: Biology, Chemistry, Physics, English and General Knowledge — every question with answer and explanation, plus quick notes and exam information. Check the new syllabus against the official circular.',
   },
   {
     id: 'p47',

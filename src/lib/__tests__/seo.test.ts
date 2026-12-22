@@ -2961,17 +2961,12 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         expect(p['image']).toBe(OG_IMAGE_URL);
         expect(p['brand']).toEqual({ '@type': 'Brand', name: 'Eduvelto' });
         expect(p['sku']).toBe(product.id);
-        if (product.id === 'p46') {
-          // Withdrawn 22 Dec 2026: no offer, no InStock, no price.
-          expect(p['offers']).toBeUndefined();
-        } else {
-          const offer = p['offers'] as Record<string, unknown>;
-          expect(offer['@type']).toBe('Offer');
-          expect(offer['priceCurrency']).toBe('BDT');
-          expect(offer['price']).toBe(STORE_BDT[product.id]);
-          expect(offer['availability']).toBe('https://schema.org/InStock');
-          expect(offer['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
-        }
+        const offer = p['offers'] as Record<string, unknown>;
+        expect(offer['@type']).toBe('Offer');
+        expect(offer['priceCurrency']).toBe('BDT');
+        expect(offer['price']).toBe(STORE_BDT[product.id]);
+        expect(offer['availability']).toBe('https://schema.org/InStock');
+        expect(offer['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
       });
       // Spot-check the listed prices: the older products keep
       // their own prices; every bank is ৳150.
@@ -2984,7 +2979,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     }
   });
 
-  it('medical note landing page resolves bn+en withdrawn: Product p46, no offer/price, FAQ says no longer sold', () => {
+  it('medical note landing page resolves bn+en on sale for next year: Product p46 with offer, FAQ honest about date', () => {
     for (const lang of ['bn', 'en'] as const) {
       const seo = resolveRouteSeo(`/${lang}/store/medical-last-minute-note`, lang)!;
       expect(seo.title.length).toBeLessThanOrEqual(60);
@@ -2997,15 +2992,12 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       expect(products).toHaveLength(1);
       expect(products[0]['sku']).toBe('p46');
       expect(products[0]['url']).toBe(seo.canonical);
-      // Withdrawn 22 Dec 2026 (18 Dec test held): URL stays live,
-      // but no offer/InStock/price in markup, title or description.
-      expect(products[0]['offers']).toBeUndefined();
-      expect(seo.title).not.toContain('150');
-      expect(seo.title).not.toContain('১৫০');
-      expect(seo.description).not.toContain('150');
-      expect(seo.description).not.toContain('১৫০');
-      expect(JSON.stringify(seo.jsonLd)).not.toContain('InStock');
-      expect(JSON.stringify(seo.jsonLd)).toContain(
+      // Kept on sale for next year's candidates (owner 22 Dec
+      // 2026), original exam date stated honestly in description.
+      expect(products[0]['offers']).toBeDefined();
+      expect(JSON.stringify(seo.jsonLd)).toContain('InStock');
+      expect(seo.description).toContain(lang === 'bn' ? 'আগামী বছর' : 'next year');
+      expect(JSON.stringify(seo.jsonLd)).not.toContain(
         lang === 'bn' ? 'আর বিক্রি হয় না' : 'no longer sold',
       );
       expect(jsonLdTypes(seo)).toContain('FAQPage');
@@ -3029,13 +3021,9 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         expect(products).toHaveLength(1);
         expect(products[0]['sku']).toBe(product.id);
         expect(products[0]['url']).toBe(seo.canonical);
-        if (product.id === 'p46') {
-          expect(products[0]['offers']).toBeUndefined();
-        } else {
-          const offer = products[0]['offers'] as Record<string, unknown>;
-          expect(offer['price']).toBe(STORE_BDT[product.id]);
-          expect(offer['priceCurrency']).toBe('BDT');
-        }
+        const offer = products[0]['offers'] as Record<string, unknown>;
+        expect(offer['price']).toBe(STORE_BDT[product.id]);
+        expect(offer['priceCurrency']).toBe('BDT');
         expect(jsonLdTypes(seo)).toContain('FAQPage');
       }
     }

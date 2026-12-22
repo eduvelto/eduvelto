@@ -1054,16 +1054,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
   // Medical last-minute note landing page (owner 14 Dec 2026): the
   // note's own link shows that note only — sample preview, exam
   // info and the same buy flow, without the whole store grid.
-  // Withdrawn 22 Dec 2026: the 18 Dec 2026 test has been held and
-  // the note is no longer sold — no price anywhere in this meta.
+  // Kept on sale for next year's candidates (owner 22 Dec 2026),
+  // with the original 18 Dec 2026 exam date stated honestly.
   '/store/medical-last-minute-note': {
     title: 'মেডিকেল ভর্তি শেষ মুহূর্তের নোট MBBS/BDS | Eduvelto',
     description:
-      'MBBS ও BDS ভর্তি পরীক্ষা ১৮ ডিসেম্বর ২০২৬-এ শেষ হয়েছে — এই শেষ মুহূর্তের নোটটি আর বিক্রি হয় না। ফ্রি নমুনা পৃষ্ঠা পেজে দেখা যাচ্ছে।',
+      '১৮ ডিসেম্বর ২০২৬-এর MBBS/BDS পরীক্ষার জন্য তৈরি শেষ মুহূর্তের নোট, আগামী বছরের প্রস্তুতির জন্য রাখা — উত্তর-ব্যাখ্যাসহ বাছাই প্রশ্ন ও ফ্রি নমুনা।',
     crumb: 'মেডিকেল শেষ মুহূর্তের নোট',
     titleEn: 'Medical Admission Last-Minute Note MBBS/BDS | Eduvelto',
     descriptionEn:
-      'The MBBS & BDS test was held on 18 Dec 2026 — this last-minute note is no longer sold. Free sample pages are shown on the page.',
+      'Last-minute MBBS/BDS note made for the 18 Dec 2026 test, kept for next year’s preparation — selected questions with answers and a free sample.',
     crumbEn: 'Medical Last-Minute Note',
   },
   // Phase 2 (25 Nov 2026): canonical URL is /privacy-policy; the old
@@ -6713,8 +6713,8 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         : [
         {
           '@type': 'Question',
-          name: lang === 'bn' ? 'নোটটি কি এখন কেনা যাবে?' : 'Can I still buy this note?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'না। নোটটি ১৮ ডিসেম্বর ২০২৬-এর পরীক্ষার জন্য তৈরি হয়েছিল; পরীক্ষা শেষ হয়ে যাওয়ায় এটি আর বিক্রি হয় না। ফ্রি নমুনা পৃষ্ঠা এই পেজে দেখা যাচ্ছে।' : 'No. The note was made for the 18 December 2026 test; that test has been held, so it is no longer sold. The free sample pages are shown on this page.' },
+          name: lang === 'bn' ? 'নোটটি কি আগামী বছরের পরীক্ষায় কাজে লাগবে?' : 'Is this note useful for next year’s test?',
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'নোটটি ১৮ ডিসেম্বর ২০২৬-এর পরীক্ষার জন্য তৈরি হয়েছিল এবং আগামী বছরের প্রস্তুতির জন্য রাখা হয়েছে। নতুন পরীক্ষার সিলেবাস, মানবণ্টন ও তারিখ অফিসিয়াল বিজ্ঞপ্তি থেকে মিলিয়ে নিন; কমন পড়ার গ্যারান্টি দেওয়া হয় না।' : 'The note was made for the 18 December 2026 test and is kept for next year’s preparation. Check the new syllabus, marks and dates against the official circular; no question is guaranteed to appear.' },
         },
         {
           '@type': 'Question',

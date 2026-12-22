@@ -2,10 +2,13 @@
 //
 // A real page (route /editorial-policy, linked from the footer and
 // /about). How Eduvelto content is written, sourced and reviewed —
-// Truthful-review rewrite 19 Dec 2026 (AdSense P0): the old text
-// claimed every lesson/question was teacher-reviewed before
-// publishing, which does not match the live draft/practice banks.
-// Fully bilingual. Last updated 19 December 2026.
+// Truthful-review rewrite 19 Dec 2026 (AdSense P0), narrowed
+// 22 Dec 2026 after the owner confirmed review of the draft
+// lesson/guide pages: no reviewer name, byline or per-question
+// verification label is published (standing owner rule). Review
+// of practice question banks continues in batches and pages that
+// are still practice/draft say so on the page itself.
+// Fully bilingual. Last updated 22 December 2026.
 // Contact: ahmmizan23@gmail.com.
 
 import { PageShell } from '../components/PageShell';
@@ -40,8 +43,8 @@ export default function EditorialPolicyPage() {
     <PageShell titleBn="সম্পাদকীয় নীতি" titleEn="Editorial Policy — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬। এই নীতিতে লেখা আছে Eduvelto-র বিষয়বস্তু কীভাবে তৈরি হয়, কে তা যাচাই করে এবং ভুল পেলে কী করা হয়।',
-          en: 'Last updated: 19 December 2026. This policy explains how Eduvelto’s content is created, who reviews it, and what happens when a mistake is found.',
+          bn: 'সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬। এই নীতিতে লেখা আছে Eduvelto-র বিষয়বস্তু কীভাবে তৈরি হয়, কে তা যাচাই করে এবং ভুল পেলে কী করা হয়।',
+          en: 'Last updated: 22 December 2026. This policy explains how Eduvelto’s content is created, who reviews it, and what happens when a mistake is found.',
         })}
       </p>
 
@@ -68,16 +71,16 @@ export default function EditorialPolicyPage() {
         en="2. How review works"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>Teacher review is an ongoing process on Eduvelto, not a completed gate: lessons, questions and explanations are checked against textbooks and official sources in batches, and corrections are applied as review proceeds.</li>
-            <li>Some practice material is published before its full teacher review is complete, so that students can practise with it. Such material must be treated as practice/draft content — check anything important against your textbook or the relevant official source.</li>
-            <li>Eduvelto does not claim that every published item has been teacher-verified, and it does not put a verification label on individual questions. Where a page states a source and date, that is the basis the information was checked against.</li>
+            <li>Lessons, guides, questions and explanations are checked against textbooks and official sources, and corrections are applied as further review proceeds.</li>
+            <li>Review of practice question banks continues in batches. Where a page itself is marked practice/draft, treat that material as practice only and check anything important against your textbook or the relevant official source.</li>
+            <li>Eduvelto does not put a verification label or a reviewer byline on individual questions or lessons. Where a page states a source and date, that is the basis the information was checked against.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>Eduvelto-তে শিক্ষক যাচাই (teacher review) একটি চলমান প্রক্রিয়া, সম্পন্ন হয়ে যাওয়া কোনো ধাপ নয়: পাঠ, প্রশ্ন ও ব্যাখ্যা ধাপে ধাপে পাঠ্যবই ও অফিসিয়াল উৎসের সঙ্গে মিলিয়ে দেখা হয় এবং যাচাই এগোনোর সঙ্গে সঙ্গে সংশোধন করা হয়।</li>
-          <li>কিছু অনুশীলনী বিষয়বস্তু পুরো শিক্ষক যাচাই শেষ হওয়ার আগেই প্রকাশ করা হয়, যাতে শিক্ষার্থীরা তা দিয়ে অনুশীলন করতে পারে। এমন বিষয়বস্তুকে অনুশীলন/খসড়া হিসেবে ধরুন — গুরুত্বপূর্ণ কিছু হলে নিজের পাঠ্যবই বা সংশ্লিষ্ট অফিসিয়াল উৎস থেকে মিলিয়ে নিন।</li>
-          <li>Eduvelto দাবি করে না যে প্রকাশিত প্রতিটি বিষয় শিক্ষক-যাচাইকৃত, এবং প্রতিটি প্রশ্নে আলাদা যাচাইয়ের লেবেলও দেওয়া হয় না। কোনো পাতায় উৎস ও তারিখ দেওয়া থাকলে, সেই ভিত্তিতেই তথ্যটি মিলিয়ে দেখা হয়েছে।</li>
+          <li>পাঠ, গাইড, প্রশ্ন ও ব্যাখ্যা পাঠ্যবই ও অফিসিয়াল উৎসের সঙ্গে মিলিয়ে দেখা হয় এবং পরবর্তী যাচাইয়ে পাওয়া সংশোধন প্রয়োগ করা হয়।</li>
+          <li>অনুশীলনী প্রশ্নব্যাংকের যাচাই ধাপে ধাপে চলছে। যে পাতায় নিজেই অনুশীলন/খসড়া লেখা আছে, সেই বিষয়বস্তুকে শুধু অনুশীলন হিসেবে ধরুন এবং গুরুত্বপূর্ণ কিছু হলে নিজের পাঠ্যবই বা সংশ্লিষ্ট অফিসিয়াল উৎস থেকে মিলিয়ে নিন।</li>
+          <li>প্রতিটি প্রশ্ন বা পাঠে আলাদা যাচাইয়ের লেবেল বা যাচাইকারীর নাম দেওয়া হয় না। কোনো পাতায় উৎস ও তারিখ দেওয়া থাকলে, সেই ভিত্তিতেই তথ্যটি মিলিয়ে দেখা হয়েছে।</li>
         </ul>
       </Section>
 
@@ -86,14 +89,14 @@ export default function EditorialPolicyPage() {
         en="3. The role of AI"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li>AI may assist with drafting, translation and practice material. AI-assisted material is never presented as teacher-verified writing. Eduvelto’s AI tools use the third-party AI service Google Gemini (see the Privacy Policy for what is sent to it).</li>
-            <li>Human review of AI-assisted material is ongoing in batches (see section 2); until an item’s review is complete, treat it as practice/draft content and check important points against a textbook or official source. Final responsibility for what Eduvelto publishes rests with its founder.</li>
+            <li>AI may assist with drafting, translation and practice material. Eduvelto’s AI tools use the third-party AI service Google Gemini (see the Privacy Policy for what is sent to it).</li>
+            <li>AI-assisted material is checked by a human before it is relied on as study content; practice question banks still under batch review are marked practice/draft on their own pages (see section 2). Final responsibility for what Eduvelto publishes rests with its founder.</li>
           </ul>
         }
       >
         <ul style={{ margin: 0, paddingLeft: 20 }}>
-          <li>খসড়া লেখা, অনুবাদ ও অনুশীলনী বিষয়বস্তু তৈরিতে AI সহায়ক হিসেবে ব্যবহার হতে পারে। AI-সহায়তায় তৈরি বিষয়বস্তুকে কখনো শিক্ষক-যাচাইকৃত লেখা বলে দেখানো হয় না। Eduvelto-র AI টুলগুলো তৃতীয় পক্ষের AI সেবা Google Gemini ব্যবহার করে (কী পাঠানো হয় তা গোপনীয়তা নীতিতে আছে)।</li>
-          <li>AI-সহায়তায় তৈরি বিষয়বস্তুর মানুষের যাচাই ধাপে ধাপে চলছে (দেখুন ২ নম্বর অংশ); কোনো বিষয়ের যাচাই শেষ না হওয়া পর্যন্ত সেটিকে অনুশীলন/খসড়া হিসেবে ধরুন এবং গুরুত্বপূর্ণ বিষয় পাঠ্যবই বা অফিসিয়াল উৎস থেকে মিলিয়ে নিন। Eduvelto যা প্রকাশ করে তার চূড়ান্ত দায়িত্ব প্রতিষ্ঠাতার।</li>
+          <li>খসড়া লেখা, অনুবাদ ও অনুশীলনী বিষয়বস্তু তৈরিতে AI সহায়ক হিসেবে ব্যবহার হতে পারে। Eduvelto-র AI টুলগুলো তৃতীয় পক্ষের AI সেবা Google Gemini ব্যবহার করে (কী পাঠানো হয় তা গোপনীয়তা নীতিতে আছে)।</li>
+          <li>AI-সহায়তায় তৈরি বিষয়বস্তু পড়ার উপকরণ হিসেবে ব্যবহারের আগে মানুষের যাচাই করা হয়; ধাপে ধাপে যাচাই চলমান অনুশীলনী প্রশ্নব্যাংকের পাতায় অনুশীলন/খসড়া লেখা থাকে (দেখুন ২ নম্বর অংশ)। Eduvelto যা প্রকাশ করে তার চূড়ান্ত দায়িত্ব প্রতিষ্ঠাতার।</li>
         </ul>
       </Section>
 
