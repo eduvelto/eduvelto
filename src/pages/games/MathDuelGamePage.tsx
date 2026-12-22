@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
@@ -328,6 +329,7 @@ export default function MathDuelGamePage() {
           ? 'সব অঙ্ক এখানেই তৈরি হয়।'
           : 'Every sum is generated here.'}
       </p>
+      <GameGuide slug="math-duel" />
     </PageShell>
   );
 }

@@ -16,6 +16,8 @@
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 function Section({
   bn,
@@ -153,6 +155,7 @@ export default function CertificatePolicyPage() {
           <li>কেউ যদি Eduvelto-র নামে সার্টিফিকেট দেওয়ার কথা বলে, তা Eduvelto-র পক্ষ থেকে নয় — এমন দাবি পেলে যোগাযোগ পাতার ইমেইলে (ahmmizan23@gmail.com) জানান।</li>
         </ul>
       </Section>
+      <ThinGuideSection guide={TRUST_GUIDES['certificate-policy']} />
     </PageShell>
   );
 }

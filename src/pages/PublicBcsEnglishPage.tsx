@@ -23,6 +23,8 @@ import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import YouTubeEmbed from '../components/YouTubeEmbed';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { BCS_READING_BUFFER_GUIDE } from '../lib/thin300Lane4Guides';
 import {
   PUBLIC_BCS_CATEGORIES,
   PUBLIC_BCS_ENGLISH_QUESTIONS,
@@ -367,6 +369,7 @@ function CategoryPage({ category }: { category: PublicBcsCategory }) {
           ? 'এই প্রশ্নগুলো নতুন করে লেখা অনুশীলন প্রশ্ন — কোনোটাই বিগত বছরের প্রশ্ন নয়।'
           : 'These are newly written practice questions — none of them is a previous-year question.'}
       </AlertBox>
+      {category === 'reading' ? <ThinGuideSection guide={BCS_READING_BUFFER_GUIDE} /> : null}
       <PracticeLinks category={category} />
     </PageShell>
   );

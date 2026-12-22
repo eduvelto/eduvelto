@@ -853,11 +853,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'ইংরেজি বর্ণমালায় ২৬টি বর্ণ আছে: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z। প্রতিটি বর্ণের দুটি রূপ আছে — বড় হাতের (capital) ও ছোট হাতের (small)। বাক্যের শুরুতে ও নামের প্রথম বর্ণে বড় হাতের বর্ণ বসে।',
         'বর্ণগুলো দুই ভাগে ভাগ করা যায়: স্বরধ্বনি (vowel) — A, E, I, O, U — মোট ৫টি; বাকি ২১টি ব্যঞ্জনধ্বনি (consonant)। ইংরেজি শেখার প্রথম ধাপ হলো প্রতিটি বর্ণের নাম ও ধ্বনি চেনা। যেমন A-এর ধ্বনি "এ", B-এর ধ্বনি "বি"।',
         'নিজের নামের বানান বলা (spelling) খুব দরকারি কাজ। কেউ নাম জিজ্ঞাসা করলে বলুন: "My name is Rina. R-I-N-A." — প্রতিটি বর্ণ আলাদা করে বলুন। প্রথমে ধীরে বলুন, পরে গতি বাড়ান।',
+        "অনুশীলনের জন্য পরিবারের সবার নামের বানান ইংরেজিতে মুখে বলুন এবং নিজের ঠিকানা ও স্কুলের নামের বানানও বলার চেষ্টা করুন। B ও D, G ও J, M ও N — এই বর্ণগুলোর ধ্বনি কাছাকাছি শোনায়, তাই এগুলো আলাদা করে বারবার বলুন। ফোনে কাউকে বানান বলার সময় ধীরে ও স্পষ্ট করে বলাই ভালো অভ্যাস।",
       ],
       introEn: [
         'The English alphabet has 26 letters: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z. Each letter has two forms — capital (big) and small. We use a capital letter at the start of a sentence and at the start of a name.',
         'The letters fall into two groups: vowels — A, E, I, O, U — five in total; the other 21 are consonants. The first step in learning English is knowing the name and the sound of each letter. For example, the sound of A is "ay" and of B is "bee".',
         'Spelling your own name is a very useful skill. When someone asks your name, say: "My name is Rina. R-I-N-A." — say each letter separately. Start slowly, then get faster.',
+        "For practice, spell the names of everyone in your family out loud in English, and try spelling your address and school name too. The sounds of B and D, G and J, M and N are close, so say those letters again and again on their own. When spelling something to someone on the phone, speaking slowly and clearly is the good habit.",
       ],
       phrases: [
         { en: 'A is for Apple.', bn: 'A দিয়ে Apple (আপেল)।' },
@@ -1277,11 +1279,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'দিনের সময় অনুযায়ী শুভেচ্ছা বদলায়। সকালে বলি "Good morning", দুপুরে "Good afternoon", সন্ধ্যায় "Good evening"। ঘুমাতে যাওয়ার সময় বলি "Good night" — এটি বিদায়ের কথা, সন্ধ্যার শুভেচ্ছা নয়।',
         'পরিচিত কাউকে দেখলে প্রথমে বলি "Hello" বা "Hi"। তারপর জিজ্ঞাসা করি "How are you?" — উত্তরে বলি "I am fine, thank you. And you?"। কেউ সাহায্য করলে বলি "Thank you" বা "Thanks", উত্তরে "You are welcome"।',
         'ভুল হলে বা কাউকে বিরক্ত করলে বলি "Sorry" বা "Excuse me"। "Excuse me" দিয়ে কারো দৃষ্টি আকর্ষণও করা যায় — যেমন পথ জিজ্ঞাসার আগে। বিদায়ের সময় বলি "Goodbye" বা "Bye"।',
+        "প্রতিদিন সকালে ঘুম থেকে উঠে নিজে নিজে বলুন “Good morning”, দুপুরে “Good afternoon”, সন্ধ্যায় “Good evening” — সময়ের সঙ্গে মিলিয়ে বলার অভ্যাস হলে ভুল হবে না। কেউ “How are you?” জিজ্ঞাসা করলে শুধু “Fine” না বলে পুরো বাক্যে উত্তর দিন: “I am fine, thank you. And you?” এতে কথোপকথন এগিয়ে যায়।",
       ],
       introEn: [
         'Greetings change with the time of day. In the morning we say "Good morning", in the afternoon "Good afternoon", in the evening "Good evening". When we go to bed we say "Good night" — that is a goodbye, not an evening greeting.',
         'When we meet someone we know, we first say "Hello" or "Hi". Then we ask "How are you?" — and answer "I am fine, thank you. And you?" When someone helps us, we say "Thank you" or "Thanks", and the reply is "You are welcome".',
         'When we make a mistake or disturb someone, we say "Sorry" or "Excuse me". "Excuse me" is also used to get someone’s attention — for example before asking the way. When we leave, we say "Goodbye" or "Bye".',
+        "Every day, say “Good morning” to yourself when you wake up, “Good afternoon” at midday and “Good evening” in the evening — practising with the time of day prevents mistakes. When someone asks “How are you?”, do not answer with just “Fine”; reply in a full sentence: “I am fine, thank you. And you?” That keeps the conversation moving.",
       ],
       phrases: [
         { en: 'Good morning, teacher!', bn: 'শুভ সকাল, শিক্ষক!' },
@@ -1698,11 +1702,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'নিজের পরিচয় দিতে তিনটি কথা লাগে — নাম, বাড়ি আর কাজ। প্রথমে বলি "My name is …", তারপর "I live in …", তারপর "I am a …"।',
         'অন্যের পরিচয় জানতে প্রশ্ন করি: "What is your name?", "Where do you live?", "What do you do?"। প্রশ্নের উত্তরে নিজের কথা বলি — নাম, শহর, পেশা।',
         'পছন্দের কথা বলতে "I like" ব্যবহার করি: "I like reading books", "I like playing cricket"। নতুন কারো সঙ্গে পরিচিত হলে বলি "Nice to meet you" — উত্তরে "Nice to meet you too"।',
+        "নিজের পরিচয় ত্রিশ সেকেন্ডে বলার অনুশীলন করুন: নাম, কোথায় থাকেন, কী করেন এবং কী পছন্দ করেন — এই চারটি কথা পরপর বলুন। প্রথমে আয়নার সামনে বা নিজে নিজে বলুন, পরে বন্ধুর সঙ্গে পালা করে বলুন। নামের বানান জিজ্ঞাসা করলে বর্ণ ধরে ধরে বলতে পারাটাও পরিচয়ের অংশ, তাই সেটিও অনুশীলন করুন।",
       ],
       introEn: [
         'An introduction needs three things — name, home and work. First say "My name is …", then "I live in …", then "I am a …".',
         'To learn about someone else, ask: "What is your name?", "Where do you live?", "What do you do?" Then answer with your own name, town and job.',
         'To say what you like, use "I like": "I like reading books", "I like playing cricket". When you meet someone new, say "Nice to meet you" — the reply is "Nice to meet you too".',
+        "Practise introducing yourself in thirty seconds: your name, where you live, what you do and what you like — say these four things one after another. First say them to a mirror or to yourself, then take turns with a friend. Spelling your name letter by letter when asked is also part of an introduction, so practise that too.",
       ],
       phrases: [
         { en: 'Hello! What is your name?', bn: 'হ্যালো! তোমার নাম কী?' },
@@ -2120,11 +2126,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'সংখ্যা শিখতে ১ থেকে ১০ দিয়ে শুরু করি — one, two, three, four, five, six, seven, eight, nine, ten। তারপর ১১ থেকে ২০, আর দশের ঘর: thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred। যেমন ২৫ = twenty-five — দশের ঘর আগে, তারপর এককের ঘর।',
         'সময় বলতে "It is" দিয়ে শুরু করি: "It is five o’clock" (৫টা), "It is half past three" (৩:৩০), "It is quarter past six" (৬:১৫)। সময় জিজ্ঞাসা করতে বলি "What time is it?" বা "What is the time?"।',
         'সপ্তাহের দিন সাতটি: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday। মাস বারোটি: January থেকে December। আজ কোন দিন জানতে "What day is it today?" — উত্তরে "Today is Monday."। জন্মদিন বলতে "My birthday is in January"।',
+        "প্রতিদিনের সংখ্যাগুলো ইংরেজিতে বলার অভ্যাস করুন: নিজের ফোন নম্বর, বাজারের দাম, ঘড়ির সময় ও আজকের তারিখ। সময় বলার সময় “half past” মানে সাড়ে — যেমন half past seven মানে সাড়ে সাতটা; এই ধরনটি আলাদা করে অনুশীলন করুন। সপ্তাহের দিন ও মাসের নাম ক্রম অনুযায়ী মুখে বললে তারিখ বলা সহজ হয়ে যায়।",
       ],
       introEn: [
         'Learn numbers from 1 to 10 first — one, two, three, four, five, six, seven, eight, nine, ten. Then 11 to 20, and the tens: thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. For example, 25 = twenty-five — the ten first, then the one.',
         'To tell the time, start with "It is": "It is five o’clock" (5:00), "It is half past three" (3:30), "It is quarter past six" (6:15). To ask the time, say "What time is it?" or "What is the time?"',
         'There are seven days in a week: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday. Twelve months: January to December. To ask what day it is — "What day is it today?" — and the answer is "Today is Monday." A birthday goes with "in": "My birthday is in January".',
+        "Build the habit of saying everyday numbers in English: your phone number, market prices, the time on the clock and today’s date. When telling the time, “half past” means thirty minutes after — half past seven is 7:30; practise this pattern separately. Saying the days of the week and the months in order makes giving dates easy.",
       ],
       phrases: [
         { en: 'One, two, three — I can count.', bn: 'এক, দুই, তিন — আমি গুনতে পারি।' },
@@ -2541,11 +2549,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'পরিবারের সদস্য: father (বাবা), mother (মা), brother (ভাই), sister (বোন), grandfather (দাদা/নানা), grandmother (দাদি/নানি), uncle (চাচা/মামা), aunt (চাচি/মামি), cousin (চাচাতো/মামাতো ভাইবোন)। পরিচয় দিতে বলি: "This is my father. His name is …"।',
         'বাড়ির ঘর: bedroom (শোবার ঘর), kitchen (রান্নাঘর), bathroom (গোসলখানা), living room (বসার ঘর), dining room (খাওয়ার ঘর)। ঘরের জিনিস: bed (বিছানা), table (টেবিল), chair (চেয়ার), fan (ফ্যান), light (বাতি)। অনেক বাড়ির সামনে উঠান থাকে, আর ছাদে কাপড় শুকানো হয়।',
         '"This is" দিয়ে কাছের কাউকে পরিচয় করানো হয়, "That is" দিয়ে দূরের কাউকে। যেমন: "This is my sister." — কাছে থাকলে; "That is my house." — দূরে দেখিয়ে। পরিবারে কে কে আছে বলতে "I have two brothers." — সংখ্যা আর বহুবচন একসঙ্গে।',
+        "নিজের বাড়ির বর্ণনা ইংরেজিতে দেওয়ার অনুশীলন করুন: কোন ঘরে কে থাকে, রান্নাঘর ও পড়ার জায়গা কোথায়। পরিবারের সদস্যদের কথা বলার সময় his ও her-এর পার্থক্য খেয়াল করুন — ছেলেদের ক্ষেত্রে his, মেয়েদের ক্ষেত্রে her। কাছের জিনিসের জন্য this, দূরের জিনিসের জন্য that ব্যবহারের অনুশীলনও এই ইউনিটের অংশ।",
       ],
       introEn: [
         'Family members: father, mother, brother, sister, grandfather, grandmother, uncle, aunt, cousin. To introduce someone, say: "This is my father. His name is …"',
         'Rooms of the house: bedroom, kitchen, bathroom, living room, dining room. Things in the house: bed, table, chair, fan, light. Many houses also have a yard in front, and clothes are dried on the roof.',
         'We use "This is" to introduce someone near us and "That is" for someone or something farther away. For example: "This is my sister." — near; "That is my house." — pointing at a distance. To say who is in your family, say "I have two brothers." — number and plural together.',
+        "Practise describing your own home in English: who stays in which room, where the kitchen and study place are. When talking about family members, watch the difference between his and her — his for males, her for females. Using this for near things and that for far things is also part of this unit’s practice.",
       ],
       phrases: [
         { en: 'This is my mother. Her name is Salma.', bn: 'ইনি আমার মা। তাঁর নাম সালমা।' },
@@ -2962,11 +2972,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'দৈনন্দিন রুটিন মানে প্রতিদিন যা করি: "I wake up at six o’clock. I brush my teeth. I eat breakfast. I go to school. I come home. I do my homework. I go to bed at ten o’clock." — সময় যোগ করলে রুটিন সম্পূর্ণ হয়।',
         'অভ্যাস বোঝাতে simple present ব্যবহার করি। "I" ও "you/we/they"-এর সঙ্গে ক্রিয়ার মূল রূপ: I eat, they play। কিন্তু "he/she/it"-এর সঙ্গে s/es যোগ হয়: He eats, She plays।',
         'রুটিন বলার সময় ক্রম ঠিক রাখুন: প্রথমে, তারপর, এরপর — first, then, after that। যেমন: "First I wake up. Then I wash my face. After that I eat breakfast."',
+        "আজকের দিনটি ইংরেজিতে বর্ণনা করার অনুশীলন করুন: কখন ঘুম থেকে উঠলেন, কখন স্কুল বা কাজে গেলেন, কখন খেলেন ও ঘুমাতে গেলেন। “wake up” মানে ঘুম ভাঙা, “get up” মানে বিছানা ছেড়ে ওঠা — এই পার্থক্যটি মনে রাখুন। প্রতিটি কাজের সঙ্গে সময় যোগ করে বললে বাক্য আরও পরিষ্কার ও স্বাভাবিক শোনায়।",
       ],
       introEn: [
         'A daily routine is what you do every day: "I wake up at six o’clock. I brush my teeth. I eat breakfast. I go to school. I come home. I do my homework. I go to bed at ten o’clock." — adding the time makes the routine complete.',
         'For habits we use the simple present. With "I" and "you/we/they" the verb stays in its base form: I eat, they play. But with "he/she/it" we add s/es: He eats, She plays.',
         'When you tell your routine, keep the order right: first, then, after that. For example: "First I wake up. Then I wash my face. After that I eat breakfast."',
+        "Practise describing today in English: when you woke up, when you went to school or work, when you ate and went to bed. “Wake up” means your sleep ends; “get up” means leaving the bed — remember this difference. Adding the time to each activity makes sentences clearer and more natural.",
       ],
       phrases: [
         { en: 'I wake up at six o’clock.', bn: 'আমি ছয়টায় ঘুম থেকে উঠি।' },
@@ -3374,11 +3386,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'Simple present দিয়ে অভ্যাস, নিয়মিত কাজ ও চিরন্তন সত্য বলা হয়। যেমন: "I eat rice every day." (অভ্যাস), "The sun rises in the east." (চিরন্তন সত্য)।',
         'নিয়ম: I/you/we/they-এর সঙ্গে ক্রিয়ার মূল রূপ — I play, they play। he/she/it-এর সঙ্গে s বা es — He plays, She watches, It rains। ক্রিয়া s, sh, ch, x, o দিয়ে শেষ হলে es বসে — watch → watches, go → goes।',
         'না-বোধক বাক্যে do not (don’t) আর he/she/it-এর সঙ্গে does not (doesn’t) — আর মূল ক্রিয়া আগের মতোই থাকে: "He does not play."। প্রশ্ন: "Do you play?" / "Does he play?"।',
+        "এই কালের সবচেয়ে সাধারণ ভুল হলো he, she বা it-এর পরে ক্রিয়ায় s বা es যোগ করতে ভুলে যাওয়া — যেমন “He go” নয়, “He goes”। প্রতিদিনের অভ্যাসের বাক্য বলার সময় always, usually, every day-এর মতো শব্দ যোগ করুন। নিজের ও পরিবারের সদস্যদের অভ্যাস নিয়ে পাঁচটি বাক্য মুখে বললেই নিয়মটি মনে গেঁথে যাবে।",
       ],
       introEn: [
         'The simple present talks about habits, regular actions and eternal truths. For example: "I eat rice every day." (a habit), "The sun rises in the east." (an eternal truth).',
         'The rule: with I/you/we/they use the base verb — I play, they play. With he/she/it add s or es — He plays, She watches, It rains. Add es when the verb ends in s, sh, ch, x or o — watch → watches, go → goes.',
         'Negative sentences use do not (don’t), and does not (doesn’t) with he/she/it — and the main verb stays in its base form: "He does not play." Questions: "Do you play?" / "Does he play?"',
+        "The most common mistake in this tense is forgetting to add s or es to the verb after he, she or it — not “He go” but “He goes”. When speaking about daily habits, add words like always, usually and every day. Saying five sentences about your own habits and your family members’ habits fixes the rule in memory.",
       ],
       phrases: [
         { en: 'I eat rice every day.', bn: 'আমি প্রতিদিন ভাত খাই।' },
@@ -3786,11 +3800,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'Simple past দিয়ে শেষ হয়ে যাওয়া কাজ বলা হয় — গতকাল, গত সপ্তাহে, গত বছর। চিহ্ন: yesterday, last night, last week, ago। যেমন: "I played cricket yesterday."',
         'নিয়মিত ক্রিয়ায় ed যোগ হয়: play → played, watch → watched, work → worked। e দিয়ে শেষ হলে শুধু d: like → liked। ব্যঞ্জনধ্বনি + y হলে y → ied: study → studied।',
         'অনিয়মিত ক্রিয়ার রূপ মুখস্থ করতে হয়: go → went, eat → ate, see → saw, buy → bought, do → did। was/were: I/he/she/it was, we/you/they were। না-বোধক: did not + মূল ক্রিয়া — "I did not go."',
+        "গতকালের দিনটি নিয়ে পাঁচটি বাক্য বলার অনুশীলন করুন — কোথায় গিয়েছিলেন, কী খেয়েছিলেন, কার সঙ্গে দেখা হয়েছিল। প্রশ্ন করার সময় did ব্যবহার করলে মূল ক্রিয়া তার সাধারণ রূপে থাকে: “Did you go?” — “Did you went?” নয়। এই একটি নিয়ম মনে রাখলেই অতীত কালের অনেক ভুল এড়ানো যায়।",
       ],
       introEn: [
         'The simple past talks about finished actions — yesterday, last week, last year. Signal words: yesterday, last night, last week, ago. For example: "I played cricket yesterday."',
         'Regular verbs add ed: play → played, watch → watched, work → worked. If the verb ends in e, add only d: like → liked. If it ends in consonant + y, change y to ied: study → studied.',
         'Irregular verbs must be memorised: go → went, eat → ate, see → saw, buy → bought, do → did. Was/were: I/he/she/it was, we/you/they were. Negative: did not + base verb — "I did not go."',
+        "Practise saying five sentences about yesterday — where you went, what you ate, whom you met. When asking a question with did, the main verb stays in its base form: “Did you go?”, not “Did you went?” Remembering this one rule avoids many past-tense mistakes.",
       ],
       phrases: [
         { en: 'I played football yesterday.', bn: 'আমি গতকাল ফুটবল খেলেছিলাম।' },
@@ -4198,11 +4214,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'Wh-প্রশ্ন দিয়ে তথ্য জানতে চাওয়া হয়: What (কী), Where (কোথায়), When (কখন), Who (কে), Why (কেন), How (কেমন/কীভাবে)। যেমন: "What is your name?", "Where do you live?", "When do you wake up?"।',
         'Yes/No প্রশ্নের উত্তরে Yes বা No আসে। Do/Does দিয়ে: "Do you like tea?" — "Yes, I do."। Does ব্যবহার হয় he/she/it-এর সঙ্গে, আর মূল ক্রিয়া থাকে মূল রূপে: "Does she like tea?" — likes নয়।',
         'অতীতের প্রশ্নে Did + মূল ক্রিয়া: "Did you go?" — went নয়। "What did you eat?" — ate নয়। সংক্ষিপ্ত উত্তর: "Yes, I did." / "No, I did not."।',
+        "প্রশ্ন করার সময় প্রথমে ঠিক করুন আপনি কী জানতে চান — জায়গা হলে where, সময় হলে when, কারণ হলে why, পদ্ধতি হলে how। হ্যাঁ-না প্রশ্নে do বা does দিয়ে শুরু করুন এবং does-এর পরে ক্রিয়ার সাধারণ রূপ ব্যবহার করুন: “Does he play?” প্রতিদিন নিজের চারপাশের বিষয় নিয়ে পাঁচটি প্রশ্ন বানিয়ে মুখে বলুন।",
       ],
       introEn: [
         'Wh-questions ask for information: What, Where, When, Who, Why, How. For example: "What is your name?", "Where do you live?", "When do you wake up?"',
         'Yes/No questions are answered with Yes or No. With Do/Does: "Do you like tea?" — "Yes, I do." "Does" is used with he/she/it, and the main verb stays in its base form: "Does she like tea?" — not "likes".',
         'Past questions use Did + base verb: "Did you go?" — not "went". "What did you eat?" — not "ate". Short answers: "Yes, I did." / "No, I did not."',
+        "When asking a question, first decide what you want to know — where for place, when for time, why for reason, how for method. Start yes-no questions with do or does, and after does use the base form of the verb: “Does he play?” Make five questions about things around you every day and say them aloud.",
       ],
       phrases: [
         { en: 'What is your name?', bn: 'তোমার নাম কী?' },
@@ -4610,11 +4628,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'দোকানে ঢুকে বলি "I want to buy a shirt." বা "I am looking for a shirt."। দাম জানতে বলি "How much is this?" — উত্তরে আসে "It is five hundred taka."। একাধিক জিনিসের দাম জানতে বলি "How much are these?"।',
         'দরদাম করতে বলি "It is too expensive." (দাম বেশি), "Can you give a discount?" (ছাড় দেবেন?), "Please give me a good price."। কিনতে রাজি হলে বলি "Okay, I will take it."। না কিনলে ভদ্রভাবে বলি "Thank you, I will come again."।',
         'টাকা দেওয়ার সময় বলি "Here is the money."। খুচরা চাইলে বলি "Do you have change?"। দোকানদার ধন্যবাদ দিলে উত্তরে বলি "You are welcome."।',
+        "বাজারে দাম জিজ্ঞাসার সময় একটি জিনিস হলে “How much is it?” আর অনেকগুলো হলে “How much are they?” বলুন। পরিমাণ বলার সময় kilo, litre, dozen-এর মতো এককগুলো অনুশীলন করুন। ভদ্রভাবে চাইতে “Please give me …” বা “I would like …” ব্যবহার করুন — এতে কথা শুনতে নম্র লাগে এবং বিক্রেতার সঙ্গে বোঝাপড়া সহজ হয়।",
       ],
       introEn: [
         'In a shop, say "I want to buy a shirt." or "I am looking for a shirt." To ask the price, say "How much is this?" — the answer is "It is five hundred taka." For more than one thing, say "How much are these?"',
         'To bargain, say "It is too expensive.", "Can you give a discount?", "Please give me a good price." If you agree to buy, say "Okay, I will take it." If not, say politely "Thank you, I will come again."',
         'When you pay, say "Here is the money." If you need change, say "Do you have change?" When the shopkeeper thanks you, reply "You are welcome."',
+        "When asking prices in the market, say “How much is it?” for one thing and “How much are they?” for many. Practise units like kilo, litre and dozen when giving quantities. To ask politely, use “Please give me …” or “I would like …” — it sounds courteous and makes dealing with the seller easier.",
       ],
       phrases: [
         { en: 'How much is this shirt?', bn: 'এই শার্টটির দাম কত?' },
@@ -5022,11 +5042,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'পথ জিজ্ঞাসা করতে প্রথমে ভদ্রভাবে বলি "Excuse me" — তারপর "Where is the hospital?"। উত্তর আসে "Go straight." (সোজা যান), "Turn left." (বামে যান), "Turn right." (ডানে যান)।',
         'দূরত্ব বোঝাতে বলি "It is near." (কাছে) বা "It is far." (দূরে)। পাশে বোঝাতে "next to", সামনে বোঝাতে "in front of", পেছনে বোঝাতে "behind" — যেমন "The hospital is next to the school."। কত দূর জানতে বলি "How far is it?"।',
         'জায়গার নাম মনে রাখি: hospital (হাসপাতাল), school (স্কুল), market (বাজার), bank (ব্যাংক), mosque (মসজিদ), station (স্টেশন), post office (ডাকঘর), road (রাস্তা), bridge (সেতু)।',
+        "পথের নির্দেশ শোনার পর তা নিজের ভাষায় আবার বলে নিশ্চিত হোন — যেমন “So, left, then straight?” এতে ভুল পথে যাওয়ার সম্ভাবনা কমে। left ও right, next to ও opposite, in front of ও behind — এই জোড়া শব্দগুলো নিজের এলাকার পরিচিত জায়গা দিয়ে অনুশীলন করুন। কারো কাছে পথ জিজ্ঞাসার আগে “Excuse me” বলা ভদ্রতার অংশ।",
       ],
       introEn: [
         'To ask the way, first say "Excuse me" politely — then "Where is the hospital?" The answer is "Go straight.", "Turn left." or "Turn right."',
         'For distance, say "It is near." or "It is far." To say beside, use "next to"; in front, "in front of"; behind, "behind" — for example "The hospital is next to the school." To ask how far, say "How far is it?"',
         'Remember the place names: hospital, school, market, bank, mosque, station, post office, road, bridge.',
+        "After hearing directions, repeat them back to confirm — for example, “So, left, then straight?” This reduces the chance of taking the wrong road. Practise the pairs left and right, next to and opposite, in front of and behind using familiar places in your own area. Saying “Excuse me” before asking someone the way is part of being polite.",
       ],
       phrases: [
         { en: 'Excuse me, where is the hospital?', bn: 'মাফ করবেন, হাসপাতাল কোথায়?' },
@@ -5899,11 +5921,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'ভবিষ্যতের কথা বলি দুইভাবে: "will" + মূল ক্রিয়া — "I will go to Dhaka tomorrow." / "She will play football."। প্রশ্ন করতে will আগে বসে: "Will you come with me?"।',
         'পরিকল্পনা বলতে "going to" + মূল ক্রিয়া: "I am going to visit my grandmother." / "We are going to play cricket."। প্রশ্ন: "Are you going to study English?"।',
         'সময় যোগ করি পরিকল্পনায়: tomorrow (আগামীকাল), next week (আগামী সপ্তাহ), next Friday (আগামী শুক্রবার), tonight (আজ রাতে)। জিজ্ঞাসা করি: "What will you do tomorrow?"।',
+        "আগামীকাল ও আগামী সপ্তাহের পরিকল্পনা ইংরেজিতে বলার অনুশীলন করুন। আগে থেকে ঠিক করা পরিকল্পনায় “going to” ব্যবহার হয় — “I am going to visit my uncle tomorrow” — আর হঠাৎ সিদ্ধান্ত বা প্রতিশ্রুতিতে “will” মানানসই। প্রতিটি পরিকল্পনার সঙ্গে সময়ের কথা যোগ করুন: tomorrow, next week, this evening।",
       ],
       introEn: [
         'We talk about the future in two ways: "will" + base verb — "I will go to Dhaka tomorrow." / "She will play football." Ask with will first: "Will you come with me?"',
         'For plans, use "going to" + base verb: "I am going to visit my grandmother." / "We are going to play cricket." Ask with: "Are you going to study English?"',
         'Add a time to a plan: tomorrow, next week, next Friday, tonight. Ask with: "What will you do tomorrow?"',
+        "Practise saying your plans for tomorrow and next week in English. “Going to” is used for plans decided in advance — “I am going to visit my uncle tomorrow” — while “will” suits sudden decisions and promises. Add a time expression to each plan: tomorrow, next week, this evening.",
       ],
       phrases: [
         { en: 'I will go to Dhaka tomorrow.', bn: 'আমি আগামীকাল ঢাকা যাব।' },
@@ -6311,11 +6335,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'ভদ্রভাবে অনুরোধ করতে "Could you" + মূল ক্রিয়া: "Could you help me, please?" / "Could you open the door, please?"। অনুমতি চাইতে: "Can I borrow your pen?" / "May I come in?"।',
         'ভদ্র শব্দ মনে রাখি: "Please" (দয়া করে), "Thank you" (ধন্যবাদ), "Sorry" (দুঃখিত), "Excuse me" (মাফ করবেন)। কাউকে ডাকতে বা কিছু চাইতে আগে "Excuse me" বলি।',
         'মতামত বলতে "I think" + বাক্য: "I think it is good." / "I think English is easy."। জিজ্ঞাসা করি: "What do you think?"। একমত হলে "I agree with you." — না হলে "I do not agree."।',
+        "অনুরোধের সময় “Give me” বলার চেয়ে “Could you please …?” অনেক বেশি ভদ্র শোনায়, বিশেষ করে শিক্ষক বা অপরিচিত কারো কাছে। মতামত দেওয়ার সময় “I think … because …” ধরনে কারণসহ বলুন, আর দ্বিমত হলে “I see your point, but …” বলে নম্রভাবে নিজের কথা বলুন। এই ভদ্র ধরনগুলো কর্মক্ষেত্র ও পরীক্ষার সাক্ষাৎকারেও কাজে লাগে।",
       ],
       introEn: [
         'To ask politely, use "Could you" + the base verb: "Could you help me, please?" / "Could you open the door, please?" For permission: "Can I borrow your pen?" / "May I come in?"',
         'Remember the polite words: "Please", "Thank you", "Sorry", "Excuse me". Say "Excuse me" first to get attention or before asking for something.',
         'To share an opinion, use "I think" + a sentence: "I think it is good." / "I think English is easy." Ask with: "What do you think?" Agree with "I agree with you." — disagree with "I do not agree."',
+        "When making a request, “Could you please …?” sounds far more polite than “Give me”, especially to a teacher or a stranger. Give opinions with a reason — “I think … because …” — and disagree gently with “I see your point, but …”. These polite patterns are useful at work and in exam interviews too.",
       ],
       phrases: [
         { en: 'Could you help me, please?', bn: 'দয়া করে আমাকে সাহায্য করবে?' },
@@ -6723,11 +6749,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'ফোনে কথা বলতে: "Hello, this is Rina." / "May I speak to Karim, please?"। ফোন করব বলতে: "I will call you tomorrow."। সময় দিতে: "Please call me at five o’clock."।',
         'দাওয়াত দিতে: "Come to my house tomorrow." / "Will you come to my house?"। একসাথে কিছু করতে: "Let us play cricket."। সময় ঠিক করতে: "See you at five o’clock."।',
         'দেখা হলে বলি: "Nice to meet you." / "How is your family?" — উত্তরে: "My family is fine, thank you."। বিদায়ে: "Have a nice day!" / "Goodbye, see you soon."।',
+        "ছোট কথোপকথন চালিয়ে যেতে উত্তরের সঙ্গে একটি ছোট প্রশ্ন যোগ করুন — কেউ ভালো আছে বললে জিজ্ঞাসা করুন আজকের দিন কেমন যাচ্ছে। আবহাওয়া, পরিবার ও কাজ নিয়ে সহজ প্রশ্ন অনুশীলন করুন এবং শুধু হ্যাঁ-না উত্তরে থেমে না গিয়ে এক লাইন বেশি বলার চেষ্টা করুন। এভাবেই অপরিচিত কারো সঙ্গে কথা শুরু করা সহজ হয়ে যায়।",
       ],
       introEn: [
         'On the phone, say: "Hello, this is Rina." / "May I speak to Karim, please?" To say you will call: "I will call you tomorrow." To give a time: "Please call me at five o’clock."',
         'To invite someone, say: "Come to my house tomorrow." / "Will you come to my house?" To do something together: "Let us play cricket." To fix a time: "See you at five o’clock."',
         'When you meet someone, say: "Nice to meet you." / "How is your family?" — and answer: "My family is fine, thank you." When you leave: "Have a nice day!" / "Goodbye, see you soon."',
+        "To keep small talk going, add a short question to your answer — if someone says they are well, ask how their day is going. Practise simple questions about weather, family and work, and try to say one line more instead of stopping at yes or no. This is how starting a conversation with a stranger becomes easy.",
       ],
       phrases: [
         { en: 'Hello, this is Rina.', bn: 'হ্যালো, এই যে রিনা।' },
@@ -8139,11 +8167,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'খাবার অর্ডার করতে বলি: "I would like …" (আমি … চাই) — "I would like a plate of rice, please." (দয়া করে এক প্লেট ভাত চাই)। "Can I have …?" দিয়েও চাওয়া যায়: "Can I have a cup of tea?" (এক কাপ চা পেতে পারি?)।',
         'খাবার সম্পর্কে জানতে: "What do you have today?" (আজ কী আছে?)। ঝাল-মিষ্টি বোঝাতে: "Is it spicy?" (এটি কি ঝাল?) — "No, it is not spicy. It is very tasty." (না, ঝাল নয়। খুব সুস্বাদু)।',
         'বিল চাইতে: "Can I have the bill, please?" (দয়া করে বিলটা দেবেন?)। খাবার ভালো লাগলে বলুন: "The food was delicious. Thank you!" (খাবারটি সুস্বাদু ছিল। ধন্যবাদ!)।',
+        "খাবার অর্ডারের সময় “I want” বলার চেয়ে “I would like …” ভদ্র ও স্বাভাবিক শোনায়। মেনু পড়ার সময় অচেনা খাবারের নাম জিজ্ঞাসা করতে দ্বিধা করবেন না: “What is this?” বিল চাইতে বলুন “The bill, please” এবং খাবার ভালো লাগলে ধন্যবাদ জানান। পানি, লবণ বা অতিরিক্ত চামচ চাওয়ার বাক্যগুলোও এই ইউনিটে অনুশীলন করুন।",
       ],
       introEn: [
         'To order food, say: "I would like …" — "I would like a plate of rice, please." You can also say: "Can I have …?" — "Can I have a cup of tea?"',
         'To ask about the food: "What do you have today?" For spicy or sweet: "Is it spicy?" — "No, it is not spicy. It is very tasty."',
         'To ask for the bill: "Can I have the bill, please?" If you liked the food, say: "The food was delicious. Thank you!"',
+        "When ordering food, “I would like …” sounds polite and natural, better than “I want”. Do not hesitate to ask about unfamiliar dishes on the menu: “What is this?” Ask for the bill with “The bill, please”, and say thank you if you enjoyed the food. Practise sentences for asking for water, salt or an extra spoon in this unit too.",
       ],
       phrases: [
         { en: 'I would like a plate of rice, please.', bn: 'দয়া করে এক প্লেট ভাত চাই।' },
@@ -8611,11 +8641,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'ভ্রমণ নিয়ে কথা বলতে: "I am going to visit Cox’s Bazar next month." (আমি আগামী মাসে কক্সবাজার যাবো)। যাতায়াতের মাধ্যম: "We will go by bus." (আমরা বাসে যাবো), "by train" (ট্রেনে), "by boat" (নৌকায়)।',
         'টিকিট কিনতে: "I want to buy two tickets to Dhaka." (আমি ঢাকার দুটি টিকিট কিনতে চাই)। ভাড়া জানতে: "How much is the ticket?" (টিকিটের দাম কত?)। "Two tickets" — two-এর পর বহুবচন।',
         'ভ্রমণের অভিজ্ঞতা: "The sea was beautiful." (সমুদ্রটি সুন্দর ছিল), "We stayed in a hotel." (আমরা হোটেলে ছিলাম)। কতদিন থাকবেন জানতে: "How long will you stay?" (আপনি কতদিন থাকবেন?) — "We will stay for three days." (আমরা তিনদিন থাকবো)।',
+        "ভ্রমণের সময় টিকিট, প্ল্যাটফর্ম ও ছাড়ার সময় নিয়ে প্রশ্ন করা সবচেয়ে দরকারি: “Where is the ticket counter?”, “What time does the bus leave?” যাত্রা কতক্ষণ লাগবে জানতে বলুন “How long does it take?” নিজের শহর থেকে ঢাকা বা কাছের শহরে যাওয়ার কথা ভেবে এই বাক্যগুলো মুখে অনুশীলন করুন।",
       ],
       introEn: [
         'To talk about travel, say: "I am going to visit Cox’s Bazar next month." For transport: "We will go by bus.", "by train", "by boat".',
         'To buy a ticket: "I want to buy two tickets to Dhaka." To ask the fare: "How much is the ticket?" "Two tickets" — the plural noun comes after "two".',
         'About the trip: "The sea was beautiful.", "We stayed in a hotel." To ask how long: "How long will you stay?" — "We will stay for three days."',
+        "When travelling, questions about tickets, platforms and departure times are the most useful: “Where is the ticket counter?”, “What time does the bus leave?” To ask how long a journey takes, say “How long does it take?” Practise these sentences aloud by imagining a trip from your town to Dhaka or a nearby city.",
       ],
       phrases: [
         { en: 'I am going to visit Cox’s Bazar next month.', bn: 'আমি আগামী মাসে কক্সবাজার যাবো।' },
@@ -9083,11 +9115,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'আবহাওয়া নিয়ে কথা বলতে: "What is the weather like today?" (আজ আবহাওয়া কেমন?) — "It is sunny today." (আজ রোদ উঠেছে), "It is cloudy." (মেঘলা), "It is raining." (বৃষ্টি পড়ছে), "It is very hot." (খুব গরম)।',
         'ঋতু নিয়ে: "It is summer now." (এখন গ্রীষ্মকাল), "It is winter." (শীতকাল)। বৃষ্টির দিনে: "Take an umbrella." (ছাতা নিন)। গরমের দিনে: "Drink more water." (বেশি পানি খান)।',
         'আগামীকালের আবহাওয়া জানতে: "What will the weather be like tomorrow?" (আগামীকাল আবহাওয়া কেমন হবে?) — "It will rain tomorrow." (আগামীকাল বৃষ্টি হবে)। আজকের জন্য "It is …", আগামীকালের জন্য "It will …"।',
+        "বাংলাদেশের ঋতু নিয়ে ইংরেজিতে বলার অনুশীলন করুন: বর্ষায় বৃষ্টি, শীতে কুয়াশা, গ্রীষ্মে গরম। “It is raining” মানে এখন বৃষ্টি হচ্ছে, আর “It rains a lot in July” মানে জুলাইয়ে সাধারণত বেশি বৃষ্টি হয় — এই পার্থক্যটি খেয়াল করুন। প্রতিদিন সকালে আজকের আবহাওয়া নিয়ে দুটি বাক্য বললেই এই বিষয়ের শব্দগুলো মনে থাকবে।",
       ],
       introEn: [
         'To talk about the weather, ask: "What is the weather like today?" — "It is sunny today.", "It is cloudy.", "It is raining.", "It is very hot."',
         'About seasons: "It is summer now.", "It is winter." On a rainy day: "Take an umbrella." On a hot day: "Drink more water."',
         'To ask about tomorrow: "What will the weather be like tomorrow?" — "It will rain tomorrow." Use "It is …" for today and "It will …" for tomorrow.',
+        "Practise talking about Bangladesh’s seasons in English: rain in the monsoon, fog in winter, heat in summer. “It is raining” means rain is falling now, while “It rains a lot in July” means July generally has much rain — notice this difference. Saying two sentences about today’s weather every morning keeps this vocabulary in memory.",
       ],
       phrases: [
         { en: 'What is the weather like today?', bn: 'আজ আবহাওয়া কেমন?' },
@@ -9555,11 +9589,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'দৈনন্দিন সমস্যা বলতে বলি: "I have a problem." (আমার একটি সমস্যা আছে)। সমস্যাটি বলুন: "My phone is not working." (আমার ফোন কাজ করছে না), "I lost my book." (আমার বই হারিয়ে গেছে), "I am feeling sick." (আমার শরীর খারাপ লাগছে)।',
         'সাহায্য চাইতে: "Can you help me, please?" (দয়া করে সাহায্য করবেন?)। সমাধান দিতে: "You should …" (তোমার … করা উচিত) — "You should drink water." (তোমার পানি খাওয়া উচিত), "You should go to the doctor." (তোমার ডাক্তারের কাছে যাওয়া উচিত)।',
         'সমস্যা মিটে গেলে বলি: "Thank you! The problem is solved." (ধন্যবাদ! সমস্যা মিটে গেছে)। আর সমস্যা এখনো থাকলে: "The problem is still there." (সমস্যাটি এখনো আছে)।',
+        "সমস্যার কথা বলার সময় প্রথমে সহজ বাক্যে সমস্যাটি বলুন, তারপর সাহায্য চান: “I have lost my bag. Can you help me?” বাস মিস করা, মোবাইলে চার্জ শেষ হওয়া বা ঠিকানা ভুলে যাওয়ার মতো সাধারণ সমস্যা নিয়ে বাক্য অনুশীলন করুন। শান্তভাবে ও স্পষ্ট করে বললে অপরিচিত মানুষও সাহায্য করতে এগিয়ে আসে।",
       ],
       introEn: [
         'To talk about an everyday problem, say: "I have a problem." Then say what it is: "My phone is not working.", "I lost my book.", "I am feeling sick."',
         'To ask for help: "Can you help me, please?" To offer a solution: "You should …" — "You should drink water.", "You should go to the doctor."',
         'When the problem is fixed, say: "Thank you! The problem is solved." If it is still there: "The problem is still there."',
+        "When describing a problem, first state it in a simple sentence, then ask for help: “I have lost my bag. Can you help me?” Practise sentences about common problems like missing a bus, a phone battery running out, or forgetting an address. Speaking calmly and clearly encourages even strangers to help.",
       ],
       phrases: [
         { en: 'I have a problem. My phone is not working.', bn: 'আমার একটি সমস্যা আছে। আমার ফোন কাজ করছে না।' },
@@ -10027,11 +10063,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'a/an অনির্দিষ্ট একটি বোঝায়: স্বরধ্বনি দিয়ে শুরু হলে an — an apple, an hour; ব্যঞ্জনধ্বনি দিয়ে শুরু হলে a — a book, a teacher। বর্ণ নয়, ধ্বনি দেখে ঠিক করি।',
         'নির্দিষ্ট কিছু বোঝাতে the — "the book on the table" (টেবিলের উপর রাখা বইটি)। একটিমাত্র জিনিসের আগেও the — "The sun rises in the east." (সূর্য পূর্ব দিকে ওঠে)।',
         'honest-এর h উচ্চারিত হয় না — তাই an honest girl। আর hour-এর h-ও উচ্চারিত হয় না — an hour। ধ্বনি শুনে a না an ঠিক করি, বানান দেখে নয়।',
+        "a ও an-এর বাছাই বর্ণ দিয়ে নয়, ধ্বনি দিয়ে হয় — vowel ধ্বনি দিয়ে শুরু হলে an: an hour, an honest man। নির্দিষ্ট বা আগে উল্লেখ করা জিনিসের আগে the বসে, আর সাধারণ অর্থে অনেক ক্ষেত্রে কোনো article বসে না: “I like music”। প্রতিদিন নিজের চারপাশের জিনিস নিয়ে a, an ও the দিয়ে বাক্য বানালে নিয়মটি অভ্যাসে পরিণত হবে।",
       ],
       introEn: [
         'a/an means one, not specific: use an before a vowel sound — an apple, an hour; a before a consonant sound — a book, a teacher. Judge by the sound, not the letter.',
         'Use the for something specific — "the book on the table". The also goes before the only one of its kind — "The sun rises in the east."',
         'In honest the h is silent — so "an honest girl". The h in hour is silent too — "an hour". Choose a or an by the sound you hear, not by the spelling.',
+        "Choosing between a and an depends on sound, not spelling — use an before a vowel sound: an hour, an honest man. Use the before a specific or previously mentioned thing, and often no article at all in a general sense: “I like music”. Making sentences with a, an and the about things around you every day turns the rule into a habit.",
       ],
       phrases: [
         { en: 'An apple a day keeps the doctor away.', bn: 'প্রতিদিন একটি আপেল ডাক্তারকে দূরে রাখে।' },
@@ -10499,11 +10537,13 @@ export const SPEAK_UNITS: SpeakUnit[] = [
         'স্থান: in (ভেতরে/বড় জায়গা) — in Dhaka, in the room; on (উপরে) — on the table; at (নির্দিষ্ট স্থান) — at school, at home।',
         'সময়: in (মাস/বছর) — in January; on (দিন) — on Friday; at (ঘড়ির সময়) — at 8 o’clock। ছোট থেকে বড়: at (ঘড়ির সময়) → on (দিন) → in (মাস/বছর)।',
         'স্থির বাক্যাংশ: in front of (সামনে), next to (পাশে), behind (পেছনে) — "The bank is in front of the market." "The hospital is next to the school."।',
+        "সময়ের ক্ষেত্রে মনে রাখুন: দিন ও তারিখের আগে on, মাস ও বছরের আগে in, নির্দিষ্ট ঘড়ির সময়ের আগে at — তবে at night একটি ব্যতিক্রম। জায়গার ক্ষেত্রে in মানে ভেতরে, on মানে ওপরে লেগে থাকা, at মানে নির্দিষ্ট বিন্দুতে। নিজের ঘরের জিনিসপত্র কোথায় আছে তা এই শব্দগুলো দিয়ে বর্ণনা করে অনুশীলন করুন।",
       ],
       introEn: [
         'Place: in (inside / big places) — in Dhaka, in the room; on (on top) — on the table; at (a point) — at school, at home.',
         'Time: in (months/years) — in January; on (days) — on Friday; at (clock time) — at 8 o’clock. From small to big: at (clock time) → on (day) → in (month/year).',
         'Fixed phrases: in front of, next to, behind — "The bank is in front of the market." "The hospital is next to the school."',
+        "For time, remember: on before days and dates, in before months and years, at before a specific clock time — but at night is an exception. For place, in means inside, on means touching a surface, and at means at a specific point. Practise by describing where things in your room are using these words.",
       ],
       phrases: [
         { en: 'I live in Chattogram.', bn: 'আমি চট্টগ্রামে থাকি।' },

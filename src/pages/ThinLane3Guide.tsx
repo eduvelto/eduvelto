@@ -83,8 +83,8 @@ export default function ThinLane3Guide({
       aria-label={lang === 'bn' ? heading.bn : heading.en}
       style={{
         maxWidth: 880,
-        margin: '8px auto 40px',
-        padding: '0 16px',
+        margin: '28px auto 0',
+        padding: 0,
         fontFamily: 'system-ui, sans-serif',
       }}
     >

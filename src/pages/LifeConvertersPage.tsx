@@ -7,6 +7,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import ShareButton from '../components/ShareButton';
 import { Link } from '../components/LangLink';
@@ -420,6 +421,12 @@ export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'li
                 en: 'Watch the decimal places before using a result. Converting a small value into a larger unit can produce many decimal places, while converting a large value into a smaller unit produces a very large number — both are normal. For cooking, measured doses or land calculations, convert the result back and check that the original value returns; if it matches, the calculation is consistent. Temperature does not scale by simple multiplication because the zero point also shifts, so Celsius to Fahrenheit does not grow in direct proportion. Local land units can vary a little by area, so before a deed or a purchase it is wise to compare with the measure commonly used locally.',
               })}
             </p>
+            <p style={{ margin: '0 0 12px' }}>
+              {t({
+                bn: 'কয়েকটি পরিচিত হিসাব মনে রাখলে ফলাফল যাচাই সহজ হয়। দৈর্ঘ্যে ১ মাইল প্রায় ১.৬১ কিলোমিটার, ১ ফুট ঠিক ১২ ইঞ্চি এবং ১ গজ সমান ৩ ফুট। ওজনে ১ কেজি প্রায় ২.২ পাউন্ড, আর দেশি হিসাবে ১ মণ সমান ৪০ সের। গতিতে ঘণ্টায় ৬০ কিলোমিটার মানে প্রতি সেকেন্ডে প্রায় ১৬.৭ মিটার। একটি সাধারণ ভুল হলো ক্ষেত্রফলের একককে দৈর্ঘ্যের এককের সঙ্গে গুলিয়ে ফেলা — বর্গফুট আর ফুট এক জিনিস নয়, তাই জমি বা ঘরের মাপে আগে দেখে নিন মানটি দৈর্ঘ্য নাকি ক্ষেত্রফল। রান্নার মাপে কাপ, টেবিল চামচ ও মিলিলিটার বদলানোর সময়ও একই সতর্কতা দরকার, কারণ শুকনো ও তরল উপকরণের ঘনত্ব আলাদা হয়।',
+                en: 'A few familiar conversions make it easy to sanity-check a result. For length, 1 mile is about 1.61 kilometres, 1 foot is exactly 12 inches and 1 yard equals 3 feet. For weight, 1 kilogram is about 2.2 pounds, and in local units 1 mon equals 40 ser. For speed, 60 kilometres per hour is about 16.7 metres per second. A common mistake is mixing up area units with length units — square feet and feet are not the same thing, so for land or room measurements first check whether your value is a length or an area. The same care applies when converting cups, tablespoons and millilitres in cooking, because dry and liquid ingredients have different densities.',
+              })}
+            </p>
             <p style={{ margin: 0 }}>
               <strong>{t({ bn: 'দেশি একক আছে কি?', en: 'Are local Bangladeshi units included?' })}</strong>{' '}
               {t({ bn: 'হ্যাঁ, ওজনে মণ, সের ও তোলা এবং ক্ষেত্রফলে কাঠা, বিঘা ও শতাংশ আছে।', en: 'Yes — mon, ser and tola for weight, and katha, bigha and decimal for area.' })}
@@ -427,6 +434,7 @@ export default function LifeConvertersPage({ variant = 'life' }: { variant?: 'li
           </section>
         </>
       ) : null}
+      {isTool ? null : <ThinLane3Guide cluster="life" slug="life/converters" />}
     </PageShell>
   );
 }

@@ -28,8 +28,8 @@ export default function GameGuide({ slug }: { slug: string }) {
       aria-label={bn ? `${name} — খেলার নিয়ম ও কৌশল` : `${name} — how to play and tips`}
       style={{
         maxWidth: 880,
-        margin: '8px auto 40px',
-        padding: '0 16px',
+        margin: '28px auto 0',
+        padding: 0,
         fontFamily: 'system-ui, sans-serif',
       }}
     >

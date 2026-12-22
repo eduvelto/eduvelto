@@ -33,6 +33,8 @@ import { useLocation } from 'react-router-dom';
 import { Link } from '../components/LangLink';
 import { loginState } from '../lib/loginReturn';
 import { PageShell } from '../components/PageShell';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { JOBS_COMMON_BUFFER_GUIDE } from '../lib/thin300Lane4Guides';
 import { Card, Chip, LinkButton, Reveal } from '../components/ui';
 import { useAuth } from '../lib/auth';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -326,6 +328,7 @@ export default function JobsCommonPage() {
           </p>
         </Card>
       </Reveal>
+      <ThinGuideSection guide={JOBS_COMMON_BUFFER_GUIDE} />
     </PageShell>
   );
 }

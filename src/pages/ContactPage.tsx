@@ -25,6 +25,8 @@ import { useAuth } from '../lib/auth';
 import { PageShell } from '../components/PageShell';
 import { AlertBox, Button } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 export default function ContactPage() {
   const { user, profile } = useAuth();
@@ -205,6 +207,7 @@ export default function ContactPage() {
           en: 'Your message is visible only to Eduvelto’s owner, admins and moderators.',
         })}
       </p>
+      <ThinGuideSection guide={TRUST_GUIDES['contact']} />
     </PageShell>
   );
 }

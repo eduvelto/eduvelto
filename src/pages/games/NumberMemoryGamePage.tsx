@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { toBnDigits } from '../../lib/games';
@@ -202,6 +203,7 @@ export default function NumberMemoryGamePage() {
           : 'This test also lives on the Human Benchmark page — your best score is shared between the two.'}{' '}
         <Link to="/games/human-benchmark">{bn ? 'হিউম্যান বেঞ্চমার্ক খুলুন' : 'Open Human Benchmark'}</Link>
       </p>
+      <GameGuide slug="number-memory" />
     </PageShell>
   );
 }

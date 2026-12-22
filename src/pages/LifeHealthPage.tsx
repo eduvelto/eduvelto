@@ -1,6 +1,7 @@
 import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { HealthDisclaimer, AccuracyNote } from '../components/HealthDisclaimer';
 import { LIFE_SOURCES } from '../lib/lifeContent';
@@ -231,6 +232,7 @@ export default function LifeHealthPage() {
           })}
         </p>
       </section>
+      <ThinLane3Guide cluster="life" slug="life/health" />
     </PageShell>
   );
 }

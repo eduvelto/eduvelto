@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
@@ -355,6 +356,7 @@ export default function Game2048Page() {
           ? ''
           : ''}
       </p>
+      <GameGuide slug="2048" />
     </PageShell>
   );
 }

@@ -10,6 +10,8 @@
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 function Section({
   bn,
@@ -158,6 +160,7 @@ export default function DisclaimerPage() {
           <li>Eduvelto-র পাতা ও অফিসিয়াল বিজ্ঞপ্তির মধ্যে অমিল থাকলে অফিসিয়াল বিজ্ঞপ্তিই অনুসরণ করুন — আর যোগাযোগের পাতা দিয়ে আমাদের জানান, যাতে পাতাটি ঠিক করা যায়।</li>
         </ol>
       </Section>
+      <ThinGuideSection guide={TRUST_GUIDES['disclaimer']} />
     </PageShell>
   );
 }

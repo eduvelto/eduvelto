@@ -217,8 +217,6 @@ const ColorBlindGamePage = lazy(() => import('./pages/games/ColorBlindGamePage')
 const Drive3DGamePage = lazy(() => import('./pages/games/Drive3DGamePage'));
 const NumberMemoryGamePage = lazy(() => import('./pages/games/NumberMemoryGamePage'));
 const WordScrambleGamePage = lazy(() => import('./pages/games/WordScrambleGamePage'));
-const GameGuide = lazy(() => import('./pages/games/GameGuide'));
-const ThinLane3Guide = lazy(() => import('./pages/ThinLane3Guide'));
 const CreatorHubPage = lazy(() => import('./pages/CreatorHubPage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
@@ -1463,29 +1461,29 @@ export default function App() {
             least-squares /games/circle 301s to /games/perfect-circle
             (server + client, 7 Dec 2026, coordinator #8) — the old
             page was removed. */}
-        <Route path="games" element={<><GamesHubPage /><ThinLane3Guide cluster="hub" slug="games" /></>} />
-        <Route path="games/wordle" element={<><WordleGamePage /><GameGuide slug="wordle" /></>} />
+        <Route path="games" element={<GamesHubPage />} />
+        <Route path="games/wordle" element={<WordleGamePage />} />
         <Route path="games/circle" element={<Navigate to="../games/perfect-circle" replace />} />
-        <Route path="games/amar-jibon" element={<><AmarJibonGamePage /><GameGuide slug="amar-jibon" /></>} />
-        <Route path="games/amar-jibon-3d" element={<><AmarJibon3DGamePage /><GameGuide slug="amar-jibon-3d" /></>} />
+        <Route path="games/amar-jibon" element={<AmarJibonGamePage />} />
+        <Route path="games/amar-jibon-3d" element={<AmarJibon3DGamePage />} />
         <Route path="games/life" element={<Navigate to="../games/amar-jibon" replace />} />
-        <Route path="games/2048" element={<><Game2048Page /><GameGuide slug="2048" /></>} />
-        <Route path="games/sudoku" element={<><SudokuGamePage /><GameGuide slug="sudoku" /></>} />
-        <Route path="games/reaction" element={<><ReactionGamePage /><GameGuide slug="reaction" /></>} />
-        <Route path="games/math-duel" element={<><MathDuelGamePage /><GameGuide slug="math-duel" /></>} />
-        <Route path="games/perfect-circle" element={<><PerfectCircleGamePage /><GameGuide slug="perfect-circle" /></>} />
-        <Route path="games/infinite-alchemy" element={<><InfiniteAlchemyGamePage /><GameGuide slug="infinite-alchemy" /></>} />
-        <Route path="games/human-benchmark" element={<><HumanBenchmarkGamePage /><GameGuide slug="human-benchmark" /></>} />
-        <Route path="games/spend-billionaire-money" element={<><SpendBillionGamePage /><GameGuide slug="spend-billionaire-money" /></>} />
-        <Route path="games/suika" element={<><SuikaGamePage /><GameGuide slug="suika" /></>} />
-        <Route path="games/password-game" element={<><PasswordGamePage /><GameGuide slug="password-game" /></>} />
-        <Route path="games/higher-or-lower" element={<><HigherLowerGamePage /><GameGuide slug="higher-or-lower" /></>} />
-        <Route path="games/map-pin" element={<><MapPinGamePage /><GameGuide slug="map-pin" /></>} />
-        <Route path="games/runner" element={<><RunnerGamePage /><GameGuide slug="runner" /></>} />
-        <Route path="games/color-blind" element={<><ColorBlindGamePage /><GameGuide slug="color-blind" /></>} />
-        <Route path="games/drive-3d" element={<><Drive3DGamePage /><GameGuide slug="drive-3d" /></>} />
-        <Route path="games/number-memory" element={<><NumberMemoryGamePage /><GameGuide slug="number-memory" /></>} />
-        <Route path="games/word-scramble" element={<><WordScrambleGamePage /><GameGuide slug="word-scramble" /></>} />
+        <Route path="games/2048" element={<Game2048Page />} />
+        <Route path="games/sudoku" element={<SudokuGamePage />} />
+        <Route path="games/reaction" element={<ReactionGamePage />} />
+        <Route path="games/math-duel" element={<MathDuelGamePage />} />
+        <Route path="games/perfect-circle" element={<PerfectCircleGamePage />} />
+        <Route path="games/infinite-alchemy" element={<InfiniteAlchemyGamePage />} />
+        <Route path="games/human-benchmark" element={<HumanBenchmarkGamePage />} />
+        <Route path="games/spend-billionaire-money" element={<SpendBillionGamePage />} />
+        <Route path="games/suika" element={<SuikaGamePage />} />
+        <Route path="games/password-game" element={<PasswordGamePage />} />
+        <Route path="games/higher-or-lower" element={<HigherLowerGamePage />} />
+        <Route path="games/map-pin" element={<MapPinGamePage />} />
+        <Route path="games/runner" element={<RunnerGamePage />} />
+        <Route path="games/color-blind" element={<ColorBlindGamePage />} />
+        <Route path="games/drive-3d" element={<Drive3DGamePage />} />
+        <Route path="games/number-memory" element={<NumberMemoryGamePage />} />
+        <Route path="games/word-scramble" element={<WordScrambleGamePage />} />
         <Route path="creator" element={<CreatorHubPage />} />
         <Route path="news/hsc-supplementary-exams-begin-2026" element={<NewsArticlePage slug="hsc-supplementary-exams-begin-2026" />} />
         <Route path="news/hsc-reassessment-results-2026" element={<NewsArticlePage slug="hsc-reassessment-results-2026" />} />
@@ -1603,7 +1601,7 @@ export default function App() {
         <Route path="news/anso-cas-twas-unesco-phd-scholarship-2027" element={<NewsArticlePage slug="anso-cas-twas-unesco-phd-scholarship-2027" />} />
         {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
             one explicit route per guide (see src/lib/services.ts). */}
-        <Route path="services" element={<><ServicesHubPage /><ThinLane3Guide cluster="hub" slug="services" /></>} />
+        <Route path="services" element={<ServicesHubPage />} />
         <Route path="services/khatian-namjari" element={<ServicesDetailPage slug="khatian-namjari" />} />
         <Route path="services/nid-correction" element={<ServicesDetailPage slug="nid-correction" />} />
         <Route path="services/e-passport-guide" element={<ServicesDetailPage slug="e-passport-guide" />} />
@@ -1741,16 +1739,16 @@ export default function App() {
         <Route path="health/doctors" element={<HealthDoctorsPage />} />
         <Route path="health/hospitals" element={<HealthHospitalsPage />} />
         <Route path="health/report" element={<HealthReportPage />} />
-        <Route path="life" element={<><LifeHubPage /><ThinLane3Guide cluster="life" slug="life" /></>} />
-        <Route path="life/budget" element={<><LifeBudgetPage /><ThinLane3Guide cluster="life" slug="life/budget" /></>} />
-        <Route path="life/calculators" element={<><LifeCalculatorsPage /><ThinLane3Guide cluster="life" slug="life/calculators" /></>} />
-        <Route path="life/converters" element={<><LifeConvertersPage /><ThinLane3Guide cluster="life" slug="life/converters" /></>} />
-        <Route path="life/planner" element={<><LifePlannerPage /><ThinLane3Guide cluster="life" slug="life/planner" /></>} />
-        <Route path="life/pdf-tools" element={<><LifePdfToolsPage /><ThinLane3Guide cluster="life" slug="life/pdf-tools" /></>} />
-        <Route path="life/health" element={<><LifeHealthPage /><ThinLane3Guide cluster="life" slug="life/health" /></>} />
-        <Route path="life/government" element={<><LifeGovernmentPage /><ThinLane3Guide cluster="life" slug="life/government" /></>} />
-        <Route path="life/travel" element={<><LifeTravelPage /><ThinLane3Guide cluster="life" slug="life/travel" /></>} />
-        <Route path="life/services" element={<><LifeServicesPage /><ThinLane3Guide cluster="life" slug="life/services" /></>} />
+        <Route path="life" element={<LifeHubPage />} />
+        <Route path="life/budget" element={<LifeBudgetPage />} />
+        <Route path="life/calculators" element={<LifeCalculatorsPage />} />
+        <Route path="life/converters" element={<LifeConvertersPage />} />
+        <Route path="life/planner" element={<LifePlannerPage />} />
+        <Route path="life/pdf-tools" element={<LifePdfToolsPage />} />
+        <Route path="life/health" element={<LifeHealthPage />} />
+        <Route path="life/government" element={<LifeGovernmentPage />} />
+        <Route path="life/travel" element={<LifeTravelPage />} />
+        <Route path="life/services" element={<LifeServicesPage />} />
         {/* 100-Tools Project, Phase 1 (26 Nov 2026): /:lang/tools hub
             + slug-driven detail page (one component, all 105 tools). */}
         <Route path="tools" element={<ToolsHubPage />} />

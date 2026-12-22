@@ -9,6 +9,7 @@
 // are the player's own — no invented scores.
 import { useEffect, useRef, useState } from 'react';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { toBnDigits } from '../../lib/games';
@@ -414,6 +415,7 @@ export default function Drive3DGamePage() {
         nextGameName={bn ? 'ওয়ার্ডল' : 'Wordle'}
         gameRef={mountRef}
       />
+      <GameGuide slug="drive-3d" />
     </PageShell>
   );
 }

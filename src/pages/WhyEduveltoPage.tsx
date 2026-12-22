@@ -17,6 +17,8 @@
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { useLanguage } from '../i18n/LanguageContext';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 const NAVY = '#0A1F44';
 const GREEN = '#137333';
@@ -157,6 +159,7 @@ export default function WhyEduveltoPage() {
           {t({ bn: 'Eduvelto সম্পর্কে আরও জানুন →', en: 'Learn more about Eduvelto →' })}
         </Link>
       </p>
+      <ThinGuideSection guide={TRUST_GUIDES['why-eduvelto']} />
     </PageShell>
   );
 }

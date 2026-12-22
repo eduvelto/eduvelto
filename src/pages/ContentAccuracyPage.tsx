@@ -11,6 +11,8 @@
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 function Section({
   bn,
@@ -142,6 +144,7 @@ export default function ContentAccuracyPage() {
           <li>ভুল পেলে যোগাযোগ পাতার ইমেইলে (ahmmizan23@gmail.com) জানান — সংশোধনের প্রক্রিয়া সম্পাদকীয় নীতিতে লেখা আছে।</li>
         </ul>
       </Section>
+      <ThinGuideSection guide={TRUST_GUIDES['content-accuracy']} />
     </PageShell>
   );
 }

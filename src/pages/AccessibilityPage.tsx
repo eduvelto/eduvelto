@@ -9,6 +9,8 @@
 import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 function Section({ bn, en, children }: { bn: string; en: string; children: React.ReactNode }) {
   const { lang } = useLanguage();
@@ -144,6 +146,7 @@ export default function AccessibilityPage() {
           </p>
         )}
       </Section>
+      <ThinGuideSection guide={TRUST_GUIDES['accessibility']} />
     </PageShell>
   );
 }

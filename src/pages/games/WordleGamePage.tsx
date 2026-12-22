@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
@@ -481,6 +482,7 @@ export default function WordleGamePage() {
           ? 'সব শব্দ Eduvelto অভিধান থেকে নেওয়া — কোনো শব্দ বানানো নয়। প্রতিদিনের শব্দটি ঢাকা সময় অনুযায়ী বদলায়।'
           : 'Every word comes from the Eduvelto dictionary — no word is invented. The daily word changes by Dhaka time.'}
       </p>
+      <GameGuide slug="wordle" />
     </PageShell>
   );
 }

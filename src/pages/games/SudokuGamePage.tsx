@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
@@ -404,6 +405,7 @@ export default function SudokuGamePage() {
           ? 'প্রতিটি ধাঁধা এখানেই তৈরি হয়, একটাই সমাধান থাকে।'
           : 'Every puzzle is generated here, with exactly one solution.'}
       </p>
+      <GameGuide slug="sudoku" />
     </PageShell>
   );
 }

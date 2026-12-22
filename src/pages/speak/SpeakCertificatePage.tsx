@@ -40,6 +40,8 @@ import {
   type SpeakCertificateRecord,
 } from '../../lib/speakCertificate';
 import type { SpeakUnitId } from '../../lib/speakExam';
+import ThinGuideSection from '../../components/ThinGuideSection';
+import { SPEAK_GUIDES } from '../../lib/thinLane5Guides';
 
 type UnitState = {
   eligibility: SpeakCertificateEligibility | null;
@@ -382,6 +384,7 @@ export default function SpeakCertificatePage() {
           {lang === 'bn' ? 'Eduvelto Speak-এ ফিরে যান' : 'Back to Eduvelto Speak'}
         </LinkButton>
       </p>
+      <ThinGuideSection guide={SPEAK_GUIDES['certificate']} />
     </PageShell>
   );
 }

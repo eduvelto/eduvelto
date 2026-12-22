@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
@@ -277,6 +278,7 @@ export default function ReactionGamePage() {
           ? 'মানুষের গড় রিঅ্যাকশন টাইম প্রায় ২৫০ মিলিসেকেন্ড।'
           : 'The average human reaction time is about 250 ms.'}
       </p>
+      <GameGuide slug="reaction" />
     </PageShell>
   );
 }

@@ -18,6 +18,8 @@ import { useLanguage } from '../i18n/LanguageContext';
 import DonationMethods from '../components/DonationMethods';
 import DonationForm from '../components/DonationForm';
 import SupportersWall from '../components/SupportersWall';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 export default function SupportPage() {
   const { t } = useLanguage();
@@ -94,6 +96,7 @@ export default function SupportPage() {
           </Link>
         </p>
       </Card>
+      <ThinGuideSection guide={TRUST_GUIDES['support']} />
     </PageShell>
   );
 }

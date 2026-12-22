@@ -51,6 +51,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { SYLLABUS_MOCK_GUIDES } from '../lib/thinLane4Guides';
 import { SYLLABUS_MOCK_HUB_GUIDE } from '../lib/thinLane4bGuides';
+import { SYLLABUS_MOCK_BUFFER_GUIDES } from '../lib/thin300Lane4Guides';
 import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS } from '../lib/publicBcsEnglish';
 import {
   BANK_STATE,
@@ -538,6 +539,9 @@ export default function SyllabusMockPage() {
             <ThinGuideSection guide={SYLLABUS_MOCK_HUB_GUIDE} />
           ) : SYLLABUS_MOCK_GUIDES[examSlug] ? (
             <ThinGuideSection guide={SYLLABUS_MOCK_GUIDES[examSlug]} />
+          ) : null}
+          {exam && SYLLABUS_MOCK_BUFFER_GUIDES[examSlug] ? (
+            <ThinGuideSection guide={SYLLABUS_MOCK_BUFFER_GUIDES[examSlug]} />
           ) : null}
 
           <Card style={{ marginBottom: 12 }}>

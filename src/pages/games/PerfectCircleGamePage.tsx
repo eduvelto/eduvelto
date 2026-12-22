@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
@@ -278,6 +279,7 @@ export default function PerfectCircleGamePage() {
           {bn ? '← সব গেম' : '← All games'}
         </Link>
       </p>
+      <GameGuide slug="perfect-circle" />
     </PageShell>
   );
 }

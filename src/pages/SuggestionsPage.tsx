@@ -21,6 +21,8 @@ import { PageShell } from '../components/PageShell';
 import { Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { TRUST_GUIDES } from '../lib/thinLane5Guides';
 
 /** Planned categories — NOT available yet. Each card carries the
  *  coming-soon chip and no question count, no PDF link, no price
@@ -106,6 +108,7 @@ export default function SuggestionsPage() {
           </Link>
         </p>
       </div>
+      <ThinGuideSection guide={TRUST_GUIDES['suggestions']} />
     </PageShell>
   );
 }

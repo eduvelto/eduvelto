@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { LIFE_GUIDES } from '../lib/thinLane4Guides';
@@ -495,6 +496,7 @@ export default function LifeBudgetPage() {
           en: 'Disclaimer: this is a planning aid only, not financial advice. No savings or investment outcome is guaranteed.',
         })}
       </p>
+      <ThinLane3Guide cluster="life" slug="life/budget" />
     </PageShell>
   );
 }

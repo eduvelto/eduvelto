@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { LIFE_GUIDES } from '../lib/thinLane4Guides';
@@ -260,6 +261,7 @@ export default function LifePlannerPage() {
           en: 'Privacy: your tasks are stored only in this device’s browser. Clearing browser data will delete them.',
         })}
       </p>
+      <ThinLane3Guide cluster="life" slug="life/planner" />
     </PageShell>
   );
 }

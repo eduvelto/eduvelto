@@ -20,6 +20,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import {
@@ -628,6 +629,7 @@ export default function AmarJibonGamePage() {
     return (
       <PageShell titleBn="আমার জীবন" titleEn="My Life" wide maxWidth={720}>
         <p style={{ color: 'var(--muted)', fontSize: 15 }}>{s.loading}</p>
+        <GameGuide slug="amar-jibon" />
       </PageShell>
     );
   }
@@ -963,6 +965,7 @@ export default function AmarJibonGamePage() {
           ← {s.allGames}
         </Link>
       </p>
+      <GameGuide slug="amar-jibon" />
     </PageShell>
   );
 }

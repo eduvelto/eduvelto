@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import AdSlot from '../components/AdSlot';
 import RewardedAdButton from '../components/RewardedAdButton';
@@ -400,6 +401,7 @@ export default function LifePdfToolsPage() {
       <ThinGuideSection guide={LIFE_GUIDES['pdf-tools']} />
 
       <AdSlot placement="in-content-2" />
+      <ThinLane3Guide cluster="life" slug="life/pdf-tools" />
     </PageShell>
   );
 }

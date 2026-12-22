@@ -1,6 +1,7 @@
 import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { ToolIcon } from '../components/ToolIcon';
 import { TOOLS_META, TOOL_CATEGORY_META } from '../lib/toolsMeta';
 import { isRiskyToolSlug } from '../lib/riskyTools';
@@ -165,6 +166,7 @@ export default function LifeHubPage() {
           en: 'Note: service links here are for information only; terms or fees may change, so please verify on the official site before use.',
         })}
       </p>
+      <ThinLane3Guide cluster="life" slug="life" />
     </PageShell>
   );
 }

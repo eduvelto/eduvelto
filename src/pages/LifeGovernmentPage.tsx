@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { lifeSource } from '../lib/lifeContent';
 
@@ -274,6 +275,7 @@ export default function LifeGovernmentPage() {
           en: 'Government rules and fees can change. If anything on this page differs from the official site, the official site is correct.',
         })}
       </p>
+      <ThinLane3Guide cluster="life" slug="life/government" />
     </PageShell>
   );
 }

@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { toBnDigits } from '../../lib/games';
@@ -658,6 +659,7 @@ export default function AmarJibon3DGamePage() {
         nextGameName={bn ? 'থ্রিডি ড্রাইভ' : '3D Drive'}
         gameRef={mountRef}
       />
+      <GameGuide slug="amar-jibon-3d" />
     </PageShell>
   );
 }

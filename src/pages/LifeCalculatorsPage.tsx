@@ -7,6 +7,7 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { LIFE_GUIDES } from '../lib/thinLane4Guides';
@@ -609,6 +610,7 @@ export default function LifeCalculatorsPage() {
       <AgeSection />
       <BmiSection />
       <ThinGuideSection guide={LIFE_GUIDES.calculators} />
+      <ThinLane3Guide cluster="life" slug="life/calculators" />
     </PageShell>
   );
 }

@@ -1,6 +1,7 @@
 import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 
 // Eduvelto Life services directory (§3C) — /life/services.
@@ -172,6 +173,7 @@ export default function LifeServicesPage() {
           en: 'Caution: if anyone asks for money for a service or sends a suspicious link, do not proceed without verifying on the official site.',
         })}
       </p>
+      <ThinLane3Guide cluster="life" slug="life/services" />
     </PageShell>
   );
 }

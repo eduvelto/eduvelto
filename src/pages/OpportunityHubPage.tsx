@@ -41,6 +41,8 @@ import {
   type OpportunityType,
 } from '../lib/opportunities';
 import { loadHubOpportunities } from '../lib/opportunitiesData';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { OPPORTUNITY_HUB_BUFFER_GUIDE } from '../lib/thin300Lane4Guides';
 
 const STATUS_FILTERS: Array<{ key: OpportunityStatus | null; bn: string; en: string }> = [
   { key: null, bn: 'সব অবস্থা', en: 'All statuses' },
@@ -364,6 +366,8 @@ export default function OpportunityHubPage() {
           </p>
         </>
       )}
+
+      <ThinGuideSection guide={OPPORTUNITY_HUB_BUFFER_GUIDE} />
 
       <h2 style={{ fontSize: 20, margin: '32px 0 4px', color: 'var(--heading)' }}>
         {t({ bn: 'প্রস্তুতির টুল ও গাইড', en: 'Preparation tools & guides' })}

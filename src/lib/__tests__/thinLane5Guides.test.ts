@@ -7,6 +7,8 @@ import {
   ALL_THIN_LANE5_GUIDES,
   DICTIONARY_UTILITY_GUIDES,
   HUB_GUIDES,
+  SPEAK_GUIDES,
+  TRUST_GUIDES,
 } from '../thinLane5Guides';
 import { thinGuideWordCount } from '../thinLane4Guides';
 
@@ -26,6 +28,16 @@ const WIRED: Array<[string, string]> = [
   ['src/pages/FreeQuizPage.tsx', "HUB_GUIDES['free-quiz']"],
   ['src/pages/AiAssistantPage.tsx', "HUB_GUIDES['ai-assistant']"],
   ['src/pages/CustomPaperPage.tsx', "HUB_GUIDES['custom-paper']"],
+  ['src/pages/speak/SpeakGamesPage.tsx', "SPEAK_GUIDES['games']"],
+  ['src/pages/speak/SpeakCertificatePage.tsx', "SPEAK_GUIDES['certificate']"],
+  ['src/pages/WhyEduveltoPage.tsx', "TRUST_GUIDES['why-eduvelto']"],
+  ['src/pages/SuggestionsPage.tsx', "TRUST_GUIDES['suggestions']"],
+  ['src/pages/SupportPage.tsx', "TRUST_GUIDES['support']"],
+  ['src/pages/DisclaimerPage.tsx', "TRUST_GUIDES['disclaimer']"],
+  ['src/pages/AccessibilityPage.tsx', "TRUST_GUIDES['accessibility']"],
+  ['src/pages/CertificatePolicyPage.tsx', "TRUST_GUIDES['certificate-policy']"],
+  ['src/pages/ContactPage.tsx', "TRUST_GUIDES['contact']"],
+  ['src/pages/ContentAccuracyPage.tsx', "TRUST_GUIDES['content-accuracy']"],
 ];
 
 describe('thin lane5 guides', () => {
@@ -38,7 +50,12 @@ describe('thin lane5 guides', () => {
       'ai-assistant', 'creator', 'custom-paper', 'free-quiz',
       'install', 'omr', 'sports',
     ]);
-    expect(ALL_THIN_LANE5_GUIDES).toHaveLength(15);
+    expect(Object.keys(SPEAK_GUIDES).sort()).toEqual(['certificate', 'games']);
+    expect(Object.keys(TRUST_GUIDES).sort()).toEqual([
+      'accessibility', 'certificate-policy', 'contact', 'content-accuracy',
+      'disclaimer', 'suggestions', 'support', 'why-eduvelto',
+    ]);
+    expect(ALL_THIN_LANE5_GUIDES).toHaveLength(25);
   });
 
   it('each guide adds substantial bn+en text', () => {

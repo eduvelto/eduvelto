@@ -35,6 +35,7 @@ import { admissionUnitProfile } from '../lib/admissionUnitData';
 import { admissionUnitGuide, ckruetGuide } from '../lib/thinGuideEnrichment';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { CKRUET_EXTRA_GUIDE } from '../lib/thinRemainingLane3Guides';
+import { ADMISSION_BUFFER_GUIDES } from '../lib/thin300Lane4Guides';
 import {
   NURSING_EXAM,
   NURSING_SOURCES,
@@ -384,6 +385,10 @@ export default function AdmissionUnitPage() {
           </>
         );
       })()}
+
+      {ADMISSION_BUFFER_GUIDES[`${inst.slug}/${u.slug}`] ? (
+        <ThinGuideSection guide={ADMISSION_BUFFER_GUIDES[`${inst.slug}/${u.slug}`]} />
+      ) : null}
 
       <AdmissionFaq profile={profile} unitBn={u.bn} />
 

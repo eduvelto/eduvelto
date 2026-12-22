@@ -20,6 +20,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { useLanguage } from '../i18n/LanguageContext';
 import { langUrl } from '../lib/langRouting';
@@ -402,6 +403,7 @@ export default function GamesHubPage() {
           ? 'সব গেম লগইন ছাড়াই খেলা যায়'
           : 'All games play without login'}
       </p>
+      <ThinLane3Guide cluster="hub" slug="games" />
     </PageShell>
   );
 }

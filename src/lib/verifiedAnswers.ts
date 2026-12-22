@@ -19,6 +19,7 @@
 
 import { VERIFIED_ANSWERS_BATCH01 } from './verifiedAnswers-batch01';
 import { ANSWER_DEPTH_LANE2 } from './verifiedAnswersLane2';
+import { ANSWER_DEPTH_300 } from './verifiedAnswersDepth300';
 
 export interface VerifiedAnswerDetail {
   labelBn: string;
@@ -433,14 +434,18 @@ const VERIFIED_ANSWERS_BASE: VerifiedAnswer[] = [
 ];
 
 /**
- * Depth additions for the 39 thinnest indexable answers (22 Dec
- * 2026, thin-remaining lane 2 — see verifiedAnswersLane2.ts).
- * Appended as extra paragraphs, except five entries that replace a
- * near-duplicate restatement paragraph. The slim file only carries
- * first paragraphs, so it is unaffected.
+ * Depth additions for the thinnest indexable answers (22 Dec
+ * 2026 — see verifiedAnswersLane2.ts for the 39 under 250 Bangla
+ * words, then verifiedAnswersDepth300.ts for the remaining 55 at
+ * 250-299, lifting every indexable answer to 300+ words in both
+ * languages). Appended as extra paragraphs, except entries that
+ * replace a near-duplicate restatement paragraph. The slim file
+ * only carries first paragraphs, so it is unaffected.
  */
-export const VERIFIED_ANSWERS: VerifiedAnswer[] = VERIFIED_ANSWERS_BASE.map((a) => {
-  const depth = ANSWER_DEPTH_LANE2[a.slug];
+function applyDepth(
+  a: VerifiedAnswer,
+  depth: { bn: string[]; en: string[]; replaceIndex?: number } | undefined,
+): VerifiedAnswer {
   if (!depth) return a;
   if (depth.replaceIndex === undefined) {
     return { ...a, answerBn: [...a.answerBn, ...depth.bn], answerEn: [...a.answerEn, ...depth.en] };
@@ -450,7 +455,11 @@ export const VERIFIED_ANSWERS: VerifiedAnswer[] = VERIFIED_ANSWERS_BASE.map((a) 
   answerBn.splice(depth.replaceIndex, 1, ...depth.bn);
   answerEn.splice(depth.replaceIndex, 1, ...depth.en);
   return { ...a, answerBn, answerEn };
-});
+}
+
+export const VERIFIED_ANSWERS: VerifiedAnswer[] = VERIFIED_ANSWERS_BASE.map((a) =>
+  applyDepth(applyDepth(a, ANSWER_DEPTH_LANE2[a.slug]), ANSWER_DEPTH_300[a.slug]),
+);
 
 /** Every public route this hub adds (bn/en share the same path —
  *  the /:lang segment carries the language). */

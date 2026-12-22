@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../../components/LangLink';
 import { PageShell } from '../../components/PageShell';
+import GameGuide from './GameGuide';
 import { Breadcrumb } from '../../components/Breadcrumb';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { toBnDigits } from '../../lib/games';
@@ -205,6 +206,7 @@ export default function WordScrambleGamePage() {
           {feedback}
         </p>
       ) : null}
+      <GameGuide slug="word-scramble" />
     </PageShell>
   );
 }

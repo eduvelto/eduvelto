@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { EMERGENCY_NUMBERS, LIFE_SOURCES } from '../lib/lifeContent';
 
@@ -191,6 +192,7 @@ export default function LifeTravelPage() {
           })}
         </p>
       </section>
+      <ThinLane3Guide cluster="life" slug="life/travel" />
     </PageShell>
   );
 }

@@ -10,6 +10,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
+import ThinLane3Guide from './ThinLane3Guide';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Card, Chip } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -179,6 +180,7 @@ export default function ServicesHubPage() {
           ? 'সতর্কতা: কোনো সেবার জন্য টাকা চাওয়া হলে বা সন্দেহজনক লিংক পেলে অফিসিয়াল সাইটে যাচাই না করে এগোবেন না। সরকারি সাইটের ঠিকানা .gov.bd দিয়ে শেষ হয় (myGov ছাড়া)।'
           : 'Caution: if anyone asks for money for a service or sends a suspicious link, do not proceed without verifying on the official site. Official government sites end in .gov.bd (except myGov).'}
       </p>
+      <ThinLane3Guide cluster="hub" slug="services" />
     </PageShell>
   );
 }

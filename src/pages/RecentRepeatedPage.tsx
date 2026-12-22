@@ -26,6 +26,7 @@ import { AlertBox, Button, Card, Chip, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import ThinGuideSection from '../components/ThinGuideSection';
 import { RECENT_REPEATED_GUIDE } from '../lib/thinLane4Guides';
+import { RECENT_REPEATED_BUFFER_GUIDE } from '../lib/thin300Lane4Guides';
 import { PUBLIC_BCS_READING_PASSAGE, PUBLIC_BCS_TOPICS } from '../lib/publicBcsEnglish';
 import { PUBLIC_BCS_PYQ_SUBJECTS } from '../lib/publicBcsPyq';
 import { bnDigits } from '../lib/jobAdmissionPrep';
@@ -136,6 +137,7 @@ export default function RecentRepeatedPage() {
       ) : null}
 
       <ThinGuideSection guide={RECENT_REPEATED_GUIDE} />
+      <ThinGuideSection guide={RECENT_REPEATED_BUFFER_GUIDE} />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '16px 0' }}>
         <button
