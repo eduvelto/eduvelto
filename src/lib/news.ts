@@ -96,6 +96,35 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'national-vitamin-a-plus-campaign-29-december-2026',
+    categoryBn: 'স্বাস্থ্য', categoryEn: 'Health', date: '2026-12-22',
+    headlineBn: 'জাতীয় ভিটামিন এ প্লাস ক্যাম্পেইন ২৯ ডিসেম্বর, ৬–৫৯ মাস বয়সী শিশুদের ক্যাপসুল খাওয়ানো হবে',
+    headlineEn: 'National Vitamin A Plus Campaign on 29 December for Children Aged 6–59 Months',
+    seoTitleBn: 'ভিটামিন এ প্লাস ক্যাম্পেইন ২৯ ডিসেম্বর',
+    seoTitleEn: 'Vitamin A Plus Campaign 29 December',
+    summaryBn: 'মঙ্গলবার, ২৯ ডিসেম্বর ২০২৬ সকাল ৮টা থেকে বিকেল ৪টা পর্যন্ত সারা দেশে জাতীয় ভিটামিন এ প্লাস ক্যাম্পেইনের দ্বিতীয় রাউন্ড চলবে। ৬ থেকে ৫৯ মাস বয়সী শিশুদের বয়স অনুযায়ী নীল বা লাল ক্যাপসুল খাওয়ানো হবে; বাদ পড়া শিশুদের জন্য পরের চার দিন খোঁজ করে ক্যাপসুল দেওয়ার ব্যবস্থা থাকবে।',
+    summaryEn: 'The second round of the National Vitamin A Plus Campaign will run across Bangladesh on Tuesday, 29 December 2026, from 8am to 4pm. Children aged 6 to 59 months will receive a blue or red capsule according to age, and teams will search for missed children over the following four days.',
+    storyBn: [
+      'ঢাকা, ২২ ডিসেম্বর ২০২৬: জাতীয় ভিটামিন এ প্লাস ক্যাম্পেইনের দ্বিতীয় রাউন্ড অনুষ্ঠিত হবে মঙ্গলবার, ২৯ ডিসেম্বর ২০২৬। ওই দিন সকাল ৮টা থেকে বিকেল ৪টা পর্যন্ত সারা দেশের প্রায় ১ লাখ ২০ হাজার স্থায়ী কেন্দ্রে ৬ থেকে ৫৯ মাস বয়সী শিশুদের ভিটামিন এ ক্যাপসুল খাওয়ানো হবে। পাশাপাশি লঞ্চঘাট, ফেরিঘাট, বাসস্টেশন ও রেলস্টেশনসহ বিভিন্ন গুরুত্বপূর্ণ স্থানে ৫০০টি ভ্রাম্যমাণ কেন্দ্র থাকবে, যাতে যাতায়াতের পথে থাকা শিশুরাও কর্মসূচির বাইরে না থাকে। স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়ের সংবাদ সম্মেলনে স্বাস্থ্যমন্ত্রী সরদার মো. সাখাওয়াত হোসেন এই তথ্য জানান; সংবাদ সম্মেলনটি হয়েছিল সোমবার, ২১ ডিসেম্বর সচিবালয়ে। এবারের কর্মসূচিতে মোট ২ কোটি ২৭ লাখ ৬ হাজার ৩১৪ শিশুকে ক্যাপসুল খাওয়ানোর লক্ষ্য নির্ধারণ করা হয়েছে এবং ৯০ শতাংশের বেশি শিশুকে আওতায় আনার পরিকল্পনা রয়েছে।',
+      'বয়স অনুযায়ী ক্যাপসুলের রং ও মাত্রা আলাদা। ৬ থেকে ১১ মাস বয়সী ২৭ লাখ ৬৭ হাজার ১৭৮ শিশুকে দেওয়া হবে নীল রঙের ১ লাখ আন্তর্জাতিক একক (আইইউ) মাত্রার ক্যাপসুল। আর ১২ থেকে ৫৯ মাস বয়সী ১ কোটি ৯৯ লাখ ৩৯ হাজার ১৩৬ শিশুকে খাওয়ানো হবে লাল রঙের ২ লাখ আইইউ মাত্রার ক্যাপসুল। অভিভাবকদের শিশুর সঠিক বয়স জানিয়ে কেন্দ্রে নিয়ে যাওয়া জরুরি, কারণ বয়সের ভিত্তিতেই কোন ক্যাপসুলটি দেওয়া হবে তা নির্ধারিত হবে। ছয় মাসের কম বয়সী এবং পাঁচ বছরের বেশি বয়সী শিশুদের এই কর্মসূচিতে ক্যাপসুল খাওয়ানো হবে না। গত চার মাসের মধ্যে কোনো শিশু ভিটামিন এ ক্যাপসুল খেয়ে থাকলে তাকেও আবার ক্যাপসুল দেওয়া যাবে না, তাই সম্প্রতি ক্যাপসুল খাওয়ানো হয়ে থাকলে কেন্দ্রের কর্মীদের আগেই জানাতে হবে।',
+      'সাধারণ সর্দি-কাশি, ডায়রিয়া বা হামে আক্রান্ত শিশুদের ক্যাপসুল খাওয়ানো যাবে বলে সংবাদ সম্মেলনে জানানো হয়েছে। তবে গুরুতর অসুস্থ হয়ে হাসপাতালে ভর্তি থাকা শিশুর ক্ষেত্রে চিকিৎসকের পরামর্শ অনুযায়ী ব্যবস্থা নিতে হবে। নির্ধারিত দিনে কোনো শিশু বাদ পড়লে পরের চার দিন মাঠকর্মীরা বাড়ি বাড়ি গিয়ে খোঁজ করে ক্যাপসুল খাওয়াবেন। কর্মসূচির আগে প্রতিবন্ধী শিশুদের শনাক্ত করে তালিকাভুক্ত করার পরিকল্পনাও রয়েছে, যাতে দৃষ্টি, শ্রবণ, বাক্‌, শারীরিক, বুদ্ধিবৃত্তিক বা বহুমাত্রিক প্রতিবন্ধিতা থাকা শিশুরা বাদ না পড়ে। ভিটামিন এ শিশুদের রোগ প্রতিরোধক্ষমতা বাড়াতে, রাতকানা রোগ কমাতে এবং হাম ও ডায়রিয়াজনিত জটিলতার ঝুঁকি কমাতে গুরুত্বপূর্ণ ভূমিকা রাখে বলে স্বাস্থ্য কর্মকর্তারা জানিয়েছেন। তাই অভিভাবকদের ২৯ ডিসেম্বর কাছের কেন্দ্রে শিশুকে নিয়ে যাওয়ার প্রস্তুতি এখন থেকেই নিয়ে রাখার পরামর্শ দেওয়া হচ্ছে।',
+    ],
+    storyEn: [
+      'Dhaka, 22 December 2026: The second round of the National Vitamin A Plus Campaign will be held on Tuesday, 29 December 2026. From 8am to 4pm that day, children aged 6 to 59 months will be given vitamin A capsules at about 120,000 permanent centres across the country. Another 500 mobile centres will operate at places such as launch terminals, ferry terminals, bus stations and railway stations, so that children travelling with their families are not missed. Health and Family Welfare Minister Sardar Md Sakhawat Hossain announced the programme at a press conference at the Secretariat on Monday, 21 December. The target this round is to reach 22,706,314 children, with a plan to cover more than 90 percent of those eligible.',
+      'The colour and strength of the capsule depend on the child’s age. A total of 2,767,178 children aged 6 to 11 months will receive the blue capsule of 100,000 international units (IU). Another 19,939,136 children aged 12 to 59 months will receive the red capsule of 200,000 IU. Parents should tell centre staff the child’s correct age, because that decides which capsule is given. Children younger than six months and older than five years will not be given a capsule in this campaign. A child who has already received a vitamin A capsule within the previous four months must not be given another one, so parents should inform staff if their child was dosed recently.',
+      'Officials said children with a mild cold, cough, diarrhoea or measles can still receive the capsule. For a seriously ill child admitted to hospital, however, the decision should follow a doctor’s advice. If a child misses the main campaign day, field workers will search house to house over the following four days to find and dose missed children. There is also a plan to identify and list children with disabilities before the campaign, so that children with visual, hearing, speech, physical, intellectual or multiple disabilities are not left out. Health officials say vitamin A helps strengthen children’s immunity, reduces night blindness, and lowers the risk of complications from measles and diarrhoea. Parents are therefore advised to plan now to take their eligible children to the nearest centre on 29 December.',
+    ],
+    uncertaintyBn: 'কেন্দ্রীয় উদ্বোধনের সময় নিয়ে প্রতিবেদনগুলোতে ভিন্নতা রয়েছে (সকাল ৯টা ও ১০টা), তাই এই লেখায় উদ্বোধনের সময় উল্লেখ করা হয়নি। ক্যাম্পেইনের দিন, সময় ও বয়সসীমা একাধিক জাতীয় সংবাদমাধ্যমের প্রতিবেদন মিলিয়ে যাচাই করা হয়েছে।',
+    uncertaintyEn: 'Reports differ on the central inauguration time (9am and 10am), so this article does not state an inauguration time. The campaign day, hours and age range were cross-checked across several national outlets.',
+    sourceNameBn: 'প্রথম আলো', sourceNameEn: 'Prothom Alo',
+    sourceUrl: 'https://www.prothomalo.com/bangladesh/6h5zjvl2ki',
+    additionalSources: [
+      { nameBn: 'দ্য বিজনেস স্ট্যান্ডার্ড', nameEn: 'The Business Standard', url: 'https://www.tbsnews.net/bangla/bangladesh/news-details-581181' },
+      { nameBn: 'বিডিনিউজ টোয়েন্টিফোর ডটকম', nameEn: 'bdnews24.com', url: 'https://bangla.bdnews24.com/health/3s79f1edj4' },
+    ],
+    verifiedDate: '2026-12-22',
+  },
+  {
     slug: 'cuet-admission-test-23-january-2027',
     categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-22',
     headlineBn: 'চুয়েটের স্নাতক ভর্তি পরীক্ষা ২৩ জানুয়ারি ২০২৭, এমসিকিউ পদ্ধতিতে, কেন্দ্র শুধু চট্টগ্রামে',
