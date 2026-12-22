@@ -218,6 +218,7 @@ const Drive3DGamePage = lazy(() => import('./pages/games/Drive3DGamePage'));
 const NumberMemoryGamePage = lazy(() => import('./pages/games/NumberMemoryGamePage'));
 const WordScrambleGamePage = lazy(() => import('./pages/games/WordScrambleGamePage'));
 const GameGuide = lazy(() => import('./pages/games/GameGuide'));
+const ThinLane3Guide = lazy(() => import('./pages/ThinLane3Guide'));
 const CreatorHubPage = lazy(() => import('./pages/CreatorHubPage'));
 /* Phase 2 (25 Nov 2026): Study Guides hub — /guides lists the 15
    long-form bilingual guides; each has an explicit route below,
@@ -1462,7 +1463,7 @@ export default function App() {
             least-squares /games/circle 301s to /games/perfect-circle
             (server + client, 7 Dec 2026, coordinator #8) — the old
             page was removed. */}
-        <Route path="games" element={<GamesHubPage />} />
+        <Route path="games" element={<><GamesHubPage /><ThinLane3Guide cluster="hub" slug="games" /></>} />
         <Route path="games/wordle" element={<><WordleGamePage /><GameGuide slug="wordle" /></>} />
         <Route path="games/circle" element={<Navigate to="../games/perfect-circle" replace />} />
         <Route path="games/amar-jibon" element={<><AmarJibonGamePage /><GameGuide slug="amar-jibon" /></>} />
@@ -1601,7 +1602,7 @@ export default function App() {
         <Route path="news/anso-cas-twas-unesco-phd-scholarship-2027" element={<NewsArticlePage slug="anso-cas-twas-unesco-phd-scholarship-2027" />} />
         {/* Bangladesh Services hub ("সেবা", 3 Dec 2026): /services hub +
             one explicit route per guide (see src/lib/services.ts). */}
-        <Route path="services" element={<ServicesHubPage />} />
+        <Route path="services" element={<><ServicesHubPage /><ThinLane3Guide cluster="hub" slug="services" /></>} />
         <Route path="services/khatian-namjari" element={<ServicesDetailPage slug="khatian-namjari" />} />
         <Route path="services/nid-correction" element={<ServicesDetailPage slug="nid-correction" />} />
         <Route path="services/e-passport-guide" element={<ServicesDetailPage slug="e-passport-guide" />} />
@@ -1739,16 +1740,16 @@ export default function App() {
         <Route path="health/doctors" element={<HealthDoctorsPage />} />
         <Route path="health/hospitals" element={<HealthHospitalsPage />} />
         <Route path="health/report" element={<HealthReportPage />} />
-        <Route path="life" element={<LifeHubPage />} />
-        <Route path="life/budget" element={<LifeBudgetPage />} />
-        <Route path="life/calculators" element={<LifeCalculatorsPage />} />
-        <Route path="life/converters" element={<LifeConvertersPage />} />
-        <Route path="life/planner" element={<LifePlannerPage />} />
-        <Route path="life/pdf-tools" element={<LifePdfToolsPage />} />
-        <Route path="life/health" element={<LifeHealthPage />} />
-        <Route path="life/government" element={<LifeGovernmentPage />} />
-        <Route path="life/travel" element={<LifeTravelPage />} />
-        <Route path="life/services" element={<LifeServicesPage />} />
+        <Route path="life" element={<><LifeHubPage /><ThinLane3Guide cluster="life" slug="life" /></>} />
+        <Route path="life/budget" element={<><LifeBudgetPage /><ThinLane3Guide cluster="life" slug="life/budget" /></>} />
+        <Route path="life/calculators" element={<><LifeCalculatorsPage /><ThinLane3Guide cluster="life" slug="life/calculators" /></>} />
+        <Route path="life/converters" element={<><LifeConvertersPage /><ThinLane3Guide cluster="life" slug="life/converters" /></>} />
+        <Route path="life/planner" element={<><LifePlannerPage /><ThinLane3Guide cluster="life" slug="life/planner" /></>} />
+        <Route path="life/pdf-tools" element={<><LifePdfToolsPage /><ThinLane3Guide cluster="life" slug="life/pdf-tools" /></>} />
+        <Route path="life/health" element={<><LifeHealthPage /><ThinLane3Guide cluster="life" slug="life/health" /></>} />
+        <Route path="life/government" element={<><LifeGovernmentPage /><ThinLane3Guide cluster="life" slug="life/government" /></>} />
+        <Route path="life/travel" element={<><LifeTravelPage /><ThinLane3Guide cluster="life" slug="life/travel" /></>} />
+        <Route path="life/services" element={<><LifeServicesPage /><ThinLane3Guide cluster="life" slug="life/services" /></>} />
         {/* 100-Tools Project, Phase 1 (26 Nov 2026): /:lang/tools hub
             + slug-driven detail page (one component, all 105 tools). */}
         <Route path="tools" element={<ToolsHubPage />} />

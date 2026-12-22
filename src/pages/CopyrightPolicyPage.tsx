@@ -121,7 +121,27 @@ export default function CopyrightPolicyPage() {
         )}
       </Section>
 
-      <Section bn="৬. নীতির পরিবর্তন" en="6. Changes to this policy">
+      <Section bn="৬. অনুমতি চাইলে বা অভিযোগ জানালে কী লিখবেন" en="6. What to write when asking permission or reporting">
+        {lang === 'bn' ? (
+          <p style={{ margin: 0 }}>
+            অনুমতি চাইলে লিখুন কোন পাতার কোন অংশ, কোথায় ও কী কাজে ব্যবহার করতে চান, এবং তা
+            বাণিজ্যিক কি না। কপিরাইট অভিযোগে লিখুন পাতার লিংক, ঠিক কোন অংশটুকু আপনার, আর
+            মালিকানার প্রমাণ। দুটোই পাঠান <strong>ahmmizan23@gmail.com</strong> ঠিকানায় — তথ্য
+            অসম্পূর্ণ থাকলে যাচাই শেষ হতে দেরি হতে পারে, আর উত্তর না পাওয়া পর্যন্ত অনুমতি
+            পেয়েছেন বলে ধরে নেবেন না।
+          </p>
+        ) : (
+          <p style={{ margin: 0 }}>
+            To ask permission, write which part of which page you want to use, where and for
+            what, and whether the use is commercial. For a copyright complaint, write the page
+            link, the exact part that is yours, and proof of ownership. Send either to{' '}
+            <strong>ahmmizan23@gmail.com</strong> — incomplete details can delay the check, and
+            do not assume permission until you receive a reply.
+          </p>
+        )}
+      </Section>
+
+      <Section bn="৭. নীতির পরিবর্তন" en="7. Changes to this policy">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             এই নীতি বদলালে নতুন সংস্করণ এখানেই প্রকাশ করা হবে, তারিখসহ।
@@ -133,7 +153,7 @@ export default function CopyrightPolicyPage() {
         )}
       </Section>
 
-      <Section bn="৭. যোগাযোগ" en="7. Contact">
+      <Section bn="৮. যোগাযোগ" en="8. Contact">
         {lang === 'bn' ? (
           <p style={{ margin: 0 }}>
             কপিরাইট নিয়ে কোনো প্রশ্ন থাকলে লিখুন: <strong>ahmmizan23@gmail.com</strong>

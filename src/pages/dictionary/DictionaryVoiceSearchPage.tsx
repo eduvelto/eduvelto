@@ -112,6 +112,15 @@ export default function DictionaryVoiceSearchPage() {
       />
       <DictionaryTabs active="voice-search" />
       <section style={dictCardStyle}>
+        <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>{t({ bn: 'ভয়েসে খুঁজলে ভালো ফল পাওয়ার উপায়', en: 'Getting a good result from voice search' })}</h2>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>
+          {t({
+            bn: 'শব্দটির বানান না জানলে বা টাইপ করতে অসুবিধা হলে ভয়েসে খোঁজা কাজে লাগে। মাইক বোতাম চেপে শব্দটি ধীরে ও স্পষ্ট করে বলুন, আশেপাশে শব্দ কম থাকলে ফল ভালো হয়। একই রকম শোনায় এমন শব্দে ভুল ফল আসতে পারে — তখন প্রস্তাবিত শব্দগুলোর মধ্যে সঠিকটি বেছে নিন, অথবা শব্দটির প্রথম কয়েকটি অক্ষর টাইপ করে খুঁজুন। উচ্চারণ অনুশীলনের জন্যও এটি ব্যবহার করা যায়: নিজে বলে দেখুন অভিধান আপনার বলা শব্দটিই ধরতে পারছে কি না। ডিভাইসে ভয়েস সুবিধা না থাকলে লিখে খোঁজার পথ সবসময় খোলা আছে।',
+            en: 'Voice search helps when you do not know a spelling or find typing difficult. Press the microphone button and say the word slowly and clearly; a quieter room gives a better result. Words that sound alike can return the wrong entry — then pick the right one from the suggestions, or type the first few letters instead. You can also use it to practise pronunciation: say a word and see whether the dictionary hears the word you meant. If your device has no voice support, searching by typing is always available.',
+          })}
+        </p>
+      </section>
+      <section style={dictCardStyle}>
         {!supported ? (
           <p style={{ fontSize: 15, lineHeight: 1.7, margin: '0 0 12px' }}>
             {t({

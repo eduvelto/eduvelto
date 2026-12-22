@@ -67,6 +67,15 @@ export default function DictionarySubmitPage() {
       />
       <DictionaryTabs active="dictionary" />
       <section style={dictCardStyle}>
+        <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>{t({ bn: 'শব্দ জমা দেওয়ার আগে যা দেখবেন', en: 'Before you submit a word' })}</h2>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>
+          {t({
+            bn: 'জমা দেওয়ার আগে শব্দটির বানান আবার দেখুন এবং মূল অভিধানে একবার খুঁজে নিন — অনেক সময় শব্দটি অন্য রূপে (যেমন বহুবচন বা অতীত রূপে) থাকায় খুঁজে পাওয়া যায় না, মূল রূপে খুঁজলে পাওয়া যায়। জমা দেওয়ার সময় শব্দটি কোন বাক্যে বা কোন বইয়ে পেয়েছেন তা লিখলে অর্থ ঠিক করা সহজ হয়, কারণ একই শব্দের প্রসঙ্গ অনুযায়ী অর্থ বদলায়। জমা দেওয়া শব্দ সঙ্গে সঙ্গে অভিধানে ওঠে না; অর্থ ও উদাহরণ যাচাইয়ের পর যোগ করা হয়, যাতে ভুল অর্থ কারো শেখায় না ঢোকে। নিজের নাম বা ব্যক্তিগত তথ্য জমা দেওয়ার দরকার নেই — শুধু শব্দ ও তার প্রসঙ্গই যথেষ্ট।',
+            en: 'Before submitting, check the spelling again and search the main dictionary once more — often a word seems missing only because you searched a different form of it, such as a plural or a past tense, while the base form is there. When you submit, writing the sentence or book where you found the word makes the meaning easier to settle, because meaning changes with context. A submitted word does not appear in the dictionary at once; it is added after its meaning and example are checked, so a wrong meaning never enters anyone’s learning. There is no need to submit your name or personal details — the word and its context are enough.',
+          })}
+        </p>
+      </section>
+      <section style={dictCardStyle}>
         {done ? (
           <>
             <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>

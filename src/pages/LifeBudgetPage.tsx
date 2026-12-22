@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { LIFE_GUIDES } from '../lib/thinLane4Guides';
 import {
   EXPENSE_CATEGORIES,
   monthlySummary,
@@ -484,6 +486,8 @@ export default function LifeBudgetPage() {
           </p>
         </div>
       )}
+
+      <ThinGuideSection guide={LIFE_GUIDES.budget} />
 
       <p style={{ color: 'var(--muted)', fontSize: 13, marginTop: 28 }}>
         {t({

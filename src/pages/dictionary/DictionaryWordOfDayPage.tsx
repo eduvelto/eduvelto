@@ -62,6 +62,15 @@ export default function DictionaryWordOfDayPage() {
         ]}
       />
       <DictionaryTabs active="word-of-the-day" />
+      <section style={dictCardStyle}>
+        <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>{t({ bn: 'আজকের শব্দ দিয়ে প্রতিদিনের অনুশীলন', en: 'A daily routine with the word of the day' })}</h2>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>
+          {t({
+            bn: 'প্রতিদিন একটি শব্দ ঠিকমতো শেখা অনেক শব্দ একবারে মুখস্থ করার চেয়ে কাজের। প্রথমে বাংলা অর্থ ও পদের ধরন দেখুন, তারপর উদাহরণ বাক্যটি জোরে পড়ুন, শেষে শব্দটি দিয়ে নিজের জীবনের একটি বাক্য বানান — নিজের বাক্য বানালে শব্দ মনে থাকে বেশি দিন। গত দিনগুলোর শব্দের তালিকা থেকে মাঝে মাঝে পুরনো শব্দগুলো আবার দেখুন; ভুলে যাওয়া শব্দ দ্বিতীয়বার শিখলে তা স্থায়ী হয়। শব্দের পাতায় গেলে সমার্থক শব্দ ও শব্দ-পরিবারও পাবেন, সেগুলো মিলিয়ে শিখলে একটি শব্দ থেকে আরও কয়েকটি শব্দ শেখা হয়ে যায়।',
+            en: 'Learning one word properly each day works better than memorising many words at once. First check the Bangla meaning and part of speech, then read the example sentence aloud, and finally make a sentence about your own life with the word — your own sentence is what makes it stick. Revisit the previous days’ words from time to time; a word relearned after forgetting stays with you. Opening the word page also shows synonyms and the word family, so one word can teach you several related words at the same time.',
+          })}
+        </p>
+      </section>
       {today ? (
         <EntryCard entry={today} />
       ) : (

@@ -32,6 +32,7 @@ import { AlertBox, Card, LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { admissionUnitByRoute } from '../lib/jobAdmissionPrep';
 import { admissionUnitProfile } from '../lib/admissionUnitData';
+import { admissionUnitGuide, ckruetGuide } from '../lib/thinGuideEnrichment';
 import {
   NURSING_EXAM,
   NURSING_SOURCES,
@@ -276,6 +277,14 @@ function CkruetExplainer() {
           {t({ bn: 'KUET ভর্তি পরীক্ষা', en: 'KUET Admission Test' })}
         </LinkButton>
       </p>
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 24 }}>
+        {t({ bn: ckruetGuide().headingBn, en: ckruetGuide().headingEn })}
+      </h2>
+      {ckruetGuide().paragraphsBn.map((p, i) => (
+        <p key={i} style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+          {t({ bn: p, en: ckruetGuide().paragraphsEn[i] })}
+        </p>
+      ))}
       <p style={{ marginTop: 20 }}>
         <Link to="/admissions" style={{ fontWeight: 600 }}>
           {t({ bn: '← ভর্তি প্রস্তুতিতে ফিরুন', en: '← Back to admission preparation' })}
@@ -356,6 +365,22 @@ export default function AdmissionUnitPage() {
       {profile ? <MarksTables profile={profile} /> : null}
 
       <AdmissionActions profile={profile} />
+
+      {(() => {
+        const guide = admissionUnitGuide(inst.slug, `${inst.bn} — ${u.bn}`, `${inst.en} — ${u.en}`);
+        return (
+          <>
+            <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 24 }}>
+              {t({ bn: guide.headingBn, en: guide.headingEn })}
+            </h2>
+            {guide.paragraphsBn.map((p, i) => (
+              <p key={i} style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+                {t({ bn: p, en: guide.paragraphsEn[i] })}
+              </p>
+            ))}
+          </>
+        );
+      })()}
 
       <AdmissionFaq profile={profile} unitBn={u.bn} />
 

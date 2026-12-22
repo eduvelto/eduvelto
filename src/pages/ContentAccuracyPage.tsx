@@ -108,8 +108,26 @@ export default function ContentAccuracyPage() {
       </Section>
 
       <Section
-        bn="৫. ১০০% নির্ভুলতার নিশ্চয়তা নেই"
-        en="5. No guarantee of 100% accuracy"
+        bn="৫. ভুল জানালে কী কী লিখবেন"
+        en="5. What to include when reporting a mistake"
+        childrenEn={
+          <ul style={{ margin: 0, paddingLeft: 20 }}>
+            <li>The page link and the exact line or question that looks wrong — a screenshot alone is hard to trace back to the page.</li>
+            <li>What you believe is correct, and where you saw it (textbook chapter, official circular, or notice date), so the check can be repeated against the same source.</li>
+            <li>Reports with a source are checked first; a report without one is still read, but the correction waits until it can be confirmed.</li>
+          </ul>
+        }
+      >
+        <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <li>পাতার লিংক এবং ঠিক কোন লাইন বা প্রশ্নটি ভুল মনে হচ্ছে — শুধু ছবি (স্ক্রিনশট) পাঠালে কোন পাতার তা খুঁজে পাওয়া কঠিন হয়।</li>
+          <li>আপনার মতে সঠিক তথ্য কী, এবং কোথায় দেখেছেন (পাঠ্যবইয়ের অধ্যায়, অফিসিয়াল বিজ্ঞপ্তি বা নোটিশের তারিখ) — যাতে একই উৎস থেকে আবার যাচাই করা যায়।</li>
+          <li>উৎসসহ জানানো ভুল আগে যাচাই করা হয়; উৎস ছাড়া জানালেও পড়া হয়, তবে নিশ্চিত না হওয়া পর্যন্ত সংশোধন অপেক্ষায় থাকে।</li>
+        </ul>
+      </Section>
+
+      <Section
+        bn="৬. ১০০% নির্ভুলতার নিশ্চয়তা নেই"
+        en="6. No guarantee of 100% accuracy"
         childrenEn={
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>Despite our best efforts, mistakes can remain. Eduvelto does not guarantee 100% accuracy of its information.</li>

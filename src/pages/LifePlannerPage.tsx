@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { LIFE_GUIDES } from '../lib/thinLane4Guides';
 import {
   LIFE_PLANNER_STORAGE_KEY,
   buildTask,
@@ -249,6 +251,8 @@ export default function LifePlannerPage() {
           ))}
         </ul>
       )}
+
+      <ThinGuideSection guide={LIFE_GUIDES.planner} />
 
       <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 20 }}>
         {t({

@@ -68,6 +68,15 @@ export default function DictionarySynonymsPage() {
         ]}
       />
       <DictionaryTabs active="synonyms" />
+      <section style={dictCardStyle}>
+        <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>{t({ bn: 'সমার্থক শব্দ বেছে নেওয়ার নিয়ম', en: 'How to choose the right synonym' })}</h2>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>
+          {t({
+            bn: 'সমার্থক শব্দ মানেই সব জায়গায় বদলে দেওয়া যায় এমন শব্দ নয়। প্রতিটি শব্দের নিজের ভাব ও ব্যবহারের জায়গা আছে — যেমন big সাধারণ কথা, কিন্তু huge জোর বোঝায়, আর enormous আরও বড় মাত্রা বোঝায়। লেখায় শব্দ বদলানোর আগে মূল শব্দটির পাতায় গিয়ে উদাহরণ বাক্য পড়ুন, তারপর নিজের বাক্যে বসিয়ে দেখুন অর্থ ঠিক থাকছে কি না। বিপরীত শব্দ শিখলে অর্থ আরও পরিষ্কার হয়, কারণ দুই প্রান্ত জানলে মাঝের সূক্ষ্ম পার্থক্য বোঝা সহজ হয়। পরীক্ষার লেখায় অচেনা কঠিন শব্দের চেয়ে ঠিকভাবে ব্যবহার করা সহজ শব্দই ভালো।',
+            en: 'A synonym is not a word you can swap in everywhere. Each word has its own shade of meaning and its own place — big is the plain word, huge adds force, and enormous suggests an even greater degree. Before replacing a word in your writing, open the main entry, read the example sentence, then try the new word in your own sentence and check the meaning still holds. Learning the antonym sharpens the meaning further, because knowing both ends makes the fine differences in between easier to see. In exam writing, a simple word used correctly beats a difficult word you are unsure of.',
+          })}
+        </p>
+      </section>
       <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
         {t({
           bn: `শুরুর সংস্করণ — কিছু শব্দের সমার্থক/বিপরীত শব্দ রেকর্ড করা আছে। বাকিগুলোর জন্য “এখনো রেকর্ড করা হয়নি” দেখানো হয়।`,

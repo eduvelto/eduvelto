@@ -22,6 +22,7 @@ import StorePromoBanner from '../components/StorePromoBanner';
 import { NU_DASHBOARD_ROUTE, NU_HUB_ROUTE } from '../lib/nuStructure';
 import { ADMISSION_STRUCTURE } from '../lib/jobAdmissionPrep';
 import AdmissionsMap from '../components/AdmissionsMap';
+import { admissionsHubGuide } from '../lib/thinGuideEnrichment';
 
 const LATER_INSTITUTIONS: { bn: string; en: string }[] = [
   { bn: 'প্রাইভেট বিশ্ববিদ্যালয়', en: 'Private universities' },
@@ -263,6 +264,15 @@ export default function AdmissionsIndexPage() {
         <li>{t({ bn: 'ভর্তির তথ্য, আবেদনের ধাপ ও মেধা-হিসাব পড়ুন।', en: 'Read the admission information, application steps and merit calculation.' })}</li>
         <li>{t({ bn: 'প্রস্তুতির মোড বেছে নিন — যেকোনো সময় বদলাতে পারবেন, অগ্রগতি মুছবে না।', en: 'Choose a preparation mode — you can switch any time, progress is kept.' })}</li>
       </ol>
+
+      <h2 style={{ fontSize: 19, color: 'var(--heading)', marginTop: 28 }}>
+        {t({ bn: admissionsHubGuide().headingBn, en: admissionsHubGuide().headingEn })}
+      </h2>
+      {admissionsHubGuide().paragraphsBn.map((p, i) => (
+        <p key={i} style={{ lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+          {t({ bn: p, en: admissionsHubGuide().paragraphsEn[i] })}
+        </p>
+      ))}
 
       <div style={{ marginTop: 24, border: '1px solid #D9A441', borderRadius: 10, padding: '14px 16px', background: 'var(--amber-soft)' }}>
         <p style={{ margin: 0, color: 'var(--amber-dark-text)', lineHeight: 1.8, fontSize: 14 }}>

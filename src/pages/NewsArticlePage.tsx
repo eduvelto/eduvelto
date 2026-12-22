@@ -18,6 +18,7 @@ import { Breadcrumb } from '../components/Breadcrumb';
 import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { NEWS_HUB_PATH, NEWS_ITEMS, newsBySlug, newsPath } from '../lib/news';
+import { newsReaderGuide } from '../lib/thinGuideEnrichment';
 
 function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
   return new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
@@ -47,6 +48,7 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
   const summary = viewLang === 'en' ? data.summaryEn : data.summaryBn;
   const body = viewLang === 'en' ? data.storyEn : data.storyBn;
   const uncertainty = viewLang === 'en' ? data.uncertaintyEn : data.uncertaintyBn;
+  const guide = newsReaderGuide(data);
   const related = NEWS_ITEMS.filter(
     (n) => n.slug !== data.slug && (viewLang === 'bn' ? n.categoryBn === data.categoryBn : n.categoryEn === data.categoryEn),
   ).slice(0, 3);
@@ -120,6 +122,14 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
           <p style={{ fontSize: 15, lineHeight: 1.8 }}>{uncertainty}</p>
         </>
       ) : null}
+      <h2 style={{ fontSize: 19, margin: '28px 0 12px' }}>
+        {viewLang === 'bn' ? guide.headingBn : guide.headingEn}
+      </h2>
+      {(viewLang === 'bn' ? guide.paragraphsBn : guide.paragraphsEn).map((p, i) => (
+        <p key={i} style={{ fontSize: 15, lineHeight: 1.8 }}>
+          {p}
+        </p>
+      ))}
       <div
         style={{
           marginTop: 28,

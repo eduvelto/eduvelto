@@ -6,6 +6,8 @@ import AdSlot from '../components/AdSlot';
 import RewardedAdButton from '../components/RewardedAdButton';
 import { downloadBlobInApp } from '../lib/nativeFileDownload';
 import { mergePdfs } from '../lib/tools/pdfPageOps';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { LIFE_GUIDES } from '../lib/thinLane4Guides';
 
 // Eduvelto PDF Tools (§3C) — genuinely working client-side PDF tools.
 // No server is involved: text-to-PDF and merge-PDF both run entirely in
@@ -394,6 +396,8 @@ export default function LifePdfToolsPage() {
           </p>
         ) : null}
       </section>
+
+      <ThinGuideSection guide={LIFE_GUIDES['pdf-tools']} />
 
       <AdSlot placement="in-content-2" />
     </PageShell>

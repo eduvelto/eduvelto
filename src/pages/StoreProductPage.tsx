@@ -77,12 +77,13 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
   const relatedProducts = relatedIds
     .map((id) => DISPLAY_PRODUCTS.find((p) => p.id === id))
     .filter((p): p is StoreProduct => Boolean(p));
-  // Capped at 6 (21 Dec 2026 Low Value audit): rendering every
-  // remaining product made each landing page ~97.5% identical to
-  // every other. Related-first stays; the full catalogue is /store.
+  // Capped at 3 (21 Dec 2026 Low Value audit capped at 6; 22 Dec
+  // remaining-thin audit: sample word-set Jaccard median 0.61-0.67,
+  // max 1.00 — the shared cards still dominate the unique product
+  // line). Related-first stays; the full catalogue is /store.
   const otherProducts = DISPLAY_PRODUCTS.filter(
     (p) => p.id !== product.id && !relatedIds.includes(p.id),
-  ).slice(0, 6);
+  ).slice(0, 3);
 
   useEffect(() => {
     setReceipts(loadStoreReceipts().filter((r) => r.productId === product.id));

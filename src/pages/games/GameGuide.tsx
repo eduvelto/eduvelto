@@ -7,6 +7,8 @@
 import { useLanguage } from '../../i18n/LanguageContext';
 import { gameGuideBySlug } from '../../lib/gameGuides';
 import { gameBySlug } from '../../lib/games';
+import { gameExtraGuideBySlug } from '../../lib/thinLane3Guides';
+import { ExtraGuideSections } from '../ThinLane3Guide';
 
 export default function GameGuide({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -19,6 +21,7 @@ export default function GameGuide({ slug }: { slug: string }) {
   const about = bn ? guide.aboutBn : guide.aboutEn;
   const how = bn ? guide.howBn : guide.howEn;
   const tips = bn ? guide.tipsBn : guide.tipsEn;
+  const extra = gameExtraGuideBySlug(slug);
 
   return (
     <section
@@ -65,6 +68,14 @@ export default function GameGuide({ slug }: { slug: string }) {
             </li>
           ))}
         </ul>
+        {extra ? (
+          <ExtraGuideSections
+            guide={extra}
+            lang={bn ? 'bn' : 'en'}
+            headingBn="স্কোর ও সাধারণ ভুল"
+            headingEn="Scoring and common mistakes"
+          />
+        ) : null}
       </div>
     </section>
   );

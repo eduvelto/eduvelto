@@ -52,6 +52,15 @@ export default function DictionaryPronunciationPage() {
         ]}
       />
       <DictionaryTabs active="pronunciation" />
+      <section style={dictCardStyle}>
+        <h2 style={{ fontSize: 20, margin: '0 0 10px' }}>{t({ bn: 'উচ্চারণ শেখার সঠিক পদ্ধতি', en: 'How to learn pronunciation properly' })}</h2>
+        <p style={{ fontSize: 15, lineHeight: 1.8, margin: 0 }}>
+          {t({
+            bn: 'শুধু শুনলেই উচ্চারণ ঠিক হয় না — শোনার পর নিজে বলতে হয়। শব্দটি শুনুন, তারপর একইভাবে জোরে বলুন, তারপর উদাহরণ বাক্যের মধ্যে শব্দটি বলে অনুশীলন করুন; আলাদা শব্দের উচ্চারণ আর বাক্যের মধ্যে উচ্চারণে সামান্য তফাত থাকে। কোন অংশে জোর পড়ছে (stress) খেয়াল করুন, কারণ ভুল জায়গায় জোর দিলে পরিচিত শব্দও অচেনা শোনায়। বাংলা বানান দেখে ইংরেজি উচ্চারণ আন্দাজ করবেন না — অনেক শব্দের বানান ও উচ্চারণ মেলে না, তাই শুনে শেখাই নিরাপদ। প্রতিদিন অল্প কয়েকটি শব্দ এভাবে অনুশীলন করলে ধীরে ধীরে বলার আত্মবিশ্বাস বাড়ে।',
+            en: 'Listening alone does not fix pronunciation — you have to say the word yourself after hearing it. Listen, repeat it aloud the same way, then practise it inside the example sentence; a word alone and a word inside a sentence sound slightly different. Notice which part carries the stress, because stress on the wrong part makes even a familiar word sound strange. Do not guess English pronunciation from Bangla spelling — many words are not pronounced as they are written, so learning by ear is safer. Practising a few words this way each day steadily builds speaking confidence.',
+          })}
+        </p>
+      </section>
       <label htmlFor="pronunciation-query" style={{ display: 'block', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
         {t({ bn: 'শব্দ খুঁজুন', en: 'Search a word' })}
       </label>

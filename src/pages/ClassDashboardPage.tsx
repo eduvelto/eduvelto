@@ -50,6 +50,8 @@ import {
   quizzesForClass,
   subjectsForClass,
 } from '../lib/classLevels';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { CLASS_GUIDES } from '../lib/thinLane4Guides';
 import {
   BooksTab,
   PracticeTab,
@@ -566,6 +568,9 @@ export default function ClassDashboardPage() {
 
       <div className="ev-rail-grid">
         <div>
+          {activeTab === 'home' && CLASS_GUIDES[def.slug] ? (
+            <ThinGuideSection guide={CLASS_GUIDES[def.slug]} />
+          ) : null}
           {books === null || stats === undefined ? (
             <>
               {/* D-08: never leave the landing tab text-blank while

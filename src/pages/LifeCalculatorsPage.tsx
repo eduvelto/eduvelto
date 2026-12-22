@@ -8,6 +8,8 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { LIFE_GUIDES } from '../lib/thinLane4Guides';
 import {
   bmiCategoryLabel,
   calculateAge,
@@ -606,6 +608,7 @@ export default function LifeCalculatorsPage() {
       <PercentageSection />
       <AgeSection />
       <BmiSection />
+      <ThinGuideSection guide={LIFE_GUIDES.calculators} />
     </PageShell>
   );
 }

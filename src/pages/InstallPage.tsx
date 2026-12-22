@@ -127,6 +127,18 @@ export default function InstallPage() {
         })}
       </p>
 
+      <div style={{ lineHeight: 1.8 }}>
+        <h2 style={{ fontSize: 20 }}>
+          {t({ bn: 'ইনস্টল করলে কী সুবিধা পাবেন', en: 'What installing gives you' })}
+        </h2>
+        <p>
+          {t({
+            bn: 'হোম স্ক্রিন থেকে এক চাপেই Eduvelto খুলবে, ব্রাউজারে ঠিকানা লিখতে হবে না। এটি আলাদা কোনো অ্যাপ নয় — একই Eduvelto, একই অ্যাকাউন্ট ও একই অগ্রগতি; নতুন সুবিধা এলে আপডেট এই পাতা থেকেই পাবেন, আলাদা করে কিছু ডাউনলোড করতে হবে না। জায়গাও কম লাগে, কারণ পুরো ওয়েবসাইট ফোনে জমা হয় না। ইনস্টল না করলেও সব সুবিধা ব্রাউজারেই পাওয়া যায় — ইনস্টল শুধু খোলাটা সহজ করে। ফোন বদলালে নতুন ফোনে আবার একইভাবে ইনস্টল করে লগইন করলেই আপনার তথ্য ফিরে পাবেন।',
+            en: 'Eduvelto opens from your home screen with one tap, with no address to type in a browser. It is not a separate app — the same Eduvelto, the same account and the same progress; new features arrive as updates from this page, with nothing extra to download. It also takes little space, because the whole website is not stored on your phone. Everything works in the browser without installing — installing only makes opening it easier. On a new phone, install the same way and log in to get your information back.',
+          })}
+        </p>
+      </div>
+
       <AppUpdateSection />
 
       {installed ? (

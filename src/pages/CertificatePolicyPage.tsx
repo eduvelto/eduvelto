@@ -121,6 +121,24 @@ export default function CertificatePolicyPage() {
       </Section>
 
       <Section
+        bn="সার্টিফিকেট যাচাই করবেন কীভাবে"
+        en="How to verify a certificate"
+        childrenEn={
+          <ul style={{ margin: 0, paddingLeft: 20 }}>
+            <li>Scan the QR code on the certificate, or open its full verify link — the recipient, quiz or course and score are shown there. The details live only in that link, so an ID typed on its own cannot be verified.</li>
+            <li>Check the spelling of your name before the final test: the certificate carries the name as entered, and a screenshot without the verify link proves nothing on its own.</li>
+            <li>If a verify link shows no matching certificate, the link may be incomplete, or the QR code may not be from a genuine Eduvelto certificate — ask the holder for the full link.</li>
+          </ul>
+        }
+      >
+        <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <li>সার্টিফিকেটের QR কোড স্ক্যান করুন, অথবা এর সম্পূর্ণ যাচাই লিংক খুলুন — সেখানে প্রাপকের নাম, কুইজ বা কোর্স ও নম্বর দেখা যাবে। তথ্য শুধু ওই লিংকেই থাকে, তাই শুধু আইডি লিখে যাচাই করা যায় না।</li>
+          <li>চূড়ান্ত পরীক্ষার আগে নামের বানান মিলিয়ে নিন: সার্টিফিকেটে নাম যেভাবে লেখা হয়েছে সেভাবেই থাকবে, আর যাচাই লিংক ছাড়া শুধু ছবি (স্ক্রিনশট) কোনো প্রমাণ নয়।</li>
+          <li>যাচাই লিংকে মিলে এমন সার্টিফিকেট না পেলে লিংকটি অসম্পূর্ণ হতে পারে, অথবা QR কোডটি আসল Eduvelto সার্টিফিকেটের নাও হতে পারে — ধারকের কাছে সম্পূর্ণ লিংকটি চান।</li>
+        </ul>
+      </Section>
+
+      <Section
         bn="ভবিষ্যতে কি নতুন সার্টিফিকেট দেওয়া হবে?"
         en="Will new certificates be issued in future?"
         childrenEn={

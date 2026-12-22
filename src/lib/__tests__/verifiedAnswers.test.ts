@@ -197,6 +197,77 @@ describe('Verified Answers Hub data', () => {
     }
   });
 
+  it('the next 12 thinnest indexable answers (22 Dec 2026 audit) carry depth in both languages', () => {
+    // Remaining-thin audit 22 Dec 2026: after the 35-answer batch
+    // above, these 12 were the thinnest indexable answers left
+    // (150-171 Bangla words incl. question/details/warning/
+    // uncertainty, none with a details list). Each gained one
+    // original practical paragraph per language plus a 3-row
+    // details list. No noindex/sitemap change (AdSense review).
+    const enriched = [
+      'pack-week-long-trip-carry-on', 'remove-mould-bathroom',
+      'report-cybercrime-bangladesh', 'ransomware-protect-myself',
+      'plan-trip-budget', 'prepare-japanese-mext-scholarship',
+      'daad-scholarship-germany', 'check-password-has-leaked',
+      'stop-spam-calls-messages', 'learn-spoken-english-home',
+      'get-birth-certificate-online-bangladesh',
+      'write-cover-letter-scholarship-application',
+    ];
+    expect(enriched).toHaveLength(12);
+    const words = (parts: string[]) => parts.join(' ').split(/\s+/).filter(Boolean).length;
+    for (const slug of enriched) {
+      const a = verifiedAnswerBySlug(slug);
+      expect(a, slug).toBeDefined();
+      expect(NOINDEX_THIN_ANSWER_PATHS.has(`/answers/${slug}`), slug).toBe(false);
+      const bnAll = words([a!.questionBn, ...a!.answerBn, ...(a!.details ?? []).flatMap((d) => [d.labelBn, d.valueBn]), a!.warningBn ?? '', a!.uncertaintyBn ?? '']);
+      const enAll = words([a!.questionEn, ...a!.answerEn, ...(a!.details ?? []).flatMap((d) => [d.labelEn, d.valueEn]), a!.warningEn ?? '', a!.uncertaintyEn ?? '']);
+      expect(bnAll, slug).toBeGreaterThanOrEqual(215);
+      expect(enAll, slug).toBeGreaterThanOrEqual(230);
+      expect(a!.details?.length ?? 0, slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+
+  it('the next 48 thinnest indexable answers (22 Dec 2026 lane 1) carry depth in both languages', () => {
+    // Remaining-thin audit 22 Dec 2026: after the 35 + 12 batches
+    // above, these 48 were the thinnest indexable answers left
+    // (165-214 Bangla words incl. question/details/warning/
+    // uncertainty). Each gained one original practical paragraph
+    // per language plus practical detail rows — now >=248 bn /
+    // >=284 en words, and only one indexable answer remains under
+    // 215 Bangla words. No noindex/sitemap change (AdSense review).
+    const enriched = [
+      'govt-job-age-limit', 'make-study-timetable', 'convert-bangla-date-english-date',
+      'write-job-application-bangla', 'apply-dutch-bangla-bank-scholarship', 'e-passport-cost-bangladesh',
+      'primary-teacher-exam-pattern', 'ntrca-preliminary-pattern', 'resign-from-job-properly',
+      'recover-hacked-gmail-account', 'receive-remittance-bangladesh', 'spot-fake-job-offer-freelancing-scam',
+      'write-professional-email-ai', 'check-whether-ai-answer-correct', 'money-stolen-bkash-nagad',
+      'find-qibla-direction', 'medical-admission-pattern', 'write-cv-first-job',
+      'bangladeshi-banks-give-education-loans-studying-abroad', 'check-ssc-hsc-result-online-bangladesh', 'recover-hacked-facebook-account',
+      'start-small-business-bangladesh', 'bank-job-exam-pattern', 'apostille-document-bangladesh',
+      'apply-uk-student-visa-bangladesh', 'spot-phishing-email', 'what-is-otp-fraud',
+      'apply-pm-education-assistance-trust-scholarship', 'documents-needed-student-visa', 'write-statement-of-purpose-scholarship',
+      'convert-units-kg-pounds-km-miles', 'open-bkash-account', 'what-causes-rain',
+      'set-up-new-wi-fi-router-home', 'open-bank-account-bangladesh', 'start-freelancing-fiverr-bangladesh',
+      'why-is-sky-blue', 'protect-children-online', 'translate-ai',
+      'nvr-seal', 'write-genuine-student-requirement-australia', 'what-is-two-factor-authentication',
+      'prepare-government-job-exam-bangladesh', 'how-are-rainbows-formed', 'protect-personal-data-using-ai',
+      'why-is-ocean-blue', 'correct-mistake-nid', 'get-e-tin-certificate-online',
+    ];
+    expect(enriched).toHaveLength(48);
+    const words = (parts: string[]) => parts.join(' ').split(/\s+/).filter(Boolean).length;
+    for (const slug of enriched) {
+      const a = verifiedAnswerBySlug(slug);
+      expect(a, slug).toBeDefined();
+      expect(NOINDEX_THIN_ANSWER_PATHS.has(`/answers/${slug}`), slug).toBe(false);
+      const bnAll = words([a!.questionBn, ...a!.answerBn, ...(a!.details ?? []).flatMap((d) => [d.labelBn, d.valueBn]), a!.warningBn ?? '', a!.uncertaintyBn ?? '']);
+      const enAll = words([a!.questionEn, ...a!.answerEn, ...(a!.details ?? []).flatMap((d) => [d.labelEn, d.valueEn]), a!.warningEn ?? '', a!.uncertaintyEn ?? '']);
+      expect(bnAll, slug).toBeGreaterThanOrEqual(240);
+      expect(enAll, slug).toBeGreaterThanOrEqual(280);
+      expect(a!.details?.length ?? 0, slug).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('details labels and values are present in both languages', () => {
     for (const a of VERIFIED_ANSWERS) {
       for (const d of a.details ?? []) {

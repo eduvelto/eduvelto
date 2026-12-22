@@ -65,10 +65,34 @@ export const FAQ_CONTENT: readonly FaqContentItem[] = [
     aEn: 'Yes — the site can be installed on your phone like an app. Install it from the Install / update app page.',
   },
   {
+    qBn: 'খবরের তথ্য কোথা থেকে আসে?',
+    qEn: 'Where does the news information come from?',
+    aBn: 'প্রতিটি খবরে উৎস ও তারিখ দেওয়া থাকে, যাতে আপনি নিজে যাচাই করতে পারেন। বিজ্ঞপ্তি, ফলাফল বা ভর্তির মতো গুরুত্বপূর্ণ তথ্য সিদ্ধান্ত নেওয়ার আগে সংশ্লিষ্ট কর্তৃপক্ষের অফিসিয়াল বিজ্ঞপ্তি থেকে মিলিয়ে নিন।',
+    aEn: 'Every news item states its source and date, so you can check it yourself. Before acting on important information such as a circular, a result or an admission notice, confirm it against the relevant authority\'s official circular.',
+  },
+  {
+    qBn: 'কোনো লিংক কাজ না করলে বা তথ্য পুরনো মনে হলে কী করবো?',
+    qEn: 'What if a link does not work or information looks outdated?',
+    aBn: 'পাতার লিংকসহ আমাদের লিখুন (ahmmizan23@gmail.com) — কোন অংশটি কাজ করছে না বা পুরনো মনে হচ্ছে তা জানালে যাচাই করে ঠিক করা হবে। সরকারি সেবার লিংক বদলে গেলে অফিসিয়াল ওয়েবসাইটে সেবার নাম দিয়ে খুঁজুন।',
+    aEn: 'Write to us with the page link (ahmmizan23@gmail.com) — tell us which part does not work or looks outdated and it will be checked and fixed. If a government service link has moved, search for the service name on the official website.',
+  },
+  {
     qBn: 'আরও প্রশ্ন থাকলে?',
     qEn: 'More questions?',
     aBn: 'লিখুন: ahmmizan23@gmail.com — অথবা যোগাযোগ পাতার ফরমটি ব্যবহার করুন।\nEduvelto — Founder & CEO: Ali Hasan Mohammed Mizan',
     aEn: 'Write to: ahmmizan23@gmail.com — or use the form on the Contact page.\nEduvelto — Founder & CEO: Ali Hasan Mohammed Mizan',
+  },
+  {
+    qBn: 'অভিধানে কোনো শব্দ না পেলে কী করবো?',
+    qEn: 'What if a word is missing from the dictionary?',
+    aBn: 'প্রথমে শব্দটির মূল রূপে খুঁজুন — বহুবচন বা অতীত রূপে খুঁজলে অনেক সময় পাওয়া যায় না। তবু না পেলে অভিধানের “নতুন শব্দ জমা দিন” পাতা থেকে শব্দটি ও যে বাক্যে পেয়েছেন তা পাঠান; অর্থ যাচাইয়ের পর শব্দটি যোগ করা হয়।',
+    aEn: 'First search the base form of the word — a plural or past-tense form often finds nothing. If it is still missing, send the word and the sentence where you found it from the dictionary’s “Submit a Missing Word” page; the word is added after its meaning is checked.',
+  },
+  {
+    qBn: 'খবর বা বিজ্ঞপ্তির তারিখ কীভাবে যাচাই করবো?',
+    qEn: 'How do I check a news or circular date?',
+    aBn: 'প্রতিটি খবরে উৎস ও তারিখ দেওয়া থাকে। আবেদন, ফি বা পরীক্ষার তারিখের মতো গুরুত্বপূর্ণ সিদ্ধান্তের আগে সংশ্লিষ্ট কর্তৃপক্ষের অফিসিয়াল বিজ্ঞপ্তি থেকে তারিখটি মিলিয়ে নিন, কারণ তারিখ বদলাতে পারে।',
+    aEn: 'Every news item carries its source and date. Before an important decision such as an application, fee or exam date, match the date against the relevant authority’s official circular, because dates can change.',
   },
 ];
 

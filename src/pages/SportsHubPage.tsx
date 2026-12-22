@@ -315,6 +315,12 @@ export default function SportsHubPage() {
           : 'Live cricket and football scores — matches in progress, upcoming fixtures and results. No login needed.'}
       </p>
 
+      <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 16px' }}>
+        {bn
+          ? 'উপরে ক্রিকেট বা ফুটবল বেছে নিন, তারপর চলমান ম্যাচ, আসন্ন ম্যাচ বা ফলাফলের তালিকা দেখুন। স্কোর কতক্ষণ আগে হালনাগাদ হয়েছে তা তালিকার উপরে লেখা থাকে — তথ্য পুরোনো হলে সেটিও জানানো হয়, যাতে পুরোনো স্কোরকে লাইভ ভেবে ভুল না হয়। ম্যাচ চলাকালে পাতাটি নিজে থেকে হালনাগাদ হয়; তবু সন্দেহ হলে রিফ্রেশ বোতাম চাপুন। কোনো ম্যাচে চাপ দিলে সেই ম্যাচের বিস্তারিত পাতা খোলে। খেলার স্কোরের জন্য লগইন লাগে না, তবে পড়াশোনার পাতাগুলোতে ফিরতে উপরের মেনু ব্যবহার করুন।'
+          : 'Choose cricket or football above, then view matches in progress, upcoming fixtures or results. How long ago the scores were updated is shown above the list — and stale data is labelled as stale, so an old score is never mistaken for a live one. The page refreshes itself while a match is on; if in doubt, press the refresh button. Tapping a match opens its detail page. No login is needed for scores; use the menu above to return to the study pages.'}
+      </p>
+
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }} role="tablist" aria-label={bn ? 'খেলা' : 'Sport'}>
         {(['cricket', 'soccer'] as SportKind[]).map((s) => (
           <button

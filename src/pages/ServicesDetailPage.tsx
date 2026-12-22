@@ -15,6 +15,8 @@ import { Breadcrumb } from '../components/Breadcrumb';
 import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SERVICES_HUB_PATH, serviceBySlug, serviceCategoryLabel } from '../lib/services';
+import { serviceExtraGuideBySlug } from '../lib/thinLane3Guides';
+import { ExtraGuideSections } from './ThinLane3Guide';
 
 export default function ServicesDetailPage({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -39,6 +41,7 @@ export default function ServicesDetailPage({ slug }: { slug: string }) {
   const fees = viewLang === 'bn' ? data.feesBn : data.feesEn;
   const sourceNote = viewLang === 'bn' ? data.sourceNoteBn : data.sourceNoteEn;
   const categoryLabel = serviceCategoryLabel(data.category, viewLang);
+  const extra = serviceExtraGuideBySlug(slug);
   return (
     <PageShell titleBn={data.titleBn} titleEn={data.titleEn}>
       <Breadcrumb
@@ -165,6 +168,27 @@ export default function ServicesDetailPage({ slug }: { slug: string }) {
             ))}
           </div>
         </>
+      ) : null}
+      {extra ? (
+        <div
+          style={{
+            background: '#ffffff',
+            border: '1px solid #e7e0cd',
+            borderTop: '4px solid #d9a441',
+            borderRadius: 16,
+            padding: '20px 22px',
+            color: '#1f2937',
+            lineHeight: 1.75,
+            marginTop: 28,
+          }}
+        >
+          <ExtraGuideSections
+            guide={extra}
+            lang={viewLang}
+            headingBn="আবেদনের আগে প্রস্তুতি ও সাধারণ ভুল"
+            headingEn="Preparation and common mistakes"
+          />
+        </div>
       ) : null}
       <p style={{ color: 'var(--muted)', fontSize: 13, marginTop: 28, lineHeight: 1.7 }}>
         {sourceNote}

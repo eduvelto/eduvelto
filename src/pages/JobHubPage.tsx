@@ -59,6 +59,8 @@ import {
   type JobTabSlug,
 } from '../lib/jobExams';
 import { jobSubjectsForExam } from '../lib/jobContent';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { JOB_SUBJECT_GUIDES } from '../lib/thinLane4Guides';
 import { PRACTICE_GROUPS, practiceGroupPath } from '../lib/practiceGroupSeo';
 
 /** Circular / store / guide links per exam hub (SEO Phase 3,
@@ -218,6 +220,7 @@ function JobSubjectsTab({ def }: { def: JobExamDef }) {
           </Reveal>
         ))}
       </div>
+      {JOB_SUBJECT_GUIDES[def.slug] ? <ThinGuideSection guide={JOB_SUBJECT_GUIDES[def.slug]} /> : null}
     </>
   );
 }

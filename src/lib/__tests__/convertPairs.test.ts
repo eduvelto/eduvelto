@@ -204,6 +204,30 @@ describe('CONVERT_PAIRS', () => {
     }
   });
 
+
+  it('every registry unit has a usage profile and every category a practical note (22 Dec 2026 lane 1)', () => {
+    // Convert pair pages were all under 300 main words in the
+    // 22 Dec 2026 thin audit (74 sitemap pairs x bn/en). The page
+    // now renders a factual usage profile for both units in the
+    // pair, a per-category practical note, and a worked
+    // self-check — guard that no registry unit lacks a profile.
+    const page = readFileSync(join(process.cwd(), 'src/pages/ConvertPairPage.tsx'), 'utf8');
+    const profiles = page.slice(page.indexOf('const UNIT_PROFILES'), page.indexOf('const CATEGORY_NOTES'));
+    const allIds = (['length', 'weight', 'volume', 'area', 'speed', 'temperature'] as const).flatMap((c) =>
+      unitsForCategory(c).map((u) => u.id),
+    );
+    expect(allIds.length).toBeGreaterThan(0);
+    for (const id of allIds) {
+      expect(profiles, id).toContain(`\n  ${id}: {`);
+    }
+    const notes = page.slice(page.indexOf('const CATEGORY_NOTES'), page.indexOf('export default function ConvertPairPage'));
+    for (const category of ['length', 'weight', 'volume', 'area', 'speed', 'temperature']) {
+      expect(notes, category).toContain(`\n  ${category}: {`);
+    }
+    expect(page).toContain('pair-units-title');
+    expect(page).toContain('pair-check-title');
+  });
+
   it('enriched pairs do not all share one templated caution (22 Dec 2026 thin pass)', () => {
     const cautions = [...CONVERT_ENRICHMENT_BY_SLUG.values()].map((e) => e.cautionEn);
     expect(new Set(cautions).size).toBeGreaterThanOrEqual(13);

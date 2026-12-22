@@ -20,6 +20,8 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { loadPracticeChunk, type PracticeChunkQuestion } from '../lib/practiceQuestionChunks';
 import { shuffleQuestions } from '../lib/mockExam';
 import { NURSING_EXAM, nursingCourseBySlug, nursingMockPlan } from '../lib/nursingAdmission';
+import ThinGuideSection from '../components/ThinGuideSection';
+import { NURSING_MOCK_GUIDE } from '../lib/thinLane4Guides';
 
 interface MockQuestion extends PracticeChunkQuestion {
   subjectBn: string;
@@ -180,6 +182,30 @@ export default function NursingMockPage() {
               </AlertBox>
             ) : null}
           </Card>
+
+          <Card style={{ marginTop: 16 }}>
+            <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
+              {t({ bn: 'বিষয় অনুযায়ী প্রশ্নের ভাগ', en: 'Questions by subject' })}
+            </h2>
+            <p style={{ margin: '0 0 10px', lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+              {t({
+                bn: 'অফিসিয়াল অনুপাত অনুযায়ী এই অনুশীলন মকের প্রশ্ন বিষয় অনুযায়ী ভাগ করা। যে বিষয়ে প্রশ্ন বেশি, প্রস্তুতিতে সেই বিষয়ে সময়ও বেশি দিন; তবে কম প্রশ্নের বিষয় বাদ দিলে সহজ নম্বর হারাবেন।',
+                en: 'This practice mock splits its questions by subject in the official proportion. Give more preparation time to subjects with more questions, but do not skip a low-question subject or you will lose easy marks.',
+              })}
+            </p>
+            <table style={{ width: '100%', borderCollapse: 'collapse', lineHeight: 1.8 }}>
+              <tbody>
+                {plan.sections.map((s) => (
+                  <tr key={s.subjectEn} style={{ borderTop: '1px solid var(--hatch-widget-border)' }}>
+                    <td style={{ padding: '6px 0' }}>{t({ bn: s.subjectBn, en: s.subjectEn })}</td>
+                    <td style={{ padding: '6px 0', textAlign: 'right', fontWeight: 700 }}>{s.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Card>
+
+          <ThinGuideSection guide={NURSING_MOCK_GUIDE} />
         </div>
       )}
 
