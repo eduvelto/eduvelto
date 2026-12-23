@@ -41,7 +41,7 @@ const BANKS: [StoreProductId, string, string | null, string | null, string][] = 
 
 describe('the 14 question banks (p12–p25)', () => {
   it('are listed in the approved order, ৳150 each, no market price', () => {
-    expect(STORE_PRODUCTS).toHaveLength(103);
+    expect(STORE_PRODUCTS).toHaveLength(118);
     const ids = STORE_PRODUCTS.map((p) => p.id);
     expect(ids.slice(7, 21)).toEqual(BANKS.map(([id]) => id));
     for (const [id] of BANKS) {
@@ -94,7 +94,7 @@ describe('the 14 question banks (p12–p25)', () => {
     const m = src.match(/STORE_DISPLAY_ORDER[^=]*=\s*\[([^\]]+)\]/);
     expect(m).not.toBeNull();
     const order = (m?.[1] ?? '').replace(/['\s]/g, '').split(',').filter(Boolean);
-    expect(order).toEqual(['p111', 'p112', 'p113', 'p114', 'p110', 'p109', 'p108', 'p107', 'p106', 'p105', 'p104', 'p103', 'p102', 'p101', 'p100', 'p99', 'p98', 'p97', 'p96', 'p95', 'p94', 'p93', 'p92', 'p91', 'p83', 'p82', 'p81', 'p80', 'p79', 'p78', 'p77', 'p76', 'p75', 'p74', 'p73', 'p72', 'p71', 'p70', 'p69', 'p68', 'p67', 'p66', 'p65', 'p64', 'p63', 'p62', 'p61', 'p60', 'p59', 'p53', 'p54', 'p55', 'p56', 'p57', 'p58', 'p49', 'p50', 'p51', 'p52', 'p48', 'p46', 'p47', 'p34', 'p41', 'p42', 'p43', 'p44', 'p45', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8',
+    expect(order).toEqual(['p115', 'p116', 'p117', 'p118', 'p119', 'p120', 'p121', 'p122', 'p123', 'p124', 'p125', 'p126', 'p127', 'p128', 'p129', 'p111', 'p112', 'p113', 'p114', 'p110', 'p109', 'p108', 'p107', 'p106', 'p105', 'p104', 'p103', 'p102', 'p101', 'p100', 'p99', 'p98', 'p97', 'p96', 'p95', 'p94', 'p93', 'p92', 'p91', 'p83', 'p82', 'p81', 'p80', 'p79', 'p78', 'p77', 'p76', 'p75', 'p74', 'p73', 'p72', 'p71', 'p70', 'p69', 'p68', 'p67', 'p66', 'p65', 'p64', 'p63', 'p62', 'p61', 'p60', 'p59', 'p53', 'p54', 'p55', 'p56', 'p57', 'p58', 'p49', 'p50', 'p51', 'p52', 'p48', 'p46', 'p47', 'p34', 'p41', 'p42', 'p43', 'p44', 'p45', 'p40', 'p37', 'p38', 'p39', 'p35', 'p36', 'p31', 'p32', 'p33', 'p9', 'p10', 'p11', 'p3', 'p5', 'p7', 'p8',
       'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20',
       'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30']);
   });

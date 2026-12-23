@@ -10,7 +10,7 @@ describe('store categories (owner final list 21 Dec 2026)', () => {
     ]);
   });
   it('GST is one combined A/B/C and agriculture cluster is one book', () => {
-    expect(STORE_CATEGORIES.find((c) => c.id === 'gst')?.productIds).toEqual(['p91', 'p21', 'p92']);
+    expect(STORE_CATEGORIES.find((c) => c.id === 'gst')?.productIds).toEqual(['p91', 'p21', 'p92', 'p114']);
     expect(STORE_CATEGORIES.find((c) => c.id === 'agriculture-cluster')?.productIds).toEqual(['p78']);
   });
   it('every store product appears exactly once across categories', () => {

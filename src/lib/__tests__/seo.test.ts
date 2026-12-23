@@ -2883,7 +2883,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
   });
 
   it('store hub JSON-LD is one ItemList of every product, no Product blocks (23 Dec 2026)', () => {
-    expect(STORE_PRODUCTS).toHaveLength(99);
+    expect(STORE_PRODUCTS).toHaveLength(118);
     // The 20 sellable Job + Admission PDFs (owner order 5 Dec
     // 07:35 — these come first): p10 + p12–p30, every one ৳150.
     const sellable: StoreProductId[] = [
@@ -2924,7 +2924,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       );
       expect(lists).toHaveLength(1);
       const items = lists[0]['itemListElement'] as Array<Record<string, unknown>>;
-      expect(items).toHaveLength(99);
+      expect(items).toHaveLength(118);
       items.forEach((item, i) => {
         const product = STORE_PRODUCTS[i];
         expect(item['@type']).toBe('ListItem');
