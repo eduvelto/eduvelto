@@ -2900,7 +2900,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
   });
 
   it('store hub JSON-LD is one ItemList of every product, no Product blocks (23 Dec 2026)', () => {
-    expect(STORE_PRODUCTS).toHaveLength(103); // +4 previous-year B PDFs (RU/CU/CoU/GST)
+    expect(STORE_PRODUCTS).toHaveLength(118); // +4 previous-year B +15 missing-university books
     // The 20 sellable Job + Admission PDFs (owner order 5 Dec
     // 07:35 — these come first): p10 + p12–p30, every one ৳150.
     const sellable: StoreProductId[] = [
