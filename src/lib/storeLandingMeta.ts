@@ -113,6 +113,10 @@ export const STORE_LANDING: Record<StoreProductId, StoreLandingMeta> = {
   p108: { slug: 'mist-unit-b-architecture-admission-question-bank', titleBn: 'MIST B ইউনিট প্রশ্নব্যাংক (স্থাপত্য)', titleEn: 'MIST Unit B Question Bank (Architecture)' },
   p109: { slug: 'mist-unit-c-admission-question-bank', titleBn: 'MIST C ইউনিট প্রশ্নব্যাংক', titleEn: 'MIST Unit C Question Bank' },
   p110: { slug: 'iut-admission-question-bank', titleBn: 'IUT ভর্তি প্রশ্নব্যাংক', titleEn: 'IUT Admission Question Bank' },
+  p111: { slug: 'rajshahi-university-unit-b-selected-previous-year-questions', titleBn: 'রাবি B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন', titleEn: 'RU Unit B — Selected Previous-Year Questions' },
+  p112: { slug: 'chittagong-university-unit-b-selected-previous-year-questions', titleBn: 'চবি B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন', titleEn: 'CU Unit B — Selected Previous-Year Questions' },
+  p113: { slug: 'cou-unit-b-selected-previous-year-questions', titleBn: 'কুবি B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন', titleEn: 'CoU Unit B — Selected Previous-Year Questions' },
+  p114: { slug: 'gst-unit-b-selected-previous-year-questions', titleBn: 'গুচ্ছ B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন', titleEn: 'GST Unit B — Selected Previous-Year Questions' },
 };
 
 /** Bare landing path by product id (no language prefix). */

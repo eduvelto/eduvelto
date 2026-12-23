@@ -1100,6 +1100,42 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     lineBn: "ইসলামিক ইউনিভার্সিটি অব টেকনোলজি (IUT) B.Sc. Engineering & BBA Admission Test প্রশ্নব্যাংক — MCQ উত্তর-ব্যাখ্যাসহ, pattern ও প্রস্তুতির নির্দেশনা।",
     lineEn: "Islamic University of Technology (IUT) B.Sc. Engineering & BBA Admission Test Admission Question Bank — MCQs with answers, explanations, pattern and preparation guidance.",
   },
+  {
+    id: 'p111',
+    samplePath: '/samples/p111-sample.pdf',
+    nameEn: "Rajshahi University Unit B — Selected Previous-Year Questions",
+    pdfPath: '/products/p111-8907afe2b55b037dce58.pdf',
+    pdfFilename: 'rajshahi-university-unit-b-selected-previous-year-questions.pdf',
+    lineBn: "রাজশাহী বিশ্ববিদ্যালয় B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন, শিক্ষাবর্ষ অনুযায়ী সাজানো, উত্তর ও বাংলা ব্যাখ্যাসহ। এটি কোনো শিক্ষাবর্ষের সম্পূর্ণ প্রশ্নপত্র নয়।",
+    lineEn: "Rajshahi University Unit B — selected previous-year questions arranged by academic session, with answers and Bangla explanations. This is not a complete question paper of any session.",
+  },
+  {
+    id: 'p112',
+    samplePath: '/samples/p112-sample.pdf',
+    nameEn: "Chittagong University Unit B — Selected Previous-Year Questions",
+    pdfPath: '/products/p112-49a8e80c1ffac03d74eb.pdf',
+    pdfFilename: 'chittagong-university-unit-b-selected-previous-year-questions.pdf',
+    lineBn: "চট্টগ্রাম বিশ্ববিদ্যালয় B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন, শিক্ষাবর্ষ অনুযায়ী সাজানো, উত্তর ও বাংলা ব্যাখ্যাসহ। এটি কোনো শিক্ষাবর্ষের সম্পূর্ণ প্রশ্নপত্র নয়।",
+    lineEn: "Chittagong University Unit B — selected previous-year questions arranged by academic session, with answers and Bangla explanations. This is not a complete question paper of any session.",
+  },
+  {
+    id: 'p113',
+    samplePath: '/samples/p113-sample.pdf',
+    nameEn: "Comilla University Unit B — Selected Previous-Year Questions",
+    pdfPath: '/products/p113-6e10bfa9610c017cdaa9.pdf',
+    pdfFilename: 'cou-unit-b-selected-previous-year-questions.pdf',
+    lineBn: "কুমিল্লা বিশ্ববিদ্যালয় B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন, শিক্ষাবর্ষ অনুযায়ী সাজানো, উত্তর ও বাংলা ব্যাখ্যাসহ। এটি কোনো শিক্ষাবর্ষের সম্পূর্ণ প্রশ্নপত্র নয়।",
+    lineEn: "Comilla University Unit B — selected previous-year questions arranged by academic session, with answers and Bangla explanations. This is not a complete question paper of any session.",
+  },
+  {
+    id: 'p114',
+    samplePath: '/samples/p114-sample.pdf',
+    nameEn: "GST Unit B — Selected Previous-Year Questions",
+    pdfPath: '/products/p114-ed235fae0c059fb5f15b.pdf',
+    pdfFilename: 'gst-unit-b-selected-previous-year-questions.pdf',
+    lineBn: "গুচ্ছ (GST) B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন, শিক্ষাবর্ষ অনুযায়ী সাজানো, উত্তর ও বাংলা ব্যাখ্যাসহ। এটি কোনো শিক্ষাবর্ষের সম্পূর্ণ প্রশ্নপত্র নয়।",
+    lineEn: "GST Unit B — selected previous-year questions arranged by academic session, with answers and Bangla explanations. This is not a complete question paper of any session.",
+  },
 ];
 
 export function storeProductById(id: StoreProductId): StoreProduct {
