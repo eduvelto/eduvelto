@@ -116,6 +116,21 @@ const TAGS: Partial<Record<StoreProductId, string[]>> = {
   p112: ['admission','mcq'],
   p113: ['admission','mcq'],
   p114: ['gst','admission','mcq'],
+  p115: ['admission','mcq'],
+  p116: ['admission','mcq'],
+  p117: ['admission','mcq'],
+  p118: ['admission','mcq'],
+  p119: ['admission','mcq'],
+  p120: ['admission','mcq'],
+  p121: ['admission','mcq'],
+  p122: ['admission','mcq'],
+  p123: ['admission','mcq'],
+  p124: ['admission','mcq'],
+  p125: ['admission','mcq'],
+  p126: ['admission','mcq'],
+  p127: ['admission','mcq'],
+  p128: ['admission','mcq'],
+  p129: ['admission','mcq'],
 };
 
 /** Institution key from the landing slug, so future DU unit

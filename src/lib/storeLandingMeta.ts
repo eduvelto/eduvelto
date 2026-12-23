@@ -117,6 +117,21 @@ export const STORE_LANDING: Record<StoreProductId, StoreLandingMeta> = {
   p112: { slug: 'chittagong-university-unit-b-selected-previous-year-questions', titleBn: 'চবি B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন', titleEn: 'CU Unit B — Selected Previous-Year Questions' },
   p113: { slug: 'cou-unit-b-selected-previous-year-questions', titleBn: 'কুবি B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন', titleEn: 'CoU Unit B — Selected Previous-Year Questions' },
   p114: { slug: 'gst-unit-b-selected-previous-year-questions', titleBn: 'গুচ্ছ B ইউনিট — নির্বাচিত বিগত বছরের প্রশ্ন', titleEn: 'GST Unit B — Selected Previous-Year Questions' },
+  p115: { slug: 'bmu-feos-admission-question-bank', titleBn: 'BMU FEOS ইউনিট প্রশ্নব্যাংক', titleEn: 'BMU FEOS Unit Question Bank' },
+  p116: { slug: 'bmu-fet-admission-question-bank', titleBn: 'BMU FET ইউনিট প্রশ্নব্যাংক', titleEn: 'BMU FET Unit Question Bank' },
+  p117: { slug: 'bmu-fmgp-admission-question-bank', titleBn: 'BMU FMGP ইউনিট প্রশ্নব্যাংক', titleEn: 'BMU FMGP Unit Question Bank' },
+  p118: { slug: 'bmu-fsa-admission-question-bank', titleBn: 'BMU FSA ইউনিট প্রশ্নব্যাংক', titleEn: 'BMU FSA Unit Question Bank' },
+  p119: { slug: 'aaub-admission-question-bank', titleBn: 'AAUB ভর্তি প্রশ্নব্যাংক', titleEn: 'AAUB Admission Question Bank' },
+  p120: { slug: 'afmc-army-navy-medical-admission-question-bank', titleBn: 'AFMC ও আর্মি মেডিকেল প্রশ্নব্যাংক', titleEn: 'AFMC & Army Medical Question Bank' },
+  p121: { slug: 'diploma-nursing-midwifery-admission-question-bank', titleBn: 'ডিপ্লোমা নার্সিং প্রশ্নব্যাংক', titleEn: 'Diploma Nursing Question Bank' },
+  p122: { slug: 'du-technology-unit-admission-question-bank', titleBn: 'ঢাবি প্রযুক্তি ইউনিট প্রশ্নব্যাংক', titleEn: 'DU Technology Unit Question Bank' },
+  p123: { slug: 'du-home-economics-unit-admission-question-bank', titleBn: 'ঢাবি গার্হস্থ্য অর্থনীতি প্রশ্নব্যাংক', titleEn: 'DU Home Economics Question Bank' },
+  p124: { slug: 'iht-mats-admission-question-bank', titleBn: 'IHT ও MATS প্রশ্নব্যাংক', titleEn: 'IHT & MATS Question Bank' },
+  p125: { slug: 'sylhet-engineering-college-admission-question-bank', titleBn: 'সিলেট ইঞ্জিনিয়ারিং কলেজ প্রশ্নব্যাংক', titleEn: 'Sylhet Engineering College Bank' },
+  p126: { slug: 'dcu-science-unit-admission-question-bank', titleBn: 'ঢাকা সেন্ট্রাল বিজ্ঞান প্রশ্নব্যাংক', titleEn: 'Dhaka Central Science Bank' },
+  p127: { slug: 'dcu-arts-social-science-unit-admission-question-bank', titleBn: 'ঢাকা সেন্ট্রাল কলা প্রশ্নব্যাংক', titleEn: 'Dhaka Central Arts Bank' },
+  p128: { slug: 'dcu-business-studies-unit-admission-question-bank', titleBn: 'ঢাকা সেন্ট্রাল ব্যবসায় প্রশ্নব্যাংক', titleEn: 'Dhaka Central Business Bank' },
+  p129: { slug: 'govt-textile-engineering-college-admission-question-bank', titleBn: 'টেক্সটাইল ইঞ্জিনিয়ারিং কলেজ ব্যাংক', titleEn: 'Textile Engineering College Bank' },
 };
 
 /** Bare landing path by product id (no language prefix). */
