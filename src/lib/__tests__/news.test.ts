@@ -14,7 +14,7 @@ import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
   it('has 58 stories with unique slugs and resolves every route', () => {
-    expect(NEWS_ITEMS.length).toBe(124); // 123 + CU ward quota 23 Dec 2026
+    expect(NEWS_ITEMS.length).toBe(125); // 124 + DLS 221 merged from live main 23 Dec 2026
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(NEWS_ROUTES).toContain('/news');
