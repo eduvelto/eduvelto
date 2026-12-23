@@ -307,12 +307,13 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(51);
+    expect(OPPORTUNITY_SEED).toHaveLength(57);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(51);
+    expect(rendered).toHaveLength(57);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'aalto-excellence-scholarship-2027',
       'adb-japan-scholarship',
+      'aspire-leaders-program-2027',
       'au-emerging-global-leader-2027',
       'bpsc-non-cadre-2026',
       'bpsc-non-cadre-97-156-2026',
@@ -325,11 +326,14 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'ens-paris-international-selection-2027',
       'epfl-excellence-fellowship-2027',
       'erasmus-mundus-joint-masters-2027',
+      'ernst-mach-grant-austria-2027',
       'gates-cambridge-2027',
       'geneva-academy-llm-mas-scholarship-2027',
       'global-ugrad-2027',
       'google-skillshop',
+      'hansen-leadership-institute-2027',
       'helsinki-masters-scholarship-2027',
+      'isdb-icf-undergraduate-scholarship-2027',
       'itm-antwerp-dgd-scholarship-2027',
       'jj-wbgsp-2027',
       'kaggle-learn',
@@ -351,6 +355,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'si-pioneering-women-stem-2027',
       'stipendium-hungaricum-2027',
       'sydney-rtp-international-2027',
+      'tue-scholarship-for-excellence-2027',
       'turkiye-scholarships-2027',
       'ubc-entrance-scholarships-2027',
       'undrr-intern-pm-2026',
@@ -362,6 +367,7 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'unsw-international-term2-2027',
       'upwork',
       'vu-fellowship-programme-2027',
+      'waseda-gsaps-mext-2027',
     ]);
   });
 

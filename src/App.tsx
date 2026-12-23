@@ -1570,6 +1570,13 @@ export default function App() {
         <Route path="news/university-of-gothenburg-axel-adler-scholarship-2027" element={<NewsArticlePage slug="university-of-gothenburg-axel-adler-scholarship-2027" />} />
         <Route path="news/chittagong-university-admission-2026-27" element={<NewsArticlePage slug="chittagong-university-admission-2026-27" />} />
         <Route path="news/bangladesh-education-holiday-list-academic-calendar-2027" element={<NewsArticlePage slug="bangladesh-education-holiday-list-academic-calendar-2027" />} />
+        <Route path="news/nu-degree-pass-first-release-slip-2025-26" element={<NewsArticlePage slug="nu-degree-pass-first-release-slip-2025-26" />} />
+        <Route path="news/waseda-gsaps-mext-scholarship-september-2027" element={<NewsArticlePage slug="waseda-gsaps-mext-scholarship-september-2027" />} />
+        <Route path="news/iit-delhi-queensland-joint-phd-july-2027" element={<NewsArticlePage slug="iit-delhi-queensland-joint-phd-july-2027" />} />
+        <Route path="news/waseda-ips-mext-scholarship-deadline-24-december-2026" element={<NewsArticlePage slug="waseda-ips-mext-scholarship-deadline-24-december-2026" />} />
+        <Route path="news/ntu-nanyang-presidents-graduate-scholarship-2027" element={<NewsArticlePage slug="ntu-nanyang-presidents-graduate-scholarship-2027" />} />
+        <Route path="news/mist-admission-applications-2026-27" element={<NewsArticlePage slug="mist-admission-applications-2026-27" />} />
+        <Route path="news/islamic-foundation-project-recruitment-53-posts-2026" element={<NewsArticlePage slug="islamic-foundation-project-recruitment-53-posts-2026" />} />
         <Route path="news/mpo-teachers-ninth-pay-scale-finance-approval-2026" element={<NewsArticlePage slug="mpo-teachers-ninth-pay-scale-finance-approval-2026" />} />
         <Route path="news/national-vitamin-a-plus-campaign-29-december-2026" element={<NewsArticlePage slug="national-vitamin-a-plus-campaign-29-december-2026" />} />
         <Route path="news/cuet-admission-test-23-january-2027" element={<NewsArticlePage slug="cuet-admission-test-23-january-2027" />} />
