@@ -361,7 +361,7 @@ export function CertificateMakerTool() {
     <section className="ev-card" style={cardStyle} aria-labelledby="certificate-maker-title">
       <div style={heroStyle}>
         <h2 id="certificate-maker-title" style={{ fontSize: 22, color: '#fff', margin: '0 0 4px', fontFamily: 'var(--font-head)' }}>
-          {t({ bn: 'সার্টিফিকেট বানান', en: 'Certificate Maker' })}
+          {t({ bn: 'সার্টিফিকেট বানান', en: 'Make a certificate' })}
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({

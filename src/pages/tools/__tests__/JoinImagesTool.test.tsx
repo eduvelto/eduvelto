@@ -46,7 +46,10 @@ describe('JoinImagesTool rendered HTML', () => {
     // Display-name rule (5 Dec 2026, unified shell): the tool name
     // renders in English on both /bn and /en.
     expect(html).toContain('Join multiple images');
-    expect(html).toContain('ছবির ফাইল (২–৬টি)');
+    // Upper cap removed (owner 22 Dec 2026, no unnecessary
+    // limits): 2 or more, no maximum.
+    expect(html).toContain('ছবির ফাইল (২টি বা বেশি)');
+    expect(html).not.toContain('২–৬টি');
     expect(html).toContain('জোড়ার দিক');
     expect(html).toContain('ছবির মাঝে ফাঁক (পিক্সেল)');
     expect(html).toContain('পটভূমির রং');
@@ -69,7 +72,8 @@ describe('JoinImagesTool rendered HTML', () => {
   it('follows the selected language (English)', async () => {
     const html = await renderTool('en');
     expect(html).toContain('Join multiple images');
-    expect(html).toContain('Image files (2–6)');
+    expect(html).toContain('Image files (2 or more)');
+    expect(html).not.toContain('(2–6)');
     expect(html).toContain('Join direction');
     expect(html).toContain('Gap between images (pixels)');
     expect(html).toContain('Background colour');

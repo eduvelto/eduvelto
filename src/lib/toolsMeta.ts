@@ -900,7 +900,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Loan EMI',
     seoTitleBn: 'লোন EMI ক্যালকুলেটর — মাসিক কিস্তি হিসাব',
     seoTitleEn: 'Loan EMI Calculator — Monthly Payment Planner',
-    relatedSlugs: ['personal-loan-emi-calculator', 'loan-emi-comparison-calculator', 'bank-emi-dps-fdr-calculator'],
+    relatedSlugs: ['loan-emi-comparison-calculator', 'mortgage-calculator', 'compound-interest-calculator'],
   },
   {
     slug: 'credit-card-payoff-calculator',
@@ -991,7 +991,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'BMI',
     seoTitleBn: 'বিএমআই ক্যালকুলেটর — BMI ও WHO শ্রেণি জানুন',
     seoTitleEn: 'BMI Calculator — Body Mass Index & WHO Category',
-    relatedSlugs: ['bmr-calculator', 'body-fat-calculator', 'calorie-tdee-calculator'],
+    relatedSlugs: ['ideal-weight-calculator', 'bmr-calculator', 'body-fat-calculator'],
   },
   {
     slug: 'calorie-tdee-calculator',
@@ -1443,7 +1443,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Certificate Maker',
     seoTitleBn: 'সার্টিফিকেট মেকার অনলাইনে — ফ্রি PDF ও PNG',
     seoTitleEn: 'Certificate Maker Online — Free PDF & PNG',
-    relatedSlugs: ['assignment-cover-generator', 'exam-seat-plan-generator', 'printable-paper-generator'],
+    relatedSlugs: ['testimonial-certificate-maker', 'assignment-cover-generator', 'printable-paper-generator'],
   },
   {
     slug: 'testimonial-certificate-maker',
@@ -2408,7 +2408,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Land Measurement',
     seoTitleBn: 'জমির মাপ ক্যালকুলেটর — শতক, কাঠা, বিঘা, একর',
     seoTitleEn: 'Land Calculator — Decimal, Katha, Bigha, Acre',
-    relatedSlugs: ['irregular-plot-area', 'land-tax-calculator', 'area-unit-converter'],
+    relatedSlugs: ['irregular-plot-area', 'area-unit-converter', 'unit-converter'],
   },
   {
     slug: 'electricity-bill-calculator',
@@ -2432,7 +2432,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Age Calculator',
     seoTitleBn: 'বয়স ক্যালকুলেটর — জন্মতারিখ থেকে সঠিক বয়স',
     seoTitleEn: 'Age Calculator — Exact Age From Date of Birth',
-    relatedSlugs: ['govt-job-age-calculator', 'date-difference-calculator', 'exam-countdown-timer'],
+    relatedSlugs: ['date-difference-calculator', 'bangla-date-converter', 'govt-job-age-calculator'],
   },
   {
     slug: 'unit-converter',
@@ -3095,7 +3095,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Background Remover',
     seoTitleBn: 'ব্যাকগ্রাউন্ড রিমুভার — ছবির ব্যাকগ্রাউন্ড সরান',
     seoTitleEn: 'Background Remover — Transparent PNG Free',
-    relatedSlugs: ['passport-visa-photo-maker', 'image-compressor', 'image-cropper'],
+    relatedSlugs: ['passport-visa-photo-maker', 'image-resizer', 'image-compressor'],
   },
   // ---- 12. A-tools batch: Text tools (landed 27 Nov 2026) ----
   {

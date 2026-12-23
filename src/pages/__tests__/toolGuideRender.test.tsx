@@ -112,8 +112,20 @@ describe('ToolsDetailPage guide rendering', () => {
     const guide = TOOL_GUIDE_SECTIONS['bmi-calculator'].bn;
     expect(html).toContain('application/ld+json');
     expect(html).toContain('"@type":"FAQPage"');
+    // The schema carries every VISIBLE FAQ: the structured guide's
+    // FAQs plus the details-layer FAQs (meta.faqs), deduped by
+    // question — bmi-calculator gained a details record on
+    // 23 Dec 2026, so the count is guide + details, not guide alone.
+    const detailFaqs = toolMetaFull('bmi-calculator')?.faqs ?? [];
+    const visibleQuestions = [
+      ...guide.faq.map((f) => f.q),
+      ...detailFaqs.map((f) => f.qBn),
+    ].filter((q, i, all) => all.indexOf(q) === i);
     const questions = html.match(/"@type":"Question"/g) ?? [];
-    expect(questions.length).toBe(guide.faq.length);
+    expect(questions.length).toBe(visibleQuestions.length);
+    for (const q of visibleQuestions) {
+      expect(html).toContain(JSON.stringify(q).slice(1, -1));
+    }
     expect(html).toContain('https://eduvelto.com/bn/tools/bmi-calculator#faq');
   });
 

@@ -88,7 +88,10 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('multiple');
     expect(html).toContain('এক বা একাধিক ছবি');
     expect(html).toContain('একই লক্ষ্য প্রতিটি ছবির জন্য আলাদাভাবে');
-    expect(html).toContain('সর্বোচ্চ ২০টি ছবি');
+    // The old 20-image cap was removed (owner 22 Dec 2026, no
+    // unnecessary limits) — unlimited wording instead.
+    expect(html).not.toContain('সর্বোচ্চ ২০টি ছবি');
+    expect(html).toContain('যত খুশি ছবি একসঙ্গে দিন');
     // The banned privacy line must never appear:
     expect(html).not.toContain('সব কাজ ব্রাউজারেই হয়, ফাইল আপলোড হয় না');
   });
@@ -122,6 +125,7 @@ describe('ImageCompressorTool rendered HTML', () => {
     expect(html).toContain('multiple');
     expect(html).toContain('one or more images');
     expect(html).toContain('same target applies to each one separately');
+    expect(html).toContain('Add as many images as you like');
   });
 });
 

@@ -1574,6 +1574,23 @@ export function isNoindexFollowPath(cleanPath) {
     bare === '/answers/ielts-band-needed-uk-university' ||
     bare === '/answers/how-to-make-money-online' ||
     bare === '/answers/get-trade-licence-online-bangladesh' ||
+    // Opportunity details (23 Dec 2026, Worker 6 audit): closed /
+    // unknown-deadline / thin listings are noindex, follow — mirror
+    // of isNoindexOpportunityDetailPath in src/lib/seo.ts. Only the
+    // rolling guide-enriched platforms (kaggle-learn,
+    // google-skillshop, upwork) and the 4 static guide pages stay
+    // indexable; a future guide-enriched open listing must be added
+    // to this exception list in the same change as its guide.
+    (/^\/opportunities\/[^/]+$/.test(bare) &&
+      !new Set([
+        '/opportunities/kaggle-learn',
+        '/opportunities/google-skillshop',
+        '/opportunities/upwork',
+        '/opportunities/interview-prep',
+        '/opportunities/career-guidance',
+        '/opportunities/entrepreneurship',
+        '/opportunities/income',
+      ]).has(bare)) ||
     // Converter pairs outside the 74 sitemap subset
     // (20 Dec 2026, accel-v7 lane2): mirrors
     // isNoindexConvertPairPath in src/lib/seo.ts.
@@ -1624,16 +1641,32 @@ export function applyNoindexToHtml(html, cleanPath, robotsOverride) {
  *  a Function response. /embed/:slug stays frameable: any frame
  *  header inherited from the asset response is removed there.
  *  Access-Control-Allow-Origin is dropped on HTML (it was `*` live;
- *  public pages need no CORS grant). */
+ *  public pages need no CORS grant).
+ *  Worker8 audit (23 Dec 2026): _headers applies to static assets
+ *  only, so page HTML served here carried NONE of nosniff /
+ *  Referrer-Policy / Permissions-Policy / COOP despite the _headers
+ *  comment claiming this wrapper set the same set (only the
+ *  dictionary branch set them). They are now set here with the
+ *  exact _headers values. /embed/:slug gets nosniff + referrer
+ *  only: Permissions-Policy camera=(self) would stop an embedder
+ *  delegating camera/mic to an embedded tool, and COOP is a
+ *  top-level-only header, so both stay off embeds. */
 export async function withSecurityHeaders(response, cleanPath) {
   const headers = new Headers(response.headers);
   headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   const isEmbed = cleanPath === '/embed' || cleanPath.startsWith('/embed/');
   if (isEmbed) {
     headers.delete('X-Frame-Options');
     headers.delete('Content-Security-Policy');
   } else {
     headers.set('X-Frame-Options', 'SAMEORIGIN');
+    headers.set(
+      'Permissions-Policy',
+      'camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=(), serial=()',
+    );
+    headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     if (!headers.has('Content-Security-Policy')) {
       headers.set('Content-Security-Policy', "frame-ancestors 'self'");
     }

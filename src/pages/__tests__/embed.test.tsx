@@ -230,10 +230,12 @@ describe('EmbedWidget on ToolsDetailPage', () => {
     expect(html).toContain('https://eduvelto.com/embed/bmi-calculator');
     expect(html).toContain('কপি করুন');
     // Widget sits before the first AdSlot: the snippet appears before
-    // the in-content slot marker in the rendered output.
-    expect(html.indexOf('eduvelto.com/embed/bmi-calculator')).toBeLessThan(
-      html.indexOf('in-content'),
-    );
+    // the in-content slot marker in the rendered output. Match the
+    // exact data-ad-placement attribute — a bare 'in-content' search
+    // now hits <main id="main-content"> at the top of the page.
+    const slotAt = html.indexOf('data-ad-placement="in-content"');
+    expect(slotAt).toBeGreaterThan(-1);
+    expect(html.indexOf('eduvelto.com/embed/bmi-calculator')).toBeLessThan(slotAt);
   });
 
   it('does not show the widget for a tool outside the top-20', () => {

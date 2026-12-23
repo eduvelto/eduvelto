@@ -185,7 +185,13 @@ describe('Whole-tab clickability (1 Dec 2026)', () => {
       'bn',
       React.createElement(SubjectsTab, { data: baseData({ subjects: ['গণিত'], books: [BOOK] }) }),
     );
-    expectWholeCardLink(html, '/bn/class/class-6-8/subjects/%E0%A6%97%E0%A6%A3%E0%A6%BF%E0%A6%A4');
+    // Class pages were removed 22 Dec 2026; since 23 Dec 2026 the
+    // subject card opens the Library filtered to this level +
+    // department (no dead /class[...] link), language-prefixed.
+    expectWholeCardLink(html, '/bn/library?class=class-6-8&amp;dept=%E0%A6%97%E0%A6%A3%E0%A6%BF%E0%A6%A4');
+    expect(html).not.toContain('/class/');
+    expect(html).toContain('গণিত');
+    expect(html).toContain('বিষয়টি দেখুন →');
   });
 
   it('TestsTab: each quiz card is one link to the quiz', async () => {

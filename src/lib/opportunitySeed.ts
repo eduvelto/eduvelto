@@ -19,7 +19,12 @@
 // these docs to the EMULATOR only — never to production from here.
 
 import type { Opportunity } from './opportunities';
-import { opportunityFromStored } from './opportunities';
+import {
+  isOpportunityVerified,
+  isPublished,
+  opportunityFromStored,
+  opportunityStatus,
+} from './opportunities';
 
 /** Seed rows use millis (not Firestore Timestamps) — the loader
  * and the seed script both accept them. */
@@ -1224,4 +1229,86 @@ export function seedOpportunities(): Opportunity[] {
     if (o !== null) out.push(o);
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Indexability (23 Dec 2026, Worker 6 audit of all 57 seed listings).
+//
+// A detail page may be prerendered + sitemapped ONLY when every gate
+// passes; anything else stays live on the hub (expired listings are
+// kept as a record — see opportunities.ts) but must not be submitted
+// for indexing:
+// - 'unpublished' / 'unverified': never indexable (honesty model).
+// - 'closed': the official deadline has passed. Submitting a closed
+//   listing invites searchers to a dead application window; it leaves
+//   the sitemap automatically at the first build after its deadline.
+// - 'unknown-deadline': no single official deadline exists (Erasmus
+//   Mundus, Oxford Clarendon, ADB-Japan, NL Scholarship — each
+//   programme/course/institution sets its own, verified 23 Dec 2026).
+//   Null is correct and must never be replaced with an invented date,
+//   but a dated "2027" listing whose openness cannot be computed is
+//   not submitted until a real deadline is confirmed.
+// - 'thin': no page-specific guide section yet. A bare detail page
+//   measures ~180-235 main words (description + eligibility +
+//   verification card), under the site's 300-word floor; the guide
+//   sections in thinRemainingLane3Guides.ts /
+//   thinBorderline20261222.ts lift the original seven to 386-531.
+//   Guide presence is passed in by the caller (the guide text must
+//   not be imported here — this module rides in the entry chunk via
+//   seo.ts); scripts/prerender.mjs derives the same set from the
+//   guide sources, and the tests pin the two derivations together.
+// ---------------------------------------------------------------------------
+
+/** Listings carrying a page-specific guide section (the union of
+ * OPPORTUNITY_GUIDES in thinRemainingLane3Guides.ts and
+ * OPPORTUNITY_BORDERLINE_GUIDES in thinBorderline20261222.ts).
+ * The guide TEXT must not ride into the entry chunk via seo.ts, so
+ * only the ids live here; scripts/prerender.mjs derives the same
+ * set from the guide sources and the tests pin the two together.
+ * Adding a guide section = add its id here in the same change. */
+export const OPPORTUNITY_GUIDE_ENRICHED_IDS: ReadonlySet<string> = new Set([
+  'bpsc-non-cadre-2026',
+  'unicef-writer-editor-2026',
+  'undrr-intern-pm-2026',
+  'commonwealth-shared-2027',
+  'kaggle-learn',
+  'google-skillshop',
+  'upwork',
+]);
+
+export type OpportunityIndexability =
+  | 'indexable'
+  | 'unpublished'
+  | 'unverified'
+  | 'closed'
+  | 'unknown-deadline'
+  | 'thin';
+
+export function opportunityIndexability(
+  o: Opportunity,
+  opts: { nowMs?: number; guideEnriched: boolean },
+): OpportunityIndexability {
+  if (!isPublished(o)) return 'unpublished';
+  if (!isOpportunityVerified(o) || !o.sourceUrl.startsWith('https://')) return 'unverified';
+  const status = opportunityStatus(o, opts.nowMs ?? Date.now());
+  if (status === 'closed') return 'closed';
+  if (status === 'unknown') return 'unknown-deadline';
+  if (!opts.guideEnriched) return 'thin';
+  return 'indexable';
+}
+
+/** Bare detail paths that may be prerendered + sitemapped at
+ * `nowMs`, in seed order. A future listing (or a new guide section
+ * for an open one) joins automatically — no hand-listed paths. */
+export function indexableOpportunityPaths(
+  guideEnrichedIds: ReadonlySet<string>,
+  nowMs: number = Date.now(),
+): string[] {
+  return seedOpportunities()
+    .filter(
+      (o) =>
+        opportunityIndexability(o, { nowMs, guideEnriched: guideEnrichedIds.has(o.docId) }) ===
+        'indexable',
+    )
+    .map((o) => `/opportunities/${o.docId}`);
 }

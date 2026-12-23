@@ -63,6 +63,10 @@ async function renderHub(lang: 'bn' | 'en'): Promise<string> {
 }
 
 describe('dictionary hub redesign (30 Nov 2026)', () => {
+  // First render in the file pays the dictionary-data import cost;
+  // under full-suite parallel load that alone can pass the 30s
+  // default (measured 30,074ms on 23 Dec 2026) — explicit timeout,
+  // assertions unchanged.
   it('renders the hero with the brief heading and search placeholder (bn)', async () => {
     const html = await renderHub('bn');
     expect(html).toContain('Eduvelto');
@@ -70,7 +74,7 @@ describe('dictionary hub redesign (30 Nov 2026)', () => {
     expect(html).toContain('ইংরেজি, বাংলা অথবা অন্য ভাষায় যেকোনো শব্দ খুঁজুন...');
     expect(html).toContain('dictionary-hero.jpg');
     expect(html).toContain('খুঁজুন');
-  });
+  }, 120_000);
 
   it('lists the 10 live/starter categories, no coming-soon chips (bn)', async () => {
     const html = await renderHub('bn');

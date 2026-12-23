@@ -1,81 +1,88 @@
-// Eduvelto — homepage pillar-cards tests (owner mockups 2 + 3, 30 Nov 2026).
+// Eduvelto — homepage section-cards tests.
 //
-// The mockups replace the old hub cards (Education Hub / Question
-// Maker / Jobs / Opportunity / AI & Services) with "Explore Eduvelto"
-// — the seven pillars of the verified per-page plan (30 Nov 2026)
-// plus the Verified Answers pillar (Day 4, 1 Dec 2026) —
-// plus a new photo hero (headline + search + popular pills), a
-// 3-card row (Popular Tools / Latest Updates / promo), a Featured
-// Courses row (English Level 1 real; L2–L5 coming soon), a Useful
-// Tools row of six, and a green strip. Mockup 3's own pastel tints
-// (pale green / pale blue / pale yellow) are the approved design
-// for the pillar row and course cards only — the no-pastel brand
-// rule still governs the section cards and everything else.
+// HISTORY: this file pinned the 30 Nov 2026 pillar-cards mockup
+// (eight pillars, trio, featured courses, green strip), then the
+// 17 Dec global pillars and the 22 Dec four core categories. All
+// three were superseded by the owner-approved homepage of
+// 22 Dec 2026 evening (UX fix 23 Dec 2026): hero -> ticker -> the
+// eleven direct-link section cards (HomeTabs, Tools first, card
+// click goes straight to its page, no tab panel) -> Current
+// Affairs -> Daily Quiz -> Popular Tools -> Digital Store -> Free
+// Lessons & Guides -> Games -> Why Eduvelto -> Founder. The stale
+// pillar/global/core expectations were rewritten to that current
+// structure on 23 Dec 2026 with equal strength (exact card order,
+// destinations and bilingual copy; exact section order; retired
+// blocks asserted absent). The still-passing CSS pins for the
+// legacy pillar/strip classes are kept unchanged below.
 //
 // HomePage pulls in router + Firestore imports, so — exactly like
-// AnnouncementTicker.test.tsx and HomeTabs.test.tsx — this asserts on
-// the component + CSS source instead of rendering the whole page.
-// The rendered Playwright probe is the proof the cards actually
-// render and link. Asserts: eight pillar cards in plan order with
-// the plan copy, every destination live, the hero image + headline
-// + pills, the trio + courses rows, the six Useful Tools, the green
-// strip, the 8-column desktop grid, and no competitor name anywhere.
+// AnnouncementTicker.test.tsx and HomeTabs.test.tsx — this asserts
+// on the component + CSS source instead of rendering the whole
+// page. HomeTabs.test.tsx covers the rendered cards themselves.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const PAGE_SRC = readFileSync(resolve(__dirname, '../../pages/HomePage.tsx'), 'utf8');
+const TABS_SRC = readFileSync(resolve(__dirname, '../HomeTabs.tsx'), 'utf8');
 const CSS_SRC = readFileSync(resolve(__dirname, '../home-redesign.css'), 'utf8');
 
-function pillarsBlock(): string {
-  const m = PAGE_SRC.match(/const PILLARS = \[([\s\S]*?)\n\];/);
-  expect(m, 'PILLARS array not found in HomePage.tsx').not.toBeNull();
+function tabsBlock(): string {
+  const m = TABS_SRC.match(/export const HOME_TABS: HomeTabDef\[\] = \[([\s\S]*?)\n\];/);
+  expect(m, 'HOME_TABS array not found in HomeTabs.tsx').not.toBeNull();
   return m![1];
 }
 
-describe('homepage pillar cards', () => {
-  it('has the eight pillars in plan order', () => {
-    const ids = [...pillarsBlock().matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
+describe('homepage section cards (owner order, 22 Dec 2026)', () => {
+  it('has the eleven section cards in owner order, Tools first', () => {
+    const ids = [...tabsBlock().matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
     expect(ids).toEqual([
-      'language-academy',
-      'world-dictionary',
-      'job-preparation',
-      'admission-preparation',
-      'useful-tools',
-      'library',
+      'tools',
+      'store',
+      'jobs',
+      'admissions',
+      'dictionary',
+      'academy',
       'question-maker',
-      'answers',
+      'education',
+      'news',
+      'opportunities',
+      'services',
     ]);
+    // The retired pillar arrays are gone from the homepage.
+    expect(PAGE_SRC).not.toContain('const PILLARS = [');
+    expect(PAGE_SRC).not.toContain('const GLOBAL_PILLARS = [');
+    expect(PAGE_SRC).not.toContain('const CORE_CATEGORIES = [');
   });
 
-  it('every pillar links to its live destination with the plan copy', () => {
-    const pillars = pillarsBlock();
-    const expected: [string, string, string][] = [
-      ['language-academy', '/english-course', 'Learn English step by step — from basics to confidence.'],
-      ['world-dictionary', '/dictionary', 'Find accurate meanings, examples and more.'],
-      ['job-preparation', '/jobs', 'Prepare for your dream job with expert resources.'],
-      ['admission-preparation', '/admissions', 'Get ready for university and higher studies.'],
-      ['useful-tools', '/tools', 'Boost productivity with powerful online tools.'],
-      ['library', '/library', 'Question banks, lessons and exams — Class 8, 9–10, HSC, Madrasa and Technical.'],
-      ['question-maker', '/question-paper-generator', 'Build chapter-wise question papers — in simple steps.'],
-      ['answers', '/answers', 'Answers to hard questions — with source links.'],
+  it('every card links to its live destination with bilingual copy', () => {
+    const tabs = tabsBlock();
+    const expected: [string, string, string, string][] = [
+      ['tools', '/tools', 'Tools', 'টুলস'],
+      ['store', '/store', 'Store', 'স্টোর'],
+      ['jobs', '/jobs', 'Job Preparation', 'চাকরি প্রস্তুতি'],
+      ['admissions', '/admissions', 'Admission Preparation', 'ভর্তি প্রস্তুতি'],
+      ['dictionary', '/dictionary', 'World Dictionary', 'World Dictionary'],
+      ['academy', '/english-course', 'Language Academy', 'Language Academy'],
+      ['question-maker', '/question-maker', 'Question Maker', 'প্রশ্নপত্র তৈরি'],
+      ['education', '/library', 'Library', 'লাইব্রেরি'],
+      ['news', '/news', 'News', 'খবর'],
+      ['opportunities', '/opportunities', 'Opportunity Hub', 'সুযোগ কেন্দ্র'],
+      ['services', '/services', 'AI & Services', 'AI ও সেবা'],
     ];
-    for (const [id, to, descEn] of expected) {
-      const entry = pillars.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
-      expect(entry, `${id} pillar entry not found`).not.toBeNull();
-      expect(entry![1]).toContain(`to: '${to}'`);
-      expect(entry![1]).toContain(descEn);
+    for (const [id, href, en, bn] of expected) {
+      const entry = tabs.match(new RegExp(`id: '${id}',([^\\n]*)`));
+      expect(entry, `${id} card entry not found`).not.toBeNull();
+      expect(entry![1]).toContain(`href: '${href}'`);
+      expect(entry![1]).toContain(`en: '${en}'`);
+      expect(entry![1]).toContain(`bn: '${bn}'`);
+      expect(entry![1]).toContain("descBn: '");
+      expect(entry![1]).toContain("descEn: '");
     }
-    for (const field of ["to: '", "descBn: '", "descEn: '"]) {
-      expect(pillars.match(new RegExp(field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))!.length).toBe(8);
-    }
-    // The tools pillar title is a plain backtick string with no
-    // live tool-count template (owner no-numbers rule, 1 Dec 2026)
-    // — so quoted titleBn/titleEn still appear 7 times each.
-    expect(pillars.match(/titleBn: '/g)!.length).toBe(7);
-    expect(pillars).toContain("titleBn: `দরকারি টুল`");
-    expect(pillars.match(/titleEn: '/g)!.length).toBe(7);
-    expect(pillars).toContain('titleEn: `Useful Tools`');
+    // Each card is one direct link — no tab panel anywhere.
+    expect(TABS_SRC).toContain('to={tab.href}');
+    expect(TABS_SRC).not.toContain('role="tabpanel"');
+    expect(TABS_SRC).not.toContain('role="tab"');
   });
 
   it('the old hub cards are gone', () => {
@@ -86,32 +93,28 @@ describe('homepage pillar cards', () => {
     // would be a regression, and that is covered above.
   });
 
-  it('hero has the mockup headline, photo, search and popular pills', () => {
-    // Owner headline (30 Nov 2026): "Learn Without Limits, Grow
-    // Beyond Horizons." — same line on bn and en.
-    expect(PAGE_SRC).toContain("en: 'Learn Without Limits,'");
-    expect(PAGE_SRC).toContain("en: 'Grow Beyond Horizons.'");
+  it('hero has the current headline, photo, search, CTAs and popular pills', () => {
+    // Current headline (22-23 Dec 2026): Bangla admission/job line
+    // on /bn, tools line on /en — the old two-line mockup headline
+    // is retired from the rendered copy.
+    expect(PAGE_SRC).toContain("bn: 'ফ্রি বিসিএস, ব্যাংক ও বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি'");
+    expect(PAGE_SRC).toContain("en: 'Free Online Tools & Learning'");
+    expect(PAGE_SRC).not.toContain("en: 'Learn Without Limits,'");
+    expect(PAGE_SRC).not.toContain("en: 'Grow Beyond Horizons.'");
     expect(PAGE_SRC).not.toContain("en: 'Learn More.'");
     expect(PAGE_SRC).not.toContain("en: 'Achieve More.'");
-    expect(PAGE_SRC).not.toContain("en: 'Explore More.'");
-    // Mockup 2/3 hero (21:36): full-bleed campus photo, two-colour
-    // headline, subtitle, real search, popular pills, floating
-    // glass icons. Mockup 1's hero (hero-learners.jpg, 5 chips,
-    // Start Learning / Explore Tools CTAs) is retired.
+    // Full-bleed campus photo, search, popular pills.
     expect(PAGE_SRC).toContain('src="/hero-campus.jpg"');
     expect(PAGE_SRC).toContain('className="ev-hero3"');
     expect(PAGE_SRC).toContain('className="ev-hero3-search"');
     expect(PAGE_SRC).toContain('className="ev-hero3-popular"');
-    expect(PAGE_SRC).toContain('className="ev-hero3-floats"');
-    expect(PAGE_SRC).toContain('BuildingIcon');
-    expect(PAGE_SRC).toContain('ChipIcon');
     expect(PAGE_SRC).not.toContain('src="/hero-learners.jpg"');
-    expect(PAGE_SRC).not.toContain('ev-hero2-chip');
-    expect(PAGE_SRC).not.toContain("en: 'Start Learning →'");
-    expect(PAGE_SRC).not.toContain("en: 'Explore Tools'");
-    // Popular pills — five, each to a real destination (updated
-    // 13 Dec 2026, SEO Phase 4: pills are now গণিত/ইংরেজি/
-    // ডিকশনারি/চাকরি/ভর্তি; the বিজ্ঞান + health pills are gone).
+    // Free-practice + tools CTAs under the search.
+    expect(PAGE_SRC).toContain("en:'Start free practice'");
+    expect(PAGE_SRC).toContain("en:'Explore tools'");
+    expect(PAGE_SRC).toContain('to="/jobs" className="ev-btn ev-btn-gold"');
+    expect(PAGE_SRC).toContain('to="/tools" className="ev-btn ev-btn-primary"');
+    // Popular pills — five, each to a real destination.
     const hero = PAGE_SRC.match(/const POPULAR_HERO[^=]*= \[([\s\S]*?)\n\];/);
     expect(hero, 'POPULAR_HERO not found').not.toBeNull();
     for (const to of ['/search?q=গণিত', '/english-course', '/dictionary', '/jobs', '/admissions']) {
@@ -131,58 +134,40 @@ describe('homepage pillar cards', () => {
     expect(PAGE_SRC).not.toContain('ev-real-stats');
   });
 
-  it('3-card row + featured courses follow the pillar row, QPG after courses', () => {
-    // Owner mockup 3 (30 Nov 2026): Hero → pillars → trio →
-    // courses → Question Maker Featured. The trio's tools are the
-    // mockup's five real tools; the course card is a single card
-    // for Eduvelto Speak — THE English course (Batch 6, 3 Dec 2026:
-    // 25 units, 75 lessons — the Academy level cards are gone, no
-    // coming-soon chip anywhere on the homepage).
-    const trio = PAGE_SRC.match(/const TRIO_TOOLS[^=]*= \[([\s\S]*?)\n\];/);
-    expect(trio, 'TRIO_TOOLS not found').not.toBeNull();
-    for (const slug of [
-      'scientific-calculator',
-      'translate',
-      'unit-converter',
-      'time-duration-calculator',
-      'bangla-date-converter',
-    ]) {
-      expect(trio![1]).toContain(`slug: '${slug}'`);
-    }
-    expect(PAGE_SRC).toContain('className="ev-home-trio"');
-    expect(PAGE_SRC).toContain('className="ev-home-courses"');
-    expect(PAGE_SRC).not.toContain('COURSE_LEVELS');
-    expect(PAGE_SRC).toContain("to=\"/english-course\" className=\"ev-home-course ev-home-course-green\"");
-    expect(PAGE_SRC).toContain("bn: 'ইংরেজি কোর্স — Eduvelto Speak'");
-    expect(PAGE_SRC).toContain("bn: `২৫টি ইউনিট · ৭৫টি ছোট পাঠ · পরীক্ষা সহ`");
-    expect(PAGE_SRC).not.toContain('শীঘ্রই আসছে');
+  it('sections follow the cards once, in owner order; trio/courses/QPG retired', () => {
     const order = [
-      PAGE_SRC.indexOf('className="ev-rd-hubs"'),
-      PAGE_SRC.indexOf('className="ev-home-trio"'),
-      PAGE_SRC.indexOf('className="ev-home-courses"'),
-      PAGE_SRC.indexOf('className="ev-home-qpg"'),
+      PAGE_SRC.indexOf('<HomeTabs tabs={HOME_TABS} />'),
+      PAGE_SRC.indexOf('<CurrentAffairsSection />'),
+      PAGE_SRC.indexOf('<DailyQuizWidget />'),
+      PAGE_SRC.indexOf("en: 'Popular Tools' })"),
+      PAGE_SRC.indexOf("en: 'Digital Store' })"),
+      PAGE_SRC.indexOf("en: 'Free Lessons and Guides' })"),
+      PAGE_SRC.indexOf("en: 'Eduvelto Games' })"),
+      PAGE_SRC.indexOf("en: 'Why Eduvelto' })"),
+      PAGE_SRC.indexOf('en: "Founder\'s message" })'),
     ];
     expect(order.every((i) => i > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(CSS_SRC).toContain('.ev-home-trio {');
-    expect(CSS_SRC).toContain('.ev-home-trio-tools {');
-    expect(CSS_SRC).toContain('.ev-home-courses {');
+    // Retired blocks never render again.
+    for (const gone of ['ev-home-trio', 'ev-home-courses', 'ev-home-qpg', 'TRIO_TOOLS', 'COURSE_LEVELS', 'ev-rd-hubs']) {
+      expect(PAGE_SRC).not.toContain(gone);
+    }
+    expect(PAGE_SRC).not.toContain('শীঘ্রই আসছে');
   });
 
-  it('store and popular tools sit above news (SEO Phase 4, 13 Dec 2026)', () => {
-    // Owner brief: tools and store above news. Order below the
-    // pillar row: Digital Store → trio (Popular Tools) → Education
-    // News → Dictionary & News card → Games → Featured Courses.
+  it('popular tools and store sit above lessons and games; news is in the cards + Current Affairs', () => {
     const order = [
+      PAGE_SRC.indexOf('<CurrentAffairsSection />'),
+      PAGE_SRC.indexOf("en: 'Popular Tools' })"),
       PAGE_SRC.indexOf("en: 'Digital Store' })"),
-      PAGE_SRC.indexOf('className="ev-home-trio"'),
-      PAGE_SRC.indexOf("en: 'Education News' })"),
-      PAGE_SRC.indexOf("en: 'Dictionary and News' })"),
+      PAGE_SRC.indexOf("en: 'Free Lessons and Guides' })"),
       PAGE_SRC.indexOf("en: 'Eduvelto Games' })"),
-      PAGE_SRC.indexOf('className="ev-home-courses"'),
     ];
     expect(order.every((i) => i > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+    // News destination is a top card, not a buried section.
+    expect(tabsBlock()).toContain("id: 'news'");
+    expect(tabsBlock()).toContain("href: '/news'");
   });
 
   it('Popular Tools match the tools hub popular-first eight (23 Dec 2026)', () => {
@@ -204,19 +189,24 @@ describe('homepage pillar cards', () => {
     expect(tools![1]).toContain("name: 'Image Compressor'");
   });
 
-  it('green strip carries the mockup lines', () => {
-    expect(PAGE_SRC).toContain("en: 'Learn at your pace'");
-    expect(PAGE_SRC).toContain("en: 'Useful tools'");
-    expect(PAGE_SRC).toContain("en: 'Built for everyone'");
-    expect(PAGE_SRC).toContain('className="ev-home-strip"');
+  it('green strip retired — Why Eduvelto reasons and Founder close the page', () => {
+    expect(PAGE_SRC).not.toContain('ev-home-strip');
+    expect(PAGE_SRC).not.toContain("en: 'Learn at your pace'");
+    const why = PAGE_SRC.match(/const WHY_EDUVELTO[^=]*= \[([\s\S]*?)\n\];/);
+    expect(why, 'WHY_EDUVELTO not found').not.toBeNull();
+    for (const title of ['Real Data', 'Source-checked writing', 'Free Learning', 'Structured Learning', 'Exam-Focused Practice', 'Mobile Friendly']) {
+      expect(why![1]).toContain(`en: '${title}'`);
+    }
+    expect(PAGE_SRC).toContain('className="ev-home-why-grid"');
+    expect(PAGE_SRC).toContain('src="/founder-photo.jpg"');
+    expect(PAGE_SRC).toContain('to="/founder"');
   });
 
-  it('no competitor name anywhere in the pillars', () => {
-    const pillars = pillarsBlock();
+  it('no competitor name anywhere in the cards or homepage', () => {
     for (const banned of ['Eproshnobank', 'Proshnobanai', 'proshnobanai']) {
-      expect(pillars).not.toContain(banned);
+      expect(tabsBlock()).not.toContain(banned);
+      expect(PAGE_SRC).not.toContain(banned);
     }
-    expect(PAGE_SRC).not.toMatch(/Eproshnobank|Proshnobanai/);
   });
 
   it('desktop grid fits eight cards in one row', () => {
@@ -242,16 +232,17 @@ describe('homepage pillar cards', () => {
     expect(CSS_SRC).toContain('align-items: stretch;');
   });
 
-  it('pillar titles are bilingual — Bangla on /bn, English on /en', () => {
-    // 5 Dec 2026 redesign (owner-verified Gemini audit): the titles
-    // were hardcoded English (<h3>{p.titleEn}</h3>) so /bn showed
-    // "Language Academy" etc. Now the locale helper picks titleBn.
-    expect(PAGE_SRC).toContain('<h2>{t({ bn: p.titleBn, en: p.titleEn })}</h2>');
-    expect(PAGE_SRC).not.toContain('<h3>{p.titleEn}</h3>');
-    const pillars = pillarsBlock();
-    for (const titleBn of ['ভাষা একাডেমি', 'ওয়ার্ল্ড ডিকশনারি', 'প্রশ্নপত্র তৈরি', 'প্রশ্নোত্তর']) {
-      expect(pillars).toContain(titleBn);
+  it('card titles are bilingual — Bangla on /bn, English on /en', () => {
+    expect(TABS_SRC).toContain('{t({ bn: tab.bn, en: tab.en })}');
+    expect(TABS_SRC).toContain('{t({ bn: tab.descBn, en: tab.descEn })}');
+    const tabs = tabsBlock();
+    for (const bn of ['টুলস', 'স্টোর', 'চাকরি প্রস্তুতি', 'ভর্তি প্রস্তুতি', 'প্রশ্নপত্র তৈরি', 'লাইব্রেরি', 'খবর', 'সুযোগ কেন্দ্র', 'AI ও সেবা']) {
+      expect(tabs).toContain(`bn: '${bn}'`);
     }
+    // World Dictionary + Language Academy keep their English names
+    // on both languages (owner tabs, 22 Dec 2026).
+    expect(tabs).toContain("bn: 'World Dictionary', en: 'World Dictionary'");
+    expect(tabs).toContain("bn: 'Language Academy', en: 'Language Academy'");
   });
 
   it('homepage shows only the 4 brain games, full list stays on /games', () => {
@@ -324,70 +315,54 @@ describe('homepage pillar cards', () => {
   });
 });
 
-describe('global homepage pillars + tagline (owner brief, 17 Dec 2026)', () => {
-  function globalPillarsBlock(): string {
-    const m = PAGE_SRC.match(/const GLOBAL_PILLARS = \[([\s\S]*?)\n\];/);
-    expect(m, 'GLOBAL_PILLARS array not found in HomePage.tsx').not.toBeNull();
-    return m![1];
-  }
-
-  it('brand tagline is the hero subheading, headline/search/pills kept', () => {
-    expect(PAGE_SRC).toContain("en: 'Learn Without Limits, Grow Beyond Horizons'");
-    expect(PAGE_SRC).toContain("bn: 'সীমা ছাড়িয়ে শিখুন, দিগন্ত পেরিয়ে এগিয়ে যান'");
-    expect(PAGE_SRC).toContain('className="ev-hero3-tagline"');
-    // Owner headline, search and popular pills are untouched.
-    expect(PAGE_SRC).toContain("en: 'Learn Without Limits,'");
-    expect(PAGE_SRC).toContain("en: 'Grow Beyond Horizons.'");
+describe('homepage hero + section order (22-23 Dec 2026)', () => {
+  it('niche line is the hero subheading, headline/search/pills kept', () => {
+    expect(PAGE_SRC).toContain('className="ev-hero3-niche"');
+    expect(PAGE_SRC).not.toContain('className="ev-hero3-tagline"');
+    expect(PAGE_SRC).toContain("en: 'Free Online Tools & Learning'");
     expect(PAGE_SRC).toContain('className="ev-hero3-search"');
     expect(PAGE_SRC).toContain('className="ev-hero3-popular"');
-    // Tagline sits inside the hero, above the search form.
-    const tagline = PAGE_SRC.indexOf('ev-hero3-tagline');
-    expect(tagline).toBeGreaterThan(PAGE_SRC.indexOf('className="ev-hero3-title"'));
-    expect(tagline).toBeLessThan(PAGE_SRC.indexOf('className="ev-hero3-search"'));
+    // Niche sits inside the hero, below the headline, above search.
+    const niche = PAGE_SRC.indexOf('ev-hero3-niche');
+    expect(niche).toBeGreaterThan(PAGE_SRC.indexOf('className="ev-hero3-title"'));
+    expect(niche).toBeLessThan(PAGE_SRC.indexOf('className="ev-hero3-search"'));
   });
 
-  it('three pillars in brief order, each to its live destination', () => {
-    const block = globalPillarsBlock();
-    const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-    expect(ids).toEqual(['utility-tools', 'study-focus-hub', 'brain-games']);
-    const expected: [string, string, string, string][] = [
-      ['utility-tools', '/tools', 'Utility Tools', 'ইউটিলিটি টুলস'],
-      ['study-focus-hub', '/tools/focus-workspace', 'Study & Focus Hub', 'স্টাডি ও ফোকাস হাব'],
-      ['brain-games', '/games', 'Brain Games', 'ব্রেইন গেমস'],
-    ];
-    for (const [id, to, titleEn, titleBn] of expected) {
-      const entry = block.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
-      expect(entry, `${id} global pillar entry not found`).not.toBeNull();
-      expect(entry![1]).toContain(`to: '${to}'`);
-      expect(entry![1]).toContain(`titleEn: '${titleEn}'`);
-      expect(entry![1]).toContain(`titleBn: '${titleBn}'`);
-      expect(entry![1]).toContain("descBn: '");
-      expect(entry![1]).toContain("descEn: '");
-      expect(entry![1]).toContain("ctaBn: '");
-      expect(entry![1]).toContain("ctaEn: '");
+  it('global destinations stay reachable — tools, academy, dictionary cards and games section', () => {
+    const tabs = tabsBlock();
+    for (const [id, href] of [['tools', '/tools'], ['academy', '/english-course'], ['dictionary', '/dictionary']] as const) {
+      const entry = tabs.match(new RegExp(`id: '${id}',([^\\n]*)`));
+      expect(entry, `${id} card entry not found`).not.toBeNull();
+      expect(entry![1]).toContain(`href: '${href}'`);
     }
+    // Brain games live in their own homepage section.
+    expect(PAGE_SRC).toContain("en: 'Eduvelto Games' })");
+    expect(PAGE_SRC).toContain('{HOME_GAMES.map((g) => (');
+    expect(PAGE_SRC).not.toContain('ev-global-pillars');
   });
 
-  it('trio renders below the Explore row, above the Digital Store', () => {
-    expect(PAGE_SRC).toContain('className="ev-global-pillars"');
-    expect(PAGE_SRC).toContain('{GLOBAL_PILLARS.map((p) => (');
+  it('cards render below the ticker, above Current Affairs and the Digital Store', () => {
     const order = [
-      PAGE_SRC.indexOf('className="ev-rd-hubs"'),
-      PAGE_SRC.indexOf('className="ev-global-pillars"'),
+      PAGE_SRC.indexOf('className="ev-hero3"'),
+      PAGE_SRC.indexOf('<AnnouncementTicker />'),
+      PAGE_SRC.indexOf('<HomeTabs tabs={HOME_TABS} />'),
+      PAGE_SRC.indexOf('<CurrentAffairsSection />'),
       PAGE_SRC.indexOf("en: 'Digital Store' })"),
     ];
     expect(order.every((i) => i > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
-  it('no displayed counts and no browser/no-upload claim in the trio', () => {
-    const block = globalPillarsBlock();
-    // Owner no-numbers rule (1 Dec 2026): no digits in the copy.
-    expect(block).not.toMatch(/[0-9০-৯]/);
+  it('no displayed counts and no browser/no-upload claim in the cards or homepage', () => {
+    const tabs = tabsBlock();
+    // Owner no-numbers rule (1 Dec 2026): no digits in card copy.
+    expect(tabs).not.toMatch(/[0-9০-৯]/);
     // Owner ban (16 Dec 2026): no browser-processing/no-upload claim.
-    expect(block).not.toContain('ব্রাউজারেই হয়');
-    expect(block.toLowerCase()).not.toContain('no upload');
-    expect(block.toLowerCase()).not.toContain('never uploaded');
+    for (const src of [tabs, PAGE_SRC]) {
+      expect(src).not.toContain('ব্রাউজারেই হয়');
+      expect(src.toLowerCase()).not.toContain('no upload');
+      expect(src.toLowerCase()).not.toContain('never uploaded');
+    }
   });
 
   it('trio styles use Eduvelto colours only and cannot overflow mobile', () => {
@@ -412,83 +387,60 @@ describe('global homepage pillars + tagline (owner brief, 17 Dec 2026)', () => {
   });
 });
 
-describe('homepage niche + four core categories (owner brief, 22 Dec 2026)', () => {
-  function coreBlock(): string {
-    const m = PAGE_SRC.match(/const CORE_CATEGORIES = \[([\s\S]*?)\n\];/);
-    expect(m, 'CORE_CATEGORIES array not found in HomePage.tsx').not.toBeNull();
-    return m![1];
-  }
-
+describe('homepage niche + core destinations (22 Dec 2026)', () => {
   it('hero opens with the niche statement in Bangla and English', () => {
     expect(PAGE_SRC).toContain('className="ev-hero3-niche"');
-    expect(PAGE_SRC).toContain('বাংলাদেশে বিশ্ববিদ্যালয় ভর্তি ও সরকারি-বেসরকারি চাকরির প্রস্তুতির ফ্রি প্ল্যাটফর্ম');
-    expect(PAGE_SRC).toContain('a free platform in Bangladesh for university admission and government & private job preparation');
-    // Niche sits inside the hero, above the search form.
+    expect(PAGE_SRC).toContain('অনুশীলন ও টুলস ফ্রি · ঐচ্ছিক PDF নোট ৳৪৯–৩৯৯। প্রশ্ন ব্যাংক, খবর, স্টোর, টুলস, World Dictionary ও Language Academy এক জায়গায়।');
+    expect(PAGE_SRC).toContain('Practice & tools free · Optional PDF notes ৳49–399. Admission, jobs, question bank, news, store, dictionary and spoken English in one place.');
     const niche = PAGE_SRC.indexOf('ev-hero3-niche');
     expect(niche).toBeGreaterThan(PAGE_SRC.indexOf('className="ev-hero3-title"'));
     expect(niche).toBeLessThan(PAGE_SRC.indexOf('className="ev-hero3-search"'));
   });
 
-  it('four categories in brief order, each to its real existing page', () => {
-    const block = coreBlock();
-    const ids = [...block.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
-    expect(ids).toEqual(['job-circular-notice', 'admission-corner', 'question-bank', 'education-exam-news']);
-    const expected: [string, string, string, string][] = [
-      ['job-circular-notice', '/jobs/circulars', 'Job Circular & Notice', 'চাকরি সার্কুলার ও নোটিশ'],
-      ['admission-corner', '/admissions', 'Admission Corner', 'ভর্তি কর্নার'],
-      ['question-bank', '/library', 'Question Bank', 'প্রশ্ন ব্যাংক'],
-      ['education-exam-news', '/news', 'Education & Exam News', 'শিক্ষা ও পরীক্ষার খবর'],
+  it('four core destinations are top cards to their real existing pages', () => {
+    const tabs = tabsBlock();
+    const expected: [string, string, string][] = [
+      ['jobs', '/jobs', 'Job Preparation'],
+      ['admissions', '/admissions', 'Admission Preparation'],
+      ['education', '/library', 'Library'],
+      ['news', '/news', 'News'],
     ];
-    for (const [id, to, titleEn, titleBn] of expected) {
-      const entry = block.match(new RegExp(`id: '${id}',([\\s\\S]*?)\\n  \\},`));
-      expect(entry, `${id} category entry not found`).not.toBeNull();
-      expect(entry![1]).toContain(`to: '${to}'`);
-      expect(entry![1]).toContain(`titleEn: '${titleEn}'`);
-      expect(entry![1]).toContain(`titleBn: '${titleBn}'`);
-      expect(entry![1]).toContain("descBn: '");
-      expect(entry![1]).toContain("descEn: '");
+    for (const [id, href, en] of expected) {
+      const entry = tabs.match(new RegExp(`id: '${id}',([^\\n]*)`));
+      expect(entry, `${id} card entry not found`).not.toBeNull();
+      expect(entry![1]).toContain(`href: '${href}'`);
+      expect(entry![1]).toContain(`en: '${en}'`);
     }
+    // Question bank is named in the Store card copy.
+    expect(tabs).toContain("descEn: 'Notes & question bank PDFs'");
+    expect(PAGE_SRC).not.toContain('ev-core-cats');
   });
 
-  it('sub-links are real routes only — admission units, practice banks, circulars, news', () => {
-    const block = coreBlock();
-    for (const to of [
-      '/jobs/circulars',
-      '/jobs',
-      '/jobs/calendar',
-      '/admissions/du/ka',
-      '/admissions/medical/mbbs',
-      '/admissions/engineering/buet',
-      '/admissions/gst/a',
-      '/answers/du-ka-unit-pattern',
-      '/answers/medical-admission-pattern',
-      '/jobs/practice-drafts',
-      '/admissions/practice-drafts',
-      '/library',
-      '/news',
-    ]) {
-      expect(block).toContain(`to: '${to}'`);
+  it('sub-links are real routes only — popular preparation tiles and hero pills', () => {
+    const prep = PAGE_SRC.match(/const POPULAR_PREPARATION = \[([\s\S]*?)\n\];/);
+    expect(prep, 'POPULAR_PREPARATION not found').not.toBeNull();
+    for (const to of ['/jobs', '/admissions']) {
+      expect(prep![1]).toContain(`to: '${to}'`);
+    }
+    for (const label of ['BCS', 'DU ভর্তি', 'মেডিকেল ভর্তি', 'ব্যাংক চাকরি', 'NTRCA']) {
+      expect(prep![1]).toContain(label);
     }
     // No invented guideline/suggestion destinations.
-    expect(block).not.toContain('guideline');
-    expect(block).not.toContain('/suggestions');
+    expect(PAGE_SRC).not.toContain('/suggestions');
+    expect(tabsBlock()).not.toContain('guideline');
   });
 
-  it('categories render first below the hero; store, tools and dictionary stay below', () => {
-    expect(PAGE_SRC).toContain('className="ev-core-cats"');
-    expect(PAGE_SRC).toContain('{CORE_CATEGORIES.map((c) => (');
+  it('cards render first below the hero; popular tools and store stay below', () => {
     const order = [
-      PAGE_SRC.indexOf('className="ev-core-cats"'),
-      PAGE_SRC.indexOf('className="ev-rd-hubs"'),
+      PAGE_SRC.indexOf('<HomeTabs tabs={HOME_TABS} />'),
+      PAGE_SRC.indexOf("en: 'Popular Tools' })"),
       PAGE_SRC.indexOf("en: 'Digital Store' })"),
-      PAGE_SRC.indexOf('className="ev-home-trio"'),
     ];
     expect(order.every((i) => i > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    // Tools + dictionary pillars are still on the homepage.
-    const pillars = pillarsBlock();
-    expect(pillars).toContain("to: '/tools'");
-    expect(pillars).toContain("to: '/dictionary'");
+    // Tools + dictionary are top cards on the homepage.
+    expect(tabsBlock()).toContain("href: '/tools'");
+    expect(tabsBlock()).toContain("href: '/dictionary'");
   });
 
   it('category styles use Eduvelto colours and cannot overflow mobile', () => {

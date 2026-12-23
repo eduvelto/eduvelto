@@ -107,6 +107,11 @@ export function getGuidePaths(source: string): string[];
 export function getAcademicPracticePaths(source: string): string[];
 export function getToolPaths(source: string): string[];
 export function getPracticeGroupPaths(source: string): string[];
+export function getOpportunityDetailPaths(
+  seedSource: string,
+  guideSources: Array<[string, string]>,
+  nowMs?: number,
+): { paths: string[]; excluded: Array<{ docId: string; reason: string }> };
 export function getDictionaryWordPaths(wordsJson: unknown): string[];
 export function getThinDictionarySlugs(thinWordsSource: string): Set<string>;
 export function getIndexableDictionarySlugs(thinWordsSource: string): Set<string>;

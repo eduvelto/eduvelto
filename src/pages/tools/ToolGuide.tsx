@@ -34,10 +34,15 @@ export default function ToolGuide({ guide }: { guide: ToolGuideSections }) {
   const formulaLabel = lang === 'bn' ? 'সূত্র' : 'Formula';
   const exampleLabel = lang === 'bn' ? 'উদাহরণ' : 'Worked example';
   const faqLabel = lang === 'bn' ? 'সচরাচর প্রশ্ন' : 'Frequently asked questions';
+  // D5 fix (23 Dec 2026): the guide title is the bare tool name, so
+  // printing it as the H2 duplicated the page H1 word for word.
+  // The heading now names the section, keeping the tool name.
+  const heading =
+    lang === 'bn' ? `বিস্তারিত গাইড: ${content.title}` : `Detailed guide: ${content.title}`;
 
   return (
-    <section aria-label={content.title}>
-      <h2 style={sectionTitleStyle}>{content.title}</h2>
+    <section aria-label={heading}>
+      <h2 style={sectionTitleStyle}>{heading}</h2>
       <p style={bodyStyle}>{content.intro}</p>
       <h3 style={sectionTitleStyle}>{howToLabel}</h3>
       <ol style={bodyStyle}>

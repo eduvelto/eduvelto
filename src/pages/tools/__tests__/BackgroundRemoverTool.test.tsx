@@ -55,13 +55,17 @@ describe('BackgroundRemoverTool rendered HTML', () => {
     expect(html).toContain('ছবি বাছুন, টেনে ছাড়ুন বা পেস্ট করুন');
     expect(html).toContain('স্মার্ট (সব ছবি, ৪.৪ MB)');
     expect(html).toContain('পোর্ট্রেট (চুল নিখুঁত, ২৫ MB)');
-    expect(html).toContain('১০ MB');
+    // The old 10 MB file-size cap was removed (owner 22 Dec 2026,
+    // no unnecessary limits) — no size-limit copy remains.
+    expect(html).not.toContain('১০ MB');
+    expect(html).not.toContain('10 MB');
     expect(html).not.toContain('<h1');
   });
 
   it('renders the same form in English', async () => {
     const html = await renderTool('en');
-    expect(html).toContain('Background Remover');
+    expect(html).toContain('Remove image background');
+    expect(html).not.toContain('<h2 id="bg-remover-title" style="font-size:22px;color:#fff;margin:0 0 4px;font-family:var(--font-head)">Background Remover</h2>');
     expect(html).toContain('Smart AI (any background)');
     expect(html).toContain('Choose, drag &amp; drop or paste an image');
     expect(html).toContain('Smart (all photos, 4.4 MB)');

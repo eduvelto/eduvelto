@@ -42,7 +42,10 @@ describe('CurrentAffairsSection', () => {
       expect(html).toContain(`/news/${item.slug}`);
       expect(html).toContain(item.sourceUrl);
     }
-    expect(html).toContain('যাচাই:');
+    // Public label is 'উৎস দেখা:' (source checked) — the old
+    // 'যাচাই:' verification-status label is banned in public copy.
+    expect(html).toContain('উৎস দেখা:');
+    expect(html).not.toContain('যাচাই:');
     expect(html).toContain('PDF ডাউনলোড করুন');
     // Freshness honesty: whichever day the test runs, the label must
     // match the list date — "today" only when it really is that day.
@@ -66,6 +69,7 @@ describe('CurrentAffairsSection', () => {
     const html = renderSection();
     expect(html).toContain('Daily Current Affairs');
     expect(html).toContain(CURRENT_AFFAIRS_ITEMS[0].headlineEn);
+    expect(html).toContain('Source checked:');
     expect(html).toContain('Download PDF');
   });
 });

@@ -90,6 +90,7 @@ import {
   getConvertPairPaths,
   getDictionaryWordPaths,
   getIndexableDictionarySlugs,
+  getOpportunityDetailPaths,
   getToolPaths,
   indexableLangsForPath,
   isSitemapExcludedThinPath,
@@ -496,10 +497,11 @@ const SITEMAP_URLS = [
   '/opportunities/career-guidance',
   '/opportunities/entrepreneurship',
   '/opportunities/income',
-  '/opportunities/bpsc-non-cadre-2026',
-  '/opportunities/unicef-writer-editor-2026',
-  '/opportunities/undrr-intern-pm-2026',
-  '/opportunities/commonwealth-shared-2027',
+  // Opportunity details (23 Dec 2026): only the valid indexable
+  // ones (rolling + guide-enriched) are sitemapped, derived from
+  // the seed in prerender.mjs. The four expired originals
+  // (bpsc/unicef/undrr/commonwealth) left the sitemap; closed,
+  // unknown-deadline and thin listings stay live on the hub only.
   '/opportunities/kaggle-learn',
   '/opportunities/google-skillshop',
   '/opportunities/upwork',
@@ -1016,6 +1018,12 @@ describe('resolveRouteSeo — public routes', () => {
         // the sitemap 19 Dec 2026 (AdSense audit Part B blockers
         // 1/2: noindex, follow, pages stay live) — not expected.
         ...convertPairPaths,
+        // Opportunity details (23 Dec 2026): seed-derived, only
+        // valid indexable listings (see prerender.mjs).
+        ...getOpportunityDetailPaths(readFileSync(`${libDir}/opportunitySeed.ts`, 'utf8'), [
+          [readFileSync(`${libDir}/thinRemainingLane3Guides.ts`, 'utf8'), 'OPPORTUNITY_GUIDES'],
+          [readFileSync(`${libDir}/thinBorderline20261222.ts`, 'utf8'), 'OPPORTUNITY_BORDERLINE_GUIDES'],
+        ]).paths,
       ]),
     ]
       // Personal dictionary pages are noindex + sitemap-excluded
@@ -1954,11 +1962,19 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     expect(items.map((i) => i['name'])).toEqual(published.map((o) => o.titleBn));
   });
 
-  it('all 11 opportunity detail pages + 4 guide pages resolve with real Bangla breadcrumbs', () => {
+  it('all opportunity detail pages + 4 guide pages resolve with real Bangla breadcrumbs; only rolling guide-enriched details stay indexable', () => {
+    // 23 Dec 2026 (Worker 6 audit): closed / unknown-deadline /
+    // thin details carry noindex, follow; the 3 rolling
+    // guide-enriched platforms never expire and stay indexable.
+    const INDEXABLE = new Set(['kaggle-learn', 'google-skillshop', 'upwork']);
     for (const o of OPPORTUNITY_SEED.filter((x) => isPublished(x))) {
       const seo = resolveRouteSeo(`/opportunities/${o.docId}`);
       expect(seo, o.docId).not.toBeNull();
-      expect(seo!.robots, o.docId).toBeUndefined();
+      if (INDEXABLE.has(o.docId)) {
+        expect(seo!.robots, o.docId).toBeUndefined();
+      } else {
+        expect(seo!.robots, o.docId).toBe('noindex, follow');
+      }
       expect(breadcrumbNames(seo!)).toEqual(['হোম', 'সুযোগ হাব', o.titleBn]);
     }
     // 16 Dec 2026 alias consolidation: /opportunities/cv-builder
@@ -2421,8 +2437,8 @@ describe('resolveRouteSeo — English SEO (24 Nov 2026, language system)', () =>
 });
 
 describe('resolveRouteSeo — brand-SEO wave 2 (24 Nov 2026)', () => {
-  it('sitemap has 464 URLs (120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026 + 1 /class/class-6-8 back in sitemap, 5 Dec 2026, library rollout)', () => {
-    expect(SITEMAP_URLS.length).toBe(464); // 470 − 6 class pages removed 22 Dec 2026 (owner order)
+  it('sitemap has 460 URLs (464 − 4 expired opportunity details, 23 Dec 2026; 120 wave-9/10 + audit-M12 + 16 Phase 2 guides + /support, Phase 3 + 6 Day 1 audit fix, 26 Nov 2026 + 1 Day 6 /suggestions store + 106 100-tools, Phase 1, 26 Nov 2026 + 35 100-tools, Phase 2 batch 2, 27 Nov 2026 − 2 owner-approved duplicate tools removed 28 Nov 2026 + 1 /free-quiz, phased 8-language rollout, 28 Nov 2026 − 1 /class/honours-masters removed 30 Nov 2026, Honours deletion + 13 World Dictionary hub/tabs + 21 English Course routes, 30 Nov 2026 − 3 English Course levels 3–5 removed 1 Dec 2026, AdSense fix + 8 Eduvelto Speak routes, 1 Dec 2026 + 12 Eduvelto Speak Phase B routes, 1 Dec 2026 + 4 Eduvelto Games batch 2 routes, 2 Dec 2026 + 6 Eduvelto Games no-code batch routes, 2 Dec 2026 + 6 Eduvelto Speak Unit 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 2 routes, 2 Dec 2026 + 18 Eduvelto Speak Batch 3 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 4 routes, 3 Dec 2026 + 18 Eduvelto Speak Batch 5 routes, 3 Dec 2026 + 66 Eduvelto Speak Batch 6 routes, 3 Dec 2026 − 18 Academy routes removed, 3 Dec 2026 + 1 /class/class-6-8 back in sitemap, 5 Dec 2026, library rollout)', () => {
+    expect(SITEMAP_URLS.length).toBe(460); // 464 − 4 expired opportunity details removed 23 Dec 2026
   });
 
   it('home titles match the approved tagline (18 Dec 2026)', () => {

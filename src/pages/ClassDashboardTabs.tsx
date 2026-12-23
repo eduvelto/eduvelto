@@ -209,7 +209,11 @@ export function SubjectsTab({ data }: { data: ClassTabData }) {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
       {rows.map((r) => {
         return (
-          <Link key={r.name} to={`/class/${data.def.slug}/subjects/${encodeURIComponent(r.name)}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
+          // Class pages were removed 22 Dec 2026 (/class[...] 301s to
+          // admissions), so the subject card opens the Library
+          // filtered to this level + department instead of the dead
+          // /class/<slug>/subjects/<dept> route (23 Dec 2026 fix).
+          <Link key={r.name} to={`/library?class=${data.def.slug}&dept=${encodeURIComponent(r.name)}`} style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)' }}>
             <Card hover>
               <span style={{ fontWeight: 700, fontSize: 17, color: 'var(--heading)' }}>
                 {r.name}

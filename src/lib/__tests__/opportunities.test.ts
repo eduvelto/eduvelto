@@ -28,7 +28,13 @@ import {
   verificationLevelLine,
   type Opportunity,
 } from '../opportunities';
-import { OPPORTUNITY_SEED, seedOpportunities } from '../opportunitySeed';
+import {
+  OPPORTUNITY_GUIDE_ENRICHED_IDS,
+  OPPORTUNITY_SEED,
+  indexableOpportunityPaths,
+  opportunityIndexability,
+  seedOpportunities,
+} from '../opportunitySeed';
 
 const NOV_23 = Date.UTC(2026, 10, 23, 0, 0, 0); // 23 Nov 2026 00:00 UTC
 const NOV_30_NOON_UTC = Date.UTC(2026, 10, 30, 12, 0, 0); // 30 Nov 2026 18:00 Dhaka
@@ -431,5 +437,87 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       expect(opportunityStatus(o, NOV_23)).toBe('rolling');
       expect(canShowApply(o, NOV_23)).toBe(true);
     }
+  });
+});
+
+describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit)', () => {
+  // 23 Dec 2026, 09:34 Asia/Dhaka — the audit instant.
+  const DEC_23 = Date.UTC(2026, 11, 23, 3, 34, 50);
+  // The seven listings with a page-specific guide section
+  // (thinRemainingLane3Guides + thinBorderline20261222).
+  const GUIDE_IDS = OPPORTUNITY_GUIDE_ENRICHED_IDS;
+  const byReason = (nowMs: number) => {
+    const groups = new Map<string, string[]>();
+    for (const o of seedOpportunities()) {
+      const reason = opportunityIndexability(o, { nowMs, guideEnriched: GUIDE_IDS.has(o.docId) });
+      groups.set(reason, [...(groups.get(reason) ?? []), o.docId]);
+    }
+    return groups;
+  };
+
+  it('at 23 Dec 2026: 3 indexable, 10 closed, 4 unknown-deadline, 40 thin', () => {
+    const groups = byReason(DEC_23);
+    expect(groups.get('indexable')).toEqual(['kaggle-learn', 'google-skillshop', 'upwork']);
+    expect(groups.get('closed')).toEqual([
+      'bpsc-non-cadre-2026',
+      'unicef-writer-editor-2026',
+      'undrr-intern-pm-2026',
+      'commonwealth-shared-2027',
+      'epfl-excellence-fellowship-2027',
+      'ens-paris-international-selection-2027',
+      'mopga-fellowship-2027',
+      'sydney-rtp-international-2027',
+      'manchester-presidents-doctoral-2027',
+      'sfu-uses-2027',
+    ]);
+    // No single official deadline exists for these four (each
+    // programme/course/institution sets its own) — null is correct,
+    // never an invented date, and they are not submitted.
+    expect(groups.get('unknown-deadline')).toEqual([
+      'erasmus-mundus-joint-masters-2027',
+      'oxford-clarendon-2027',
+      'adb-japan-scholarship',
+      'nl-scholarship-2027',
+    ]);
+    expect(groups.get('thin')).toHaveLength(40);
+    expect(indexableOpportunityPaths(GUIDE_IDS, DEC_23)).toEqual([
+      '/opportunities/kaggle-learn',
+      '/opportunities/google-skillshop',
+      '/opportunities/upwork',
+    ]);
+  });
+
+  it('an expired listing leaves automatically; a new guide joins automatically', () => {
+    // Commonwealth was indexable on 23 Nov (open + guide) and is
+    // closed by 23 Dec — no hand-list edit either way.
+    expect(indexableOpportunityPaths(GUIDE_IDS, NOV_23)).toContain(
+      '/opportunities/commonwealth-shared-2027',
+    );
+    expect(indexableOpportunityPaths(GUIDE_IDS, DEC_23)).not.toContain(
+      '/opportunities/commonwealth-shared-2027',
+    );
+    // An open thin listing joins the moment its guide section lands.
+    const withGuide = new Set([...GUIDE_IDS, 'gates-cambridge-2027']);
+    expect(indexableOpportunityPaths(withGuide, DEC_23)).toContain(
+      '/opportunities/gates-cambridge-2027',
+    );
+  });
+
+  it('unpublished and unverified listings are never indexable', () => {
+    expect(
+      opportunityIndexability(makeOpp({ reviewStatus: 'Under Review' }), {
+        nowMs: NOV_23,
+        guideEnriched: true,
+      }),
+    ).toBe('unpublished');
+    expect(
+      opportunityIndexability(makeOpp({ verifiedBy: null }), { nowMs: NOV_23, guideEnriched: true }),
+    ).toBe('unverified');
+    expect(
+      opportunityIndexability(makeOpp({ sourceUrl: 'http://example.gov.bd/notice' }), {
+        nowMs: NOV_23,
+        guideEnriched: true,
+      }),
+    ).toBe('unverified');
   });
 });

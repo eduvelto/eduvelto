@@ -473,13 +473,11 @@ export const PRERENDER_STATIC_PATHS = [
   '/opportunities/career-guidance',
   '/opportunities/entrepreneurship',
   '/opportunities/income',
-  '/opportunities/bpsc-non-cadre-2026',
-  '/opportunities/unicef-writer-editor-2026',
-  '/opportunities/undrr-intern-pm-2026',
-  '/opportunities/commonwealth-shared-2027',
-  '/opportunities/kaggle-learn',
-  '/opportunities/google-skillshop',
-  '/opportunities/upwork',
+  // Opportunity DETAIL pages are DERIVED in main() from the seed
+  // (getOpportunityDetailPaths, 23 Dec 2026) — never hand-listed
+  // here. The old hand list froze the original seven: four of them
+  // expired in Nov/Dec 2026 yet stayed sitemapped, while the 50
+  // newer listings were neither prerendered nor sitemapped.
   '/jobs/viva',
   '/jobs/career',
   '/jobs/cv',
@@ -1218,8 +1216,12 @@ export const SITEMAP_EXCLUDE_PATHS = new Set([
   // practiceGroupPathSet in the sitemap loop below. Pages stay live.
   '/jobs/practice-drafts',
   '/admissions/practice-drafts',
-  // Noindex in seo.ts (no published circular / confirmed event yet)
-  // — prerendered for users since 22 Dec 2026, never submitted.
+  // Noindex in seo.ts — prerendered for users since 22 Dec 2026,
+  // never submitted. Circulars re-checked 23 Dec 2026: 3 published
+  // docs exist, but the static HTML carries no listing (Firestore
+  // loads client-side) and their officialUrl values are aggregator
+  // domains, so the exclusion stays until both are fixed (see the
+  // NOINDEX_STATIC note in src/lib/seo.ts).
   '/jobs/circulars',
   '/jobs/calendar',
   // Composite news noindexed 20 Dec 2026 (AdSense Low Value):
@@ -1592,6 +1594,73 @@ export function getPracticeGroupPaths(source) {
     }
   }
   return paths;
+}
+
+/** Opportunity detail paths (23 Dec 2026): derived from the
+ * COMMITTED seed source (src/lib/opportunitySeed.ts) + the two
+ * guide sources that carry page-specific sections for detail
+ * pages. Mirrors opportunityIndexability() in opportunitySeed.ts
+ * exactly — the tests pin the two derivations together, so a
+ * future listing or guide section joins automatically and an
+ * expired listing leaves at the first build after its deadline.
+ * Indexable = Published + verified + https source + open/rolling
+ * at `nowMs` + guide-enriched (a bare detail page is ~180-235
+ * main words, under the 300-word floor). Closed, unknown-deadline
+ * (no single official date — never invent one) and thin listings
+ * stay live on the hub but are neither prerendered nor sitemapped.
+ * Returns { paths, excluded: [{ docId, reason }] } in seed order.
+ * Never invents a path: only docIds actually present in the seed. */
+export function getOpportunityDetailPaths(seedSource, guideSources, nowMs = Date.now()) {
+  const guideIds = new Set();
+  for (const [source, marker] of guideSources) {
+    const start = source.indexOf(marker);
+    const end = start === -1 ? -1 : source.indexOf('\n};', start);
+    if (start === -1 || end === -1) throw new Error(`opportunity guides: could not find ${marker} block.`);
+    for (const m of source.slice(start, end).matchAll(/^ {2}'?([a-z0-9-]+)'?: \{/gm)) guideIds.add(m[1]);
+  }
+  const paths = [];
+  const excluded = [];
+  // One chunk per seed row, split on the docId key (both the
+  // expanded and the compact daily-update row shapes carry it).
+  const rows = seedSource.split(/\n {2}\{\n {4}docId: '/).slice(1);
+  for (const row of rows) {
+    const docId = row.split("'", 1)[0];
+    const deadline = row.match(/deadlineMillis: (null|Date\.UTC\(([^)]+)\))/);
+    const precision = (row.match(/deadlinePrecision: '(\w+)'/) || [])[1];
+    const isPlatform = /isPlatform: true/.test(row);
+    const published = /reviewStatus: 'Published'/.test(row);
+    const verified = /verifiedBy: (SEED_AUTHOR|'[^']+')/.test(row);
+    const httpsSource = /sourceUrl:\s*\n?\s*'https:\/\//.test(row);
+    let status = 'unknown';
+    if (isPlatform) status = 'rolling';
+    else if (deadline && deadline[2]) {
+      const parts = deadline[2].split(',').map((n) => Number(n.trim()));
+      let effective = Date.UTC(...parts);
+      if (precision === 'date_only') {
+        // End of the deadline day, Asia/Dhaka — mirrors
+        // endOfDhakaDayMillis in src/lib/dhakaDate.ts.
+        const key = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit',
+        }).format(new Date(effective));
+        effective = Date.parse(`${key}T23:59:59.999+06:00`);
+      }
+      status = nowMs > effective ? 'closed' : 'open';
+    }
+    const reason = !published
+      ? 'unpublished'
+      : !verified || !httpsSource
+        ? 'unverified'
+        : status === 'closed'
+          ? 'closed'
+          : status === 'unknown'
+            ? 'unknown-deadline'
+            : !guideIds.has(docId)
+              ? 'thin'
+              : null;
+    if (reason === null) paths.push(`/opportunities/${docId}`);
+    else excluded.push({ docId, reason });
+  }
+  return { paths, excluded };
 }
 
 /** Prerender cap for dictionary word pages (owner decision, 7 Dec 2026
@@ -3309,6 +3378,27 @@ async function main() {
   } catch (err) {
     console.warn(`WARN: could not derive practice-group paths: ${err.message}`);
   }
+  // --- Opportunity detail paths (23 Dec 2026) ---
+  // Derived from the seed + guide sources (getOpportunityDetailPaths
+  // above): only valid indexable listings (Published, verified,
+  // open/rolling, guide-enriched) are prerendered + sitemapped.
+  // Closed / unknown-deadline / thin listings stay live on the hub.
+  let opportunityPaths = [];
+  try {
+    const { paths, excluded } = getOpportunityDetailPaths(
+      readFileSync(join(root, 'src/lib/opportunitySeed.ts'), 'utf8'),
+      [
+        [readFileSync(join(root, 'src/lib/thinRemainingLane3Guides.ts'), 'utf8'), 'OPPORTUNITY_GUIDES'],
+        [readFileSync(join(root, 'src/lib/thinBorderline20261222.ts'), 'utf8'), 'OPPORTUNITY_BORDERLINE_GUIDES'],
+      ],
+    );
+    opportunityPaths = paths;
+    const byReason = {};
+    for (const e of excluded) byReason[e.reason] = (byReason[e.reason] ?? 0) + 1;
+    console.log(`Opportunities: ${paths.length} indexable detail paths prerendered + sitemapped, ${excluded.length} excluded (${Object.entries(byReason).map(([r, n]) => `${r} ${n}`).join(', ')})`);
+  } catch (err) {
+    console.warn(`WARN: could not derive opportunity detail paths: ${err.message}`);
+  }
   // --- Converter pair paths (28 Nov 2026, owner safety rule 4;
   //  prerendered since Phase 3.1, 18 Dec 2026) --- Derived from
   //  the lifeConverters source of truth (src/lib/lifeConverters.ts)
@@ -3385,7 +3475,7 @@ async function main() {
   // class-wise practice pages are removed and 301 to admissions, so
   // they must not be prerendered or sitemapped. The derivation above
   // stays for the backup note / possible future restore.
-  const staticPaths = [...PRERENDER_STATIC_PATHS, ...toolPaths, ...dictionaryWordPaths, ...practiceGroupPaths, ...convertPairPaths];
+  const staticPaths = [...PRERENDER_STATIC_PATHS, ...toolPaths, ...dictionaryWordPaths, ...practiceGroupPaths, ...convertPairPaths, ...opportunityPaths];
   const dictionaryWordPathSet = new Set(dictionaryWordPaths);
   const slice = parseSlice(process.env.PRERENDER_SLICE);
   const inSlice = (i) => !slice || i % slice.of === slice.at;

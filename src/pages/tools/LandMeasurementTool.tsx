@@ -172,7 +172,7 @@ export function LandMeasurementTool() {
   return (
     <section className="ev-card" style={cardStyle} aria-labelledby="land-title">
       <h2 id="land-title" style={{ fontSize: 19, color: 'var(--heading)', margin: '0 0 4px' }}>
-        {t({ bn: 'জমির মাপ', en: 'Land Measurement' })}
+        {t({ bn: 'জমির মাপ', en: 'Measure and convert land area' })}
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: 14, margin: '0 0 14px' }}>
         {t({

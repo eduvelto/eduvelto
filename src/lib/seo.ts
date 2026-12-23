@@ -45,7 +45,11 @@ import { JOB_EXAMS, JOB_TABS, jobExamBySlug, jobPatternStatus, jobRulesConfig } 
 import { jobSubjectById } from './jobContent';
 import { nuSyllabusSubjectBySlug } from './nuSyllabus';
 import { NU_GROUPS } from './nuProfile';
-import { OPPORTUNITY_SEED } from './opportunitySeed';
+import {
+  OPPORTUNITY_GUIDE_ENRICHED_IDS,
+  OPPORTUNITY_SEED,
+  opportunityIndexability,
+} from './opportunitySeed';
 import { isPublished } from './opportunities';
 import { PUBLIC_GUIDE_META } from './publicGuideMeta';
 import { SITE_URL, SUPPORTED_LANGS, canonicalUrl, hreflangUrlsForPage, stripLangPrefix, type SupportedLang } from './langRouting';
@@ -4463,7 +4467,16 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
 //    one subject with live practice behind it);
 //  - every NU subject page (draft content);
 //  - /health + its 4 sub-pages (empty / unverified);
-//  - /jobs/circulars (no published circular yet);
+//  - /jobs/circulars (re-checked 23 Dec 2026: 3 published
+//    circulars exist, so the old "none published" reason is gone,
+//    but it STAYS noindex — the prerendered HTML is a filter/
+//    skeleton shell with no listing in it, and all 3 stored
+//    officialUrl values point at aggregator domains, not the
+//    recruiting organisations, while the page claims official-
+//    source verification. Revisit only when officialUrl values
+//    are official AND the listings are crawlable in the static
+//    HTML; then remove it here, in scripts/prerender.mjs
+//    SITEMAP_EXCLUDE_PATHS and in functions/[[path]].js together);
 //  - /jobs/calendar — noindexed UNTIL a confirmed event exists; when
 //    the first confirmed date lands, remove it from this set AND
 //    put it back in the sitemap (it is a real page once it has one);
@@ -4591,6 +4604,27 @@ function isNoindexedSubjectPage(path: string): boolean {
  *  for students with self-canonical, carry robots 'noindex, follow',
  *  and leave the sitemap (scripts/prerender.mjs mirrors) until they
  *  carry real public sample Q&A. */
+/** True for an opportunity detail that must not be indexed
+ * (23 Dec 2026, Worker 6 audit of all 57 seed listings): closed,
+ * unknown-deadline or thin (no guide section) listings stay LIVE
+ * on the hub with self-canonical, carry robots 'noindex, follow'
+ * and leave the sitemap (scripts/prerender.mjs derives the same
+ * gate; functions/[[path]].js mirrors it at the edge so the
+ * X-Robots-Tag matches on the non-prerendered shell). Only the
+ * rolling guide-enriched platforms stay indexable. Unknown ids
+ * resolve to null earlier and never match here. */
+function isNoindexOpportunityDetailPath(path: string): boolean {
+  const m = path.match(/^\/opportunities\/([^/]+)$/);
+  if (!m) return false;
+  const seed = OPPORTUNITY_SEED.find((o) => o.docId === m[1]);
+  if (!seed) return false;
+  return (
+    opportunityIndexability(seed, {
+      guideEnriched: OPPORTUNITY_GUIDE_ENRICHED_IDS.has(seed.docId),
+    }) !== 'indexable'
+  );
+}
+
 function isPracticeDraftPath(path: string): boolean {
   return /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(path);
 }
@@ -5984,7 +6018,8 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // ItemList (23 Nov 2026, Gemini fold-in): the hub renders a real
     // card grid of all 15 exam hubs — list them with their real URLs.
     // Only the jobs hub gets an ItemList; other hub lists are dynamic
-    // (circulars — empty live) or login-gated, so no list is emitted.
+    // (circulars — Firestore-loaded, absent from static HTML) or
+    // login-gated, so no list is emitted.
     jsonLd.push({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -6858,6 +6893,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // unpublished health tools redirect at the edge; this meta is
     // the belt-and-braces signal if the SPA is reached directly.
     ...(isPracticeDraftPath(path) ||
+    isNoindexOpportunityDetailPath(path) ||
     isNoindexThinClusterPath(path) ||
     // en/learn articles: body is Bangla (median 88% Bangla chars,
     // 21 Dec audit) — duplicate of bn twin until truly translated.

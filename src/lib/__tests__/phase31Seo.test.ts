@@ -158,7 +158,9 @@ describe('Phase 3.1 — convert pairs prerender', () => {
     const source = readFileSync(join(process.cwd(), 'src/lib/lifeConverters.ts'), 'utf8');
     expect(getConvertPairPaths(source).length).toBe(74);
     const prerender = readFileSync(join(process.cwd(), 'scripts/prerender.mjs'), 'utf8');
-    expect(prerender).toContain('...practiceGroupPaths, ...convertPairPaths]');
+    // 23 Dec 2026: opportunity detail paths are derived from the seed
+    // and joined after the convert pairs (Worker 6 auto-generation).
+    expect(prerender).toContain('...practiceGroupPaths, ...convertPairPaths, ...opportunityPaths]');
     // No second sitemap push for the pairs (count unchanged).
     expect(prerender).not.toContain('for (const pairPath of convertPairPaths)');
   });

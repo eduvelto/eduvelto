@@ -103,7 +103,7 @@ describe('tool category hubs', () => {
         ).find((o) => o['@type'] === 'BreadcrumbList')!;
         const items = crumbs.itemListElement as Array<Record<string, unknown>>;
         expect(items.map((i) => i.item)).toEqual([
-          `https://eduvelto.com/${lang}/`,
+          `https://eduvelto.com/${lang}`, // home crumb: no trailing slash (23 Dec 2026 bundle)
           `https://eduvelto.com/${lang}/tools`,
           `https://eduvelto.com/${lang}/tools/${hub.slug}`,
         ]);
@@ -124,7 +124,7 @@ describe('tool category hubs', () => {
       const tool = toolBySlug(slug)!;
       const hub = toolCategoryHubForCategory(tool.category)!;
       expect(items.map((i) => i.item)).toEqual([
-        'https://eduvelto.com/en/',
+        'https://eduvelto.com/en', // home crumb: no trailing slash (23 Dec 2026 bundle)
         'https://eduvelto.com/en/tools',
         `https://eduvelto.com/en/tools/${hub.slug}`,
         `https://eduvelto.com/en/tools/${slug}`,

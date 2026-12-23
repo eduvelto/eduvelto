@@ -449,7 +449,7 @@ export function BackgroundRemoverTool() {
     <section className="ev-card" style={cardStyle} aria-labelledby="bg-remover-title">
       <div style={heroStyle}>
         <h2 id="bg-remover-title" style={{ fontSize: 22, color: '#fff', margin: '0 0 4px', fontFamily: 'var(--font-head)' }}>
-          {t({ bn: 'ব্যাকগ্রাউন্ড সরান', en: 'Background Remover' })}
+          {t({ bn: 'ব্যাকগ্রাউন্ড সরান', en: 'Remove image background' })}
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({

@@ -155,7 +155,7 @@ describe('short-name tool aliases (22 Dec 2026)', () => {
     }
   });
 
-  it('301 server-side in bare, bn, en and phased languages', async () => {
+  it('301 server-side in bare, bn, en; removed locales land on en (bn/en only, 22 Dec 2026)', async () => {
     const langs = ['bn', 'en', 'hi', 'ar', 'es', 'pt', 'fr', 'id'];
     for (const [alias, target] of Object.entries(SHORT_NAME_ALIASES)) {
       // Bare form follows the existing alias pattern (entry target
@@ -174,7 +174,7 @@ describe('short-name tool aliases (22 Dec 2026)', () => {
         expect(
           new URL(res.headers.get('location') ?? '').pathname,
           `${lang} ${alias}`,
-        ).toBe(`/${lang}/tools/${target}`);
+        ).toBe(`/${lang === 'bn' || lang === 'en' ? lang : 'en'}/tools/${target}`);
       }
     }
   });

@@ -46,6 +46,7 @@ import {
   getIndexableDictionarySlugs,
   getGuidePaths,
   getGuideSlugs,
+  getOpportunityDetailPaths,
   getPracticeGroupPaths,
   getToolPaths,
   indexableLangsForPath,
@@ -139,6 +140,17 @@ describe('PRERENDER_STATIC_PATHS', () => {
       // F5 (8 Dec 2026): convert pair pages join the sitemap now that
       // they have real SEO — sitemap-only, never prerendered.
       ...getConvertPairPaths(readFileSync(join(process.cwd(), 'src', 'lib', 'lifeConverters.ts'), 'utf8')),
+      // Opportunity details (23 Dec 2026): derived from the seed +
+      // guide sources the same way prerender.mjs derives them — only
+      // valid indexable listings (open/rolling + guide-enriched);
+      // closed / unknown-deadline / thin stay out of the sitemap.
+      ...getOpportunityDetailPaths(
+        readFileSync(join(process.cwd(), 'src', 'lib', 'opportunitySeed.ts'), 'utf8'),
+        [
+          [readFileSync(join(process.cwd(), 'src', 'lib', 'thinRemainingLane3Guides.ts'), 'utf8'), 'OPPORTUNITY_GUIDES'],
+          [readFileSync(join(process.cwd(), 'src', 'lib', 'thinBorderline20261222.ts'), 'utf8'), 'OPPORTUNITY_BORDERLINE_GUIDES'],
+        ],
+      ).paths,
     ]);
     const { books } = normalizeBooksFixture(JSON.parse(readFileSync(FIXTURE_PATH, 'utf8')));
     const bookPaths = new Set(books.map((b) => `/books/${b.id}`));
@@ -1463,5 +1475,54 @@ describe('stripSuspenseDiagnosticTemplates (18 Dec 2026)', () => {
   it('leaves ordinary templates and markup untouched', () => {
     const html = '<template id="x"><p>hi</p></template><h1>Title</h1>';
     expect(stripSuspenseDiagnosticTemplates(html)).toBe(html);
+  });
+});
+
+describe('getOpportunityDetailPaths — seed-derived, expiry-aware (23 Dec 2026)', () => {
+  const DEC_23 = Date.UTC(2026, 11, 23, 3, 34, 50); // 23 Dec 2026, 09:34 Dhaka
+  const derive = (nowMs: number) =>
+    getOpportunityDetailPaths(
+      readFileSync(join(process.cwd(), 'src', 'lib', 'opportunitySeed.ts'), 'utf8'),
+      [
+        [readFileSync(join(process.cwd(), 'src', 'lib', 'thinRemainingLane3Guides.ts'), 'utf8'), 'OPPORTUNITY_GUIDES'],
+        [readFileSync(join(process.cwd(), 'src', 'lib', 'thinBorderline20261222.ts'), 'utf8'), 'OPPORTUNITY_BORDERLINE_GUIDES'],
+      ],
+      nowMs,
+    );
+
+  it('at 23 Dec 2026 only the 3 rolling guide-enriched listings are indexable', () => {
+    const { paths, excluded } = derive(DEC_23);
+    expect(paths).toEqual([
+      '/opportunities/kaggle-learn',
+      '/opportunities/google-skillshop',
+      '/opportunities/upwork',
+    ]);
+    expect(paths.length + excluded.length).toBe(57);
+    const count = (reason: string) => excluded.filter((e) => e.reason === reason).length;
+    expect(count('closed')).toBe(10);
+    expect(count('unknown-deadline')).toBe(4);
+    expect(count('thin')).toBe(40);
+    // The four expired originals leave the sitemap automatically.
+    for (const id of ['bpsc-non-cadre-2026', 'unicef-writer-editor-2026', 'undrr-intern-pm-2026', 'commonwealth-shared-2027']) {
+      expect(excluded).toContainEqual({ docId: id, reason: 'closed' });
+    }
+  });
+
+  it('agrees with the seed helper (opportunityIndexability) at the same instant', async () => {
+    const { indexableOpportunityPaths } = await import('../opportunitySeed');
+    const { OPPORTUNITY_GUIDES } = await import('../thinRemainingLane3Guides');
+    const { OPPORTUNITY_BORDERLINE_GUIDES } = await import('../thinBorderline20261222');
+    const guideIds = new Set([
+      ...Object.keys(OPPORTUNITY_GUIDES),
+      ...Object.keys(OPPORTUNITY_BORDERLINE_GUIDES),
+    ]);
+    expect(derive(DEC_23).paths).toEqual(indexableOpportunityPaths(guideIds, DEC_23));
+  });
+
+  it('detail pages are never hand-listed in PRERENDER_STATIC_PATHS', () => {
+    const details = PRERENDER_STATIC_PATHS.filter(
+      (p) => p.startsWith('/opportunities/') && !['interview-prep', 'career-guidance', 'entrepreneurship', 'income'].includes(p.slice('/opportunities/'.length)),
+    );
+    expect(details).toEqual([]);
   });
 });

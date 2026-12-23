@@ -54,7 +54,10 @@ describe('HeicToJpgTool rendered HTML', () => {
     expect(html).toContain('এইচইআইসি থেকে জেপিজি');
     expect(html).toContain('HEIC ছবি');
     expect(html).toContain('heic2any (libheif)');
-    expect(html).toContain('১০ MB');
+    // The old 10 MB cap was removed (owner 22 Dec 2026, no
+    // unnecessary limits) — unlimited count wording instead.
+    expect(html).not.toContain('১০ MB');
+    expect(html).toContain('যত খুশি ছবি একসঙ্গে দিন');
     // The quality slider only appears after a photo is picked, so the
     // empty state must not have it.
     expect(html).not.toContain('id="heic-jpg-quality"');
@@ -63,7 +66,7 @@ describe('HeicToJpgTool rendered HTML', () => {
     // Batch (18 Dec 2026): multiple photos at once.
     expect(html).toContain('multiple');
     expect(html).toContain('এক বা একাধিক HEIC ছবি');
-    expect(html).toContain('সর্বোচ্চ ২০টি ছবি');
+    expect(html).not.toContain('সর্বোচ্চ ২০টি ছবি');
   });
 
   it('renders the same form in English', async () => {

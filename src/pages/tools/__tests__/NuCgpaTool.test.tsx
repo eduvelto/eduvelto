@@ -90,15 +90,18 @@ describe('NuCgpaTool rendered HTML', () => {
     expect(html).not.toContain('ক্রেডিট');
   });
 
-  it('renders in the other phased languages (es/hi/ar)', async () => {
-    const es = await renderTool('es');
-    expect(es).toContain('Elige la universidad');
-    expect(es).toContain('Calculadora de CGPA — Todas las universidades');
-    expect(es).toContain('+ Agregar curso');
-    const hi = await renderTool('hi');
-    expect(hi).toContain('विश्वविद्यालय चुनें');
-    const ar = await renderTool('ar');
-    expect(ar).toContain('اختر الجامعة');
+  it('removed phased languages (es/hi/ar) fall back to English — bn/en only (22 Dec 2026)', async () => {
+    // SUPPORTED_LANGS is ['bn', 'en'] since 22 Dec 2026; a stored
+    // es/hi/ar choice is no longer honoured and the tool renders in
+    // English (the default), never in the removed language.
+    for (const removed of ['es', 'hi', 'ar']) {
+      const html = await renderTool(removed);
+      expect(html).toContain('Choose university');
+      expect(html).toContain('+ Add course');
+      expect(html).not.toContain('Elige la universidad');
+      expect(html).not.toContain('विश्वविद्यालय चुनें');
+      expect(html).not.toContain('اختر الجامعة');
+    }
   });
 
   it('initial rows are valid, so the result region shows CGPA 3.75 over 9 credits', async () => {
