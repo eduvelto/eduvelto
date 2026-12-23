@@ -1274,6 +1274,18 @@ export const OPPORTUNITY_GUIDE_ENRICHED_IDS: ReadonlySet<string> = new Set([
   'kaggle-learn',
   'google-skillshop',
   'upwork',
+  // 23 Dec 2026 nearest-deadline batch (deadlines 31 Dec 2026 –
+  // 10 Jan 2027, each restated from its own seed record/sourceUrl).
+  'unesco-internship-pool-2026',
+  'minnesota-global-excellence-2027',
+  'tue-scholarship-for-excellence-2027',
+  'kaust-fellowship-fall-2027',
+  'aalto-excellence-scholarship-2027',
+  'eiffel-excellence-scholarship-2027',
+  'gates-cambridge-2027',
+  'waseda-gsaps-mext-2027',
+  'isdb-icf-undergraduate-scholarship-2027',
+  'chinese-government-scholarship-2027',
 ]);
 
 export type OpportunityIndexability =

@@ -84,7 +84,7 @@ describe('Academy routes 301 to Speak (Batch 6)', () => {
 
   it.each(
     ALL_REDIRECTS.flatMap(([src, target]) =>
-      (['', '/bn', '/en'] as const).map((prefix) => [`${prefix}${src}`, `${prefix}${target}`] as const),
+      (['', '/bn', '/en'] as const).map((prefix) => [`${prefix}${src}`, `${prefix || '/en'}${target}`] as const),
     ),
   )('%s 301s to %s', async (src, target) => {
     const res = await onRequest(mockContext(`https://eduvelto.com${src}`));

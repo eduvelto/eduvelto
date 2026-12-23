@@ -30,7 +30,7 @@ const BOOK_ID_RE = /^[a-z0-9][a-z0-9-]{2,80}$/;
 function jsonError(error, status) {
   return new Response(JSON.stringify({ error }), {
     status,
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' },
   });
 }
 
@@ -114,7 +114,7 @@ export async function onRequestGet(context) {
       'content-type': 'application/pdf',
       'content-disposition': `inline; filename="${bookId}.pdf"`,
       'content-length': String(bytes.length),
-      'cache-control': 'private, max-age=3600',
+      'cache-control': 'private, no-store',
       'x-content-type-options': 'nosniff',
     },
   });

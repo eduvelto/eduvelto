@@ -236,19 +236,30 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
             {t({ bn: 'নিচের বাক্সে নমুনা লোড হতে একটু সময় লাগতে পারে; সাদা দেখালে উপরের “Sample PDF খুলুন” বোতামে সরাসরি খুলুন।', en: 'The preview below may take a moment to load; if it stays blank, open it directly with the “Open sample PDF” button above.' })}
           </p>
           <iframe
+            data-sample-preview={product.id}
+            loading="lazy"
             title={t({ bn: `${meta.titleBn} — ফ্রি নমুনা`, en: `${meta.titleEn} — free sample` })}
             src={product.samplePath}
             style={{
               width: '100%',
-              height: 560,
+              height: 'min(70vh, 560px)',
               border: '1px solid var(--line)',
               borderRadius: 12,
               background: 'var(--surface, #fff)',
             }}
           />
         </section>
-      ) : null}
-
+      ) : (
+        <section aria-label={t({ bn: 'ফ্রি নমুনা', en: 'Free sample' })} style={{ marginBottom: 20 }}>
+          <h2 style={{ fontSize: 20 }}>{t({ bn: 'ফ্রি নমুনা', en: 'Free sample' })}</h2>
+          <p style={{ lineHeight: 1.8 }}>
+            {t({
+              bn: 'এই প্রোডাক্টের ফ্রি নমুনা এখনো নেই। ভেতরে যা যা আছে তা উপরে লেখা আছে; প্রশ্ন থাকলে কেনার আগে WhatsApp-এ জিজ্ঞেস করুন।',
+              en: 'There is no free sample for this product yet. What is inside is written above; if you have a question, ask on WhatsApp before buying.',
+            })}
+          </p>
+        </section>
+      )}
 
       {/* Related PDFs first (owner order 21 Dec 2026): same
           institution/unit/exam recommendations right under the

@@ -377,7 +377,7 @@ export default function SpeakCertificatePage() {
         </AlertBox>
       ) : null}
       <div style={{ display: 'grid', gap: 20 }}>
-        {SPEAK_UNITS.map((unit) => renderUnit(unit))}
+        {[...SPEAK_UNITS].sort((a, b) => a.order - b.order).map((unit) => renderUnit(unit))}
       </div>
       <p style={{ fontSize: 14, lineHeight: 1.7, marginTop: 16 }}>
         <LinkButton to="/english-course" variant="outline">

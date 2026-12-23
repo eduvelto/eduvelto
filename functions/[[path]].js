@@ -1010,6 +1010,9 @@ function isKnownBare(segs) {
   // Bare tools family is a CLOSED set like the lang-prefixed one:
   // hub + known tool/category-hub slugs only, unknown slugs 404.
   if (a === 'tools') return segs.length === 1 || (segs.length === 2 && TOOL_SLUGS.has(b));
+  // No lessons hub route (only lessons/:lessonId, 23 Dec 2026
+  // audit): bare /lessons is unknown, not a wildcard family page.
+  if (a === 'lessons' && segs.length === 1) return false;
   if (BARE_WILDCARD_FAMILIES.has(a)) return true;
   if (a === 'admin' || a === 'ceo') return true; // /admin, /admin/*, /ceo, /ceo/*
   if (a === 'app') return true; // /app, /app/* — Eduvelto app screens (10 Dec 2026)
@@ -2184,9 +2187,33 @@ async function handleRequest(context) {
     if (segs.length > 0 && REMOVED_LANGS.has(segs[0])) {
       const rest = segs.slice(1).join('/');
       let target = rest ? `/en/${rest}` : '/en';
-      const alias = TOOL_REDIRECTS[cleanPath];
+      // Alias resolution (23 Dec 2026 audit): TOOL_REDIRECTS only
+      // carries hi/ar/es/pt/fr/id spellings for tool aliases and
+      // bn/en/bare spellings for the rest, so /de/tools/pdf-resizer,
+      // /es/privacy, /hi/digital-products and
+      // /es/english-course/level-1 fell through to the /en home
+      // instead of their canonical English page. Resolve the rest
+      // path through the English and bare alias keys too, plus the
+      // verified-answers / duplicate-news pattern redirects below
+      // (which only match bn/en/bare forms).
+      const alias =
+        TOOL_REDIRECTS[cleanPath] ??
+        TOOL_REDIRECTS[`/en/${rest}`] ??
+        TOOL_REDIRECTS[`/${rest}`];
+      const vaRest = rest.match(/^verified-answers(\/[^/]+)?$/);
+      const newsDupRest = rest.match(/^news\/([^/]+)$/);
+      const NEWS_DUP_TARGETS = {
+        'government-school-admission-applications-close-lottery-2027': 'government-school-admission-2027',
+        'sadharan-bima-recruitment-199-posts-2026': 'sadharan-bima-corporation-recruitment-2026',
+      };
       if (alias) {
-        target = alias.replace(/^\/(bn|en|hi|ar|es|pt|fr|id)(?=\/|$)/, '/en');
+        target = /^\/(bn|en|hi|ar|es|pt|fr|id)(?=\/|$)/.test(alias)
+          ? alias.replace(/^\/(bn|en|hi|ar|es|pt|fr|id)(?=\/|$)/, '/en')
+          : `/en${alias}`;
+      } else if (vaRest) {
+        target = `/en/answers${vaRest[1] ?? ''}`;
+      } else if (newsDupRest && NEWS_DUP_TARGETS[newsDupRest[1]]) {
+        target = `/en/news/${NEWS_DUP_TARGETS[newsDupRest[1]]}`;
       } else if (rest && !isKnownRoute(target)) {
         target = '/en';
       }
@@ -2288,6 +2315,19 @@ async function handleRequest(context) {
     // send it to the visitor's language (English by default).
     if (!SUPPORTED_LANGS.has(cleanPath.split('/')[1]) && target.startsWith('/bn/')) {
       target = `/${defaultLang}${target.slice(3)}`;
+    }
+    // Bare key with a BARE target (23 Dec 2026 audit): 38 entries
+    // (/digital-products -> /store, /english-course/level-1 ->
+    // /english-course, lesson aliases -> /english-course/speak/…)
+    // 301ed to a bare URL that 301ed again to the lang-prefixed
+    // canonical — a 2-hop chain. Prefix the visitor's language in
+    // the same hop.
+    if (
+      !SUPPORTED_LANGS.has(cleanPath.split('/')[1]) &&
+      !SUPPORTED_LANGS.has(target.split('/')[1]?.split('#')[0]) &&
+      !REMOVED_LANGS.has(target.split('/')[1]?.split('#')[0])
+    ) {
+      target = `/${defaultLang}${target}`;
     }
     const hashIdx = target.indexOf('#');
     const targetUrl = hashIdx === -1 ? `${target}${url.search}` : `${target.slice(0, hashIdx)}${url.search}${target.slice(hashIdx)}`;
@@ -2438,11 +2478,44 @@ async function handleRequest(context) {
     } else if (bareFirst === 'guides' && bareSegs.length === 2 && GUIDE_SLUGS.has(bareSecond)) {
       bareTarget = `/${defaultLang}${cleanPath}`;
     }
+    // Single-hop guard (23 Dec 2026 audit): a bare target that is
+    // itself a TOOL_REDIRECTS key (/convert -> /en/convert ->
+    // /en/tools/unit-converter) chained through a second 301.
+    // Resolve it here so the bare URL lands on the final target.
+    if (bareTarget && TOOL_REDIRECTS[bareTarget]) {
+      bareTarget = TOOL_REDIRECTS[bareTarget];
+    }
+    // /lessons hub does not exist (only lessons/:lessonId): the
+    // wildcard family 301ed bare /lessons to /{lang}/lessons,
+    // which 404s — a redirect-to-404. Let it 404 directly.
+    if (bareFirst === 'lessons' && bareSegs.length === 1) {
+      bareTarget = null;
+    }
     if (bareTarget) {
       return new Response(null, {
         status: 301,
         headers: { Location: new URL(`${bareTarget}${url.search}`, url).toString(), Vary: 'Cookie' },
       });
+    }
+  }
+  // Lang-prefixed job aliases (23 Dec 2026 audit): the prerender
+  // link rewrite (LINK_REWRITE_SEGMENTS in scripts/prerender.mjs)
+  // turns a bare /bcs href into /{lang}/bcs, but only the bare
+  // alias existed — /bn/bcs, /en/bank, /bn/primary, /en/ntrca all
+  // 404ed. Mirror the bare aliases under both languages.
+  {
+    const langAlias = cleanPath.match(/^\/(bn|en)\/(bcs|bank|primary|ntrca)$/);
+    if (langAlias) {
+      const aliasTargets = {
+        bcs: '/jobs/bcs',
+        bank: '/jobs/bank',
+        primary: '/jobs/primary-teacher',
+        ntrca: '/jobs/ntrca',
+      };
+      return Response.redirect(
+        new URL(`/${langAlias[1]}${aliasTargets[langAlias[2]]}${url.search}`, url),
+        301,
+      );
     }
   }
   // Canonical-variant 301 for bare known routes (19 Dec 2026,

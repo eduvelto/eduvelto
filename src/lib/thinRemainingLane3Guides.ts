@@ -17,7 +17,13 @@
 import type { ThinGuide } from './thinLane4Guides';
 
 // ---------------------------------------------------------------------------
-// Opportunity details (the seven listings still under 300 main words)
+// Opportunity details (the original seven listings still under 300
+// main words, plus the 23 Dec 2026 nearest-deadline batch of ten:
+// UNESCO pool, Minnesota, TU/e, KAUST, Aalto, Eiffel, Gates
+// Cambridge, Waseda GSAPS, IsDB ICF and Chinese Government Type A.
+// Every date and condition in the new guides restates that
+// listing's own seed record, verified from its official sourceUrl;
+// nothing is invented.)
 // ---------------------------------------------------------------------------
 
 export const OPPORTUNITY_GUIDES: Record<string, ThinGuide> = {
@@ -173,6 +179,226 @@ export const OPPORTUNITY_GUIDES: Record<string, ThinGuide> = {
       'Check the conditions post by post in the original circular.',
       'Watch for a separate fee-payment deadline after applying.',
       'Match name and date of birth exactly with your certificates and ID.',
+    ],
+  },
+  'unesco-internship-pool-2026': {
+    headingBn: 'UNESCO ইন্টার্ন পুলে আবেদনের আগে যা বুঝে নেবেন',
+    headingEn: 'What to understand before applying to the UNESCO intern pool',
+    paragraphsBn: [
+      'এই আবেদনটি কোনো নির্দিষ্ট পদের জন্য নয়; আপনি ছয় মাস মেয়াদি প্রার্থী পুলে ঢুকছেন, যেখান থেকে সংশ্লিষ্ট ব্যবস্থাপক প্রয়োজনে প্রার্থী বেছে নেন। তাই আবেদন জমা দিলেই ইন্টার্নশিপ নিশ্চিত হয় না — এই পাতাতেই বলা আছে প্লেসমেন্টের কোনো নিশ্চয়তা নেই। শেষ তারিখ ৩১ ডিসেম্বর ২০২৬ মধ্যরাত, তবে মধ্যরাতের টাইম জোন উল্লেখ নেই বলে শেষ দিনের অপেক্ষা না করে আগেই জমা দিন। বয়স কমপক্ষে ২০ হতে হবে এবং স্নাতকের তৃতীয় বা শেষ বর্ষ, স্নাতকোত্তর বা পিএইচডিতে অধ্যয়নরত থাকতে হবে, অথবা গত ১২ মাসের মধ্যে ডিগ্রি সম্পন্ন হতে হবে। ইংরেজি বা ফরাসিতে চমৎকার দখল লাগবে, তাই আবেদনপত্রের ভাষা ও লেখার মান যত্নে সাজান।',
+      'সবচেয়ে বড় সিদ্ধান্তটি আর্থিক: ইন্টার্নশিপ সম্পূর্ণ অবৈতনিক এবং ভ্রমণ, ভিসা ও বীমার খরচ নিজের। সদর দপ্তর বা ফিল্ড অফিস যেখানেই হোক, থাকা-খাওয়ার খরচের বাস্তব হিসাব আগে করে নিন; খরচ বহন করা সম্ভব না হলে আবেদন করে পরে সরে যাওয়া দুই পক্ষের জন্যই ক্ষতিকর। আবেদনে নিজের পড়াশোনা ও দক্ষতা শিক্ষা খাতের কাজের সঙ্গে কীভাবে মেলে তা নির্দিষ্ট উদাহরণে লিখুন, সাধারণ প্রশংসাবাক্যে নয়। জমার নিশ্চিতকরণ সংরক্ষণ করুন এবং ছয় মাসের পুল-মেয়াদে যোগাযোগের ইমেইল নিয়মিত দেখুন, কারণ নির্বাচিত হলে সরাসরি যোগাযোগ করা হয়।',
+    ],
+    paragraphsEn: [
+      'This application is not for a specific post; you are entering a six-month candidate pool from which the relevant managers select candidates when a need arises. Submitting an application therefore does not guarantee an internship — this page itself states there is no placement guarantee. The deadline is midnight on 31 December 2026, but the time zone for that midnight is not stated, so submit early rather than waiting for the last day. You must be at least 20 and be in the third or final year of a bachelor degree, studying for a master degree or PhD, or have completed your degree within the last 12 months. Excellent English or French is required, so take care with the language and quality of the application itself.',
+      'The biggest decision is financial: the internship is entirely unpaid, and travel, visa and insurance costs are your own. Wherever the placement would be — headquarters or a field office — work out the real cost of living there first; applying and then withdrawing because the cost is unaffordable harms both sides. In the application, show with concrete examples how your studies and skills match the Education Sector’s work, rather than using general praise. Keep the submission confirmation and check your contact email regularly during the six-month pool period, because selected candidates are contacted directly.',
+    ],
+    bulletsBn: [
+      'এটি পুলে প্রবেশ, নির্দিষ্ট পদ নয় — প্লেসমেন্টের নিশ্চয়তা নেই।',
+      'সম্পূর্ণ অবৈতনিক; ভ্রমণ, ভিসা ও বীমার খরচ নিজের হিসাব করুন।',
+      'টাইম জোন উল্লেখ নেই বলে ৩১ ডিসেম্বরের আগেই জমা দিন।',
+    ],
+    bulletsEn: [
+      'This is entry to a pool, not a specific post — placement is not guaranteed.',
+      'Entirely unpaid; budget travel, visa and insurance yourself.',
+      'No time zone is stated, so submit before 31 December.',
+    ],
+  },
+  'minnesota-global-excellence-2027': {
+    headingBn: 'Minnesota বৃত্তিতে আবেদনের আগে খরচের হিসাব',
+    headingEn: 'Working out the costs before applying for the Minnesota scholarship',
+    paragraphsBn: [
+      'এই বৃত্তির জন্য আলাদা আবেদন নেই; ভর্তির আবেদন ও Certification of Finances ফরম সম্পন্ন করলেই বিবেচনা হয়। নিয়মিত ভর্তির শেষ তারিখ ১ জানুয়ারি ২০২৭, তবে শেষ ঘণ্টা বা টাইম জোন উল্লেখ নেই, তাই বাংলাদেশ সময় ধরে শেষ মুহূর্তের অপেক্ষা করবেন না। প্রথম বর্ষের শিক্ষার্থী বছরে ৫,০০০ থেকে ২০,০০০ ডলার পর্যন্ত সর্বোচ্চ চার বছর, আর ট্রান্সফার শিক্ষার্থী বছরে ১০,০০০ ডলার সর্বোচ্চ তিন বছর পেতে পারেন — অঙ্কটি নিশ্চিত নয়, প্রোফাইল অনুযায়ী নির্ধারিত হয়। আন্তর্জাতিক প্রথম বর্ষ ও ট্রান্সফার শিক্ষার্থী, বাংলাদেশিসহ, আবেদন করতে পারবেন।',
+      'সবচেয়ে জরুরি সতর্কতা: এটি পূর্ণ টিউশন মওকুফ নয়, শুধু টিউশনের ক্ষেত্রে প্রযোজ্য, আর জীবনযাত্রার খরচ বৃত্তিতে নেই। তাই বৃত্তির সর্বোচ্চ অঙ্ক ধরে নয়, সর্বনিম্ন সম্ভাব্য অঙ্ক ধরে বাকি টিউশন ও থাকা-খাওয়ার খরচের বাস্তব হিসাব করুন; হিসাব না মিললে ভর্তি পেয়েও পড়া শুরু করা কঠিন হতে পারে। Certification of Finances ফরমে আর্থিক তথ্য সত্য ও প্রমাণযোগ্যভাবে দিন, কারণ ভুল তথ্য ভর্তি ও ভিসা দুই জায়গাতেই সমস্যা তৈরি করে। আবেদনের আগে মূল উৎসের পাতায় বর্তমান শর্ত ও তারিখ আবার মিলিয়ে নিন।',
+    ],
+    paragraphsEn: [
+      'There is no separate application for this scholarship; completing the admission application and the Certification of Finances form puts you into consideration. The regular admission deadline is 1 January 2027, but no closing hour or time zone is stated, so do not wait until the last moment by Bangladesh time. Freshmen can receive 5,000 to 20,000 dollars a year for up to four years, and transfer students 10,000 dollars a year for up to three years — the amount is not guaranteed and is set by profile. International freshmen and transfer students, including from Bangladesh, can apply.',
+      'The most important caution is that this is not a full tuition waiver: it applies to tuition only, and living costs are not covered. So budget using the lowest possible award, not the maximum, and work out the remaining tuition plus living costs realistically; if the numbers do not add up, even an admission offer may be hard to take up. Give true, provable financial information on the Certification of Finances form, because wrong information creates problems for both admission and the visa. Before applying, check the current conditions and dates again on the original source page.',
+    ],
+    bulletsBn: [
+      'আলাদা বৃত্তির আবেদন নেই; ভর্তি ও আর্থিক ফরমই বিবেচনার ভিত্তি।',
+      'পূর্ণ মওকুফ নয়, জীবনযাত্রার খরচ নেই — সর্বনিম্ন অঙ্ক ধরে হিসাব করুন।',
+      '১ জানুয়ারি ২০২৭-এর শেষ ঘণ্টা উল্লেখ নেই, আগেই জমা দিন।',
+    ],
+    bulletsEn: [
+      'No separate scholarship application; admission plus the finances form is the basis.',
+      'Not a full waiver and no living costs — budget on the lowest award.',
+      'No closing hour is stated for 1 January 2027, so submit early.',
+    ],
+  },
+  'tue-scholarship-for-excellence-2027': {
+    headingBn: 'TU/e বৃত্তি: অঙ্কের চেয়ে শর্তগুলো আগে দেখুন',
+    headingEn: 'TU/e scholarship: read the conditions before the amount',
+    paragraphsBn: [
+      'এই বৃত্তি নির্দিষ্ট মাইক্রোচিপ-কেন্দ্রিক মাস্টার্স প্রোগ্রামের জন্য, শুরু ১ সেপ্টেম্বর ২০২৭। বাংলাদেশি শিক্ষার্থীরা non-EEA কোটায় আবেদন করতে পারবেন, যেখানে আসন ১৫টি, তাই প্রতিযোগিতা কঠিন বলে বিশ্ববিদ্যালয় নিজেই জানিয়েছে। শর্তের মধ্যে আছে নেদারল্যান্ডসের বাইরের স্নাতক ডিগ্রি, নেদারল্যান্ডসে উচ্চশিক্ষা সম্পন্ন না হওয়া এবং সর্বশেষ ট্রান্সক্রিপ্টে GPA কমপক্ষে ৭.৫/১০। আবেদনের ভেতরেই বৃত্তির সম্মতি ও সংক্ষিপ্ত মোটিভেশন দিতে হয়, আলাদা করে পরে দেওয়ার সুযোগ ধরে নেবেন না। সম্পূর্ণ মাস্টার্স আবেদন শেষ ১ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ মিনিট CET, অর্থাৎ বাংলাদেশ সময় ২ জানুয়ারি ভোর ৪টা ৫৯ মিনিট।',
+      'বছরে ৭,৫০০ ইউরো করে দুই বছর পাওয়া যায়, তবে দ্বিতীয় বছর প্রথম বছরে কমপক্ষে 45 ECTS পাওয়ার শর্তে। বিশ্ববিদ্যালয় স্পষ্ট বলেছে এটি পূর্ণ বৃত্তি নয় — টিউশন ও জীবনযাত্রার বড় অংশ নিজেকেই বহন করতে হবে এবং ভিসার জন্য আর্থিক সক্ষমতার প্রমাণ লাগবে। তাই আবেদনের আগেই বাকি খরচের উৎস নিশ্চিত করুন; বৃত্তি পেলেও অর্থের অভাবে ভিসা বা ভর্তি আটকে যেতে পারে। মোটিভেশনে কেন এই মাইক্রোচিপ-কেন্দ্রিক প্রোগ্রাম এবং আপনার স্নাতক পড়াশোনা এর সঙ্গে কীভাবে মেলে, তা নির্দিষ্টভাবে লিখুন। শেষ মুহূর্তে সার্ভারের চাপ এড়াতে হাতে সময় রেখে জমা দিন।',
+    ],
+    paragraphsEn: [
+      'This scholarship is for specified microchip-focused master programmes starting on 1 September 2027. Bangladeshi students apply in the non-EEA quota, which has 15 places, and the university itself describes the competition as strong. Conditions include a bachelor degree from outside the Netherlands, no completed higher education in the Netherlands, and a GPA of at least 7.5 out of 10 on the latest transcript. Scholarship consent and a short motivation are given inside the admission application, so do not assume they can be added separately later. Complete master applications close at 11:59pm CET on 1 January 2027, which is 4:59am Bangladesh time on 2 January.',
+      'The award is 7,500 euros a year for two years, with the second year conditional on earning at least 45 ECTS in the first. The university states clearly that this is not a full scholarship — most tuition and living costs must be covered yourself, and proof of funds is needed for the visa. Confirm the source of the remaining money before applying; even with the scholarship, a lack of funds can block the visa or enrolment. In the motivation, explain specifically why this microchip-focused programme fits your bachelor studies. Submit with time to spare to avoid last-moment server pressure.',
+    ],
+    bulletsBn: [
+      'non-EEA আসন ১৫টি; GPA কমপক্ষে ৭.৫/১০ শর্তটি আগে যাচাই করুন।',
+      'পূর্ণ বৃত্তি নয় — বাকি খরচ ও ভিসার আর্থিক প্রমাণ আগেই নিশ্চিত করুন।',
+      'শেষ সময় বাংলাদেশ সময় ২ জানুয়ারি ভোর ৪টা ৫৯ মিনিট।',
+    ],
+    bulletsEn: [
+      'Only 15 non-EEA places; check the 7.5/10 GPA condition first.',
+      'Not a full scholarship — confirm remaining costs and visa proof of funds first.',
+      'The deadline is 4:59am Bangladesh time on 2 January.',
+    ],
+  },
+  'kaust-fellowship-fall-2027': {
+    headingBn: 'KAUST-এ ভর্তিই বৃত্তি — তবু প্রস্তুতি যেখানে লাগবে',
+    headingEn: 'At KAUST admission means the fellowship — where preparation still matters',
+    paragraphsBn: [
+      'KAUST-এর বিশেষত্ব হলো ভর্তি পাওয়া সব শিক্ষার্থীই ফেলোশিপ পান, যা পুরো স্নাতকোত্তর অধ্যয়নের সময় সহায়তা দেয়; আলাদা বৃত্তির আবেদন লাগে না। অর্থাৎ প্রতিযোগিতাটি মূলত ভর্তির জন্যই, তাই আবেদনপত্রের প্রতিটি অংশ — ট্রান্সক্রিপ্ট, সিভি ও রেফারিদের সুপারিশ — যত্নে সাজাতে হবে। সব উচ্চশিক্ষা প্রতিষ্ঠানের অফিসিয়াল ট্রান্সক্রিপ্ট ও তিনজন রেফারি লাগবে; রেফারিদের হাতে যথেষ্ট সময় দিয়ে আগেই জানান। Fall 2027 আবেদনের শেষ তারিখ ৩ জানুয়ারি ২০২৭, সিদ্ধান্ত ১৭ মার্চ ২০২৭-এর মধ্যে এবং সেমিস্টার শুরু ২৯ আগস্ট ২০২৭ — তবে KAUST তারিখগুলোকে সম্ভাব্য বলেছে এবং শেষ তারিখের সময় বা টাইম জোন অফিসিয়াল পেজে নেই, তাই আগেই জমা দেওয়াই নিরাপদ।',
+      'ইংরেজি দক্ষতার শর্তটি উঁচু: Academic IELTS সামগ্রিক ৭.০, প্রতিটি অংশে অন্তত ৬.৫, অথবা সমমানের TOEFL iBT, PTE বা Cambridge স্কোর। স্বস্তির বিষয় হলো স্কোর ছাড়াও আবেদন করা যায়, তবে ভর্তি পেলে ভর্তির আগেই শর্ত পূরণ করতে হবে — তাই পরীক্ষার তারিখের পরিকল্পনা আবেদনের সঙ্গেই করে রাখুন, সিদ্ধান্তের অপেক্ষায় বসে থাকবেন না। GRE বা PGAT বাধ্যতামূলক নয় বলে এই পাতায় উল্লেখ আছে, তবু মূল উৎসে বর্তমান শর্ত মিলিয়ে নিন। গবেষণার আগ্রহ ও আগের কাজের মধ্যে মিল স্পষ্টভাবে দেখালে আবেদন শক্ত হয়।',
+    ],
+    paragraphsEn: [
+      'The distinctive point about KAUST is that all admitted students receive the fellowship, which supports them for the duration of their graduate studies; there is no separate scholarship application. The competition is therefore for admission itself, so every part of the application — transcripts, CV and referees’ recommendations — needs care. Official transcripts from every higher education institution and three referees are required; give your referees plenty of notice. Fall 2027 applications close on 3 January 2027, decisions come by 17 March 2027 and the semester starts on 29 August 2027 — but KAUST calls these dates tentative and states no closing time or time zone, so submitting early is the safe course.',
+      'The English requirement is high: Academic IELTS 7.0 overall with at least 6.5 in each section, or an equivalent TOEFL iBT, PTE or Cambridge score. The relief is that you may apply without a score, but if admitted you must meet the requirement before enrolment — so plan your test date alongside the application rather than waiting for the decision. This page notes that GRE and PGAT are not compulsory, but still check the current conditions on the original source. Showing a clear match between your research interest and your previous work strengthens the application.',
+    ],
+    bulletsBn: [
+      'আলাদা বৃত্তির আবেদন নেই; ভর্তির আবেদনই মূল প্রতিযোগিতা।',
+      'IELTS ৭.০ লাগবে; স্কোর ছাড়া আবেদন হলেও ভর্তির আগে পূরণ বাধ্যতামূলক।',
+      'তারিখ সম্ভাব্য বলা হয়েছে — ৩ জানুয়ারির আগেই জমা দিন।',
+    ],
+    bulletsEn: [
+      'No separate scholarship application; admission is the competition.',
+      'IELTS 7.0 is required; applying without it still means meeting it before enrolment.',
+      'Dates are called tentative — submit before 3 January.',
+    ],
+  },
+  'aalto-excellence-scholarship-2027': {
+    headingBn: 'Aalto বৃত্তি: দুটি তারিখ ও জীবনযাত্রার খরচ',
+    headingEn: 'Aalto scholarship: two dates and the living-cost gap',
+    paragraphsBn: [
+      'Aalto-তে বৃত্তির বিবেচনা ভর্তির আবেদনের মধ্যেই চাইতে হয়; আলাদা করে পরে চাওয়ার সুযোগ ধরে নেবেন না। EU বা EEA-এর বাইরের টিউশন-ফি-প্রদানকারী শিক্ষার্থী, বাংলাদেশিসহ, যোগ্য। এখানে দুটি তারিখ আলাদা করে মনে রাখুন: স্নাতকোত্তর আবেদন শেষ ৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ মিনিট (UTC+2), আর কাগজপত্র জমা দেওয়া যায় ১২ জানুয়ারি পর্যন্ত। দ্বিতীয় তারিখটি আবেদনের বিকল্প নয় — আবেদন প্রথম তারিখের মধ্যেই জমা দিতে হবে, কাগজপত্রের বাড়তি সময় শুধু নথির জন্য। সময়ের হিসাব UTC+2 ধরে বাংলাদেশ সময়ে রূপান্তর করে নিজের শেষ মুহূর্ত ঠিক করুন।',
+      'বৃত্তিতে ডিগ্রির নির্ধারিত মেয়াদে পূর্ণ টিউশন মওকুফ হয়, কিন্তু জীবনযাত্রার খরচ অন্তর্ভুক্ত নয়। ফিনল্যান্ডে থাকা-খাওয়ার খরচ নিজের বহন করতে হবে এবং ভিসার জন্য আর্থিক সক্ষমতার প্রমাণ লাগতে পারে, তাই আবেদনের আগেই সেই অর্থের উৎস হিসাব করুন। নির্ধারিত মেয়াদের মধ্যে ডিগ্রি শেষ করার পরিকল্পনাও গুরুত্বপূর্ণ, কারণ মওকুফ সেই মেয়াদের সঙ্গেই বাঁধা। কোন প্রোগ্রামে আবেদন করবেন তা নিজের স্নাতক বিষয়ের সঙ্গে মিলিয়ে বেছে নিন এবং প্রোগ্রামভিত্তিক শর্ত মূল উৎসের পাতায় যাচাই করুন। কাগজপত্রের তালিকা আগেভাগে গুছিয়ে রাখলে ১২ জানুয়ারির সময়সীমা চাপের হবে না।',
+    ],
+    paragraphsEn: [
+      'At Aalto, scholarship consideration is requested inside the admission application; do not assume it can be requested separately afterwards. Tuition-fee-paying students from outside the EU or EEA, including Bangladesh, are eligible. Keep the two dates separate in your mind: master applications close at 11:59pm (UTC+2) on 5 January 2027, while documents can be submitted until 12 January. The second date is not an alternative application deadline — the application itself must be in by the first date, and the extra time is only for documents. Convert the UTC+2 closing time into Bangladesh time to fix your own final moment.',
+      'The scholarship waives full tuition for the normative duration of the degree, but living costs are not included. You must cover your own living costs in Finland and may need proof of funds for the visa, so work out the source of that money before applying. Planning to finish the degree within the normative duration also matters, because the waiver is tied to that period. Choose a programme that matches your bachelor subject and check programme-specific conditions on the original source page. Preparing the document list early keeps the 12 January deadline from becoming a rush.',
+    ],
+    bulletsBn: [
+      'বৃত্তির বিবেচনা ভর্তির আবেদনের ভেতরেই চাইতে হয়।',
+      'আবেদন ৫ জানুয়ারি, কাগজপত্র ১২ জানুয়ারি — দুটি তারিখ গুলিয়ে ফেলবেন না।',
+      'টিউশন মওকুফ হলেও জীবনযাত্রার খরচ নিজের।',
+    ],
+    bulletsEn: [
+      'Scholarship consideration is requested inside the admission application.',
+      'Application by 5 January, documents by 12 January — do not confuse the two.',
+      'Tuition is waived, but living costs are your own.',
+    ],
+  },
+  'eiffel-excellence-scholarship-2027': {
+    headingBn: 'Eiffel বৃত্তি: নিজে আবেদন নয়, প্রতিষ্ঠানের মনোনয়ন',
+    headingEn: 'Eiffel scholarship: institution nomination, not a direct application',
+    paragraphsBn: [
+      'Eiffel বৃত্তির সবচেয়ে গুরুত্বপূর্ণ শর্ত হলো শিক্ষার্থী নিজে সরাসরি আবেদন করতে পারে না; ফ্রান্সের প্রতিষ্ঠানকে মনোনয়ন পাঠাতে হয়। তাই আপনার আসল শেষ তারিখ Campus France-এর তারিখ নয়, পছন্দের প্রতিষ্ঠানের নিজস্ব তারিখ, যা আগে হতে পারে। আবেদন Campus France-এর কাছে পৌঁছাতে হবে ৬ জানুয়ারি ২০২৭-এর মধ্যে; একটি পেজে ৮ জানুয়ারি লেখা থাকলেও মূল কর্মসূচি পেজের ৬ জানুয়ারিকেই নিরাপদ তারিখ ধরা হয়েছে এই পাতায়। বয়সের শর্তও খেয়াল করুন: মাস্টার্সে সর্বোচ্চ ২৯ এবং পিএইচডিতে সর্বোচ্চ ৩৫। বাংলাদেশসহ সব দেশের বিদেশি শিক্ষার্থী যোগ্য।',
+      'ভাতার অঙ্ক আকর্ষণীয় — মাস্টার্সে মাসে ১,২০০ ইউরো, পিএইচডিতে মাসে ২,০০০ ইউরো, সঙ্গে বিমান ভাড়া ও বিমা — কিন্তু টিউশন ফি দেওয়া হয় না। প্রতিষ্ঠানভেদে টিউশন ফি আলাদা হতে পারে, তাই মনোনয়নের আলোচনার আগেই পছন্দের প্রোগ্রামের ফি ও বাকি খরচের হিসাব করুন। প্রতিষ্ঠানের সঙ্গে যোগাযোগের সময় নিজের শিক্ষাগত যোগ্যতা, গবেষণা বা পড়ার পরিকল্পনা এবং কেন সেই প্রতিষ্ঠানই উপযুক্ত, তা সংক্ষেপে ও নির্দিষ্টভাবে তুলে ধরুন; মনোনয়ন সীমিত বলেই প্রতিষ্ঠান শক্ত প্রার্থী বেছে নেয়। একাধিক প্রতিষ্ঠানে একই তৈরি বার্তা না পাঠিয়ে প্রতিটির জন্য আলাদাভাবে সাজান।',
+    ],
+    paragraphsEn: [
+      'The most important condition of the Eiffel scholarship is that students cannot apply directly; a French institution must nominate them. Your real deadline is therefore not the Campus France date but your chosen institution’s own deadline, which may be earlier. Applications must reach Campus France by 6 January 2027; although one page says 8 January, this page treats the programme page’s 6 January as the safe date. Note the age limits too: up to 29 for master applicants and up to 35 for doctoral applicants. Foreign students from all countries, including Bangladesh, are eligible.',
+      'The allowance is attractive — 1,200 euros a month at master level and 2,000 euros at doctoral level, plus airfare and insurance — but tuition fees are not paid. Tuition varies by institution, so work out your chosen programme’s fees and remaining costs before the nomination discussion. When contacting an institution, present your qualifications, your study or research plan and why that institution fits, briefly and specifically; nominations are limited, so institutions choose strong candidates. Do not send the same ready-made message to several institutions; tailor each one.',
+    ],
+    bulletsBn: [
+      'নিজে আবেদন নয় — ফ্রান্সের প্রতিষ্ঠানের মনোনয়ন লাগবে, তাদের তারিখ আগে হতে পারে।',
+      'নিরাপদ শেষ তারিখ ৬ জানুয়ারি ২০২৭ ধরে এগোন।',
+      'ভাতা থাকলেও টিউশন ফি দেওয়া হয় না — ফির হিসাব আগেই করুন।',
+    ],
+    bulletsEn: [
+      'No direct application — a French institution must nominate you, and its deadline may be earlier.',
+      'Work to the safe deadline of 6 January 2027.',
+      'The allowance does not pay tuition — budget the fees first.',
+    ],
+  },
+  'gates-cambridge-2027': {
+    headingBn: 'Gates Cambridge: কোর্সভেদে তারিখই আসল শর্ত',
+    headingEn: 'Gates Cambridge: the course deadline is the real condition',
+    paragraphsBn: [
+      'Gates Cambridge বৃত্তিতে পূর্ণ বিশ্ববিদ্যালয় ফি, ১২ মাসে ২৩,১৫২ পাউন্ড ভাতা, বিমান ভাড়া ও ভিসা খরচ দেওয়া হয়। যুক্তরাজ্যের বাইরের নাগরিক, বাংলাদেশিসহ, পিএইচডি, MLitt বা এক বছরের স্নাতকোত্তর কোর্সের জন্য আবেদন করতে পারবেন। এখানে সবচেয়ে বড় ফাঁদ হলো তারিখ: কিছু কোর্সের শেষ তারিখ ছিল ৮ ডিসেম্বর ২০২৬ এবং সেগুলো বন্ধ; শুধু জানুয়ারির শেষ তারিখের কোর্সগুলো খোলা, যাদের আবেদন শেষ ৬ জানুয়ারি ২০২৭ যুক্তরাজ্যের সময় রাত ১১টা ৫৯ মিনিটে। তাই প্রথম কাজ নিজের কোর্সটি কোন তারিখের দলে পড়ে তা মূল উৎসে যাচাই করা; ভুল দলে ধরে এগোলে আবেদনই করা যাবে না।',
+      'সময় রূপান্তরের হিসাবটাও আগেভাগে করুন: যুক্তরাজ্যের রাত ১১টা ৫৯ মিনিট বাংলাদেশে পরের দিন ভোরের দিকে পড়ে, তবু শেষ মুহূর্তের অপেক্ষা ঝুঁকিপূর্ণ, কারণ সুপারিশপত্র ও কাগজপত্রের কোনো অংশ বাকি থাকলে সময় পাওয়া যাবে না। সুপারিশদাতাদের হাতে যথেষ্ট সময় দিয়ে জানান এবং জমার আগে প্রতিটি অংশ সম্পূর্ণ হয়েছে কি না তালিকা ধরে মিলিয়ে দেখুন। গবেষণা বা পড়ার পরিকল্পনায় কেন Cambridge-এর এই কোর্স এবং ভবিষ্যতে সেই জ্ঞান কীভাবে কাজে লাগাবেন, তা নির্দিষ্টভাবে লিখুন। কোর্সের যোগ্যতা ও শর্ত মূল উৎসের পাতাতেই চূড়ান্ত, এই সারসংক্ষেপ দিয়ে সিদ্ধান্ত নেবেন না।',
+    ],
+    paragraphsEn: [
+      'The Gates Cambridge scholarship pays full university fees, a maintenance allowance of 23,152 pounds for 12 months, airfare and visa costs. Citizens of countries outside the UK, including Bangladesh, can apply for a PhD, MLitt or one-year postgraduate course. The biggest trap here is the date: some courses had a deadline of 8 December 2026 and are closed; only the January-deadline courses remain open, closing on 6 January 2027 at 11:59pm UK time. Your first task is therefore to check on the original source which deadline group your course falls into; assuming the wrong group can mean no application at all.',
+      'Work out the time conversion early as well: 11:59pm in the UK falls in the early morning of the next day in Bangladesh, but waiting until the last moment is still risky, because any missing reference or document leaves no time to fix it. Give your referees plenty of notice and check every part against a list before submitting. In your study or research plan, write specifically why this Cambridge course fits and how you will use the knowledge afterwards. Course eligibility and conditions are final on the original source page; do not decide from this summary alone.',
+    ],
+    bulletsBn: [
+      'নিজের কোর্স ৬ জানুয়ারির দলে কি না আগে যাচাই করুন; ৮ ডিসেম্বরের কোর্স বন্ধ।',
+      'শেষ সময় যুক্তরাজ্যের রাত ১১টা ৫৯ মিনিট — রূপান্তর করে আগেই জমা দিন।',
+      'সুপারিশদাতাদের হাতে যথেষ্ট সময় দিয়ে জানান।',
+    ],
+    bulletsEn: [
+      'Check first that your course is in the 6 January group; 8 December courses are closed.',
+      'The deadline is 11:59pm UK time — convert it and submit early.',
+      'Give your referees plenty of notice.',
+    ],
+  },
+  'waseda-gsaps-mext-2027': {
+    headingBn: 'Waseda GSAPS MEXT: মনোনয়ন ও চূড়ান্ত সিদ্ধান্ত আলাদা',
+    headingEn: 'Waseda GSAPS MEXT: nomination and final decision are separate',
+    paragraphsBn: [
+      'Waseda GSAPS-এ সেপ্টেম্বর ২০২৭ থেকে ইংরেজি-মাধ্যম MA in International Relations ও PhD পড়া যায়। দক্ষিণ এশিয়াসহ নির্ধারিত অঞ্চলের শিক্ষার্থী, বাংলাদেশিসহ, আবেদন করতে পারবেন; জাপানি নাগরিকরা যোগ্য নন। শর্তের মধ্যে MEXT স্কেলে ন্যূনতম GPA ২.৩০/৩.০০ এবং সেপ্টেম্বর ২০২৭-এর মধ্যে স্নাতক সম্পন্ন থাকা। আসন খুবই সীমিত — MA প্রায় ৬টি, PhD সর্বোচ্চ ২টি — তাই আবেদনপত্রে গবেষণা পরিকল্পনার মানই মূল পার্থক্য গড়ে। আবেদন চলছে ২২ ডিসেম্বর ২০২৬ থেকে ৮ জানুয়ারি ২০২৭ বাংলাদেশ সময় সকাল ১০টা পর্যন্ত, আর GSAPS অফিস ২৫ ডিসেম্বর থেকে ৫ জানুয়ারি বন্ধ, অর্থাৎ প্রশ্ন থাকলে উত্তর পেতে দেরি হতে পারে; কাগজপত্র আগেই গুছিয়ে জমা দিন।',
+      'MA-তে মাসে ১,৪৪,০০০ ইয়েন করে ২৪ মাস, ভর্তি ও টিউশন ফি মওকুফ এবং আসা-যাওয়ার বিমান টিকিট দেওয়া হয়। তবে দুটি সতর্কতা মনে রাখুন: Waseda শুধু মনোনয়ন দেয়, চূড়ান্ত সিদ্ধান্ত MEXT-র; এবং ভাতার অঙ্ক বার্ষিক বাজেট অনুযায়ী বদলাতে পারে। তাই মনোনয়ন পেলেও চূড়ান্ত ফল না আসা পর্যন্ত অন্য পরিকল্পনা পুরোপুরি ছেড়ে দেবেন না। GPA রূপান্তরের হিসাব নিজে ধরে না নিয়ে মূল নির্দেশনা অনুযায়ী যাচাই করুন, কারণ ভুল হিসাব যোগ্যতা নিয়ে বিভ্রান্তি তৈরি করে। জমার নিশ্চিতকরণ সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'At Waseda GSAPS you can study an English-medium MA in International Relations or a PhD from September 2027. Students from the specified regions including South Asia, and therefore Bangladesh, can apply; Japanese nationals are not eligible. Conditions include a minimum GPA of 2.30 out of 3.00 on the MEXT scale and a bachelor degree completed by September 2027. Places are very limited — about six for the MA and up to two for the PhD — so the quality of the research plan makes the real difference. Applications run from 22 December 2026 to 10am Bangladesh time on 8 January 2027, and the GSAPS office is closed from 25 December to 5 January, so answers to questions may be slow; prepare and submit your documents early.',
+      'The MA pays 144,000 yen a month for 24 months, with admission and tuition fees waived and a round-trip air ticket. Keep two cautions in mind, though: Waseda only nominates and the final decision rests with MEXT, and the allowance may change with the annual budget. So even if nominated, do not abandon other plans until the final result arrives. Do not guess the GPA conversion yourself; verify it by the official guidance, because a wrong calculation creates confusion about eligibility. Keep the submission confirmation.',
+    ],
+    bulletsBn: [
+      'আসন সীমিত; গবেষণা পরিকল্পনার মানেই পার্থক্য গড়বে।',
+      'শেষ সময় ৮ জানুয়ারি সকাল ১০টা বাংলাদেশ সময়; অফিস বন্ধের সময়টা খেয়াল করুন।',
+      'Waseda মনোনয়ন দেয়, চূড়ান্ত সিদ্ধান্ত MEXT-র।',
+    ],
+    bulletsEn: [
+      'Places are limited; the research plan quality makes the difference.',
+      'Deadline 10am Bangladesh time on 8 January; note the office closure.',
+      'Waseda nominates; the final decision rests with MEXT.',
+    ],
+  },
+  'isdb-icf-undergraduate-scholarship-2027': {
+    headingBn: 'IsDB ICF বৃত্তি: এটি অনুদান নয়, সুদমুক্ত ঋণ',
+    headingEn: 'IsDB ICF scholarship: an interest-free loan, not a grant',
+    paragraphsBn: [
+      'এই বৃত্তির সবচেয়ে জরুরি কথাটি প্রথমেই বুঝুন: এটি Qard Hasan, অর্থাৎ সুদমুক্ত ঋণ — স্নাতক ও চাকরির পর কিস্তিতে স্থানীয় IsDB Education Trust-এ ফেরত দিতে হয়, এটি অনুদান নয়। সুবিধার মধ্যে আছে স্নাতক ডিগ্রি বা কারিগরি ডিপ্লোমার টিউশন ফি সরাসরি বিশ্ববিদ্যালয়ে, মাসিক স্টাইপেন্ড, বছরে একবার বই ও পোশাক ভাতা এবং চিকিৎসা খরচ। বাংলাদেশ অফিসিয়াল বুকলেটের যোগ্য দেশের তালিকায় আছে এবং পড়তে হবে নিজ দেশের স্বীকৃত সরকারি বিশ্ববিদ্যালয় বা কারিগরি প্রতিষ্ঠানে, অনুমোদিত বিষয়ে। আবেদন শেষ ৮ জানুয়ারি ২০২৭, তবে শেষ সময় ও টাইমজোন অফিসিয়াল ঘোষণায় দেওয়া নেই বলে আগেই জমা দিন।',
+      'যোগ্যতার শর্তগুলো একে একে মিলিয়ে দেখুন: ডেডলাইনের দিনে বয়স সর্বোচ্চ ২৪ বছর, আর্থিকভাবে অসচ্ছল কিন্তু মেধাবী, এবং উচ্চমাধ্যমিক বা সমমান প্রায় ১২ বছরের শিক্ষা সম্পন্ন। আর্থিক অসচ্ছলতার প্রমাণ যেভাবে চাওয়া হয় ঠিক সেভাবেই সত্য তথ্য দিয়ে সাজান; অতিরঞ্জন বা ভুল তথ্য আবেদন বাতিলের কারণ হতে পারে। ঋণ ফেরতের শর্ত পরিবারের সঙ্গে বসে বুঝে নিন, যাতে পরে কিস্তি নিয়ে চাপ তৈরি না হয়। একই কলে আরও স্কিম থাকলেও বাংলাদেশের জন্য নিশ্চিত রুট ICF Undergraduate — ভুল স্কিমে আবেদন করে সময় নষ্ট করবেন না। মূল উৎসে বর্তমান শর্ত আবার যাচাই করুন।',
+    ],
+    paragraphsEn: [
+      'Understand the most important point about this scholarship first: it is Qard Hasan, an interest-free loan repaid in instalments to the local IsDB Education Trust after graduation and employment — it is not a grant. The benefits cover tuition fees for a bachelor degree or technical diploma paid directly to the university, a monthly stipend, an annual book and clothing allowance and medical costs. Bangladesh is on the eligible-country list in the official booklet, and study must be at a recognised public university or technical institution in the home country, in an approved subject. Applications close on 8 January 2027, but no closing time or time zone is stated in the official announcement, so submit early.',
+      'Check the eligibility conditions one by one: maximum age 24 on the deadline date, financially needy but academically meritorious, and senior secondary schooling of about 12 years completed. Prepare evidence of financial need exactly as requested, with true information; exaggeration or false information can cause rejection. Sit with your family and understand the loan repayment terms, so instalments do not become a pressure later. The same call has other schemes, but the confirmed route for Bangladesh is ICF Undergraduate — do not waste time applying to the wrong scheme. Check the current conditions again on the original source.',
+    ],
+    bulletsBn: [
+      'এটি সুদমুক্ত ঋণ, অনুদান নয় — ফেরতের শর্ত পরিবারসহ বুঝে নিন।',
+      'বয়স সর্বোচ্চ ২৪ ও আর্থিক অসচ্ছলতার শর্ত মিলিয়ে দেখুন।',
+      'বাংলাদেশের রুট ICF Undergraduate; শেষ সময় উল্লেখ নেই, আগেই জমা দিন।',
+    ],
+    bulletsEn: [
+      'This is an interest-free loan, not a grant — understand repayment with your family.',
+      'Check the maximum age of 24 and the financial-need condition.',
+      'The Bangladesh route is ICF Undergraduate; no closing time is stated, so submit early.',
+    ],
+  },
+  'chinese-government-scholarship-2027': {
+    headingBn: 'চীনা সরকারি বৃত্তি টাইপ A: আবেদনের রুট ঠিক রাখুন',
+    headingEn: 'Chinese Government Scholarship Type A: keep the application route right',
+    paragraphsBn: [
+      'এই বৃত্তি বাংলাদেশি আবেদনকারীদের জন্য ঢাকায় চীনা দূতাবাসের বিজ্ঞপ্তি অনুযায়ী, টাইপ A রুটে। আবেদন করতে হয় campuschina.org-এ টাইপ A বেছে নিয়ে, শেষ তারিখ ১০ জানুয়ারি ২০২৭। রুট ভুল হলে আবেদন সঠিক জায়গায় পৌঁছাবে না, তাই ফরমের প্রতিটি ধাপে টাইপ A নির্বাচন ঠিক আছে কি না যাচাই করুন। মেধাবী বাংলাদেশি আবেদনকারী স্নাতক, স্নাতকোত্তর, ডক্টরাল, জেনারেল ও সিনিয়র স্কলার পর্যায়ে আবেদন করতে পারবেন। দূতাবাসের বিজ্ঞপ্তি অনুযায়ী টিউশন ফি, আবাসন ও চিকিৎসা বীমাসহ সুবিধা দেওয়া হয়।',
+      'যা এই পাতায় নিশ্চিত নয় তা ধরে নেবেন না: মাসিক ভাতা ও বিমান ভাড়ার বিস্তারিত অফিসিয়াল পোর্টালে যাচাই করতে বলা হয়েছে, তাই খরচের পরিকল্পনায় সেই অঙ্ক নিশ্চিত না হয়ে বসাবেন না। পছন্দের বিশ্ববিদ্যালয় ও বিষয় নিজের আগের পড়াশোনার সঙ্গে মিলিয়ে বেছে নিন এবং প্রতিষ্ঠানভিত্তিক শর্ত থাকলে তা আলাদাভাবে দেখুন। কাগজপত্রের নাম, জন্মতারিখ ও সনদের তথ্য হুবহু মিলিয়ে লিখুন; অনুবাদ লাগলে আগেভাগে করিয়ে রাখুন, শেষ দিনে তাড়াহুড়ো করবেন না। জমা দেওয়ার পর আবেদনের কপি ও নিশ্চিতকরণ সংরক্ষণ করুন এবং দূতাবাসের বিজ্ঞপ্তিতে কোনো আপডেট আসে কি না খেয়াল রাখুন।',
+    ],
+    paragraphsEn: [
+      'This scholarship for Bangladeshi applicants follows the Chinese Embassy in Dhaka notice, through the Type A route. You apply at campuschina.org selecting Type A, and the deadline is 10 January 2027. If the route is wrong, the application will not reach the right place, so check at every step of the form that Type A is selected. Outstanding Bangladeshi applicants can apply at bachelor, master, doctoral, general scholar and senior scholar levels. According to the embassy notice, benefits cover tuition fees, accommodation and medical insurance.',
+      'Do not assume what this page does not confirm: living allowance and airfare details must be verified on the official portal, so do not put those amounts into your budget until they are confirmed. Choose universities and subjects that match your previous studies, and check any institution-specific conditions separately. Write names, date of birth and certificate details exactly as they appear; if translations are needed, arrange them early rather than rushing on the last day. After submitting, keep a copy of the application and the confirmation, and watch for any update in the embassy notice.',
+    ],
+    bulletsBn: [
+      'campuschina.org-এ টাইপ A বেছে আবেদন করুন; শেষ ১০ জানুয়ারি ২০২৭।',
+      'মাসিক ভাতা ও বিমান ভাড়া নিশ্চিত না হয়ে হিসাবে বসাবেন না।',
+      'কাগজপত্র ও অনুবাদ আগেভাগে গুছিয়ে রাখুন।',
+    ],
+    bulletsEn: [
+      'Apply at campuschina.org selecting Type A; deadline 10 January 2027.',
+      'Do not budget living allowance or airfare until confirmed.',
+      'Prepare documents and any translations early.',
     ],
   },
 };

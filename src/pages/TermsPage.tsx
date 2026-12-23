@@ -63,8 +63,8 @@ export default function TermsPage() {
     <PageShell titleBn="শর্তাবলী" titleEn="Terms & Conditions — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {t({
-          bn: 'সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳৩৯৯) ও প্রশ্নপত্র জেনারেটরের Pro সুবিধা আলাদা করে কেনা যায়। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, পেইড পণ্য ও ফেরতের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
-          en: 'Last updated: 22 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store (৳49–৳399) and the Question Paper Generator Pro features can be bought separately. These terms explain the rules of using Eduvelto, the rules for paid products and refunds, your responsibilities, and what we can and cannot provide.',
+          bn: 'সর্বশেষ হালনাগাদ: ২৩ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF (৳৪৯–৳৩৯৯) ও প্রশ্নপত্র জেনারেটরের Pro সুবিধা আলাদা করে কেনা যায়। এই শর্তাবলীতে বলা আছে Eduvelto ব্যবহারের নিয়ম, পেইড পণ্য ও ফেরতের নিয়ম, আপনার দায়িত্ব, আর আমরা কী দিতে পারি আর কী পারি না।',
+          en: 'Last updated: 23 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store (৳49–৳399) and the Question Paper Generator Pro features can be bought separately. These terms explain the rules of using Eduvelto, the rules for paid products and refunds, your responsibilities, and what we can and cannot provide.',
         })}
       </p>
 
@@ -302,8 +302,10 @@ export default function TermsPage() {
         {lang === 'bn' ? (
           <>
             <p style={{ margin: 0 }}>
-              শিক্ষার্থীরা Eduvelto-তে কিছু পোস্ট বা আপলোড করতে পারে না। আপনি যা জমা দিতে পারেন
-              তা হলো: শিক্ষক হওয়ার আবেদন, ভুল সংশোধনের প্রতিবেদন ও মতামত — আর কিছু নয়।
+              শিক্ষার্থীরা Eduvelto-তে প্রকাশ্যে কিছু পোস্ট করতে পারে না। আপনি যা জমা দিতে পারেন
+              তা হলো: শিক্ষক হওয়ার আবেদন, ভুল সংশোধনের প্রতিবেদন, মতামত ও যোগাযোগ ফর্মের
+              বার্তা, স্টোর/Pro অর্ডারের পেমেন্টের বিবরণ (নাম, মোবাইল নম্বর, TrxID) এবং
+              স্টোর অভিযোগে পেমেন্ট-প্রমাণের ছবি — এ ছাড়া আর কিছু নয়।
             </p>
             <p style={{ margin: '10px 0 0' }}>
               আপনি যা জমা দেন তার মালিকানা আপনারই থাকে। জমা দিয়ে আপনি আমাদের শুধু সেইটুকু
@@ -316,8 +318,10 @@ export default function TermsPage() {
         ) : (
           <>
             <p style={{ margin: 0 }}>
-              Students cannot post or upload anything on Eduvelto. What you can submit is: a
-              teacher application, a correction report, and feedback — nothing else.
+              Students cannot post anything publicly on Eduvelto. What you can submit is: a
+              teacher application, a correction report, feedback and contact-form messages,
+              store/Pro order payment details (name, mobile number, TrxID), and a
+              payment-proof image with a store complaint — nothing else.
             </p>
             <p style={{ margin: '10px 0 0' }}>
               What you submit remains yours. By submitting, you give us only the permission

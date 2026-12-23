@@ -580,6 +580,8 @@ function HeaderActions({ suffix }: { suffix: 'desktop' | 'mobile' }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t({ bn: 'কিছু খুঁজুন...', en: 'Search...' })}
+          autoComplete="off"
+          enterKeyHint="search"
         />
         <button type="submit" aria-label={t({ bn: 'খুঁজুন', en: 'Search' })}>
           <SearchIcon />

@@ -210,12 +210,22 @@ export default function MedicalNotePage() {
               en: 'See the sample pages right here before buying. The full note carries every question with its answer and explanation in the same way, arranged by subject.',
             })}
           </p>
+          <p style={{ lineHeight: 1.8 }}>
+            <a className="ev-btn" data-sample-open={PRODUCT.id} href={PRODUCT.samplePath} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+              {t({ bn: 'Sample PDF খুলুন', en: 'Open sample PDF' })}
+            </a>
+          </p>
+          <p style={{ lineHeight: 1.8, color: 'var(--muted)', fontSize: 14 }}>
+            {t({ bn: 'নিচের বাক্সে নমুনা লোড হতে একটু সময় লাগতে পারে; সাদা দেখালে উপরের “Sample PDF খুলুন” বোতামে সরাসরি খুলুন।', en: 'The preview below may take a moment to load; if it stays blank, open it directly with the “Open sample PDF” button above.' })}
+          </p>
           <iframe
+            data-sample-preview={PRODUCT.id}
+            loading="lazy"
             title={t({ bn: 'মেডিকেল শেষ মুহূর্তের নোট — ফ্রি নমুনা', en: 'Medical last-minute note — free sample' })}
             src={PRODUCT.samplePath}
             style={{
               width: '100%',
-              height: 560,
+              height: 'min(70vh, 560px)',
               border: '1px solid var(--line)',
               borderRadius: 12,
               background: 'var(--surface, #fff)',

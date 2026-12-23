@@ -321,18 +321,26 @@ export default function SpeakHubPage() {
         </div>
       ) : null}
 
-      {/* Sequential unit order (12 Dec 2026): display order now
-          matches the unlock chain 1→25; the level shows as a tag
-          on each unit instead of grouping units out of order. */}
-      {[...SPEAK_UNITS].sort((a, b) => a.order - b.order).map((unit) => {
+      {/* Sequential unit order (12 Dec 2026): display order matches
+          the unlock chain 1→25. Since 23 Dec 2026 the units are
+          level-contiguous (beginner -> advanced), so the level
+          heading + summary shows once where each level block starts
+          instead of repeating as a tag on every unit. */}
+      {[...SPEAK_UNITS].sort((a, b) => a.order - b.order).map((unit, unitIdx, orderedUnits) => {
         const level = SPEAK_LEVELS.find((l) => l.id === unit.level);
+        const startsLevel = unitIdx === 0 || orderedUnits[unitIdx - 1].level !== unit.level;
         const currentId = speakCurrentLessonId(state.completedLessons);
         return (
-          <div key={unit.id} style={{ marginTop: 28 }}>
-            {level ? (
-              <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--muted)', margin: '0 0 2px' }}>
-                {lang === 'bn' ? level.titleBn : level.titleEn}
-              </p>
+          <div key={unit.id} style={{ marginTop: startsLevel ? 40 : 28 }}>
+            {level && startsLevel ? (
+              <div style={{ margin: '0 0 4px' }}>
+                <h2 style={{ fontSize: 20, margin: '0 0 4px', color: 'var(--heading)' }}>
+                  {lang === 'bn' ? level.titleBn : level.titleEn}
+                </h2>
+                <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0, lineHeight: 1.7 }}>
+                  {lang === 'bn' ? level.summaryBn : level.summaryEn}
+                </p>
+              </div>
             ) : null}
             {[unit].map((unit) => {
               return (

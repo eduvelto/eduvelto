@@ -94,7 +94,7 @@ describe('1-click swap — no first-10 cap (source-level)', () => {
 
   it('exactly two বদলান buttons exist — picker + editor, no other list', () => {
     // The button label ternary appears once per swap site.
-    expect(countOccurrences(GENERATOR_SRC, `'বদলানো বাতিল' : 'বদলান'`)).toBe(2);
+    expect(countOccurrences(GENERATOR_SRC, `tr({ bn: 'বদলানো বাতিল', en: 'Cancel swap' }) : tr({ bn: 'বদলান', en: 'Swap' })`)).toBe(2);
     // The "take this question" action appears once per replacement picker.
     expect(countOccurrences(GENERATOR_SRC, 'এই প্রশ্নটি নিন')).toBe(2);
   });

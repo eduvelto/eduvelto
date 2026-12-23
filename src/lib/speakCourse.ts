@@ -399,8 +399,8 @@ const EX_PE1_BN = 'অতীতের অভিজ্ঞতা বলতে past
 const EX_PE1_EN = 'To talk about past experiences, use the past tense — and keep the order of events clear: first, then, after that, finally. For example: "First I went to the market. Then I bought a shirt. Finally I came home."';
 const EX_PE2_BN = 'অভিজ্ঞতা বলার সময় অনুভূতিও যোগ করুন: "I was very happy." (আমি খুব খুশি ছিলাম), "It was a wonderful day." (দিনটি চমৎকার ছিল)। Was/were দিয়ে অতীতের অবস্থা বলা হয়: "I was at home." "They were very kind."।';
 const EX_PE2_EN = 'Add feelings too: "I was very happy.", "It was a wonderful day." Use was/were for past states: "I was at home.", "They were very kind."';
-const EX_PE3_BN = 'কোনো অভিজ্ঞতা কখনো হয়নি বলতে: "I have never been to Dhaka." — have never + past participle। আর অভিজ্ঞতা আছে বলতে: "I have visited Cox’s Bazar."। এই রূপটি (present perfect) পরের লেভেলে বিস্তারিত আসবে; এখানে শুধু চেনা থাকলেই চলবে।';
-const EX_PE3_EN = 'To say you have never had an experience: "I have never been to Dhaka." — have never + past participle. To say you have: "I have visited Cox’s Bazar." This form (present perfect) is covered in detail in the next level; knowing it here is enough.';
+const EX_PE3_BN = 'কোনো অভিজ্ঞতা কখনো হয়নি বলতে: "I have never been to Dhaka." — have never + past participle। আর অভিজ্ঞতা আছে বলতে: "I have visited Cox’s Bazar."। এই রূপটির নাম present perfect: have/has + past participle। ever দিয়ে প্রশ্ন (Have you ever been…?), never দিয়ে না-বোধক (I have never been…), আর already/just দিয়ে সম্প্রতি শেষ হওয়া কাজ বোঝায়।';
+const EX_PE3_EN = 'To say you have never had an experience: "I have never been to Dhaka." — have never + past participle. To say you have: "I have visited Cox’s Bazar." This form is the present perfect: have/has + past participle. Ask with ever (Have you ever been…?), say never for no experience (I have never been…), and already/just for something finished recently.';
 const EX_SS1_BN = 'ছোট গল্প পড়া ও বলার ছক: শুরুতে পরিচয় — "Once there was a boy named Rahim." (একদা রহিম নামে একটি ছেলে ছিল)। তারপর ঘটনা — "One day he went to the market." (একদিন সে বাজারে গেল)। শেষে ফলাফল ও শিক্ষা — "He was very happy." (সে খুব খুশি ছিল)।';
 const EX_SS1_EN = 'A short story follows a frame: first the introduction — "Once there was a boy named Rahim." Then the events — "One day he went to the market." Finally the ending and the lesson — "He was very happy."';
 const EX_SS2_BN = 'গল্প বলার সময় past tense ব্যবহার করুন আর ঘটনার ক্রম ঠিক রাখুন: first, then, after that, finally। গল্পের চরিত্র ও জায়গা প্রথমেই পরিচয় করিয়ে দিন, যাতে শ্রোতা বুঝতে পারে গল্পটি কার ও কোথাকার।';
@@ -3420,7 +3420,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'simple-past',
     slug: 'simple-past',
     path: '/english-course/speak/unit/simple-past',
-    order: 8,
+    order: 9,
     level: 'elementary',
     titleBn: 'সাধারণ অতীত কাল',
     titleEn: 'Simple Past',
@@ -3834,7 +3834,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'asking-questions',
     slug: 'asking-questions',
     path: '/english-course/speak/unit/asking-questions',
-    order: 9,
+    order: 10,
     level: 'elementary',
     titleBn: 'প্রশ্ন করা',
     titleEn: 'Asking Questions',
@@ -4248,7 +4248,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'shopping-market',
     slug: 'shopping-market',
     path: '/english-course/speak/unit/shopping-market',
-    order: 10,
+    order: 14,
     level: 'intermediate',
     titleBn: 'বাজার ও কেনাকাটা',
     titleEn: 'Shopping & Market',
@@ -4662,7 +4662,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'directions-places',
     slug: 'directions-places',
     path: '/english-course/speak/unit/directions-places',
-    order: 11,
+    order: 15,
     level: 'intermediate',
     titleBn: 'পথ ও জায়গা',
     titleEn: 'Directions & Places',
@@ -5076,7 +5076,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'picture-description-basics',
     slug: 'picture-description-basics',
     path: '/english-course/speak/unit/picture-description-basics',
-    order: 12,
+    order: 20,
     level: 'advanced',
     titleBn: 'ছবি বর্ণনা',
     titleEn: 'Describing Pictures',
@@ -5541,7 +5541,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'plans-and-future',
     slug: 'plans-and-future',
     path: '/english-course/speak/unit/plans-and-future',
-    order: 13,
+    order: 21,
     level: 'advanced',
     titleBn: 'ভবিষ্যৎ পরিকল্পনা',
     titleEn: 'Plans and the Future',
@@ -5955,7 +5955,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'polite-requests-opinions',
     slug: 'polite-requests-opinions',
     path: '/english-course/speak/unit/polite-requests-opinions',
-    order: 14,
+    order: 22,
     level: 'advanced',
     titleBn: 'ভদ্র অনুরোধ ও মতামত',
     titleEn: 'Polite Requests and Opinions',
@@ -6369,7 +6369,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'small-talk-conversations',
     slug: 'small-talk-conversations',
     path: '/english-course/speak/unit/small-talk-conversations',
-    order: 15,
+    order: 23,
     level: 'advanced',
     titleBn: 'ছোট কথা ও আসল কথোপকথন',
     titleEn: 'Small Talk and Real Conversations',
@@ -6783,7 +6783,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'present-continuous',
     slug: 'present-continuous',
     path: '/english-course/speak/unit/present-continuous',
-    order: 16,
+    order: 8,
     level: 'elementary',
     titleBn: 'বর্তমান চলমান কাল',
     titleEn: 'Present Continuous',
@@ -7255,7 +7255,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'making-comparisons',
     slug: 'making-comparisons',
     path: '/english-course/speak/unit/making-comparisons',
-    order: 17,
+    order: 13,
     level: 'elementary',
     titleBn: 'তুলনা করা',
     titleEn: 'Making Comparisons',
@@ -7727,7 +7727,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'ordering-food',
     slug: 'ordering-food',
     path: '/english-course/speak/unit/ordering-food',
-    order: 18,
+    order: 16,
     level: 'intermediate',
     titleBn: 'খাবার অর্ডার করা',
     titleEn: 'Ordering Food',
@@ -8201,7 +8201,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'talking-about-travel',
     slug: 'talking-about-travel',
     path: '/english-course/speak/unit/talking-about-travel',
-    order: 19,
+    order: 17,
     level: 'intermediate',
     titleBn: 'ভ্রমণের কথা বলা',
     titleEn: 'Talking About Travel',
@@ -8675,7 +8675,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'talking-about-weather',
     slug: 'talking-about-weather',
     path: '/english-course/speak/unit/talking-about-weather',
-    order: 20,
+    order: 18,
     level: 'intermediate',
     titleBn: 'আবহাওয়া নিয়ে কথা',
     titleEn: 'Talking About the Weather',
@@ -9149,7 +9149,7 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'everyday-problems',
     slug: 'everyday-problems',
     path: '/english-course/speak/unit/everyday-problems',
-    order: 21,
+    order: 19,
     level: 'intermediate',
     titleBn: 'দৈনন্দিন সমস্যা ও সমাধান',
     titleEn: 'Everyday Problems and Solutions',
@@ -9623,8 +9623,8 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'articles',
     slug: 'articles',
     path: '/english-course/speak/unit/articles',
-    order: 22,
-    level: 'intermediate',
+    order: 11,
+    level: 'elementary',
     titleBn: 'Articles — a, an, the',
     titleEn: 'Articles — a, an, the',
     summaryBn: 'a/an অনির্দিষ্ট একটি, the নির্দিষ্ট কিছু।',
@@ -10097,8 +10097,8 @@ export const SPEAK_UNITS: SpeakUnit[] = [
     id: 'prepositions',
     slug: 'prepositions',
     path: '/english-course/speak/unit/prepositions',
-    order: 23,
-    level: 'intermediate',
+    order: 12,
+    level: 'elementary',
     titleBn: 'Prepositions — in, on, at',
     titleEn: 'Prepositions — in, on, at',
     summaryBn: 'জায়গা ও সময়ে in, on, at।',
@@ -11010,12 +11010,12 @@ export const SPEAK_UNITS: SpeakUnit[] = [
       introBn: [
         'অতীতের অভিজ্ঞতা বলতে past tense ব্যবহার করি — তবে গল্প বলার সময় ঘটনার ক্রম ঠিক রাখা জরুরি: first, then, after that, finally। যেমন: "First I went to the market. Then I bought a shirt. Finally I came home."।',
         'অভিজ্ঞতা বলার সময় অনুভূতিও যোগ করুন: "I was very happy." (আমি খুব খুশি ছিলাম), "It was a wonderful day." (দিনটি চমৎকার ছিল)। Was/were দিয়ে অতীতের অবস্থা বলা হয়: "I was at home." "They were very kind."।',
-        'কোনো অভিজ্ঞতা কখনো হয়নি বলতে: "I have never been to Dhaka." — have never + past participle। আর অভিজ্ঞতা আছে বলতে: "I have visited Cox’s Bazar."। এই রূপটি (present perfect) পরের লেভেলে বিস্তারিত আসবে; এখানে শুধু চেনা থাকলেই চলবে।',
+        'কোনো অভিজ্ঞতা কখনো হয়নি বলতে: "I have never been to Dhaka." — have never + past participle। আর অভিজ্ঞতা আছে বলতে: "I have visited Cox’s Bazar."। এই রূপটির নাম present perfect: have/has + past participle। ever দিয়ে প্রশ্ন (Have you ever been…?), never দিয়ে না-বোধক (I have never been…), আর already/just দিয়ে সম্প্রতি শেষ হওয়া কাজ বোঝায়।',
       ],
       introEn: [
         'To talk about past experiences, use the past tense — and keep the order of events clear: first, then, after that, finally. For example: "First I went to the market. Then I bought a shirt. Finally I came home."',
         'Add feelings too: "I was very happy.", "It was a wonderful day." Use was/were for past states: "I was at home.", "They were very kind."',
-        'To say you have never had an experience: "I have never been to Dhaka." — have never + past participle. To say you have: "I have visited Cox’s Bazar." This form (present perfect) is covered in detail in the next level; knowing it here is enough.',
+        'To say you have never had an experience: "I have never been to Dhaka." — have never + past participle. To say you have: "I have visited Cox’s Bazar." This form is the present perfect: have/has + past participle. Ask with ever (Have you ever been…?), say never for no experience (I have never been…), and already/just for something finished recently.',
       ],
       phrases: [
         { en: 'First I went to the market. Then I bought a shirt.', bn: 'প্রথমে বাজারে গিয়েছিলাম। তারপর একটি শার্ট কিনেছিলাম।' },
@@ -11534,9 +11534,14 @@ export function speakLessonBySlug(slug: string): { unit: SpeakUnit; lesson: Spea
   return undefined;
 }
 
-/** All lessons in path order. */
+/** All lessons in path order. The path is the units' `order`
+    field (beginner -> advanced, level-contiguous since 23 Dec
+    2026), NOT the authored array position — the lock chain, the
+    hub display and the certificate list all read the same order. */
 export function allSpeakLessons(): { unit: SpeakUnit; lesson: SpeakLesson }[] {
-  return SPEAK_UNITS.flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
+  return [...SPEAK_UNITS]
+    .sort((a, b) => a.order - b.order)
+    .flatMap((unit) => unit.lessons.map((lesson) => ({ unit, lesson })));
 }
 
 /** Course levels (Duolingo-style path sections). A level heading is
@@ -11561,8 +11566,8 @@ export const SPEAK_LEVELS: SpeakLevel[] = [
     id: 'elementary',
     titleBn: 'স্তর ২ · প্রতিদিনের ইংরেজি',
     titleEn: 'Level 2 · Everyday English',
-    summaryBn: 'প্রতিদিনের জীবনে যা লাগে — সংখ্যা, সময়, পরিবার, বাড়ি, রুটিন, কাল, তুলনা আর প্রশ্ন করা।',
-    summaryEn: 'What everyday life needs — numbers, time, family, home, routines, tenses, comparisons and asking questions.',
+    summaryBn: 'প্রতিদিনের জীবনে যা লাগে — সংখ্যা, সময়, পরিবার, বাড়ি, রুটিন, কাল, প্রশ্ন করা, a/an/the, in/on/at আর তুলনা।',
+    summaryEn: 'What everyday life needs — numbers, time, family, home, routines, tenses, asking questions, a/an/the, in/on/at and comparisons.',
   },
   {
     id: 'intermediate',

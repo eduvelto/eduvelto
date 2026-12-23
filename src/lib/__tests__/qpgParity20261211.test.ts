@@ -63,8 +63,8 @@ describe('print + quota breakage fixes', () => {
 
 describe('customisation + online exam (owner brief phases 2-3)', () => {
   it('CQ parts, reorder, custom question and exam mode exist', () => {
-    expect(GEN).toContain('অংশ {part.label}');
-    expect(GEN).toContain('↑ উপরে');
+    expect(GEN).toContain("{tr({ bn: 'অংশ', en: 'Part' })} {part.label}");
+    expect(GEN).toContain("↑ {tr({ bn: 'উপরে', en: 'Up' })}");
     expect(GEN).toContain('নিজের প্রশ্ন যোগ করুন (শুধু এই পেপারে)');
     expect(GEN).toContain('অনলাইন পরীক্ষা চালু করুন');
     expect(GEN).toContain('উত্তর জমা দিন');

@@ -186,6 +186,44 @@ const ADMISSION_GROUP_GUIDES: Record<string, CategoryGuide> = {
       'Use timed model tests to check your speed, and note down the correct concepts behind questions you got wrong. Application, fee payment and admit-card dates follow the official circular — keep proof of each step so you can show it if a problem arises later. Knowing the centre and exam-day instructions in advance lets you focus only on the questions on the day.',
     ],
   },
+  // RU / CU / JU guides added 23 Dec 2026 (Worker 3): these three
+  // universities have no ADMISSION_STRUCTURE entry yet, so no unit
+  // page renders them today — the guidance is ready for when the
+  // structure (and its tests/seo) is added in a separate change.
+  // Official portals verified 23 Dec 2026: admission.ru.ac.bd
+  // (RU guideline page), admission.cu.ac.bd (already cited in
+  // jobAdmissionDeadlines), admission.juniv.edu (JU circular via
+  // juniv.edu). No dates, seats, fees or marks are stated here.
+  ru: {
+    bn: [
+      'রাজশাহী বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষা ইউনিটভিত্তিক হয় এবং আবেদন, প্রবেশপত্র ও ফল-সংক্রান্ত সব নির্দেশনা বিশ্ববিদ্যালয়ের অফিসিয়াল ভর্তি ওয়েবসাইট admission.ru.ac.bd-তেই প্রকাশিত হয়। প্রস্তুতি শুরুর আগে নিজের বিভাগ অনুযায়ী কোন ইউনিটে আবেদন করতে পারবেন এবং সেই ইউনিটের বিষয় ও নম্বরবণ্টন কী, তা অফিসিয়াল বিজ্ঞপ্তি থেকে মিলিয়ে নিন — অন্য বিশ্ববিদ্যালয়ের কাঠামো ধরে প্রস্তুতি সাজালে ভুল হতে পারে। যোগ্যতার শর্ত প্রতি শিক্ষাবর্ষে বিজ্ঞপ্তিতেই চূড়ান্ত থাকে।',
+      'আবেদনের সময় ছবি ও তথ্য ভুল হলে সংশোধনের সুযোগ সীমিত হতে পারে, তাই জমা দেওয়ার আগে প্রতিটি তথ্য সনদের সঙ্গে মিলিয়ে দেখুন এবং আবেদনের কপি ও ফি-র প্রমাণ সংরক্ষণ করুন। প্রস্তুতিতে পাঠ্যবইয়ের মূল ধারণা, সময় ধরে MCQ অনুশীলন ও ভুলের তালিকা ঝালাই — এই তিনটি অভ্যাসই সবচেয়ে বেশি কাজে দেয়। পরীক্ষার কেন্দ্র ও সময়সূচিতে পরিবর্তন এলে তা অফিসিয়াল ওয়েবসাইটেই জানানো হয়, পরীক্ষার আগে শেষবার যাচাই করে নিন।',
+    ],
+    en: [
+      'University of Rajshahi admission tests are unit-based, and every instruction about application, admit card and results is published on the university’s official admission website, admission.ru.ac.bd. Before preparing, check from the official circular which unit your group may apply to and what that unit’s subjects and marks distribution are — preparing to another university’s structure can mislead you. Eligibility conditions are final only in each session’s circular.',
+      'If a photo or detail is wrong in the application, the chance to correct it may be limited, so compare every entry with your certificates before submitting and keep a copy of the application and fee proof. Clear textbook concepts, timed MCQ practice and revising a mistake list help the most. If the centre or schedule changes, it is announced on the official website — check once more before the test.',
+    ],
+  },
+  cu: {
+    bn: [
+      'চট্টগ্রাম বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষা ইউনিট ও উপ-ইউনিটভিত্তিক হয়, তাই কোন ইউনিটে কোন বিষয়ে পরীক্ষা হবে এবং আবেদনের যোগ্যতা কী, তা বিশ্ববিদ্যালয়ের অফিসিয়াল ভর্তি পোর্টাল admission.cu.ac.bd-এর বিজ্ঞপ্তি থেকে নিজে পড়ে নিন। একই বিভাগের শিক্ষার্থী একাধিক ইউনিটে আবেদন করতে পারলেও প্রতিটি ইউনিটের প্রস্তুতির জোর আলাদা হতে পারে — নিজের শক্তি ও পছন্দের বিষয় অনুযায়ী লক্ষ্য ঠিক করুন।',
+      'আবেদন ও ফি জমা শেষ হলে আবেদনের কপি, লগইন তথ্য ও পেমেন্টের প্রমাণ সংরক্ষণ করুন; প্রবেশপত্র ও কেন্দ্রের তথ্য অফিসিয়াল পোর্টালেই প্রকাশিত হয়। প্রস্তুতির সময় পাঠ্যবইয়ের ধারণা পরিষ্কার রাখা, সময় ধরে অনুশীলন এবং ভুল উত্তরগুলো আলাদা খাতায় লিখে ঝালাই করা কার্যকর পদ্ধতি। কোনো তারিখ বা শর্ত নিয়ে সন্দেহ থাকলে তৃতীয় পক্ষের পোস্টের বদলে অফিসিয়াল বিজ্ঞপ্তিই অনুসরণ করুন।',
+    ],
+    en: [
+      'University of Chittagong admission tests are held by unit and sub-unit, so read for yourself from the official admission portal, admission.cu.ac.bd, which subjects each unit tests and what the eligibility conditions are. Even when your group may apply to several units, the preparation emphasis can differ between them — choose your target by your strengths and preferred subject.',
+      'After applying and paying the fee, keep a copy of the application, your login details and payment proof; admit-card and centre information is published on the official portal. Clear textbook concepts, timed practice and revising your mistakes from a separate notebook are an effective method. If you are unsure about any date or condition, follow the official circular rather than a third-party post.',
+    ],
+  },
+  ju: {
+    bn: [
+      'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষা ইউনিটভিত্তিক হয় এবং আবেদন করতে হয় বিশ্ববিদ্যালয়ের অফিসিয়াল ভর্তি ওয়েবসাইট admission.juniv.edu-এর মাধ্যমে। প্রতিটি ইউনিটের যোগ্যতা, বিষয় ও পরীক্ষার ধরন আলাদা হতে পারে, তাই আবেদনের আগে নিজের ইউনিটের শর্তগুলো অফিসিয়াল বিজ্ঞপ্তিতে একে একে মিলিয়ে দেখুন — একটি শর্ত পূরণ না হলেও আবেদন বাতিল হতে পারে। সংশোধনী বিজ্ঞপ্তি এলে সেটিই চূড়ান্ত বলে ধরতে হবে।',
+      'আবেদনের কপি, ফি-র প্রমাণ ও লগইন তথ্য সংরক্ষণ করুন, কারণ প্রবেশপত্র ডাউনলোড ও ফল দেখার সময় এগুলো লাগবে। প্রস্তুতিতে নিজের ইউনিটের বিষয় অনুযায়ী পাঠ্যবইয়ের ধারণা শক্ত করা, সময় ধরে MCQ অনুশীলন ও ভুলের তালিকা ঝালাই সবচেয়ে বেশি কাজে দেয়। পরীক্ষার চূড়ান্ত তারিখ, শিফট ও আসনবিন্যাস অফিসিয়াল ওয়েবসাইটেই জানানো হয় — পরীক্ষার আগের দিনগুলোতে আবার যাচাই করে নিন।',
+    ],
+    en: [
+      'Jahangirnagar University admission tests are unit-based, and applications are made through the university’s official admission website, admission.juniv.edu. Eligibility, subjects and test pattern can differ by unit, so before applying, check your own unit’s conditions one by one in the official circular — missing a single condition can still get an application rejected. If a correction notice is published, that notice is what counts as final.',
+      'Keep a copy of the application, fee proof and login details, because you will need them to download the admit card and check the result. Strengthening textbook concepts for your unit’s subjects, timed MCQ practice and revising a mistake list help the most. Final test dates, shifts and seating plans are announced on the official website — verify them again in the days before the test.',
+    ],
+  },
 };
 
 const ADMISSION_FALLBACK_GUIDE: CategoryGuide = {

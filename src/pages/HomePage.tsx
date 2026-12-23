@@ -270,23 +270,22 @@ export default function HomePage() {
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder={t({ bn: 'বিষয় বা টুল খুঁজুন...', en: 'Search topics or tools...' })}
+              autoComplete="off"
+              enterKeyHint="search"
             />
             <button type="submit"><HomeLineIcon name="search" size={16} /> {t({ bn: 'খুঁজুন', en: 'Search' })}</button>
           </form>
-          {suggestions.length === 0 && (<div style={{display:'flex',gap:10,justifyContent:'center',flexWrap:'wrap',marginTop:14}}><Link to="/jobs" className="ev-btn ev-btn-gold">{t({bn:'ফ্রি অনুশীলন শুরু করুন',en:'Start free practice'})}</Link><Link to="/tools" className="ev-btn ev-btn-primary">{t({bn:'টুলস দেখুন',en:'Explore tools'})}</Link></div>)}
+          {suggestions.length === 0 && (<div className="ev-hero3-ctas"><Link to="/jobs" className="ev-btn ev-btn-gold">{t({bn:'ফ্রি অনুশীলন শুরু করুন',en:'Start free practice'})}</Link><Link to="/tools" className="ev-btn ev-btn-primary">{t({bn:'টুলস দেখুন',en:'Explore tools'})}</Link></div>)}
           {suggestions.length > 0 && (
             <ul
+              className="ev-hero3-suggestions"
               aria-label={t({ bn: 'খোঁজার পরামর্শ', en: 'Search suggestions' })}
-              style={{ listStyle: 'none', margin: '8px auto 0', padding: 6, maxWidth: 640, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, textAlign: 'left', boxShadow: '0 12px 30px rgba(0,0,0,0.12)' }}
             >
               {suggestions.map((r) => (
                 <li key={r.to + r.titleEn}>
-                  <Link
-                    to={r.to}
-                    style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '9px 12px', borderRadius: 10, color: 'var(--ink)', textDecoration: 'none', fontWeight: 600 }}
-                  >
+                  <Link to={r.to}>
                     <span>{t({ bn: r.titleBn, en: r.titleEn })}</span>
-                    <span style={{ opacity: 0.7, fontSize: 13 }}>{t({ bn: r.metaBn, en: r.metaEn })}</span>
+                    <span>{t({ bn: r.metaBn, en: r.metaEn })}</span>
                   </Link>
                 </li>
               ))}

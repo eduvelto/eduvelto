@@ -71,8 +71,8 @@ export const JOB_CIRCULAR_LINKS: readonly JobCircularLink[] = [
     nameEn: 'Teletalk All Jobs',
     url: 'https://alljobs.teletalk.com.bd',
     category: 'apply',
-    noteBn: 'সরকারি চাকরির আবেদন করার পোর্টাল।',
-    noteEn: 'Portal for applying to government jobs.',
+    noteBn: 'সরকারি চাকরির বিজ্ঞপ্তি এক জায়গায় দেখার পোর্টাল। এখানে দেখানো শেষ সময় মূল বিজ্ঞপ্তির সময়ের সঙ্গে না-ও মিলতে পারে — আবেদনের আগে সংশ্লিষ্ট প্রতিষ্ঠানের অফিসিয়াল বিজ্ঞপ্তির তারিখ ও সময়ই চূড়ান্ত ধরে নিন।',
+    noteEn: 'Aggregator portal listing government job circulars in one place. The closing time shown here may differ from the original circular — before applying, treat the date and time in the recruiting organisation’s official circular as final.',
   },
   {
     nameBn: 'জনপ্রশাসন মন্ত্রণালয়',

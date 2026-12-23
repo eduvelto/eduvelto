@@ -47,17 +47,17 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/english-course', '/en/english-course'],
     // Batch 6 (3 Dec 2026): the Academy is deleted — its bare URLs
     // 301 to the course hub (TOOL_REDIRECTS), not to /bn/... .
-    ['/english-course/level-2', '/english-course'],
-    ['/english-course/level-1/exam', '/english-course'],
+    ['/english-course/level-2', '/en/english-course'],
+    ['/english-course/level-1/exam', '/en/english-course'],
     // Day 3 routes (1 Dec 2026): grammar, certificate, level-2 exam +
     // level-2 lessons were live but missing from the matcher/redirects
     // — they served HTTP 404. Day 4 fixes the matcher; these cases pin it.
-    ['/english-course/level-2/exam', '/english-course'],
-    ['/english-course/grammar', '/english-course'],
-    ['/english-course/certificate', '/english-course'],
+    ['/english-course/level-2/exam', '/en/english-course'],
+    ['/english-course/grammar', '/en/english-course'],
+    ['/english-course/certificate', '/en/english-course'],
     // Batch 6: Academy lesson routes 301 to their matching Speak unit.
-    ['/english-course/level-1/lesson/greetings', '/english-course/speak/unit/greetings'],
-    ['/english-course/level-2/lesson/present-continuous', '/english-course/speak/unit/present-continuous'],
+    ['/english-course/level-1/lesson/greetings', '/en/english-course/speak/unit/greetings'],
+    ['/english-course/level-2/lesson/present-continuous', '/en/english-course/speak/unit/present-continuous'],
     // F3 (8 Dec 2026): the 11 LegacyRedirect families serve 200 +
     // shell at bare URLs without this branch — every bare path under
     // them now 301s to /en/... (English default)
@@ -80,16 +80,15 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
     ['/opportunities', '/en/opportunities'],
     ['/library', '/en/library'],
     ['/books', '/en/books'],
-    ['/lessons', '/en/lessons'],
     ['/health', '/en/health'],
     ['/life', '/en/life'],
-    ['/english-course/level-2/lesson/future-plans', '/english-course/speak/unit/plans-and-future'],
-    ['/english-course/level-1/lesson/alphabet-sounds', '/english-course/speak/unit/alphabet-sounds'],
+    ['/english-course/level-2/lesson/future-plans', '/en/english-course/speak/unit/plans-and-future'],
+    ['/english-course/level-1/lesson/alphabet-sounds', '/en/english-course/speak/unit/alphabet-sounds'],
     // Batch 6: unknown Academy lesson slugs 404 (see the 404 list below).
     // Eduvelto Speak (1 Dec 2026): hub, unit/lesson/guidebook,
     // review + placement — bare URLs 301 to /bn/... like the rest
     // of the English course.
-    ['/english-course/speak', '/english-course'],
+    ['/english-course/speak', '/en/english-course'],
     ['/english-course/speak/unit/greetings', '/en/english-course/speak/unit/greetings'],
     // Batch 6 (3 Dec 2026): new-unit bare URLs 301 to /bn/... .
     ['/english-course/speak/unit/alphabet-sounds', '/en/english-course/speak/unit/alphabet-sounds'],
@@ -354,13 +353,13 @@ describe('bare-route 301s (Day-2 M-AUDIT-2)', () => {
 
 describe('removed English Course levels 301 to the hub (AdSense fix, 1 Dec 2026)', () => {
   it.each([
-    ['/english-course/level-3', '/english-course'],
+    ['/english-course/level-3', '/en/english-course'],
     ['/bn/english-course/level-3', '/bn/english-course'],
     ['/en/english-course/level-3', '/en/english-course'],
-    ['/english-course/level-4', '/english-course'],
+    ['/english-course/level-4', '/en/english-course'],
     ['/bn/english-course/level-4', '/bn/english-course'],
     ['/en/english-course/level-4', '/en/english-course'],
-    ['/english-course/level-5', '/english-course'],
+    ['/english-course/level-5', '/en/english-course'],
     ['/bn/english-course/level-5', '/bn/english-course'],
     ['/en/english-course/level-5', '/en/english-course'],
   ])('%s 301s to %s', async (from, target) => {

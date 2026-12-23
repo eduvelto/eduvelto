@@ -69,9 +69,9 @@ describe('homepage popular section (23 Dec 2026)', () => {
     }
   });
 
-  it('mobile overflow guards: wrapping section heads, 40px hero pills', () => {
+  it('mobile overflow guards: wrapping section heads, 44px hero pills', () => {
     expect(HOME_CSS).toContain('.ev-rd-head { flex-wrap: wrap; }');
-    expect(HOME_CSS).toContain('.ev-hero3-pill, .ev-hero3-popular-label { min-height: 40px; }');
+    expect(HOME_CSS).toContain('.ev-hero3-pill, .ev-hero3-popular-label { min-height: 44px; }');
     expect(PAGE_SRC).toContain("minWidth: 'min(260px, 100%)'");
   });
 

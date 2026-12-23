@@ -813,3 +813,144 @@ html[data-theme="dark"] .ev-hero3-pill { background: var(--card); }
 @media (max-width: 768px) {
   .ev-hero3-pill, .ev-hero3-popular-label { padding: 8px 12px; font-size: 12.5px; }
 }
+
+/* ---------- Worker7 polish (23 Dec 2026): design/UX/perf ----------
+ * Polish only — no section reordered, no content changed. Brand
+ * stays deep green #0a3d2c / gold #d9a441 / cream #f4f1e9 / white.
+ * This file is also imported by HeaderNav + Footer, so the
+ * header/footer/nav rules below apply site-wide; homepage rules
+ * stay scoped to ev-home-/ev-hero3-/ev-rd- classes. */
+
+/* Overflow-proof grids: plain `1fr` is minmax(auto,1fr), so a long
+   unbroken word (English tool/guide titles) can push a track wider
+   than the phone. minmax(0,1fr) lets every track shrink. */
+.ev-rd-hubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ev-rd-edu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ev-rd-opp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ev-rd-life-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ev-rd-books { grid-template-columns: minmax(0, 1fr); }
+.ev-home-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ev-home-news, .ev-home-games, .ev-home-store { grid-template-columns: minmax(0, 1fr); }
+.ev-home-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ev-home-trio { grid-template-columns: minmax(0, 1fr); }
+.ev-home-tabbar { grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); }
+@media (min-width: 720px) {
+  .ev-home-news, .ev-home-games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ev-home-store { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 769px) {
+  .ev-rd-hubs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ev-rd-edu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ev-rd-opp-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ev-rd-life-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ev-rd-books { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ev-home-why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ev-home-courses { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .ev-home-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .ev-rd-hubs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .ev-home-tabbar { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+}
+@media (max-width: 480px) {
+  .ev-home-tabbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Long titles wrap inside their card instead of widening it. */
+.ev-home-news-title, .ev-home-store-title, .ev-home-game-title,
+.ev-hero3-title, .ev-hero3-sub, .ev-footer-links a, .ev-sheet-link {
+  overflow-wrap: break-word;
+}
+/* Header dropdown panels: never wider than the viewport, and long
+   labels wrap instead of forcing horizontal scroll. */
+.ev-header-wrap .ev-hnav-panel { max-width: min(320px, calc(100vw - 24px)); }
+.ev-header-wrap .ev-hnav-panel-link { white-space: normal; overflow-wrap: break-word; min-height: 44px; }
+
+/* Touch targets: 44px on the homepage/footer/mobile-menu controls
+   that were 32–40px; top-bar controls 32px (the sticky bar must
+   stay slim — owner complaint 5 Dec — and 32px clears WCAG 2.5.8
+   AA's 24px with margin). */
+.ev-hero3-pill, .ev-hero3-popular-label { min-height: 44px; }
+.ev-hero3-search button { min-height: 44px; }
+/* Negative margins keep the slim section-head height while the
+   link itself is a 44px target. */
+.ev-rd-head { align-items: center; }
+.ev-rd-head a { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; }
+.ev-footer-socials a { width: 44px; height: 44px; }
+.ev-sheet-link { min-height: 48px; }
+.ev-topbar-icon-btn { width: 32px; height: 32px; }
+.ev-topbar-link, .ev-topbar-register, .ev-header-lang-btn { min-height: 32px; }
+.ev-news-form button { min-height: 44px; }
+@media (max-width: 860px) {
+  .ev-header-nav .ev-header-search button { width: 44px; height: 44px; }
+  .ev-header-mobile-actions .ev-header-avatar { width: 44px; height: 44px; }
+}
+/* Footer link rows stay at their compact 28px (owner 22 Dec asked
+   for a half-height mobile footer; 28px still clears WCAG 2.5.8
+   AA's 24px minimum) — not bumped to 44px on purpose. */
+/* 16px inputs on phones stop iOS Safari auto-zooming on focus. */
+@media (max-width: 768px) {
+  .ev-hero3-search input { font-size: 16px; }
+  .ev-news-form input { font-size: 16px; }
+}
+@media (max-width: 860px) {
+  .ev-header-nav .ev-header-search input { font-size: 16px; }
+}
+
+/* Focus contrast: gold #d9a441 on the white header is 2.25:1
+   (below the 3:1 focus-indicator bar) — the white header gets
+   --teal-text (5.47:1 light, 7.2:1 dark). On the dark-green top
+   bar, navy footer and navy bottom nav the global teal ring is
+   2.67:1 — those get gold (5.44–6.49:1). */
+.ev-header-wrap .ev-header :focus-visible { outline-color: var(--teal-text); }
+.ev-header-wrap .ev-topbar :focus-visible,
+.ev-footer :focus-visible,
+.ev-bottom-nav :focus-visible { outline-color: #d9a441; }
+/* Card links: gold border joins the focus ring so the focused
+   card is obvious at a glance. */
+.ev-home-tab:focus-visible, .ev-home-popular-tool:focus-visible,
+.ev-home-store-item:focus-visible, .ev-home-game-item:focus-visible,
+.ev-home-news-item:focus-visible, .ev-rd-hub:focus-visible,
+.ev-hero3-pill:focus-visible { border-color: #d9a441; }
+
+/* Footer small text: rgba(255,255,255,.7) on navy is ~4.2:1 at
+   13px; .82 clears 4.5:1. The newsletter note stacked two
+   opacities (.85 colour x .85 opacity) — flatten it. */
+.ev-footer .ev-footer-bottom { color: rgba(255, 255, 255, 0.82); }
+.ev-footer .ev-news-note { opacity: 0.95; }
+/* Home tab icon chips: deep-green line icon on the cream/gold tint
+   (mint in dark mode), matching the popular-tool icons. */
+.ev-home-tab-icon { color: #0a3d2c; }
+html[data-theme="dark"] .ev-home-tab-icon { color: #a7d8b5; }
+
+/* Hero search suggestions + CTA row (were inline styles in
+   HomePage.tsx): real 44px rows, shrinkable text, brand colours. */
+.ev-hero3-ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.ev-hero3-suggestions { list-style: none; margin: 8px auto 0; padding: 6px; max-width: 640px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-align: left; box-shadow: 0 12px 30px rgba(10, 61, 44, 0.12); }
+.ev-hero3-suggestions a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 9px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; min-width: 0; }
+.ev-hero3-suggestions a:hover { background: var(--hover); text-decoration: none; }
+.ev-hero3-suggestions a > span:first-child { min-width: 0; overflow-wrap: break-word; }
+.ev-hero3-suggestions a > span:last-child { flex: none; opacity: 0.75; font-size: 13px; }
+
+/* Performance: the decorative hero glass chips lose
+   backdrop-filter blur (a repaint cost on every scroll frame) —
+   the translucent white + border look stays. (content-visibility
+   on sections was considered and rejected: offscreen sections
+   can screenshot blank in audit captures during AdSense review.) */
+.ev-hero3-float { backdrop-filter: none; }
+
+/* Reduced motion: homepage cards stop lifting/transitioning. */
+@media (prefers-reduced-motion: reduce) {
+  .ev-home-tab, .ev-rd-hub, .ev-global-pillar, .ev-home-popular-tool,
+  .ev-home-store-item, .ev-home-game-item, .ev-home-news-item,
+  .ev-rd-edu-tile, .ev-rd-opp-tile, .ev-home-course {
+    transition: none;
+  }
+  .ev-home-tab:hover, .ev-rd-hub:hover, .ev-global-pillar:hover,
+  .ev-rd-edu-tile:hover, .ev-rd-opp-tile:hover {
+    transform: none;
+  }
+}

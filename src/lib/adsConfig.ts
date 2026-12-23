@@ -205,6 +205,12 @@ export function getPageAdType(pathname: string): PageAdType {
   // classify as 'unknown', which gets the bottom banner. Ads never
   // run on checkout/download surfaces (brief Phase 6).
   if (seg[0] === 'store') return 'store';
+  // 23 Dec 2026 A-Z audit: payment/order surfaces are checkout too.
+  if (path === '/pricing' || path === '/my-orders' || path === '/question-paper-generator') return 'store';
+  if (seg[1] === 'dashboard' || seg[0] === 'dashboard') return 'dashboard';
+  if (seg[0] === 'jobs' && seg[1] === 'model-test') return 'exam';
+  if (seg[0] === 'admissions' && seg[2] === 'mock') return 'exam';
+  if (seg[0] === 'english-course' && seg[1] === 'speak' && (seg[2] === 'exam' || seg[2] === 'games')) return 'exam';
   if (
     path === '/about' ||
     path === '/founder' ||
@@ -250,7 +256,8 @@ export function getBannerPlacementForPath(pathname: string): BannerPlacement | n
     type === 'book' ||
     type === 'chapter' ||
     // 13 Dec 2026 (Phase 6): checkout/download surface — no banner.
-    type === 'store'
+    type === 'store' ||
+    type === 'dashboard'
   ) {
     return null;
   }

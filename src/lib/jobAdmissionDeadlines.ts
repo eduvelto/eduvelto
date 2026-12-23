@@ -59,8 +59,8 @@ export const HUB_DEADLINES: HubDeadline[] = [
     hub: 'jobs', kind: 'application', date: '2026-12-23',
     labelBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তরে নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: directorate under the Prime Minister’s Office',
-    noteBn: 'আজ রাত ৮টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
-    noteEn: 'Online applications close at 8:00 pm today.',
+    noteBn: '২৩ ডিসেম্বর রাত ৮টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
+    noteEn: 'Online applications close at 8:00 pm on 23 December.',
     newsSlug: 'pmo-directorate-recruitment-746-posts-2026',
     sourceNameBn: 'এনডিআর, প্রধানমন্ত্রীর কার্যালয়', sourceNameEn: 'NDR, Prime Minister’s Office',
     sourceUrl: 'https://ndr.teletalk.com.bd', verifiedDate: '2026-12-21', recheck: true,
@@ -113,7 +113,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
     noteEn: 'Online applications close at 5:00 pm.',
     newsSlug: 'bbs-recruitment-196-posts-2026',
     sourceNameBn: 'বাংলাদেশ পরিসংখ্যান ব্যুরো', sourceNameEn: 'Bangladesh Bureau of Statistics (BBS)',
-    sourceUrl: 'https://bbs.teletalk.com.bd', verifiedDate: '2026-12-21', recheck: false,
+    sourceUrl: 'https://bbs.teletalk.com.bd', verifiedDate: '2026-12-21', recheck: false, // NOTE 23 Dec 2026: Alljobs aggregator showed 31 Dec 3:00 am vs the circular's 5:00 pm — circular wins; recheck flag must mirror the news item (test-pinned), so the strip footer carries the re-check advice.
   },
   {
     hub: 'jobs', kind: 'application', date: '2026-12-31',

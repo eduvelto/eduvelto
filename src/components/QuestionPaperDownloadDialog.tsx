@@ -95,7 +95,8 @@ export function QuestionPaperDownloadDialog(props: {
   proStatus?: QpgProStatus | null;
   onClose: () => void;
 }) {
-  const { lang } = useLanguage();
+  const { t: tr, lang } = useLanguage();
+  const isEn = lang !== 'bn';
   const isGuest = props.uid === 'guest';
   const [usage, setUsage] = useState<QpgUsageView>(() => getDemoUsage(props.uid));
   /** 'firestore' once the real qpgUsage doc has been read; 'demo'
@@ -172,17 +173,21 @@ export function QuestionPaperDownloadDialog(props: {
   const planPrice = QPG_PRO_PLAN_AMOUNTS[plan];
   const planLabel =
     plan === 'per-paper'
-      ? `প্রতি পেপার ৳${QPG_PRO_PER_PAPER_BDT}`
+      ? isEn
+        ? `Per paper ৳${QPG_PRO_PER_PAPER_BDT}`
+        : `প্রতি পেপার ৳${QPG_PRO_PER_PAPER_BDT}`
       : plan === 'monthly'
-        ? `মাসিক ৳${QPG_PRO_MONTHLY_BDT}`
-        : (qpgPriceTierById(plan)?.nameBn ?? plan);
+        ? isEn
+          ? `Monthly ৳${QPG_PRO_MONTHLY_BDT}`
+          : `মাসিক ৳${QPG_PRO_MONTHLY_BDT}`
+        : ((isEn ? qpgPriceTierById(plan)?.nameEn : qpgPriceTierById(plan)?.nameBn) ?? plan);
 
   const onFreeDownload = async () => {
     setFreeError('');
     setDownloading(true);
     try {
       if (usage.remaining <= 0) {
-        setFreeError(`এই মাসের ${usage.limit}টি ফ্রি পেপার শেষ — Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।`);
+        setFreeError(isEn ? `This month’s ${usage.limit} free papers are finished — take Pro for unlimited downloads.` : `এই মাসের ${usage.limit}টি ফ্রি পেপার শেষ — Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।`);
         return;
       }
       // Prepare the PDF first (11 Dec 2026 fix): quota is recorded
@@ -208,14 +213,14 @@ export function QuestionPaperDownloadDialog(props: {
       }
       if (!rec.allowed) {
         setUsage({ used: rec.used, limit: rec.limit, remaining: rec.remaining });
-        setFreeError(`এই মাসের ${rec.limit}টি ফ্রি পেপার শেষ — Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।`);
+        setFreeError(isEn ? `This month’s ${rec.limit} free papers are finished — take Pro for unlimited downloads.` : `এই মাসের ${rec.limit}টি ফ্রি পেপার শেষ — Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।`);
         return;
       }
       savePreparedQpgPdf(prepared);
       setUsage({ used: rec.used, limit: rec.limit, remaining: rec.remaining });
       setFreeDone(true);
     } catch (err) {
-      setFreeError(`PDF তৈরি করা যায়নি: ${err instanceof Error ? err.message : 'অজানা ত্রুটি'}`);
+      setFreeError(isEn ? `PDF could not be created: ${err instanceof Error ? err.message : 'unknown error'}` : `PDF তৈরি করা যায়নি: ${err instanceof Error ? err.message : 'অজানা ত্রুটি'}`);
     } finally {
       setDownloading(false);
     }
@@ -229,7 +234,7 @@ export function QuestionPaperDownloadDialog(props: {
     if (creditSpent) return;
     if (proStatus.plan !== 'per-paper' || !proStatus.orderId) return;
     if (!db) {
-      setCleanNote('ক্রেডিট কাটা যায়নি — ডাউনলোড হয়েছে, তবে ক্রেডিটের বিষয়ে WhatsApp-এ জানান।');
+      setCleanNote(tr({ bn: 'ক্রেডিট কাটা যায়নি — ডাউনলোড হয়েছে, তবে ক্রেডিটের বিষয়ে WhatsApp-এ জানান।', en: 'The credit could not be deducted — the download happened, but please tell us about the credit on WhatsApp.' }));
       return;
     }
     setCreditSpent(true);
@@ -238,9 +243,9 @@ export function QuestionPaperDownloadDialog(props: {
       clearCachedProStatus();
       const fresh = await loadQpgProStatus(db, props.uid);
       setProStatus(fresh);
-      setCleanNote('একক পেপারের ক্রেডিট ব্যবহার হয়েছে।');
+      setCleanNote(tr({ bn: 'একক পেপারের ক্রেডিট ব্যবহার হয়েছে।', en: 'The single-paper credit has been used.' }));
     } catch {
-      setCleanNote('ক্রেডিট কাটা যায়নি — ডাউনলোড হয়েছে, তবে ক্রেডিটের বিষয়ে WhatsApp-এ জানান।');
+      setCleanNote(tr({ bn: 'ক্রেডিট কাটা যায়নি — ডাউনলোড হয়েছে, তবে ক্রেডিটের বিষয়ে WhatsApp-এ জানান।', en: 'The credit could not be deducted — the download happened, but please tell us about the credit on WhatsApp.' }));
     }
   };
 
@@ -257,7 +262,7 @@ export function QuestionPaperDownloadDialog(props: {
       });
       await consumeCreditIfNeeded();
     } catch (err) {
-      setCleanError(err instanceof Error ? err.message : 'পরিষ্কার PDF ডাউনলোড করা যায়নি।');
+      setCleanError(err instanceof Error ? err.message : tr({ bn: 'পরিষ্কার PDF ডাউনলোড করা যায়নি।', en: 'The clean PDF could not be downloaded.' }));
     } finally {
       setCleanBusy(false);
     }
@@ -270,7 +275,7 @@ export function QuestionPaperDownloadDialog(props: {
       await downloadCleanPaperDocx(props.paper, { proUnlocked, includeAnswerKey });
       await consumeCreditIfNeeded();
     } catch (err) {
-      setCleanError(err instanceof Error ? err.message : 'Word ডাউনলোড করা যায়নি।');
+      setCleanError(err instanceof Error ? err.message : tr({ bn: 'Word ডাউনলোড করা যায়নি।', en: 'Word could not be downloaded.' }));
     }
   };
 
@@ -294,12 +299,15 @@ export function QuestionPaperDownloadDialog(props: {
         return;
       }
       if (isGuest) {
-        setSubmitError('TrxID জমা দিতে লগইন করুন — অর্ডার আপনার অ্যাকাউন্টের সঙ্গে যুক্ত থাকবে।');
+        setSubmitError(tr({ bn: 'TrxID জমা দিতে লগইন করুন — অর্ডার আপনার অ্যাকাউন্টের সঙ্গে যুক্ত থাকবে।', en: 'Log in to submit the TrxID — the order will be linked to your account.' }));
         return;
       }
       if (!db) {
         setSubmitError(
-          'অর্ডার জমা দেওয়া যায়নি — Pro যাচাই ব্যবস্থা এখনো চালু হয়নি। অনুগ্রহ করে WhatsApp-এ TrxID + পাঠানো নম্বরের শেষ ৩ সংখ্যা পাঠান, তাহলে Pro সক্রিয় করা হবে।',
+          tr({
+            bn: 'অর্ডার জমা দেওয়া যায়নি — Pro যাচাই ব্যবস্থা এখনো চালু হয়নি। অনুগ্রহ করে WhatsApp-এ TrxID + পাঠানো নম্বরের শেষ ৩ সংখ্যা পাঠান, তাহলে Pro সক্রিয় করা হবে।',
+            en: 'The order could not be submitted — the Pro verification system is not on yet. Please send the TrxID + the last 3 digits of the sending number on WhatsApp, and Pro will be activated.',
+          }),
         );
         return;
       }
@@ -309,10 +317,13 @@ export function QuestionPaperDownloadDialog(props: {
       const msg = err instanceof Error ? err.message : '';
       if (/permission-denied/i.test(msg)) {
         setSubmitError(
-          'অর্ডার জমা দেওয়া যায়নি — Pro যাচাই ব্যবস্থা এখনো চালু হয়নি। অনুগ্রহ করে WhatsApp-এ TrxID + পাঠানো নম্বরের শেষ ৩ সংখ্যা পাঠান, তাহলে Pro সক্রিয় করা হবে।',
+          tr({
+            bn: 'অর্ডার জমা দেওয়া যায়নি — Pro যাচাই ব্যবস্থা এখনো চালু হয়নি। অনুগ্রহ করে WhatsApp-এ TrxID + পাঠানো নম্বরের শেষ ৩ সংখ্যা পাঠান, তাহলে Pro সক্রিয় করা হবে।',
+            en: 'The order could not be submitted — the Pro verification system is not on yet. Please send the TrxID + the last 3 digits of the sending number on WhatsApp, and Pro will be activated.',
+          }),
         );
       } else {
-        setSubmitError(`অর্ডার জমা দেওয়া যায়নি: ${msg || 'অজানা ত্রুটি'} — অনুগ্রহ করে WhatsApp-এ জানান।`);
+        setSubmitError(isEn ? `The order could not be submitted: ${msg || 'unknown error'} — please tell us on WhatsApp.` : `অর্ডার জমা দেওয়া যায়নি: ${msg || 'অজানা ত্রুটি'} — অনুগ্রহ করে WhatsApp-এ জানান।`);
       }
     } finally {
       setSubmitting(false);
@@ -322,7 +333,7 @@ export function QuestionPaperDownloadDialog(props: {
   return (
     <div
       role="dialog"
-      aria-label="প্রশ্নপত্র ডাউনলোড"
+      aria-label={tr({ bn: 'প্রশ্নপত্র ডাউনলোড', en: 'Question paper download' })}
       style={{
         position: 'fixed', inset: 0, zIndex: 50,
         background: 'rgba(0,0,0,0.55)', display: 'flex',
@@ -334,29 +345,33 @@ export function QuestionPaperDownloadDialog(props: {
       }}
     >
       <div style={{ background: 'var(--surface, #fff)', borderRadius: 12, maxWidth: 640, width: '100%', padding: 20 }}>
-        <h2 style={{ margin: '0 0 4px', fontSize: 20 }}>প্রশ্নপত্র ডাউনলোড</h2>
+        <h2 style={{ margin: '0 0 4px', fontSize: 20 }}>{tr({ bn: 'প্রশ্নপত্র ডাউনলোড', en: 'Question Paper Download' })}</h2>
         <p style={{ margin: '0 0 16px', fontSize: 13, color: 'var(--ink-soft)' }}>
-          শুধু এই তৈরি করা পেপারটি ডাউনলোড করা যায় — পুরো প্রশ্ন ব্যাংক ডাউনলোড করা যায় না।
+          {tr({ bn: 'শুধু এই তৈরি করা পেপারটি ডাউনলোড করা যায় — পুরো প্রশ্ন ব্যাংক ডাউনলোড করা যায় না।', en: 'Only this created paper can be downloaded — the full question bank cannot be downloaded.' })}
         </p>
 
         {/* Option 1 — Free, watermarked */}
         <Card style={{ marginBottom: 16 }}>
           <h3 style={{ margin: '0 0 6px', fontSize: 16 }}>
-            Download Free (With Eduvelto Watermark) — ৳০
+            {tr({ bn: 'Download Free (With Eduvelto Watermark) — ৳০', en: 'Download Free (With Eduvelto Watermark) — ৳0' })}
           </h3>
           <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>
-            জলছাপসহ (watermarked) র‍্যাস্টার PDF — প্রতি পাতায় eduvelto.com জলছাপ, প্রশ্নের বাক্সের ভেতরে
-            “Powered by Eduvelto.com” লেখা। PDF-এর লেখা সিলেক্ট/এডিট করা যায় না।
+            {tr({
+              bn: 'জলছাপসহ (watermarked) র‍্যাস্টার PDF — প্রতি পাতায় eduvelto.com জলছাপ, প্রশ্নের বাক্সের ভেতরে “Powered by Eduvelto.com” লেখা। PDF-এর লেখা সিলেক্ট/এডিট করা যায় না।',
+              en: 'Watermarked raster PDF — an eduvelto.com watermark on every page, “Powered by Eduvelto.com” inside the question box. The PDF text cannot be selected/edited.',
+            })}
             {props.includeOmrSheet
-              ? ' OMR Bubble Sheet সংযুক্ত আছে — জলছাপসহ (ফ্রি পেপারের নিয়মে)। OMR যাচাই সম্পূর্ণ ফ্রি।'
+              ? tr({ bn: ' OMR Bubble Sheet সংযুক্ত আছে — জলছাপসহ (ফ্রি পেপারের নিয়মে)। OMR যাচাই সম্পূর্ণ ফ্রি।', en: ' The OMR Bubble Sheet is attached — watermarked (by the free-paper rule). OMR checking is completely free.' })
               : ''}
           </p>
           <p style={{ margin: '0 0 10px', fontSize: 13 }}>
-            ফ্রি কোটা{usageSource === 'demo' ? ' (ডেমো, স্থানীয়)' : ''}: এই মাসে ব্যবহার {usage.used}/{usage.limit} — বাকি {usage.remaining}টি
+            {isEn
+              ? `Free quota${usageSource === 'demo' ? ' (demo, local)' : ''}: used this month ${usage.used}/${usage.limit} — ${usage.remaining} left`
+              : `ফ্রি কোটা${usageSource === 'demo' ? ' (ডেমো, স্থানীয়)' : ''}: এই মাসে ব্যবহার ${usage.used}/${usage.limit} — বাকি ${usage.remaining}টি`}
           </p>
           {freeError ? <AlertBox tone="error">{freeError}</AlertBox> : null}
           {freeDone ? (
-            <AlertBox tone="ok">ফ্রি PDF ডাউনলোড হয়েছে। কোটা: {usage.used}/{usage.limit} ব্যবহৃত।</AlertBox>
+            <AlertBox tone="ok">{isEn ? `Free PDF downloaded. Quota: ${usage.used}/${usage.limit} used.` : `ফ্রি PDF ডাউনলোড হয়েছে। কোটা: ${usage.used}/${usage.limit} ব্যবহৃত।`}</AlertBox>
           ) : (
             <>
               {/* Ads rollout B2 (27 Nov 2026): the free watermarked PDF goes
@@ -373,13 +388,15 @@ export function QuestionPaperDownloadDialog(props: {
                 onFreeDownload={() => void onFreeDownload()}
               />
               {downloading ? (
-                <p style={{ fontSize: 13, margin: '8px 0 0' }}>PDF তৈরি হচ্ছে…</p>
+                <p style={{ fontSize: 13, margin: '8px 0 0' }}>{tr({ bn: 'PDF তৈরি হচ্ছে…', en: 'Creating PDF…' })}</p>
               ) : null}
             </>
           )}
           {usage.remaining <= 0 && !freeDone ? (
             <p style={{ fontSize: 13, color: 'var(--error)', margin: '8px 0 0' }}>
-              এই মাসের {usage.limit}টি ফ্রি পেপার শেষ। Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।
+              {isEn
+                ? `This month’s ${usage.limit} free papers are finished. Take Pro for unlimited downloads.`
+                : `এই মাসের ${usage.limit}টি ফ্রি পেপার শেষ। Pro নিলে আনলিমিটেড ডাউনলোড করা যাবে।`}
             </p>
           ) : null}
         </Card>
@@ -390,29 +407,36 @@ export function QuestionPaperDownloadDialog(props: {
             Download Without Eduvelto Watermark (Pro) {proUnlocked ? '' : '🔒'}
           </h3>
           <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>
-            জলছাপ ছাড়া পরিষ্কার PDF — প্রতিষ্ঠানের নিজস্ব লোগো, ঐচ্ছিক Answer Key শিট। মূল্য: প্রতি পেপার ৳
-            {QPG_PRO_PER_PAPER_BDT} অথবা ৳{QPG_PRO_MONTHLY_BDT}/মাস অথবা ক্লাসভিত্তিক বার্ষিক ৳
-            {QPG_CHEAPEST_ANNUAL_BDT} থেকে।{' '}
-            <Link to="/pricing">সম্পূর্ণ মূল্য তালিকা দেখুন</Link>
+            {isEn
+              ? `Clean PDF without watermark — your institution’s own logo, optional Answer Key sheet. Price: ৳${QPG_PRO_PER_PAPER_BDT} per paper or ৳${QPG_PRO_MONTHLY_BDT}/month or class-based yearly from ৳${QPG_CHEAPEST_ANNUAL_BDT}. `
+              : `জলছাপ ছাড়া পরিষ্কার PDF — প্রতিষ্ঠানের নিজস্ব লোগো, ঐচ্ছিক Answer Key শিট। মূল্য: প্রতি পেপার ৳${QPG_PRO_PER_PAPER_BDT} অথবা ৳${QPG_PRO_MONTHLY_BDT}/মাস অথবা ক্লাসভিত্তিক বার্ষিক ৳${QPG_CHEAPEST_ANNUAL_BDT} থেকে। `}
+            <Link to="/pricing">{tr({ bn: 'সম্পূর্ণ মূল্য তালিকা দেখুন', en: 'See the full price list' })}</Link>
           </p>
           <p style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--ink-soft)' }}>
-            Pro-তে আরও আছে: ফন্ট / কলাম / স্পেসিং / ডিভাইডার স্টাইল, কাস্টম লোগো আপলোড, এডিটেবল লেআউট,
-            এক ক্লিকে Answer Key শিট, Word (.docx) ডাউনলোড। OMR Bubble Sheet পেপারের টিয়ার অনুযায়ী আসে —
-            ফ্রি পেপারে জলছাপসহ, Pro পেপারে পরিষ্কার; OMR যাচাই (স্কোর করা) সম্পূর্ণ ফ্রি, কোনো Pro লাগে না।
+            {tr({
+              bn: 'Pro-তে আরও আছে: ফন্ট / কলাম / স্পেসিং / ডিভাইডার স্টাইল, কাস্টম লোগো আপলোড, এডিটেবল লেআউট, এক ক্লিকে Answer Key শিট, Word (.docx) ডাউনলোড। OMR Bubble Sheet পেপারের টিয়ার অনুযায়ী আসে — ফ্রি পেপারে জলছাপসহ, Pro পেপারে পরিষ্কার; OMR যাচাই (স্কোর করা) সম্পূর্ণ ফ্রি, কোনো Pro লাগে না।',
+              en: 'Pro also has: fonts / columns / spacing / divider styles, custom logo upload, editable layout, one-click Answer Key sheet, Word (.docx) download. The OMR Bubble Sheet comes by paper tier — watermarked on free papers, clean on Pro papers; OMR checking (scoring) is completely free, no Pro needed.',
+            })}
           </p>
           {proUnlocked ? (
             <AlertBox tone="ok">
-              Pro সক্রিয় আছে
+              {tr({ bn: 'Pro সক্রিয় আছে', en: 'Pro is active' })}
               {proStatus.plan === 'per-paper'
-                ? ` — একক পেপার ক্রেডিট বাকি ${proStatus.singlePaperCredits}টি।`
+                ? isEn
+                  ? ` — single-paper credits left: ${proStatus.singlePaperCredits}.`
+                  : ` — একক পেপার ক্রেডিট বাকি ${proStatus.singlePaperCredits}টি।`
                 : proStatus.expiresAt
-                  ? ` — মেয়াদ ${new Date(proStatus.expiresAt).toLocaleDateString('bn-BD')}.`
-                  : '।'}
+                  ? isEn
+                    ? ` — expires ${new Date(proStatus.expiresAt).toLocaleDateString('en-GB')}.`
+                    : ` — মেয়াদ ${new Date(proStatus.expiresAt).toLocaleDateString('bn-BD')}.`
+                  : tr({ bn: '।', en: '.' })}
             </AlertBox>
           ) : (
             <AlertBox tone="info">
-              নিচের ফর্মে পেমেন্টের TrxID জমা দিন — যাচাইয়ের পর Pro সক্রিয় হবে। যাচাই হাতে করা হয়, তাই
-              অনুমোদনের জন্য অপেক্ষা করুন।
+              {tr({
+                bn: 'নিচের ফর্মে পেমেন্টের TrxID জমা দিন — যাচাইয়ের পর Pro সক্রিয় হবে। যাচাই হাতে করা হয়, তাই অনুমোদনের জন্য অপেক্ষা করুন।',
+                en: 'Submit the payment TrxID in the form below — Pro will be activated after verification. Verification is done by hand, so please wait for approval.',
+              })}
             </AlertBox>
           )}
           <label style={{ fontSize: 13, display: 'flex', gap: 6, alignItems: 'center', marginTop: 12 }}>
@@ -422,19 +446,19 @@ export function QuestionPaperDownloadDialog(props: {
               onChange={(e) => setIncludeAnswerKey(e.target.checked)}
               disabled={!proUnlocked}
             />{' '}
-            Answer Key শিট যুক্ত করুন (Pro PDF + Word-এর শেষে যুক্ত হবে)
+            {tr({ bn: 'Answer Key শিট যুক্ত করুন (Pro PDF + Word-এর শেষে যুক্ত হবে)', en: 'Attach the Answer Key sheet (added at the end of the Pro PDF + Word)' })}
           </label>
           <div style={{ marginTop: 12, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <Button disabled={!proUnlocked || cleanBusy} onClick={() => void onCleanPdfDownload()}>
-              {cleanBusy ? 'PDF তৈরি হচ্ছে…' : 'পরিষ্কার PDF ডাউনলোড (Pro)'}
+              {cleanBusy ? tr({ bn: 'PDF তৈরি হচ্ছে…', en: 'Creating PDF…' }) : tr({ bn: 'পরিষ্কার PDF ডাউনলোড (Pro)', en: 'Download clean PDF (Pro)' })}
             </Button>
             <Button disabled={!proUnlocked} onClick={() => void onDocxDownload()}>
-              Word (.docx) ডাউনলোড (Pro)
+              {tr({ bn: 'Word (.docx) ডাউনলোড (Pro)', en: 'Download Word (.docx) (Pro)' })}
             </Button>
           </div>
           {!proUnlocked ? (
             <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '6px 0 0' }}>
-              Pro সক্রিয় থাকলে এই বোতামগুলো চালু হবে।
+              {tr({ bn: 'Pro সক্রিয় থাকলে এই বোতামগুলো চালু হবে।', en: 'These buttons will turn on when Pro is active.' })}
             </p>
           ) : null}
           {cleanError ? (
@@ -444,47 +468,50 @@ export function QuestionPaperDownloadDialog(props: {
             <p style={{ fontSize: 13, color: 'var(--success)', margin: '6px 0 0' }}>{cleanNote}</p>
           ) : null}
           <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '6px 0 0' }}>
-            Pro Word ডাউনলোড: এডিটেবল টেক্সট (.docx) — PDF-এর মতো রাস্টার নয়। পেপার + ঐচ্ছিক Answer Key
-            শিট।
+            {tr({
+              bn: 'Pro Word ডাউনলোড: এডিটেবল টেক্সট (.docx) — PDF-এর মতো রাস্টার নয়। পেপার + ঐচ্ছিক Answer Key শিট।',
+              en: 'Pro Word download: editable text (.docx) — not raster like the PDF. Paper + optional Answer Key sheet.',
+            })}
           </p>
           <fieldset style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12, marginTop: 12 }}>
-            <legend style={{ fontSize: 13, fontWeight: 700 }}>Pro আপগ্রেড — bKash / Nagad TrxID</legend>
+            <legend style={{ fontSize: 13, fontWeight: 700 }}>{tr({ bn: 'Pro আপগ্রেড — bKash / Nagad TrxID', en: 'Pro upgrade — bKash / Nagad TrxID' })}</legend>
             {submitDone ? (
               <AlertBox tone="ok">
-                অর্ডার জমা হয়েছে — যাচাইয়ের পর Pro সক্রিয় হবে। আপনার অর্ডারের অবস্থা{' '}
-                <Link to="/my-orders">আমার অর্ডার</Link> পাতায় দেখতে পাবেন।
+                {tr({ bn: 'অর্ডার জমা হয়েছে — যাচাইয়ের পর Pro সক্রিয় হবে। আপনার অর্ডারের অবস্থা ', en: 'Order submitted — Pro will be activated after verification. You can see your order status on the ' })}
+                <Link to="/my-orders">{tr({ bn: 'আমার অর্ডার', en: 'My Orders' })}</Link>
+                {tr({ bn: ' পাতায় দেখতে পাবেন।', en: ' page.' })}
               </AlertBox>
             ) : (
               <>
                 <p style={{ fontSize: 13, margin: '0 0 8px' }}>
-                  পেমেন্ট নম্বর (শুধু এই ধাপে দেখানো হয়): <strong>{QPG_PAYMENT_NUMBER}</strong> (bKash / Nagad)
+                  {tr({ bn: 'পেমেন্ট নম্বর (শুধু এই ধাপে দেখানো হয়):', en: 'Payment number (shown only at this step):' })} <strong>{QPG_PAYMENT_NUMBER}</strong> (bKash / Nagad)
                 </p>
                 <div style={{ margin: '0 0 8px' }}>
                   <CopyNumberButton number={QPG_PAYMENT_NUMBER} />
                 </div>
                 <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                  প্ল্যান
+                  {tr({ bn: 'প্ল্যান', en: 'Plan' })}
                   <select
                     value={plan}
                     onChange={(e) => setPlan(e.target.value as QpgProPlan)}
                     style={{ display: 'block', width: '100%', marginTop: 4, padding: 8, boxSizing: 'border-box' }}
                   >
-                    <optgroup label="একক / মাসিক">
-                      <option value="per-paper">প্রতি পেপার — ৳{QPG_PRO_PER_PAPER_BDT}</option>
-                      <option value="monthly">মাসিক — ৳{QPG_PRO_MONTHLY_BDT}</option>
+                    <optgroup label={tr({ bn: 'একক / মাসিক', en: 'Single / Monthly' })}>
+                      <option value="per-paper">{isEn ? `Per paper — ৳${QPG_PRO_PER_PAPER_BDT}` : `প্রতি পেপার — ৳${QPG_PRO_PER_PAPER_BDT}`}</option>
+                      <option value="monthly">{isEn ? `Monthly — ৳${QPG_PRO_MONTHLY_BDT}` : `মাসিক — ৳${QPG_PRO_MONTHLY_BDT}`}</option>
                     </optgroup>
                     {(
                       [
-                        ['per-class', 'প্রতি ক্লাস বার্ষিক — সব বিষয়'],
-                        ['per-subject', 'প্রতি বিষয়'],
-                        ['bundle', 'বান্ডেল — সব বিষয় (১ বছর)'],
-                        ['coaching', 'কোচিং / প্রতিষ্ঠান — সব বিষয় (১ বছর)'],
+                        ['per-class', tr({ bn: 'প্রতি ক্লাস বার্ষিক — সব বিষয়', en: 'Per class yearly — all subjects' })],
+                        ['per-subject', tr({ bn: 'প্রতি বিষয়', en: 'Per subject' })],
+                        ['bundle', tr({ bn: 'বান্ডেল — সব বিষয় (১ বছর)', en: 'Bundle — all subjects (1 year)' })],
+                        ['coaching', tr({ bn: 'কোচিং / প্রতিষ্ঠান — সব বিষয় (১ বছর)', en: 'Coaching / institution — all subjects (1 year)' })],
                       ] as Array<[QpgPriceTier['group'], string]>
                     ).map(([group, label]) => (
                       <optgroup key={group} label={label}>
                         {QPG_PRICE_TIERS.filter((t) => t.group === group).map((t) => (
                           <option key={t.id} value={t.id}>
-                            {t.nameBn} — ৳{t.eduveltoBdt}
+                            {isEn ? t.nameEn : t.nameBn} — ৳{t.eduveltoBdt}
                           </option>
                         ))}
                       </optgroup>
@@ -505,55 +532,55 @@ export function QuestionPaperDownloadDialog(props: {
                   ))}
                 </div>
                 <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                  TrxID (১০ অক্ষর)
+                  {tr({ bn: 'TrxID (১০ অক্ষর)', en: 'TrxID (10 characters)' })}
                   <input
                     type="text"
                     value={trxId}
                     onChange={(e) => setTrxId(e.target.value)}
-                    placeholder="পেমেন্টের TrxID লিখুন"
+                    placeholder={tr({ bn: 'পেমেন্টের TrxID লিখুন', en: 'Write the payment TrxID' })}
                     style={{ display: 'block', width: '100%', marginTop: 4, padding: 8, boxSizing: 'border-box' }}
                   />
                 </label>
                 <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                  পাঠানো নম্বরের শেষ ৩ সংখ্যা
+                  {tr({ bn: 'পাঠানো নম্বরের শেষ ৩ সংখ্যা', en: 'Last 3 digits of the sending number' })}
                   <input
                     type="text"
                     inputMode="numeric"
                     maxLength={3}
                     value={senderLast3}
                     onChange={(e) => setSenderLast3(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))}
-                    placeholder="যেমন: 123"
+                    placeholder={tr({ bn: 'যেমন: 123', en: 'e.g. 123' })}
                     style={{ display: 'block', width: '100%', marginTop: 4, padding: 8, boxSizing: 'border-box' }}
                   />
                 </label>
                 <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                  আপনার WhatsApp নম্বর (ঐচ্ছিক)
+                  {tr({ bn: 'আপনার WhatsApp নম্বর (ঐচ্ছিক)', en: 'Your WhatsApp number (optional)' })}
                   <input
                     type="text"
                     value={senderWhatsapp}
                     onChange={(e) => setSenderWhatsapp(e.target.value)}
-                    placeholder="যেমন: 01XXXXXXXXX"
+                    placeholder={tr({ bn: 'যেমন: 01XXXXXXXXX', en: 'e.g. 01XXXXXXXXX' })}
                     style={{ display: 'block', width: '100%', marginTop: 4, padding: 8, boxSizing: 'border-box' }}
                   />
                 </label>
                 <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                  কুপন কোড (যদি থাকে)
+                  {tr({ bn: 'কুপন কোড (যদি থাকে)', en: 'Coupon code (if any)' })}
                   <input
                     type="text"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
-                    placeholder="অবদানের কুপন কোড"
+                    placeholder={tr({ bn: 'অবদানের কুপন কোড', en: 'Contribution coupon code' })}
                     style={{ display: 'block', width: '100%', marginTop: 4, padding: 8, boxSizing: 'border-box' }}
                   />
                 </label>
                 <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
-                  কুপন থাকলে যাচাই সাপেক্ষে প্রযোজ্য হবে — ছাড় নিজে থেকে কাটা হয় না।
+                  {tr({ bn: 'কুপন থাকলে যাচাই সাপেক্ষে প্রযোজ্য হবে — ছাড় নিজে থেকে কাটা হয় না।', en: 'If you have a coupon it applies subject to verification — no discount is deducted automatically.' })}
                 </p>
                 <p style={{ fontSize: 13, margin: '0 0 10px' }}>
-                  মোট: ৳{planPrice} ({planLabel}) — {method === 'bkash' ? 'bKash' : 'Nagad'} ({QPG_PAYMENT_NUMBER})
+                  {tr({ bn: 'মোট:', en: 'Total:' })} ৳{planPrice} ({planLabel}) — {method === 'bkash' ? 'bKash' : 'Nagad'} ({QPG_PAYMENT_NUMBER})
                 </p>
                 <label style={{ fontSize: 13, display: 'block', marginBottom: 10 }}>
-                  প্রতিষ্ঠানের লোগো আপলোড (Pro) 🔒
+                  {tr({ bn: 'প্রতিষ্ঠানের লোগো আপলোড (Pro)', en: 'Upload institution logo (Pro)' })} 🔒
                   <input
                     type="file"
                     accept="image/*"
@@ -570,7 +597,7 @@ export function QuestionPaperDownloadDialog(props: {
                         } else {
                           setCustomLogoDataUrl(null);
                           setLogoName('');
-                          setLogoError('লোগোটি পড়া যায়নি বা ৫০KB-এর নিচে আনা যায়নি — অন্য ছবি চেষ্টা করুন।');
+                          setLogoError(tr({ bn: 'লোগোটি পড়া যায়নি বা ৫০KB-এর নিচে আনা যায়নি — অন্য ছবি চেষ্টা করুন।', en: 'The logo could not be read or brought under 50KB — try another image.' }));
                         }
                       });
                     }}
@@ -578,7 +605,7 @@ export function QuestionPaperDownloadDialog(props: {
                 </label>
                 {customLogoDataUrl ? (
                   <p style={{ fontSize: 12, color: 'var(--success)', margin: '0 0 10px' }}>
-                    লোগো আপলোড হয়েছে: {logoName} — পরিষ্কার PDF-এ লোগো আসবে।{' '}
+                    {isEn ? `Logo uploaded: ${logoName} — the logo will appear in the clean PDF. ` : `লোগো আপলোড হয়েছে: ${logoName} — পরিষ্কার PDF-এ লোগো আসবে। `}
                     <button
                       type="button"
                       onClick={() => {
@@ -587,33 +614,34 @@ export function QuestionPaperDownloadDialog(props: {
                       }}
                       style={{ background: 'none', border: 'none', padding: 0, color: 'var(--error)', textDecoration: 'underline', cursor: 'pointer', fontSize: 12 }}
                     >
-                      সরান
+                      {tr({ bn: 'সরান', en: 'Remove' })}
                     </button>
                   </p>
                 ) : null}
                 {logoError ? <p style={{ fontSize: 12, color: 'var(--error)', margin: '0 0 10px' }}>{logoError}</p> : null}
                 <p style={{ fontSize: 12, color: 'var(--ink-soft)', margin: '0 0 10px' }}>
-                  Pro-তে লোগো আপলোড করলে ছবিটি এই পেপারের পরিষ্কার PDF-এর হেডারে যুক্ত হবে।
+                  {tr({ bn: 'Pro-তে লোগো আপলোড করলে ছবিটি এই পেপারের পরিষ্কার PDF-এর হেডারে যুক্ত হবে।', en: 'Uploading a logo in Pro adds the image to the header of this paper’s clean PDF.' })}
                 </p>
                 {submitError ? <AlertBox tone="error">{submitError}</AlertBox> : null}
                 <Button onClick={() => void onTrxSubmit()} disabled={submitting}>
-                  {submitting ? 'জমা দেওয়া হচ্ছে…' : 'TrxID জমা দিন'}
+                  {submitting ? tr({ bn: 'জমা দেওয়া হচ্ছে…', en: 'Submitting…' }) : tr({ bn: 'TrxID জমা দিন', en: 'Submit TrxID' })}
                 </Button>
               </>
             )}
           </fieldset>
           <div style={{ marginTop: 12, fontSize: 13, lineHeight: 1.7 }}>
-            <strong>পেমেন্টের পর WhatsApp-এ জানান:</strong> পেমেন্ট করার পর WhatsApp-এ (
-            {QPG_WHATSAPP_USERNAME}) আপনার TrxID + পাঠানো bKash/Nagad নম্বরের শেষ ৩ সংখ্যা পাঠান — তাহলে Pro
-            দ্রুত সক্রিয় করা হবে। কোনো সমস্যা হলে একই WhatsApp-এ যোগাযোগ করুন।{' '}
+            <strong>{tr({ bn: 'পেমেন্টের পর WhatsApp-এ জানান:', en: 'Tell us on WhatsApp after payment:' })}</strong>{' '}
+            {isEn
+              ? `After paying, send your TrxID + the last 3 digits of the sending bKash/Nagad number on WhatsApp (${QPG_WHATSAPP_USERNAME}) — then Pro will be activated quickly. For any problem, contact the same WhatsApp. `
+              : `পেমেন্ট করার পর WhatsApp-এ (${QPG_WHATSAPP_USERNAME}) আপনার TrxID + পাঠানো bKash/Nagad নম্বরের শেষ ৩ সংখ্যা পাঠান — তাহলে Pro দ্রুত সক্রিয় করা হবে। কোনো সমস্যা হলে একই WhatsApp-এ যোগাযোগ করুন। `}
             <a href={QPG_WHATSAPP_URL} target="_blank" rel="noreferrer">
-              WhatsApp-এ মেসেজ করুন — {QPG_WHATSAPP_USERNAME}
+              {tr({ bn: 'WhatsApp-এ মেসেজ করুন —', en: 'Message on WhatsApp —' })} {QPG_WHATSAPP_USERNAME}
             </a>
           </div>
         </Card>
 
         <div style={{ textAlign: 'right', marginTop: 16 }}>
-          <Button onClick={props.onClose}>বন্ধ করুন</Button>
+          <Button onClick={props.onClose}>{tr({ bn: 'বন্ধ করুন', en: 'Close' })}</Button>
         </div>
       </div>
     </div>

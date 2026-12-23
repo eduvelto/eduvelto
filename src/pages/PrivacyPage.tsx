@@ -8,7 +8,7 @@
 // a free education platform for Bangladesh. It states what is collected (account +
 // learning progress), that student data is NEVER sold, the child-safety
 // and guardian rules, and that ads are non-personalised only.
-// Contact: ahmmizan23@gmail.com. Last updated 22 December 2026
+// Contact: ahmmizan23@gmail.com. Last updated 23 December 2026
 // (truthful script-loading disclosure: the deferred adsbygoogle.js
 // loader in src/main.tsx is described as it behaves, the
 // non-personalised wording is reconciled with Google's required
@@ -45,11 +45,11 @@ export default function PrivacyPage() {
     <PageShell titleBn="গোপনীয়তা নীতি" titleEn="Privacy Policy — Eduvelto" titleEs="Política de privacidad — Eduvelto" wide>
       <p style={{ color: 'var(--muted-ivory)', margin: '0 0 20px', lineHeight: 1.7 }}>
         {lang === 'es' ? (
-          'Última actualización: 22 de diciembre de 2026. Eduvelto es una plataforma educativa para estudiantes de Bangladesh — las lecciones, los exámenes y la biblioteca son completamente gratuitos; los PDF de bancos de preguntas de la tienda se pueden comprar por separado (৳49–৳399). Esta política explica qué datos recopilamos, por qué los recopilamos y cómo se protege su información.'
+          'Última actualización: 23 de diciembre de 2026. Eduvelto es una plataforma educativa para estudiantes de Bangladesh — las lecciones, los exámenes y la biblioteca son completamente gratuitos; los PDF de bancos de preguntas de la tienda se pueden comprar por separado (৳49–৳399). Esta política explica qué datos recopilamos, por qué los recopilamos y cómo se protege su información.'
         ) : (
           t({
-            bn: 'সর্বশেষ হালনাগাদ: ২২ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳৩৯৯)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
-            en: 'Last updated: 22 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳399). This policy explains what data we collect, why we collect it, and how your data stays protected.',
+            bn: 'সর্বশেষ হালনাগাদ: ২৩ ডিসেম্বর ২০২৬। Eduvelto বাংলাদেশের শিক্ষার্থীদের জন্য একটি শিক্ষা প্ল্যাটফর্ম — পাঠ, পরীক্ষা ও লাইব্রেরি সম্পূর্ণ বিনামূল্যে; ডিজিটাল স্টোরের প্রশ্নব্যাংক PDF আলাদা করে কেনা যায় (৳৪৯–৳৩৯৯)। এই নীতিতে বলা আছে আমরা কী তথ্য সংগ্রহ করি, কেন করি, আর আপনার তথ্য কীভাবে সুরক্ষিত থাকে।',
+            en: 'Last updated: 23 December 2026. Eduvelto is an education platform for students of Bangladesh — lessons, exams and the library are completely free; digital question-bank PDFs in the store can be bought separately (৳49–৳399). This policy explains what data we collect, why we collect it, and how your data stays protected.',
           })
         )}
       </p>
@@ -70,10 +70,18 @@ export default function PrivacyPage() {
                 <strong>কারিগরি তথ্য:</strong> ডিভাইস ও ব্রাউজারের সাধারণ তথ্য — নিরাপত্তা ও সাইটের
                 গতি ঠিক রাখার জন্য। আমরা আপনার সঠিক অবস্থান (location) সংগ্রহ করি না।
               </li>
+              <li>
+                <strong>স্টোর, অর্ডার ও বার্তা:</strong> কেনাকাটা বা Pro অর্ডারে আপনার দেওয়া নাম,
+                পেমেন্টের মোবাইল নম্বর, TrxID ও পাঠানো নম্বরের শেষ ৩ সংখ্যা; অভিযোগে অভিযোগের
+                বিবরণ ও আপনি নিজে আপলোড করা পেমেন্ট-প্রমাণের ছবি (Firebase Storage-এ থাকে);
+                আর যোগাযোগ ফর্ম, ভুলের প্রতিবেদন বা শিক্ষক আবেদনে আপনি যা লেখেন। এগুলো শুধু
+                অর্ডার যাচাই, ডেলিভারি, অভিযোগ নিষ্পত্তি ও উত্তরের জন্য ব্যবহার হয়।
+              </li>
             </ul>
             <p style={{ margin: '10px 0 0' }}>
-              <strong>আমরা যা সংগ্রহ করি না:</strong> জাতীয় পরিচয়পত্র (NID), মুখের ছবি বা বায়োমেট্রিক,
-              কোনো নথি আপলোড, আর কোনো কার্ডের তথ্য। Eduvelto নিজে কার্ডের তথ্য সংগ্রহ করে
+              <strong>আমরা যা সংগ্রহ করি না:</strong> জাতীয় পরিচয়পত্র (NID) বা পরিচয়-নথির আপলোড,
+              মুখের ছবি বা বায়োমেট্রিক, আর কোনো কার্ডের তথ্য। একমাত্র ছবি-আপলোড হলো উপরের
+              স্টোর অভিযোগের পেমেন্ট-প্রমাণের ছবি, যা আপনি নিজে বেছে দেন। Eduvelto নিজে কার্ডের তথ্য সংগ্রহ করে
               না: বাংলাদেশে স্টোরের পেমেন্ট বিকাশ/নগদ Send Money-তে হয় (আপনি শুধু TrxID
               জমা দেন), আর নির্বাচিত কিছু পণ্যে Gumroad-এর বাইরের USD চেকআউটও আছে — সেটি
               বেছে নিলে Gumroad তার নিজের গোপনীয়তা নীতি অনুযায়ী আপনার পেমেন্ট ও ডেলিভারির
@@ -97,12 +105,25 @@ export default function PrivacyPage() {
                 navegador, para mantener la seguridad y la velocidad del sitio. No recopilamos
                 su ubicación exacta.
               </li>
+              <li>
+                <strong>Tienda, pedidos y mensajes:</strong> el nombre, el número de móvil de
+                pago, el TrxID y los últimos 3 dígitos del número remitente que usted aporta en
+                una compra o pedido Pro; en una reclamación, su descripción y la imagen de
+                comprobante de pago que usted mismo sube (guardada en Firebase Storage); y lo
+                que escribe en el formulario de contacto, un informe de error o una solicitud
+                de profesor. Solo se usan para verificar el pedido, la entrega, resolver la
+                reclamación y responderle.
+              </li>
             </ul>
             <p style={{ margin: '10px 0 0' }}>
-              <strong>Lo que NO recopilamos:</strong> la Tarjeta Nacional de Identidad (NID),
-              foto del rostro ni datos biométricos, ninguna carga de documentos ni información
-              de tarjetas — los pagos de la tienda se hacen con bKash/Nagad Send Money; como
-              comprobante de pago, solo envía el TrxID.
+              <strong>Lo que NO recopilamos:</strong> la Tarjeta Nacional de Identidad (NID) ni
+              cargas de documentos de identidad, foto del rostro ni datos biométricos, ni
+              información de tarjetas. Eduvelto no recopila datos de tarjetas: los pagos de la
+              tienda en Bangladés se hacen con bKash/Nagad Send Money (usted solo envía el
+              TrxID), y algunos productos ofrecen además una compra externa en USD gestionada
+              por Gumroad; si la elige, Gumroad recopila sus datos de pago y entrega según su
+              propia política de privacidad. La única imagen que se sube es el comprobante de
+              pago de una reclamación de la tienda, que usted elige enviar.
             </p>
           </>
         ) : (
@@ -120,10 +141,20 @@ export default function PrivacyPage() {
                 <strong>Technical data:</strong> general device and browser information — to keep
                 security and site speed right. We do not collect your exact location.
               </li>
+              <li>
+                <strong>Store, orders and messages:</strong> the name, payment mobile number,
+                TrxID and last 3 digits of the sending number you provide for a purchase or Pro
+                order; for a complaint, its details and the payment-proof image you upload
+                yourself (stored in Firebase Storage); and what you write in the contact form,
+                an error report or a teacher application. These are used only to verify the
+                order, deliver it, resolve the complaint and reply to you.
+              </li>
             </ul>
             <p style={{ margin: '10px 0 0' }}>
-              <strong>What we do NOT collect:</strong> National Identity Card (NID), face photo or
-              biometrics, any document upload, or any card information. Eduvelto itself does
+              <strong>What we do NOT collect:</strong> National Identity Card (NID) or
+              identity-document uploads, face photo or biometrics, or any card information.
+              The only image upload is the store-complaint payment-proof image described
+              above, which you choose to send. Eduvelto itself does
               not collect card details: Bangladesh store payments are made by bKash/Nagad Send
               Money (you submit only the TrxID), and selected products also offer an external
               USD checkout handled by Gumroad — if you choose it, Gumroad collects your payment

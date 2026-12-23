@@ -550,6 +550,11 @@ export function ComplaintModal({
   const [done, setDone] = useState(false);
   const trxRequired = isTrxIdRequiredForComplaint(type);
 
+  // Payment separation (23 Dec 2026): the complaint form asks for a
+  // bKash/Nagad TrxID, so it exists only on the Bangla store; the
+  // English store routes problems to WhatsApp instead.
+  if (lang !== 'bn') return null;
+
   function onFileChange(f: File | null) {
     setFile(f);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -817,10 +822,17 @@ export function ReceiptCard({
       </h2>
       <dl style={{ margin: 0, lineHeight: 1.9 }}>
         <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'প্রোডাক্ট: ', en: 'Product: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.productName}</dd></div>
-        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'মূল্য: ', en: 'Price: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{priceShown}</dd></div>
-        <div><dt style={{ display: 'inline', fontWeight: 700 }}>TrxID: </dt><dd style={{ display: 'inline', margin: 0 }}><code>{receipt.trxId}</code></dd></div>
-        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'নাম: ', en: 'Name: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.name}</dd></div>
-        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'মোবাইল: ', en: 'Mobile: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.mobile}</dd></div>
+        {/* Payment separation (23 Dec 2026): a past Bangla-store
+            receipt keeps its download on the English store, but the
+            BDT price, TrxID and buyer details are Bangla-store only. */}
+        {lang === 'bn' ? (
+          <>
+            <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'মূল্য: ', en: 'Price: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{priceShown}</dd></div>
+            <div><dt style={{ display: 'inline', fontWeight: 700 }}>TrxID: </dt><dd style={{ display: 'inline', margin: 0 }}><code>{receipt.trxId}</code></dd></div>
+            <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'নাম: ', en: 'Name: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.name}</dd></div>
+            <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'মোবাইল: ', en: 'Mobile: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.mobile}</dd></div>
+          </>
+        ) : null}
         <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'সময়: ', en: 'Time: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{when}</dd></div>
       </dl>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
@@ -843,6 +855,7 @@ export function ReceiptCard({
             {t({ bn: 'সরাসরি ডাউনলোড লিংক', en: 'Direct download link' })}
           </a>
         ) : null}
+        {lang === 'bn' ? (
         <a
           className="ev-btn ev-btn-sm"
           data-whatsapp-receipt
@@ -852,14 +865,17 @@ export function ReceiptCard({
         >
           {t({ bn: 'রিসিপ্ট WhatsApp-এ পাঠান', en: 'Send receipt on WhatsApp' })}
         </a>
-        <button
-          type="button"
-          className="ev-btn ev-btn-sm"
-          data-complaint={receipt.productId}
-          onClick={() => onComplaint(product)}
-        >
-          {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
-        </button>
+        ) : null}
+        {lang === 'bn' ? (
+          <button
+            type="button"
+            className="ev-btn ev-btn-sm"
+            data-complaint={receipt.productId}
+            onClick={() => onComplaint(product)}
+          >
+            {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
+          </button>
+        ) : null}
       </div>
       <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
         {t({
@@ -1005,16 +1021,19 @@ export default function StorePage() {
   const [query, setQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [priceFilter, setPriceFilter] = useState('all');
-  const filtering = query.trim() !== '' || categoryFilter !== 'all' || priceFilter !== 'all';
+  // The BDT price filter is Bangla-store only; ignore a stale value
+  // after a language switch instead of silently hiding products.
+  const effectivePriceFilter = lang === 'bn' ? priceFilter : 'all';
+  const filtering = query.trim() !== '' || categoryFilter !== 'all' || effectivePriceFilter !== 'all';
   const filteredProducts = DISPLAY_PRODUCTS.filter((product) => {
     if (categoryFilter !== 'all') {
       const cat = STORE_CATEGORIES.find((c) => c.id === categoryFilter);
       if (!cat || !cat.productIds.includes(product.id)) return false;
     }
     const price = STORE_BDT[product.id];
-    if (priceFilter === 'low' && price > 100) return false;
-    if (priceFilter === 'mid' && (price <= 100 || price > 200)) return false;
-    if (priceFilter === 'high' && price <= 200) return false;
+    if (effectivePriceFilter === 'low' && price > 100) return false;
+    if (effectivePriceFilter === 'mid' && (price <= 100 || price > 200)) return false;
+    if (effectivePriceFilter === 'high' && price <= 200) return false;
     const q = query.trim().toLowerCase();
     if (q) {
       const meta = STORE_LANDING[product.id];
@@ -1104,7 +1123,7 @@ export default function StorePage() {
               <ul style={{ lineHeight: 1.9, marginTop: 8 }}>
                 {receipts.slice(1).map((r) => (
                   <li key={r.orderId}>
-                    {r.productName} — {r.trxId} —{' '}
+                    {r.productName}{lang === 'bn' ? ` — ${r.trxId}` : ''} —{' '}
                     {new Date(r.time).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
                       dateStyle: 'medium',
                       timeStyle: 'short',
@@ -1146,9 +1165,9 @@ export default function StorePage() {
       {STORE_CATEGORIES.map((cat) => (
         <section key={cat.id} id={`cat-${cat.id}`} aria-label={t({ bn: cat.titleBn, en: cat.titleEn })} style={{ marginBottom: 36, scrollMarginTop: 150 }}>
           <h2 style={{ fontSize: 24, margin: '0 0 6px' }}>{t({ bn: cat.titleBn, en: cat.titleEn })}</h2>
-          {cat.noteBn ? (
+          {(lang === 'bn' ? cat.noteBn : cat.noteEn) ? (
             <p style={{ lineHeight: 1.8, margin: '0 0 14px', color: 'var(--muted)' }}>
-              {t({ bn: cat.noteBn, en: cat.noteEn ?? cat.noteBn })}{' '}
+              {lang === 'bn' ? cat.noteBn : cat.noteEn}{' '}
               {cat.id === 'dental-bds' ? (
                 <Link to="/store/medical-admission-question-bank" style={{ fontWeight: 700 }}>
                   {t({ bn: 'মেডিকেল (MBBS/BDS) প্রশ্নব্যাংক দেখুন', en: 'View the Medical (MBBS/BDS) question bank' })}

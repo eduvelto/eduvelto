@@ -443,7 +443,8 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
 describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit)', () => {
   // 23 Dec 2026, 09:34 Asia/Dhaka — the audit instant.
   const DEC_23 = Date.UTC(2026, 11, 23, 3, 34, 50);
-  // The seven listings with a page-specific guide section
+  // The listings with a page-specific guide section: the original
+  // seven plus the 23 Dec 2026 nearest-deadline batch of ten
   // (thinRemainingLane3Guides + thinBorderline20261222).
   const GUIDE_IDS = OPPORTUNITY_GUIDE_ENRICHED_IDS;
   const byReason = (nowMs: number) => {
@@ -455,9 +456,23 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
     return groups;
   };
 
-  it('at 23 Dec 2026: 3 indexable, 10 closed, 4 unknown-deadline, 40 thin', () => {
+  it('at 23 Dec 2026: 13 indexable, 10 closed, 4 unknown-deadline, 30 thin', () => {
     const groups = byReason(DEC_23);
-    expect(groups.get('indexable')).toEqual(['kaggle-learn', 'google-skillshop', 'upwork']);
+    expect(groups.get('indexable')).toEqual([
+      'kaggle-learn',
+      'google-skillshop',
+      'upwork',
+      'eiffel-excellence-scholarship-2027',
+      'gates-cambridge-2027',
+      'chinese-government-scholarship-2027',
+      'aalto-excellence-scholarship-2027',
+      'minnesota-global-excellence-2027',
+      'unesco-internship-pool-2026',
+      'kaust-fellowship-fall-2027',
+      'isdb-icf-undergraduate-scholarship-2027',
+      'tue-scholarship-for-excellence-2027',
+      'waseda-gsaps-mext-2027',
+    ]);
     expect(groups.get('closed')).toEqual([
       'bpsc-non-cadre-2026',
       'unicef-writer-editor-2026',
@@ -479,11 +494,21 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
       'adb-japan-scholarship',
       'nl-scholarship-2027',
     ]);
-    expect(groups.get('thin')).toHaveLength(40);
+    expect(groups.get('thin')).toHaveLength(30);
     expect(indexableOpportunityPaths(GUIDE_IDS, DEC_23)).toEqual([
       '/opportunities/kaggle-learn',
       '/opportunities/google-skillshop',
       '/opportunities/upwork',
+      '/opportunities/eiffel-excellence-scholarship-2027',
+      '/opportunities/gates-cambridge-2027',
+      '/opportunities/chinese-government-scholarship-2027',
+      '/opportunities/aalto-excellence-scholarship-2027',
+      '/opportunities/minnesota-global-excellence-2027',
+      '/opportunities/unesco-internship-pool-2026',
+      '/opportunities/kaust-fellowship-fall-2027',
+      '/opportunities/isdb-icf-undergraduate-scholarship-2027',
+      '/opportunities/tue-scholarship-for-excellence-2027',
+      '/opportunities/waseda-gsaps-mext-2027',
     ]);
   });
 

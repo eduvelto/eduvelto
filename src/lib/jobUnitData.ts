@@ -195,14 +195,15 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
     prep: {
       preliBn: [
         'সাধারণ বিজ্ঞান সবচেয়ে বেশি আসে (১৪ পরীক্ষায় ১৯.৯%) — আধুনিক বিজ্ঞান + জীববিজ্ঞান আগে পড়ুন',
-        'বাংলা: সাহিত্য ২২০ + ভাষা ২০৮ — বাগধারা প্রতি পরীক্ষায় ৩–৪টি আসে',
-        'ইংরেজি: শব্দভাণ্ডার ৪০ পরীক্ষার সবকটিতে (১৮৩টি প্রশ্ন), Parts of Speech ১৭৩টি',
+        'বাংলা: সাহিত্য ও ভাষা দুই অংশেই জোর দিন — বাগধারা আগের পরীক্ষাগুলোতে বারবার এসেছে (উৎস: নিচের ট্রেন্ড বিশ্লেষণ; পরের পরীক্ষায় একই হবে এমন নিশ্চয়তা নেই)',
+        'ইংরেজি: শব্দভাণ্ডার ও Parts of Speech আগের বিশ্লেষণে সবচেয়ে বেশি এসেছে — তবে কোনো টপিকই পরের পরীক্ষায় আসবেই এমন ধরে নেবেন না',
         'প্রিলি ২০০ MCQ, ১২০ মিনিট, ভুল উত্তরে −০.৫০ — পাস নম্বর বিজ্ঞপ্তি অনুযায়ী',
+        'ঋণাত্মক নম্বর থাকায় অনুমানে উত্তর দেওয়ার আগে নিজের মডেল টেস্টের ভুলের হার দেখুন — যে বিষয়ে ভুল বেশি, সেখানে সতর্ক হোন; সাপ্তাহিক একটি পূর্ণ মডেল টেস্ট ও ভুলের খাতা ঝালাই প্রস্তুতিকে গোছানো রাখে',
       ],
       preliEn: [
         'General Science comes up most (19.9% across 14 exams) — modern science + biology first',
         'Bangla: literature 220 + language 208 — idioms 3–4 per exam',
-        'English: vocabulary in all 40 exams (183 questions), Parts of Speech 173',
+        'English: vocabulary and Parts of Speech came up most in the earlier analysis — but never assume any topic is certain to appear',
         'Preliminary: 200 MCQ, 120 minutes, −0.50 per wrong answer',
       ],
       writtenBn: [
@@ -305,6 +306,7 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
         'গণিতই নির্ণায়ক — পাটিগণিত (শতকরা, অনুপাত, লাভ-ক্ষতি, সুদকষা, গড়, সময়-কাজ) আগে শেষ করুন',
         'ইংরেজি: শব্দভাণ্ডার (সমার্থক-বিপরীতার্থক, idiom) + ব্যাকরণ',
         'ব্যাংকিং জ্ঞান + সাধারণ জ্ঞান + কম্পিউটার — প্রতিদিনের খবর থেকে',
+        'সময় ধরে MCQ অনুশীলনে গণিতে আটকে গেলে সেটি ছেড়ে পরের প্রশ্নে যান — শেষে সময় থাকলে ফিরে আসুন; ভুল উত্তরে নম্বর কাটার নিয়ম নিজের পদের বিজ্ঞপ্তি থেকে নিশ্চিত হয়ে নিন',
       ],
       preliEn: [
         'Mathematics is the decider — finish arithmetic first (%, ratio, profit-loss, interest, averages, time-work)',
@@ -395,12 +397,13 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
     },
     prep: {
       preliBn: [
-        'ইংরেজি: Preposition ৩ + Right Form of Verb ৩ প্রতি পরীক্ষায় আসে',
+        'ইংরেজি: Preposition ও Right Form of Verb আগের পরীক্ষাগুলোতে নিয়মিত এসেছে — সংখ্যা প্রতি বছর বদলাতে পারে',
         'বাংলা ব্যাকরণ: সন্ধি, সমাস, কারক, বানান (প্রতিটি ২)',
-        'গণিত: শতকরা ৩, বীজগণিত ৩, জ্যামিতি ৩; সাধারণ জ্ঞান: বঙ্গবন্ধু/মুক্তিযুদ্ধ ৪',
+        'গণিত: শতকরা, বীজগণিত ও জ্যামিতি; সাধারণ জ্ঞান: বাংলাদেশ ও মুক্তিযুদ্ধ — আগের পরীক্ষার ধরন অনুযায়ী, সংখ্যা বদলাতে পারে',
+        'প্রাথমিক শিক্ষক হিসেবে শিশুদের শেখানোর ধারণা ও প্রাথমিক স্তরের পাঠ্যবইয়ের বিষয়বস্তু সম্পর্কে পরিষ্কার ধারণা রাখুন — ভাইভায় এ ধরনের প্রশ্ন আসতে পারে',
       ],
       preliEn: [
-        'English: Preposition 3 + Right Form of Verb 3 in every exam',
+        'English: Preposition and Right Form of Verb appeared regularly in past tests — counts can change each year',
         'Bangla grammar: Sandhi, Samas, Karak, spelling (2 each)',
         'Mathematics: percentage 3, algebra 3, geometry 3; GK: Bangabandhu/Liberation War 4',
       ],
@@ -498,13 +501,14 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
     },
     prep: {
       preliBn: [
-        'বাংলা ব্যাকরণ: সন্ধি, সমাস, কারক, বাগধারা — প্রতি পরীক্ষায় আসে',
+        'বাংলা ব্যাকরণ: সন্ধি, সমাস, কারক, বাগধারা — আগের পরীক্ষাগুলোতে বারবার এসেছে, তবে সিলেবাসের বাকি অংশ বাদ দেবেন না',
         'ইংরেজি: Right forms of verb, Preposition, Synonyms–Antonyms',
         'গণিত: শতকরা, লাভ-ক্ষতি, সুদকষা, অনুপাত',
-        'প্রিলি ১০০ MCQ, ৬০ মিনিট, ভুলে −০.২৫, পাস ৪০%',
+        'প্রিলি ১০০ MCQ, ৬০ মিনিট, ভুলে −০.২৫, পাস ৪০% (১৮তম ধরন অনুযায়ী — নতুন বিজ্ঞপ্তিতে বদলাতে পারে)',
+        'নিবন্ধনের পর নিয়োগের ধাপ আলাদা — কোন প্রতিষ্ঠানে আবেদন করবেন, তার শর্ত ও সময়সীমা NTRCA-এর অফিসিয়াল নোটিশ থেকে যাচাই করে এগোন, তৃতীয় পক্ষের পোস্টের ওপর নির্ভর করবেন না',
       ],
       preliEn: [
-        'Bangla grammar: Sandhi, Samas, Karak, idioms — in every exam',
+        'Bangla grammar: Sandhi, Samas, Karak, idioms — frequent in past tests, but do not skip the rest of the syllabus',
         'English: Right forms of verb, Preposition, Synonyms–Antonyms',
         'Mathematics: percentage, profit-loss, interest, ratio',
         'Preliminary: 100 MCQ, 60 minutes, −0.25 per wrong answer, pass 40%',
