@@ -925,17 +925,57 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
     slug: 'others',
     circularBn: 'অন্যান্য সরকারি নিয়োগ',
     circularEn: 'Other government recruitment',
-    statusBn: 'যাচাই হয়নি — পদভেদে বিজ্ঞপ্তি আলাদা',
-    statusEn: 'Not verified — circulars vary by post',
-    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
-    circularSourceEn: 'No verified circular collected for this exam yet',
+    statusBn: 'একক বিজ্ঞপ্তি বা ধরন নেই — প্রতিটি পদের শর্ত তার নিজের বিজ্ঞপ্তিতে',
+    statusEn: 'No single circular or pattern — each post’s conditions are in its own circular',
+    circularSourceBn:
+      'সরকারি ও স্বায়ত্তশাসিত সংস্থায় সরাসরি নিয়োগে সর্বোচ্চ বয়সসীমা নির্ধারণ আইন, ২০২৬ (২০২৬ সনের ২ নং আইন, ১০ এপ্রিল ২০২৬) — bdlaws.minlaw.gov.bd; বিজ্ঞপ্তি খুঁজুন bangladesh.gov.bd ও alljobs.teletalk.com.bd-তে',
+    circularSourceEn:
+      'Maximum Age Limit for Direct Recruitment Act, 2026 (Act No. 2 of 2026, 10 Apr 2026) — bdlaws.minlaw.gov.bd; find circulars at bangladesh.gov.bd and alljobs.teletalk.com.bd',
     age: {
       minAge: 18,
       maxAge: 32,
-      noteBn: 'পদভেদে ন্যূনতম বয়স আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন',
-      noteEn: 'Minimum age varies by post — see your post’s circular',
-      sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
-      sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+      noteBn:
+        'সর্বোচ্চ বয়স সাধারণত ৩২ (আইন ২০২৬); ন্যূনতম বয়স ও বয়স গণনার তারিখ পদভেদে আলাদা, আর যে পদে আগে থেকেই বেশি সীমা আছে সেখানে সেটাই বহাল — নিজের পদের বিজ্ঞপ্তি দেখুন',
+      noteEn:
+        'Maximum age is generally 32 (Act of 2026); the minimum age and the age cut-off date vary by post, and a higher pre-existing limit stays where one exists — see your post’s circular',
+      sourceBn: 'সরাসরি নিয়োগে সর্বোচ্চ বয়সসীমা নির্ধারণ আইন, ২০২৬ (ধারা ৪)',
+      sourceEn: 'Maximum Age Limit for Direct Recruitment Act, 2026 (section 4)',
+    },
+    prep: {
+      preliBn: [
+        'সাধারণ নির্দেশনা (নির্দিষ্ট ধরন নয়): এই হাব নির্দিষ্ট পরীক্ষার বাইরের অধিদপ্তর ও সংস্থার নিয়োগের জন্য — এখানে একক সিলেবাস বা নম্বর বিভাজন নেই, তাই কোনো নম্বর লেখা হয়নি; নিজের পদের বিজ্ঞপ্তিই চূড়ান্ত',
+        'আগে দেখুন পদটি অন্য কোনো হাবে পড়ে কি না — মন্ত্রণালয়/অধিদপ্তর, ১১–২০ গ্রেড, বিপিএসসি নন-ক্যাডার বা স্বায়ত্তশাসিত প্রতিষ্ঠানের হাবে সেই ধরনের প্রস্তুতি দেওয়া আছে',
+        'বিজ্ঞপ্তি যাচাই করুন নিয়োগকারী প্রতিষ্ঠানের অফিসিয়াল ওয়েবসাইটে; জাতীয় পোর্টাল (bangladesh.gov.bd) ও টেলিটকের alljobs পোর্টালে বিজ্ঞপ্তির তালিকা মেলে — সামাজিক মাধ্যমের ছবি দেখে আবেদন করবেন না',
+        'আবেদনের আগে যোগ্যতা, বয়স গণনার তারিখ, জেলা-সীমাবদ্ধতা (থাকলে) ও শেষ তারিখ মিলিয়ে নিন — শর্ত না মিললে আবেদন বাতিল হয়',
+      ],
+      preliEn: [
+        'General guidance (not a fixed pattern): this hub is for directorate and organisation recruitment outside the specific exams — there is no single syllabus or marks split here, so no marks are written; your post’s circular is final',
+        'First check whether the post belongs to another hub — the Ministries & Directorates, Grades 11–20, BPSC Non-Cadre and Autonomous Institutions hubs carry preparation for those kinds of posts',
+        'Verify the circular on the recruiting organisation’s official website; the National Portal (bangladesh.gov.bd) and Teletalk’s alljobs portal list circulars — do not apply from an image on social media',
+        'Before applying, match the qualification, the age cut-off date, any district restriction and the deadline — an application that misses a condition is rejected',
+      ],
+      writtenBn: [
+        'সাধারণ প্রস্তুতি: বাংলা ও ইংরেজি ব্যাকরণ, বানান, অনুবাদ ও শব্দভাণ্ডার; গণিতে শতকরা, অনুপাত, লাভ-ক্ষতি, সরল সুদ ও মৌলিক বীজগণিত',
+        'সাধারণ প্রস্তুতি: বাংলাদেশ বিষয়াবলি, মুক্তিযুদ্ধ, সংবিধান ও সাম্প্রতিক ঘটনা — এই হাবের পাঠগুলো পড়ুন',
+        'সাধারণ প্রস্তুতি: পদের সংশ্লিষ্ট বিষয় (হিসাব, কারিগরি, স্বাস্থ্য ইত্যাদি — পদ অনুযায়ী) এবং বিজ্ঞপ্তিতে থাকলে টাইপিং/ব্যবহারিক দক্ষতা',
+        'প্রবেশপত্রের নোটিশে ধরন, সময় ও ঋণাত্মক নম্বর (থাকলে) জানানো হলে সেটাই চূড়ান্ত — ঋণাত্মক নম্বর পরীক্ষাভেদে আলাদা, এক নিয়ম সব জায়গায় ধরে নেবেন না',
+      ],
+      writtenEn: [
+        'General preparation: Bangla and English grammar, spelling, translation and vocabulary; percentage, ratio, profit-loss, simple interest and basic algebra in mathematics',
+        'General preparation: Bangladesh affairs, the Liberation War, the constitution and current affairs — read this hub’s lessons',
+        'General preparation: the post’s own subject (accounts, technical, health etc. — by post) and typing/practical skill where the circular asks for it',
+        'When the admit-card notice states the pattern, time and negative marking (if any), that is final — negative marking differs by exam, so do not assume one rule everywhere',
+      ],
+      vivaBn: [
+        'ভাইভার নম্বর পদভেদে আলাদা — নিজের পদের বিজ্ঞপ্তি/নোটিশ দেখুন, এখানে কোনো নম্বর ধরে নেওয়া হয়নি',
+        'মূল সনদ, জাতীয় পরিচয়পত্র ও বিজ্ঞপ্তিতে চাওয়া কাগজপত্র আগেই গুছিয়ে রাখুন; প্রতিষ্ঠানটি কী কাজ করে তা অফিসিয়াল ওয়েবসাইট থেকে জেনে যান',
+        'নিচের ভাইভা নির্দেশনাগুলো পড়ুন',
+      ],
+      vivaEn: [
+        'Viva marks vary by post — see your post’s circular/notice; no viva mark is assumed here',
+        'Keep original certificates, national ID and the papers the circular asks for ready in advance; learn what the organisation does from its official website',
+        'Read the viva guidance below',
+      ],
     },
   },
 
@@ -1085,10 +1125,53 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
     slug: 'it-professional',
     circularBn: 'আইটি পেশাদার নিয়োগ',
     circularEn: 'IT professional recruitment',
-    statusBn: 'যাচাই হয়নি — প্রস্তুতির পর্যায়ে',
-    statusEn: 'Not verified — in preparation',
-    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
-    circularSourceEn: 'No verified circular collected for this exam yet',
+    statusBn: 'পরিসর সিদ্ধান্তের অপেক্ষায় — একক ধরন যাচাই হয়নি, নিচে মৌলিক প্রস্তুতি ও একটি সরকারি IT পদের উদাহরণ',
+    statusEn:
+      'Scope awaiting a decision — no single pattern verified; foundational preparation and one government IT post example below',
+    circularSourceBn:
+      'বাংলাদেশ কম্পিউটার কাউন্সিল (BCC) নিয়োগ বিজ্ঞপ্তি, ৫ অক্টোবর ২০২৬ (সহকারী প্রোগ্রামারসহ ৯ম গ্রেডের পদ) — erecruitment.bcc.gov.bd; এই হাবের পরিসর এখনো ঠিক হয়নি',
+    circularSourceEn:
+      'Bangladesh Computer Council (BCC) recruitment circular, 5 Oct 2026 (grade-9 posts including Assistant Programmer) — erecruitment.bcc.gov.bd; this hub’s scope is not decided yet',
+    // No age rule on purpose: government IT posts follow the general
+    // window in their own circular, private IT jobs have no single
+    // window — the calculator must not present one as universal
+    // (same reasoning as private-ngo).
+    prep: {
+      preliBn: [
+        'সাধারণ নির্দেশনা (নির্দিষ্ট ধরন নয়): এই হাবের পরিসর — সরকারি IT পদ, বেসরকারি IT চাকরি নাকি পেশাগত সনদ — এখনো ঠিক হয়নি, তাই এখানে কোনো সিলেবাস বা নম্বর বিভাজন লেখা হয়নি',
+        'সরকারি IT পদের উদাহরণ (BCC বিজ্ঞপ্তি ২০২৬): সহকারী প্রোগ্রামার পদে কম্পিউটার-সংশ্লিষ্ট বিষয়ে স্নাতক ও সংশ্লিষ্ট বিষয়ে স্ট্যান্ডার্ড অ্যাপটিটিউড টেস্টে উত্তীর্ণ হতে হয়; আবেদন অনলাইনে erecruitment.bcc.gov.bd-তে',
+        'বিপিএসসির মাধ্যমে IT পদ হলে বিপিএসসি নন-ক্যাডার হাবের টেকনিক্যাল ধরন দেখুন; বেসরকারি IT চাকরির জন্য বেসরকারি/এনজিও হাবের সিভি ও সাক্ষাৎকারের প্রস্তুতি কাজে লাগবে',
+        'শুধু প্রতিষ্ঠানের অফিসিয়াল পোর্টাল থেকে আবেদন করুন — চাকরির নামে টাকা বা OTP চাইলে সতর্ক হোন',
+      ],
+      preliEn: [
+        'General guidance (not a fixed pattern): this hub’s scope — government IT posts, private IT jobs or professional certificates — is not decided yet, so no syllabus or marks split is written here',
+        'Government IT example (BCC circular 2026): the Assistant Programmer post needs a bachelor’s degree in a computer-related subject and a pass in the Standard Aptitude Test in the relevant subject; applications are online at erecruitment.bcc.gov.bd',
+        'For an IT post recruited through BPSC, see the technical pattern on the BPSC Non-Cadre hub; for a private IT job, the CV and interview preparation on the Private & NGO hub will help',
+        'Apply only through the institution’s official portal — be careful if anyone asks for money or an OTP in the name of a job',
+      ],
+      writtenBn: [
+        'মৌলিক প্রস্তুতি (সিলেবাস নয়): প্রোগ্রামিংয়ের যুক্তি — variable, condition, loop, function; ডেটা সাজানো ও স্প্রেডশিট চিন্তা (এই হাবের পাঠগুলো পড়ুন)',
+        'মৌলিক প্রস্তুতি: নিজের বিষয়ের স্নাতক মানের তত্ত্ব ও প্রয়োগ — সরকারি পদের লিখিত পরীক্ষায় সংশ্লিষ্ট বিষয়ই মূল অংশ হতে পারে, তবে ধরন বিজ্ঞপ্তি অনুযায়ী',
+        'মৌলিক প্রস্তুতি: বাংলা ও ইংরেজি ব্যাকরণ ও অনুবাদ, গণিতের মৌলিক অংশ এবং সাধারণ জ্ঞান — সরকারি লিখিত পরীক্ষার সাধারণ অংশের জন্য',
+        'কম্পিউটার অপারেটর ধরনের পদে বাংলা ও ইংরেজি টাইপিং গতি লাগতে পারে — নিজের পদের বিজ্ঞপ্তিতে গতি দেওয়া থাকলে সেই অনুযায়ী অনুশীলন করুন',
+      ],
+      writtenEn: [
+        'Foundational preparation (not a syllabus): programming logic — variable, condition, loop, function; organising data and spreadsheet thinking (read this hub’s lessons)',
+        'Foundational preparation: your own subject at degree level, theory and application — the relevant subject can be the main part of a government written exam, but the pattern follows the circular',
+        'Foundational preparation: Bangla and English grammar and translation, basic mathematics and general knowledge — for the general part of a government written exam',
+        'Computer-operator type posts may need Bangla and English typing speed — if your post’s circular states a speed, practise to that speed',
+      ],
+      vivaBn: [
+        'ভাইভা/সাক্ষাৎকারের নম্বর ও ধরন প্রতিষ্ঠানভেদে আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন, এখানে কোনো নম্বর ধরে নেওয়া হয়নি',
+        'BCC উদাহরণে মৌখিক পরীক্ষায় শিক্ষাগত সনদের সত্যায়িত কপি, ছবি, জাতীয় পরিচয়পত্র ও প্রযোজ্য ক্ষেত্রে অনাপত্তিপত্র (NOC) দিতে হয় (বিজ্ঞপ্তি ২০২৬) — কাগজপত্র আগেই গুছিয়ে রাখুন',
+        'নিজের করা কাজ বা প্রকল্প সহজ ভাষায় বোঝানোর অনুশীলন করুন; নিচের ভাইভা নির্দেশনাগুলো পড়ুন',
+      ],
+      vivaEn: [
+        'Viva/interview marks and format vary by institution — see your post’s circular; no mark is assumed here',
+        'In the BCC example, attested copies of academic certificates, photographs, national ID and, where applicable, a no-objection certificate (NOC) must be produced at the viva (2026 circular) — keep your papers ready in advance',
+        'Practise explaining your own work or projects in simple language; read the viva guidance below',
+      ],
+    },
   },
 };
 

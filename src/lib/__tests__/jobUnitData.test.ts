@@ -134,6 +134,38 @@ describe('jobUnitProfile', () => {
     expect(ngo.prep?.preliEn.join(' ')).toContain('no marks are written here');
   });
 
+  it('others and it-professional carry general guidance, no invented marks split', () => {
+    const others = jobUnitProfile('others')!;
+    expect(others.trend).toBeUndefined();
+    expect(others.circularSourceEn).toContain('Act No. 2 of 2026');
+    expect(others.age?.maxAge).toBe(32);
+    expect(others.prep?.preliEn.join(' ')).toContain('General guidance');
+    expect(others.prep?.preliEn.join(' ')).toContain('no marks are written');
+    expect(others.prep?.writtenEn.join(' ')).toContain('negative marking differs by exam');
+    const it = jobUnitProfile('it-professional')!;
+    expect(it.trend).toBeUndefined();
+    // Scope still pending (owner decision 13.8): no syllabus claimed,
+    // and no single age window presented as universal.
+    expect(it.age).toBeUndefined();
+    expect(it.statusEn).toContain('Scope awaiting a decision');
+    expect(it.circularSourceEn).toContain('5 Oct 2026');
+    expect(it.circularSourceEn).toContain('erecruitment.bcc.gov.bd');
+    expect(it.prep?.preliEn.join(' ')).toContain('no syllabus or marks split is written here');
+    expect(it.prep?.writtenEn.join(' ')).toContain('not a syllabus');
+  });
+
+  it('every one of the 15 hubs now carries bn+en prep content', () => {
+    for (const [slug, p] of Object.entries(JOB_UNIT_PROFILES)) {
+      expect(p.prep, slug).toBeDefined();
+      expect(p.prep!.preliBn.length, `${slug} preliBn`).toBeGreaterThan(0);
+      expect(p.prep!.preliEn.length, `${slug} preliEn`).toBeGreaterThan(0);
+      expect(p.prep!.writtenBn.length, `${slug} writtenBn`).toBeGreaterThan(0);
+      expect(p.prep!.writtenEn.length, `${slug} writtenEn`).toBeGreaterThan(0);
+      expect(p.prep!.vivaBn.length, `${slug} vivaBn`).toBeGreaterThan(0);
+      expect(p.prep!.vivaEn.length, `${slug} vivaEn`).toBeGreaterThan(0);
+    }
+  });
+
   it('BCS yearly trend has 5 values per subject (43rd–47th)', () => {
     const trend = jobUnitProfile('bcs')!.trend!;
     expect(trend.kind).toBe('yearly');

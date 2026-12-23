@@ -51,18 +51,19 @@ describe('jobHubLessons coverage', () => {
     // lessons stay as complementary teaching material.
     // Lane 3 next batch (23 Dec 2026): bfsa, autonomous and
     // private-ngo gained sourced general-guidance prep (no marks
-    // split — none is stated in their circulars/portals). Only
-    // others and it-professional (scope pending) still have none.
+    // split — none is stated in their circulars/portals).
+    // Lane 3 final batch (24 Dec 2026): others (catch-all routing +
+    // Act No. 2 of 2026) and it-professional (scope still pending;
+    // foundational prep + BCC 2026 example, no syllabus claimed)
+    // gained prep too — all 15 hubs now carry prep content.
     const NOW_WITH_PREP = [
       'bpsc-non-cadre', 'cag', 'defence',
       'bfsa', 'autonomous', 'private-ngo',
+      'others', 'it-professional',
     ];
     for (const slug of MISSING_HUBS) {
-      if (NOW_WITH_PREP.includes(slug)) {
-        expect(JOB_UNIT_PROFILES[slug]?.prep, slug).toBeDefined();
-      } else {
-        expect(JOB_UNIT_PROFILES[slug]?.prep, slug).toBeUndefined();
-      }
+      expect(NOW_WITH_PREP, slug).toContain(slug);
+      expect(JOB_UNIT_PROFILES[slug]?.prep, slug).toBeDefined();
       expect(jobHubLessons(slug), slug).not.toBeNull();
     }
     for (const slug of HUBS_WITH_OWN_PREP) {
