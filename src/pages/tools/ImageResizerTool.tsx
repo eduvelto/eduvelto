@@ -306,6 +306,9 @@ export function ImageResizerTool() {
           // Never deliver the original instead when the user asked for
           // exact preset pixels or a different output format.
           neverBigger: !exactPreset && file.type === outputType,
+          // A preset + KB target must keep the exact pixels (300x300
+          // photo / 300x80 signature): quality drops, size does not.
+          exactDimensions: exactPreset,
         },
         realImageDeps(),
       );

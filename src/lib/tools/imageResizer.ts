@@ -59,6 +59,19 @@ export interface ResizeOptions {
    * the Resizer page passes true.
    */
   neverBigger?: boolean;
+  /**
+   * When true, the delivered pixels are EXACTLY the requested
+   * width x height — the contract behind the Teletalk presets
+   * (photo 300x300, signature 300x80), which job forms check
+   * pixel-for-pixel. With targetBytes set, the KB search then
+   * lowers quality only (down to 0.05) and NEVER steps the
+   * dimensions down: the old x0.75 dimension steps turned a
+   * 300x300 photo with a tight KB target into 225x225, which the
+   * form rejects even though the KB target was met. dontEnlarge
+   * and neverBigger are ignored under exactDimensions (both would
+   * break the exact pixels). Default false.
+   */
+  exactDimensions?: boolean;
 }
 
 /** Result of a resize with the guards applied (7 Dec 2026, P1-2). */
@@ -284,7 +297,12 @@ export async function resizeImageDetailed(
   const img = await loadImage(file);
   const sourceWidth = img.naturalWidth;
   const sourceHeight = img.naturalHeight;
-  const dims = computeResizeDimensions(sourceWidth, sourceHeight, opts);
+  const exactDimensions = opts.exactDimensions === true;
+  const dims = computeResizeDimensions(
+    sourceWidth,
+    sourceHeight,
+    exactDimensions ? { ...opts, lockAspectRatio: false, dontEnlarge: false } : opts,
+  );
 
   let attempts = 0;
   const encodeAt = async (
@@ -320,8 +338,11 @@ export async function resizeImageDetailed(
   } else {
     const effective = effectiveTargetBytes(targetBytes);
     targetMet = false;
-    // Quality search at one size: binary-search [0.3, start] (5 steps),
+    // Quality search at one size: binary-search [floor, start],
     // keeping the BEST (highest-quality) encode that fits the target.
+    // Exact dimensions cannot fall back to smaller pixels, so the
+    // floor drops to 0.05 with more steps — a noisy 300x300 photo
+    // still fits a 100 KB form limit by quality alone.
     const searchQualityAtBest = async (
       width: number,
       height: number,
@@ -331,10 +352,11 @@ export async function resizeImageDetailed(
         consider(blob, width, height, quality);
         return blob.size <= effective ? { blob, quality } : null;
       }
-      let low = 0.3;
+      let low = exactDimensions ? 0.05 : 0.3;
       let high = Math.min(0.95, quality);
       let fit: { blob: Blob; quality: number } | null = null;
-      for (let i = 0; i < 5; i += 1) {
+      const steps = exactDimensions ? 8 : 5;
+      for (let i = 0; i < steps; i += 1) {
         const q = (low + high) / 2;
         const blob = await encodeAt(width, height, q);
         consider(blob, width, height, q);
@@ -353,10 +375,13 @@ export async function resizeImageDetailed(
     if (first.size <= effective) {
       targetMet = true;
     } else {
-      // Then quality, then smaller dimensions (x0.75 of current, up to 3 steps).
+      // Then quality, then smaller dimensions (x0.75 of current, up
+      // to 3 steps) — unless exact dimensions were promised, in
+      // which case quality is the only lever and the pixels stay.
       let width = dims.width;
       let height = dims.height;
-      for (let step = 0; step <= 3 && !targetMet; step += 1) {
+      const maxStep = exactDimensions ? 0 : 3;
+      for (let step = 0; step <= maxStep && !targetMet; step += 1) {
         const fit = await searchQualityAtBest(width, height);
         if (fit) {
           targetMet = true;
@@ -370,8 +395,9 @@ export async function resizeImageDetailed(
   }
 
   if (!best) throw new Error('Could not resize this image — no encode succeeded');
-  // Never-bigger guard: the original beats any bigger re-encode.
-  if (opts.neverBigger === true && best.blob.size > file.size) {
+  // Never-bigger guard: the original beats any bigger re-encode
+  // (never under exactDimensions — the original has the wrong pixels).
+  if (!exactDimensions && opts.neverBigger === true && best.blob.size > file.size) {
     return {
       blob: file,
       width: sourceWidth,

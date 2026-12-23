@@ -179,3 +179,33 @@ describe('depth3: nukta words + mixed text round-trips', () => {
     expect(bijoyToUnicode('Avwg 2026')).toBe('আমি ২০২৬');
   });
 });
+
+describe('lane8 spot-checks: job-application vocabulary round-trips', () => {
+  it.each([
+    'বাংলাদেশ',
+    'সরকারি',
+    'চাকরি',
+    'আবেদন',
+    'ছবি',
+    'স্বাক্ষর',
+    'ক্ষমা',
+    'জ্ঞান',
+    'ঢাকা',
+    'পরীক্ষা',
+    'শিক্ষার্থী',
+    'কৃষি',
+    'প্রযুক্তি',
+    'স্বাস্থ্য',
+  ])('unicode -> bijoy -> unicode preserves %s', (word) => {
+    expect(bijoyToUnicode(unicodeToBijoy(word))).toBe(word);
+  });
+
+  it('বিশ্ববিদ্যালয় round-trips to the precomposed য় form', () => {
+    // Input spelled with the \u09DF escape: a literal can silently be
+    // the decomposed য + ় form, which the converter normalises.
+    const word = 'বিশ্ববিদ্যাল' + '\u09DF';
+    expect(bijoyToUnicode(unicodeToBijoy(word))).toBe(word);
+    const decomposed = 'বিশ্ববিদ্যাল' + '\u09AF\u09BC';
+    expect(bijoyToUnicode(unicodeToBijoy(decomposed))).toBe(word);
+  });
+});
