@@ -408,6 +408,7 @@ const NEWS_SLUGS = new Set([
   'university-of-gothenburg-axel-adler-scholarship-2027',
   'chittagong-university-admission-2026-27',
   'bangladesh-education-holiday-list-academic-calendar-2027',
+  'chittagong-university-ward-quota-permanently-cancelled-2026',
   'nu-degree-pass-first-release-slip-2025-26',
   'waseda-gsaps-mext-scholarship-september-2027',
   'iit-delhi-queensland-joint-phd-july-2027',

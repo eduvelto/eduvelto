@@ -1011,6 +1011,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/university-of-gothenburg-axel-adler-scholarship-2027',
   '/news/chittagong-university-admission-2026-27',
   '/news/bangladesh-education-holiday-list-academic-calendar-2027',
+  '/news/chittagong-university-ward-quota-permanently-cancelled-2026',
   '/news/nu-degree-pass-first-release-slip-2025-26',
   '/news/waseda-gsaps-mext-scholarship-september-2027',
   '/news/iit-delhi-queensland-joint-phd-july-2027',
