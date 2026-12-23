@@ -48,9 +48,15 @@ describe('jobHubLessons coverage', () => {
   it('matches the audit: those 8 carry lessons, the other 7 do not', () => {
     // Speed lane 3 (23 Dec 2026): bpsc-non-cadre, cag and defence
     // gained sourced pattern/prep content in jobUnitData; their
-    // lessons stay as complementary teaching material. The other
-    // 5 lesson hubs still have no own prep.
-    const NOW_WITH_PREP = ['bpsc-non-cadre', 'cag', 'defence'];
+    // lessons stay as complementary teaching material.
+    // Lane 3 next batch (23 Dec 2026): bfsa, autonomous and
+    // private-ngo gained sourced general-guidance prep (no marks
+    // split — none is stated in their circulars/portals). Only
+    // others and it-professional (scope pending) still have none.
+    const NOW_WITH_PREP = [
+      'bpsc-non-cadre', 'cag', 'defence',
+      'bfsa', 'autonomous', 'private-ngo',
+    ];
     for (const slug of MISSING_HUBS) {
       if (NOW_WITH_PREP.includes(slug)) {
         expect(JOB_UNIT_PROFILES[slug]?.prep, slug).toBeDefined();
