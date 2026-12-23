@@ -2071,7 +2071,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Turn Excel sheets into JSON — numbers stay numbers and dates become ISO text.',
     crumbBn: 'Excel থেকে JSON',
     crumbEn: 'Excel to JSON',
-    relatedSlugs: ['csv-viewer', 'json-to-yaml', 'csv-to-pdf'],
+    relatedSlugs: ['csv-viewer', 'json-to-yaml', 'json-to-csv'],
     
   },
   {
@@ -2119,7 +2119,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Turn XML text into JSON, with attributes, CDATA and namespaces kept.',
     crumbBn: 'XML থেকে JSON',
     crumbEn: 'XML to JSON',
-    relatedSlugs: ['json-to-xml', 'yaml-to-json', 'json-to-yaml'],
+    relatedSlugs: ['json-to-xml', 'json-formatter', 'yaml-to-json'],
     
   },
   {
@@ -2203,7 +2203,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'See the difference between two JSON documents — added, removed and changed, with paths.',
     crumbBn: 'JSON তুলনা',
     crumbEn: 'JSON Diff',
-    relatedSlugs: ['json-to-typescript', 'json-to-xml', 'xml-to-json'],
+    relatedSlugs: ['json-formatter', 'json-to-typescript', 'xml-to-json'],
     
   },
   {
