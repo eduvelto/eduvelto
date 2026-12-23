@@ -57,7 +57,7 @@ export const ORGANIZATION_JSON_LD = {
   logo: 'https://eduvelto.com/logo.png',
   slogan: 'Learn Without Limits, Grow Beyond Horizons',
   description:
-    'A Smarter World of Learning — a free Bangladeshi digital education and life services platform: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
+    'A Smarter World of Learning — a free platform from Bangladesh with online tools for everyone (PDF, image, text, calculator and developer tools in English and Bangla) and digital education and life services: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
   foundingLocation: {
     '@type': 'Place',

@@ -71,6 +71,14 @@ export function toolWebApplicationJsonLd(
     operatingSystem: 'Web',
     inLanguage: [lang],
     isAccessibleForFree: true,
+    // Trust (23 Dec 2026, global-tools depth): tie every tool to the
+    // site Organization/WebSite nodes already emitted on the page, so
+    // crawlers see one publisher instead of an orphan WebApplication.
+    // No aggregateRating/review — Eduvelto has no verified review
+    // corpus, and inventing one would be fake trust.
+    provider: { '@id': 'https://eduvelto.com#organization' },
+    publisher: { '@id': 'https://eduvelto.com#organization' },
+    isPartOf: { '@id': 'https://eduvelto.com#website' },
     offers: { '@type': 'Offer', price: '0', priceCurrency: lang === 'bn' ? 'BDT' : 'USD' },
   };
 }

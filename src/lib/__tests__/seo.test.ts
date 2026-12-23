@@ -2055,7 +2055,9 @@ describe('resolveRouteSeo — brand-SEO wave 1 (24 Nov 2026)', () => {
     expect(desc).not.toContain('Class 1');
     expect(desc).toContain('Class 9');
     expect(desc).toContain('Madrasa');
-    expect(desc).toContain('free Bangladeshi digital education and life services platform');
+    // 23 Dec 2026 global-tools depth: tools named first, education kept.
+    expect(desc).toContain('online tools for everyone');
+    expect(desc).toContain('digital education and life services');
     expect(org['sameAs']).toEqual([
       'https://www.youtube.com/@EduveltoBD',
       'https://www.linkedin.com/company/eduvelto',

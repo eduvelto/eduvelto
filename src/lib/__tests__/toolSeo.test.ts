@@ -42,6 +42,12 @@ describe('toolWebApplicationJsonLd', () => {
     expect(obj.operatingSystem).toBe('Web');
     expect(obj.inLanguage).toEqual(['bn']);
     expect(obj.isAccessibleForFree).toBe(true);
+    expect(obj.provider).toEqual({ '@id': 'https://eduvelto.com#organization' });
+    expect(obj.publisher).toEqual({ '@id': 'https://eduvelto.com#organization' });
+    expect(obj.isPartOf).toEqual({ '@id': 'https://eduvelto.com#website' });
+    // No invented ratings/reviews (trust must be earned, not marked up).
+    expect(obj.aggregateRating).toBeUndefined();
+    expect(obj.review).toBeUndefined();
     expect(obj.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'BDT' });
   });
 

@@ -2189,9 +2189,23 @@ const ORGANIZATION_JSON_LD = {
   url: SITE_URL,
   logo: 'https://eduvelto.com/logo.png',
   slogan: 'Learn Without Limits, Grow Beyond Horizons',
+  description:
+    'A Smarter World of Learning — a free platform from Bangladesh with online tools for everyone (PDF, image, text, calculator and developer tools in English and Bangla) and digital education and life services: a digital library, job and admission preparation with MCQ practice, career guidance and everyday life services, for students from Class 9 to HSC (SSC and HSC, plus Madrasa and Technical streams).',
   foundingDate: '2026',
   founder: { '@type': 'Person', '@id': 'https://eduvelto.com/founder#person', name: 'Ali Hasan Mohammed Mizan', jobTitle: 'Founder & CEO' },
   areaServed: { '@type': 'Country', name: 'Bangladesh' },
+  knowsAbout: [
+    'Free online tools',
+    'PDF tools',
+    'Image tools',
+    'Bangla Bijoy and Unicode conversion',
+    'Free education in Bangladesh',
+    'BCS preparation',
+    'Bank job preparation',
+    'Primary teacher recruitment preparation',
+    'NTRCA teacher registration preparation',
+    'National University admission preparation',
+  ],
   sameAs: [
     'https://www.youtube.com/@EduveltoBD',
     'https://www.linkedin.com/company/eduvelto',
