@@ -552,16 +552,10 @@ html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
 .ev-home-tabbar { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .ev-home-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; text-align: left; line-height: 1.35; transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, transform 160ms ease; }
 .ev-home-tab:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); transform: translateY(-1px); }
-.ev-home-tab[aria-selected="true"] { background: #0a3d2c; border-color: #0a3d2c; color: #fff; box-shadow: var(--shadow-sm); }
-.ev-home-tab[aria-selected="true"] .ev-home-tab-icon { background: #d9a441; }
-.ev-home-tab[aria-selected="true"] .ev-home-tab-title { color: #fff; }
-.ev-home-tab[aria-selected="true"] .ev-home-tab-desc { color: rgba(255, 255, 255, 0.85); }
 .ev-home-tab:focus-visible { outline: 2px solid var(--teal-text); outline-offset: 2px; }
 .ev-home-tab-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--amber-soft); font-size: 22px; line-height: 1; }
 .ev-home-tab-title { font-size: 15px; font-weight: 700; color: var(--heading); }
 .ev-home-tab-desc { font-size: 12.5px; font-weight: 500; line-height: 1.5; color: var(--muted-ivory); }
-.ev-home-tabpanel { margin-top: 18px; animation: ev-home-tab-fade 0.25s ease; }
-.ev-home-tabpanel[hidden] { display: none; }
 /* Mobile fit (30 Nov 2026, owner order: pages must fit the mobile
    screen with desktop mode off) — the card grid wraps into rows, so
    every tab is visible without swiping. */
@@ -571,11 +565,6 @@ html[data-theme="dark"] .ev-home-why-icon { background: #1e6b4a; }
 }
 /* First section inside a panel sits flush under the tab bar (the
    section's own 28px top margin would double the gap). */
-.ev-home-tabpanel .ev-rd-section:first-child { margin-top: 0; }
-@keyframes ev-home-tab-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .ev-home-tabpanel { animation: none; }
-}
 html[data-theme="dark"] .ev-home-tab:hover { background: rgba(92, 200, 184, 0.15); }
 .ev-news-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font-size: 14px; font-family: inherit; }
 /* Wave 7 a11y: the input kills its own outline (line above), so give it an
@@ -747,7 +736,6 @@ html[data-theme="dark"] .ev-hero3-pill { background: var(--card); }
 .ev-home-tabbar { gap: 8px; }
 .ev-home-tab { padding: 10px 12px; gap: 4px; border-color: rgba(217,164,65,.35); box-shadow: 0 1px 3px rgba(10,61,44,.06); }
 .ev-home-tab-icon { width: 32px; height: 32px; border-radius: 9px; font-size: 18px; }
-.ev-home-tabpanel { margin-top: 12px; }
 .ev-home-trio { gap: 10px; margin-top: 14px; }
 .ev-home-trio-card { padding: 12px 14px; }
 .ev-home-trio-head { margin-bottom: 8px; }
@@ -795,3 +783,33 @@ html[data-theme="dark"] .ev-hero3-pill { background: var(--card); }
 /* Redesign preview 22 Dec: section spacing + bottom-nav clearance */
 .ev-rd-section{margin-top:36px}
 @media (max-width:768px){body{padding-bottom:76px}.ev-hero3-inner{padding:20px 16px 24px}}
+
+/* ---------- 23 Dec 2026 UX fix: popular tools + mobile overflow ----
+ * Popular Tools cards (icon + English name + localised one-liner),
+ * section-head wrapping, 2-column card grid on small phones, and
+ * 40px hero pills. Grids use minmax(0,1fr) + min-width:0 so no
+ * card can push the page sideways at 320/360/390px. */
+.ev-rd-head { flex-wrap: wrap; }
+.ev-rd-head h2 { min-width: 0; overflow-wrap: break-word; }
+.ev-home-popular-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 9px; }
+@media (min-width: 720px) {
+  .ev-home-popular-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.ev-home-popular-tool { display: flex; flex-direction: column; gap: 4px; min-width: 0; border-radius: var(--radius); border: 1px solid rgba(217,164,65,.35); background: var(--card); padding: 11px 13px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 3px rgba(10,61,44,.06); }
+.ev-home-popular-tool:hover { border-color: #d9a441; box-shadow: var(--shadow-sm); text-decoration: none; }
+.ev-home-popular-tool-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: var(--amber-soft); color: var(--heading); }
+.ev-home-popular-tool-title { font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--heading); overflow-wrap: break-word; }
+.ev-home-popular-tool-desc { font-size: 13px; line-height: 1.55; color: var(--muted-ivory); overflow-wrap: break-word; }
+.ev-home-popular-tool-cta { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 700; color: var(--teal-text); }
+.ev-home-popular-prep-head { margin: 18px 0 0; font-size: 16px; color: var(--heading); }
+.ev-home-tab { min-width: 0; }
+.ev-home-tab-title, .ev-home-tab-desc { overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  /* 11 cards: two per row on phones (auto-fill minmax(150px,1fr)
+     collapsed to one tall column at 320px). */
+  .ev-home-tabbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ev-hero3-pill, .ev-hero3-popular-label { min-height: 40px; }
+@media (max-width: 768px) {
+  .ev-hero3-pill, .ev-hero3-popular-label { padding: 8px 12px; font-size: 12.5px; }
+}

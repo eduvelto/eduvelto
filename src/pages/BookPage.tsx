@@ -250,7 +250,7 @@ export default function BookPage() {
           </div>
           {/* End-of-list in-feed-2 ad (Hybrid Ad Strategy, 23 Nov 2026). */}
           {chapters !== null && chapters.length > 0 ? <AdSlot placement="in-feed-2" /> : null}
-          {chapters !== null && !user && chapters.length > 0 && book.chapterCount > chapters.length ? (
+          {chapters !== null && !user && chapters.length > 0 && (initialBook?.hasMoreChapters === true || book.chapterCount > chapters.length) ? (
             <Card style={{ marginTop: 16, borderTop: '4px solid #D9A441' }}>
               <p style={{ margin: '0 0 8px' }}>
                 {t({ bn: 'এই বইয়ের বাকি পাঠ পড়তে লগইন করুন। প্রথম পাঠটি অতিথি হিসেবে পড়া যায়।', en: 'Sign in to read the rest of this book. The first lesson can be read as a guest.' })}

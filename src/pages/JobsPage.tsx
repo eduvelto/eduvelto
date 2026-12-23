@@ -17,6 +17,7 @@ import JobModeSwitch from '../components/JobModeSwitch';
 import JobOnboarding from '../components/JobOnboarding';
 import SuggestionPdfCard from '../components/SuggestionPdfCard';
 import StorePromoBanner from '../components/StorePromoBanner';
+import HubDeadlines from '../components/HubDeadlines';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function JobsPage() {
@@ -62,13 +63,17 @@ export default function JobsPage() {
         </p>
       </section>
 
-      {/* Intro (AdSense fix, 1 Dec 2026): real prose about what the
-          hub offers — patterns verified against official circulars,
-          no counts (owner no-numbers rule). */}
+      {/* Intro (AdSense fix, 1 Dec 2026; honesty fix 23 Dec 2026):
+          real prose about what the hub offers. NOT every pattern is
+          circular-verified — BCS, Bank and Primary Teacher are, and
+          NTRCA follows its last verified cycle; the other hubs say
+          "ধরন এখনো যাচাই হয়নি" on their own pages, and this intro
+          must say the same instead of claiming all are verified.
+          No counts (owner no-numbers rule). */}
       <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
         {t({
-          bn: 'এখানে সরকারি চাকরির প্রস্তুতির সবকিছু এক জায়গায় — বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএ ও অন্যান্য নিয়োগ পরীক্ষা। প্রতিটি পরীক্ষার ধরন অফিসিয়াল সার্কুলারের সঙ্গে মিলিয়ে যাচাই করা — বিসিএস প্রিলিমিনারি ২০০ প্রশ্নের, ব্যাংক প্রিলিমিনারি ১০০ প্রশ্নের; সময় ও নেগেটিভ মার্কিংও অফিসিয়াল ধরন অনুযায়ী। সিলেবাসভিত্তিক মক টেস্ট, বিগত বছরের প্রশ্ন, অধ্যায়ভিত্তিক অনুশীলন ও ভাইভা প্রস্তুতি আছে।',
-          en: 'Everything for government job preparation in one place — BCS, Bank, Primary Teacher, NTRCA and other recruitment exams. Each exam pattern is checked against the official circular — BCS Preliminary has 200 questions, Bank Preliminary 100; time limits and negative marking follow the official pattern. Syllabus-based mock tests, previous years’ questions, chapter-wise practice and viva preparation are here.',
+          bn: 'এখানে সরকারি চাকরির প্রস্তুতি এক জায়গায় — বিসিএস, ব্যাংক, প্রাথমিক শিক্ষক, এনটিআরসিএ ও অন্যান্য নিয়োগ পরীক্ষা। বিসিএস, ব্যাংক ও প্রাথমিক শিক্ষকের পরীক্ষার ধরন অফিসিয়াল সার্কুলার ও সিলেবাসের সঙ্গে মিলিয়ে যাচাই করা — বিসিএস প্রিলিমিনারি ২০০ প্রশ্নের, ব্যাংক প্রিলিমিনারি ১০০ প্রশ্নের; সময় ও নেগেটিভ মার্কিংও সেই অফিসিয়াল ধরন অনুযায়ী। এনটিআরসিএর ধরন সর্বশেষ যাচাই করা চক্র অনুযায়ী দেওয়া। বাকি পরীক্ষাগুলোর ধরন এখনো যাচাই হয়নি — সেগুলোর পাতায় তা স্পষ্ট লেখা আছে, তাই আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি মিলিয়ে নিন। সিলেবাসভিত্তিক মক টেস্ট, বিগত বছরের প্রশ্ন, অধ্যায়ভিত্তিক অনুশীলন ও ভাইভা প্রস্তুতি আছে।',
+          en: 'Government job preparation in one place — BCS, Bank, Primary Teacher, NTRCA and other recruitment exams. The BCS, Bank and Primary Teacher patterns are checked against the official circular and syllabus — BCS Preliminary has 200 questions, Bank Preliminary 100; time limits and negative marking follow that official pattern. The NTRCA pattern follows its last verified cycle. The other exams’ patterns are not verified yet — their pages say so plainly, so check the official circular before applying. Syllabus-based mock tests, previous years’ questions, chapter-wise practice and viva preparation are here.',
         })}
       </p>
       <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 20px' }}>
@@ -77,6 +82,11 @@ export default function JobsPage() {
           en: 'To start, pick your mode — Beginner if you are new, Advanced if you are experienced. Then practise by subject, take mock tests, and save your mistakes in the mistake bank to fix your weak areas. If you spot a mistake in any question, please report it — it will be corrected.',
         })}
       </p>
+
+      {/* Closing-soon deadlines (23 Dec 2026): static, prerendered,
+          quoted from verified news items with source + checked
+          date — the hub previously showed no dated deadline at all. */}
+      <HubDeadlines hub="jobs" />
 
       {/* Non-affiliation (Step 5): Eduvelto is not affiliated with any
           recruiting body — verify in the official circular. */}
@@ -132,7 +142,7 @@ export default function JobsPage() {
             {t({ bn: 'চাকরির বিজ্ঞপ্তি ও নোটিশ', en: 'Job Circulars & Notices' })}
           </div>
           <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-            {t({ bn: 'চলমান সরকারি, ব্যাংক ও অন্যান্য নিয়োগ বিজ্ঞপ্তি — আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদন লিংকসহ।', en: 'Current government, bank and other recruitment circulars — with application deadlines and official apply links.' })}
+            {t({ bn: 'সরকারি, ব্যাংক ও অন্যান্য নিয়োগ বিজ্ঞপ্তি — যাচাই করা বিজ্ঞপ্তিতে আবেদনের শেষ তারিখ ও অফিসিয়াল আবেদন লিংক থাকে; শেষ তারিখ জানা না থাকলে অনুমান করে দেখানো হয় না।', en: 'Government, bank and other recruitment circulars — verified circulars carry the application deadline and official apply link; an unknown deadline is never guessed.' })}
           </p>
           <p style={{ margin: 0 }}>
             <LinkButton to="/jobs/circulars" variant="accent">

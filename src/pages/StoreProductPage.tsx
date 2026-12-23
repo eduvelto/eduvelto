@@ -25,6 +25,8 @@ import {
   type StoreReceipt,
 } from '../lib/store';
 import {
+  hasUsdCheckout,
+  storeBridgePath,
   storeLandingFaq,
   storeLandingMeta,
   storeProductByLandingSlug,
@@ -123,7 +125,11 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
       >
         {onSale ? (
           <p style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>
-            {priceShown}
+            {lang === 'bn'
+              ? priceShown
+              : hasUsdCheckout(product)
+                ? `$${product.priceUsd}`
+                : 'International checkout coming soon'}
             <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
               {t({ bn: ` — ${kind} ডাউনলোড`, en: ` — ${kind} download` })}
             </span>
@@ -134,7 +140,7 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
           </p>
         )}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
-          {onSale ? (
+          {onSale && lang === 'bn' ? (
             <button
               type="button"
               className="ev-btn"
@@ -144,6 +150,16 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
             >
               {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
             </button>
+          ) : null}
+          {onSale && lang !== 'bn' && hasUsdCheckout(product) ? (
+            <a className="ev-btn" data-buy-usd={product.id} href={product.gumroadUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+              {`Buy in USD — $${product.priceUsd}`}
+            </a>
+          ) : null}
+          {onSale && lang !== 'bn' && !hasUsdCheckout(product) ? (
+            <Link className="ev-btn" data-buy-contact={product.id} to="/whatsapp" style={{ fontWeight: 700 }}>
+              Ask on WhatsApp
+            </Link>
           ) : null}
           {product.samplePath ? (
             <a
@@ -156,20 +172,22 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
               {t({ bn: 'ফ্রি নমুনা দেখুন', en: 'View free sample' })}
             </a>
           ) : null}
-          <button
-            type="button"
-            className="ev-btn ev-btn-sm"
-            data-complaint={product.id}
-            onClick={() => setComplaintProduct(product)}
-          >
-            {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
-          </button>
+          {lang === 'bn' ? (
+            <button
+              type="button"
+              className="ev-btn ev-btn-sm"
+              data-complaint={product.id}
+              onClick={() => setComplaintProduct(product)}
+            >
+              {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
+            </button>
+          ) : null}
         </div>
         {onSale ? (
         <p style={{ margin: '12px 0 0', lineHeight: 1.8, fontSize: 15 }}>
           {t({
             bn: `কেনার ধাপ: “বিকাশ/নগদে কিনুন” চাপুন — পেমেন্টের নম্বর দেখাবে; Send Money করে TrxID দিন — যাচাই শেষে ${kind} তৎক্ষণাৎ ডাউনলোড করুন। সমস্যা হলে `,
-            en: `How to buy: tap “Buy with bKash/Nagad” — it shows the payment number; send the money and enter the TrxID — download the ${kind} right after the check. If anything goes wrong, `,
+            en: hasUsdCheckout(product) ? `How to buy: tap “Buy in USD” — the international checkout page opens; complete checkout and download the ${kind} right away. If anything goes wrong, ` : `International checkout for this ${kind} is coming soon — message us to order. If anything goes wrong, `,
           })}
           <Link to="/whatsapp" style={{ fontWeight: 700 }}>
             {t({ bn: 'WhatsApp-এ মেসেজ করুন', en: 'message us on WhatsApp' })}
@@ -177,17 +195,14 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
           {t({ bn: '।', en: '.' })}
         </p>
         ) : null}
-        {onSale && product.gumroadUrl && product.priceUsd ? (
+        {onSale ? (
           <p style={{ margin: '8px 0 0', fontSize: 15 }}>
-            <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
+            <a data-store-bridge={product.id} href={storeBridgePath(product, lang === 'bn' ? 'bn' : 'en')}>
               {t({
-                bn: `আন্তর্জাতিক ক্রেতাদের জন্য: USD-তে কিনুন — $${product.priceUsd} (বাইরের চেকআউট পেজ খুলবে)`,
-                en: `For international buyers: Buy in USD — $${product.priceUsd} (opens an external checkout page)`,
+                bn: 'বাংলাদেশের বাইরে থেকে কিনতে চাইলে English store দেখুন',
+                en: 'Buying from Bangladesh? Open the Bangla store',
               })}
             </a>
-            <span style={{ display: 'block', color: 'var(--muted)' }}>
-              {t({ bn: 'USD দাম আন্তর্জাতিক চেকআউটের জন্য আলাদাভাবে নির্ধারিত; বাংলাদেশ থেকে কিনলে উপরের টাকার দামই প্রযোজ্য।', en: 'The USD price is set separately for international checkout; buyers in Bangladesh pay the taka price above.' })}
-            </span>
           </p>
         ) : null}
       </section>
@@ -293,7 +308,7 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
         <p style={{ lineHeight: 1.8 }}>
           {t({
             bn: 'আরও কিছু PDF ও নোট এখানে আছে — বাকি সব ডিজিটাল স্টোরে পাবেন। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
-            en: 'A few more PDFs and notes are listed here — the full catalogue is in the Digital Store. Where a free sample exists, view it before buying; each one can be bought with bKash/Nagad and downloaded right away.',
+            en: 'A few more PDFs and notes are listed here — the full catalogue is in the Digital Store. Where a free sample exists, view it before buying; selected products have USD international checkout.',
           })}
         </p>
         <div

@@ -623,31 +623,7 @@
   "isVerified": false,
   "status": "NEEDS-REVIEW"
  },
- {
-  "id": "PYQ-GSTB-359",
-  "exam": "GST",
-  "unit": "B",
-  "subject": "English",
-  "subjectSlug": "english",
-  "topic": "English Grammar & Vocabulary",
-  "difficulty": "medium",
-  "question": "Mr. Qureshi is a university professor. Here 'university' is a",
-  "options": [
-   "Noun",
-   "Determiner",
-   "Noun adjective",
-   "Pronominal adjective"
-  ],
-  "correctOptionIndex": 2,
-  "correctAnswer": "Noun adjective",
-  "explanation": "The correct answer is ‘Noun adjective’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-  "source": "GST B Unit 2021-22 — smartpora.com/study/admission/gst/2021/b-unit",
-  "sourceType": "mirror-not-official",
-  "isPreviousYear": true,
-  "isVerified": false,
-  "status": "NEEDS-REVIEW"
- },
- {
+  {
   "id": "PYQ-GSTB-360",
   "exam": "GST",
   "unit": "B",

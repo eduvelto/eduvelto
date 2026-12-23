@@ -10,12 +10,19 @@
 // No displayed counts (owner no-numbers rule, 1 Dec 2026).
 
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
 import { PageShell } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { Card, Chip } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { newsPath, newsSorted } from '../lib/news';
+import {
+  defaultNewsEdition,
+  newsByEdition,
+  newsEdition,
+  newsPath,
+  type NewsEdition,
+} from '../lib/news';
 import CurrentAffairsSection from '../components/CurrentAffairsSection';
 
 function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
@@ -28,9 +35,22 @@ function formatNewsDate(iso: string, lang: 'bn' | 'en'): string {
 
 const PAGE_SIZE = 15;
 
+type EditionFilter = NewsEdition | 'all';
+
 export default function NewsHubPage() {
   const { lang } = useLanguage();
-  const items = newsSorted();
+  // Edition separation (23 Dec 2026 audit): the Bangla hub opens
+  // on the Bangladesh Edition, the English hub on World News; the
+  // other edition (or all stories) is one tap away, and
+  // ?edition=bangladesh|world|all deep-links a filtered view.
+  const [params, setParams] = useSearchParams();
+  const paramEdition = params.get('edition');
+  const edition: EditionFilter =
+    paramEdition === 'bangladesh' || paramEdition === 'world' || paramEdition === 'all'
+      ? paramEdition
+      : defaultNewsEdition(lang === 'bn' ? 'bn' : 'en');
+  const items = newsByEdition(edition);
+  const allItems = newsByEdition('all');
   // Slow-3G (20 Dec 2026): render the first page of cards only;
   // the rest mount on demand instead of ~95 cards at once.
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -52,6 +72,41 @@ export default function NewsHubPage() {
       {/* hideSummaries: the same items appear with summaries in the
           full list below — rendering them here too duplicated the
           summary text on one page (AdSense lane G, 22 Dec 2026). */}
+      <nav
+        aria-label={lang === 'bn' ? 'সংবাদ সংস্করণ' : 'News editions'}
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 20px' }}
+      >
+        {(
+          [
+            { id: 'bangladesh', bn: 'বাংলাদেশ সংস্করণ', en: 'Bangladesh Edition' },
+            { id: 'world', bn: 'বিশ্ব সংবাদ', en: 'World News' },
+            { id: 'all', bn: 'সব খবর', en: 'All stories' },
+          ] as { id: EditionFilter; bn: string; en: string }[]
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            data-news-edition={tab.id}
+            aria-pressed={edition === tab.id}
+            onClick={() => {
+              setParams(tab.id === defaultNewsEdition(lang === 'bn' ? 'bn' : 'en') ? {} : { edition: tab.id });
+              setVisible(PAGE_SIZE);
+            }}
+            style={{
+              minHeight: 44,
+              padding: '8px 16px',
+              borderRadius: 999,
+              cursor: 'pointer',
+              fontWeight: 700,
+              border: '1px solid var(--line)',
+              background: edition === tab.id ? '#0a3d2c' : 'transparent',
+              color: edition === tab.id ? '#fff' : 'inherit',
+            }}
+          >
+            {lang === 'bn' ? tab.bn : tab.en}
+          </button>
+        ))}
+      </nav>
       <CurrentAffairsSection hideSummaries />
       <div style={{ display: 'grid', gap: 12 }}>
         {items.slice(0, visible).map((n) => (
@@ -61,6 +116,11 @@ export default function NewsHubPage() {
                 <Link to={newsPath(n.slug)}>{lang === 'bn' ? n.headlineBn : n.headlineEn}</Link>
               </span>
               <Chip tone="gold">{lang === 'bn' ? n.categoryBn : n.categoryEn}</Chip>
+              <Chip>
+                {newsEdition(n) === 'world'
+                  ? lang === 'bn' ? 'বিশ্ব সংবাদ' : 'World News'
+                  : lang === 'bn' ? 'বাংলাদেশ সংস্করণ' : 'Bangladesh Edition'}
+              </Chip>
             </div>
             <p style={{ margin: '0 0 8px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {lang === 'bn' ? n.summaryBn : n.summaryEn}
@@ -101,7 +161,7 @@ export default function NewsHubPage() {
           This compact archive links every remaining article (headline
           + date only, no summary duplication) so the hub HTML carries
           an inbound link to each article in its own language. */}
-      {items.length > PAGE_SIZE ? (
+      {allItems.length > PAGE_SIZE ? (
         <nav
           aria-label={lang === 'bn' ? 'আগের সব খবর' : 'All earlier stories'}
           style={{ marginTop: 28 }}
@@ -110,12 +170,18 @@ export default function NewsHubPage() {
             {lang === 'bn' ? 'আগের সব খবর' : 'All earlier stories'}
           </h2>
           <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 2, fontSize: 15 }}>
-            {items.slice(PAGE_SIZE).map((n) => (
+            {allItems
+              .filter((n) => !items.slice(0, visible).some((v) => v.slug === n.slug))
+              .map((n) => (
               <li key={n.slug}>
                 <Link to={newsPath(n.slug)}>{lang === 'bn' ? n.headlineBn : n.headlineEn}</Link>
                 {' · '}
                 <span style={{ color: 'var(--muted)', fontSize: 13 }}>
                   {formatNewsDate(n.date, lang === 'bn' ? 'bn' : 'en')}
+                  {' · '}
+                  {newsEdition(n) === 'world'
+                    ? lang === 'bn' ? 'বিশ্ব সংবাদ' : 'World News'
+                    : lang === 'bn' ? 'বাংলাদেশ সংস্করণ' : 'Bangladesh Edition'}
                 </span>
               </li>
             ))}

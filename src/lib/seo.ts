@@ -55,7 +55,7 @@ import {
 import { QPG_GENERAL_CLASSES, qpgSubjectsFor } from './qpgTaxonomy';
 import { toolBySlug } from './toolsMeta';
 import { toolCategoryHubBySlug, toolCategoryHubForCategory } from './toolCategoryHubs';
-import { CATEGORY_LABELS, SITEMAP_PAIR_SLUGS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
+import { SITEMAP_PAIR_SLUGS, findUnitDef, resolveConvertPairSlug } from './convertPairs';
 import { COMPLETE_DICTIONARY_WORDS, INDEXABLE_DICTIONARY_WORDS, THIN_DICTIONARY_WORDS } from './dictionaryThinWords';
 import { verifiedAnswerSlimBySlug } from './verifiedAnswersSlim';
 import { practiceGroupBySlug } from './practiceGroupSeo';
@@ -63,6 +63,7 @@ import { newsBySlug } from './news';
 import { serviceBySlug } from './services';
 import { isStoreProductOnSale, STORE_BDT, STORE_PRODUCTS } from './store';
 import {
+  hasUsdCheckout,
   storeLandingFaq,
   storeLandingMeta,
   storeLandingPath,
@@ -1028,7 +1029,7 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     crumb: 'সাজেশন PDF',
     titleEn: 'Suggestion PDFs — Eduvelto',
     descriptionEn:
-      'Ministries recruitment suggestion & model test PDF — ৳149. Order with bKash/Nagad payment and TrxID.',
+      'Ministries recruitment suggestion & model test PDF with free sample. Buying from Bangladesh? Open the Bangla page for local payment.',
     crumbEn: 'Suggestion PDFs',
   },
   // Digital Store (owner order 29 Nov 2026, 06:32): paid digital
@@ -1046,9 +1047,12 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     description:
       'নিয়োগ নোট ও প্রশ্নব্যাংক ৳১৫০ — BRRI, LGED, ভূমি সার্ভেয়ার, দুদক, সাধারণ বীমা, বিয়াম, পুলিশ SI, ব্যাংক AD, বিসিএস। ফ্রি স্যাম্পলসহ, বিকাশ/নগদে PDF ডাউনলোড।',
     crumb: 'ডিজিটাল স্টোর',
-    titleEn: 'Digital Store — Recruitment Notes ৳150 | Eduvelto',
+    // English store copy carries no BDT price / local payment
+    // names (23 Dec 2026 payment separation): USD checkout exists
+    // only on selected products, so no single en price is honest.
+    titleEn: 'Digital Store — Recruitment Notes | Eduvelto',
     descriptionEn:
-      'Recruitment notes & question banks at ৳150 with free samples — BRRI, LGED, Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI, Bank AD, BCS. bKash/Nagad PDF.',
+      'Recruitment notes & question banks with free samples — BRRI, LGED, Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI, Bank AD, BCS. Selected products in USD.',
     crumbEn: 'Digital Store',
   },
   // Medical last-minute note landing page (owner 14 Dec 2026): the
@@ -4594,14 +4598,19 @@ function isPracticeDraftPath(path: string): boolean {
 /** True for thin interactive clusters noindexed 19 Dec 2026
  *  (AdSense Low Value final audit, Part B blocker 4): learn
  *  practice SUBJECT hubs (chapter list + login prompt, 108-184
- *  main words; chapter pages already noindexed in P0, the
- *  practice hub + guides stay indexable) and english-course
- *  lessons / placement / game detail pages (interactive value
- *  invisible in static HTML, 39-91 words; course hub, units,
- *  guidebooks and exams stay indexable). Pages stay LIVE for
- *  students with their own self-canonical, carry robots
- *  'noindex, follow', and leave the sitemap until they carry
- *  real unique static body. Mirrors: scripts/prerender.mjs
+ *  main words) and english-course lessons / placement / game
+ *  detail pages (interactive value invisible in static HTML,
+ *  39-91 words). Superseded in part 21 Dec 2026 ("english thin
+ *  noindex", a5702dd1): speak unit/*, exam/*, daily, review,
+ *  roleplay and shop joined the noindex set in this function
+ *  AND both mirrors — units/exams no longer stay indexable;
+ *  only the course hub, guidebooks (real static body) and the
+ *  games hub do. /learn/practice[...] was then retired 22 Dec
+ *  2026 (301 to admissions; resolveRouteSeo returns null) — the
+ *  subject-hub pattern below is defence-in-depth only. Pages
+ *  stay LIVE for students with their own self-canonical, carry
+ *  robots 'noindex, follow', and leave the sitemap until they
+ *  carry real unique static body. Mirrors: scripts/prerender.mjs
  *  isSitemapExcludedThinPath() and functions/[[path]].js
  *  isNoindexPath(). Book detail pages: bookSeoData() below. */
 export const NOINDEX_COMPOSITE_NEWS_PATHS = new Set([
@@ -5039,7 +5048,9 @@ function breadcrumbFor(
   // uses the translated home crumb when one exists.
   const homeName = routeSeoForLang('/', lang)?.crumb ?? (lang === 'bn' ? 'হোম' : 'Home');
   const items: unknown[] = [
-    { '@type': 'ListItem', position: 1, name: homeName, item: `${SITE_URL}/${lang}/` },
+    // No trailing slash (23 Dec 2026): /{lang}/ 301s to /{lang},
+    // which is the canonical home — the crumb must point there.
+    { '@type': 'ListItem', position: 1, name: homeName, item: `${SITE_URL}/${lang}` },
   ];
   const parts = path.split('/').filter(Boolean);
   let acc = '';
@@ -5074,6 +5085,14 @@ const OPPORTUNITY_SEO_TITLES: Record<string, { bn: string; en: string }> = {
   'global-ugrad-2027': { bn: 'Global UGRAD এক্সচেঞ্জ প্রোগ্রাম ২০২৭-২৮', en: 'Global UGRAD Exchange Program 2027–2028' },
   'cern-openlab-summer-2027': { bn: 'CERN openlab গ্রীষ্মকালীন প্রোগ্রাম ২০২৭', en: 'CERN openlab Summer Student Programme 2027' },
   'oxford-clarendon-2027': { bn: 'অক্সফোর্ড ক্ল্যারেনডন ফান্ড বৃত্তি ২০২৭', en: 'Oxford Clarendon Fund Scholarships 2027' },
+  // 23 Dec 2026 daily-update listings (seed display titles >60
+  // with the brand suffix; short SEO forms only, page copy kept).
+  'isdb-icf-undergraduate-scholarship-2027': { bn: 'IsDB ICF স্নাতক বৃত্তি ২০২৭–২৮', en: 'IsDB ICF Undergraduate Scholarship 2027-28' },
+  'aspire-leaders-program-2027': { bn: 'Aspire Leaders Program ২০২৭', en: 'Aspire Leaders Program 2027' },
+  'hansen-leadership-institute-2027': { bn: 'Hansen Leadership Institute ২০২৭', en: 'Hansen Leadership Institute 2027' },
+  'ernst-mach-grant-austria-2027': { bn: 'Ernst Mach Grant ২০২৭/২৮ — অস্ট্রিয়া', en: 'Ernst Mach Grant 2027/28 — Austria' },
+  'tue-scholarship-for-excellence-2027': { bn: 'TU/e Scholarship for Excellence ২০২৭', en: 'TU/e Scholarship for Excellence 2027' },
+  'waseda-gsaps-mext-2027': { bn: 'Waseda GSAPS MEXT বৃত্তি ২০২৭', en: 'Waseda GSAPS MEXT Scholarship 2027' },
 };
 
 /**
@@ -5548,7 +5567,6 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       const fromDef = findUnitDef(pair.category, pair.from);
       const toDef = findUnitDef(pair.category, pair.to);
       if (fromDef && toDef) {
-        const label = CATEGORY_LABELS[pair.category];
         entry = {
           title: `${fromDef.bn} থেকে ${toDef.bn} | Eduvelto`,
           description: `${fromDef.bn} থেকে ${toDef.bn} রূপান্তর করুন — বিনামূল্যের কনভার্টার। Eduvelto।`,
@@ -5557,7 +5575,18 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
           descriptionEn: `Convert ${fromDef.en} to ${toDef.en} — free online converter. Eduvelto.`,
           crumbEn: `${fromDef.en} to ${toDef.en}`,
         };
-        crumbs = lang === 'bn' ? ['দৈনন্দিন জীবন', label.bn] : ['Everyday Life', label.en];
+        // Breadcrumb (23 Dec 2026): the pair lives under Tools →
+        // Unit Converter (the trail the page itself renders), not
+        // Everyday Life → category — the old generic crumbs pointed
+        // at /convert and at the page itself. Explicit crumbPaths
+        // because the trail segments are not part of the pair URL.
+        // This is the single BreadcrumbList source; ConvertPairPage
+        // must not emit its own (duplicate, 23 Dec audit).
+        crumbs =
+          lang === 'bn'
+            ? ['টুলস', 'একক কনভার্টার', entry.crumb]
+            : ['Tools', 'Unit Converter', entry.crumbEn];
+        crumbPaths = ['/tools', '/tools/unit-converter', path];
       }
     }
   }
@@ -6618,23 +6647,15 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     });
   }
   if (path === '/store') {
-    // Product JSON-LD (5 Dec 2026, store SEO — owner order 5 Dec
-    // 07:35, the 20 sellable Job + Admission PDFs first): one
-    // Product per store product, built from the same STORE_PRODUCTS
-    // + STORE_BDT the page renders, so the markup can never drift
-    // from the page — name, price in BDT, availability and the
-    // store URL with the product anchor (each card carries
-    // id={product.id}, and the Primary landing links /bn/store#p10).
-    // Description is the product's own line in the page language;
-    // the name stays English on both languages, like the page.
-    // Merchant listings (5 Dec 2026, GSC live test — all 26 blocks
-    // invalid without an image): image + brand + sku. The store
-    // has NO per-product images — the cards are text-only
-    // (StorePage renders no product <img>) — so every Product
-    // uses the site og-image, verified live 200 (56,237 B,
-    // image/jpeg) at https://eduvelto.com/og-image.jpg. Never
-    // invent a per-product image URL; if real product images are
-    // added later, point image at the product's own file instead.
+    // ItemList, not 99 Product blocks (23 Dec 2026 audit): the hub
+    // used to emit one full Product per product (99 blocks,
+    // ~264 KB HTML). Listing-page Product markup rarely earns
+    // product rich results — those belong to each product's own
+    // landing page, which keeps its Product + offer below — so
+    // the hub now lists name + landing URL per product, like the
+    // jobs/learn hubs. Built from the same STORE_PRODUCTS the
+    // page renders, so it cannot drift; the name stays English
+    // on both languages, like the page cards.
     // FAQPage (12 Dec 2026, circular notes): mirrors the FAQ
     // section StorePage renders — same Q&A, both languages.
     jsonLd.push({
@@ -6651,7 +6672,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         {
           '@type': 'Question',
           name: lang === 'bn' ? 'নোটগুলোর দাম কত এবং কীভাবে পাবো?' : 'How much do the notes cost and how do I get them?',
-          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বেশিরভাগ নোট ৳১৫০; প্রতিটি পণ্যের দাম তার নিজের পাতায় দেওয়া আছে। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।' : 'Most notes cost ৳150; each product shows its own price on its page. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+          acceptedAnswer: { '@type': 'Answer', text: lang === 'bn' ? 'বেশিরভাগ নোট ৳১৫০; প্রতিটি পণ্যের দাম তার নিজের পাতায় দেওয়া আছে। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।' : 'Selected products show a USD price and can be bought through international checkout for instant download. Products without a USD price yet can be ordered by messaging us on WhatsApp. Buying from Bangladesh? Open the Bangla store for local payment.' },
         },
         {
           '@type': 'Question',
@@ -6660,34 +6681,18 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
         },
       ],
     });
-    for (const product of STORE_PRODUCTS) {
-      // Each product's own landing page (15 Dec 2026) is its URL —
-      // no longer the store-grid anchor.
-      const landingUrl = `${SITE_URL}/${lang}${storeLandingPath(product)}`;
-      jsonLd.push({
-        '@context': 'https://schema.org',
-        '@type': 'Product',
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: lang === 'bn' ? 'ডিজিটাল স্টোরের পণ্য' : 'Digital Store Products',
+      itemListElement: STORE_PRODUCTS.map((product, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
         name: product.nameEn,
-        description: lang === 'bn' ? product.lineBn : product.lineEn,
-        url: landingUrl,
-        image: OG_IMAGE_URL,
-        brand: { '@type': 'Brand', name: 'Eduvelto' },
-        sku: product.id,
-        // Withdrawn products carry no offer at all — no price, no
-        // InStock claim for something that is not sold.
-        ...(isStoreProductOnSale(product)
-          ? {
-              offers: {
-                '@type': 'Offer',
-                url: landingUrl,
-                priceCurrency: 'BDT',
-                price: STORE_BDT[product.id],
-                availability: 'https://schema.org/InStock',
-              },
-            }
-          : {}),
-      });
-    }
+        // Each product's own landing page (15 Dec 2026) is its URL.
+        url: `${SITE_URL}/${lang}${storeLandingPath(product)}`,
+      })),
+    });
   }
   const storeLandingMatch = path.match(/^\/store\/([^/]+)$/);
   const storeLandingProduct = storeLandingMatch
@@ -6709,7 +6714,12 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
       image: OG_IMAGE_URL,
       brand: { '@type': 'Brand', name: 'Eduvelto' },
       sku: product.id,
-      ...(isStoreProductOnSale(product)
+      // Payment separation (23 Dec 2026): bn offer is the BDT
+      // price; en offer is USD only where a real USD (Gumroad)
+      // checkout exists — otherwise offers is omitted entirely
+      // rather than advertising a BDT price to en readers or
+      // inventing a USD one. Withdrawn: no offer either language.
+      ...(isStoreProductOnSale(product) && lang === 'bn'
         ? {
             offers: {
               '@type': 'Offer',
@@ -6719,7 +6729,17 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
               availability: 'https://schema.org/InStock',
             },
           }
-        : {}),
+        : isStoreProductOnSale(product) && hasUsdCheckout(product)
+          ? {
+              offers: {
+                '@type': 'Offer',
+                url: canonical,
+                priceCurrency: 'USD',
+                price: product.priceUsd,
+                availability: 'https://schema.org/InStock',
+              },
+            }
+          : {}),
     });
     jsonLd.push({
       '@context': 'https://schema.org',

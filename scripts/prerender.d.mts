@@ -30,6 +30,8 @@ export type PrerenderBook = {
   paperCode?: string;
   chapterCount?: number;
   questionCount?: number;
+  /** Set by buildBookPayload only (boolean, never a count). */
+  hasMoreChapters?: boolean;
   bilingual?: boolean;
   educationType?: string;
   credit?: number;
@@ -60,7 +62,7 @@ export type PayloadClassLevel = {
 export type PayloadHomePopularBook = {
   id: string;
   title: string;
-  questionCount: number;
+  questionCount?: number;
   classLevel?: string;
   department?: string;
   subject?: string;
@@ -70,8 +72,8 @@ export type PayloadHomePopularBook = {
 export type PayloadClassSubject = {
   name: string;
   bookCount: number;
-  questionCount: number;
-  chapterCount: number;
+  questionCount?: number;
+  chapterCount?: number;
 };
 
 export type InitialDataPayload =
@@ -84,8 +86,8 @@ export type InitialDataPayload =
       slug: string;
       books: PrerenderBook[];
       bookCount: number;
-      totalQuestions: number;
-      totalChapters: number;
+      totalQuestions?: number;
+      totalChapters?: number;
       subjects: PayloadClassSubject[];
     }
   | {
@@ -155,7 +157,7 @@ export function buildInitialDataScriptTag(payload: InitialDataPayload): string;
 export function insertInitialDataScript(html: string, tag: string): string;
 export function toPayloadBook(book: PrerenderBook): PrerenderBook;
 export function toPayloadChapter(chapter: PrerenderChapter): PrerenderChapter;
-export function buildBookPayload(path: string, book: PrerenderBook, previewChapters: PrerenderChapter[]): Extract<InitialDataPayload, { kind: 'book' }>;
+export function buildBookPayload(path: string, book: PrerenderBook, previewChapters?: PrerenderChapter[]): Extract<InitialDataPayload, { kind: 'book' }>;
 export function buildLibraryPayload(path: string, books: PrerenderBook[]): Extract<InitialDataPayload, { kind: 'library' }>;
 export function buildClassIndexPayload(path: string, books: PrerenderBook[]): Extract<InitialDataPayload, { kind: 'class-index' }>;
 export function booksForClassLevel(books: PrerenderBook[], slug: string): PrerenderBook[];
@@ -167,7 +169,8 @@ export function buildClassDetailPayload(
 export function buildHomePayload(path: string, books: PrerenderBook[]): Extract<InitialDataPayload, { kind: 'home' }>;
 export function buildBookHead(book: PrerenderBook, lang: string): string;
 export function buildBookSummary(book: PrerenderBook, lang: string): string;
-export function buildBookSummaryHtml(book: PrerenderBook, lang: string): string;
+export function buildBookSummaryHtml(book: PrerenderBook, lang: string, chapters?: PrerenderChapter[]): string;
+export function previewChaptersByBook(chapters: PrerenderChapter[]): Map<string, PrerenderChapter[]>;
 export function rewriteInternalHrefs(html: string, lang: string): string;
 // Sitemap input entries are one per bare path, keyed by the bn
 // canonical, with a locale key ONLY for locales the page is
@@ -176,7 +179,10 @@ export function rewriteInternalHrefs(html: string, lang: string): string;
 // <loc> per indexable locale (21 Dec 2026, lane E), every version
 // carrying the same reciprocal hreflang alternate set. Noindexed
 // locales get neither a <loc> nor an alternate.
-export type SitemapEntry = { loc: string; bn: string; en?: string; lastmod?: string; [lang: string]: string | undefined };
+// bn is optional: an en-only non-tool entry must still partition
+// into sitemap-bd.xml (23 Dec 2026 dedupe — the union file is no
+// longer advertised, so dropping it would lose submission).
+export type SitemapEntry = { loc: string; bn?: string; en?: string; lastmod?: string; [lang: string]: string | undefined };
 export function expandSitemapEntries(urls: SitemapEntry[]): SitemapEntry[];
 export function buildSitemapXml(urls: SitemapEntry[]): string;
 export function splitSitemapUrls(urls: SitemapEntry[]): { tools: SitemapEntry[]; bd: SitemapEntry[] };

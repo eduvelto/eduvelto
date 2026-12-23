@@ -6839,31 +6839,7 @@
   "isVerified": false,
   "status": "NEEDS-REVIEW"
  },
- {
-  "id": "PYQ-GSTA-832",
-  "exam": "GST",
-  "unit": "A",
-  "subject": "English",
-  "subjectSlug": "english",
-  "topic": "English Grammar & Vocabulary",
-  "difficulty": "medium",
-  "question": "He is a person of no importance. Here 'no importance' is a/an ___ phrase.",
-  "options": [
-   "adjective",
-   "noun",
-   "adverb",
-   "Preposition"
-  ],
-  "correctOptionIndex": 0,
-  "correctAnswer": "adjective",
-  "explanation": "The correct answer is ‘adjective’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-  "source": "GST A Unit 2023-2024 — https://drive.google.com/drive/folders/1Amli3oHeFkR4HGn_QNl3n6D3AmXLWDpu (GST All Unit Question Bank PPTX, Ten Minute School)",
-  "sourceType": "mirror-not-official",
-  "isPreviousYear": true,
-  "isVerified": false,
-  "status": "NEEDS-REVIEW"
- },
- {
+  {
   "id": "PYQ-GSTA-833",
   "exam": "GST",
   "unit": "A",

@@ -24,6 +24,7 @@ import {
   type StoreReceipt,
 } from '../lib/store';
 import { relatedStoreProductIds } from '../lib/storeRelated';
+import { storeBridgePath } from '../lib/storeLanding';
 import {
   ComplaintModal,
   DISPLAY_PRODUCTS,
@@ -134,21 +135,27 @@ export default function MedicalNotePage() {
         }}
       >
         <p style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>
-          {priceShown}
+          {lang === 'bn' ? priceShown : 'International checkout coming soon'}
           <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--muted)' }}>
             {t({ bn: ' — PDF ডাউনলোড', en: ' — PDF download' })}
           </span>
         </p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
-          <button
-            type="button"
-            className="ev-btn"
-            data-buy={PRODUCT.id}
-            onClick={() => setBuyProduct(PRODUCT)}
-            style={{ fontWeight: 700 }}
-          >
-            {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
-          </button>
+          {lang === 'bn' ? (
+            <button
+              type="button"
+              className="ev-btn"
+              data-buy={PRODUCT.id}
+              onClick={() => setBuyProduct(PRODUCT)}
+              style={{ fontWeight: 700 }}
+            >
+              {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
+            </button>
+          ) : (
+            <Link className="ev-btn" data-buy-contact={PRODUCT.id} to="/whatsapp" style={{ fontWeight: 700 }}>
+              Ask on WhatsApp
+            </Link>
+          )}
           {PRODUCT.samplePath ? (
             <a
               className="ev-btn ev-btn-sm"
@@ -160,24 +167,34 @@ export default function MedicalNotePage() {
               {t({ bn: 'ফ্রি নমুনা দেখুন', en: 'View free sample' })}
             </a>
           ) : null}
-          <button
-            type="button"
-            className="ev-btn ev-btn-sm"
-            data-complaint={PRODUCT.id}
-            onClick={() => setComplaintProduct(PRODUCT)}
-          >
-            {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
-          </button>
+          {lang === 'bn' ? (
+            <button
+              type="button"
+              className="ev-btn ev-btn-sm"
+              data-complaint={PRODUCT.id}
+              onClick={() => setComplaintProduct(PRODUCT)}
+            >
+              {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
+            </button>
+          ) : null}
         </div>
         <p style={{ margin: '12px 0 0', lineHeight: 1.8, fontSize: 15 }}>
           {t({
             bn: 'কেনার ধাপ: “বিকাশ/নগদে কিনুন” চাপুন — পেমেন্টের নম্বর দেখাবে; Send Money করে TrxID দিন — যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করুন। সমস্যা হলে ',
-            en: 'How to buy: tap “Buy with bKash/Nagad” — it shows the payment number; send the money and enter the TrxID — download the PDF right after the check. If anything goes wrong, ',
+            en: 'International checkout for this note is coming soon — message us to order, or open the Bangla store from the link below. If anything goes wrong, ',
           })}
           <Link to="/whatsapp" style={{ fontWeight: 700 }}>
             {t({ bn: 'WhatsApp-এ মেসেজ করুন', en: 'message us on WhatsApp' })}
           </Link>
           {t({ bn: '।', en: '.' })}
+        </p>
+        <p style={{ margin: '8px 0 0', fontSize: 15 }}>
+          <a data-store-bridge={PRODUCT.id} href={storeBridgePath(PRODUCT, lang === 'bn' ? 'bn' : 'en')}>
+            {t({
+              bn: 'বাংলাদেশের বাইরে থেকে কিনতে চাইলে English store দেখুন',
+              en: 'Buying from Bangladesh? Open the Bangla store',
+            })}
+          </a>
         </p>
       </section>
 
@@ -266,7 +283,7 @@ export default function MedicalNotePage() {
         {[
           {
             q: { bn: 'নোটটির দাম কত এবং কীভাবে পাবো?', en: 'How much does the note cost and how do I get it?' },
-            a: { bn: 'দাম ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'It costs ৳150. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+            a: { bn: 'দাম ৳১৫০। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'International checkout for this note is coming soon — message us on WhatsApp to order. Buying from Bangladesh? Open the Bangla store for local payment.' },
           },
           {
             q: { bn: 'কেনার আগে নোটটি দেখা যাবে?', en: 'Can I see the note before buying?' },
@@ -282,11 +299,11 @@ export default function MedicalNotePage() {
           },
           {
             q: { bn: 'ফেরত পাওয়া যাবে?', en: 'Can I get a refund?' },
-            a: { bn: 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।', en: 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.' },
+            a: { bn: 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।', en: 'For a download problem, wrong file or damaged file, message us on WhatsApp with payment proof — after checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.' },
           },
           {
             q: { bn: 'ডাউনলোডে সমস্যা হলে কী করবো?', en: 'What if the download fails?' },
-            a: { bn: 'এই পেজের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান অথবা WhatsApp-এ মেসেজ করুন — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে।', en: 'Use the “File a Complaint” button on this page with payment proof, or message us on WhatsApp — after checking, we will provide the correct file again.' },
+            a: { bn: 'এই পেজের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান অথবা WhatsApp-এ মেসেজ করুন — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে।', en: 'Message us on WhatsApp with payment proof — after checking, we will provide the correct file again.' },
           },
         ].map((item, i) => (
           <details key={i} style={{ border: '1px solid var(--line)', borderRadius: 10, padding: '10px 12px', marginBottom: 8 }}>
@@ -334,7 +351,7 @@ export default function MedicalNotePage() {
         <p style={{ lineHeight: 1.8 }}>
           {t({
             bn: 'মেডিকেল নোটের পাশাপাশি ডিজিটাল স্টোরের বাকি সব PDF ও নোটও এখানে আছে — চাকরি, ভর্তি ও অন্যান্য প্রস্তুতির জন্য। যেটিতে ফ্রি নমুনা আছে, কেনার আগে দেখে নিন; প্রতিটিই বিকাশ/নগদে কিনে তৎক্ষণাৎ ডাউনলোড করা যায়।',
-            en: 'Alongside the medical note, every other PDF and note from the Digital Store is listed here — for job, admission and other preparation. Where a free sample exists, view it before buying; each one can be bought with bKash/Nagad and downloaded right away.',
+            en: 'Alongside the medical note, every other PDF and note from the Digital Store is listed here — for job, admission and other preparation. Where a free sample exists, view it before buying; selected products have USD international checkout.',
           })}
         </p>
         <div

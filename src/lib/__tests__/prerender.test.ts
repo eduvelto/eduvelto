@@ -499,22 +499,31 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     expect(xml).toContain('<lastmod>2026-12-20</lastmod>');
   });
 
-  it('splitSitemapUrls partitions tools vs bd; index lists all three (hybrid silo, 22 Dec 2026)', () => {
+  it('splitSitemapUrls partitions tools vs bd with no overlap; index lists only the two (23 Dec 2026 dedupe)', () => {
     const urls = [
       { loc: 'https://eduvelto.com/bn/tools/word-counter', bn: 'https://eduvelto.com/bn/tools/word-counter', en: 'https://eduvelto.com/en/tools/word-counter' },
       { loc: 'https://eduvelto.com/bn/jobs/bcs', bn: 'https://eduvelto.com/bn/jobs/bcs', en: 'https://eduvelto.com/en/jobs/bcs' },
       { loc: 'https://eduvelto.com/bn/dictionary/be', bn: 'https://eduvelto.com/bn/dictionary/be' },
+      // En-only non-tool entry must still land in bd — the index no
+      // longer lists the union sitemap.xml, so a dropped entry here
+      // would leave submission entirely.
+      { loc: 'https://eduvelto.com/en/guides/x', en: 'https://eduvelto.com/en/guides/x' },
     ];
     const { tools, bd } = splitSitemapUrls(urls);
     expect(tools.map((u) => u.loc)).toEqual(['https://eduvelto.com/bn/tools/word-counter']);
     expect(bd.map((u) => u.loc)).toEqual([
       'https://eduvelto.com/bn/jobs/bcs',
       'https://eduvelto.com/bn/dictionary/be',
+      'https://eduvelto.com/en/guides/x',
     ]);
+    // Partition: union is the whole set, intersection empty — no
+    // URL is submitted twice.
+    expect(tools.length + bd.length).toBe(urls.length);
     const index = buildSitemapIndexXml();
-    for (const n of ['sitemap.xml', 'sitemap-tools.xml', 'sitemap-bd.xml']) {
+    for (const n of ['sitemap-tools.xml', 'sitemap-bd.xml']) {
       expect(index).toContain(`<loc>https://eduvelto.com/${n}</loc>`);
     }
+    expect(index).not.toContain('<loc>https://eduvelto.com/sitemap.xml</loc>');
   });
 
   it('parseSlugVerifiedDates never borrows the next entry date', () => {
@@ -545,11 +554,13 @@ describe('buildSitemapXml / buildRobotsTxt', () => {
     expect(robots).toContain('Disallow: /app/');
     expect(robots).not.toContain('Disallow: /login');
     expect(robots).not.toContain('Disallow: /register');
-    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap.xml');
-    // Hybrid silo (22 Dec 2026): index + tools + bd sitemaps in robots.
+    // Only the index is advertised (23 Dec 2026): naming the
+    // children or the union sitemap.xml submitted every URL twice.
     expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-index.xml');
-    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-tools.xml');
-    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-bd.xml');
+    expect(robots).not.toContain('Sitemap: https://eduvelto.com/sitemap.xml');
+    expect(robots).not.toContain('Sitemap: https://eduvelto.com/sitemap-tools.xml');
+    expect(robots).not.toContain('Sitemap: https://eduvelto.com/sitemap-bd.xml');
+    expect(robots.match(/^Sitemap:/gm)).toHaveLength(1);
     expect(robots).not.toContain('Disallow: /books/');
   });
 
@@ -867,7 +878,9 @@ describe('__INITIAL_DATA__ payload builders', () => {
     expect(payload?.bookCount).toBe(37);
     expect(payload?.books).toHaveLength(20); // dashboard page size
     expect(payload?.subjects.reduce((s, x) => s + x.bookCount, 0)).toBe(37);
-    expect(payload?.totalChapters).toBeGreaterThan(0);
+    // No counts in public payloads (23 Dec 2026).
+    expect(payload).not.toHaveProperty('totalChapters');
+    expect(JSON.stringify(payload)).not.toContain('questionCount');
     // Every carried book belongs to the level; no question content.
     for (const b of payload?.books ?? []) {
       expect(b.educationType).toBe('HSC');
@@ -1263,7 +1276,10 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 89 after word-family batch-03 (19 Dec 2026, -4 thin).
     // 85 after cefr batch-03 + word-family batch-04 (19 Dec 2026, -4 thin).
     // 83 after whichever/thou verified synonyms (19 Dec 2026).
-    expect(thinSlugs.size).toBe(83);
+    // 13 after the 22 Dec 2026 enrichment batches (generated
+    // dictionaryThinWords.ts: 13 thin of 6,865, all proper nouns
+    // Allan...Sara; fatigue/gastric/etc. below are complete now).
+    expect(thinSlugs.size).toBe(13);
     expect(thinSlugs.has('color')).toBe(false);
     expect(thinSlugs.has('communist')).toBe(false);
     expect(thinSlugs.has('developed')).toBe(false);
@@ -1277,13 +1293,17 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     expect(thinSlugs.has('sometime')).toBe(false);
     expect(thinSlugs.has('teen')).toBe(false);
     expect(thinSlugs.has('upward')).toBe(false);
-    expect(thinSlugs.has('aah')).toBe(true);
+    // aah/the were thin in the 83 set; both are complete in the
+    // 22 Dec generated set — the 13 remaining thin are proper nouns.
+    expect(thinSlugs.has('aah')).toBe(false);
+    expect(thinSlugs.has('allan')).toBe(true);
+    expect(thinSlugs.has('sara')).toBe(true);
     expect(thinSlugs.has('academic')).toBe(false);
     expect(thinSlugs.has('across')).toBe(false);
     expect(thinSlugs.has('after')).toBe(false);
     expect(thinSlugs.has('all')).toBe(false);
     expect(thinSlugs.has('book')).toBe(false);
-    expect(thinSlugs.has('the')).toBe(true);
+    expect(thinSlugs.has('the')).toBe(false);
     expect(thinSlugs.has('abandon')).toBe(false);
     expect(thinSlugs.has('be')).toBe(false);
     const wordsJson = [

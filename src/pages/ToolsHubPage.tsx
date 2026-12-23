@@ -26,7 +26,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from '../components/LangLink';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell } from '../components/PageShell';
-import { ToolIcon } from '../components/ToolIcon';
+import { ToolIcon, ToolIconSprite, toolIconFor, type ToolIconName } from '../components/ToolIcon';
 import { TOOLS_META, TOOL_CATEGORY_META, type ToolMeta } from '../lib/toolsMeta';
 import { toolMetaForLang } from '../lib/toolsMetaI18n';
 import { toolDisplayName } from './tools/toolPageShell';
@@ -160,43 +160,74 @@ export default function ToolsHubPage() {
     .map((slug) => TOOLS_META.find((tool) => tool.slug === slug))
     .filter((tool): tool is ToolMeta => Boolean(tool) && !isHubDelistedToolSlug(tool!.slug));
 
+  // Icon sprite (23 Dec 2026 perf): every glyph any hub card can
+  // show — popular, recent, all categories AND any search result —
+  // defined once; cards reference it with <use>. Computed from the
+  // full non-delisted list (not the filtered sections) so a search
+  // can never surface a card whose glyph is missing. Every tool
+  // stays linked in the initial HTML exactly as before; only the
+  // per-card markup shrinks.
+  const spriteNames = useMemo<ToolIconName[]>(() => {
+    const names = new Set<ToolIconName>();
+    for (const tool of TOOLS_META) {
+      if (!isHubDelistedToolSlug(tool.slug)) names.add(toolIconFor(tool.slug, tool.category));
+    }
+    return [...names];
+  }, []);
+
   const renderToolCard = (tool: ToolMeta) => {
     const tm = toolMetaForLang(tool, lang);
     return (
-      <Link key={tool.slug} to={langUrl(`/tools/${tool.slug}`, lang)} className="ev-card tools-hub-card tools-hub-card-link">
-        <ToolIcon slug={tool.slug} category={tool.category} size={44} style={{ marginBottom: 10 }} />
+      <Link key={tool.slug} to={langUrl(`/tools/${tool.slug}`, lang)} className="ev-card tools-hub-card-link">
+        <ToolIcon slug={tool.slug} category={tool.category} sprite />
         <strong className="tools-hub-card-title">{toolDisplayName(tool)}</strong>
-        <span className="tools-hub-desc tools-hub-card-desc">{t({ bn: tool.descriptionBn, en: tm.description })}</span>
-        <span className="tools-hub-card-open">{t({ bn: 'খুলুন →', en: 'Open →' })}</span>
+        <span className="tools-hub-desc">{t({ bn: tool.descriptionBn, en: tm.description })}</span>
       </Link>
     );
   };
 
   return (
     <PageShell titleBn="ফ্রি অনলাইন টুলস" titleEn="Free Online Tools" wide hideTitle>
+      {/* Perf (23 Dec 2026): glyph sprite defined once for all
+          ~630 cards (see spriteNames above). */}
+      <ToolIconSprite names={spriteNames} />
       <style>{`
         .tools-hub-search:focus { border-color: var(--teal) !important; box-shadow: 0 0 0 3px var(--teal-soft); outline: none; }
-        .tools-hub-card { transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease; }
-        .tools-hub-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--line-strong); }
-        .tools-hub-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-        .tools-hub-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         /* Slice D (18 Dec 2026): card chrome as classes, not per-card
            inline styles — inline style attributes were ~406KB of the
            ~830KB prerendered /en/tools HTML (643 cards). Same look,
-           same links, every tool still in the static HTML. */
+           same links, every tool still in the static HTML.
+           Perf (23 Dec 2026): one class per element (was two-three),
+           sprite <use> icons sized here (no per-card inline style),
+           and the "Open" label is ::after content set once below
+           instead of a span repeated on every card. The label text
+           is a fixed bn/en string with no quotes/backslashes, safe
+           to interpolate into the CSS content value. */
         .tools-hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
         .tools-hub-card-link { display: block; text-decoration: none; color: var(--heading); min-height: 44px; }
+        /* .tools-hub-card = recent-tools chips (few, inline-styled). */
+        .tools-hub-card-link, .tools-hub-card { transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease; }
+        .tools-hub-card-link:hover, .tools-hub-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--line-strong); }
+        .tools-hub-card-link:focus-visible, .tools-hub-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+        .tools-hub-card-link::after { content: "${t({ bn: 'খুলুন →', en: 'Open →' })}"; display: block; color: var(--teal-text); font-weight: 700; font-size: 14px; margin-top: 10px; }
+        .tools-hub-card-link .ev-tool-tile { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 10px; }
+        .tools-hub-card-link .ev-tool-tile svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: #fff; }
         .tools-hub-card-title { display: block; font-size: 16px; font-family: var(--font-head); }
-        /* No display here: .tools-hub-desc's -webkit-box must win or
-           the 2-line clamp does nothing (the old inline display:block
-           silently broke the clamp). */
-        .tools-hub-card-desc { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.5; }
-        .tools-hub-card-open { display: block; color: var(--teal-text); font-weight: 700; font-size: 14px; margin-top: 10px; }
+        /* display:-webkit-box must stay or the 2-line clamp does
+           nothing (the old inline display:block broke the clamp). */
+        .tools-hub-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.5; }
         .tools-hub-cat-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 28px 0 4px; }
         .tools-hub-cat-title { font-family: var(--font-head); font-size: 20px; color: var(--heading); margin: 0; }
         .tools-hub-cat-link { color: var(--teal-text); font-weight: 700; font-size: 14px; }
         .tools-hub-cat-bar { width: 48px; height: 4px; border-radius: 2px; margin: 0 0 6px; }
         .tools-hub-cat-blurb { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+        /* Offscreen category sections skip layout/paint until near
+           the viewport (content-visibility:auto keeps them in the
+           DOM, find-in-page and anchor jumps still work). The
+           intrinsic-size estimate is set inline per section from
+           its tool count; "auto" makes the browser remember the
+           real height after first render. */
+        .tools-hub-section { content-visibility: auto; }
       `}</style>
 
       {/* Hero band */}
@@ -334,7 +365,15 @@ export default function ToolsHubPage() {
         sections.map(({ category, tools }, index) => {
           const accent = ACCENTS[index % ACCENTS.length];
           return (
-            <section key={category.key} aria-labelledby={`tools-${category.key}`}>
+            <section
+              key={category.key}
+              aria-labelledby={`tools-${category.key}`}
+              className={q === '' ? 'tools-hub-section' : undefined}
+              // Rough height estimate (heading + ~3 cards/row at
+              // ~190px) so the scrollbar stays sane while offscreen
+              // sections are skipped; search results render eagerly.
+              style={q === '' ? { containIntrinsicSize: `auto ${120 + Math.ceil(tools.length / 3) * 190}px` } : undefined}
+            >
               <div className="tools-hub-cat-head">
                 <h2 id={`tools-${category.key}`} className="tools-hub-cat-title">
                   {tx(category.titleBn, category.titleEn, CATEGORY_ES[category.key]?.title ?? category.titleEn)}

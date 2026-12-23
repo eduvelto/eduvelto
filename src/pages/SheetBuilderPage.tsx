@@ -32,6 +32,7 @@ import {
   clearQpgFlowPrefill,
   defaultPaperSetup,
   loadQpgFlowPrefill,
+  qpgChapterMcqCount,
   qpgChaptersFor,
   qpgClassesFor,
   qpgSubjectsFor,
@@ -279,7 +280,7 @@ export default function SheetBuilderPage() {
                   {/* Per-chapter wording (29 Nov 2026): only the BCS
                       English batch chapter is owner-verified; every
                       Academic chapter is practice. */}
-                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>{chapter.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন: {chapter.verifiedCount}টি</span>
+                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>{chapter.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} প্রশ্ন: {qpgChapterMcqCount(chapter)}টি</span>
                   {entry ? (
                     <Button
                       variant="outline"
@@ -287,7 +288,7 @@ export default function SheetBuilderPage() {
                     >
                       পুরো অধ্যায়
                     </Button>
-                  ) : chapter.verifiedCount > 0 ? (
+                  ) : qpgChapterMcqCount(chapter) > 0 ? (
                     <Button variant="outline" onClick={() => void buildSheet('whole-chapter')}>
                       পুরো অধ্যায়ের শিট (অনুশীলন প্রশ্ন)
                     </Button>

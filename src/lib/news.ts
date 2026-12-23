@@ -57,10 +57,17 @@
 //   3 Dec Thu, 4 Dec Fri, 5 Dec Sat, 8 Dec Tue, 18 Dec Fri,
 //   14 Mar 2027 Sun, 15 Apr 2027 Thu.
 
+/** Edition separation (23 Dec 2026 audit): Bangladesh Edition vs
+ *  World News. Derived from the item's category by newsEdition()
+ *  unless an item sets it explicitly. */
+export type NewsEdition = 'bangladesh' | 'world';
+
 export interface NewsItem {
   slug: string;
   categoryBn: string;
   categoryEn: string;
+  /** Explicit edition override; normally derived from categoryEn. */
+  edition?: NewsEdition;
   /** ISO date of the event / source report — not the draft date. */
   date: string;
   headlineBn: string;
@@ -3113,4 +3120,42 @@ export function newsCategories(lang: 'bn' | 'en'): string[] {
 /** News items sorted newest first (by event date). */
 export function newsSorted(): NewsItem[] {
   return [...NEWS_ITEMS].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+/** Categories that belong to World News; every other known category
+ *  is Bangladesh Edition. A test pins that every item's categoryEn
+ *  is in one of the two sets, so a new category cannot silently
+ *  land in the wrong edition. */
+export const WORLD_NEWS_CATEGORIES: ReadonlySet<string> = new Set([
+  'World Universities',
+  'Scholarships',
+  'International',
+  'World News',
+]);
+export const BANGLADESH_NEWS_CATEGORIES: ReadonlySet<string> = new Set([
+  'Admissions',
+  'Jobs',
+  'Exams',
+  'Exam Results',
+  'Education',
+  'Education News',
+  'Bangladesh News',
+  'Health',
+]);
+
+export function newsEdition(item: NewsItem): NewsEdition {
+  if (item.edition) return item.edition;
+  return WORLD_NEWS_CATEGORIES.has(item.categoryEn) ? 'world' : 'bangladesh';
+}
+
+/** Default edition per audience: Bangla hub opens on the
+ *  Bangladesh Edition, English hub on World News; the other
+ *  edition is one tap away on both. */
+export function defaultNewsEdition(lang: 'bn' | 'en'): NewsEdition {
+  return lang === 'bn' ? 'bangladesh' : 'world';
+}
+
+export function newsByEdition(edition: NewsEdition | 'all'): NewsItem[] {
+  const sorted = newsSorted();
+  return edition === 'all' ? sorted : sorted.filter((n) => newsEdition(n) === edition);
 }

@@ -6,7 +6,7 @@
   "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 561,
+  "count": 556,
   "questions": [
     {
       "id": "ADMQ-GST101",
@@ -4032,33 +4032,6 @@
       "source": ""
     },
     {
-      "id": "PYQ-GSTA-832",
-      "questionText": "He is a person of no importance. Here 'no importance' is a/an ___ phrase.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "adjective"
-        },
-        {
-          "letter": "B",
-          "text": "noun"
-        },
-        {
-          "letter": "C",
-          "text": "adverb"
-        },
-        {
-          "letter": "D",
-          "text": "Preposition"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "The correct answer is ‘adjective’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-      "topic": "English Grammar & Vocabulary",
-      "difficulty": "medium",
-      "source": ""
-    },
-    {
       "id": "PYQ-GSTA-833",
       "questionText": "Choose the correct forms of verbs to fill in the blanks (Questions 138-140). He claimed that he had never seen my uncle, but I know that he ___.",
       "options": [
@@ -4190,33 +4163,6 @@
       "correctLetter": "A",
       "explanation": "এই প্রশ্নের সঠিক উত্তর ‘defend’। English Vocabulary: Synonyms অংশের নিয়মটি মনে রাখলে এমন প্রশ্নে ভুল হয় না।",
       "topic": "English Vocabulary: Synonyms",
-      "difficulty": "medium",
-      "source": ""
-    },
-    {
-      "id": "PYQ-GSTB-393",
-      "questionText": "What is the correct part of speech of the underlined word? He was never the wiser for his experience.",
-      "options": [
-        {
-          "letter": "A",
-          "text": "pronoun"
-        },
-        {
-          "letter": "B",
-          "text": "Adjective"
-        },
-        {
-          "letter": "C",
-          "text": "Adverb"
-        },
-        {
-          "letter": "D",
-          "text": "Verb"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "The correct answer is ‘Adverb’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-      "topic": "English Parts of Speech",
       "difficulty": "medium",
       "source": ""
     },
@@ -4487,33 +4433,6 @@
       "correctLetter": "C",
       "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Daring’। English Vocabulary: Antonyms অংশের নিয়মটি মনে রাখলে এমন প্রশ্নে ভুল হয় না।",
       "topic": "English Vocabulary: Antonyms",
-      "difficulty": "medium",
-      "source": ""
-    },
-    {
-      "id": "PYQ-GSTB-359",
-      "questionText": "Mr. Qureshi is a university professor. Here 'university' is a",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Noun"
-        },
-        {
-          "letter": "B",
-          "text": "Determiner"
-        },
-        {
-          "letter": "C",
-          "text": "Noun adjective"
-        },
-        {
-          "letter": "D",
-          "text": "Pronominal adjective"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "The correct answer is ‘Noun adjective’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-      "topic": "English Grammar & Vocabulary",
       "difficulty": "medium",
       "source": ""
     },
@@ -5328,33 +5247,6 @@
       "source": ""
     },
     {
-      "id": "PYQ-GSTB-315",
-      "questionText": "What is the right synonym for 'Hallucinate'?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Daydream"
-        },
-        {
-          "letter": "B",
-          "text": "Sleep"
-        },
-        {
-          "letter": "C",
-          "text": "Sleepwalk"
-        },
-        {
-          "letter": "D",
-          "text": "Wonder"
-        }
-      ],
-      "correctLetter": "A",
-      "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Daydream’। English Vocabulary: Synonyms অংশের নিয়মটি মনে রাখলে এমন প্রশ্নে ভুল হয় না।",
-      "topic": "English Vocabulary: Synonyms",
-      "difficulty": "medium",
-      "source": ""
-    },
-    {
       "id": "PYQ-GSTB-316",
       "questionText": "He may call on the mayor tomorrow. Here 'Call on' means to-",
       "options": [
@@ -5405,33 +5297,6 @@
       "correctLetter": "C",
       "explanation": "এই প্রশ্নের সঠিক উত্তর ‘A tree stood here’। English Voice অংশের নিয়মটি মনে রাখলে এমন প্রশ্নে ভুল হয় না।",
       "topic": "English Voice",
-      "difficulty": "medium",
-      "source": ""
-    },
-    {
-      "id": "PYQ-GSTB-318",
-      "questionText": "Choose the appropriate pair of words that matches the relationship between Obstinate: Stubborn",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Kind: Harsh"
-        },
-        {
-          "letter": "B",
-          "text": "Prolonged: Quick"
-        },
-        {
-          "letter": "C",
-          "text": "Brilliant: Talented"
-        },
-        {
-          "letter": "D",
-          "text": "Expensive: Affordable"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "The correct answer is ‘Brilliant: Talented’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-      "topic": "English Grammar & Vocabulary",
       "difficulty": "medium",
       "source": ""
     },

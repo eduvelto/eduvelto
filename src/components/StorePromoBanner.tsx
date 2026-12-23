@@ -25,12 +25,12 @@ export default function StorePromoBanner({ kind }: { kind: 'job' | 'admission' }
         {kind === 'job' ? t({ bn: 'চলমান নিয়োগের নোট', en: 'Notes for current recruitments' }) : t({ bn: 'ভর্তি প্রস্তুতির প্রশ্নব্যাংক', en: 'Admission question banks' })}
       </h2>
       <p style={{ margin: '0 0 12px', lineHeight: 1.7, opacity: 0.94 }}>
-        {t({ bn: 'ফ্রি স্যাম্পল দেখে তারপর কিনুন। বিকাশ/নগদে পেমেন্টের পর PDF ডাউনলোড করা যায়।', en: 'View a free sample before buying. Download the PDF after bKash/Nagad payment.' })}
+        {t({ bn: 'ফ্রি স্যাম্পল দেখে তারপর কিনুন। বিকাশ/নগদে পেমেন্টের পর PDF ডাউনলোড করা যায়।', en: 'View a free sample before buying. Selected products have USD international checkout.' })}
       </p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         {items.map((item) => (
           <Link key={item.id} to={storeLandingPath(storeProductById(item.id as StoreProductId))} style={{ background: 'var(--surface-muted)', color: 'var(--heading)', borderRadius: 10, padding: '9px 12px', fontWeight: 700, textDecoration: 'none' }}>
-            {t(item)} · {price(STORE_BDT[item.id as keyof typeof STORE_BDT])}
+            {lang === 'bn' ? `${t(item)} · ${price(STORE_BDT[item.id as keyof typeof STORE_BDT])}` : t(item)}
           </Link>
         ))}
       </div>

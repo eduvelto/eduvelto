@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-13T03:43:39.920Z",
+  "generatedAt": "2026-12-23T02:57:54.841Z",
   "generator": "scripts/generate-practice-question-chunks.mjs",
-  "jobTotal": 17903,
-  "admissionTotal": 11963,
-  "total": 29866,
+  "jobTotal": 17902,
+  "admissionTotal": 11958,
+  "total": 29860,
   "jobGroups": 66,
   "admissionGroups": 67,
   "aiCheckedTotal": 3118,
@@ -275,7 +275,7 @@
       "examBn": "গুচ্ছ ভর্তি পরীক্ষা",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 561,
+      "count": 556,
       "file": "admission-gst-english.json"
     },
     {
@@ -815,7 +815,7 @@
       "examBn": "বিসিএস",
       "subject": "English",
       "subjectBn": "ইংরেজি",
-      "count": 653,
+      "count": 652,
       "file": "job-bcs-english.json"
     },
     {

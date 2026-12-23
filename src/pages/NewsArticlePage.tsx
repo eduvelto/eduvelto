@@ -17,7 +17,7 @@ import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { NEWS_HUB_PATH, NEWS_ITEMS, newsBySlug, newsPath } from '../lib/news';
+import { NEWS_HUB_PATH, NEWS_ITEMS, newsBySlug, newsEdition, newsPath } from '../lib/news';
 import { newsReaderGuide } from '../lib/thinGuideEnrichment';
 import { newsPrepLinks } from '../lib/newsPrepLinks';
 
@@ -101,6 +101,10 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
         {formatNewsDate(data.date, viewLang)}
         {' · '}
         {viewLang === 'bn' ? data.categoryBn : data.categoryEn}
+        {' · '}
+        {newsEdition(data) === 'world'
+          ? viewLang === 'bn' ? 'বিশ্ব সংবাদ' : 'World News'
+          : viewLang === 'bn' ? 'বাংলাদেশ সংস্করণ' : 'Bangladesh Edition'}
       </p>
       {viewLang === 'bn' ? (
         <p style={{ margin: '0 0 16px', color: 'var(--muted)', fontSize: 13, lineHeight: 1.7 }}>

@@ -353,29 +353,21 @@ function AvatarLink() {
 }
 
 // Simplified top menu (14 Dec 2026, owner feedback: ~20 top links
-// felt heavy for new visitors). Six top-level entries only — Home
-// (bare link in the nav below) + these five dropdowns. Every former
-// destination is preserved inside a labelled submenu section; no
-// route changed. Grouping: Learn (Library/English/Dictionary),
-// Jobs & Admission, Tools (incl. Question Maker), Discover
-// (News/Store/Games/Opportunities), More (former secondary pages).
+// felt heavy for new visitors). Seven top-level entries — Home
+// (bare link in the nav below) + these six dropdowns. No route
+// changed. Grouping: Learn (Language Academy/World Dictionary/
+// Library), Jobs & Admission, Tools (incl. Question Maker), Store,
+// Discover (News/Games), More (former secondary pages).
+// De-duplicated 23 Dec 2026 (UX audit P5): each destination has ONE
+// menu home — /exam only under Jobs & Admission, /store only as the
+// Store menu, /opportunities only under Jobs & Admission, one PDF
+// Tools entry (/tools/pdf-tools; the /life/pdf-tools route stays).
 const MENUS: Menu[] = [
   {
     id: 'learn',
     bn: 'পড়াশোনা',
     en: 'Learn',
     sections: [
-      {
-        bn: 'লাইব্রেরি',
-        en: 'Library',
-        items: [
-          { to: '/study', bn: 'পড়াশোনা হাব', en: 'Study Hub' },
-          { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
-          { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
-          { to: '/learn', bn: 'পাঠ ও গাইড', en: 'Lessons & Guides' },
-          { to: '/guides', bn: 'স্টাডি গাইড', en: 'Study Guides' },
-        ],
-      },
       {
         bn: 'ল্যাঙ্গুয়েজ একাডেমি (স্পোকেন)',
         en: 'Language Academy (Spoken)',
@@ -401,6 +393,16 @@ const MENUS: Menu[] = [
           { to: '/dictionary/explorer', bn: 'শব্দ এক্সপ্লোরার', en: 'Word Explorer' },
           { to: '/dictionary/my-vocabulary', bn: 'আমার শব্দভাণ্ডার', en: 'My Vocabulary' },
           { to: '/dictionary/submit-word', bn: 'নতুন শব্দ জমা দিন', en: 'Submit Missing Word' },
+        ],
+      },
+      {
+        bn: 'লাইব্রেরি',
+        en: 'Library',
+        items: [
+          { to: '/study', bn: 'পড়াশোনা হাব', en: 'Study Hub' },
+          { to: '/library', bn: 'লাইব্রেরি', en: 'Library' },
+          { to: '/learn', bn: 'পাঠ ও গাইড', en: 'Lessons & Guides' },
+          { to: '/guides', bn: 'স্টাডি গাইড', en: 'Study Guides' },
         ],
       },
     ],
@@ -431,7 +433,6 @@ const MENUS: Menu[] = [
           { to: '/admissions/medical/mbbs', bn: 'মেডিকেল ভর্তি', en: 'Medical Admission' },
           { to: '/admissions/engineering/buet', bn: 'ইঞ্জিনিয়ারিং ভর্তি', en: 'Engineering Admission' },
           { to: '/admissions/nursing/bsc', bn: 'নার্সিং ভর্তি', en: 'Nursing Admission' },
-          { to: '/exam', bn: 'মডেল টেস্ট', en: 'Model Tests' },
         ],
       },
     ],
@@ -446,19 +447,18 @@ const MENUS: Menu[] = [
         en: 'Tools',
         items: [
           { to: '/tools', bn: 'সব টুল দেখুন', en: 'All Tools' },
-          { to: '/tools/ssc-hsc-gpa-calculator', bn: 'জিপিএ ক্যালকুলেটর', en: 'GPA Calculator' },
-          { to: '/tools/word-counter', bn: 'শব্দ গণনা', en: 'Word Counter' },
-          { to: '/tools/percentage-converter', bn: 'শতাংশ ক্যালকুলেটর', en: 'Percentage Calculator' },
-          { to: '/life/pdf-tools', bn: 'পিডিএফ টুলস', en: 'PDF Tools' },
-          { to: '/tools/age-calculator', bn: 'বয়স ক্যালকুলেটর', en: 'Age Calculator' },
-          { to: '/tools/unit-converter', bn: 'ইউনিট কনভার্টার', en: 'Unit Converter' },
+          { to: '/tools/ssc-hsc-gpa-calculator', bn: 'GPA Calculator', en: 'GPA Calculator' },
+          { to: '/tools/word-counter', bn: 'Word Counter', en: 'Word Counter' },
+          { to: '/tools/percentage-converter', bn: 'Percentage Calculator', en: 'Percentage Calculator' },
+          { to: '/tools/age-calculator', bn: 'Age Calculator', en: 'Age Calculator' },
+          { to: '/tools/unit-converter', bn: 'Unit Converter', en: 'Unit Converter' },
           // Hybrid silo (22 Dec 2026): global tool categories get a
           // clear nav place (same /{bn,en}/tools structure).
-          { to: '/tools/pdf-tools', bn: 'PDF টুলস', en: 'PDF Tools' },
-          { to: '/tools/image-tools', bn: 'ইমেজ টুলস', en: 'Image Tools' },
-          { to: '/tools/text-tools', bn: 'টেক্সট টুলস', en: 'Text Tools' },
-          { to: '/tools/developer-tools', bn: 'ডেভেলপার টুলস', en: 'Developer Tools' },
-          { to: '/tools/business-tools', bn: 'বিজনেস টুলস', en: 'Business Tools' },
+          { to: '/tools/pdf-tools', bn: 'PDF Tools', en: 'PDF Tools' },
+          { to: '/tools/image-tools', bn: 'Image Tools', en: 'Image Tools' },
+          { to: '/tools/text-tools', bn: 'Text Tools', en: 'Text Tools' },
+          { to: '/tools/developer-tools', bn: 'Developer Tools', en: 'Developer Tools' },
+          { to: '/tools/business-tools', bn: 'Business Tools', en: 'Business Tools' },
           { to: '/life/calculators', bn: 'ক্যালকুলেটর', en: 'Calculators' },
           { to: '/life/converters', bn: 'কনভার্টার', en: 'Converters' },
         ],
@@ -483,8 +483,6 @@ const MENUS: Menu[] = [
         en: 'Digital Store',
         items: [
           { to: '/store', bn: 'সব PDF দেখুন', en: 'All PDFs', localized: true },
-          { to: '/admissions', bn: 'ভর্তি প্রস্তুতি', en: 'Admission Preparation' },
-          { to: '/jobs', bn: 'চাকরি প্রস্তুতি', en: 'Job Preparation' },
         ],
       },
     ],
@@ -495,12 +493,10 @@ const MENUS: Menu[] = [
     en: 'Discover',
     sections: [
       {
-        bn: 'খবর ও স্টোর',
-        en: 'News & Store',
+        bn: 'খবর',
+        en: 'News',
         items: [
           { to: '/news', bn: 'খবর', en: 'News', localized: true },
-          { to: '/store', bn: 'স্টোর', en: 'Store', localized: true },
-          { to: '/opportunities', bn: 'সুযোগ হাব', en: 'Opportunity Hub' },
         ],
       },
       {
@@ -520,7 +516,6 @@ const MENUS: Menu[] = [
         en: 'More',
         items: [
           { to: '/directory', bn: 'শিক্ষা নির্দেশিকা', en: 'Education Directory' },
-          { to: '/exam', bn: 'পরীক্ষা', en: 'Exams' },
           { to: '/routine', bn: 'রুটিন', en: 'Study Routine' },
           { to: '/progress', bn: 'অগ্রগতি', en: 'Progress' },
           { to: '/health', bn: 'স্বাস্থ্য', en: 'Health' },
@@ -744,7 +739,7 @@ export default function HeaderNav() {
           <NavLink to={langUrl('/', tabLang)} end className={({ isActive }) => `ev-hnav-home${isActive ? ' ev-hnav-home-active' : ''}`}>
             <HomeIcon /> {tTab({ bn: 'হোম', en: 'Home' })}
           </NavLink>
-          {/* Six top-level entries (14 Dec 2026): Home + five dropdowns. News/Games/Store live under Discover. */}
+          {/* Seven top-level entries: Home + six dropdowns (Store has its own menu; News/Games under Discover). */}
           {MENUS.map((menu) => {
             const open = openMenu === menu.id;
             const active = menuIsActive(menu, location.pathname);

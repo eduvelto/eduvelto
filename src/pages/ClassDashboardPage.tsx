@@ -178,10 +178,17 @@ export default function ClassDashboardPage() {
           classLevels: [...def.classLevels],
           bookCount: seed.bookCount,
           quizCount: 0,
-          totalQuestions: seed.totalQuestions,
-          totalChapters: seed.totalChapters,
+          // Counts are omitted from public payloads (23 Dec 2026
+          // no-count rule); seed 0 until live stats replace it.
+          totalQuestions: seed.totalQuestions ?? 0,
+          totalChapters: seed.totalChapters ?? 0,
           totalQuizQuestions: 0,
-          subjects: seed.subjects.map((s) => ({ ...s, quizCount: 0 })),
+          subjects: seed.subjects.map((s) => ({
+            ...s,
+            questionCount: s.questionCount ?? 0,
+            chapterCount: s.chapterCount ?? 0,
+            quizCount: 0,
+          })),
           quizTitles: {},
           updatedAt: null,
         }

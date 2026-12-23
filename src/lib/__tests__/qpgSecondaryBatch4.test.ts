@@ -116,7 +116,7 @@ describe('qpg secondary manifest (batch 4)', () => {
       .filter((ch) => isQpgSecondaryChapterId(ch.id));
     expect(c7.length).toBeGreaterThanOrEqual(5);
     expect(c7.every((ch) => ch.hideCount)).toBe(true);
-    expect(c7.reduce((s, ch) => s + (ch.cqVerifiedCount ?? 0), 0)).toBeGreaterThanOrEqual(5);
+    expect(c7.reduce((s, ch) => s + (ch.cqPracticeCount ?? 0), 0)).toBeGreaterThanOrEqual(5);
     // Class 10 shares SSC pool, Class 12 shares HSC pool.
     expect(qpgSecondaryChaptersFor('general', 'class-10', 'physics').length)
       .toBe(qpgSecondaryChaptersFor('general', 'class-9', 'physics').length);

@@ -47,11 +47,20 @@ describe('header nav menus', () => {
     }
   });
 
-  it('discover holds news, store and games; tools holds question maker', () => {
+  it('discover holds news and games; tools holds question maker', () => {
     const menus = menusBlock();
-    for (const to of ['/news', '/store', '/games', '/question-paper-generator', '/question-maker']) {
+    for (const to of ['/news', '/games', '/question-paper-generator', '/question-maker']) {
       expect(menus).toContain(`to: '${to}'`);
     }
+  });
+
+  it('each destination has one menu home (23 Dec 2026 dedupe)', () => {
+    const menus = menusBlock();
+    for (const to of ['/exam', '/store', '/opportunities', '/admissions', '/jobs', '/tools/pdf-tools']) {
+      expect(menus.split(`to: '${to}'`).length - 1, to).toBe(1);
+    }
+    // The duplicate PDF Tools entry is gone; its route still exists.
+    expect(menus).not.toContain("to: '/life/pdf-tools'");
   });
 
   it('dictionary section items are all real pages (no coming-soon items)', () => {
@@ -88,7 +97,7 @@ describe('header nav menus', () => {
   });
 
 
-  it('tools menu lists the hub plus the six Useful Tools', () => {
+  it('tools menu lists the hub plus the popular tools', () => {
     const menus = menusBlock();
     const entry = menus.match(/id: 'tools',([\s\S]*?)\n  \},\n  \{/);
     expect(entry, 'tools menu not found').not.toBeNull();
@@ -100,7 +109,7 @@ describe('header nav menus', () => {
       '/tools/ssc-hsc-gpa-calculator',
       '/tools/word-counter',
       '/tools/percentage-converter',
-      '/life/pdf-tools',
+      '/tools/pdf-tools',
       '/tools/age-calculator',
       '/tools/unit-converter',
     ]) {

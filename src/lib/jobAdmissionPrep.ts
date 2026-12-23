@@ -98,6 +98,14 @@ export interface AdmissionUnit {
   subjectsBn: string[];
   subjectsEn: string[];
   patternStatus: AdmissionPatternStatus;
+  /** Official admission site for this unit (23 Dec 2026 audit fix:
+   * the structure had no official-URL field at all, so the hub
+   * could not link readers to the authority). Only hosts already
+   * cited in repo data (admissionUnitData source lines / news
+   * sourceUrls) are used — never a guessed URL. */
+  officialUrl: string;
+  officialNameBn: string;
+  officialNameEn: string;
 }
 
 export interface AdmissionInstitution {
@@ -123,6 +131,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'জীববিজ্ঞান', 'বাংলা', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Bangla', 'English'],
         patternStatus: VERIFIED,
+        officialUrl: 'https://admission.eis.du.ac.bd',
+        officialNameBn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি পোর্টাল',
+        officialNameEn: 'Dhaka University admission portal',
       },
       {
         slug: 'kha',
@@ -131,6 +142,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান'],
         subjectsEn: ['Bangla', 'English', 'General Knowledge'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://admission.eis.du.ac.bd',
+        officialNameBn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি পোর্টাল',
+        officialNameEn: 'Dhaka University admission portal',
       },
       {
         slug: 'ga',
@@ -139,6 +153,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['বাংলা', 'ইংরেজি', 'হিসাববিজ্ঞান', 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা', 'ফিন্যান্স, ব্যাংকিং ও বীমা', 'মার্কেটিং'],
         subjectsEn: ['Bangla', 'English', 'Accounting', 'Business Organisation & Management', 'Finance, Banking & Insurance', 'Marketing'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://admission.eis.du.ac.bd',
+        officialNameBn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি পোর্টাল',
+        officialNameEn: 'Dhaka University admission portal',
       },
     ],
   },
@@ -154,6 +171,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'জীববিজ্ঞান', 'ইংরেজি', 'সাধারণ জ্ঞান'],
         subjectsEn: ['Physics', 'Chemistry', 'Biology', 'English', 'General Knowledge'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://dgme.teletalk.com.bd',
+        officialNameBn: 'DGME টেলিটক পোর্টাল',
+        officialNameEn: 'DGME Teletalk portal',
       },
       {
         slug: 'bds',
@@ -162,6 +182,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'জীববিজ্ঞান', 'ইংরেজি', 'সাধারণ জ্ঞান'],
         subjectsEn: ['Physics', 'Chemistry', 'Biology', 'English', 'General Knowledge'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://dgme.teletalk.com.bd',
+        officialNameBn: 'DGME টেলিটক পোর্টাল',
+        officialNameEn: 'DGME Teletalk portal',
       },
     ],
   },
@@ -177,6 +200,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['বাংলা', 'ইংরেজি', 'গণিত', 'জীববিজ্ঞান', 'পদার্থবিজ্ঞান', 'রসায়ন', 'সাধারণ জ্ঞান'],
         subjectsEn: ['Bangla', 'English', 'Mathematics', 'Biology', 'Physics', 'Chemistry', 'General Knowledge'],
         patternStatus: VERIFIED,
+        officialUrl: 'https://www.bnmc.gov.bd/',
+        officialNameBn: 'বাংলাদেশ নার্সিং ও মিডওয়াইফারি কাউন্সিল (BNMC)',
+        officialNameEn: 'Bangladesh Nursing and Midwifery Council (BNMC)',
       },
       {
         slug: 'diploma',
@@ -185,6 +211,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['বাংলা', 'ইংরেজি', 'গণিত', 'সাধারণ বিজ্ঞান', 'সাধারণ জ্ঞান'],
         subjectsEn: ['Bangla', 'English', 'Mathematics', 'General Science', 'General Knowledge'],
         patternStatus: VERIFIED,
+        officialUrl: 'https://www.bnmc.gov.bd/',
+        officialNameBn: 'বাংলাদেশ নার্সিং ও মিডওয়াইফারি কাউন্সিল (BNMC)',
+        officialNameEn: 'Bangladesh Nursing and Midwifery Council (BNMC)',
       },
     ],
   },
@@ -200,6 +229,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://buet.ac.bd',
+        officialNameBn: 'বুয়েটের অফিসিয়াল ওয়েবসাইট',
+        officialNameEn: 'BUET official website',
       },
       {
         slug: 'ruet',
@@ -208,6 +240,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'English'],
         patternStatus: VERIFIED,
+        officialUrl: 'https://admission.ruet.ac.bd',
+        officialNameBn: 'RUET ভর্তি সাইট',
+        officialNameEn: 'RUET admission site',
       },
       {
         slug: 'cuet',
@@ -216,6 +251,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'English'],
         patternStatus: VERIFIED,
+        officialUrl: 'https://admissioncuet.ac.bd',
+        officialNameBn: 'চুয়েট ভর্তি সাইট',
+        officialNameEn: 'CUET admission site',
       },
       {
         slug: 'kuet',
@@ -224,6 +262,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'English'],
         patternStatus: VERIFIED,
+        officialUrl: 'https://admission.kuet.ac.bd',
+        officialNameBn: 'KUET ভর্তি সাইট',
+        officialNameEn: 'KUET admission site',
       },
     ],
   },
@@ -239,6 +280,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'জীববিজ্ঞান', 'বাংলা', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Bangla', 'English'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://gstadmission.ac.bd/',
+        officialNameBn: 'GST গুচ্ছ ভর্তি পোর্টাল',
+        officialNameEn: 'GST cluster admission portal',
       },
       {
         slug: 'b',
@@ -247,6 +291,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান'],
         subjectsEn: ['Bangla', 'English', 'General Knowledge'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://gstadmission.ac.bd/',
+        officialNameBn: 'GST গুচ্ছ ভর্তি পোর্টাল',
+        officialNameEn: 'GST cluster admission portal',
       },
       {
         slug: 'c',
@@ -255,6 +302,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['বাংলা', 'ইংরেজি', 'হিসাববিজ্ঞান', 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা'],
         subjectsEn: ['Bangla', 'English', 'Accounting', 'Business Organisation & Management'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://gstadmission.ac.bd/',
+        officialNameBn: 'GST গুচ্ছ ভর্তি পোর্টাল',
+        officialNameEn: 'GST cluster admission portal',
       },
     ],
   },
@@ -270,6 +320,9 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
         subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'গণিত', 'জীববিজ্ঞান', 'ইংরেজি'],
         subjectsEn: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'English'],
         patternStatus: UNVERIFIED,
+        officialUrl: 'https://acas.admissions.com.bd',
+        officialNameBn: 'কৃষি গুচ্ছ (ACAS) ভর্তি সাইট',
+        officialNameEn: 'Agriculture cluster (ACAS) admission site',
       },
     ],
   },

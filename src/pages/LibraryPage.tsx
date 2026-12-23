@@ -503,7 +503,7 @@ export default function LibraryPage() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                 {searchPageBooks.map((b) => (
                   <Card key={b.bookId || b.id} hover>
-                    <Link to={`/library/${b.bookId}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                    <Link to={`/books/${b.bookId}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
                       {b.title}
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
@@ -534,7 +534,7 @@ export default function LibraryPage() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                 {pageBooks.map((b) => (
                   <Card key={b.bookId || b.id} hover>
-                    <Link to={`/library/${b.bookId || b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
+                    <Link to={`/books/${b.bookId || b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
                       {b.title}
                     </Link>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>

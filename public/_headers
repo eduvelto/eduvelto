@@ -93,3 +93,22 @@
   Cache-Control: public, max-age=2592000
 /tesseract/*
   Cache-Control: public, max-age=2592000
+# Perf (23 Dec 2026): PWA icons + pdf.js standard fonts had no rule
+# (revalidated every load). Same-name files, so 30d, not immutable.
+/icons/*
+  Cache-Control: public, max-age=2592000
+/pdfjs-standard-fonts/*
+  Cache-Control: public, max-age=2592000
+/*.avif
+  Cache-Control: public, max-age=2592000
+# NOTE (23 Dec 2026): page HTML cannot be edge-cached from here —
+# _headers applies to static assets only, not to Function responses
+# (functions/[[path]].js serves every page; live HTML is
+# max-age=0, must-revalidate, cf-cache-status DYNAMIC). Adding
+# s-maxage/stale-while-revalidate for anonymous prerendered HTML
+# needs a change in that Function (SEO-owned: noindex/redirect/
+# canonical logic) plus a Cloudflare Cache Rule to actually store
+# HTML at the edge — coordinator decision, not done here. Store
+# PDFs / question JSON under /products, /samples, /qpg-* are
+# deliberately NOT long-cached: same-name corrections must reach
+# buyers/students immediately.

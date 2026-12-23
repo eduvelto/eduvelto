@@ -48,9 +48,9 @@ function readChunk(slug: string): PracticeChunk {
 describe('practice question chunks (29 Nov 2026)', () => {
   it('manifest pins the live totals: Job 12,257 + Admission 11,963 = 24,220 in 133 groups', () => {
     const manifest = readManifest();
-    expect(manifest.jobTotal).toBe(17903);
-    expect(manifest.admissionTotal).toBe(11963);
-    expect(manifest.total).toBe(29866);
+    expect(manifest.jobTotal).toBe(17902);
+    expect(manifest.admissionTotal).toBe(11958);
+    expect(manifest.total).toBe(29860);
     expect(manifest.jobGroups).toBe(66);
     expect(manifest.admissionGroups).toBe(67);
     expect(manifest.groups).toHaveLength(133);
@@ -91,8 +91,8 @@ describe('practice question chunks (29 Nov 2026)', () => {
       if (g.bank === 'job') jobTotal += g.count;
       else admissionTotal += g.count;
     }
-    expect(jobTotal).toBe(17903);
-    expect(admissionTotal).toBe(11963);
+    expect(jobTotal).toBe(17902);
+    expect(admissionTotal).toBe(11958);
   });
 
   it('every question has the practice schema, a unique id, and a real key + explanation', () => {
@@ -101,6 +101,11 @@ describe('practice question chunks (29 Nov 2026)', () => {
     const seenContent = new Set<string>();
     for (const g of manifest.groups) {
       const chunk = readChunk(g.slug);
+      // Same-pool duplicates are a defect (6 removed 23 Dec 2026,
+      // differing only by letter case). The same PYQ legitimately
+      // appearing in two DIFFERENT exam pools is provenance, not a
+      // duplicate, so the normalized check is per chunk.
+      const chunkContent = new Set<string>();
       for (const q of chunk.questions) {
         // Base schema, plus the OPTIONAL aiCheck field (30 Nov 2026):
         // only strict-rule AI passes carry it. No other keys ever.
@@ -131,10 +136,13 @@ describe('practice question chunks (29 Nov 2026)', () => {
         const contentKey = `${q.questionText}|||${q.options.map((o) => o.text).join('|||')}`;
         expect(seenContent.has(contentKey), `duplicate content ${q.id}`).toBe(false);
         seenContent.add(contentKey);
+        const normalizedKey = contentKey.toLowerCase().replace(/\s+/g, ' ');
+        expect(chunkContent.has(normalizedKey), `same-pool duplicate ${q.id} in ${g.slug}`).toBe(false);
+        chunkContent.add(normalizedKey);
       }
     }
-    expect(seenIds.size).toBe(29866);
-    expect(seenContent.size).toBe(29866);
+    expect(seenIds.size).toBe(29860);
+    expect(seenContent.size).toBe(29860);
   });
 
   it('no chunk labels a draft verified: no "যাচাইকৃত", no verdict field, no Verified label', () => {

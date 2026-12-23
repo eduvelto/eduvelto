@@ -695,31 +695,7 @@
   "isVerified": false,
   "status": "NEEDS-REVIEW"
  },
- {
-  "id": "PYQ-GSTB-315",
-  "exam": "GST",
-  "unit": "B",
-  "subject": "English",
-  "subjectSlug": "english",
-  "topic": "English Vocabulary: Synonyms",
-  "difficulty": "medium",
-  "question": "What is the right synonym for 'Hallucinate'?",
-  "options": [
-   "Daydream",
-   "Sleep",
-   "Sleepwalk",
-   "Wonder"
-  ],
-  "correctOptionIndex": 0,
-  "correctAnswer": "Daydream",
-  "explanation": "এই প্রশ্নের সঠিক উত্তর ‘Daydream’। English Vocabulary: Synonyms অংশের নিয়মটি মনে রাখলে এমন প্রশ্নে ভুল হয় না।",
-  "source": "GST B Unit 2022-23 — smartpora.com/study/admission/gst/2022/b-unit",
-  "sourceType": "mirror-not-official",
-  "isPreviousYear": true,
-  "isVerified": false,
-  "status": "NEEDS-REVIEW"
- },
- {
+  {
   "id": "PYQ-GSTB-316",
   "exam": "GST",
   "unit": "B",
@@ -767,31 +743,7 @@
   "isVerified": false,
   "status": "NEEDS-REVIEW"
  },
- {
-  "id": "PYQ-GSTB-318",
-  "exam": "GST",
-  "unit": "B",
-  "subject": "English",
-  "subjectSlug": "english",
-  "topic": "English Grammar & Vocabulary",
-  "difficulty": "medium",
-  "question": "Choose the appropriate pair of words that matches the relationship between Obstinate: Stubborn",
-  "options": [
-   "Kind: Harsh",
-   "Prolonged: Quick",
-   "Brilliant: Talented",
-   "Expensive: Affordable"
-  ],
-  "correctOptionIndex": 2,
-  "correctAnswer": "Brilliant: Talented",
-  "explanation": "The correct answer is ‘Brilliant: Talented’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-  "source": "GST B Unit 2022-23 — smartpora.com/study/admission/gst/2022/b-unit",
-  "sourceType": "mirror-not-official",
-  "isPreviousYear": true,
-  "isVerified": false,
-  "status": "NEEDS-REVIEW"
- },
- {
+  {
   "id": "PYQ-GSTB-319",
   "exam": "GST",
   "unit": "B",

@@ -76,9 +76,9 @@
 //   NotFoundPage (noindex) instead.
 // - dist/robots.txt — Allow /, Disallow /app/ + /login (+ the other
 //   login-gated / noindex routes), Sitemap line. NOTE: /books/ is
-//   deliberately NOT disallowed any more — book pages are public
-//   prerendered content now (the old robots.txt blocked /books/
-//   when chapter pages were login-gated).
+//   deliberately NOT disallowed — book pages are prerendered but
+//   currently noindex, follow (19 Dec 2026 AdSense thin-cluster
+//   decision); crawlers must fetch them to see that signal.
 // - dist/sitemap.xml — one <loc> per INDEXABLE locale (21 Dec 2026,
 //   lane E): every locale URL a page is indexable in (bn, plus en
 //   where indexableLangsForPath allows it, plus es on the two real
@@ -1314,8 +1314,14 @@ export const UNDER_150_WORD_NOINDEX_PATHS = [];
  *  practice subject hubs, english-course lessons/placement/game
  *  detail, and book detail pages carry robots 'noindex, follow'
  *  (src/lib/seo.ts isNoindexThinClusterPath + bookSeoData) and a
- *  noindexed page must not be submitted. Pages stay live; hubs,
- *  guides, units, guidebooks and exams stay in the sitemap.
+ *  noindexed page must not be submitted. Pages stay live.
+ *  Superseded in part 21 Dec 2026: speak unit/*, exam/*, daily,
+ *  review, roleplay and shop joined the exclusion below — units/
+ *  exams no longer stay in the sitemap; only the course hub,
+ *  guidebooks (real static body) and the games hub do.
+ *  /learn/practice[...] was retired 22 Dec 2026 (301 to
+ *  admissions) — its pattern below is defence-in-depth only.
+ *  Mirrors src/lib/seo.ts isNoindexThinClusterPath.
  *  + 20 Dec 2026: the 13 risky tools and any measured
  *  <150-word page join the exclusion (same robots signal). */
 export function isSitemapExcludedThinPath(barePath) {
@@ -2247,7 +2253,7 @@ export function buildBookSummary(book, lang) {
 /** Visible book summary prepended to the prerendered book page
  *  (crawlers + no-JS visitors see real content; the app replaces
  *  it once JavaScript loads). Only real doc fields are shown. */
-export function buildBookSummaryHtml(book, lang) {
+export function buildBookSummaryHtml(book, lang, chapters = []) {
   const e = escapeHtml;
   const facts = [];
   if (book.subject) facts.push(e(book.subject));
@@ -2256,11 +2262,21 @@ export function buildBookSummaryHtml(book, lang) {
   if (book.program) facts.push(e(book.program));
   if (book.department && book.department !== book.subject) facts.push(e(book.department));
   if (book.paperCode) facts.push(lang === 'bn' ? `কোড ${e(book.paperCode)}` : `Code ${e(book.paperCode)}`);
+  // No <h1> here (23 Dec 2026): PageShell already renders the
+  // book title as the page's single h1 in SSR — a second h1 in
+  // this prepend was a duplicate-heading defect. Preview chapter
+  // TITLES (metadata only, no lesson/question content, no counts)
+  // give the static page real unique body.
+  const chapterList = (chapters ?? []).filter((c) => c && typeof c.title === 'string' && c.title);
   return (
     `<section data-prerender="book-summary" style="max-width:720px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif">` +
-    `<h1>${e(book.title)}</h1>` +
     (facts.length > 0 ? `<p>${facts.join(' · ')}</p>` : '') +
     `<p>${e(buildBookSummary(book, lang))}</p>` +
+    (chapterList.length > 0
+      ? `<h2>${lang === 'bn' ? 'পাঠসমূহ' : 'Lessons'}</h2><ul>` +
+        chapterList.map((c) => `<li>${e(c.title)}</li>`).join('') +
+        `</ul>`
+      : '') +
     `<p><a href="/${lang}/books">${lang === 'bn' ? '← লাইব্রেরি' : '← Library'}</a></p>` +
     `</section>`
   );
@@ -2513,8 +2529,9 @@ export function toPayloadBook(book) {
     program: book.program,
     department: book.department,
     paperCode: book.paperCode,
-    chapterCount: book.chapterCount,
-    questionCount: book.questionCount,
+    // No chapter/question counts in public payloads (owner
+    // no-count rule, 23 Dec 2026). hasMoreChapters is set by
+    // buildBookPayload only.
     bilingual: book.bilingual,
     educationType: book.educationType,
     credit: book.credit,
@@ -2539,7 +2556,6 @@ export function toPayloadChapter(chapter) {
     part: chapter.part,
     set: chapter.set,
     order: chapter.order,
-    questionCount: chapter.questionCount,
     reviewStatus: chapter.reviewStatus,
     isPreview: chapter.isPreview,
   };
@@ -2547,12 +2563,42 @@ export function toPayloadChapter(chapter) {
 
 /** Book-page payload: the book + its PUBLIC preview chapters only. */
 export function buildBookPayload(path, book, previewChapters) {
+  const chapters = previewChapters ?? [];
   return {
     kind: 'book',
     path,
-    book: toPayloadBook(book),
-    chapters: (previewChapters ?? []).map(toPayloadChapter),
+    book: {
+      ...toPayloadBook(book),
+      // Boolean only — never the count itself (no-count rule).
+      hasMoreChapters:
+        typeof book.chapterCount === 'number' ? book.chapterCount > chapters.length : chapters.length > 0,
+    },
+    chapters: chapters.map(toPayloadChapter),
   };
+}
+
+/** Preview chapters per book for payloads + summary HTML.
+ *  Published + isPreview rows win; a book with NO flagged preview
+ *  (the fixture/live rows carry no isPreview flags — verified
+ *  23 Dec 2026, payloads shipped chapters:[]) falls back to its
+ *  FIRST published chapter, title metadata only. That matches the
+ *  guest promise on BookPage ("the first lesson can be read as a
+ *  guest") and never carries lesson/question content or counts. */
+export function previewChaptersByBook(chapters) {
+  const byBook = new Map();
+  const firstPublished = new Map();
+  for (const ch of chapters ?? []) {
+    if (!ch || ch.reviewStatus !== 'Published') continue;
+    if (!firstPublished.has(ch.bookId)) firstPublished.set(ch.bookId, ch);
+    if (ch.isPreview === true) {
+      if (!byBook.has(ch.bookId)) byBook.set(ch.bookId, []);
+      byBook.get(ch.bookId).push(ch);
+    }
+  }
+  for (const [bookId, ch] of firstPublished) {
+    if (!byBook.has(bookId)) byBook.set(bookId, [{ ...ch, isPreview: true }]);
+  }
+  return byBook;
 }
 
 /** Library-hub payload: the FIRST page (50 books, default filters,
@@ -2599,10 +2645,8 @@ export function buildClassDetailPayload(path, slug, books) {
   for (const b of levelBooks) {
     const name = b.department || b.subject || '';
     if (!name) continue;
-    const s = subjects.get(name) ?? { name, bookCount: 0, questionCount: 0, chapterCount: 0 };
+    const s = subjects.get(name) ?? { name, bookCount: 0 };
     s.bookCount += 1;
-    s.questionCount += b.questionCount ?? 0;
-    s.chapterCount += b.chapterCount ?? 0;
     subjects.set(name, s);
   }
   return {
@@ -2611,8 +2655,9 @@ export function buildClassDetailPayload(path, slug, books) {
     slug,
     books: levelBooks.slice(0, 20).map(toPayloadBook),
     bookCount: levelBooks.length,
-    totalQuestions: levelBooks.reduce((s, b) => s + (b.questionCount ?? 0), 0),
-    totalChapters: levelBooks.reduce((s, b) => s + (b.chapterCount ?? 0), 0),
+    // totalQuestions/totalChapters omitted: no counts in public
+    // payloads (owner no-count rule, 23 Dec 2026); the reader
+    // defaults them to 0 until live stats land.
     subjects: [...subjects.values()].sort((a, b) => a.name.localeCompare(b.name)),
   };
 }
@@ -2646,11 +2691,9 @@ export function buildHomePayload(path, books) {
     .map((b) => ({
       id: b.id,
       title: b.title,
-      questionCount: b.questionCount ?? 0,
       classLevel: b.classLevel,
       department: b.department,
       subject: b.subject,
-      chapterCount: b.chapterCount,
     }));
   return {
     kind: 'home',
@@ -2783,21 +2826,26 @@ export function buildSitemapXml(urls) {
   );
 }
 
-/** Hybrid silo sitemaps (22 Dec 2026): the main sitemap.xml is
- *  unchanged; sitemap-tools.xml carries every tool entry (both
- *  locales, hreflang intact — global English tools are discoverable
- *  on their own), sitemap-bd.xml carries the Bangladesh (bn)
- *  non-tool entries, and sitemap-index.xml lists all three. */
+/** Hybrid silo sitemaps (22 Dec 2026; deduped 23 Dec 2026):
+ *  sitemap-tools.xml carries every tool entry and sitemap-bd.xml
+ *  every non-tool entry (both locales, hreflang intact in each —
+ *  "bd" is the Bangladesh/content silo, not bn-only; filtering it
+ *  to bn locs would drop the en twins from submission). The two
+ *  partition the full set with no overlap, so sitemap-index.xml
+ *  lists ONLY those two: listing the union sitemap.xml as well
+ *  submitted every URL twice. sitemap.xml is still generated
+ *  (main() writes it) so any legacy Search Console submission of
+ *  it keeps working, but nothing advertises it any more. */
 export function splitSitemapUrls(urls) {
   const isTool = (u) => /\/(?:bn|en)\/tools(?:\/|$)/.test(u.loc ?? '');
   return {
     tools: urls.filter(isTool),
-    bd: urls.filter((u) => !isTool(u) && typeof u.bn === 'string' && u.bn),
+    bd: urls.filter((u) => !isTool(u)),
   };
 }
 
 export function buildSitemapIndexXml() {
-  const names = ['sitemap.xml', 'sitemap-tools.xml', 'sitemap-bd.xml'];
+  const names = ['sitemap-tools.xml', 'sitemap-bd.xml'];
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -2811,7 +2859,9 @@ export function buildRobotsTxt() {
     `# Eduvelto robots.txt — GENERATED by scripts/prerender.mjs (Phase 1, 25 Nov 2026).\n` +
     `# Public pages are crawlable under /bn/ and /en/ only (owner order\n` +
     `# 22 Dec 2026); removed-locale URLs 301 to English. /books/ is deliberately\n` +
-    `# NOT disallowed any more — book pages are public prerendered content now.\n` +
+    `# NOT disallowed — book pages are prerendered but currently carry\n` +
+    `# noindex, follow (AdSense thin-cluster decision, 19 Dec 2026), so\n` +
+    `# crawlers must be able to fetch them to see that signal.\n` +
     `# Login-gated, admin and noindex routes stay disallowed — EXCEPT\n` +
     `# /login and /register (Slice D, 18 Dec 2026): they are crawlable\n` +
     `# so crawlers can SEE their noindex header/meta (a disallowed URL\n` +
@@ -2838,10 +2888,10 @@ export function buildRobotsTxt() {
     // (Slice D) — crawlable + noindex, same as the bare forms above.
     `Disallow: /bn/offline\nDisallow: /en/offline\nDisallow: /bn/jobs/dashboard\nDisallow: /en/jobs/dashboard\n` +
     `Disallow: /bn/admissions/dashboard\nDisallow: /en/admissions/dashboard\n` +
-    `\nSitemap: https://eduvelto.com/sitemap-index.xml\n` +
-    `Sitemap: https://eduvelto.com/sitemap.xml\n` +
-    `Sitemap: https://eduvelto.com/sitemap-tools.xml\n` +
-    `Sitemap: https://eduvelto.com/sitemap-bd.xml\n`
+    // Only the index is advertised (23 Dec 2026): it already lists
+    // tools + bd, and naming the children (or the union
+    // sitemap.xml) here submitted every URL twice.
+    `\nSitemap: https://eduvelto.com/sitemap-index.xml\n`
   );
 }
 
@@ -3151,15 +3201,8 @@ async function main() {
   // payload may carry). The 24 Nov fixture carries NO isPreview
   // flags (verified 25 Nov 2026), so guest payloads honestly carry
   // zero chapters until the loader sets isPreview on live rows.
-  const previewByBook = new Map();
-  let previewTotal = 0;
-  for (const ch of chapters) {
-    if (ch.reviewStatus === 'Published' && ch.isPreview === true) {
-      if (!previewByBook.has(ch.bookId)) previewByBook.set(ch.bookId, []);
-      previewByBook.get(ch.bookId).push(ch);
-      previewTotal += 1;
-    }
-  }
+  const previewByBook = previewChaptersByBook(chapters);
+  const previewTotal = [...previewByBook.values()].reduce((s, l) => s + l.length, 0);
   console.log(`Preview chapters in payloads: ${previewTotal}`);
 
   // --- Guide coverage check (warn, never fail the build on it) ---
@@ -3568,7 +3611,7 @@ async function main() {
           url,
           lang,
           headOverride: buildBookHead(book, lang),
-          prependHtml: buildBookSummaryHtml(book, lang),
+          prependHtml: buildBookSummaryHtml(book, lang, previewByBook.get(book.id) ?? []),
           initialData: buildBookPayload(url, book, previewByBook.get(book.id) ?? []),
         });
         writeFile(distDir, outPath(lang, `/books/${book.id}`), page);

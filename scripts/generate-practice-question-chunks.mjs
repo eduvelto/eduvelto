@@ -61,7 +61,10 @@ const outDir = join(root, 'public', 'practice-questions');
 // 13 Dec 2026 (owner order "add koro"): +56 BRDB Nirokkha Sohokari 2026
 // written-paper items (JOBQ-BR001..056, grade11-20 bangla/math/english/gk;
 // 2 held: ambiguous bagdhara + disputed public-university count) — Job 17,847 -> 17,903.
-const EXPECTED = { job: 17903, admission: 11963, mirrorDropped: 26 };
+// 23 Dec 2026: 6 exact-duplicate records removed (5 GST English
+// cross-unit + 1 BCS English) — Job 17,903 -> 17,902,
+// Admission 11,963 -> 11,958.
+const EXPECTED = { job: 17902, admission: 11958, mirrorDropped: 26 };
 
 // AI-checked map (30 Nov 2026, owner order 07:08 + Worker E):
 // questions that PASSED the strict AI check carry an optional

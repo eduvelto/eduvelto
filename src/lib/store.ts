@@ -474,7 +474,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     pdfPath: '/products/p34-4c76ebdbf88ed293ccec.pdf',
     pdfFilename: 'Current-Recruitment-Notes-Bundle.pdf',
     lineBn: 'চলমান তিনটি নিয়োগের নোট একসঙ্গে — বিয়াম ফাউন্ডেশন শিক্ষক, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর ও বাংলাদেশ ব্যাংক সহকারী পরিচালক। আলাদা কিনলে ৳৪৫০, বান্ডলে ৳৩৯৯। প্রতিটি নোটে দ্রুত নোট, প্রশ্ন, উত্তর, ব্যাখ্যা, রিভিশন ও মডেল টেস্ট পরিকল্পনা আছে।',
-    lineEn: 'Three current recruitment notes together — BIAM Foundation Teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director. ৳450 separately, ৳399 as a bundle. Each note has quick notes, questions, answers, explanations, revision and a model-test plan.',
+    lineEn: 'Three current recruitment notes together — BIAM Foundation Teacher, Police Cadet Sub-Inspector and Bangladesh Bank Assistant Director, bundled for less than buying them separately. Each note has quick notes, questions, answers, explanations, revision and a model-test plan.',
   },
   {
     id: 'p35',

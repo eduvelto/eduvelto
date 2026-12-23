@@ -62,7 +62,7 @@ import {
   type StoreProductId,
   type StoreReceipt,
 } from '../lib/store';
-import { storeLandingPath } from '../lib/storeLanding';
+import { hasUsdCheckout, storeBridgePath, storeLandingPath } from '../lib/storeLanding';
 import { STORE_CATEGORIES } from '../lib/storeCategories';
 import { STORE_LANDING } from '../lib/storeLandingMeta';
 
@@ -215,8 +215,10 @@ export function PaymentModal({
   const priceShown = lang === 'bn' ? `৳${bnNum(priceBdt)}` : `৳${priceBdt}`;
 
   // Withdrawn products are never sold — no payment form, even if
-  // a stale page still tries to open one.
-  if (!isStoreProductOnSale(product)) return null;
+  // a stale page still tries to open one. Payment separation
+  // (23 Dec 2026 audit P0): this bKash/Nagad form exists ONLY on
+  // the Bangla store; the English store never opens it.
+  if (!isStoreProductOnSale(product) || lang !== 'bn') return null;
 
   async function handleSubmit() {
     setError('');
@@ -535,7 +537,7 @@ export function ComplaintModal({
   product: StoreProduct;
   onClose: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [type, setType] = useState<ComplaintType>('payment-not-downloaded');
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -658,6 +660,9 @@ export function ComplaintModal({
     );
   }
 
+  // Bangla-store payment complaints only (23 Dec 2026 P0 gate);
+  // English-store support goes through WhatsApp.
+  if (lang !== 'bn') return null;
   return (
     <StoreModal label={t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })} onClose={onClose}>
       <div data-complaint-modal={product.id}>
@@ -901,7 +906,14 @@ export function ProductCard({
       </p>
       {onSale ? (
         <p style={{ margin: '4px 0 0', fontSize: 22, fontWeight: 800 }}>
-          {priceShown}
+          {/* Payment separation (23 Dec 2026 P0): bn shows the BDT
+              price; en shows the USD price only where a USD
+              checkout exists, otherwise no invented price. */}
+          {lang === 'bn'
+            ? priceShown
+            : hasUsdCheckout(product)
+              ? `$${product.priceUsd}`
+              : t({ bn: '', en: 'International checkout coming soon' })}
           <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--muted)' }}>
             {product.fileKind === 'zip'
               ? t({ bn: ' — ZIP ডাউনলোড', en: ' — ZIP download' })
@@ -914,7 +926,7 @@ export function ProductCard({
         </p>
       )}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 6 }}>
-        {onSale ? (
+        {onSale && lang === 'bn' ? (
           <button
             type="button"
             className="ev-btn"
@@ -925,6 +937,23 @@ export function ProductCard({
             {t({ bn: 'বিকাশ/নগদে কিনুন', en: 'Buy with bKash/Nagad' })}
           </button>
         ) : null}
+        {onSale && lang !== 'bn' && hasUsdCheckout(product) ? (
+          <a
+            className="ev-btn"
+            data-buy-usd={product.id}
+            href={product.gumroadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontWeight: 700 }}
+          >
+            {`Buy in USD — $${product.priceUsd}`}
+          </a>
+        ) : null}
+        {onSale && lang !== 'bn' && !hasUsdCheckout(product) ? (
+          <Link className="ev-btn" data-buy-contact={product.id} to="/whatsapp" style={{ fontWeight: 700 }}>
+            Ask on WhatsApp
+          </Link>
+        ) : null}
         {product.samplePath ? (
           <a className="ev-btn ev-btn-sm" data-sample={product.id} href={product.samplePath} target="_blank" rel="noopener noreferrer">
             {t({ bn: 'ফ্রি স্যাম্পল দেখুন', en: 'View free sample' })}
@@ -933,26 +962,27 @@ export function ProductCard({
         <Link className="ev-btn ev-btn-sm" data-landing={product.id} to={storeLandingPath(product)}>
           {t({ bn: 'আলাদা পেজে দেখুন', en: 'View on its own page' })}
         </Link>
-        <button
-          type="button"
-          className="ev-btn ev-btn-sm"
-          data-complaint={product.id}
-          onClick={() => onComplaint(product)}
-        >
-          {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
-        </button>
+        {lang === 'bn' ? (
+          <button
+            type="button"
+            className="ev-btn ev-btn-sm"
+            data-complaint={product.id}
+            onClick={() => onComplaint(product)}
+          >
+            {t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })}
+          </button>
+        ) : null}
       </div>
-      {onSale && product.gumroadUrl && product.priceUsd ? (
+      {onSale ? (
         <p style={{ margin: '6px 0 0', fontSize: 14 }}>
-          <a href={product.gumroadUrl} target="_blank" rel="noopener noreferrer">
+          {/* Bridge to the other store, where that audience's
+              payment method lives (23 Dec 2026 P0 separation). */}
+          <a data-store-bridge={product.id} href={storeBridgePath(product, lang === 'bn' ? 'bn' : 'en')}>
             {t({
-              bn: `আন্তর্জাতিক ক্রেতাদের জন্য: USD-তে কিনুন — $${product.priceUsd} (বাইরের চেকআউট পেজ খুলবে)`,
-              en: `For international buyers: Buy in USD — $${product.priceUsd} (opens an external checkout page)`,
+              bn: 'বাংলাদেশের বাইরে থেকে কিনতে চাইলে English store দেখুন',
+              en: 'Buying from Bangladesh? Open the Bangla store',
             })}
           </a>
-          <span style={{ display: 'block', color: 'var(--muted)' }}>
-            {t({ bn: 'USD দাম আন্তর্জাতিক চেকআউটের জন্য আলাদাভাবে নির্ধারিত; বাংলাদেশ থেকে কিনলে উপরের টাকার দামই প্রযোজ্য।', en: 'The USD price is set separately for international checkout; buyers in Bangladesh pay the taka price above.' })}
-          </span>
         </p>
       ) : null}
     </article>
@@ -1019,7 +1049,7 @@ export default function StorePage() {
       <p style={{ lineHeight: 1.8 }}>
         {t({
           bn: 'বিসিএস, ব্যাংক ও ভর্তি প্রস্তুতির পেইড ডিজিটাল প্রোডাক্ট — বিকাশ/নগদে টাকায় কিনুন। Eduvelto-র টুল, প্রশ্ন ও পড়াশোনার সবকিছু সম্পূর্ণ ফ্রি — এই প্রোডাক্টগুলো আলাদা পেইড ডিজিটাল প্রোডাক্ট।',
-          en: 'Paid digital products for BCS, Bank and admission preparation — buy in taka with bKash/Nagad. Eduvelto’s tools, questions and lessons are completely free — these products are separate paid digital products.',
+          en: 'Paid digital products for BCS, Bank and admission preparation — selected products have USD international checkout; for the others, message us on WhatsApp. Eduvelto’s tools, questions and lessons are completely free — these products are separate paid digital products.',
         })}
       </p>
       <p style={{ lineHeight: 1.8 }}>
@@ -1039,15 +1069,19 @@ export default function StorePage() {
               {STORE_CATEGORIES.map((cat) => (<option key={cat.id} value={cat.id}>{t({ bn: cat.titleBn, en: cat.titleEn })}</option>))}
             </select>
           </label>
-          <label>
-            <span style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>{t({ bn: 'দাম', en: 'Price' })}</span>
-            <select data-store-price value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)} style={inputStyle}>
-              <option value="all">{t({ bn: 'সব দাম', en: 'All prices' })}</option>
-              <option value="low">{t({ bn: '৳১০০ পর্যন্ত', en: 'Up to ৳100' })}</option>
-              <option value="mid">{t({ bn: '৳১০১–২০০', en: '৳101–200' })}</option>
-              <option value="high">{t({ bn: '৳২০০-এর বেশি', en: 'Over ৳200' })}</option>
-            </select>
-          </label>
+          {/* BDT price filter exists only on the Bangla store
+              (23 Dec 2026 P0 separation). */}
+          {lang === 'bn' ? (
+            <label>
+              <span style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>{t({ bn: 'দাম', en: 'Price' })}</span>
+              <select data-store-price value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)} style={inputStyle}>
+                <option value="all">{t({ bn: 'সব দাম', en: 'All prices' })}</option>
+                <option value="low">{t({ bn: '৳১০০ পর্যন্ত', en: 'Up to ৳100' })}</option>
+                <option value="mid">{t({ bn: '৳১০১–২০০', en: '৳101–200' })}</option>
+                <option value="high">{t({ bn: '৳২০০-এর বেশি', en: 'Over ৳200' })}</option>
+              </select>
+            </label>
+          ) : null}
         </div>
         {filtering ? (
           <button type="button" className="ev-btn ev-btn-sm" data-store-clear onClick={() => { setQuery(''); setCategoryFilter('all'); setPriceFilter('all'); }} style={{ justifySelf: 'start' }}>
@@ -1134,8 +1168,8 @@ export default function StorePage() {
       )}
 
         {t({
-          bn: 'বাংলাদেশ থেকে বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF বা ZIP ডাউনলোড করুন। দেশের বাইরের ক্রেতাদের জন্য নির্দিষ্ট কিছু প্রোডাক্টে USD-তে আন্তর্জাতিক চেকআউটের লিংকও আছে।',
-          en: 'In Bangladesh, pay with bKash/Nagad and enter the TrxID — the PDF or ZIP downloads after the check. For buyers outside Bangladesh, selected products also have a USD international checkout link.',
+          bn: 'বাংলাদেশ থেকে বিকাশ/নগদে পেমেন্ট করে TrxID দিন — যাচাই শেষে PDF বা ZIP ডাউনলোড করুন। বাংলাদেশের বাইরে থেকে কিনতে প্রতিটি প্রোডাক্টের নিচের English store লিংক ব্যবহার করুন।',
+          en: 'Selected products can be bought in USD through international checkout and download right away. For products without a USD checkout yet, message us on WhatsApp. Buying from Bangladesh? Open the Bangla store from any product card.',
         })}
       </p>
       <p
@@ -1150,7 +1184,7 @@ export default function StorePage() {
       >
         {t({
           bn: 'পেমেন্টের পর সঠিক TrxID দিয়ে ডাউনলোড করুন। কোনো সমস্যা হলে প্রতিটি প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে জানান অথবা WhatsApp-এ মেসেজ করুন।',
-          en: 'After payment, use your correct TrxID to download. If anything goes wrong, use the “File a Complaint” button beside each product or message us on WhatsApp.',
+          en: 'After checkout, download your file right away. If anything goes wrong, message us on WhatsApp with your payment proof.',
         })}
       </p>
 
@@ -1179,19 +1213,19 @@ export default function StorePage() {
           <li>
             {t({
               bn: 'প্রোডাক্টের “বিকাশ/নগদে কিনুন” বোতাম চাপুন — পেমেন্টের নম্বর দেখাবে।',
-              en: 'Tap the product’s “Buy with bKash/Nagad” button — it shows the payment number.',
+              en: 'View the free sample first, where one exists.',
             })}
           </li>
           <li>
             {t({
               bn: 'বিকাশ/নগদ অ্যাপ থেকে Send Money করুন।',
-              en: 'Send the money from the bKash/Nagad app (Send Money).',
+              en: 'Tap “Buy in USD” where it is shown — the international checkout page opens.',
             })}
           </li>
           <li>
             {t({
               bn: 'TrxID লিখে অর্ডার করুন — যাচাই শেষে PDF/ZIP তৎক্ষণাৎ ডাউনলোড করুন।',
-              en: 'Enter the TrxID and place the order — download the PDF/ZIP right after the check.',
+              en: 'Complete checkout and download the PDF/ZIP right away. No USD button yet? Tap “Ask on WhatsApp”.',
             })}
           </li>
           <li>
@@ -1201,14 +1235,14 @@ export default function StorePage() {
             </Link>
             {t({
               bn: ' অথবা প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে জানান।',
-              en: ' or use the “File a Complaint” button beside the product.',
+              en: ' with your payment proof.',
             })}
           </li>
         </ol>
         <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
           {t({
-            bn: 'দেশের বাইরে থেকে কিনতে চাইলে: নির্দিষ্ট প্রোডাক্টের নিচে USD চেকআউটের লিংক আছে; লিংক না থাকলে WhatsApp-এ মেসেজ করুন।',
-            en: 'Ordering from outside Bangladesh: selected products have a USD checkout link under the product; if there is no link, message us on WhatsApp.',
+            bn: 'দেশের বাইরে থেকে কিনতে চাইলে: প্রতিটি প্রোডাক্টের নিচের English store লিংক থেকে আন্তর্জাতিক চেকআউটে কিনুন।',
+            en: 'Buying from Bangladesh? Each product card links to the Bangla store, where local payment is available.',
           })}
         </p>
       </div>
@@ -1216,14 +1250,14 @@ export default function StorePage() {
       <p style={{ lineHeight: 1.8 }}>
         {t({
           bn: 'এই স্টোরের ডিজিটাল প্রোডাক্ট — বিসিএস ইংরেজি প্রিমিয়াম প্রশ্নব্যাংক, ১০০০ অপরিহার্য ইংরেজি শব্দ, ৯০ দিনের পড়ার পরিকল্পনা, ১০০টি চ্যাটজিপিটি প্রম্পট, বাংলা Excel হিসাব টেমপ্লেট প্যাক, প্রাইমারি শিক্ষক নিয়োগ প্রশ্নব্যাংক, সিভি টেমপ্লেট প্যাক, ১১–২০ গ্রেড নিয়োগ প্রশ্নব্যাংক, বিসিএস প্রিলিমিনারি প্রশ্নব্যাংক, ব্যাংক নিয়োগ প্রশ্নব্যাংক, এনটিআরসিএ শিক্ষক নিবন্ধন প্রশ্নব্যাংক, মন্ত্রণালয় নিয়োগ প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, রাজশাহী বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, গুচ্ছ (GST) ভর্তি প্রশ্নব্যাংক, কুয়েট ভর্তি প্রশ্নব্যাংক, মেডিকেল ভর্তি প্রশ্নব্যাংক, নার্সিং ভর্তি প্রশ্নব্যাংক, জাতীয় বিশ্ববিদ্যালয় ভর্তি প্রশ্নব্যাংক, বিসিএস লিখিত প্রশ্নব্যাংক, ব্যাংক লিখিত প্রশ্নব্যাংক, এনটিআরসিএ লিখিত প্রশ্নব্যাংক, ঢাকা বিশ্ববিদ্যালয় ক ইউনিট লিখিত প্রশ্নব্যাংক ও রাজশাহী বিশ্ববিদ্যালয় লিখিত প্রশ্নব্যাংক, বিয়াম ফাউন্ডেশন শিক্ষক নিয়োগ নোট, পুলিশ ক্যাডেট সাব-ইন্সপেক্টর নোট, বাংলাদেশ ব্যাংক সহকারী পরিচালক নোট, দুদক নোট, সাধারণ বীমা নোট, BRRI সাইন্টিফিক অফিসার নোট, LGED সার্ভেয়ার নোট, ভূমি মন্ত্রণালয় সার্ভেয়ার নোট BRRI বিজ্ঞপ্তি নং-০২ নোট, প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তর নোট, বেপজা নোট, ডাক বিভাগ কেন্দ্রীয় সার্কেল নোট, দুদক ১৫৯ পদ নোট, পানি উন্নয়ন বোর্ড নোট, পানি উন্নয়ন বোর্ড ওয়ার্ক অ্যাসিস্ট্যান্ট নোট ও পরিসংখ্যান ব্যুরো (BBS) নোট। প্রতিটি প্রোডাক্ট PDF বা ZIP ফাইল — কিনলেই ডাউনলোড করা যায়। দাম ৳৪৯ থেকে ৳৩৯৯। চলমান নিয়োগের তিনটি নোটের বান্ডলও আছে।',
-          en: 'This store’s digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank, the CV Template Pack, the Grade 11–20 Recruitment Question Bank, the BCS Preliminary Question Bank, the Bank Recruitment Question Bank, the NTRCA Teacher Registration Question Bank, the Ministries Recruitment Question Bank, the Dhaka University Admission Question Bank, the Rajshahi University Admission Question Bank, the Chittagong University Admission Question Bank, the Jahangirnagar University Admission Question Bank, the GST Admission Question Bank, the KUET Admission Question Bank, the Medical Admission Question Bank, the Nursing Admission Question Bank, the National University Admission Question Bank, the BCS Written Question Bank, the Bank Written Question Bank, the NTRCA Written Question Bank, the Dhaka University Written Question Bank, the Rajshahi University Written Question Bank, the BIAM Foundation Teacher Recruitment Note, the Bangladesh Police Cadet Sub-Inspector Note, the Bangladesh Bank Assistant Director Note, the ACC Note, the Sadharan Bima Note, the BRRI Scientific Officer Note, the LGED Surveyor Note, the Ministry of Land Surveyor Note the BRRI Circular No. 02 Note, the Prime Minister’s Office Directorate Note, the BEPZA Note, the Postal Central Circle Note, the ACC 159-Post Note, the BWDB Note, the BWDB Work Assistant Note and the BBS Note. Each product is a PDF or ZIP file — download it right after buying. Prices range from ৳49 to ৳399. A bundle of the three current recruitment notes is also available.',
+          en: 'This store’s digital products — the BCS English Premium Question Bank, 1,000 Essential English Words, a 90-Day Study Planner, 100 ChatGPT Prompts, the Bangla Excel Hisab Template Pack, the Primary Teacher Recruitment Question Bank, the CV Template Pack, the Grade 11–20 Recruitment Question Bank, the BCS Preliminary Question Bank, the Bank Recruitment Question Bank, the NTRCA Teacher Registration Question Bank, the Ministries Recruitment Question Bank, the Dhaka University Admission Question Bank, the Rajshahi University Admission Question Bank, the Chittagong University Admission Question Bank, the Jahangirnagar University Admission Question Bank, the GST Admission Question Bank, the KUET Admission Question Bank, the Medical Admission Question Bank, the Nursing Admission Question Bank, the National University Admission Question Bank, the BCS Written Question Bank, the Bank Written Question Bank, the NTRCA Written Question Bank, the Dhaka University Written Question Bank, the Rajshahi University Written Question Bank, the BIAM Foundation Teacher Recruitment Note, the Bangladesh Police Cadet Sub-Inspector Note, the Bangladesh Bank Assistant Director Note, the ACC Note, the Sadharan Bima Note, the BRRI Scientific Officer Note, the LGED Surveyor Note, the Ministry of Land Surveyor Note the BRRI Circular No. 02 Note, the Prime Minister’s Office Directorate Note, the BEPZA Note, the Postal Central Circle Note, the ACC 159-Post Note, the BWDB Note, the BWDB Work Assistant Note and the BBS Note. Each product is a PDF or ZIP file — download it right after buying. Selected products have USD international checkout. A bundle of the three current recruitment notes is also available.',
         })}
       </p>
 
       <section aria-label={t({ bn: 'সহায়তা ও ফেরত', en: 'Support and refunds' })} style={{ border: '1px solid var(--line)', borderRadius: 12, padding: '12px 14px', marginBottom: 20, lineHeight: 1.8 }}>
         <h2 style={{ fontSize: 20, marginTop: 0 }}>{t({ bn: 'সহায়তা ও ফেরত', en: 'Support and refunds' })}</h2>
-        <p>{t({ bn: 'যে প্রোডাক্টে ফ্রি স্যাম্পল আছে, কেনার আগে সেটি দেখে নিন। ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান, অথবা WhatsApp-এ মেসেজ করুন। যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।', en: 'Where a product has a free sample, please view it before buying. For a download problem, wrong file or damaged file, use the “File a Complaint” button beside the product with payment proof, or message us on WhatsApp. After checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.' })}</p>
-        <p>{t({ bn: 'ফেরতের সময়: অভিযোগ পাওয়ার পর ৩ কর্মদিবসের মধ্যে যাচাই করে জানানো হবে; ফেরত অনুমোদিত হলে ৭ কর্মদিবসের মধ্যে যাচাই করা বিকাশ/নগদ নম্বরেই টাকা পাঠানো হবে। বিস্তারিত নিয়ম: ', en: 'Refund timeline: we check and reply within 3 working days of a complaint; if a refund is approved, it is sent within 7 working days to the verified bKash/Nagad number. Full rules: ' })}<Link to="/terms#paid-refunds" style={{ fontWeight: 700 }}>{t({ bn: 'শর্তাবলীর ফেরত অংশ', en: 'the refunds section of the Terms' })}</Link>{t({ bn: '।', en: '.' })}</p>
+        <p>{t({ bn: 'যে প্রোডাক্টে ফ্রি স্যাম্পল আছে, কেনার আগে সেটি দেখে নিন। ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে প্রোডাক্টের পাশের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান, অথবা WhatsApp-এ মেসেজ করুন। যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।', en: 'Where a product has a free sample, please view it before buying. For a download problem, wrong file or damaged file, message us on WhatsApp with payment proof. After checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.' })}</p>
+        <p>{t({ bn: 'ফেরতের সময়: অভিযোগ পাওয়ার পর ৩ কর্মদিবসের মধ্যে যাচাই করে জানানো হবে; ফেরত অনুমোদিত হলে ৭ কর্মদিবসের মধ্যে যাচাই করা বিকাশ/নগদ নম্বরেই টাকা পাঠানো হবে। বিস্তারিত নিয়ম: ', en: 'Refund timeline: we check and reply within 3 working days of a complaint; if a refund is approved, it is sent within 7 working days to the original payment method. Full rules: ' })}<Link to="/terms#paid-refunds" style={{ fontWeight: 700 }}>{t({ bn: 'শর্তাবলীর ফেরত অংশ', en: 'the refunds section of the Terms' })}</Link>{t({ bn: '।', en: '.' })}</p>
         <p>{t({ bn: 'কেনা PDF-এর প্রতিটি পৃষ্ঠায় eduvelto.com ওয়াটারমার্ক এবং ক্রেতার আইডি থাকবে। রিসিপ্ট থেকে আবার ডাউনলোডের সুযোগ সীমিত সময়ের জন্য থাকে; সময় শেষ হলে রিসিপ্টসহ WhatsApp-এ জানান।', en: 'Every page of a purchased PDF carries an eduvelto.com watermark and the buyer ID. Re-download from the receipt is available for a limited time; after that, message us on WhatsApp with your receipt.' })}</p>
       </section>
 
@@ -1238,7 +1272,7 @@ export default function StorePage() {
           },
           {
             q: { bn: 'নোটগুলোর দাম কত এবং কীভাবে পাবো?', en: 'How much do the notes cost and how do I get them?' },
-            a: { bn: 'বেশিরভাগ নোট ৳১৫০; প্রতিটি পণ্যের দাম তার নিজের পাতায় দেওয়া আছে। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'Most notes cost ৳150; each product shows its own price on its page. Send the money with bKash/Nagad, enter the TrxID, and the PDF downloads right after the check.' },
+            a: { bn: 'বেশিরভাগ নোট ৳১৫০; প্রতিটি পণ্যের দাম তার নিজের পাতায় দেওয়া আছে। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে PDF তৎক্ষণাৎ ডাউনলোড করা যায়।', en: 'Selected products show a USD price and can be bought through international checkout for instant download. Products without a USD price yet can be ordered by messaging us on WhatsApp. Buying from Bangladesh? Open the Bangla store for local payment.' },
           },
           {
             q: { bn: 'আবেদনের শেষ তারিখ কবে?', en: 'What are the application deadlines?' },

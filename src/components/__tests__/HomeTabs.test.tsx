@@ -39,27 +39,12 @@ function setupWindow(stored: string | null) {
   };
 }
 
-type HomeTabId = 'education' | 'question-maker' | 'jobs' | 'admissions' | 'opportunities' | 'services' | 'tools' | 'store' | 'dictionary' | 'academy' | 'news';
-
-async function renderTabs(stored: string | null, activeId: HomeTabId): Promise<string> {
+async function renderTabs(stored: string | null): Promise<string> {
   setupWindow(stored);
   vi.resetModules();
   const { LanguageProvider } = await import('../../i18n/LanguageContext');
   const { default: HomeTabs, HOME_TABS } = await import('../HomeTabs');
   const { MemoryRouter } = await import('react-router-dom');
-  const panels = {
-    education: React.createElement('div', null, 'EDU PANEL'),
-    'question-maker': React.createElement('div', null, 'QM PANEL'),
-    jobs: React.createElement('div', null, 'JOBS PANEL'),
-    admissions: React.createElement('div', null, 'ADMISSIONS PANEL'),
-    opportunities: React.createElement('div', null, 'OPPORTUNITIES PANEL'),
-    services: React.createElement('div', null, 'SERVICES PANEL'),
-    tools: React.createElement('div', null, 'TOOLS PANEL'),
-    store: React.createElement('div', null, 'STORE PANEL'),
-    dictionary: React.createElement('div', null, 'DICTIONARY PANEL'),
-    academy: React.createElement('div', null, 'ACADEMY PANEL'),
-    news: React.createElement('div', null, 'NEWS PANEL'),
-  };
   return renderToString(
     React.createElement(
       MemoryRouter,
@@ -67,7 +52,7 @@ async function renderTabs(stored: string | null, activeId: HomeTabId): Promise<s
       React.createElement(
         LanguageProvider,
         null,
-        React.createElement(HomeTabs, { tabs: HOME_TABS, activeId, onActiveChange: () => undefined, panels }),
+        React.createElement(HomeTabs, { tabs: HOME_TABS }),
       ),
     ),
   );
@@ -75,7 +60,7 @@ async function renderTabs(stored: string | null, activeId: HomeTabId): Promise<s
 
 describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
   it('renders the eleven real sections as tabs, Bangla labels in bn mode', async () => {
-    const html = await renderTabs('bn', 'education');
+    const html = await renderTabs('bn');
     expect(html).toContain('লাইব্রেরি');
     expect(html).toContain('World Dictionary');
     expect(html).toContain('Language Academy');
@@ -99,7 +84,6 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
       expect(html).toContain(`href="${href}"`);
     }
     expect(html).not.toContain('role="tabpanel"');
-    expect(html).not.toContain('PANEL');
   });
 
   it('places all tabs in owner order at the top', async () => {
@@ -122,7 +106,7 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
   });
 
   it('renders the English labels in en mode', async () => {
-    const html = await renderTabs('en', 'education');
+    const html = await renderTabs('en');
     expect(html).toContain('Library');
     expect(html).toContain('World Dictionary');
     expect(html).toContain('Language Academy');
@@ -138,7 +122,7 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
   });
 
   it('en mode cards link to en pages, no panel (owner 22 Dec 18:57)', async () => {
-    const html = await renderTabs('en', 'education');
+    const html = await renderTabs('en');
     for (const href of ['/en/tools','/en/store','/en/jobs','/en/admissions','/en/dictionary','/en/english-course','/en/question-maker','/en/library','/en/news','/en/opportunities','/en/services']) {
       expect(html).toContain(`href="${href}"`);
     }
@@ -150,54 +134,33 @@ describe('HomeTabs tabs (owner 25 Nov 17:40)', () => {
   });
 
   it('never names a competitor in the tab labels or heading', async () => {
-    const html = await renderTabs('bn', 'education');
+    const html = await renderTabs('bn');
     for (const banned of ['Proshnobanai', 'proshnobanai', 'Eproshnobank', 'eproshnobank']) {
       expect(html).not.toContain(banned);
     }
   });
 });
 
-describe('getNextTabId arrow-key navigation (pure)', () => {
-  it('moves forward and backward with wrap-around', async () => {
-    setupWindow('bn');
-    vi.resetModules();
-    const { HOME_TABS, getNextTabId } = await import('../HomeTabs');
-    expect(getNextTabId(HOME_TABS, 'education', 1)).toBe('news');
-    expect(getNextTabId(HOME_TABS, 'question-maker', 1)).toBe('education')
-    expect(getNextTabId(HOME_TABS, 'tools', 1)).toBe('store')
-    expect(getNextTabId(HOME_TABS, 'store', 1)).toBe('jobs');
-    expect(getNextTabId(HOME_TABS, 'question-maker', -1)).toBe('academy');
-    expect(getNextTabId(HOME_TABS, 'jobs', -1)).toBe('store');
-    expect(getNextTabId(HOME_TABS, 'services', 1)).toBe('tools');
-    expect(getNextTabId(HOME_TABS, 'tools', -1)).toBe('services');
-    expect(getNextTabId(HOME_TABS, 'admissions', 1)).toBe('dictionary');
-  });
-});
-
 describe('HomeTabs display (CSS)', () => {
-  it('card grid with deep-green active card and hidden inactive panels', () => {
+  it('card grid with gold hover; no tab-panel CSS remains', () => {
     expect(CSS_SRC).toContain('.ev-home-tabbar');
     expect(CSS_SRC).toContain('display: grid');
-    expect(CSS_SRC).toContain('.ev-home-tab[aria-selected="true"]');
-    expect(CSS_SRC).toContain('background: #0a3d2c');
     expect(CSS_SRC).toContain('.ev-home-tab:hover');
     expect(CSS_SRC).toContain('border-color: #d9a441');
-    expect(CSS_SRC).toContain('.ev-home-tabpanel[hidden]');
-    expect(CSS_SRC).toContain('display: none');
+    // Dead panels removed 23 Dec 2026 — their CSS goes too.
+    expect(CSS_SRC).not.toContain('.ev-home-tabpanel');
+    expect(CSS_SRC).not.toContain('aria-selected');
   });
 
-  it('wraps into rows on mobile (no horizontal scroll) and respects reduced motion', () => {
+  it('two cards per row on small phones (no horizontal scroll, no overflow)', () => {
     expect(CSS_SRC).toContain('.ev-home-tabbar');
-    // The tab bar is a grid, not a horizontal scroller.
     const tabbarRule = CSS_SRC.split('.ev-home-tabbar')[1]?.split('}')[0] ?? '';
     expect(tabbarRule).not.toContain('overflow-x');
-    expect(CSS_SRC).toContain('grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))');
-    const reduced = CSS_SRC.split('prefers-reduced-motion: reduce').slice(1).join('');
-    expect(reduced).toContain('.ev-home-tabpanel');
-    expect(reduced).toContain('animation: none');
+    expect(CSS_SRC).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
+    expect(CSS_SRC).toContain('.ev-home-tab { min-width: 0; }');
   });
 
-  it('gives the active tab a visible focus ring', () => {
+  it('gives each card a visible focus ring', () => {
     expect(CSS_SRC).toContain('.ev-home-tab:focus-visible');
     expect(CSS_SRC).toContain('outline: 2px solid var(--teal-text)');
   });

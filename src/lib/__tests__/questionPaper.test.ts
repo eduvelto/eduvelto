@@ -118,10 +118,13 @@ describe('verified pool (MVP content)', () => {
     // (batch 1, 11 Dec 2026 — real Class 8 chapters with MCQ/short/CQ).
     const c8eng = qpgChaptersFor('general', 'class-8', 'english');
     expect(c8eng).toHaveLength(70);
-    expect(c8eng.reduce((a, c) => a + c.verifiedCount, 0)).toBe(315);
+    // Library chapters are practice: verifiedCount stays the
+    // academic subset, practiceCount carries the library MCQ.
+    expect(c8eng.reduce((a, c) => a + c.verifiedCount + (c.practiceCount ?? 0), 0)).toBe(315);
+    expect(c8eng.filter((c) => c.id.startsWith('lib-')).every((c) => c.verifiedCount === 0)).toBe(true);
     const c8mat = qpgChaptersFor('general', 'class-8', 'math');
     expect(c8mat).toHaveLength(22);
-    expect(c8mat.reduce((a, c) => a + c.verifiedCount, 0)).toBe(110);
+    expect(c8mat.reduce((a, c) => a + c.verifiedCount + (c.practiceCount ?? 0), 0)).toBe(110);
     const c8scidepth = qpgChaptersFor('general', 'class-8', 'science-depth');
     expect(c8scidepth).toHaveLength(14);
     expect(c8scidepth.reduce((a, c) => a + c.verifiedCount, 0)).toBe(34);

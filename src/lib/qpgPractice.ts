@@ -91,11 +91,15 @@ export function qpgPracticeChaptersFor(
         id: 'mcq',
         nameBn: 'বহুনির্বাচনি (MCQ)',
         nameEn: 'MCQ',
-        verifiedCount: pool.count,
+        verifiedCount: 0,
+        practiceCount: pool.count,
       },
     ],
-    verifiedCount: pool.count,
+    verifiedCount: 0,
+    practiceCount: pool.count,
     cqVerifiedCount: 0,
+    cqPracticeCount: 0,
+    countKind: 'practice' as const,
     hideCount: true,
   }));
 }
@@ -110,7 +114,9 @@ function loadChunk(chunk: string): Promise<QpgQuestion[]> {
         if (!res.ok) throw new Error(`qpg-practice ${chunk}: HTTP ${res.status}`);
         return res.json() as Promise<{ questions: QpgQuestion[] }>;
       })
-      .then((data) => data.questions ?? [])
+      // Practice pool: force verified:false — source records carry a
+        // stale verified:true that must never surface (23 Dec 2026).
+        .then((data) => (data.questions ?? []).map((q) => ({ ...q, verified: false })))
       .catch((err) => {
         chunkCache.delete(chunk);
         throw err;

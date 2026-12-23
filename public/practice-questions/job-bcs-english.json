@@ -6,7 +6,7 @@
   "examBn": "বিসিএস",
   "subject": "English",
   "subjectBn": "ইংরেজি",
-  "count": 653,
+  "count": 652,
   "questions": [
     {
       "id": "JOBQ-D031",
@@ -19392,33 +19392,6 @@
       ],
       "correctLetter": "A",
       "explanation": "'Fast' is an adverb in 'Don't drive so fast!'.",
-      "topic": "English",
-      "difficulty": "medium",
-      "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"
-    },
-    {
-      "id": "PYQ-SCRIBD-ENG-440",
-      "questionText": "Choose the antonym of ‘controversy’:",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Contention"
-        },
-        {
-          "letter": "B",
-          "text": "Bickering"
-        },
-        {
-          "letter": "C",
-          "text": "Unanimity"
-        },
-        {
-          "letter": "D",
-          "text": "Dispute"
-        }
-      ],
-      "correctLetter": "C",
-      "explanation": "'Unanimity' (agreement) is the antonym of 'controversy'.",
       "topic": "English",
       "difficulty": "medium",
       "source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025"

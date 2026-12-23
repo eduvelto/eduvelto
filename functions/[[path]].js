@@ -1494,8 +1494,13 @@ export function isNoindexPath(cleanPath) {
   // book detail pages, learn practice subject hubs, english-course
   // lessons/placement/game detail. The prerendered head already
   // carries robots noindex, follow + self-canonical; this adds the
-  // matching X-Robots-Tag and strips hreflang at the edge. Hubs,
-  // guides, units, guidebooks and exams stay indexable. Mirrors
+  // matching X-Robots-Tag and strips hreflang at the edge.
+  // Superseded in part 21 Dec 2026: speak unit/*, exam/*, daily,
+  // review, roleplay and shop joined the noindex set — units/exams
+  // no longer stay indexable; only the course hub, guidebooks
+  // (real static body) and the games hub do. /learn/practice[...]
+  // was retired 22 Dec 2026 (301 to admissions) — defence-in-depth
+  // only. Mirrors
   // src/lib/seo.ts (isPracticeDraftPath / isNoindexThinClusterPath /
   // bookSeoData) and scripts/prerender.mjs sitemap exclusion.
   return isNoindexFollowPath(cleanPath);

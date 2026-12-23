@@ -83,6 +83,11 @@ describe('tool slug aliases', () => {
       'color-picker-converter': 'color-converter',
       'binary-hex-octal-converter': 'binary-hex-octal-calculator',
       'invoice-maker': 'invoice-generator',
+      // Area/perimeter names land on the combined area calculator
+      // (registry + functions/[[path]].js TOOL_REDIRECTS agree).
+      'area-perimeter-calculator': 'area-calculator',
+      'area-and-perimeter-calculator': 'area-calculator',
+      'perimeter-calculator': 'area-calculator',
     });
     expect(resolveToolSlug('pdf-resizer')).toBe('pdf-page-resizer');
   });

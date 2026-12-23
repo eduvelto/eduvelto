@@ -357,7 +357,7 @@ describe.skipIf(!existsSync(BACKUP_PATH))('prerender-built payloads pass the rea
     expect(payload.mastersCount).toBe(0);
     expect(payload.countsByType).toEqual({ Higher: 439, Technical: 72, HSC: 37, Madrasa: 35, SSC: 26 });
     expect(payload.popular).toHaveLength(8);
-    expect(payload.popular[0].questionCount).toBe(228);
+    expect(payload.popular[0]).not.toHaveProperty('questionCount');
     setupDom({ pathname: '/bn', jsonText: JSON.stringify(payload) });
     const mod = await loadReader();
     const got = mod.readHomePayload();

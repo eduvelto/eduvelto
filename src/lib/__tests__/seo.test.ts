@@ -128,7 +128,7 @@ import { bnExampleRecordFor } from '../dictionaryBnExamples';
 import { wordFamilyRecordFor } from '../dictionaryWordFamily';
 import { collocationRecordFor } from '../dictionaryCollocations';
 import { STORE_BDT, STORE_PRODUCTS, type StoreProductId } from '../store';
-import { STORE_LANDING } from '../storeLanding';
+import { STORE_LANDING, hasUsdCheckout } from '../storeLanding';
 
 const FORBIDDEN_RANK_CLAIM = /(^|[^ক])১ নম্বর|#1|number 1|নম্বর ১|নাম্বার ১|নাম্বার ওয়ান/i;
 
@@ -1522,6 +1522,30 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
     expect(mmCm.robots).toBe('noindex, follow');
     expect(resolveRouteSeo('/convert/cm-to-mm')!.robots).toBe('noindex, follow');
     expect(resolveRouteSeo('/convert/kg-to-lb')!.robots).toBeUndefined();
+    // Exactly one BreadcrumbList from the SEO resolver, on the
+    // Tools → Unit Converter trail (23 Dec 2026 audit: the generic
+    // Everyday Life → category crumbs were wrong and the page
+    // emitted a second list). Home item has no trailing slash —
+    // /{lang}/ 301s to the canonical /{lang}.
+    for (const lang of ['bn', 'en'] as const) {
+      const seo = resolveRouteSeo('/convert/l-to-ml', lang)!;
+      const lists = (seo.jsonLd as Array<Record<string, unknown>>).filter(
+        (o) => o['@type'] === 'BreadcrumbList',
+      );
+      expect(lists).toHaveLength(1);
+      const items = lists[0]['itemListElement'] as Array<Record<string, unknown>>;
+      expect(items.map((i) => i['name'])).toEqual(
+        lang === 'bn'
+          ? ['হোম', 'টুলস', 'একক কনভার্টার', 'লিটার থেকে মিলিলিটার']
+          : ['Home', 'Tools', 'Unit Converter', 'Litre to Millilitre'],
+      );
+      expect(items.map((i) => i['item'])).toEqual([
+        `https://eduvelto.com/${lang}`,
+        `https://eduvelto.com/${lang}/tools`,
+        `https://eduvelto.com/${lang}/tools/unit-converter`,
+        `https://eduvelto.com/${lang}/convert/l-to-ml`,
+      ]);
+    }
   });
 
   it('forbidden-claim sweep over every sitemap URL + all 23 job + 9 NU subject pages + 8 noindexed pages', () => {
@@ -1921,7 +1945,7 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
 
   it('/opportunities hub emits an ItemList of exactly the published seed listings', () => {
     const published = OPPORTUNITY_SEED.filter((o) => isPublished(o));
-    expect(published.length).toBe(51); // +3 opportunities 22 Dec 2026
+    expect(published.length).toBe(57); // +3 on 22 Dec, +6 daily-update listings 23 Dec 2026
     const seo = resolveRouteSeo('/opportunities')!;
     const items = itemListOf(seo)['itemListElement'] as Array<Record<string, unknown>>;
     expect(items.map((i) => i['url'])).toEqual(
@@ -2806,7 +2830,7 @@ describe('resolveRouteSeo — practice group pages (Question SEO Phase B, 4 Dec 
 });
 
 describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
-  it('store meta leads with the 23 sellable Job + Admission PDFs at ৳150, both languages, within 160 chars', () => {
+  it('store meta: bn leads with ৳150, en carries no BDT/local-payment leak (23 Dec 2026), within 160 chars', () => {
     const bn = resolveRouteSeo('/store')!;
     expect(bn.title).toBe('ডিজিটাল স্টোর — নিয়োগ নোট ও প্রশ্নব্যাংক ৳১৫০ | Eduvelto');
     expect(bn.title.length).toBeLessThanOrEqual(60);
@@ -2816,17 +2840,19 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     expect(bn.description.length).toBeLessThanOrEqual(160);
     expect(bn.canonical).toBe(`${SITE_URL}/bn/store`);
     const en = resolveRouteSeo('/en/store', 'en')!;
-    expect(en.title).toBe('Digital Store — Recruitment Notes ৳150 | Eduvelto');
+    expect(en.title).toBe('Digital Store — Recruitment Notes | Eduvelto');
     expect(en.title.length).toBeLessThanOrEqual(60);
     expect(en.description).toBe(
-      'Recruitment notes & question banks at ৳150 with free samples — BRRI, LGED, Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI, Bank AD, BCS. bKash/Nagad PDF.',
+      'Recruitment notes & question banks with free samples — BRRI, LGED, Land Surveyor, ACC, Sadharan Bima, BIAM, Police SI, Bank AD, BCS. Selected products in USD.',
     );
+    // Payment separation: no BDT sign or local payment names in
+    // the en head copy (title/description/FAQ JSON-LD).
+    expect(`${en.title} ${en.description}`).not.toMatch(/৳|bKash|Nagad|TrxID/i);
+    expect(JSON.stringify(en.jsonLd)).not.toMatch(/৳|bKash|Nagad|TrxID/i);
     expect(en.description.length).toBeLessThanOrEqual(160);
     expect(en.canonical).toBe(`${SITE_URL}/en/store`);
     // Factual only: no verification label, no superlative, no
-    // competitor name. The English copy carries no Bangla word
-    // (৳ is a currency sign, allowed — same rule as the English
-    // SEO describe block above).
+    // competitor name, no Bangla word in the English copy.
     for (const seo of [bn, en]) {
       expect(seo.description).not.toContain('যাচাইকৃত');
       expect(seo.description).not.toContain('সেরা');
@@ -2840,7 +2866,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
     expect(breadcrumbNames(en)).toEqual(['Home', 'Digital Store']);
   });
 
-  it('store JSON-LD carries one Product per product — 36, with the listed BDT price, availability and store URL', () => {
+  it('store hub JSON-LD is one ItemList of every product, no Product blocks (23 Dec 2026)', () => {
     expect(STORE_PRODUCTS).toHaveLength(99);
     // The 20 sellable Job + Admission PDFs (owner order 5 Dec
     // 07:35 — these come first): p10 + p12–p30, every one ৳150.
@@ -2872,38 +2898,24 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       const seo = resolveRouteSeo(`/${lang}/store`, lang)!;
       const types = jsonLdTypes(seo);
       expect(types.slice(0, 4)).toEqual(['Organization', 'WebSite', 'WebPage', 'BreadcrumbList']);
-      const products = (seo.jsonLd as Array<Record<string, unknown>>).filter(
-        (o) => o['@type'] === 'Product',
+      // No per-product Product blocks on the hub (99 blocks /
+      // ~264 KB HTML before 23 Dec 2026); Product + offer live on
+      // each landing page, asserted in the landing tests below.
+      expect(types.filter((t) => t === 'Product')).toHaveLength(0);
+      expect(types).toContain('FAQPage');
+      const lists = (seo.jsonLd as Array<Record<string, unknown>>).filter(
+        (o) => o['@type'] === 'ItemList',
       );
-      expect(products).toHaveLength(99);
-      expect(types.filter((t) => t === 'Product')).toHaveLength(99);
-      products.forEach((p, i) => {
+      expect(lists).toHaveLength(1);
+      const items = lists[0]['itemListElement'] as Array<Record<string, unknown>>;
+      expect(items).toHaveLength(99);
+      items.forEach((item, i) => {
         const product = STORE_PRODUCTS[i];
-        expect(p['name']).toBe(product.nameEn);
-        expect(p['description']).toBe(lang === 'bn' ? product.lineBn : product.lineEn);
-        expect(p['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
-        // Merchant listings (5 Dec 2026, GSC live test): every
-        // Product needs an image (the one required field), a
-        // brand and a sku. No per-product images exist — the
-        // cards are text-only — so all 29 use the site og-image.
-        expect(p['image']).toBe(OG_IMAGE_URL);
-        expect(p['brand']).toEqual({ '@type': 'Brand', name: 'Eduvelto' });
-        expect(p['sku']).toBe(product.id);
-        const offer = p['offers'] as Record<string, unknown>;
-        expect(offer['@type']).toBe('Offer');
-        expect(offer['priceCurrency']).toBe('BDT');
-        expect(offer['price']).toBe(STORE_BDT[product.id]);
-        expect(offer['availability']).toBe('https://schema.org/InStock');
-        expect(offer['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
+        expect(item['@type']).toBe('ListItem');
+        expect(item['position']).toBe(i + 1);
+        expect(item['name']).toBe(product.nameEn);
+        expect(item['url']).toBe(`${SITE_URL}/${lang}/store/${STORE_LANDING[product.id].slug}`);
       });
-      // Spot-check the listed prices: the older products keep
-      // their own prices; every bank is ৳150.
-      const byId = Object.fromEntries(products.map((p) => [String(p['sku']), p]));
-      expect((byId['p3']['offers'] as Record<string, unknown>)['price']).toBe(149);
-      expect((byId['p5']['offers'] as Record<string, unknown>)['price']).toBe(79);
-      expect((byId['p7']['offers'] as Record<string, unknown>)['price']).toBe(49);
-      expect((byId['p9']['offers'] as Record<string, unknown>)['price']).toBe(90);
-      expect((byId['p11']['offers'] as Record<string, unknown>)['price']).toBe(90);
     }
   });
 
@@ -2922,8 +2934,15 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       expect(products[0]['url']).toBe(seo.canonical);
       // Kept on sale for next year's candidates (owner 22 Dec
       // 2026), original exam date stated honestly in description.
-      expect(products[0]['offers']).toBeDefined();
-      expect(JSON.stringify(seo.jsonLd)).toContain('InStock');
+      // Offer: bn BDT; en omitted (p46 has no USD checkout —
+      // never advertise BDT to en or invent a USD price).
+      if (lang === 'bn') {
+        expect(products[0]['offers']).toMatchObject({ priceCurrency: 'BDT', price: STORE_BDT.p46 });
+        expect(JSON.stringify(seo.jsonLd)).toContain('InStock');
+      } else {
+        expect(products[0]['offers']).toBeUndefined();
+        expect(JSON.stringify(seo.jsonLd)).not.toMatch(/BDT|৳|bKash|Nagad|TrxID/i);
+      }
       expect(seo.description).toContain(lang === 'bn' ? 'আগামী বছর' : 'next year');
       expect(JSON.stringify(seo.jsonLd)).not.toContain(
         lang === 'bn' ? 'আর বিক্রি হয় না' : 'no longer sold',
@@ -2949,9 +2968,20 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
         expect(products).toHaveLength(1);
         expect(products[0]['sku']).toBe(product.id);
         expect(products[0]['url']).toBe(seo.canonical);
-        const offer = products[0]['offers'] as Record<string, unknown>;
-        expect(offer['price']).toBe(STORE_BDT[product.id]);
-        expect(offer['priceCurrency']).toBe('BDT');
+        // Payment separation (23 Dec 2026): bn = BDT offer;
+        // en = USD offer only with a real Gumroad checkout,
+        // otherwise no offers block at all.
+        const offer = products[0]['offers'] as Record<string, unknown> | undefined;
+        if (lang === 'bn') {
+          expect(offer?.['price'], product.id).toBe(STORE_BDT[product.id]);
+          expect(offer?.['priceCurrency'], product.id).toBe('BDT');
+        } else if (hasUsdCheckout(product)) {
+          expect(offer?.['price'], product.id).toBe(product.priceUsd);
+          expect(offer?.['priceCurrency'], product.id).toBe('USD');
+        } else {
+          expect(offer, product.id).toBeUndefined();
+          expect(JSON.stringify(seo.jsonLd), product.id).not.toMatch(/"priceCurrency":"BDT"|৳|bKash|Nagad|TrxID/i);
+        }
         expect(jsonLdTypes(seo)).toContain('FAQPage');
       }
     }

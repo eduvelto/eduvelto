@@ -150,9 +150,11 @@ describe('developer + privacy', () => {
     expect(toCsv(aoa.map((r) => r.map(String)))).toContain('Ali,90');
   });
   it('robots/sitemap', () => {
-    const robots = buildRobotsTxt([{ agent: '*', allow: ['/'], disallow: ['/admin'] }], 'https://eduvelto.com/sitemap.xml');
+    // Generic robots builder echoes the sitemap URL it is given;
+    // pass the index URL the site itself advertises (23 Dec 2026).
+    const robots = buildRobotsTxt([{ agent: '*', allow: ['/'], disallow: ['/admin'] }], 'https://eduvelto.com/sitemap-index.xml');
     expect(robots).toContain('User-agent: *');
-    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap.xml');
+    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-index.xml');
     const xml = buildSitemapXml([{ loc: 'https://eduvelto.com/en', lastmod: '2026-12-18' }]);
     expect(xml).toContain('<loc>https://eduvelto.com/en</loc>');
     expect(parseUrlList('https://a.com\nnot a url\nhttps://b.com')).toBeTruthy();

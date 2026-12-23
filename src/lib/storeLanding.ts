@@ -29,6 +29,22 @@ export function storeLandingMeta(product: StoreProduct): StoreLandingMeta {
   return STORE_LANDING[product.id];
 }
 
+/** Payment separation (23 Dec 2026 audit, P0): the Bangla store is
+ *  the ONLY place bKash/Nagad/BDT payment is shown; the English
+ *  store shows USD international checkout only. Products without a
+ *  USD checkout show no price on the English store — a USD price is
+ *  never invented; the owner sets it when a listing exists. */
+export function hasUsdCheckout(product: StoreProduct): boolean {
+  return Boolean(product.gumroadUrl && product.priceUsd);
+}
+
+/** Cross-locale bridge: the same product in the other store, where
+ *  that audience's payment method lives. Plain path (with language
+ *  prefix) because LangLink always stays in the current language. */
+export function storeBridgePath(product: StoreProduct, lang: 'bn' | 'en'): string {
+  return `/${lang === 'bn' ? 'en' : 'bn'}${storeLandingPath(product)}`;
+}
+
 /** Bare landing path (no language prefix), e.g.
  *  '/store/bcs-preliminary-question-bank'. */
 export function storeLandingPath(product: StoreProduct): string {
@@ -71,9 +87,12 @@ export function storeLandingSeoTitle(product: StoreProduct, lang: 'bn' | 'en'): 
     return lang === 'bn' ? `${meta.titleBn} | Eduvelto` : `${meta.titleEn} | Eduvelto`;
   }
   const price = STORE_BDT[product.id];
-  return lang === 'bn'
-    ? `${meta.titleBn} ৳${bnDigits(price)} | Eduvelto`
-    : `${meta.titleEn} ৳${price} | Eduvelto`;
+  if (lang === 'bn') return `${meta.titleBn} ৳${bnDigits(price)} | Eduvelto`;
+  // English title: USD price only where a USD checkout really
+  // exists; otherwise no price at all (never the BDT price).
+  return hasUsdCheckout(product)
+    ? `${meta.titleEn} $${product.priceUsd} | Eduvelto`
+    : `${meta.titleEn} | Eduvelto`;
 }
 
 /** SEO description — the product's own store line, truncated at a
@@ -95,9 +114,13 @@ export function storeLandingSeoDescription(
       ? product.samplePath
         ? ` ফ্রি নমুনা দেখে ৳${bnDigits(price)}-এ ${kind} ডাউনলোড করুন।`
         : ` ৳${bnDigits(price)}-এ বিকাশ/নগদে ${kind} ডাউনলোড করুন।`
-      : product.samplePath
-        ? ` View the free sample, then download the ${kind} for ৳${price}.`
-        : ` Download the ${kind} for ৳${price} with bKash/Nagad.`;
+      : hasUsdCheckout(product)
+        ? product.samplePath
+          ? ` View the free sample, then download the ${kind} for $${product.priceUsd}.`
+          : ` Download the ${kind} for $${product.priceUsd} with international checkout.`
+        : product.samplePath
+          ? ` View the free sample; international checkout is coming soon.`
+          : ` International checkout for this ${kind} is coming soon.`;
   const line = lang === 'bn' ? product.lineBn : product.lineEn;
   const body = truncateAtWord(line, 160 - suffix.length);
   const ended = /[।.!?]$/.test(body) ? body : `${body}${lang === 'bn' ? '।' : '.'}`;
@@ -124,7 +147,9 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
           q: { bn: 'দাম কত এবং কীভাবে পাবো?', en: 'How much does it cost and how do I get it?' },
           a: {
             bn: `দাম ${priceBn}। বিকাশ/নগদে Send Money করে TrxID দিলে যাচাই শেষে ${kind} ফাইল তৎক্ষণাৎ ডাউনলোড করা যায়।`,
-            en: `It costs ৳${price}. Send the money with bKash/Nagad, enter the TrxID, and the ${kind} file downloads right after the check.`,
+            en: hasUsdCheckout(product)
+              ? `It costs $${product.priceUsd}. Pay through the international checkout on this page and the ${kind} file downloads right away. Buying from Bangladesh? Open the Bangla store for local payment.`
+              : `International checkout for this ${kind} is coming soon — message us on WhatsApp and we will help you buy it. Buying from Bangladesh? Open the Bangla store for local payment.`,
           },
         }
       : {
@@ -159,7 +184,7 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
       q: { bn: 'ডাউনলোডে সমস্যা হলে কী করবো?', en: 'What if the download fails?' },
       a: {
         bn: 'এই পেজের “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান অথবা WhatsApp-এ মেসেজ করুন — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে।',
-        en: 'Use the “File a Complaint” button on this page with payment proof, or message us on WhatsApp — after checking, we will provide the correct file again.',
+        en: 'Message us on WhatsApp with your payment proof — after checking, we will provide the correct file again.',
       },
     },
   ];
@@ -178,7 +203,7 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
       q: { bn: 'ফেরত পাওয়া যাবে?', en: 'Can I get a refund?' },
       a: {
         bn: 'ডাউনলোডে সমস্যা, ভুল ফাইল বা নষ্ট ফাইল হলে “অভিযোগ করুন” বোতামে পেমেন্টের প্রমাণসহ জানান — যাচাইয়ের পর সঠিক ফাইল আবার দেওয়া হবে; সঠিক ফাইল দেওয়া সম্ভব না হলে ওই প্রোডাক্টের দাম ফেরত দেওয়া হবে। ডাউনলোড হয়ে যাওয়া ডিজিটাল ফাইলের ক্ষেত্রে মন বদলের কারণে ফেরত দেওয়া হয় না।',
-        en: 'For a download problem, wrong file or damaged file, use the “File a Complaint” button with payment proof — after checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.',
+        en: 'For a download problem, wrong file or damaged file, message us on WhatsApp with payment proof — after checking, we will provide the correct file again; if that is not possible, the price of that product will be refunded. Refunds are not given for a change of mind after a digital file has been downloaded.',
       },
     },
   );
@@ -186,7 +211,7 @@ export function storeLandingFaq(product: StoreProduct): StoreLandingFaq[] {
     faq.push({
       q: { bn: 'বাংলাদেশের বাইরে থেকে কেনা যাবে?', en: 'Can I buy from outside Bangladesh?' },
       a: {
-        bn: `হ্যাঁ — আন্তর্জাতিক ক্রেতাদের জন্য USD-তে তৎক্ষণাৎ ডাউনলোডের ব্যবস্থা আছে ($${product.priceUsd})।`,
+        bn: 'হ্যাঁ — বাংলাদেশের বাইরে থেকে কিনতে এই পেজের English সংস্করণ খুলুন; সেখানে আন্তর্জাতিক চেকআউটে তৎক্ষণাৎ ডাউনলোডের ব্যবস্থা আছে।',
         en: `Yes — international buyers can download instantly in USD ($${product.priceUsd}).`,
       },
     });

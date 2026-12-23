@@ -1515,13 +1515,46 @@ export interface ToolIconProps {
   size?: number;
   /** Extra inline style on the tile (e.g. marginBottom). */
   style?: CSSProperties;
+  /** Sprite mode (23 Dec 2026 perf): render `<use href="#ti-…">`
+   *  against a <ToolIconSprite> mounted once on the page instead of
+   *  inlining the glyph paths, and emit NO inline style — the host
+   *  page sizes tile + glyph from its own CSS. The tools hub renders
+   *  ~630 tiles; inlined glyphs were 199KB of its ~598KB (bn)
+   *  component HTML plus ~2,500 extra DOM nodes. Host pages that do
+   *  not mount the sprite must not pass this. */
+  sprite?: boolean;
+}
+
+/** Hidden SVG sprite: each named glyph defined once as a <symbol>,
+ *  referenced by sprite-mode ToolIcons via <use>. Mount once per
+ *  page with every glyph that page can show (including search
+ *  results), or those cards render an empty tile. */
+export function ToolIconSprite({ names }: { names: readonly ToolIconName[] }) {
+  return (
+    <svg aria-hidden="true" focusable="false" style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
+      {names.map((name) => (
+        <symbol key={name} id={`ti-${name}`} viewBox="0 0 24 24">
+          {ICON_PATHS[name] as ReactNode}
+        </symbol>
+      ))}
+    </svg>
+  );
 }
 
 // The 3D-style picture tile: gradient background + soft drop shadow
 // + a top inner highlight, white stroke glyph inside. Decorative
 // (aria-hidden) — the tool title next to it carries the meaning.
-export function ToolIcon({ slug, category, size = 44, style }: ToolIconProps) {
+export function ToolIcon({ slug, category, size = 44, style, sprite }: ToolIconProps) {
   const name = toolIconFor(slug, category);
+  if (sprite) {
+    return (
+      <span aria-hidden="true" className={`ev-tool-tile ev-tool-tile--v${tileVariant(slug)}`}>
+        <svg aria-hidden="true" focusable="false">
+          <use href={`#ti-${name}`} />
+        </svg>
+      </span>
+    );
+  }
   const glyphSize = Math.round(size * 0.6);
   return (
     <span

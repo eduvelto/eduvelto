@@ -239,31 +239,7 @@
   "isVerified": false,
   "status": "NEEDS-REVIEW"
  },
- {
-  "id": "PYQ-GSTB-393",
-  "exam": "GST",
-  "unit": "B",
-  "subject": "English",
-  "subjectSlug": "english",
-  "topic": "English Parts of Speech",
-  "difficulty": "medium",
-  "question": "What is the correct part of speech of the underlined word? He was never the wiser for his experience.",
-  "options": [
-   "pronoun",
-   "Adjective",
-   "Adverb",
-   "Verb"
-  ],
-  "correctOptionIndex": 2,
-  "correctAnswer": "Adverb",
-  "explanation": "The correct answer is ‘Adverb’. এই প্রশ্নের সঠিক বিকল্প এটাই।",
-  "source": "GST B Unit 2020-21 — smartpora.com/study/admission/gst/2020/b-unit",
-  "sourceType": "mirror-not-official",
-  "isPreviousYear": true,
-  "isVerified": false,
-  "status": "NEEDS-REVIEW"
- },
- {
+  {
   "id": "PYQ-GSTB-394",
   "exam": "GST",
   "unit": "B",

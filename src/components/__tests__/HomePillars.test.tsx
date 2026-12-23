@@ -185,21 +185,23 @@ describe('homepage pillar cards', () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
-  it('Useful Tools are the mockup six with live destinations', () => {
+  it('Popular Tools match the tools hub popular-first eight (23 Dec 2026)', () => {
     const tools = PAGE_SRC.match(/const USEFUL_TOOLS[^=]*= \[([\s\S]*?)\n\];/);
     expect(tools, 'USEFUL_TOOLS not found').not.toBeNull();
-    for (const slug of [
-      'ssc-hsc-gpa-calculator',
-      'word-counter',
-      'percentage-converter',
+    const slugs = [...tools![1].matchAll(/slug: '([^']+)'/g)].map((m) => m[1]);
+    expect(slugs).toEqual([
+      'pdf-merger',
+      'pdf-compressor',
+      'pdf-splitter',
+      'image-compressor',
+      'certificate-maker',
       'age-calculator',
-      'unit-converter',
-    ]) {
-      expect(tools![1]).toContain(`slug: '${slug}'`);
-    }
-    expect(tools![1]).toContain("to: '/life/pdf-tools'");
-    expect(tools![1]).toContain("en: 'GPA Calculator'");
-    expect(tools![1]).toContain("en: 'PDF Tools'");
+      'bmi-calculator',
+      'word-counter',
+    ]);
+    // English display names on both languages (display-name rule).
+    expect(tools![1]).toContain("name: 'PDF Compressor'");
+    expect(tools![1]).toContain("name: 'Image Compressor'");
   });
 
   it('green strip carries the mockup lines', () => {

@@ -315,7 +315,11 @@ describe('robots.txt (login crawlable so noindex is seen)', () => {
     // Private areas stay disallowed.
     expect(robots).toContain('Disallow: /admin');
     expect(robots).toContain('Disallow: /profile');
-    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap.xml');
+    // 23 Dec 2026: robots advertises only the sitemap index
+    // (children are listed inside it; sitemap.xml stays generated
+    // for legacy Search Console submissions but unadvertised).
+    expect(robots).toContain('Sitemap: https://eduvelto.com/sitemap-index.xml');
+    expect(robots).not.toContain('Sitemap: https://eduvelto.com/sitemap.xml');
   });
 });
 

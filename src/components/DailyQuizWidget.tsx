@@ -35,6 +35,14 @@ export default function DailyQuizWidget() {
 
   const q = questions[index];
   const dateBn = dailyQuizDateBn(dateStr);
+  // 23 Dec 2026 UX fix: /en showed the Bangla date ("২৩ ডিসেম্বর,
+  // ২০২৬") inside English copy. Same day, English format for /en.
+  const [dy, dm, dd] = dateStr.split('-').map(Number);
+  const dateEn = new Date(dy, dm - 1, dd).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
   function start() {
     setPhase('playing');
@@ -73,7 +81,7 @@ export default function DailyQuizWidget() {
         <p style={{ margin: '8px 0 0', lineHeight: 1.7, color: 'var(--muted-ivory)', fontSize: 14 }}>
           {t({
             bn: `বিসিএস ইংরেজি প্রশ্ন থেকে প্রতিদিন ৫টি — লগইন ছাড়াই খেলুন। এটি অনুশীলনের কুইজ, আসল পরীক্ষা বা মক টেস্ট নয়। আজকের তারিখ: ${dateBn}।`,
-            en: `5 questions a day from BCS English questions — play without signing in. This is a practice quiz, not a real exam or a mock test. Today's date: ${dateBn}.`,
+            en: `5 questions a day from BCS English questions — play without signing in. This is a practice quiz, not a real exam or a mock test. Today's date: ${dateEn}.`,
           })}
         </p>
 
@@ -161,7 +169,7 @@ export default function DailyQuizWidget() {
             <p style={{ margin: '0 0 12px', fontSize: 14, color: 'var(--muted-ivory)' }}>
               {t({
                 bn: `তারিখ: ${dateBn} • আজকের ৫টি`,
-                en: `Date: ${dateBn} • Today's 5`,
+                en: `Date: ${dateEn} • Today's 5`,
               })}
             </p>
             <a

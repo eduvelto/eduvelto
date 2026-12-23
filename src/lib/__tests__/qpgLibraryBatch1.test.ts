@@ -120,7 +120,7 @@ describe('qpg library picker wiring', () => {
   it('Class 8 real chapters carry MCQ + short + CQ topics', () => {
     const chapters = qpgLibraryChaptersFor('general', 'class-8', 'bangla');
     expect(chapters.length).toBeGreaterThan(20);
-    const withCq = chapters.filter((c) => (c.cqVerifiedCount ?? 0) > 0);
+    const withCq = chapters.filter((c) => (c.cqPracticeCount ?? 0) > 0);
     expect(withCq.length).toBeGreaterThan(20);
     expect(chapters[0].topics.map((t) => t.id)).toContain('mcq');
     // Religion books fill the previously empty religion subjects.

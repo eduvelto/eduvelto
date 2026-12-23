@@ -622,11 +622,26 @@ export default function JobHubPage() {
                 })}
               </p>
               {def.officialUrl ? (
-                <p style={{ margin: '12px 0 0' }}>
-                  <a href={def.officialUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>
-                    {t({ bn: def.officialLinkBn ?? 'সর্বশেষ বিজ্ঞপ্তি দেখুন', en: def.officialLinkEn ?? 'See the latest circular' })}
-                  </a>
-                </p>
+                <>
+                  {/* Generic-portal honesty (23 Dec 2026): the
+                      category hubs (others/ministries/defence/
+                      autonomous) link the national portal, not a
+                      recruiting authority — say so, so nobody reads
+                      it as this exam's circular page. */}
+                  {def.officialUrl === 'https://bangladesh.gov.bd' ? (
+                    <p style={{ margin: '12px 0 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
+                      {t({
+                        bn: 'এই বিভাগের কোনো একক নিয়োগকারী কর্তৃপক্ষ নেই — প্রতিটি বিজ্ঞপ্তি সংশ্লিষ্ট প্রতিষ্ঠানের নিজের ওয়েবসাইটে প্রকাশিত হয়। নিচের লিংকটি জাতীয় সরকারি পোর্টাল, কোনো নির্দিষ্ট বিজ্ঞপ্তির পাতা নয়।',
+                        en: 'This category has no single recruiting authority — each circular is published on the hiring organisation’s own website. The link below is the national government portal, not a specific circular page.',
+                      })}
+                    </p>
+                  ) : null}
+                  <p style={{ margin: '12px 0 0' }}>
+                    <a href={def.officialUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>
+                      {t({ bn: def.officialLinkBn ?? 'সর্বশেষ বিজ্ঞপ্তি দেখুন', en: def.officialLinkEn ?? 'See the latest circular' })}
+                    </a>
+                  </p>
+                </>
               ) : (
                 <p style={{ margin: '12px 0 0', color: 'var(--muted-ivory)', fontSize: 14 }}>
                   {t({
@@ -655,6 +670,26 @@ export default function JobHubPage() {
                     bn: 'কোন পদগুলো এর ভেতরে থাকবে, তা ঠিক হচ্ছে — সরকারি IT পদ, বেসরকারি IT চাকরি, নাকি পেশাগত সনদ? সিদ্ধান্ত হলে বিজ্ঞপ্তি যাচাই করে তবে ধরন লেখা হবে। এখানে কোনো ধরন, মানবণ্টন বা পদসংখ্যা অনুমান করে লেখা হয়নি।',
                     en: 'Which posts belong here is being decided — government IT posts, private IT jobs, or professional certificates? Once decided, the pattern will be written only after verification from the circular. No pattern, mark distribution or post count is guessed here.',
                   })}
+                </p>
+                {/* Placeholder must not be a dead end (23 Dec 2026):
+                    point readers at the preparation and circulars
+                    that do exist while the scope is decided. */}
+                <p style={{ margin: '10px 0 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
+                  {t({
+                    bn: 'ততদিনে কমন প্রস্তুতি (বাংলা, ইংরেজি, গণিত, সাধারণ জ্ঞান ও কম্পিউটার) দিয়ে শুরু করুন, আর চলমান নিয়োগের শেষ তারিখ চাকরির হাবে দেখুন: ',
+                    en: 'Meanwhile, start with the common preparation (Bangla, English, maths, general knowledge and computer), and see current application deadlines on the jobs hub: ',
+                  })}
+                  <Link to="/jobs/common" style={{ fontWeight: 600 }}>
+                    {t({ bn: 'কমন প্রস্তুতি', en: 'Common preparation' })}
+                  </Link>
+                  {' · '}
+                  <Link to="/jobs" style={{ fontWeight: 600 }}>
+                    {t({ bn: 'চাকরির প্রস্তুতি ও শেষ তারিখ', en: 'Job preparation and deadlines' })}
+                  </Link>
+                  {' · '}
+                  <Link to="/jobs/circulars" style={{ fontWeight: 600 }}>
+                    {t({ bn: 'চাকরির বিজ্ঞপ্তি', en: 'Job circulars' })}
+                  </Link>
                 </p>
               </Card>
             </Reveal>

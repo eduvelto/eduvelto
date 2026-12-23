@@ -1,28 +1,12 @@
-// Eduvelto — homepage tabs (owner 25 Nov 2026 17:40: "home page a tab
-// koro sudnor kore sajiye" — make tabs on the home page and decorate
-// it beautifully).
-//
-// The tab bar organises the homepage's main content sections into eight
-// tabs (Education, Question Maker, Tools, Store, Job Preparation, Admission
-// Preparation, Opportunity Hub, AI & Services). The hero, ticker,
-// search, hub cards, section cards and feature strip stay above the
-// tabs; the Daily Quiz, stats, panels, founder message and footer
-// banner stay below them, always visible.
-//
-// All eight panels render in the PRERENDERED DOM (inactive ones
-// hidden) so SEO content is unchanged. In the browser only the
-// active (and previously visited) panels mount — PageSpeed phase 2
-// (17 Dec 2026): mounting all eight hidden panels up front parsed
-// the jobs/question-maker chunks and built hundreds of hidden DOM
-// nodes during first paint. Labels are bilingual via useLanguage.
-// The tab bar is a
-// grid of Premium Interactive Navigation Cards (1 Dec 2026, owner
-// brief): icon chip + title + short description per card, whole
-// card clickable, no arrows. Arrow keys / Home / End move between
-// tabs (WAI-ARIA tabs pattern). The description is aria-hidden so
-// the accessible tab name stays the title only.
+// Eduvelto — homepage section cards. Owner order 22 Dec 2026
+// evening (11 cards, Tools first): each card is a direct link to
+// its own page — no tab panel, no extra click. (The 25 Nov tab
+// panels were removed 23 Dec 2026; they had been ignored here
+// since 22 Dec and duplicated the visible homepage sections.)
+// Card = line icon + title + one-line description, bilingual via
+// useLanguage. The name HomeTabs/HOME_TABS is kept so existing
+// imports and tests stay stable.
 
-import type { ReactNode } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Link } from './LangLink';
 
@@ -37,12 +21,9 @@ export type HomeTabDef = {
   href: string;
 };
 
-// The eight tabs — only sections that really exist on the homepage.
-// No invented tabs, no invented content: every panel reuses the
-// homepage's own sections and links. The question-maker tab (owner
-// 25 Nov 2026 18:26: "question banai j setar akta tab dite bolci j")
-// sits right after Education — the generator is the core education
-// tool — and links into the full generator at /question-maker.
+// The eleven cards in the owner-approved order (22 Dec 2026) —
+// only sections that really exist. Do not reorder without the
+// owner's approval (homepage structure rule, 22 Dec evening).
 export const HOME_TABS: HomeTabDef[] = [
   { id: 'tools', bn: 'টুলস', en: 'Tools', descBn: 'PDF, ছবি ও হিসাবের টুল', descEn: 'PDF, image & calculator tools', href: '/tools' },
   { id: 'store', bn: 'স্টোর', en: 'Store', descBn: 'নোট ও প্রশ্নব্যাংক PDF', descEn: 'Notes & question bank PDFs', href: '/store' },
@@ -56,14 +37,6 @@ export const HOME_TABS: HomeTabDef[] = [
   { id: 'opportunities', bn: 'সুযোগ কেন্দ্র', en: 'Opportunity Hub', descBn: 'বৃত্তি, চাকরি ও সুযোগ', descEn: 'Scholarships, jobs & more', href: '/opportunities' },
   { id: 'services', bn: 'AI ও সেবা', en: 'AI & Services', descBn: 'AI সহায়ক ও দৈনন্দিন সেবা', descEn: 'AI assistant & everyday services', href: '/services' },
 ];
-
-/** Pure arrow-key navigation over the tab list (wrap-around). */
-export function getNextTabId(tabs: HomeTabDef[], currentId: HomeTabId, direction: 1 | -1): HomeTabId {
-  const idx = tabs.findIndex((tab) => tab.id === currentId);
-  const at = idx === -1 ? 0 : idx;
-  return tabs[(at + direction + tabs.length) % tabs.length].id;
-}
-
 
 // Line icons (22 Dec 2026 list: emoji -> line icon). Simple stroke
 // SVGs, currentColor, aria-hidden; no icon library dependency.
@@ -88,16 +61,8 @@ function TabIcon({ id }: { id: HomeTabId }) {
   );
 }
 
-export default function HomeTabs(props: {
-  tabs: HomeTabDef[];
-  activeId?: HomeTabId;
-  onActiveChange?: (id: HomeTabId) => void;
-  panels?: Record<HomeTabId, ReactNode>;
-}) {
+export default function HomeTabs({ tabs }: { tabs: HomeTabDef[] }) {
   const { t } = useLanguage();
-  const { tabs } = props;
-  // Redesign preview 22 Dec 2026: cards go straight to their own
-  // page — no tab panel (extra click removed).
   return (
     <section className="ev-home-tabs" aria-label={t({ bn: 'Eduvelto-র সব সেবা', en: "All of Eduvelto's services" })}>
       <div className="ev-rd-head">

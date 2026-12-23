@@ -49,32 +49,7 @@
     "exam_year": 2025,
     "explanation_source": "ai-drafted-2026-12-03-unverified"
   },
-  {
-    "id": "PYQ-SCRIBD-ENG-440",
-    "exam_canonical": "bcs",
-    "subject_canonical": "english",
-    "topic": "English",
-    "difficulty": "medium",
-    "question": "Choose the antonym of ‘controversy’:",
-    "options": [
-      "Contention",
-      "Bickering",
-      "Unanimity",
-      "Dispute"
-    ],
-    "correct_index": 2,
-    "explanation": "'Unanimity' (agreement) is the antonym of 'controversy'.",
-    "syllabus_source": "৪৭তম বিসিএস প্রিলিমিনারি, 19.09.2025",
-    "source_detail": "৪৭তম বিসিএস, প্রিলিমিনারি, 19.09.2025 — question 55 (book p. 634)",
-    "source": "৪৭তম বিসিএস, প্রিলিমিনারি, 19.09.2025 — Recent Job Solution 2026 (Recent Publication, 17th ed, Jan 2026), via Scribd document 1040706601 (https://www.scribd.com/document/1040706601/Recent-job-solution-2026)",
-    "source_status": "mirror-not-official",
-    "source_note": "Mirror of a published exam question (PYQ) from the Scribd book 'Recent Job Solution 2026'. The question text and key are taken from the book; the explanation is AI-drafted and unverified, never copied from the book's Solution. Practice only, never Verified.",
-    "review_verdict": "NEEDS-REVIEW",
-    "is_previous_year": true,
-    "exam_year": 2025,
-    "explanation_source": "ai-drafted-2026-12-03-unverified"
-  },
-  {
+    {
     "id": "PYQ-SCRIBD-ENG-441",
     "exam_canonical": "bcs",
     "subject_canonical": "english",

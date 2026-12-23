@@ -26,7 +26,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { Link } from '../components/LangLink';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
@@ -221,47 +221,6 @@ export default function ToolsDetailPage() {
     return <Navigate to={langUrl(toolCategoryHubPath(meta.category), lang)} replace />;
   }
 
-  // Aliased slugs render their existing page directly — no wrapping
-  // PageShell (the alias page has its own shell, title and
-  // breadcrumb; wrapping it would nest h1s and breadcrumbs).
-  switch (meta.aliasPage) {
-    case 'life-pdf-tools':
-      return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
-          <LifePdfToolsPage />
-        </Suspense>
-      );
-    case 'life-calculators':
-      return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
-          <LifeCalculatorsPage />
-        </Suspense>
-      );
-    case 'life-converters':
-      return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
-          <LifeConvertersPage variant="tool" />
-        </Suspense>
-      );
-    case 'job-typing':
-      return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
-          <JobTypingPage variant="tool" />
-        </Suspense>
-      );
-    case 'opportunity-cv-builder':
-      return (
-        <Suspense fallback={<ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />}>
-          <OpportunityCvBuilderPage initialTab={meta.slug === 'cover-letter-builder' ? 'letter' : 'cv'} />
-        </Suspense>
-      );
-    default:
-      break;
-  }
-
-  // Guides stay bn/en in this phase (28 Nov 2026): Bangla for bn,
-  // English for every other language (the honest fallback).
-  const guideText = guide ? (lang === 'bn' ? guide.guideBn : guide.guideEn) : null;
   // Tool-SEO program (27 Nov 2026): 5 related tools, same-category first.
   const related = relatedToolsFor(meta, 5);
   // FAQPage JSON-LD matching the VISIBLE FAQs (Phase 3.1): the
@@ -279,6 +238,109 @@ export default function ToolsDetailPage() {
   const faqJsonLd = visibleFaqs.length > 0
     ? faqPageJsonLd(visibleFaqs, `${SITE_URL}/${lang}/tools/${meta.slug}`)
     : undefined;
+
+  // Aliased slugs render their existing page directly — no wrapping
+  // PageShell (the alias page has its own shell, title and
+  // breadcrumb; wrapping it would nest h1s and breadcrumbs).
+  // Below-the-fold parity (23 Dec 2026, worker2 fix bundle): the
+  // alias return used to skip the whole standard content layer —
+  // no Topics/About/FAQ sections, no FAQPage schema, no Related
+  // tools (typing-speed-test linked to no other tool at all). The
+  // alias pages keep their own in-page guide; the standard
+  // sections now render UNDER the alias page, outside its
+  // PageShell, in a centred column. In prerender the alias UI is
+  // a lazy Suspense fallback, but these sections are synchronous
+  // (registered content), so the static HTML carries them.
+  if (meta.aliasPage) {
+    const aliasFallback = (
+      <ToolLoadingFallback name={lang === 'bn' ? meta.titleBn : meta.titleEn} lang={lang} />
+    );
+    let aliasPageNode: ReactNode = null;
+    switch (meta.aliasPage) {
+      case 'life-pdf-tools':
+        aliasPageNode = (
+          <Suspense fallback={aliasFallback}>
+            <LifePdfToolsPage />
+          </Suspense>
+        );
+        break;
+      case 'life-calculators':
+        aliasPageNode = (
+          <Suspense fallback={aliasFallback}>
+            <LifeCalculatorsPage />
+          </Suspense>
+        );
+        break;
+      case 'life-converters':
+        aliasPageNode = (
+          <Suspense fallback={aliasFallback}>
+            <LifeConvertersPage variant="tool" />
+          </Suspense>
+        );
+        break;
+      case 'job-typing':
+        aliasPageNode = (
+          <Suspense fallback={aliasFallback}>
+            <JobTypingPage variant="tool" />
+          </Suspense>
+        );
+        break;
+      case 'opportunity-cv-builder':
+        aliasPageNode = (
+          <Suspense fallback={aliasFallback}>
+            <OpportunityCvBuilderPage initialTab={meta.slug === 'cover-letter-builder' ? 'letter' : 'cv'} />
+          </Suspense>
+        );
+        break;
+      default:
+        break;
+    }
+    return (
+      <>
+        {aliasPageNode}
+        <div style={{ maxWidth: 960, margin: '0 auto', padding: '0 16px 32px' }}>
+          {detailsLoaded ? <ToolPageSections meta={meta} kind={toolStepsKind(meta)} /> : null}
+          {faqJsonLd ? (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+            />
+          ) : null}
+          {related.length > 0 ? (
+            <div id="related-tools" style={{ scrollMarginTop: 12 }}>
+              <h2 style={sectionTitleStyle}>{t({ bn: 'সম্পর্কিত টুলস', en: 'Related tools' })}</h2>
+              <div style={gridStyle}>
+                {related.map((relatedMeta) => {
+                  const rel = toolMetaForLang(relatedMeta, lang);
+                  return (
+                    <Link
+                      key={relatedMeta.slug}
+                      to={langUrl(`/tools/${relatedMeta.slug}`, lang)}
+                      className="ev-card ev-card-hover"
+                      style={{ display: 'block', textDecoration: 'none', color: 'var(--heading)', minHeight: 44 }}
+                    >
+                      <ToolIcon slug={relatedMeta.slug} category={relatedMeta.category} size={36} style={{ marginBottom: 10 }} />
+                      <strong style={{ display: 'block', fontSize: 16 }}>
+                        {toolDisplayName(relatedMeta)}
+                      </strong>
+                      <span style={{ display: 'block', color: 'var(--heading)', fontSize: 14, marginTop: 8 }}>
+                        {t({ bn: relatedMeta.descriptionBn, en: rel.description })}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+          {detailsLoaded ? <ToolGuideCards meta={meta} /> : null}
+        </div>
+      </>
+    );
+  }
+
+  // Guides stay bn/en in this phase (28 Nov 2026): Bangla for bn,
+  // English for every other language (the honest fallback).
+  const guideText = guide ? (lang === 'bn' ? guide.guideBn : guide.guideEn) : null;
   const ToolUI =
     TOOL_COMPONENTS[meta.slug] ??
     (hasGeneratedTool(meta.slug) ? GeneratedToolPage : undefined);

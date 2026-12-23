@@ -403,26 +403,9 @@ export default function ConvertPairPage() {
       ? `${pairFromName} থেকে ${pairToName} রূপান্তর করুন: 1 ${pair.from} = ${forwardOne !== null ? fmtSig(forwardOne) : '—'} ${pair.to}। Eduvelto-তে বিনামূল্যে অনলাইন কনভার্টার।`
       : `Convert ${pairFromName} to ${pairToName}: 1 ${pair.from} = ${forwardOne !== null ? fmtSig(forwardOne) : '—'} ${pair.to}. Free online converter on Eduvelto.`;
   const canonical = `${SITE_URL}/${lang}/convert/${pair.slug}`;
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: lang === 'bn' ? 'হোম' : 'Home', item: `${SITE_URL}/${lang}/` },
-      { '@type': 'ListItem', position: 2, name: lang === 'bn' ? 'টুলস' : 'Tools', item: `${SITE_URL}/${lang}/tools` },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: lang === 'bn' ? 'একক কনভার্টার' : 'Unit Converter',
-        item: `${SITE_URL}/${lang}/tools/unit-converter`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: lang === 'bn' ? `${pairFromName} থেকে ${pairToName}` : `${pairFromName} to ${pairToName}`,
-        item: canonical,
-      },
-    ],
-  };
+  // BreadcrumbList JSON-LD comes from resolveRouteSeo (src/lib/seo.ts,
+  // Tools -> Unit Converter -> pair) via RouteSeo — do not emit a
+  // second one here (duplicate removed 23 Dec 2026 integrator).
 
   const swap = () => {
     setFrom(to);
@@ -439,7 +422,6 @@ export default function ConvertPairPage() {
         description={description}
         canonical={canonical}
         lang={lang}
-        jsonLd={[breadcrumbJsonLd]}
       />
       <Breadcrumb
         items={[

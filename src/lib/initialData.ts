@@ -46,8 +46,10 @@ export interface PayloadBook {
   program?: string;
   department?: string;
   paperCode?: string;
-  chapterCount?: number;
-  questionCount?: number;
+  // No chapter/question counts in public payloads (owner
+  // no-count rule, 23 Dec 2026) — only whether more chapters
+  // exist beyond the preview list, for the sign-in prompt.
+  hasMoreChapters?: boolean;
   bilingual?: boolean;
   educationType?: string;
   credit?: number | null;
@@ -71,7 +73,6 @@ export interface PayloadChapter {
   part?: string;
   set?: number;
   order?: number;
-  questionCount?: number;
   reviewStatus?: string;
   isPreview?: boolean;
 }
@@ -93,8 +94,10 @@ export interface PayloadClassLevel {
 export interface PayloadClassSubject {
   name: string;
   bookCount: number;
-  questionCount: number;
-  chapterCount: number;
+  // Legacy payloads carried question/chapter counts; new ones
+  // omit them (owner no-count rule). Optional for back-compat.
+  questionCount?: number;
+  chapterCount?: number;
 }
 
 export type InitialData =
@@ -107,8 +110,8 @@ export type InitialData =
       slug: string;
       books: PayloadBook[];
       bookCount: number;
-      totalQuestions: number;
-      totalChapters: number;
+      totalQuestions?: number;
+      totalChapters?: number;
       subjects: PayloadClassSubject[];
     }
   | { kind: 'home'; path: string; countsByType: Record<string, number>; honoursCount: number; mastersCount: number; totalCount: number; popular: HomePopularBook[] };
@@ -121,7 +124,8 @@ export type InitialData =
 export interface HomePopularBook {
   id: string;
   title: string;
-  questionCount: number;
+  // Legacy payloads carried counts; new ones omit them.
+  questionCount?: number;
   classLevel?: string;
   department?: string;
   subject?: string;
@@ -181,7 +185,7 @@ function isHomePopularBook(v: unknown): v is HomePopularBook {
   if (!isRecord(v)) return false;
   if (typeof v.id !== 'string' || v.id === '') return false;
   if (typeof v.title !== 'string' || v.title === '') return false;
-  if (typeof v.questionCount !== 'number') return false;
+  if (v.questionCount !== undefined && typeof v.questionCount !== 'number') return false;
   for (const f of ['classLevel', 'department', 'subject'] as const) {
     if (v[f] !== undefined && typeof v[f] !== 'string') return false;
   }
@@ -238,16 +242,16 @@ export function isInitialData(v: unknown): v is InitialData {
         Array.isArray(v.books) &&
         v.books.every(isPayloadBook) &&
         typeof v.bookCount === 'number' &&
-        typeof v.totalQuestions === 'number' &&
-        typeof v.totalChapters === 'number' &&
+        (v.totalQuestions === undefined || typeof v.totalQuestions === 'number') &&
+        (v.totalChapters === undefined || typeof v.totalChapters === 'number') &&
         Array.isArray(v.subjects) &&
         v.subjects.every(
           (s) =>
             isRecord(s) &&
             typeof s.name === 'string' &&
             typeof s.bookCount === 'number' &&
-            typeof s.questionCount === 'number' &&
-            typeof s.chapterCount === 'number',
+            (s.questionCount === undefined || typeof s.questionCount === 'number') &&
+            (s.chapterCount === undefined || typeof s.chapterCount === 'number'),
         )
       );
     case 'home':
@@ -346,8 +350,9 @@ export function hydrateBook(p: PayloadBook): Book {
     sourceUrl: p.sourceUrl ?? '',
     language: '',
     bilingual: p.bilingual ?? false,
-    questionCount: p.questionCount ?? 0,
-    chapterCount: p.chapterCount ?? 0,
+    // Counts are not carried in public payloads any more.
+    questionCount: 0,
+    chapterCount: 0,
     reviewStatus: 'Published',
     credit: p.credit ?? null,
     marks: p.marks ?? null,
@@ -367,7 +372,7 @@ export function hydrateChapter(p: PayloadChapter): Chapter {
     part: p.part ?? '',
     set: p.set ?? 1,
     order: p.order ?? 0,
-    questionCount: p.questionCount ?? 0,
+    questionCount: 0,
     reviewStatus: p.reviewStatus ?? 'Published',
     isPreview: p.isPreview === true,
   };
@@ -378,10 +383,16 @@ export function hydrateChapter(p: PayloadChapter): Chapter {
  * in which case the page must fetch live. Consumes the payload on
  * every call (even on mismatch — it belonged to another page).
  */
-export function takeBookInitialData(bookId: string): { book: Book; chapters: Chapter[] } | null {
+export function takeBookInitialData(
+  bookId: string,
+): { book: Book; chapters: Chapter[]; hasMoreChapters: boolean } | null {
   const d = readInitialData();
   if (!d || d.kind !== 'book' || d.book.id !== bookId) return null;
-  return { book: hydrateBook(d.book), chapters: d.chapters.map(hydrateChapter) };
+  return {
+    book: hydrateBook(d.book),
+    chapters: d.chapters.map(hydrateChapter),
+    hasMoreChapters: d.book.hasMoreChapters === true,
+  };
 }
 
 /**
@@ -432,8 +443,8 @@ export function takeClassDetailInitialData(slug: string): {
   return {
     books: d.books.map(hydrateBook),
     bookCount: d.bookCount,
-    totalQuestions: d.totalQuestions,
-    totalChapters: d.totalChapters,
+    totalQuestions: d.totalQuestions ?? 0,
+    totalChapters: d.totalChapters ?? 0,
     subjects: d.subjects,
   };
 }

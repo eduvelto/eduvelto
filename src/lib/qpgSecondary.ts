@@ -49,10 +49,14 @@ export function qpgSecondaryChaptersFor(
             id: t,
             nameBn: TYPE_LABEL[t].bn,
             nameEn: TYPE_LABEL[t].en,
-            verifiedCount: ch.counts[t],
+            verifiedCount: 0,
+            practiceCount: ch.counts[t],
           })),
-        verifiedCount: ch.counts?.mcq ?? 0,
-        cqVerifiedCount: ch.counts?.cq ?? 0,
+        verifiedCount: 0,
+        practiceCount: ch.counts?.mcq ?? 0,
+        cqVerifiedCount: 0,
+        cqPracticeCount: ch.counts?.cq ?? 0,
+        countKind: 'practice' as const,
         hideCount: true,
       })),
     );
@@ -72,7 +76,9 @@ function loadChunk(chunk: string): Promise<QpgQuestion[]> {
         if (!res.ok) throw new Error(`qpg-secondary ${chunk}: HTTP ${res.status}`);
         return res.json() as Promise<{ questions: QpgQuestion[] }>;
       })
-      .then((data) => data.questions ?? [])
+      // Practice pool: force verified:false — source records carry a
+        // stale verified:true that must never surface (23 Dec 2026).
+        .then((data) => (data.questions ?? []).map((q) => ({ ...q, verified: false })))
       .catch((err) => {
         chunkCache.delete(chunk);
         throw err;

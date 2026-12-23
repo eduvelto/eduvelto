@@ -23,6 +23,7 @@ import { NU_DASHBOARD_ROUTE, NU_HUB_ROUTE } from '../lib/nuStructure';
 import { ADMISSION_STRUCTURE } from '../lib/jobAdmissionPrep';
 import AdmissionsMap from '../components/AdmissionsMap';
 import { admissionsHubGuide } from '../lib/thinGuideEnrichment';
+import HubDeadlines from '../components/HubDeadlines';
 
 const LATER_INSTITUTIONS: { bn: string; en: string }[] = [
   { bn: 'প্রাইভেট বিশ্ববিদ্যালয়', en: 'Private universities' },
@@ -61,26 +62,36 @@ export default function AdmissionsIndexPage() {
         </h2>
         <p style={{ margin: 0, lineHeight: 1.8, opacity: 0.92 }}>
           {t({
-            bn: 'প্রতিষ্ঠান ও ইউনিট অনুযায়ী সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট — জাতীয় বিশ্ববিদ্যালয় দিয়ে শুরু।',
-            en: 'Syllabus, question bank and model tests by institution and unit — starting with National University.',
+            bn: 'প্রতিষ্ঠান ও ইউনিট অনুযায়ী ভর্তির তথ্য ও প্রস্তুতি — জাতীয় বিশ্ববিদ্যালয় দিয়ে শুরু।',
+            en: 'Admission information and preparation by institution and unit — starting with National University.',
           })}
         </p>
       </div>
 
-      {/* Intro (AdSense fix, 1 Dec 2026): real prose about what the
-          hub offers — patterns verified against official circulars. */}
+      {/* Intro (AdSense fix, 1 Dec 2026; honesty fix 23 Dec 2026):
+          real prose about what the hub offers. NOT every pattern is
+          circular-verified (DU Ka, Nursing and RUET/CUET/KUET are;
+          the other units carry "ধরন এখনো যাচাই হয়নি" on their
+          cards below), and NOT every institution has a syllabus,
+          bank and model tests yet — this intro must match the
+          cards, not overclaim above them. */}
       <p style={{ margin: '0 0 12px', lineHeight: 1.8, fontSize: 15 }}>
         {t({
-          bn: 'ভর্তি পরীক্ষার প্রস্তুতি — জাতীয় বিশ্ববিদ্যালয় দিয়ে শুরু, তারপর গুচ্ছ (জিএসটি), ঢাকা, রাজশাহী, চট্টগ্রাম, জাহাঙ্গীরনগর, মেডিকেল, নার্সিং, প্রকৌশল ও কৃষি গুচ্ছ। প্রতিটি পরীক্ষার ধরন অফিসিয়াল সার্কুলারের সঙ্গে মিলিয়ে যাচাই করা — ঢাকা বিশ্ববিদ্যালয় ক ইউনিটে ৬০টি MCQ ও ৪০ নম্বরের লিখিত, মেডিকেলে ১০০টি MCQ, নার্সিংয়ে বিএনএমসির ধরন অনুযায়ী।',
-          en: 'Admission test preparation — starting with National University, then the GST cluster, Dhaka, Rajshahi, Chittagong, Jahangirnagar, Medical, Nursing, Engineering and the Agriculture cluster. Each exam pattern is checked against the official circular — Dhaka University Ka unit has 60 MCQs and 40 marks of written test, Medical has 100 MCQs, Nursing follows the BNMC pattern.',
+          bn: 'ভর্তি পরীক্ষার প্রস্তুতি — জাতীয় বিশ্ববিদ্যালয় দিয়ে শুরু, তারপর গুচ্ছ (জিএসটি), ঢাকা বিশ্ববিদ্যালয়, মেডিকেল ও ডেন্টাল, নার্সিং, প্রকৌশল ও কৃষি গুচ্ছ। ঢাকা বিশ্ববিদ্যালয় ক ইউনিট, নার্সিং এবং রুয়েট, চুয়েট ও কুয়েটের পরীক্ষার ধরন অফিসিয়াল সার্কুলারের সঙ্গে মিলিয়ে যাচাই করা — ঢাকা বিশ্ববিদ্যালয় ক ইউনিটে ৬০টি MCQ ও ৪০ নম্বরের লিখিত, নার্সিংয়ে বিএনএমসির ধরন অনুযায়ী। বাকি ইউনিটগুলোর ধরন এখনো যাচাই হয়নি — নিচের কার্ডে তা লেখা আছে, তাই আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি মিলিয়ে নিন।',
+          en: 'Admission test preparation — starting with National University, then the GST cluster, Dhaka University, Medical & Dental, Nursing, Engineering and the Agriculture cluster. The Dhaka University Ka unit, Nursing and RUET, CUET and KUET patterns are checked against the official circular — Dhaka University Ka unit has 60 MCQs and 40 marks of written test, and Nursing follows the BNMC pattern. The other units’ patterns are not verified yet — their cards below say so, so check the official circular before applying.',
         })}
       </p>
       <p style={{ margin: '0 0 20px', lineHeight: 1.8, fontSize: 15 }}>
         {t({
-          bn: 'প্রতিটি প্রতিষ্ঠানে সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট আছে। গুরুত্বপূর্ণ প্রশ্নের সরাসরি উত্তর ও অফিসিয়াল উৎসের লিংকও দেওয়া আছে — যেমন সরকারি চাকরির বয়সসীমা ও SSC/HSC GPA হিসাব।',
-          en: 'Each institution has a syllabus, question bank and model tests. Direct answers to important questions are also given, with official source links — such as the government job age limit and the SSC/HSC GPA calculation.',
+          bn: 'যেসব প্রতিষ্ঠানের প্রস্তুতি তৈরি হয়েছে, সেখানে সিলেবাস, প্রশ্নব্যাংক ও মডেল টেস্ট পাবেন; যেখানে এখনো তৈরি হয়নি, কার্ডে তা স্পষ্ট লেখা আছে। গুরুত্বপূর্ণ প্রশ্নের সরাসরি উত্তর ও অফিসিয়াল উৎসের লিংকও দেওয়া আছে — যেমন সরকারি চাকরির বয়সসীমা ও SSC/HSC GPA হিসাব।',
+          en: 'Where an institution’s preparation is built, you will find its syllabus, question bank and model tests; where it is not built yet, the card says so plainly. Direct answers to important questions are also given, with official source links — such as the government job age limit and the SSC/HSC GPA calculation.',
         })}
       </p>
+
+      {/* Closing-soon deadlines (23 Dec 2026): static, prerendered,
+          quoted from verified news items with source + checked
+          date — the hub previously showed no dated deadline at all. */}
+      <HubDeadlines hub="admissions" />
 
       {/* Admissions map (2 Dec 2026, owner order "map chai"): interactive
           Bangladesh map with a marker per institution. The old Short
@@ -199,6 +210,20 @@ export default function AdmissionsIndexPage() {
                 }))}
               />
             </div>
+            {/* Official admission site(s) (23 Dec 2026): every unit
+                now carries its authority's site in ADMISSION_STRUCTURE;
+                dedupe by URL so shared portals show once. */}
+            <p style={{ margin: '10px 0 0', lineHeight: 1.8, fontSize: 14, color: 'var(--ink-soft)' }}>
+              {t({ bn: 'অফিসিয়াল ভর্তি সাইট: ', en: 'Official admission site: ' })}
+              {[...new Map(inst.units.map((u) => [u.officialUrl, u])).values()].map((u, i) => (
+                <span key={u.officialUrl}>
+                  {i > 0 ? ' · ' : null}
+                  <a href={u.officialUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>
+                    {t({ bn: u.officialNameBn, en: u.officialNameEn })}
+                  </a>
+                </span>
+              ))}
+            </p>
             {inst.slug === 'engineering' ? (
               <p style={{ margin: '10px 0 0', lineHeight: 1.8, fontSize: 14, color: 'var(--ink-soft)' }}>
                 {t({
@@ -225,9 +250,12 @@ export default function AdmissionsIndexPage() {
             </div>
             <p style={{ color: 'var(--ink-soft)', lineHeight: 1.8, margin: '8px 0 0', fontSize: 14 }}>
               {t({
-                bn: 'এই প্রতিষ্ঠানের প্রস্তুতি এখনো তৈরি হয়নি — জাতীয় বিশ্ববিদ্যালয় আগে।',
-                en: 'Preparation for this institution is not built yet — National University comes first.',
+                bn: 'বেসরকারি বিশ্ববিদ্যালয়ের আলাদা প্রস্তুতি এখনো তৈরি হয়নি — জাতীয় বিশ্ববিদ্যালয় আগে। প্রতিটি বেসরকারি বিশ্ববিদ্যালয় নিজের ভর্তি বিজ্ঞপ্তি নিজের ওয়েবসাইটে দেয়; আবেদনের আগে সেই বিশ্ববিদ্যালয়ের অফিসিয়াল বিজ্ঞপ্তি ও বিশ্ববিদ্যালয় মঞ্জুরি কমিশনের (UGC) অনুমোদন মিলিয়ে নিন। ভর্তির খবর ও শেষ তারিখ এখানে পাবেন: ',
+                en: 'Separate preparation for private universities is not built yet — National University comes first. Each private university publishes its own admission circular on its own website; before applying, check that university’s official circular and its University Grants Commission (UGC) approval. Admission news and deadlines are here: ',
               })}
+              <Link to="/news" style={{ fontWeight: 600 }}>
+                {t({ bn: 'ভর্তি ও শিক্ষার খবর', en: 'Admission and education news' })}
+              </Link>
             </p>
           </Card>
         ))}

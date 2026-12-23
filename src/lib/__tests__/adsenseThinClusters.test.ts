@@ -17,21 +17,44 @@ import { bookSeoData, isNoindexThinClusterPath, NOINDEX_COMPOSITE_NEWS_PATHS, re
 import { SITEMAP_EXCLUDE_PATHS } from '../../../scripts/prerender.mjs';
 import { dictionaryWordBySlug } from '../dictionary';
 
+// Speak unit/exam pages are THIN, not kept: the 21 Dec 2026
+// "english thin noindex" decision (a5702dd1) deliberately added
+// unit/*, exam/*, daily, review, roleplay and shop to
+// isNoindexThinClusterPath and both mirrors (prerender sitemap
+// exclusion + edge isNoindexPath), superseding the 19 Dec
+// "units/guidebooks/exams stay indexable" line. Guidebooks were
+// NOT added (real static body) and stay indexable below.
+// Quality gate: thin interactive shell = noindex, follow,
+// self-canonical, out of sitemap until it carries real unique
+// static body — do not move unit/exam back to KEPT_PATHS without
+// that body and a matching change in all three mirrors.
 const THIN_PATHS = [
-  '/learn/practice/class-6/bangla',
-  '/learn/practice/class-9/biology',
   '/english-course/speak/lesson/greetings-1',
+  '/english-course/speak/unit/greetings',
+  '/english-course/speak/exam/greetings',
   '/english-course/speak/placement',
+  '/english-course/speak/daily',
+  '/english-course/speak/review',
+  '/english-course/speak/roleplay',
+  '/english-course/speak/shop',
   '/english-course/speak/games/spelling',
 ];
 const KEPT_PATHS = [
-  '/learn/practice',
   '/english-course',
-  '/english-course/speak/unit/greetings',
   '/english-course/speak/guidebook/greetings',
-  '/english-course/speak/exam/greetings',
   '/english-course/speak/games',
   '/books',
+];
+// Retired 22 Dec 2026 (owner order, 1b53bec6): /learn/practice[...]
+// 301s to /{lang}/admissions at the edge (Navigate fallback in
+// App.tsx), so resolveRouteSeo must return null — a retired route
+// never presents SEO. The subject-hub shape stays in the thin
+// noindex predicates as defence-in-depth if the redirect is ever
+// bypassed, but it is no longer a live noindex page.
+const RETIRED_PRACTICE_PATHS = [
+  '/learn/practice',
+  '/learn/practice/class-6/bangla',
+  '/learn/practice/class-9/biology',
 ];
 
 describe('thin clusters noindex (audit Part B blocker 4)', () => {
@@ -63,6 +86,22 @@ describe('thin clusters noindex (audit Part B blocker 4)', () => {
       expect(seo!.robots).toBeUndefined();
     }
   });
+
+  it.each(RETIRED_PRACTICE_PATHS)('%s is retired: no SEO resolution (301 to admissions)', (path) => {
+    for (const lang of ['bn', 'en'] as const) {
+      expect(resolveRouteSeo(path, lang), `${path} ${lang}`).toBeNull();
+    }
+  });
+
+  it.each(RETIRED_PRACTICE_PATHS.slice(1))(
+    '%s subject hub stays thin-noindex in all mirrors if the 301 is bypassed',
+    (path) => {
+      expect(isNoindexThinClusterPath(path)).toBe(true);
+      expect(isSitemapExcludedThinPath(path)).toBe(true);
+      expect(isNoindexPath(`/bn${path}`)).toBe(true);
+      expect(isNoindexPath(`/en${path}`)).toBe(true);
+    },
+  );
 });
 
 describe('book detail noindex (audit Part B blocker 2)', () => {

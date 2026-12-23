@@ -26,4 +26,4 @@
 
 - Core learning content is free. A digital store sells question-bank PDFs separately, and question-paper Pro features are paid.
 - Some tools use an online service (for example translation, AI, weather and currency tools); each such tool states this on its own page.
-- Sitemap: https://eduvelto.com/sitemap.xml
+- Sitemap: https://eduvelto.com/sitemap-index.xml

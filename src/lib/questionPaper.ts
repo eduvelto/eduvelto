@@ -228,8 +228,11 @@ export interface QpgChapterTopic {
   id: string;
   nameBn: string;
   nameEn: string;
-  /** Verified questions in this topic, inside this chapter. */
+  /** Verified questions in this topic (0 for practice pools —
+   *  practice questions are NEVER counted as verified). */
   verifiedCount: number;
+  /** Practice questions in this topic (practice pools only). */
+  practiceCount?: number;
 }
 
 export interface QpgChapter {
@@ -244,8 +247,17 @@ export interface QpgChapter {
   sourceNoteEn: string;
   topics: QpgChapterTopic[];
   /** Verified questions in the whole chapter (MCQ count — the
-   *  long-standing meaning; see cqVerifiedCount for CQ). */
+   *  long-standing meaning; see cqVerifiedCount for CQ). Practice
+   *  pools set this to 0 and carry practiceCount instead, so no
+   *  consumer can read a practice pool as verified (23 Dec 2026). */
   verifiedCount: number;
+  /** Practice MCQ count (practice pools only; never a verified
+   *  claim, never rendered as a verification label). */
+  practiceCount?: number;
+  /** Practice CQ count (practice pools only). */
+  cqPracticeCount?: number;
+  /** Which kind of count this chapter carries. */
+  countKind?: 'verified' | 'practice';
   /** Verified Creative (CQ) questions in this chapter (0 when the
    *  chapter holds no CQ). The chapter picker shows MCQ and CQ
    *  counts separately — a chapter with 5 MCQ + 1 CQ is NOT "6
@@ -259,6 +271,19 @@ export interface QpgChapter {
   /** Practice-bank unit (batch 2): pool size is internal metadata
    *  and is not displayed in the picker UI. */
   hideCount?: boolean;
+}
+
+/** Available MCQ count whatever the pool kind (verified + practice). */
+export function qpgChapterMcqCount(ch: QpgChapter): number {
+  return ch.verifiedCount + (ch.practiceCount ?? 0);
+}
+/** Available CQ count whatever the pool kind. */
+export function qpgChapterCqCount(ch: QpgChapter): number {
+  return (ch.cqVerifiedCount ?? 0) + (ch.cqPracticeCount ?? 0);
+}
+/** Topic count whatever the pool kind. */
+export function qpgTopicCount(t: QpgChapterTopic): number {
+  return t.verifiedCount + (t.practiceCount ?? 0);
 }
 
 export type QpgPrimaryTerm = 'first' | 'second' | 'third';
@@ -337,8 +362,11 @@ export interface QpgQuestion {
   type: QpgQuestionType;
   /** Real tag for Academic questions; 'unspecified' for BCS batch/PYQ. */
   difficulty: 'easy' | 'medium' | 'hard' | 'unspecified';
-  /** Only verified, error-free questions are ever in this pool. */
-  verified: true;
+  /** True ONLY for the genuinely reviewed/verified pool. Practice
+   *  pools (library/primary/secondary/practice-bank) force this to
+   *  false on load — their source records carry a stale
+   *  verified:true that must never surface as a label. */
+  verified: boolean;
   /** Source — the BCS batch is a verified practice batch, NOT a board
    *  question (see QpgQuestionSource honesty rule). */
   source: QpgQuestionSource;

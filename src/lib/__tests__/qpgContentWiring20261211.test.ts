@@ -42,7 +42,10 @@ describe('46th BCS PYQ wired', () => {
       const chapters = qpgChaptersFor('general', 'bcs-english', s.id);
       expect(chapters.length).toBeGreaterThan(0);
       expect(chapters.some((c) => c.id.startsWith('bcs46-'))).toBe(true);
-      expect(chapters.every((c) => c.verifiedCount > 0)).toBe(true);
+      // Verified chapters carry verifiedCount; the practice-bank
+      // chapter carries practiceCount only (never verified).
+      expect(chapters.filter((c) => c.countKind !== 'practice').every((c) => c.verifiedCount > 0)).toBe(true);
+      expect(chapters.filter((c) => c.countKind === 'practice').every((c) => c.verifiedCount === 0 && (c.practiceCount ?? 0) > 0)).toBe(true);
     }
     // English keeps Batch-1 chapter too
     expect(qpgChaptersFor('general', 'bcs-english', 'english').length).toBe(3); // Batch-1 + PYQ + practice-bank (batch 2)

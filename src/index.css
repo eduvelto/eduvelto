@@ -1060,27 +1060,47 @@ button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
   .ev-topbar {
     /* Tighter than the old 12px/8px: the 44px language target
        (22 Dec 2026 sweep) pushed the bar 10px past a 360px viewport. */
-    padding: 4px 8px;
-    gap: 6px;
+    padding: 4px 6px;
+    gap: 4px;
   }
   .ev-topbar-right {
-    gap: 6px;
+    gap: 4px;
   }
   .ev-topbar-register {
-    padding: 4px 9px;
+    padding: 4px 8px;
   }
-  .ev-topbar .ev-topbar-link {
+  .ev-topbar .ev-topbar-link,
+  .ev-topbar-sep {
     display: none;
   }
   .ev-topbar-date-label {
     display: none;
   }
-  .ev-topbar .ev-header-lang-btn > span,
+  .ev-topbar-date {
+    font-size: 12px;
+    min-width: 0;
+  }
+  /* 23 Dec 2026 UX fix: the language NAME stays visible on phones
+     (a bare globe icon hid the বাংলা version from /en visitors);
+     only the chevron is dropped to save width. */
   .ev-topbar .ev-header-lang-btn > svg:last-child {
     display: none;
   }
   .ev-topbar .ev-header-lang-btn {
     padding: 0 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  /* Smallest phones: date + theme + language name + Register cannot
+     share one row without overflow. The date still shows on the
+     page itself (Current Affairs / Daily Quiz); the language name
+     and Register are the controls that must stay tappable. */
+  .ev-topbar-date {
+    display: none;
+  }
+  .ev-topbar-right {
+    margin-left: 0;
   }
 }
 /* Brand tagline: hidden below 1400px so the 8 nav tabs fit on one
@@ -3082,23 +3102,23 @@ a.ev-home-strip-link:hover {
   font-weight: 600;
   white-space: nowrap;
 }
-/* The h2 rules need the element in the selector: .ev-home-panel-head h2
-   (specificity 0-1-1) beats a bare class rule (0-1-0), so without it
-   both titles showed at once. */
-.ev-home-panel-head h2.ev-home-popular-mobile {
-  display: none;
-}
+/* Popular Preparation tiles (23 Dec 2026 UX fix): ONE grid at every
+   width. Before this, the grid was display:none at <=768px and its
+   mobile replacement class was rendered nowhere, so the six tiles
+   simply did not exist on phones. */
 .ev-home-popular-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 10px;
 }
-.ev-home-popular-row {
-  display: none;
-}
 .ev-home-popular-tile {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  overflow-wrap: break-word;
   padding: 10px 6px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -3147,25 +3167,9 @@ a.ev-home-strip-link:hover {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 768px) {
-  .ev-home-panel-head h2.ev-home-popular-desktop {
-    display: none;
-  }
-  .ev-home-panel-head h2.ev-home-popular-mobile {
-    display: inline-flex;
-  }
+@media (max-width: 480px) {
   .ev-home-popular-grid {
-    display: none;
-  }
-  .ev-home-popular-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 10px;
-    min-width: 0;
-  }
-  .ev-home-popular-row .ev-home-popular-tile {
-    padding: 10px 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

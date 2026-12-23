@@ -60,7 +60,10 @@ import {
   checkQpgPaperStandard,
   defaultPaperSetup,
   isCqQuestion,
+  qpgChapterCqCount,
+  qpgChapterMcqCount,
   qpgChaptersFor,
+  qpgTopicCount,
   qpgCombinedPaperGeneratable,
   qpgCombinedPaperQuestions,
   qpgCombinedPaperReady,
@@ -2352,8 +2355,8 @@ export default function QuestionPaperGeneratorPage() {
                       ? (() => {
                           const sel = chapters.filter((c) => chapterIds.includes(c.id));
                           if (sel.some((c) => c.hideCount)) return ' — অনুশীলন প্রশ্ন নির্বাচিত';
-                          const mcq = sel.reduce((sum, c) => sum + c.verifiedCount, 0);
-                          const cq = sel.reduce((sum, c) => sum + (c.cqVerifiedCount ?? 0), 0);
+                          const mcq = sel.reduce((sum, c) => sum + qpgChapterMcqCount(c), 0);
+                          const cq = sel.reduce((sum, c) => sum + qpgChapterCqCount(c), 0);
                           return ` — ${bcsOnlySelection ? 'BCS ইংরেজি' : 'অনুশীলন'} ${mcq}টি প্রশ্ন${cq > 0 ? ` • ${cq}টি সৃজনশীল (CQ)` : ''}`;
                         })()
                       : ''}
@@ -2424,7 +2427,7 @@ export default function QuestionPaperGeneratorPage() {
                               ? ' — মাধ্যমিক অনুশীলন'
                               : ch.hideCount
                             ? ' — অনুশীলন ব্যাংক'
-                            : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${ch.verifiedCount}টি প্রশ্ন${(ch.cqVerifiedCount ?? 0) > 0 ? ` • ${(ch.cqVerifiedCount ?? 0)}টি সৃজনশীল (CQ)` : ''}`}
+                            : ` — ${ch.id === QPG_VERIFIED_CHAPTER_ID ? 'BCS ইংরেজি' : 'অনুশীলন'} ${qpgChapterMcqCount(ch)}টি প্রশ্ন${qpgChapterCqCount(ch) > 0 ? ` • ${qpgChapterCqCount(ch)}টি সৃজনশীল (CQ)` : ''}`}
                       </label>
                       <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>{ch.sourceNoteBn}</div>
                       {ch.topics.length > 0 ? (
@@ -2445,7 +2448,7 @@ export default function QuestionPaperGeneratorPage() {
                                   setTopicIds(toggleIn(topicIds, t.id));
                                 }}
                               >
-                                {isQpgLibraryChapterId(ch.id) || ch.hideCount ? t.nameBn : `${t.nameBn} (${t.verifiedCount})`}
+                                {isQpgLibraryChapterId(ch.id) || ch.hideCount ? t.nameBn : `${t.nameBn} (${qpgTopicCount(t)})`}
                               </Button>
                             ))}
                           </div>
