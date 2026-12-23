@@ -839,7 +839,7 @@ export const TOOLS_META: ToolMeta[] = [
   descriptionEn: 'Turn HEIC or HEIF photos from an iPhone into PNG files, no account needed.',
   crumbBn: 'এইচইআইসি থেকে পিএনজি',
   crumbEn: 'HEIC to PNG',
-  relatedSlugs: ['heic-to-jpg', 'heic-to-webp', 'image-format-converter'],
+  relatedSlugs: ['heic-to-jpg', 'heic-to-webp', 'image-compressor'],
   
 },
   {
@@ -1946,7 +1946,7 @@ export const TOOLS_META: ToolMeta[] = [
   descriptionEn: 'Break any link apart into protocol, host, path and parameters.',
   crumbBn: 'URL পার্সার',
   crumbEn: 'URL Parser',
-  relatedSlugs: ['url-encoder-decoder', 'user-agent-parser', 'curl-to-fetch'],
+  relatedSlugs: ['url-encoder-decoder', 'url-cleaner', 'http-status-codes'],
   // Content mirrored from the PrintxPDF URL Parser counterpart
   // (6 Dec 2026, gaps A–D): short answer, URL anatomy, why use
   // it, 3 how-to steps, 3 counterpart FAQs (incl. the
@@ -2143,7 +2143,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Pick only the columns you need from a CSV file and make a new file.',
     crumbBn: 'CSV কলাম বের করুন',
     crumbEn: 'CSV Column Extractor',
-    relatedSlugs: ['csv-viewer', 'csv-remove-duplicates', 'csv-to-markdown-table'],
+    relatedSlugs: ['csv-viewer', 'csv-remove-duplicates', 'csv-to-sql'],
     
   },
   {
@@ -2267,7 +2267,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Set each corner’s roundness and copy the border-radius CSS — in px, % or rem, with a live preview.',
     crumbBn: 'বর্ডার রেডিয়াস জেনারেটর',
     crumbEn: 'Border Radius Generator',
-    relatedSlugs: ['box-shadow-generator', 'css-clamp-generator', 'placeholder-image-generator'],
+    relatedSlugs: ['box-shadow-generator', 'glassmorphism-generator', 'text-shadow-generator'],
     
   },
   {
@@ -2279,7 +2279,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Add a shadow to your own text and copy the text-shadow CSS — set offset, blur and colours.',
     crumbBn: 'টেক্সট শ্যাডো জেনারেটর',
     crumbEn: 'Text Shadow Generator',
-    relatedSlugs: ['box-shadow-generator', 'fancy-text-generator', 'placeholder-image-generator'],
+    relatedSlugs: ['box-shadow-generator', 'glassmorphism-generator', 'border-radius-generator'],
     
   },
   {
@@ -2315,7 +2315,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Build frosted-glass card CSS — set colour, opacity, blur and border.',
     crumbBn: 'গ্লাসমরফিজম জেনারেটর',
     crumbEn: 'Glassmorphism Generator',
-    relatedSlugs: ['box-shadow-generator', 'border-radius-generator', 'placeholder-image-generator'],
+    relatedSlugs: ['border-radius-generator', 'css-gradient-generator', 'text-shadow-generator'],
     
   },
   {
@@ -2445,7 +2445,7 @@ export const TOOLS_META: ToolMeta[] = [
     crumbEn: 'Unit Converter',
     seoTitleBn: 'একক কনভার্টার — দৈর্ঘ্য, ওজন, তাপমাত্রা ও আরও',
     seoTitleEn: 'Unit Converter — Length, Weight, Temperature',
-    relatedSlugs: ['land-measurement', 'area-unit-converter', 'currency-converter'],
+    relatedSlugs: ['land-measurement', 'area-unit-converter', 'percentage-converter'],
     aliasPage: 'life-converters',
   },
   // ---- 11. Video Tools & Music Player ----
