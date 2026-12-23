@@ -89,6 +89,30 @@ describe('jobUnitProfile', () => {
     }
   });
 
+  it('BPSC non-cadre written split sums to 200 (Policy 2023)', () => {
+    const p = jobUnitProfile('bpsc-non-cadre')!;
+    const trend = p.trend!;
+    expect(trend.kind).toBe('pattern');
+    expect(trend.rows.map((r) => r.values[0])).toEqual([50, 50, 40, 60]);
+    expect(trend.rows.reduce((a, r) => a + r.values[0], 0)).toBe(200);
+    expect(p.circularSourceEn).toContain('Policy 2023');
+    expect(p.prep?.preliEn.join(' ')).toContain('exceed 1,000');
+    expect(p.prep?.vivaEn.join(' ')).toContain('100 marks for grade 9');
+  });
+
+  it('CAG and defence carry general guidance, no invented marks split', () => {
+    const cag = jobUnitProfile('cag')!;
+    expect(cag.trend).toBeUndefined();
+    expect(cag.circularSourceEn).toContain('29 Oct 2026');
+    expect(cag.prep?.preliEn.join(' ')).toContain('General guidance');
+    expect(cag.prep?.preliEn.join(' ')).toContain('20 wpm');
+    const defence = jobUnitProfile('defence')!;
+    expect(defence.trend).toBeUndefined();
+    expect(defence.prep?.writtenEn.join(' ')).toContain('45 marks');
+    expect(defence.prep?.writtenEn.join(' ')).toContain('not stated in the circular');
+    expect(defence.prep?.vivaEn.join(' ')).toContain('15 marks');
+  });
+
   it('BCS yearly trend has 5 values per subject (43rd–47th)', () => {
     const trend = jobUnitProfile('bcs')!.trend!;
     expect(trend.kind).toBe('yearly');

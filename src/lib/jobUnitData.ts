@@ -755,12 +755,12 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
 
   'bpsc-non-cadre': {
     slug: 'bpsc-non-cadre',
-    circularBn: 'বিপিএসসি নন-ক্যাডার নিয়োগ',
-    circularEn: 'BPSC Non-Cadre recruitment',
-    statusBn: 'যাচাই হয়নি — পদভেদে বিজ্ঞপ্তি আলাদা',
-    statusEn: 'Not verified — circulars vary by post',
-    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
-    circularSourceEn: 'No verified circular collected for this exam yet',
+    circularBn: 'বিপিএসসি নন-ক্যাডার নিয়োগ (৯ম–১৩তম গ্রেড)',
+    circularEn: 'BPSC Non-Cadre recruitment (grades 9–13)',
+    statusBn: 'পদভেদে বিজ্ঞপ্তি আলাদা — ধরন নন-ক্যাডার পরীক্ষা নীতিমালা ২০২৩ অনুযায়ী',
+    statusEn: 'Circulars vary by post — pattern per the Non-Cadre Examination Policy 2023',
+    circularSourceBn: 'BPSC নন-ক্যাডার নিয়োগ পরীক্ষা নীতিমালা ২০২৩ (৯ম–১৩তম গ্রেড) — bpsc.gov.bd',
+    circularSourceEn: 'BPSC Non-Cadre Recruitment Examination Policy 2023 (grades 9–13) — bpsc.gov.bd',
     age: {
       minAge: 18,
       maxAge: 32,
@@ -769,16 +769,62 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
       sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
       sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
     },
+    trend: {
+      kind: 'pattern',
+      rows: [
+        { subjectBn: 'বাংলা', subjectEn: 'Bangla', values: [50] },
+        { subjectBn: 'ইংরেজি', subjectEn: 'English', values: [50] },
+        { subjectBn: 'সাধারণ জ্ঞান', subjectEn: 'General Knowledge', values: [40] },
+        { subjectBn: 'গণিত ও মানসিক দক্ষতা', subjectEn: 'Mathematics & Mental Ability', values: [60] },
+      ],
+      scale: 60,
+      titleBn: 'লিখিত (নন-টেকনিক্যাল পদ) — ২০০ নম্বর, ৪ ঘণ্টা',
+      titleEn: 'Written (non-technical posts) — 200 marks, 4 hours',
+      sourceBn: 'BPSC নন-ক্যাডার নিয়োগ পরীক্ষা নীতিমালা ২০২৩',
+      sourceEn: 'BPSC Non-Cadre Recruitment Examination Policy 2023',
+      caveatBn: 'এটি বছরভিত্তিক প্রবণতা নয় — নীতিমালার নম্বর বিভাজন। টেকনিক্যাল/প্রফেশনাল পদে লিখিত: বাংলা ৪০, ইংরেজি ৪০, সাধারণ জ্ঞান ৪০, সংশ্লিষ্ট বিষয় ৮০ = ২০০। নিজের পদের বিজ্ঞপ্তিই চূড়ান্ত।',
+      caveatEn: 'This is the policy marks split, not a year trend. Technical/professional posts: Bangla 40, English 40, GK 40, relevant subject 80 = 200. Your post’s circular is final.',
+    },
+    prep: {
+      preliBn: [
+        'বাছাই MCQ শুধু তখনই হয়, যখন বৈধ আবেদনকারী ১,০০০-এর বেশি — ১০০ নম্বর, ১ ঘণ্টা, ভুল উত্তরে ০.৫০ কাটা যায় (নীতিমালা ২০২৩)',
+        'নন-টেকনিক্যাল MCQ: বাংলা ২৫, ইংরেজি ২৫, সাধারণ জ্ঞান ২৫, গণিত ও মানসিক দক্ষতা ২৫',
+        'টেকনিক্যাল MCQ: বাংলা ২০, ইংরেজি ২০, সাধারণ জ্ঞান ২০, সংশ্লিষ্ট টেকনিক্যাল/প্রফেশনাল বিষয় ৪০',
+      ],
+      preliEn: [
+        'A screening MCQ is held only when valid applicants exceed 1,000 — 100 marks, 1 hour, 0.50 deducted per wrong answer (Policy 2023)',
+        'Non-technical MCQ: Bangla 25, English 25, GK 25, Mathematics & Mental Ability 25',
+        'Technical MCQ: Bangla 20, English 20, GK 20, relevant technical/professional subject 40',
+      ],
+      writtenBn: [
+        'লিখিত ২০০ নম্বর, ৪ ঘণ্টা — নন-টেকনিক্যাল: বাংলা ৫০, ইংরেজি ৫০, সাধারণ জ্ঞান ৪০, গণিত ও মানসিক দক্ষতা ৬০',
+        'টেকনিক্যাল পদে সংশ্লিষ্ট বিষয়ই সবচেয়ে বড় অংশ (৮০) — নিজের বিষয়ের তত্ত্ব ও প্রয়োগ দুটোই অনুশীলন করুন',
+        'বাংলা/ইংরেজি লিখিত অংশে রচনা, সারসংক্ষেপ, চিঠি, অনুবাদ ও ব্যাকরণ থাকে — শুধু MCQ পড়লে হবে না, লেখার অনুশীলনও করুন',
+      ],
+      writtenEn: [
+        'Written 200 marks, 4 hours — non-technical: Bangla 50, English 50, GK 40, Mathematics & Mental Ability 60',
+        'For technical posts the relevant subject is the largest part (80) — practise both theory and application of your subject',
+        'The Bangla/English written parts include essay, summary, letter, translation and grammar — practise writing, not only MCQ',
+      ],
+      vivaBn: [
+        'ভাইভা: ৯ম গ্রেডে ১০০ নম্বর, ১০ম–১৩তম গ্রেডে ৫০ নম্বর; পাস ৫০% (নীতিমালা ২০২৩)',
+        'নিচের ভাইভা নির্দেশনাগুলো পড়ুন',
+      ],
+      vivaEn: [
+        'Viva: 100 marks for grade 9, 50 marks for grades 10–13; pass 50% (Policy 2023)',
+        'Read the viva guidance below',
+      ],
+    },
   },
 
   cag: {
     slug: 'cag',
     circularBn: 'সিএজি (মহা হিসাব নিরীক্ষক) নিয়োগ',
     circularEn: 'CAG (Comptroller and Auditor General) recruitment',
-    statusBn: 'যাচাই হয়নি — পদভেদে বিজ্ঞপ্তি আলাদা',
-    statusEn: 'Not verified — circulars vary by post',
-    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
-    circularSourceEn: 'No verified circular collected for this exam yet',
+    statusBn: 'পদভেদে বিজ্ঞপ্তি আলাদা — বিজ্ঞপ্তিতে নম্বর/সিলেবাস দেওয়া থাকে না',
+    statusEn: 'Circulars vary by post — the circular does not state marks or a syllabus',
+    circularSourceBn: 'CAG নিয়োগ বিজ্ঞপ্তি, ২৯ অক্টোবর ২০২৬ (স্মারক …০১.০০০১.২৬.৭৬১ ও .৭৬২) — cag.teletalk.com.bd',
+    circularSourceEn: 'CAG recruitment circulars, 29 Oct 2026 (memo …01.0001.26.761 and .762) — cag.teletalk.com.bd',
     age: {
       minAge: 18,
       maxAge: 32,
@@ -786,6 +832,40 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
       noteEn: 'Minimum age varies by post — see your post’s circular',
       sourceBn: 'সরকারি চাকরিতে প্রবেশের সাধারণ বয়সসীমা ১৮–৩২ (অধ্যাদেশ, ১৮ নভেম্বর ২০২৪)',
       sourceEn: 'General govt entry age window 18–32 (Ordinance, 18 Nov 2024)',
+    },
+    prep: {
+      preliBn: [
+        'সাধারণ নির্দেশনা (নির্দিষ্ট ধরন নয়): ২৯ অক্টোবর ২০২৬-এর বিজ্ঞপ্তিতে লিখিত পরীক্ষা ও ভাইভার কথা আছে, কিন্তু নম্বর বা সিলেবাস দেওয়া নেই — তাই এখানে কোনো নম্বর বিভাজন লেখা হয়নি',
+        'জুনিয়র অডিটর ও কম্পিউটার টাইপিস্ট পদে স্ট্যান্ডার্ড অ্যাপটিটিউড টেস্টও দিতে হয় (বিজ্ঞপ্তি ২০২৬)',
+        'টাইপিং গতি (বিজ্ঞপ্তি ২০২৬): জুনিয়র অডিটর — ইংরেজি ও বাংলা দুটোতেই মিনিটে ২০ শব্দ; কম্পিউটার টাইপিস্ট — ইংরেজি ৩০, বাংলা ২৫ শব্দ',
+      ],
+      preliEn: [
+        'General guidance (not a fixed pattern): the 29 Oct 2026 circulars name a written exam and viva but give no marks or syllabus — so no marks split is written here',
+        'Junior Auditor and Computer Typist candidates also sit a Standard Aptitude Test (2026 circulars)',
+        'Typing speed (2026 circulars): Junior Auditor — 20 wpm in both English and Bangla; Computer Typist — 30 wpm English, 25 wpm Bangla',
+      ],
+      writtenBn: [
+        'সাধারণ প্রস্তুতি: বাংলা ও ইংরেজি ব্যাকরণ, বানান, সমার্থক/বিপরীত শব্দ ও অনুবাদ (SSC/HSC মান)',
+        'সাধারণ প্রস্তুতি: গণিতে শতকরা, অনুপাত, সরল সুদ, লাভ-ক্ষতি ও মৌলিক বীজগণিত প্রতিদিন অনুশীলন করুন',
+        'সাধারণ প্রস্তুতি: বাংলাদেশ বিষয়াবলি, মুক্তিযুদ্ধ, সংবিধান ও সাম্প্রতিক ঘটনা; জুনিয়র অডিটরের জন্য হিসাবের মৌলিক ধারণা (ডেবিট-ক্রেডিট, জাবেদা, খতিয়ান)',
+        'প্রবেশপত্রের নোটিশে ধরন/সময় জানানো হলে সেটাই চূড়ান্ত — cag.teletalk.com.bd দেখুন',
+      ],
+      writtenEn: [
+        'General preparation: Bangla and English grammar, spelling, synonyms/antonyms and translation (SSC/HSC level)',
+        'General preparation: practise percentage, ratio, simple interest, profit-loss and basic algebra every day',
+        'General preparation: Bangladesh affairs, Liberation War, constitution and current affairs; for Junior Auditor, basic accounting ideas (debit-credit, journal, ledger)',
+        'When the admit-card notice states the pattern/time, that is final — check cag.teletalk.com.bd',
+      ],
+      vivaBn: [
+        'ভাইভার নম্বর বিজ্ঞপ্তিতে দেওয়া নেই — নিজের পদের প্রবেশপত্র/নোটিশ দেখুন',
+        'CAG কার্যালয়ের কাজ (সরকারি হিসাব নিরীক্ষা) সম্পর্কে পরিষ্কার ধারণা রাখুন',
+        'নিচের ভাইভা নির্দেশনাগুলো পড়ুন',
+      ],
+      vivaEn: [
+        'Viva marks are not stated in the circular — see your post’s admit-card notice',
+        'Keep a clear idea of what the CAG office does (audit of government accounts)',
+        'Read the viva guidance below',
+      ],
     },
   },
 
@@ -829,10 +909,10 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
     slug: 'defence',
     circularBn: 'প্রতিরক্ষা / আইনশৃঙ্খলা নিয়োগ',
     circularEn: 'Defence / law-enforcement recruitment',
-    statusBn: 'যাচাই হয়নি — প্রতিরক্ষা ও আইনশৃঙ্খলার নিজস্ব বিধি',
-    statusEn: 'Not verified — defence and law enforcement have their own rules',
-    circularSourceBn: 'এই পরীক্ষার যাচাইকৃত বিজ্ঞপ্তি এখনো সংগ্রহ হয়নি',
-    circularSourceEn: 'No verified circular collected for this exam yet',
+    statusBn: 'বাহিনীভেদে বিজ্ঞপ্তি আলাদা — নিচে পুলিশ কনস্টেবল (TRC) ধরন উদাহরণ হিসেবে',
+    statusEn: 'Circulars vary by force — the Police Constable (TRC) pattern below is an example',
+    circularSourceBn: 'বাংলাদেশ পুলিশ ট্রেইনি রিক্রুট কনস্টেবল (TRC) নিয়োগ বিজ্ঞপ্তি — police.gov.bd / police.teletalk.com.bd',
+    circularSourceEn: 'Bangladesh Police Trainee Recruit Constable (TRC) recruitment circular — police.gov.bd / police.teletalk.com.bd',
     age: {
       minAge: 18,
       maxAge: 32,
@@ -840,6 +920,38 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
       noteEn: 'Defence and law-enforcement age limits follow their own rules — the general 32-year rule does not apply here',
       sourceBn: 'সরকারি চাকরিতে প্রবেশের বয়স ৩২ সংক্রান্ত অধ্যাদেশ (১৮ নভেম্বর ২০২৪) — প্রতিরক্ষা ও আইনশৃঙ্খলা বাদ',
       sourceEn: 'Ordinance raising the govt entry age to 32 (18 Nov 2024) — defence and law enforcement excluded',
+    },
+    prep: {
+      preliBn: [
+        'পুলিশ কনস্টেবল (TRC) ধাপ: প্রাথমিক বাছাই → শারীরিক মাপ ও শারীরিক সক্ষমতা পরীক্ষা (PET) → লিখিত → মনস্তাত্ত্বিক ও মৌখিক → স্বাস্থ্য পরীক্ষা ও পুলিশ ভেরিফিকেশন (TRC বিজ্ঞপ্তি)',
+        'শারীরিক ধাপে বাদ পড়লে লিখিত পরীক্ষায় বসা যায় না — শরীরের প্রস্তুতি ও পড়া একসঙ্গে চালান',
+        'সেনা, নৌ ও বিমান বাহিনীর ধাপ/নম্বর আলাদা — নিজের বাহিনীর বিজ্ঞপ্তিই চূড়ান্ত, TRC ধরন সেখানে ধরে নেবেন না',
+      ],
+      preliEn: [
+        'Police Constable (TRC) stages: preliminary screening → physical measurement & Physical Endurance Test (PET) → written → psychological & oral → medical examination and police verification (TRC circular)',
+        'Failing the physical stage means no written exam — prepare body and books together',
+        'Army, Navy and Air Force stages/marks differ — your own force’s circular is final; do not assume the TRC pattern there',
+      ],
+      writtenBn: [
+        'TRC লিখিত পরীক্ষা ৪৫ নম্বর: বাংলা, ইংরেজি, সাধারণ গণিত ও সাধারণ বিজ্ঞান (TRC বিজ্ঞপ্তি) — বিষয়ভিত্তিক নম্বর বিভাজন বিজ্ঞপ্তিতে দেওয়া নেই, তাই এখানে লেখা হয়নি',
+        'সাধারণ প্রস্তুতি (SSC মান): বাংলা ব্যাকরণ ও রচনা, ইংরেজি ব্যাকরণ ও অনুবাদ, গণিতে শতকরা/লাভ-ক্ষতি/সরল সুদ/মৌলিক জ্যামিতি, দৈনন্দিন বিজ্ঞান',
+        'সময় ধরে লিখে অনুশীলন করুন — লিখিত পরীক্ষা MCQ নয়, খাতায় লিখতে হয়',
+      ],
+      writtenEn: [
+        'TRC written exam: 45 marks on Bangla, English, General Mathematics and General Science (TRC circular) — the subject-wise split is not stated in the circular, so it is not written here',
+        'General preparation (SSC level): Bangla grammar and composition, English grammar and translation, percentage/profit-loss/simple interest/basic geometry in maths, everyday science',
+        'Practise writing against the clock — the written exam is descriptive, not MCQ',
+      ],
+      vivaBn: [
+        'TRC মনস্তাত্ত্বিক ও মৌখিক পরীক্ষা ১৫ নম্বর (TRC বিজ্ঞপ্তি) — ব্যক্তিগত পরিচিতি, মানসিক দক্ষতা ও মূল্যবোধ যাচাই হয়',
+        'নিজের জেলা, বাংলাদেশ পুলিশের কাজ ও সাম্প্রতিক ঘটনা সম্পর্কে পরিষ্কার ধারণা রাখুন',
+        'নিচের ভাইভা নির্দেশনাগুলো পড়ুন',
+      ],
+      vivaEn: [
+        'TRC psychological & oral test: 15 marks (TRC circular) — personal introduction, mental ability and values are assessed',
+        'Keep a clear idea of your district, the work of Bangladesh Police and current affairs',
+        'Read the viva guidance below',
+      ],
     },
   },
 
