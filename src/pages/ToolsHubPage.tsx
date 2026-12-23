@@ -39,6 +39,18 @@ import { isHubDelistedToolSlug } from '../lib/riskyTools';
 // x 10 tools + 5 video/music tools).
 const CATEGORIES = TOOL_CATEGORY_META;
 
+// Owner order 23 Dec 2026: popular tools first on entering hub.
+export const POPULAR_TOOL_SLUGS = [
+  'pdf-merger','pdf-compressor','pdf-splitter','image-compressor',
+  'certificate-maker','age-calculator','bmi-calculator','word-counter',
+  'qr-code-generator','unit-converter','typing-speed-test','cv-builder',
+  'pdf-to-word','image-resizer','background-remover','loan-emi-calculator',
+  'ssc-hsc-gpa-calculator','nu-cgpa-calculator','land-measurement',
+  'bkash-nagad-calculator','govt-job-age-calculator','cover-letter-builder',
+  'image-to-pdf','jpg-to-png',
+] as const;
+const POPULAR_SET = new Set<string>(POPULAR_TOOL_SLUGS);
+
 // Spanish hub copy (15 Dec 2026, owner order: /es/tools indexable).
 // The phased dictionary requires identical key sets in all six phased
 // languages, so the Spanish-only hub strings live here instead.
@@ -137,11 +149,28 @@ export default function ToolsHubPage() {
           (tool) =>
             tool.category === category.key &&
             !isHubDelistedToolSlug(tool.slug) &&
+            (q !== '' || !POPULAR_SET.has(tool.slug)) &&
             toolMatchesHubQuery(tool, lang, q),
         ),
       })).filter((section) => section.tools.length > 0),
     [q, lang],
   );
+
+  const popularTools = POPULAR_TOOL_SLUGS
+    .map((slug) => TOOLS_META.find((tool) => tool.slug === slug))
+    .filter((tool): tool is ToolMeta => Boolean(tool) && !isHubDelistedToolSlug(tool!.slug));
+
+  const renderToolCard = (tool: ToolMeta) => {
+    const tm = toolMetaForLang(tool, lang);
+    return (
+      <Link key={tool.slug} to={langUrl(`/tools/${tool.slug}`, lang)} className="ev-card tools-hub-card tools-hub-card-link">
+        <ToolIcon slug={tool.slug} category={tool.category} size={44} style={{ marginBottom: 10 }} />
+        <strong className="tools-hub-card-title">{toolDisplayName(tool)}</strong>
+        <span className="tools-hub-desc tools-hub-card-desc">{t({ bn: tool.descriptionBn, en: tm.description })}</span>
+        <span className="tools-hub-card-open">{t({ bn: 'খুলুন →', en: 'Open →' })}</span>
+      </Link>
+    );
+  };
 
   return (
     <PageShell titleBn="ফ্রি অনলাইন টুলস" titleEn="Free Online Tools" wide hideTitle>
@@ -282,6 +311,17 @@ export default function ToolsHubPage() {
         </section>
       )}
 
+      {q === '' && popularTools.length > 0 && (
+        <section aria-labelledby="tools-popular">
+          <div className="tools-hub-cat-head">
+            <h2 id="tools-popular" className="tools-hub-cat-title">{tx('জনপ্রিয় টুল', 'Popular tools', 'Herramientas populares')}</h2>
+          </div>
+          <div aria-hidden="true" className="tools-hub-cat-bar" style={{ background: ACCENTS[0].bar }} />
+          <p className="tools-hub-cat-blurb">{tx('সবচেয়ে বেশি দরকারি টুলগুলো সবার উপরে।', 'The most-needed tools, right at the top.', 'Las herramientas más necesarias, arriba del todo.')}</p>
+          <div className="tools-hub-grid">{popularTools.map(renderToolCard)}</div>
+        </section>
+      )}
+
       {sections.length === 0 ? (
         <p style={{ color: 'var(--muted)', fontSize: 16, margin: '28px 2px', textAlign: 'center' }}>
           {tx(
@@ -310,32 +350,7 @@ export default function ToolsHubPage() {
                 {tx(category.blurbBn, category.blurbEn, CATEGORY_ES[category.key]?.blurb ?? category.blurbEn)}
               </p>
               <div className="tools-hub-grid">
-                {tools.map((tool) => {
-                  const tm = toolMetaForLang(tool, lang);
-                  return (
-                    <Link
-                      key={tool.slug}
-                      to={langUrl(`/tools/${tool.slug}`, lang)}
-                      className="ev-card tools-hub-card tools-hub-card-link"
-                    >
-                      <ToolIcon slug={tool.slug} category={tool.category} size={44} style={{ marginBottom: 10 }} />
-                      <strong className="tools-hub-card-title">
-                        {/* Display-name rule (5 Dec 2026): the card
-                            title is the English tool name on both
-                            /bn and /en; the description below stays
-                            localised, and search still matches the
-                            localised title too. */}
-                        {toolDisplayName(tool)}
-                      </strong>
-                      <span className="tools-hub-desc tools-hub-card-desc">
-                        {t({ bn: tool.descriptionBn, en: tm.description })}
-                      </span>
-                      <span className="tools-hub-card-open">
-                        {t({ bn: 'খুলুন →', en: 'Open →' })}
-                      </span>
-                    </Link>
-                  );
-                })}
+                {tools.map(renderToolCard)}
               </div>
             </section>
           );
