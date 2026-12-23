@@ -1564,7 +1564,7 @@
 "pos": "n",
 "def": "A female given name.",
 "bn": "কনস্ট্যান্স",
-"ex": "Constance is a common first name.",
+"ex": "Constance is a female given name.",
 "ipa": "/ˈkɒnstəns/"
 },
 {
@@ -1618,7 +1618,7 @@
 {
 "w": "Corbett",
 "pos": "n",
-"def": "A surname",
+"def": "A surname.",
 "bn": "করবেট",
 "ex": "Corbett is a surname.",
 "ipa": "/ˈkɔːbɪt/"
@@ -2074,7 +2074,7 @@
 {
 "w": "Du",
 "pos": "n",
-"def": "A surname",
+"def": "A surname.",
 "bn": "ডু",
 "ex": "Du is a surname."
 },
@@ -2857,7 +2857,7 @@
 {
 "w": "Gould",
 "pos": "n",
-"def": "A surname",
+"def": "A surname.",
 "bn": "গোল্ড",
 "ex": "Gould is a surname.",
 "ipa": "/ɡuːld/"
@@ -3889,7 +3889,7 @@
 {
 "w": "Lamont",
 "pos": "n",
-"def": "A surname",
+"def": "A surname.",
 "bn": "ল্যামন্ট",
 "ex": "Lamont is a surname.",
 "ipa": "/ləˈmɒnt/"
@@ -5705,7 +5705,7 @@
 {
 "w": "Richards",
 "pos": "n",
-"def": "An English and Welsh patronymic surname from the given name Richard",
+"def": "An English and Welsh patronymic surname from the given name Richard.",
 "bn": "রিচার্ডস",
 "ex": "Richards is a surname.",
 "ipa": "/ˈrɪtʃədz/"

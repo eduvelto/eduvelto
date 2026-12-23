@@ -75,7 +75,7 @@ export default function JobWrittenIndexPage() {
           </Card>
         </Reveal>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12 }}>
           {questions.map((q, i) => {
             const template = writtenTemplate(q.answerType);
             return (
@@ -102,7 +102,7 @@ export default function JobWrittenIndexPage() {
                         fontWeight: 700,
                       }}
                     >
-                      {t({ bn: 'খসড়া — মানুষের যাচাই চলছে', en: 'Draft — human verification in progress' })}
+                      {t({ bn: 'লিখিত অনুশীলন', en: 'Written practice' })}
                     </span>
                   </p>
                   <p style={{ margin: 0 }}>

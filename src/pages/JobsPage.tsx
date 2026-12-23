@@ -105,7 +105,7 @@ export default function JobsPage() {
           <button
             type="button"
             onClick={() => setShowOnboarding(true)}
-            style={{ background: 'none', border: 'none', padding: 0, color: 'var(--teal-text)', fontWeight: 600, fontSize: 14, cursor: 'pointer', textDecoration: 'underline' }}
+            style={{ background: 'none', border: 'none', padding: 0, minHeight: 44, display: 'inline-flex', alignItems: 'center', color: 'var(--teal-text)', fontWeight: 600, fontSize: 14, cursor: 'pointer', textDecoration: 'underline' }}
           >
             {t({ bn: 'মোড পছন্দ আবার দেখুন', en: 'Show the mode choice again' })}
           </button>
@@ -123,7 +123,7 @@ export default function JobsPage() {
           questions, timer, instant result + certificate) — linked
           here alongside the Recent & Most Repeated collection and
           the syllabus-based mock engine. */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         <Card>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
             {t({ bn: 'ফ্রি কুইজ প্রতিযোগিতা', en: 'Free Quiz Competition' })}
@@ -206,28 +206,36 @@ export default function JobsPage() {
         <label htmlFor="jobs-exam-search" style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 4 }}>
           {t({ bn: 'পরীক্ষা খুঁজুন (নাম / সংস্থা)', en: 'Search exams (name / organisation)' })}
         </label>
-        <input
-          id="jobs-exam-search"
-          type="search"
-          value={examQuery}
-          onChange={(e) => setExamQuery(e.target.value)}
-          placeholder={t({ bn: 'যেমন: বিসিএস, ব্যাংক, প্রাথমিক', en: 'e.g. BCS, Bank, Primary' })}
-          style={{
-            width: '100%',
-            maxWidth: 480,
-            padding: '10px 12px',
-            borderRadius: 8,
-            border: '1px solid var(--border)',
-            background: 'var(--surface)',
-            color: 'var(--text)',
-            fontSize: 15,
-          }}
-        />
-        {examQuery ? (
-          <button type="button" onClick={() => setExamQuery('')} style={{ marginLeft: 8, padding: '10px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: 'pointer', fontWeight: 600 }}>
-            {t({ bn: 'মুছুন', en: 'Clear' })}
-          </button>
-        ) : null}
+        {/* Worker 4 (23 Dec 2026): flex-wrap row — the input was
+            width:100% with the Clear button inline after it, so on
+            mobile Clear wrapped underneath with a stray left
+            margin; both controls were also under 44px tall. */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <input
+            id="jobs-exam-search"
+            type="search"
+            value={examQuery}
+            onChange={(e) => setExamQuery(e.target.value)}
+            placeholder={t({ bn: 'যেমন: বিসিএস, ব্যাংক, প্রাথমিক', en: 'e.g. BCS, Bank, Primary' })}
+            style={{
+              flex: '1 1 220px',
+              width: '100%',
+              maxWidth: 480,
+              minHeight: 44,
+              padding: '10px 12px',
+              borderRadius: 8,
+              border: '1px solid var(--border)',
+              background: 'var(--surface)',
+              color: 'var(--text)',
+              fontSize: 15,
+            }}
+          />
+          {examQuery ? (
+            <button type="button" onClick={() => setExamQuery('')} style={{ minHeight: 44, padding: '10px 14px', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', cursor: 'pointer', fontWeight: 600 }}>
+              {t({ bn: 'মুছুন', en: 'Clear' })}
+            </button>
+          ) : null}
+        </div>
       </div>
       <JobCategoryGroups query={examQuery} groups={jobCategoryGroups()} />
 
@@ -240,7 +248,7 @@ export default function JobsPage() {
       <Reveal>
         <h2 className="ev-section-h2">{t({ bn: 'ভাইভা, ক্যারিয়ার ও CV', en: 'Viva, Career & CV' })}</h2>
       </Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12, marginBottom: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 12, marginBottom: 24 }}>
         <Reveal delayMs={0}>
           <Card>
             <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
@@ -298,7 +306,7 @@ export default function JobsPage() {
       <Reveal>
         <h2 className="ev-section-h2">{t({ bn: 'কীভাবে শুরু করবেন', en: 'How to start' })}</h2>
       </Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12, marginBottom: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 12, marginBottom: 24 }}>
         <Reveal delayMs={0}>
           <Card>
             <span className="ev-step-num" aria-hidden="true">{t({ bn: '১', en: '1' })}</span>

@@ -171,7 +171,7 @@ export default function JobAnalysisPage() {
           </nav>
 
           {/* Trends — best vs latest, own past only, PER EXAM. */}
-          <div id="summary" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16, marginTop: 16, alignItems: 'start' }}>
+          <div id="summary" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 16, marginTop: 16, alignItems: 'start' }}>
             {examGroups.map((group) => {
               const groupMocks = group.attempts.filter((a) => a.kind === 'mock');
               const groupPractices = group.attempts.filter((a) => a.kind === 'practice');

@@ -152,7 +152,7 @@ export default function JobWrittenQuestionPage() {
                 fontWeight: 700,
               }}
             >
-              {t({ bn: 'খসড়া — মানুষের যাচাই চলছে', en: 'Draft — human verification in progress' })}
+              {t({ bn: 'লিখিত অনুশীলন', en: 'Written practice' })}
             </span>
           </p>
         </Card>

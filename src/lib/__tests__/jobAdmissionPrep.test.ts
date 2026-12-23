@@ -27,9 +27,12 @@ import {
 } from '../publicBcsPyq';
 
 describe('admission structure (28 Nov 2026)', () => {
-  it('covers DU Ka/Kha/Ga, Medical & Dental, Nursing (BNMC), BUET/RUET/CUET/KUET, GST A/B/C and Agriculture', () => {
+  it('covers DU Ka/Kha/Ga, RU A/B/C, CU A/B/B1/B2/C/D/D1, JU A/B/C/C1/D/E/IBA-JU, Medical & Dental, Nursing (BNMC), BUET/RUET/CUET/KUET, GST A/B/C and Agriculture', () => {
     expect(ADMISSION_STRUCTURE.map((i) => i.slug)).toEqual([
       'du',
+      'ru',
+      'cu',
+      'ju',
       'medical',
       'nursing',
       'engineering',
@@ -38,11 +41,14 @@ describe('admission structure (28 Nov 2026)', () => {
     ]);
     const du = ADMISSION_STRUCTURE[0];
     expect(du.units.map((u) => u.slug)).toEqual(['ka', 'kha', 'ga']);
-    expect(ADMISSION_STRUCTURE[1].units.map((u) => u.slug)).toEqual(['mbbs', 'bds']);
-    expect(ADMISSION_STRUCTURE[2].units.map((u) => u.slug)).toEqual(['bsc', 'diploma']);
-    expect(ADMISSION_STRUCTURE[3].units.map((u) => u.slug)).toEqual(['buet', 'ruet', 'cuet', 'kuet']);
-    expect(ADMISSION_STRUCTURE[4].units.map((u) => u.slug)).toEqual(['a', 'b', 'c']);
-    expect(ADMISSION_STRUCTURE[5].units.map((u) => u.slug)).toEqual(['agriculture']);
+    expect(ADMISSION_STRUCTURE[1].units.map((u) => u.slug)).toEqual(['a', 'b', 'c']);
+    expect(ADMISSION_STRUCTURE[2].units.map((u) => u.slug)).toEqual(['a', 'b', 'b1', 'b2', 'c', 'd', 'd1']);
+    expect(ADMISSION_STRUCTURE[3].units.map((u) => u.slug)).toEqual(['a', 'b', 'c', 'c1', 'd', 'e', 'iba-ju']);
+    expect(ADMISSION_STRUCTURE[4].units.map((u) => u.slug)).toEqual(['mbbs', 'bds']);
+    expect(ADMISSION_STRUCTURE[5].units.map((u) => u.slug)).toEqual(['bsc', 'diploma']);
+    expect(ADMISSION_STRUCTURE[6].units.map((u) => u.slug)).toEqual(['buet', 'ruet', 'cuet', 'kuet']);
+    expect(ADMISSION_STRUCTURE[7].units.map((u) => u.slug)).toEqual(['a', 'b', 'c']);
+    expect(ADMISSION_STRUCTURE[8].units.map((u) => u.slug)).toEqual(['agriculture']);
   });
 
   it('every unit is subject-wise and its pattern is unverified — except Nursing (BNMC, verified 29 Nov 2026), DU Ka (verified 5 Dec 2026) and RUET/CUET/KUET (own 2025-26 circulars, verified 5 Dec 2026); no marks, no timing, no questions invented on the structure itself', () => {
@@ -73,6 +79,9 @@ describe('admission structure (28 Nov 2026)', () => {
     expect(admissionUnitByRoute('gst', 'b')?.unit.bn).toContain('B ইউনিট');
     expect(admissionUnitByRoute('nursing', 'bsc')?.unit.bn).toContain('বিএসসি');
     expect(admissionUnitByRoute('nursing', 'diploma')?.unit.bn).toContain('ডিপ্লোমা');
+    expect(admissionUnitByRoute('ru', 'a')?.unit.en).toContain('Humanities');
+    expect(admissionUnitByRoute('cu', 'd1')?.unit.en).toContain('Physical Education');
+    expect(admissionUnitByRoute('ju', 'iba-ju')?.unit.en).toContain('IBA-JU');
     expect(admissionUnitByRoute('nope', 'ka')).toBeNull();
     expect(admissionUnitByRoute('du', 'nope')).toBeNull();
   });

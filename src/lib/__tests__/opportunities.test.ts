@@ -444,7 +444,7 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
   // 23 Dec 2026, 09:34 Asia/Dhaka — the audit instant.
   const DEC_23 = Date.UTC(2026, 11, 23, 3, 34, 50);
   // The listings with a page-specific guide section: the original
-  // seven plus the 23 Dec 2026 nearest-deadline batch of ten
+  // seven plus the 23 Dec 2026 nearest-deadline batches of twenty
   // (thinRemainingLane3Guides + thinBorderline20261222).
   const GUIDE_IDS = OPPORTUNITY_GUIDE_ENRICHED_IDS;
   const byReason = (nowMs: number) => {
@@ -456,7 +456,7 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
     return groups;
   };
 
-  it('at 23 Dec 2026: 13 indexable, 10 closed, 4 unknown-deadline, 30 thin', () => {
+  it('at 23 Dec 2026: 23 indexable, 10 closed, 4 unknown-deadline, 20 thin', () => {
     const groups = byReason(DEC_23);
     expect(groups.get('indexable')).toEqual([
       'kaggle-learn',
@@ -464,12 +464,22 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
       'upwork',
       'eiffel-excellence-scholarship-2027',
       'gates-cambridge-2027',
+      'stipendium-hungaricum-2027',
+      'queen-elizabeth-commonwealth-2027',
+      'au-emerging-global-leader-2027',
+      'kth-scholarship-2027',
+      'ku-leuven-inspiring-outstanding-2027',
       'chinese-government-scholarship-2027',
+      'global-ugrad-2027',
+      'itm-antwerp-dgd-scholarship-2027',
+      'unfccc-remote-internship-2027',
       'aalto-excellence-scholarship-2027',
       'minnesota-global-excellence-2027',
+      'paris-cite-smarts-up-2027',
       'unesco-internship-pool-2026',
       'kaust-fellowship-fall-2027',
       'isdb-icf-undergraduate-scholarship-2027',
+      'aspire-leaders-program-2027',
       'tue-scholarship-for-excellence-2027',
       'waseda-gsaps-mext-2027',
     ]);
@@ -494,19 +504,29 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
       'adb-japan-scholarship',
       'nl-scholarship-2027',
     ]);
-    expect(groups.get('thin')).toHaveLength(30);
+    expect(groups.get('thin')).toHaveLength(20);
     expect(indexableOpportunityPaths(GUIDE_IDS, DEC_23)).toEqual([
       '/opportunities/kaggle-learn',
       '/opportunities/google-skillshop',
       '/opportunities/upwork',
       '/opportunities/eiffel-excellence-scholarship-2027',
       '/opportunities/gates-cambridge-2027',
+      '/opportunities/stipendium-hungaricum-2027',
+      '/opportunities/queen-elizabeth-commonwealth-2027',
+      '/opportunities/au-emerging-global-leader-2027',
+      '/opportunities/kth-scholarship-2027',
+      '/opportunities/ku-leuven-inspiring-outstanding-2027',
       '/opportunities/chinese-government-scholarship-2027',
+      '/opportunities/global-ugrad-2027',
+      '/opportunities/itm-antwerp-dgd-scholarship-2027',
+      '/opportunities/unfccc-remote-internship-2027',
       '/opportunities/aalto-excellence-scholarship-2027',
       '/opportunities/minnesota-global-excellence-2027',
+      '/opportunities/paris-cite-smarts-up-2027',
       '/opportunities/unesco-internship-pool-2026',
       '/opportunities/kaust-fellowship-fall-2027',
       '/opportunities/isdb-icf-undergraduate-scholarship-2027',
+      '/opportunities/aspire-leaders-program-2027',
       '/opportunities/tue-scholarship-for-excellence-2027',
       '/opportunities/waseda-gsaps-mext-2027',
     ]);

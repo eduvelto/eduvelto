@@ -17,7 +17,7 @@ import { PageShell, EmptyState } from '../components/PageShell';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { LinkButton } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
-import { NEWS_HUB_PATH, NEWS_ITEMS, newsBySlug, newsEdition, newsPath } from '../lib/news';
+import { NEWS_HUB_PATH, newsBySlug, newsEdition, newsPath, relatedNews } from '../lib/news';
 import { newsReaderGuide } from '../lib/thinGuideEnrichment';
 import { newsPrepLinks } from '../lib/newsPrepLinks';
 
@@ -50,9 +50,9 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
   const body = viewLang === 'en' ? data.storyEn : data.storyBn;
   const uncertainty = viewLang === 'en' ? data.uncertaintyEn : data.uncertaintyBn;
   const guide = newsReaderGuide(data);
-  const related = NEWS_ITEMS.filter(
-    (n) => n.slug !== data.slug && (viewLang === 'bn' ? n.categoryBn === data.categoryBn : n.categoryEn === data.categoryEn),
-  ).slice(0, 3);
+  // Same edition + same category, newest first (23 Dec 2026
+  // edition separation).
+  const related = relatedNews(data);
   // hideTitle: the article's own viewLang-aware headline below is the
   // page's single H1 — PageShell's title H1 duplicated it (Phase 3
   // SEO, 18 Dec 2026).
@@ -180,12 +180,18 @@ export default function NewsArticlePage({ slug }: { slug: string }) {
           }}
         >
           <h2 style={{ fontSize: 19, margin: '0 0 8px' }}>
-            {viewLang === 'bn' ? 'ভর্তি প্রস্তুতি — Eduvelto প্রশ্নব্যাংক ও নোট' : 'Admission preparation — Eduvelto question banks & notes'}
+            {data.categoryEn === 'Jobs'
+              ? viewLang === 'bn' ? 'চাকরির প্রস্তুতি — Eduvelto-তে অনুশীলন করুন' : 'Job preparation — practise on Eduvelto'
+              : viewLang === 'bn' ? 'ভর্তি প্রস্তুতি — Eduvelto প্রশ্নব্যাংক ও নোট' : 'Admission preparation — Eduvelto question banks & notes'}
           </h2>
           <p style={{ fontSize: 15, lineHeight: 1.8, margin: '0 0 12px' }}>
-            {viewLang === 'bn'
-              ? 'এই ভর্তি পরীক্ষার প্রস্তুতির জন্য বিষয়ভিত্তিক প্রশ্ন, উত্তর ও ব্যাখ্যাসহ Eduvelto-র প্রস্তুতি বই দেখুন। নমুনা দেখে তারপর সিদ্ধান্ত নিন — ইনশাআল্লাহ প্রস্তুতিতে কাজে লাগবে।'
-              : 'See Eduvelto preparation books for this admission test — topic-wise questions with answers and explanations. Check the free sample first, then decide.'}
+            {data.categoryEn === 'Jobs'
+              ? viewLang === 'bn'
+                ? 'আবেদনের পাশাপাশি পরীক্ষার প্রস্তুতি শুরু করুন — বিষয়ভিত্তিক অনুশীলন, উত্তর ও ব্যাখ্যাসহ। আবেদনের শেষ তারিখ ও শর্ত অফিসিয়াল বিজ্ঞপ্তিতেই চূড়ান্ত ধরে নিন।'
+                : 'Start preparing alongside your application — topic-wise practice with answers and explanations. Treat the deadline and conditions in the official circular as final.'
+              : viewLang === 'bn'
+                ? 'এই ভর্তি পরীক্ষার প্রস্তুতির জন্য বিষয়ভিত্তিক প্রশ্ন, উত্তর ও ব্যাখ্যাসহ Eduvelto-র প্রস্তুতি বই দেখুন। নমুনা দেখে তারপর সিদ্ধান্ত নিন — ইনশাআল্লাহ প্রস্তুতিতে কাজে লাগবে।'
+                : 'See Eduvelto preparation books for this admission test — topic-wise questions with answers and explanations. Check the free sample first, then decide.'}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {newsPrepLinks(data.slug, data.categoryEn).map((l, i) => (

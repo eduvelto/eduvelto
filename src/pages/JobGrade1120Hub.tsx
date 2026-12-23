@@ -248,7 +248,7 @@ export default function JobGrade1120Hub() {
       <Reveal>
         <h2 className="ev-section-h2">{t({ bn: 'সাধারণ বিষয়', en: 'Common subjects' })}</h2>
       </Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {[
           { bn: 'বাংলা', en: 'Bangla' },
           { bn: 'ইংরেজি', en: 'English' },
@@ -273,7 +273,7 @@ export default function JobGrade1120Hub() {
       <Reveal>
         <h2 className="ev-section-h2">{t({ bn: 'ব্যবহারিক প্রস্তুতি', en: 'Practical preparation' })}</h2>
       </Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         <Reveal delayMs={0}>
           <Card>
             <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
@@ -322,7 +322,7 @@ export default function JobGrade1120Hub() {
       <Reveal>
         <h2 className="ev-section-h2">{t({ bn: 'পদ পরিবার', en: 'Post families' })}</h2>
       </Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {GRADE_11_20_POST_FAMILIES.map((f, i) => {
           const label = grade1120VerificationLabel(f.verificationStatus);
           return (
@@ -387,7 +387,7 @@ export default function JobGrade1120Hub() {
             })}
           </p>
           <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 14 }}>
-            {t({ bn: 'বিগত প্রশ্ন: ০টি', en: 'Previous questions: 0' })}
+            {t({ bn: 'বিগত প্রশ্ন সংগ্রহ চলছে', en: 'Previous questions being collected' })}
           </p>
         </Card>
       </Reveal>

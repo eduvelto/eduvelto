@@ -143,7 +143,7 @@ export default function JobPostFamilyPage() {
       <Reveal>
         <h2 className="ev-section-h2">{t({ bn: 'প্রস্তুতি', en: 'Preparation' })}</h2>
       </Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {family.offers.mcq ? (
           <Reveal delayMs={0}>
             <Card>
@@ -185,7 +185,7 @@ export default function JobPostFamilyPage() {
               </div>
               <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                 {t({
-                  bn: 'এই পদের বিগত প্রশ্ন এখনো সংগ্রহ হয়নি। বিগত প্রশ্ন: ০টি।',
+                  bn: 'এই পদের বিগত প্রশ্ন এখনো সংগ্রহ হয়নি।',
                   en: 'No previous questions for this post have been collected yet. Previous questions: 0.',
                 })}
               </p>

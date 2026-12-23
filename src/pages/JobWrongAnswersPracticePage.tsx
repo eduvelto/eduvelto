@@ -462,7 +462,7 @@ export default function JobWrongAnswersPracticePage() {
         {t({ bn: 'এই সেশনে মূল ভুল প্রশ্নগুলোই আছে — একই প্রশ্ন বারবার মনে রাখা শেখা নয়; একই টপিকের নতুন প্রশ্নে নিয়মটি প্রয়োগ করতে পারাই আসল শেখা। একটি প্রশ্ন নোটবুক থেকে সরবে যখন তা পরপর ২ বার সঠিক হবে — এই সেশনের সঠিক উত্তর সেই হিসাবেই জমা হবে।', en: 'This session holds the original wrong questions — memorising the same question is not learning; applying the rule to a new question from the same topic is real learning. A question leaves the notebook when it is correct 2 times in a row — correct answers in this session count toward that.' })}
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 16, alignItems: 'start' }}>
         <div>
           <Card>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>

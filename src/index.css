@@ -738,6 +738,18 @@ p a, li a {
    clickable instead of dead. Without the border reset a button keeps
    its default outset border on the filled tones. */
 button.ev-chip { appearance: none; font-family: inherit; cursor: pointer; }
+/* Job circulars filter chips (Worker 4, 23 Dec 2026): the plain
+   chip is ~26px tall — under the 44px touch target. Scoped to the
+   job filter rows so display chips elsewhere stay compact; the
+   inner button carries the full target, not just the text. */
+.ev-job-filter-chip {
+  padding: 0;
+  flex: none;
+}
+.ev-job-filter-chip .ev-chip-btn {
+  min-height: 44px;
+  padding: 10px 14px;
+}
 button.ev-chip:not(.ev-chip-outline):not(.ev-chip-teal-outline) { border: 0; }
 
 /* ---- Alerts ---- */
@@ -5358,11 +5370,15 @@ html[data-theme="dark"] .ev-job-theme a:not(.ev-btn) {
    link. No "→" in the labels. */
 .ev-job-nav-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* Worker 4 (23 Dec 2026): min() caps the track at the
+     container so a narrow phone never overflows. */
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 10px;
 }
 .ev-job-nav-btn {
   display: block;
+  min-height: 44px;
+  overflow-wrap: anywhere;
   padding: 12px 14px;
   border: 1.5px solid #1e3a5f;
   border-radius: 10px;

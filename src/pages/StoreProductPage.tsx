@@ -96,7 +96,6 @@ function StoreProductLanding({ product }: { product: StoreProduct }) {
 
   return (
     <PageShell titleBn={meta.titleBn} titleEn={meta.titleEn} wide>
-      {lang === 'bn' ? (<p style={{ margin: '0 0 4px', color: 'var(--muted)', fontSize: 14 }}>{product.nameEn}</p>) : null}
       <p style={{ lineHeight: 1.8, fontSize: 17 }}>
         {t({ bn: product.lineBn, en: product.lineEn })}
       </p>

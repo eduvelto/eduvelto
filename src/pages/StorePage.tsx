@@ -671,7 +671,7 @@ export function ComplaintModal({
   return (
     <StoreModal label={t({ bn: 'অভিযোগ করুন', en: 'File a Complaint' })} onClose={onClose}>
       <div data-complaint-modal={product.id}>
-        <p style={{ margin: '12px 0 14px', fontWeight: 700 }}>{product.nameEn}</p>
+        <p style={{ margin: '12px 0 14px', fontWeight: 700 }}>{STORE_LANDING[product.id].titleBn}</p>
         <label style={{ display: 'block', marginBottom: 10 }}>
           <span style={{ display: 'block', marginBottom: 4 }}>
             {t({ bn: 'অভিযোগের ধরন', en: 'Complaint type' })}
@@ -821,7 +821,7 @@ export function ReceiptCard({
         {t({ bn: 'ডাউনলোড হয়েছে — আপনার রিসিপ্ট', en: 'Downloaded — your receipt' })}
       </h2>
       <dl style={{ margin: 0, lineHeight: 1.9 }}>
-        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'প্রোডাক্ট: ', en: 'Product: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{receipt.productName}</dd></div>
+        <div><dt style={{ display: 'inline', fontWeight: 700 }}>{t({ bn: 'প্রোডাক্ট: ', en: 'Product: ' })}</dt><dd style={{ display: 'inline', margin: 0 }}>{lang === 'bn' ? STORE_LANDING[product.id].titleBn : receipt.productName}</dd></div>
         {/* Payment separation (23 Dec 2026): a past Bangla-store
             receipt keeps its download on the English store, but the
             BDT price, TrxID and buyer details are Bangla-store only. */}
@@ -916,7 +916,6 @@ export function ProductCard({
       }}
     >
       <h2 style={{ margin: 0, fontSize: 17, lineHeight: 1.5 }}>{lang === 'bn' ? STORE_LANDING[product.id].titleBn : product.nameEn}</h2>
-      {lang === 'bn' ? (<p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>{product.nameEn}</p>) : null}
       <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--muted)' }}>
         {t({ bn: product.lineBn, en: product.lineEn })}
       </p>
@@ -1092,12 +1091,12 @@ export default function StorePage() {
               (23 Dec 2026 P0 separation). */}
           {lang === 'bn' ? (
             <label>
-              <span style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>{t({ bn: 'দাম', en: 'Price' })}</span>
+              <span style={{ display: 'block', marginBottom: 4, fontWeight: 700 }}>দাম</span>
               <select data-store-price value={priceFilter} onChange={(e) => setPriceFilter(e.target.value)} style={inputStyle}>
-                <option value="all">{t({ bn: 'সব দাম', en: 'All prices' })}</option>
-                <option value="low">{t({ bn: '৳১০০ পর্যন্ত', en: 'Up to ৳100' })}</option>
-                <option value="mid">{t({ bn: '৳১০১–২০০', en: '৳101–200' })}</option>
-                <option value="high">{t({ bn: '৳২০০-এর বেশি', en: 'Over ৳200' })}</option>
+                <option value="all">সব দাম</option>
+                <option value="low">৳১০০ পর্যন্ত</option>
+                <option value="mid">৳১০১–২০০</option>
+                <option value="high">৳২০০-এর বেশি</option>
               </select>
             </label>
           ) : null}
@@ -1123,7 +1122,7 @@ export default function StorePage() {
               <ul style={{ lineHeight: 1.9, marginTop: 8 }}>
                 {receipts.slice(1).map((r) => (
                   <li key={r.orderId}>
-                    {r.productName}{lang === 'bn' ? ` — ${r.trxId}` : ''} —{' '}
+                    {lang === 'bn' ? (STORE_LANDING[r.productId]?.titleBn ?? r.productName) : r.productName}{lang === 'bn' ? ` — ${r.trxId}` : ''} —{' '}
                     {new Date(r.time).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
                       dateStyle: 'medium',
                       timeStyle: 'short',

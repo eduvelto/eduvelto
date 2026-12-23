@@ -1267,8 +1267,8 @@ export const NEWS_ITEMS: NewsItem[] = [
       'Applications must be submitted online only, through the Teletalk portal acc.teletalk.com.bd, from 10:00 am on 21 December 2026 until 5:00 pm on 14 January 2027. Candidates must be at least 18 and at most 32 years old on 1 December 2026. The application fee is Tk 56 in total including the Teletalk service charge, payable by SMS from a Teletalk prepaid mobile.',
       'Before applying, candidates should read the full circular on the commission\u2019s official website, acc.org.bd, and check their qualification and age against it. Government recruitment applications are made directly online — do not pay anyone who promises to get you selected.',
     ],
-    sourceNameBn: 'অলজবস বাই টেলিটক (অফিসিয়াল)',
-    sourceNameEn: 'Alljobs by Teletalk (official)',
+    sourceNameBn: 'অলজবস বাই টেলিটক (অ্যাগ্রিগেটর তালিকা)',
+    sourceNameEn: 'Alljobs by Teletalk (aggregator listing)',
     sourceUrl: 'https://alljobs.teletalk.com.bd/exam-notices/15830',
     verifiedDate: '2026-12-13',
   },
@@ -1488,7 +1488,7 @@ export const NEWS_ITEMS: NewsItem[] = [
       'Candidates must be between 18 and 32 years old on 1 December 2026. Qualifications differ by post, and computer-based posts require typing speed. The separate recruitment of 40 constables and office support staff is a different circular, with applications opening on 21 December.',
       'Applications must be submitted online only, through the Teletalk portal acc.teletalk.com.bd, from 10:00 am on 9 December 2026 until 5:00 pm on 31 December 2026. The fee is Tk 112 or Tk 168 including service charge depending on the post, or Tk 56 for underprivileged candidates, payable by Teletalk prepaid SMS. Before applying, candidates should check the full circular on the commission\u2019s official website, acc.org.bd.',
     ],
-    sourceNameBn: 'অলজবস বাই টেলিটক (অফিসিয়াল)', sourceNameEn: 'Alljobs by Teletalk (official)',
+    sourceNameBn: 'অলজবস বাই টেলিটক (অ্যাগ্রিগেটর তালিকা)', sourceNameEn: 'Alljobs by Teletalk (aggregator listing)',
     sourceUrl: 'https://alljobs.teletalk.com.bd/jobs/government/544?jobId=15648', verifiedDate: '2026-12-14',
   },
   {
@@ -2061,8 +2061,8 @@ export const NEWS_ITEMS: NewsItem[] = [
       'Before applying, read the full circular on BITAC’s official website, bitac.gov.bd, and confirm your post’s qualifications, experience requirements and fee. Application information cannot be changed after the fee is paid, so check every entry before submitting. Government recruitment applications are made directly online — do not pay anyone who promises to get you selected.',
     ],
     uncertaintyBn: 'কোনো কোনো তালিকায় মোট পদের সংখ্যা ভিন্ন লেখা আছে; অফিসিয়াল বিজ্ঞপ্তি ও অলজবস পোর্টালে বিজ্ঞপ্তিটি লাইভ দেখা গেছে — আবেদনের আগে bitac.gov.bd থেকে পূর্ণ বিজ্ঞপ্তি যাচাই করুন।',
-    uncertaintyEn: 'Some lists give a different total number of posts; the circular is shown live on the official Alljobs portal — verify the full circular at bitac.gov.bd before applying.',
-    sourceNameBn: 'অলজবস বাই টেলিটক (অফিসিয়াল)', sourceNameEn: 'Alljobs by Teletalk (official)',
+    uncertaintyEn: 'Some lists give a different total number of posts; the circular is shown live on the Alljobs aggregator listing — verify the full circular at bitac.gov.bd before applying.',
+    sourceNameBn: 'অলজবস বাই টেলিটক (অ্যাগ্রিগেটর তালিকা)', sourceNameEn: 'Alljobs by Teletalk (aggregator listing)',
     sourceUrl: 'https://alljobs.teletalk.com.bd/exam-notices/15727', verifiedDate: '2026-12-15',
   },
   {
@@ -2426,7 +2426,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     storyEn: ['The July Uprising Directorate under the Ministry of Liberation War Affairs published a circular for 14 posts in six categories on 15 December 2026; apply from 10:00 am on 20 December to 5:00 pm on 20 January 2027 at djmu.teletalk.com.bd. Eastern Refinery PLC, a Bangladesh Petroleum Corporation company, is recruiting 22 officers in 14 categories, with applications from 15 December to 5:00 pm on 14 January 2027 at erlb.teletalk.com.bd. Bangladesh Bank has 18 assistant director (research) vacancies, with applications from 21 December 2026 to 17 January 2027 at erecruitment.bb.org.bd.', 'The Geological Survey of Bangladesh (GSB) is also recruiting in 21 categories from 17 December to 5:00 pm on 6 January 2027 at gsb.teletalk.com.bd. The Lakshmipur Deputy Commissioner’s office has six union parishad administrative officer posts for Lakshmipur district candidates, closing 16 January 2027; the Manikganj Superintendent of Police office has two posts closing 16 January; and the Rajshahi Range DIG office has two office assistant-cum-computer typist posts for Rajshahi division candidates, open 20 December to 19 January 2027. The Directorate General of Health Services takes direct applications for 36 temporary outsourced posts until 24 December, and Islamic Foundation mosque-based education centre-teacher and caretaker applications close at district offices on 30 December 2026. Verify each post’s qualifications and fee in the full circular on its official portal before applying.'],
     uncertaintyBn: 'GSB-র মোট পদসংখ্যা নিয়ে সূত্রে মতভেদ থাকায় সংখ্যা দেওয়া হয়নি; বাংলাদেশ ব্যাংকের পোর্টাল এই যাচাইয়ে সরাসরি খোলা যায়নি — অফিসিয়াল পোর্টালে মিলিয়ে নিন।',
     uncertaintyEn: 'GSB’s total post count differs between sources, so no count is given; the Bangladesh Bank portal could not be opened in this check — confirm on the official portal.',
-    sourceNameBn: 'Alljobs টেলিটক (অফিসিয়াল)', sourceNameEn: 'Alljobs Teletalk (official)',
+    sourceNameBn: 'অলজবস টেলিটক (অ্যাগ্রিগেটর তালিকা)', sourceNameEn: 'Alljobs Teletalk (aggregator listing)',
     sourceUrl: 'https://alljobs.teletalk.com.bd', verifiedDate: '2026-12-19',
     additionalSources: [
       { nameBn: 'জুলাই গণঅভ্যুত্থান অধিদপ্তর (অফিসিয়াল পোর্টাল)', nameEn: 'July Uprising Directorate (official portal)', url: 'https://djmu.teletalk.com.bd/' },
@@ -2537,7 +2537,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     ],
     uncertaintyBn: 'টেলিটকের alljobs তালিকায় আবেদন শুরুর তারিখ ১৯ ডিসেম্বর দেখানো হয়েছে; বিজ্ঞপ্তিতে ২০ ডিসেম্বর সকাল ১০টা উল্লেখ আছে — আবেদনের আগে পোর্টালে যাচাই করুন।',
     uncertaintyEn: 'Teletalk’s alljobs listing shows a 19 December application start date, while the circular states 10:00 am on 20 December — check the portal before applying.',
-    sourceNameBn: 'ধর্ম বিষয়ক মন্ত্রণালয় (অফিসিয়াল বিজ্ঞপ্তি)', sourceNameEn: 'Ministry of Religious Affairs (official circular)',
+    sourceNameBn: 'ধর্ম বিষয়ক মন্ত্রণালয়ের বিজ্ঞপ্তি (টেলিটক অলজবস তালিকা)', sourceNameEn: 'Ministry of Religious Affairs circular (via Alljobs by Teletalk listing)',
     sourceUrl: 'https://alljobs.teletalk.com.bd/exam-notices/15829', verifiedDate: '2026-12-18',
   },
   {
@@ -3158,4 +3158,31 @@ export function defaultNewsEdition(lang: 'bn' | 'en'): NewsEdition {
 export function newsByEdition(edition: NewsEdition | 'all'): NewsItem[] {
   const sorted = newsSorted();
   return edition === 'all' ? sorted : sorted.filter((n) => newsEdition(n) === edition);
+}
+
+/** Related stories for an article: same edition AND same category,
+ * newest first (23 Dec 2026 edition separation — a Bangladesh
+ * Edition story never recommends World News and vice versa, even
+ * if a category is ever shared across editions). */
+export function relatedNews(item: NewsItem, limit = 3): NewsItem[] {
+  const edition = newsEdition(item);
+  return newsSorted()
+    .filter(
+      (n) =>
+        n.slug !== item.slug &&
+        newsEdition(n) === edition &&
+        n.categoryEn === item.categoryEn,
+    )
+    .slice(0, limit);
+}
+
+/** Archive links for the hub: only the selected edition's stories
+ * (all = every story), minus the cards already shown (23 Dec 2026
+ * edition separation — the default Bangladesh/World hub no longer
+ * lists the other edition's archive underneath). */
+export function newsArchive(
+  edition: NewsEdition | 'all',
+  excludeSlugs: ReadonlySet<string>,
+): NewsItem[] {
+  return newsByEdition(edition).filter((n) => !excludeSlugs.has(n.slug));
 }

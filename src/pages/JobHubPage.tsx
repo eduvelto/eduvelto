@@ -203,7 +203,7 @@ function JobSubjectsTab({ def }: { def: JobExamDef }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))',
           gap: 12,
           marginBottom: 20,
         }}
@@ -605,7 +605,35 @@ export default function JobHubPage() {
           // instead of the generic pattern/elements body. The generic
           // body would duplicate the model-test / previous sections
           // the hub component already renders honestly.
-          <JobGrade1120Hub />
+          <>
+            <JobGrade1120Hub />
+            {/* Route card (23 Dec 2026 audit): the grade hub body
+                replaces the generic body, so it missed the
+                viva/planner/common routes every other hub gets. */}
+            <Reveal>
+              <Card style={{ marginTop: 20 }}>
+                <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
+                  {t({ bn: 'কীভাবে প্রস্তুতি নেবেন', en: 'How to prepare' })}
+                </div>
+                <p style={{ margin: '8px 0 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.8 }}>
+                  {t({
+                    bn: 'প্রথমে নিজের পদের বিজ্ঞপ্তিতে ধাপ, নম্বর ও শেষ তারিখ যাচাই করুন — গ্রেড দিয়ে ধরন ঠিক হয় না। তারপর কমন বিষয় অনুশীলন করুন, ভাইভার আগে পদের কাজ সম্পর্কে পরিষ্কার ধারণা রাখুন।',
+                    en: 'First verify the stages, marks and deadline in your own post’s circular — grade alone does not fix the pattern. Then practise the common subjects, and before the viva keep a clear idea of the work of the post.',
+                  })}
+                </p>
+                <div style={{ marginTop: 12 }}>
+                  <JobNavButtons
+                    items={[
+                      { to: '/jobs/circulars', bn: 'চলমান বিজ্ঞপ্তি', en: 'Current circulars' },
+                      { to: '/jobs/viva', bn: 'ভাইভা প্রস্তুতি', en: 'Viva preparation' },
+                      { to: '/jobs/planner', bn: 'পড়ার রুটিন', en: 'Study routine' },
+                      { to: '/jobs/common', bn: 'কমন প্রস্তুতি', en: 'Common preparation' },
+                    ]}
+                  />
+                </div>
+              </Card>
+            </Reveal>
+          </>
         ) : (
         <>
           {/* Exam identity — official source; age limits, fees and exam
@@ -724,7 +752,7 @@ export default function JobHubPage() {
               <Reveal>
                 <h2 className="ev-section-h2">{t({ bn: 'ধাপে ধাপে শুরু করুন', en: 'Start step by step' })}</h2>
               </Reveal>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12, marginBottom: 20 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
                 <Reveal delayMs={0}>
                   <Card>
                     <span className="ev-step-num" aria-hidden="true">{t({ bn: '১', en: '1' })}</span>
@@ -829,7 +857,7 @@ export default function JobHubPage() {
               <Reveal>
                 <h2 className="ev-section-h2">{t({ bn: 'সময়ভিত্তিক প্রস্তুতি', en: 'Timed preparation' })}</h2>
               </Reveal>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 20 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
                 <Reveal delayMs={0}>
                   <Card>
                     <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 16 }}>
@@ -931,7 +959,10 @@ export default function JobHubPage() {
               </div>
               {pattern ? (
                 <>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 12, fontSize: 14 }}>
+                  {/* Worker 4 (23 Dec 2026): scroll wrapper — long
+                      subject names squeezed/overflowed on mobile. */}
+                  <div style={{ overflowX: 'auto' }}>
+                  <table style={{ width: '100%', minWidth: 300, borderCollapse: 'collapse', marginTop: 12, fontSize: 14 }}>
                     <thead>
                       <tr>
                         <th style={{ textAlign: 'left', padding: '8px 4px', borderBottom: '2px solid var(--heading)', color: 'var(--heading)' }}>
@@ -963,6 +994,7 @@ export default function JobHubPage() {
                       </tr>
                     </tbody>
                   </table>
+                  </div>
                   <p style={{ margin: '12px 0 0', color: 'var(--muted-ivory)', fontSize: 14, lineHeight: 1.7 }}>
                     {t({ bn: pattern.negativeBn, en: pattern.negativeEn })}
                   </p>
@@ -1009,7 +1041,12 @@ export default function JobHubPage() {
                 <JobNavButtons
                   items={[
                     { to: '/jobs/circulars', bn: 'চলমান বিজ্ঞপ্তি', en: 'Current circulars' },
-                    { to: `/jobs/${def.slug}/written`, bn: 'লিখিত প্রস্তুতি', en: 'Written preparation' },
+                    // Written questions exist only for BCS today
+                    // (jobWrittenContent) — other hubs must not link
+                    // to an empty written index (23 Dec 2026 audit).
+                    ...(def.slug === 'bcs'
+                      ? [{ to: '/jobs/bcs/written', bn: 'লিখিত প্রস্তুতি', en: 'Written preparation' }]
+                      : []),
                     { to: '/jobs/viva', bn: 'ভাইভা প্রস্তুতি', en: 'Viva preparation' },
                     { to: '/jobs/planner', bn: 'পড়ার রুটিন', en: 'Study routine' },
                     { to: '/jobs/common', bn: 'কমন প্রস্তুতি', en: 'Common preparation' },
@@ -1030,7 +1067,7 @@ export default function JobHubPage() {
           <Reveal>
             <h2 className="ev-section-h2">{t({ bn: 'প্রস্তুতির উপাদান', en: 'The elements of preparation' })}</h2>
           </Reveal>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
             {JOB_ELEMENTS.map((el, i) => (
               <Reveal key={el.bn} delayMs={Math.min(i, 5) * 60}>
                 <Card>
@@ -1038,6 +1075,15 @@ export default function JobHubPage() {
                   <p style={{ margin: '6px 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
                     {t({ bn: el.descBn, en: el.descEn })}
                   </p>
+                  {/* Element routes (23 Dec 2026 audit): each element
+                      links to what actually runs for THIS hub —
+                      own practice groups, the guest syllabus mock
+                      (4 verified exams), BCS previous questions,
+                      the results tab — instead of a blanket
+                      "not running yet" that was stale for hubs
+                      with live practice/mock routes. Hubs with no
+                      own bank get the common route, labelled as
+                      common, never as their own syllabus. */}
                   {el.bn === 'ভাইভা প্রস্তুতি' ? (
                     <p style={{ margin: 0 }}>
                       <LinkButton to="/jobs/viva" variant="accent">
@@ -1050,6 +1096,17 @@ export default function JobHubPage() {
                         {t({ bn: 'বিষয় তালিকা দেখুন', en: 'See the subject list' })}
                       </Link>
                     </p>
+                  ) : el.bn === 'সিলেবাস কভারেজ' ? (
+                    <>
+                      <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+                        {t({ bn: 'এই পরীক্ষার নিজস্ব বিষয় তালিকা এখনো যাচাই হয়নি — বিজ্ঞপ্তির বিষয়ই ভিত্তি। ততদিন কমন বিষয়গুলো পড়ুন।', en: 'This exam’s own subject list is not verified yet — the circular’s subjects are the basis. Until then, study the common subjects.' })}
+                      </p>
+                      <p style={{ margin: 0 }}>
+                        <Link to="/jobs/common" style={{ fontWeight: 600 }}>
+                          {t({ bn: 'কমন বিষয় দেখুন', en: 'See common subjects' })}
+                        </Link>
+                      </p>
+                    </>
                   ) : el.bn === 'টপিকভিত্তিক MCQ ব্যাংক' && def.slug === 'bcs' ? (
                     <>
                       <p style={{ margin: 0 }}>
@@ -1058,15 +1115,72 @@ export default function JobHubPage() {
                         </LinkButton>
                       </p>
                       <p style={{ margin: '10px 0 0', color: 'var(--muted)', fontSize: 13 }}>
-                        {t({ bn: 'আপাতত শুধু BCS English — Grammar, Vocabulary, Reading।', en: 'BCS English only for now — Grammar, Vocabulary, Reading.' })}
+                        {t({ bn: 'আপাতত শুধু BCS English — Grammar, Vocabulary, Reading। অন্য বিষয়ের অনুশীলন অনুশীলন ট্যাবে আছে।', en: 'BCS English only for now — Grammar, Vocabulary, Reading. Other subjects are in the Practice tab.' })}
                       </p>
                     </>
+                  ) : el.bn === 'টপিকভিত্তিক MCQ ব্যাংক' && !practiceIsCommon ? (
+                    <p style={{ margin: 0 }}>
+                      <LinkButton to={tabHref('practice')} variant="accent">
+                        {t({ bn: 'বিষয়ভিত্তিক অনুশীলন শুরু করুন', en: 'Start subject-wise practice' })}
+                      </LinkButton>
+                    </p>
+                  ) : el.bn === 'টপিকভিত্তিক MCQ ব্যাংক' ? (
+                    <>
+                      <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+                        {t({ bn: 'এই পরীক্ষার নিজস্ব প্রশ্নব্যাংক এখনো তৈরি হয়নি — কমন বিষয়ের অনুশীলন দিয়ে শুরু করুন।', en: 'This exam’s own question bank is not ready yet — start with common-subject practice.' })}
+                      </p>
+                      <p style={{ margin: 0 }}>
+                        <Link to="/jobs/practice-drafts" style={{ fontWeight: 600 }}>
+                          {t({ bn: 'কমন অনুশীলন করুন', en: 'Practise common subjects' })}
+                        </Link>
+                      </p>
+                    </>
+                  ) : el.bn === 'পূর্ণাঙ্গ মক টেস্ট' && ['bcs', 'bank', 'primary-teacher', 'ntrca'].includes(def.slug) ? (
+                    <p style={{ margin: 0 }}>
+                      <LinkButton to={`/jobs/syllabus-mock/${def.slug}`} variant="accent">
+                        {t({ bn: 'লগইন ছাড়া ফ্রি মক দিন', en: 'Take the free mock — no login' })}
+                      </LinkButton>
+                    </p>
                   ) : el.bn === 'পূর্ণাঙ্গ মক টেস্ট' && publishedMocks !== null && publishedMocks.length > 0 ? (
                     <p style={{ margin: 0 }}>
                       <Link to={tabHref('mocks')} style={{ fontWeight: 600 }}>
                         {t({ bn: 'মক টেস্ট দেখুন', en: 'See mock tests' })}
                       </Link>
                     </p>
+                  ) : el.bn === 'বিগত প্রশ্নের অনুশীলন' && def.slug === 'bcs' ? (
+                    <p style={{ margin: 0 }}>
+                      <LinkButton to="/jobs/recent-repeated" variant="accent">
+                        {t({ bn: 'বিগত ও বারবার আসা প্রশ্ন দেখুন', en: 'See previous & most-repeated questions' })}
+                      </LinkButton>
+                    </p>
+                  ) : el.bn === 'বিগত প্রশ্নের অনুশীলন' ? (
+                    <>
+                      <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+                        {t({ bn: 'এই পরীক্ষার বিগত প্রশ্ন এখনো সংগ্রহ হয়নি।', en: 'Previous questions for this exam have not been collected yet.' })}
+                      </p>
+                      <p style={{ margin: 0 }}>
+                        <Link to={tabHref('previous')} style={{ fontWeight: 600 }}>
+                          {t({ bn: 'বিগত প্রশ্নের অবস্থা দেখুন', en: 'See the previous-questions status' })}
+                        </Link>
+                      </p>
+                    </>
+                  ) : el.bn === 'ফলাফল + দুর্বল টপিক বিশ্লেষণ' ? (
+                    <p style={{ margin: 0 }}>
+                      <Link to={tabHref('results')} style={{ fontWeight: 600 }}>
+                        {t({ bn: 'আমার ফলাফল দেখুন', en: 'See my results' })}
+                      </Link>
+                    </p>
+                  ) : el.bn === 'সাম্প্রতিক ঘটনা (GK)' ? (
+                    <>
+                      <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
+                        {t({ bn: 'মাসিক সাম্প্রতিক-ঘটনা সংকলন এখনো শুরু হয়নি — তারিখসহ শিক্ষা ও নিয়োগের খবর পড়ুন।', en: 'A monthly current-affairs digest has not started yet — read dated education and recruitment news.' })}
+                      </p>
+                      <p style={{ margin: 0 }}>
+                        <Link to="/news" style={{ fontWeight: 600 }}>
+                          {t({ bn: 'শিক্ষা ও নিয়োগের খবর', en: 'Education and recruitment news' })}
+                        </Link>
+                      </p>
+                    </>
                   ) : (
                     <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14 }}>
                       {t({ bn: 'এখনো চালু হয়নি — চালু হলে এখানেই পাবেন।', en: 'Not running yet — you will find it here once it runs.' })}
@@ -1126,15 +1240,25 @@ export default function JobHubPage() {
           <Reveal>
             <Card>
               <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>
-                {t({ bn: TAB_EMPTY.previous.bn, en: TAB_EMPTY.previous.en })}
+                {def.slug === 'bcs'
+                  ? t({ bn: 'বিগত ও বারবার আসা প্রশ্ন', en: 'Previous & most-repeated questions' })
+                  : t({ bn: TAB_EMPTY.previous.bn, en: TAB_EMPTY.previous.en })}
               </div>
               <p style={{ margin: '8px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
-                {t({ bn: TAB_EMPTY.previous.noteBn, en: TAB_EMPTY.previous.noteEn })}
+                {def.slug === 'bcs'
+                  ? t({ bn: 'বিসিএস ইংরেজি ও বিগত প্রিলিমিনারি প্রশ্ন উত্তর ও ব্যাখ্যাসহ বিষয় অনুযায়ী সাজানো আছে।', en: 'BCS English and previous preliminary questions are arranged by topic, with answers and explanations.' })
+                  : t({ bn: TAB_EMPTY.previous.noteBn, en: TAB_EMPTY.previous.noteEn })}
               </p>
               <p style={{ margin: 0 }}>
-                <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-                  {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
-                </Link>
+                {def.slug === 'bcs' ? (
+                  <Link to="/jobs/recent-repeated" style={{ fontWeight: 600 }}>
+                    {t({ bn: 'বিগত প্রশ্ন দেখুন', en: 'See previous questions' })}
+                  </Link>
+                ) : (
+                  <Link to="/jobs/common" style={{ fontWeight: 600 }}>
+                    {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
+                  </Link>
+                )}
               </p>
             </Card>
           </Reveal>
@@ -1149,11 +1273,32 @@ export default function JobHubPage() {
             <p style={{ margin: '8px 0 12px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {t({ bn: TAB_EMPTY[activeTab].noteBn, en: TAB_EMPTY[activeTab].noteEn })}
             </p>
-            <p style={{ margin: 0 }}>
-              <Link to="/jobs/common" style={{ fontWeight: 600 }}>
-                {t({ bn: 'কমন প্রস্তুতি দেখুন', en: 'See common preparation' })}
-              </Link>
-            </p>
+            {/* Contextual routes (23 Dec 2026 audit): an empty tab
+                must not be a dead end — subjects/current-affairs/
+                progress each point at the live page that serves
+                that need today. */}
+            <div style={{ marginTop: 12 }}>
+              <JobNavButtons
+                items={
+                  activeTab === 'current-affairs'
+                    ? [
+                        { to: '/news', bn: 'শিক্ষা ও নিয়োগের খবর', en: 'Education and recruitment news' },
+                        { to: '/jobs/common', bn: 'কমন প্রস্তুতি', en: 'Common preparation' },
+                      ]
+                    : activeTab === 'progress'
+                      ? [
+                          { to: tabHref('results'), bn: 'আমার ফলাফল', en: 'My results' },
+                          { to: '/jobs/dashboard', bn: 'আমার চাকরির ড্যাশবোর্ড', en: 'My Job Dashboard' },
+                          { to: '/jobs/common', bn: 'কমন প্রস্তুতি', en: 'Common preparation' },
+                        ]
+                      : [
+                          { to: '/jobs/common', bn: 'কমন প্রস্তুতি', en: 'Common preparation' },
+                          { to: '/jobs/practice-drafts', bn: 'অনুশীলনী প্রশ্ন', en: 'Practice questions' },
+                          { to: '/jobs/circulars', bn: 'চলমান বিজ্ঞপ্তি', en: 'Current circulars' },
+                        ]
+                }
+              />
+            </div>
           </Card>
         </Reveal>
       )}

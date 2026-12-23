@@ -1286,6 +1286,17 @@ export const OPPORTUNITY_GUIDE_ENRICHED_IDS: ReadonlySet<string> = new Set([
   'waseda-gsaps-mext-2027',
   'isdb-icf-undergraduate-scholarship-2027',
   'chinese-government-scholarship-2027',
+  // 23 Dec 2026 next-nearest-deadline batch (deadlines 10–15 Jan 2027).
+  'unfccc-remote-internship-2027',
+  'aspire-leaders-program-2027',
+  'global-ugrad-2027',
+  'queen-elizabeth-commonwealth-2027',
+  'stipendium-hungaricum-2027',
+  'au-emerging-global-leader-2027',
+  'kth-scholarship-2027',
+  'ku-leuven-inspiring-outstanding-2027',
+  'itm-antwerp-dgd-scholarship-2027',
+  'paris-cite-smarts-up-2027',
 ]);
 
 export type OpportunityIndexability =

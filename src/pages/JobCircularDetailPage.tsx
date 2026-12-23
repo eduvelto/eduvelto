@@ -27,7 +27,8 @@ import {
   circularDeadlineLine,
   circularDomain,
   formatDhakaDate,
-  isCircularVerified,
+  isAggregatorUrl,
+  isVerifiedFromOfficialSource,
   type JobCircular,
 } from '../lib/jobCirculars';
 import { loadPublishedCircular } from '../lib/jobCircularsData';
@@ -131,8 +132,10 @@ export default function JobCircularDetailPage() {
                 en: CIRCULAR_STATUS_EN[circularApplicationStatus(circular, nowMs)],
               })}
             </Chip>
-            {isCircularVerified(circular) ? (
+            {isVerifiedFromOfficialSource(circular) ? (
               <Chip tone="blue">{t({ bn: 'সরকারি উৎসে যাচাইকৃত ✓', en: 'Verified from official source ✓' })}</Chip>
+            ) : isAggregatorUrl(circular.officialUrl) ? (
+              <Chip tone="outline">{t({ bn: 'অ্যাগ্রিগেটর তালিকা থেকে — অফিসিয়াল উৎসে যাচাই হয়নি', en: 'From an aggregator listing — not verified from the official source' })}</Chip>
             ) : (
               <Chip tone="outline">{t({ bn: 'যাচাই করা হয়নি', en: 'Not verified' })}</Chip>
             )}
@@ -240,7 +243,7 @@ export default function JobCircularDetailPage() {
             <h2 style={{ fontSize: 16, margin: '16px 0 6px', color: 'var(--heading)' }}>
               {t({ bn: 'যাচাই', en: 'Verification' })}
             </h2>
-            {isCircularVerified(circular) ? (
+            {isVerifiedFromOfficialSource(circular) ? (
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7 }}>
                 {t({ bn: 'সরকারি উৎসে যাচাইকৃত', en: 'Verified from the official source' })}
                 {circular.verifiedAtMillis !== null && (
@@ -252,10 +255,15 @@ export default function JobCircularDetailPage() {
               </p>
             ) : (
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7 }}>
-                {t({
-                  bn: 'যাচাই করা হয়নি — সরকারি উৎস থেকে নিশ্চিত করা হয়নি। আবেদন করার আগে মূল বিজ্ঞপ্তিটি নিজে দেখুন।',
-                  en: 'Not verified — not yet confirmed from the official source. See the original circular yourself before applying.',
-                })}
+                {isAggregatorUrl(circular.officialUrl)
+                  ? t({
+                      bn: 'এই বিজ্ঞপ্তির লিংক একটি অ্যাগ্রিগেটর তালিকার — নিয়োগকারী প্রতিষ্ঠানের অফিসিয়াল উৎস থেকে যাচাই করা হয়নি। অ্যাগ্রিগেটরের দেখানো সময় মূল বিজ্ঞপ্তির সময়ের সঙ্গে না-ও মিলতে পারে; আবেদনের আগে প্রতিষ্ঠানের নিজের বিজ্ঞপ্তি দেখুন।',
+                      en: 'This circular links to an aggregator listing — it has not been verified from the recruiting organisation’s official source. The aggregator’s closing time may differ from the circular’s own; see the organisation’s circular before applying.',
+                    })
+                  : t({
+                      bn: 'যাচাই করা হয়নি — সরকারি উৎস থেকে নিশ্চিত করা হয়নি। আবেদন করার আগে মূল বিজ্ঞপ্তিটি নিজে দেখুন।',
+                      en: 'Not verified — not yet confirmed from the official source. See the original circular yourself before applying.',
+                    })}
               </p>
             )}
             {circular.updatedAtMillis !== null && (
@@ -363,7 +371,7 @@ export default function JobCircularDetailPage() {
                   eligibility: lang === 'bn' ? circular.eligibilitySummaryBn : circular.eligibilitySummaryEn,
                   excerptHeading: t({ bn: 'বিজ্ঞপ্তির মূল অংশ', en: 'Key part of the circular' }),
                   excerpt: circular.copyStatus === 'stored' ? circular.copyTextExcerpt : null,
-                  verificationLine: isCircularVerified(circular)
+                  verificationLine: isVerifiedFromOfficialSource(circular)
                     ? `${t({ bn: 'সরকারি উৎসে যাচাইকৃত', en: 'Verified from the official source' })}${
                         circular.verifiedAtMillis !== null
                           ? ` · ${t({ bn: 'যাচাইয়ের তারিখ', en: 'Verified on' })}: ${formatDhakaDate(circular.verifiedAtMillis, lang, false)}`
@@ -400,13 +408,25 @@ export default function JobCircularDetailPage() {
           </div>
           <p style={{ color: 'var(--muted)', fontSize: 13, lineHeight: 1.7 }}>
             {t({
-              bn: 'উপরের লিংকগুলো Eduvelto ছেড়ে সরকারি সাইটে নিয়ে যাবে।',
-              en: 'The links above leave Eduvelto for the official site.',
+              bn: isAggregatorUrl(circular.officialUrl)
+                ? 'উপরের বিজ্ঞপ্তির লিংকটি Eduvelto ছেড়ে একটি অ্যাগ্রিগেটর তালিকায় নিয়ে যাবে — সেটি নিয়োগকারী প্রতিষ্ঠানের নিজের সাইট নয়।'
+                : 'উপরের লিংকগুলো Eduvelto ছেড়ে সরকারি সাইটে নিয়ে যাবে।',
+              en: isAggregatorUrl(circular.officialUrl)
+                ? 'The circular link above leaves Eduvelto for an aggregator listing — not the recruiting organisation’s own site.'
+                : 'The links above leave Eduvelto for the official site.',
             })}
           </p>
-          <p>
+          <p style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <LinkButton to={`/jobs/circulars?exam=${circular.examSlug}`} variant="outline">
               {t({ bn: 'একই পরীক্ষার অন্যান্য বিজ্ঞপ্তি →', en: 'Other circulars for this exam →' })}
+            </LinkButton>
+            {examDef ? (
+              <LinkButton to={`/jobs/${circular.examSlug}`} variant="outline">
+                {t({ bn: 'এই পরীক্ষার প্রস্তুতি →', en: 'Prepare for this exam →' })}
+              </LinkButton>
+            ) : null}
+            <LinkButton to="/jobs/common" variant="outline">
+              {t({ bn: 'কমন বিষয়ের প্রস্তুতি →', en: 'Common-subject preparation →' })}
             </LinkButton>
           </p>
 

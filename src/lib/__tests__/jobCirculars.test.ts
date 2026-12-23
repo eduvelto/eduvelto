@@ -16,7 +16,9 @@ import {
   CIRCULAR_ALLOWED_KEYS,
   filterCirculars,
   formatDhakaDate,
+  isAggregatorUrl,
   isCircularVerified,
+  isVerifiedFromOfficialSource,
   sortCirculars,
   validateCircular,
   type JobCircular,
@@ -106,6 +108,32 @@ describe('verification: published is not verified', () => {
   });
   it('published without verifiedBy → NOT verified', () => {
     expect(isCircularVerified(makeCircular({ verifiedBy: null, verifiedAtMillis: null }))).toBe(false);
+  });
+});
+
+describe('aggregator-sourced circulars never claim official verification', () => {
+  const agg = makeCircular({ officialUrl: 'https://alljobs.teletalk.com.bd/exam-notices/1' });
+  it('alljobs listing host is an aggregator; org portal is not', () => {
+    expect(isAggregatorUrl(agg.officialUrl)).toBe(true);
+    expect(isAggregatorUrl('https://www.alljobs.teletalk.com.bd/x')).toBe(true);
+    expect(isAggregatorUrl('https://bpsc.gov.bd/circular/47')).toBe(false);
+    expect(isAggregatorUrl(null)).toBe(false);
+    expect(isAggregatorUrl('not a url')).toBe(false);
+  });
+  it('verified record + aggregator source ≠ verified from official source', () => {
+    expect(isCircularVerified(agg)).toBe(true);
+    expect(isVerifiedFromOfficialSource(agg)).toBe(false);
+    expect(isVerifiedFromOfficialSource(makeCircular())).toBe(true);
+    expect(isVerifiedFromOfficialSource(makeCircular({ officialUrl: 'http://bpsc.gov.bd/x' }))).toBe(false);
+  });
+  it('no Apply button for aggregator source or aggregator apply link', () => {
+    const now = dhaka(2026, 12, 5);
+    expect(canShowApply(agg, now)).toBe(false);
+    expect(canShowApply(makeCircular({ applyUrl: 'https://alljobs.teletalk.com.bd/jobs/1' }), now)).toBe(false);
+  });
+  it('verifiedOnly filter excludes aggregator-sourced circulars', () => {
+    const out = filterCirculars([agg, makeCircular({ docId: 'ok' })], { examSlug: null, status: null, verifiedOnly: true, search: '' });
+    expect(out.map((c) => c.docId)).toEqual(['ok']);
   });
 });
 

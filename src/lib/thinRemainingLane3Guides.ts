@@ -20,7 +20,10 @@ import type { ThinGuide } from './thinLane4Guides';
 // Opportunity details (the original seven listings still under 300
 // main words, plus the 23 Dec 2026 nearest-deadline batch of ten:
 // UNESCO pool, Minnesota, TU/e, KAUST, Aalto, Eiffel, Gates
-// Cambridge, Waseda GSAPS, IsDB ICF and Chinese Government Type A.
+// Cambridge, Waseda GSAPS, IsDB ICF and Chinese Government Type A,
+// plus the next-nearest ten (UNFCCC, Aspire Leaders, Global UGRAD,
+// Queen Elizabeth Commonwealth, Stipendium Hungaricum, AU Emerging
+// Global Leader, KTH, KU Leuven, ITM Antwerp, Paris Cité).
 // Every date and condition in the new guides restates that
 // listing's own seed record, verified from its official sourceUrl;
 // nothing is invented.)
@@ -388,7 +391,7 @@ export const OPPORTUNITY_GUIDES: Record<string, ThinGuide> = {
     ],
     paragraphsEn: [
       'This scholarship for Bangladeshi applicants follows the Chinese Embassy in Dhaka notice, through the Type A route. You apply at campuschina.org selecting Type A, and the deadline is 10 January 2027. If the route is wrong, the application will not reach the right place, so check at every step of the form that Type A is selected. Outstanding Bangladeshi applicants can apply at bachelor, master, doctoral, general scholar and senior scholar levels. According to the embassy notice, benefits cover tuition fees, accommodation and medical insurance.',
-      'Do not assume what this page does not confirm: living allowance and airfare details must be verified on the official portal, so do not put those amounts into your budget until they are confirmed. Choose universities and subjects that match your previous studies, and check any institution-specific conditions separately. Write names, date of birth and certificate details exactly as they appear; if translations are needed, arrange them early rather than rushing on the last day. After submitting, keep a copy of the application and the confirmation, and watch for any update in the embassy notice.',
+      'Do not assume what this page does not confirm: living allowance and airfare details must be checked on the official portal, so do not put those amounts into your budget until they are confirmed. Choose universities and subjects that match your previous studies, and check any institution-specific conditions separately. Write names, date of birth and certificate details exactly as they appear; if translations are needed, arrange them early rather than rushing on the last day. After submitting, keep a copy of the application and the confirmation, and watch for any update in the embassy notice.',
     ],
     bulletsBn: [
       'campuschina.org-এ টাইপ A বেছে আবেদন করুন; শেষ ১০ জানুয়ারি ২০২৭।',
@@ -399,6 +402,231 @@ export const OPPORTUNITY_GUIDES: Record<string, ThinGuide> = {
       'Apply at campuschina.org selecting Type A; deadline 10 January 2027.',
       'Do not budget living allowance or airfare until confirmed.',
       'Prepare documents and any translations early.',
+    ],
+  },
+  // 23 Dec 2026 next-nearest-deadline batch (deadlines 10–15 Jan
+  // 2027): UNFCCC, Aspire Leaders, Global UGRAD, Queen Elizabeth
+  // Commonwealth, Stipendium Hungaricum, AU Emerging Global Leader,
+  // KTH, KU Leuven, ITM Antwerp and Paris Cité SMARTS-UP. Every
+  // date and condition restates that listing's own seed record.
+  'unfccc-remote-internship-2027': {
+    headingBn: 'UNFCCC রিমোট ইন্টার্নশিপ: অবৈতনিক শর্তটি আগে বুঝুন',
+    headingEn: 'UNFCCC remote internship: understand the unpaid condition first',
+    paragraphsBn: [
+      'এটি ২০২৭ সালের ফেব্রুয়ারি থেকে ৩–৬ মাসের পূর্ণকালীন রিমোট ইন্টার্নশিপ এবং আসন মাত্র একটি, তাই প্রতিযোগিতা কঠিন ধরে নিন। আবেদনের শেষ তারিখ ১০ জানুয়ারি ২০২৭, তবে বিজ্ঞপ্তিতে শেষ ঘণ্টা উল্লেখ নেই বলে শেষ দিনের অপেক্ষা না করে আগেই জমা দিন। স্নাতকোত্তর শিক্ষার্থী, গত ১২ মাসের মধ্যে ডিগ্রি সম্পন্ন করা প্রার্থী, অথবা প্রথম ডিগ্রির শেষ বর্ষের শিক্ষার্থী আবেদন করতে পারবেন; সংশ্লিষ্ট ক্ষেত্রের পড়াশোনা ও সাবলীল ইংরেজি লাগবে। আবেদনে জলবায়ু-সংক্রান্ত পড়াশোনা বা কাজের নির্দিষ্ট উদাহরণ তুলে ধরুন, সাধারণ আগ্রহের কথা নয়।',
+      'সবচেয়ে বড় সিদ্ধান্তটি আর্থিক: ইন্টার্নশিপটি অবৈতনিক এবং নিজের কম্পিউটার ও ইন্টারনেট লাগবে। পূর্ণকালীন কাজের পাশাপাশি এই মাসগুলোতে নিজের খরচ কীভাবে চলবে, তা আগে হিসাব করুন; মাঝপথে ছেড়ে দেওয়া দুই পক্ষের জন্যই ক্ষতিকর। রিমোট কাজে নিয়মিত যোগাযোগ ও সময়মতো ডেলিভারিই আস্থা তৈরি করে, তাই আবেদনেই নিজের উপলব্ধ সময় ও কাজের ধরন স্পষ্ট রাখুন। জমা দেওয়ার পর নিশ্চিতকরণ সংরক্ষণ করুন এবং মূল বিজ্ঞপ্তিতে কোনো বদল আসে কি না খেয়াল রাখুন।',
+    ],
+    paragraphsEn: [
+      'This is a full-time remote internship of 3–6 months from February 2027 with only one opening, so expect strong competition. Applications close on 10 January 2027, but no closing hour is stated in the announcement, so submit early rather than waiting for the last day. Graduate students, candidates who completed a degree within the previous 12 months, or students in the final year of a first degree can apply; a related field of study and fluent English are required. In the application, give concrete examples of climate-related study or work rather than general statements of interest.',
+      'The biggest decision is financial: the internship is unpaid and you need your own computer and internet. Work out first how you will cover your costs during these months of full-time work; withdrawing halfway harms both sides. In remote work, regular communication and on-time delivery build trust, so be clear in the application about your availability and how you work. Keep the submission confirmation and watch the original announcement for any change.',
+    ],
+    bulletsBn: [
+      'আসন মাত্র একটি; শেষ তারিখ ১০ জানুয়ারি ২০২৭, শেষ ঘণ্টা উল্লেখ নেই।',
+      'অবৈতনিক — নিজের কম্পিউটার, ইন্টারনেট ও খরচের হিসাব আগেই করুন।',
+      'জলবায়ু-সংক্রান্ত কাজের নির্দিষ্ট উদাহরণ দিয়ে আবেদন সাজান।',
+    ],
+    bulletsEn: [
+      'Only one opening; deadline 10 January 2027, no closing hour stated.',
+      'Unpaid — budget your own computer, internet and living costs first.',
+      'Build the application on concrete climate-related examples.',
+    ],
+  },
+  'aspire-leaders-program-2027': {
+    headingBn: 'Aspire Leaders: বিনামূল্যে হলেও সময়ের প্রতিশ্রুতি লাগবে',
+    headingEn: 'Aspire Leaders: free, but it needs a time commitment',
+    paragraphsBn: [
+      'এটি সম্পূর্ণ বিনামূল্যে ছয় সপ্তাহের অনলাইন প্রোগ্রাম, সপ্তাহে ৩–৫ ঘণ্টা সময় লাগে। প্রথম কোহর্ট চলবে ২১ জানুয়ারি থেকে ৪ মার্চ ২০২৭ পর্যন্ত এবং শেষে বিনামূল্যে সমাপনী সার্টিফিকেট পাওয়া যাবে। আবেদনের শেষ তারিখ ১০ জানুয়ারি ২০২৭, তবে শেষ সময় বা টাইম জোন অফিসিয়াল পাতায় উল্লেখ নেই, তাই আগেই জমা দিন। বাংলাদেশসহ বিশ্বের যেকোনো দেশের ১৮–২৯ বছর বয়সী বিশ্ববিদ্যালয় শিক্ষার্থী বা স্নাতক, যারা সীমিত আয়ের পরিবার থেকে এসেছেন অথবা পরিবারের প্রথম বিশ্ববিদ্যালয়গামী, আবেদন করতে পারবেন; এটি নিজের ঘোষণার ভিত্তিতে, কাগজপত্র লাগে না।',
+      'আসন সীমিত এবং যোগ্য আবেদনকারীদের মধ্যে লটারির মাধ্যমে বণ্টন হয়, তাই আবেদন করলেই জায়গা নিশ্চিত নয় — এই বাস্তবতা মেনে আবেদন করুন। ঐচ্ছিক অর্থপ্রদত্ত ক্রেডেনশিয়াল বান্ডলটি আবশ্যক নয়, তাই কেউ সেটির জন্য চাপ দিলে বা প্রোগ্রামের নামে টাকা চাইলে সতর্ক থাকুন। ছয় সপ্তাহ সপ্তাহে কয়েক ঘণ্টা নিয়মিত সময় দিতে পারবেন কি না, পড়াশোনা বা কাজের সঙ্গে মিলিয়ে আগে ঠিক করুন; শুরু করে মাঝপথে ছাড়লে সার্টিফিকেটও পাওয়া হবে না। আবেদনে নিজের পটভূমি সৎভাবে লিখুন।',
+    ],
+    paragraphsEn: [
+      'This is a fully free six-week online programme taking 3–5 hours a week. Cohort 1 runs from 21 January to 4 March 2027, with a free certificate of completion at the end. Applications close on 10 January 2027, but no closing time or time zone is stated on the official page, so submit early. University students or graduates aged 18–29 anywhere in the world, including Bangladesh, who come from a limited-income background or are the first in their family to attend university can apply; this is self-identified and no documents are required.',
+      'Places are limited and allocated by lottery among eligible applicants, so applying does not guarantee a place — apply with that reality in mind. The optional paid credential bundle is not required, so be cautious if anyone pressures you to buy it or asks for money in the programme’s name. Decide first, against your studies or work, whether you can give a few hours every week for six weeks; starting and dropping out midway means no certificate either. Describe your background honestly in the application.',
+    ],
+    bulletsBn: [
+      'শেষ তারিখ ১০ জানুয়ারি ২০২৭; শেষ সময় বা টাইম জোন উল্লেখ নেই।',
+      'আসন লটারিতে বণ্টন হয় — জায়গা নিশ্চিত নয়।',
+      'ঐচ্ছিক অর্থপ্রদত্ত বান্ডল আবশ্যক নয়; ছয় সপ্তাহের সময় আগে ঠিক করুন।',
+    ],
+    bulletsEn: [
+      'Deadline 10 January 2027; no closing time or time zone stated.',
+      'Places are allocated by lottery — a place is not guaranteed.',
+      'The optional paid bundle is not required; plan six weeks of time first.',
+    ],
+  },
+  'global-ugrad-2027': {
+    headingBn: 'Global UGRAD: ডিগ্রি নয়, এক সেমিস্টারের বিনিময় পড়াশোনা',
+    headingEn: 'Global UGRAD: one semester of exchange study, not a degree',
+    paragraphsBn: [
+      'এটি যুক্তরাষ্ট্রে এক সেমিস্টারের নন-ডিগ্রি বিনিময় পড়াশোনা — Fall 2027 অথবা Spring 2028-এ — অর্থাৎ সেখানে ডিগ্রি সম্পন্ন হবে না, ফিরে এসে নিজের বিশ্ববিদ্যালয়েই পড়া শেষ করতে হবে। আবেদনের শেষ তারিখ ১১ জানুয়ারি ২০২৭। বাংলাদেশি নাগরিক যারা বাংলাদেশে স্নাতক পর্যায়ে পূর্ণকালীন পড়ছেন, যোগ্য ক্ষেত্রে আছেন এবং ২০২৮ সালের মে মাসের পরেও অন্তত এক সেমিস্টার বাকি থাকবে, তাঁরা আবেদন করতে পারবেন। নিজের সেমিস্টার-হিসাব এই শর্তের সঙ্গে মেলে কি না আবেদনের আগেই বিশ্ববিদ্যালয়ের ক্যালেন্ডার ধরে যাচাই করুন।',
+      'সুবিধার বিস্তারিত তালিকা অফিসিয়াল প্রোগ্রাম পাতা থেকে মিলিয়ে নিতে এই পাতাতেই বলা আছে, তাই কোন খরচ covered আর কোনটি নয় তা নিশ্চিত না হয়ে ধরে নেবেন না। আবেদনে কেন এই বিনিময় আপনার পড়াশোনা ও ভবিষ্যৎ পরিকল্পনার সঙ্গে মেলে এবং ফিরে এসে কী করবেন, তা নির্দিষ্টভাবে লিখুন। নিজের বিশ্ববিদ্যালয়ের অনুমতি বা ছুটির নিয়ম থাকলে আগেভাগে জেনে রাখুন, যাতে নির্বাচিত হলে শেষ মুহূর্তে জটিলতা না হয়। জমার নিশ্চিতকরণ সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'This is one semester of non-degree exchange study in the USA — Fall 2027 or Spring 2028 — so no degree is completed there; you return and finish your studies at your own university. The application deadline is 11 January 2027. Bangladeshi citizens studying full-time at undergraduate level in Bangladesh, in an eligible field, with at least one semester remaining after May 2028, can apply. Check against your university calendar, before applying, whether your semester position meets that condition.',
+      'This page itself says to check the itemised benefits on the official programme pages, so do not assume which costs are covered and which are not until you have confirmed them. In the application, explain specifically how this exchange fits your studies and future plans, and what you will do after returning. If your university has permission or leave rules, learn them early so selection does not create last-moment complications. Keep the submission confirmation.',
+    ],
+    bulletsBn: [
+      'এক সেমিস্টারের নন-ডিগ্রি বিনিময়; শেষ তারিখ ১১ জানুয়ারি ২০২৭।',
+      '২০২৮ সালের মে-র পর অন্তত এক সেমিস্টার বাকি থাকার শর্তটি যাচাই করুন।',
+      'সুবিধার তালিকা অফিসিয়াল পাতা থেকে মিলিয়ে নিন, ধরে নেবেন না।',
+    ],
+    bulletsEn: [
+      'One semester of non-degree exchange; deadline 11 January 2027.',
+      'Check the condition of one semester remaining after May 2028.',
+      'Confirm the itemised benefits on the official pages; do not assume.',
+    ],
+  },
+  'queen-elizabeth-commonwealth-2027': {
+    headingBn: 'Queen Elizabeth Commonwealth: দুটি আবেদনই লাগবে',
+    headingEn: 'Queen Elizabeth Commonwealth: both applications are required',
+    paragraphsBn: [
+      'এই বৃত্তিতে পূর্ণ টিউশন, জীবনযাত্রার ভাতা, ফিরতি বিমান ভাড়া ও পৌঁছানোর ভাতা দেওয়া হয়, তবে শর্ত হলো QECS আবেদন এবং বিশ্ববিদ্যালয়ে ভর্তির আবেদন — দুটোই করতে হবে; একটি বাদ গেলে অন্যটি একা যথেষ্ট নয়। শেষ তারিখ ১৩ জানুয়ারি ২০২৭ বাংলাদেশ সময় রাত ৯টা, তাই দুটি আবেদনের কাজ ভাগ করে আগেই শুরু করুন। কমনওয়েলথ শিক্ষার্থী যাদের স্নাতকে অন্তত 2:1 বা সমমানের ফল আছে এবং যারা তালিকাভুক্ত দুই বছর মেয়াদি মাস্টার্স কোর্সে আবেদন করছেন, তাঁরাই যোগ্য। দেশগুলো হলো Eswatini, Jamaica, Kenya, Lesotho ও Uganda — নিজের বিষয়ের কোর্স কোন দেশে আছে তা তালিকা ধরে দেখুন।',
+      'কোর্স বাছাইয়ের সময় শুধু বৃত্তির অঙ্ক নয়, কোর্সটি নিজের আগের পড়াশোনা ও ভবিষ্যৎ কাজের সঙ্গে মেলে কি না দেখুন, কারণ আবেদনে সেই মিলটাই বোঝাতে হবে। দুই জায়গায় দেওয়া তথ্য — নাম, ফলাফল, কোর্সের নাম — হুবহু এক রাখুন, অসঙ্গতি থাকলে দুই আবেদনই দুর্বল হয়। বিশ্ববিদ্যালয়ের নিজস্ব শেষ তারিখ বৃত্তির তারিখের আগে হতে পারে, তাই প্রতিটি কোর্সের তারিখ আলাদাভাবে যাচাই করুন। জমার পর দুটি নিশ্চিতকরণই সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'This scholarship covers full tuition, a living allowance, return flights and an arrival allowance, but both the QECS application and a university admission application are required; either one alone is not enough. The deadline is 9:00 pm Bangladesh time on 13 January 2027, so split the work on the two applications and start early. Commonwealth students with at least a 2:1 or equivalent at undergraduate level, applying to listed two-year master’s courses, are eligible. The countries are Eswatini, Jamaica, Kenya, Lesotho and Uganda — check the list for where a course in your subject is offered.',
+      'When choosing a course, look beyond the scholarship amount to whether the course fits your previous studies and future work, because the application must explain that fit. Keep the information given in both places — name, results, course title — exactly consistent; inconsistencies weaken both applications. A university’s own deadline may fall before the scholarship deadline, so check each course date separately. Keep both submission confirmations.',
+    ],
+    bulletsBn: [
+      'QECS ও বিশ্ববিদ্যালয় ভর্তি — দুটি আবেদনই আবশ্যক।',
+      'শেষ সময় ১৩ জানুয়ারি ২০২৭ বাংলাদেশ সময় রাত ৯টা।',
+      'শুধু তালিকাভুক্ত দুই বছর মেয়াদি মাস্টার্স কোর্স; স্নাতকে অন্তত 2:1।',
+    ],
+    bulletsEn: [
+      'Both the QECS and university admission applications are required.',
+      'Deadline 9:00 pm Bangladesh time on 13 January 2027.',
+      'Listed two-year master’s courses only; at least a 2:1 at undergraduate level.',
+    ],
+  },
+  'stipendium-hungaricum-2027': {
+    headingBn: 'Stipendium Hungaricum: মনোনয়ন ছাড়া আবেদন সম্পূর্ণ নয়',
+    headingEn: 'Stipendium Hungaricum: without nomination the application is incomplete',
+    paragraphsBn: [
+      'এই বৃত্তিতে পূর্ণ টিউশন মওকুফ, মাসিক ভাতা, ডরমিটরি আসন বা আবাসন সহায়তা ও চিকিৎসা বীমা দেওয়া হয়, তবে বিমান ভাড়া এর মধ্যে নেই — যাতায়াতের খরচ নিজের হিসাব করুন। অনলাইন আবেদনের শেষ তারিখ ১৫ জানুয়ারি ২০২৭ বাংলাদেশ সময় সন্ধ্যা ৭টা। বাংলাদেশি শিক্ষার্থীরা স্নাতক, মাস্টার্স, ওয়ান-টিয়ার মাস্টার্স ও ডক্টরাল পর্যায়ে আবেদন করতে পারবেন, কিন্তু বাংলাদেশের sending partner-এর মনোনয়ন আবশ্যক; শুধু অনলাইন ফরম পূরণ করলেই আবেদন সম্পূর্ণ হয় না।',
+      'অফিসিয়াল সাইটে ১১ ডিসেম্বর ২০২৬-এ আবেদন শিগগিরই খুলবে বলা হয়েছিল এবং sending partner আলাদা তারিখ দিতে পারে বলে এই পাতায় সতর্ক করা আছে — তাই দুটি তারিখই আলাদাভাবে খেয়াল রাখুন, একটির ওপর ভরসা করে অন্যটি মিস করবেন না। মনোনয়নের জন্য যা যা কাগজ লাগতে পারে তা আগেভাগে গুছিয়ে রাখুন এবং পছন্দের প্রোগ্রাম নিজের আগের পড়াশোনার সঙ্গে মিলিয়ে বেছে নিন। জমার নিশ্চিতকরণ সংরক্ষণ করুন এবং মনোনয়ন-সংক্রান্ত বিজ্ঞপ্তির দিকে নজর রাখুন।',
+    ],
+    paragraphsEn: [
+      'This scholarship gives a full tuition waiver, a monthly stipend, a dormitory place or housing contribution and medical insurance, but airfare is not included — budget your travel yourself. The online deadline is 7:00 pm Bangladesh time on 15 January 2027. Bangladeshi students can apply for bachelor’s, master’s, one-tier master’s and doctoral study, but nomination by Bangladesh’s sending partner is required; completing the online form alone does not complete the application.',
+      'The official site said on 11 December 2026 that applications will open soon, and this page warns that the sending partner may set a separate date — so track both dates separately and do not miss one by relying on the other. Prepare in advance whatever documents nomination may need, and choose programmes that match your previous studies. Keep the submission confirmation and watch for nomination notices.',
+    ],
+    bulletsBn: [
+      'বিমান ভাড়া নেই; অনলাইন শেষ সময় ১৫ জানুয়ারি ২০২৭ সন্ধ্যা ৭টা।',
+      'বাংলাদেশের sending partner-এর মনোনয়ন আবশ্যক।',
+      'মনোনয়নের আলাদা তারিখ থাকতে পারে — দুটোই খেয়াল রাখুন।',
+    ],
+    bulletsEn: [
+      'Airfare is not included; online deadline 7:00 pm on 15 January 2027.',
+      'Nomination by Bangladesh’s sending partner is required.',
+      'Nomination may have a separate date — track both.',
+    ],
+  },
+  'au-emerging-global-leader-2027': {
+    headingBn: 'AU Emerging Global Leader: পূর্ণ বৃত্তি মাত্র দুজনের জন্য',
+    headingEn: 'AU Emerging Global Leader: the full award is for only two students',
+    paragraphsBn: [
+      'এই বৃত্তিতে দুজন শিক্ষার্থীর জন্য চার বছর পূর্ণ টিউশন, আবাসন ও খাবার দেওয়া হয়; আংশিক বৃত্তি বছরে সর্বোচ্চ 40,000 ডলার পর্যন্ত হতে পারে। অর্থাৎ পূর্ণ বৃত্তি পাওয়া খুবই প্রতিযোগিতামূলক, আর আংশিক পেলেও বাকি খরচের বড় অংশ নিজেকেই বহন করতে হবে। বছরে প্রায় 4,000 ডলার নিজের পকেট থেকে যাবে বলেও উল্লেখ আছে, তাই সেই অঙ্কসহ পুরো হিসাব আগেই করুন। Common Application ও বৃত্তির আবেদন দুটোই শেষ ১৫ জানুয়ারি ২০২৭ — দুটির কাজ একসঙ্গে এগিয়ে নিন।',
+      'যোগ্যতার শর্ত কড়া: আন্তর্জাতিক প্রথম বর্ষের স্নাতক আবেদনকারী হতে হবে, অন্য কোথাও উচ্চশিক্ষা শুরু করা যাবে না এবং ২০২৪ সালের আগে মাধ্যমিক শেষ হলে যোগ্য নয়। নিজের ক্ষেত্রে এই শর্তগুলো মেলে কি না আবেদন শুরুর আগেই নিশ্চিত করুন, নইলে পুরো পরিশ্রম বৃথা যাবে। আবেদনে নিজের নেতৃত্ব বা সমাজের কাজের নির্দিষ্ট উদাহরণ তুলে ধরুন, শুধু ভালো ফলাফলের তালিকা নয়। দুটি আবেদনের তথ্য এক রাখুন এবং জমার নিশ্চিতকরণ সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'This scholarship gives two students full tuition, room and board for four years; partial awards can be up to 40,000 dollars a year. The full award is therefore highly competitive, and even with a partial award a large share of the remaining cost falls on you. About 4,000 dollars a year is out of pocket, so work out the full budget including that amount first. Both the Common Application and the scholarship application close on 15 January 2027 — move both forward together.',
+      'Eligibility is strict: you must be an international first-year undergraduate applicant, must not have begun post-secondary studies elsewhere, and secondary graduation earlier than 2024 is not eligible. Confirm these conditions fit your case before starting, or the whole effort is wasted. In the application, give concrete examples of leadership or community work, not only a list of good results. Keep the information in both applications consistent and save the submission confirmations.',
+    ],
+    bulletsBn: [
+      'পূর্ণ বৃত্তি মাত্র দুজনের; আংশিক পেলেও বাকি খরচ নিজের।',
+      'বছরে প্রায় 4,000 ডলার নিজের পকেট থেকে — হিসাব আগেই করুন।',
+      'দুটি আবেদনই শেষ ১৫ জানুয়ারি ২০২৭; যোগ্যতার শর্ত আগে যাচাই করুন।',
+    ],
+    bulletsEn: [
+      'The full award is for only two students; a partial award leaves costs to you.',
+      'About 4,000 dollars a year is out of pocket — budget it first.',
+      'Both applications close 15 January 2027; check eligibility first.',
+    ],
+  },
+  'kth-scholarship-2027': {
+    headingBn: 'KTH বৃত্তি: প্রথম পছন্দ ও ফি — দুটি শর্তই আবশ্যক',
+    headingEn: 'KTH scholarship: first priority and the fee are both required',
+    paragraphsBn: [
+      'এই বৃত্তিতে এক বা দুই বছর মেয়াদি মাস্টার্সের পূর্ণ টিউশন দেওয়া হয়, তবে জীবনযাত্রার খরচ এর মধ্যে নেই — সুইডেনে থাকা-খাওয়ার পুরো খরচ নিজের হিসাব করুন। বৃত্তির ফরম খোলা ১ ডিসেম্বর ২০২৬ থেকে ১৫ জানুয়ারি ২০২৭ পর্যন্ত এবং ফলাফল ১ এপ্রিল ২০২৭। যোগ্য হতে হলে ফি-প্রদানকারী শিক্ষার্থী হিসেবে universityadmissions.se-তে KTH মাস্টার্সকে প্রথম পছন্দ হিসেবে আবেদন করতে হবে এবং আবেদন ফি পরিশোধ করতে হবে; প্রথম পছন্দ অন্য বিশ্ববিদ্যালয় হলে এই বৃত্তির শর্ত পূরণ হবে না।',
+      'তাই প্রোগ্রাম বাছাইয়ের সিদ্ধান্তটি আবেদনের আগেই ভেবে নিন: KTH-কে প্রথম পছন্দ রাখা মানে অন্য পছন্দগুলোর ক্রমও সেই অনুযায়ী সাজাতে হবে। বৃত্তির ফরম ও ভর্তির আবেদন আলাদা দুটি কাজ, দুটির শেষ তারিখ আলাদাভাবে খেয়াল রাখুন। জীবনযাত্রার খরচের উৎস নিশ্চিত না হলে বৃত্তি পেয়েও পড়া শুরু করা কঠিন হতে পারে, তাই অর্থের পরিকল্পনা আবেদনের সঙ্গেই করুন। জমার নিশ্চিতকরণ সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'This scholarship covers full tuition for a one- or two-year master’s, but living costs are not included — budget the full cost of living in Sweden yourself. The scholarship form is open from 1 December 2026 to 15 January 2027, with results on 1 April 2027. To be eligible you must be a fee-paying student who applied for a KTH master’s as first priority on universityadmissions.se and paid the application fee; if another university is your first priority, this scholarship’s condition is not met.',
+      'So think through the programme-choice decision before applying: putting KTH first means ordering your other choices around it. The scholarship form and the admission application are two separate tasks; track both deadlines separately. Without a confirmed source for living costs, even winning the scholarship may not make starting possible, so plan the money alongside the application. Keep the submission confirmation.',
+    ],
+    bulletsBn: [
+      'পূর্ণ টিউশন, জীবনযাত্রার খরচ নেই — নিজের হিসাব করুন।',
+      'KTH-কে প্রথম পছন্দ ও আবেদন ফি পরিশোধ দুটোই আবশ্যক।',
+      'বৃত্তির ফরম শেষ ১৫ জানুয়ারি ২০২৭; ফলাফল ১ এপ্রিল ২০২৭।',
+    ],
+    bulletsEn: [
+      'Full tuition, no living costs — budget those yourself.',
+      'KTH as first priority and the application fee are both required.',
+      'Scholarship form closes 15 January 2027; results 1 April 2027.',
+    ],
+  },
+  'ku-leuven-inspiring-outstanding-2027': {
+    headingBn: 'KU Leuven বৃত্তি: ভর্তি ও নিবন্ধন দুটোই একই দিনে শেষ',
+    headingEn: 'KU Leuven scholarship: admission and registration close the same day',
+    paragraphsBn: [
+      'এই বৃত্তিতে পূর্ণ টিউশন মওকুফ — বছরে প্রায় 140 ইউরো প্রশাসনিক ফি ছাড়া — এবং সর্বোচ্চ দুই বছর বছরে 13,200 ইউরো দেওয়া হয়। মাস্টার্স ভর্তির আবেদন ও বৃত্তির নিবন্ধন দুটোই শেষ ১৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ মিনিট CET, অর্থাৎ বাংলাদেশ সময় ১৬ জানুয়ারি ভোর ৪টা ৫৯ মিনিট; একটি সম্পন্ন করে অন্যটি ভুলে গেলে বৃত্তির সুযোগ হারাবেন। সব জাতীয়তার শিক্ষার্থী আবেদন করতে পারবেন, তবে উচ্চ একাডেমিক ফল লাগবে, আগের ডিগ্রি Flanders-এর বাইরে থেকে হতে হবে এবং মাত্র একটি বৃত্তিই পাওয়া যাবে।',
+      'প্রশাসনিক ফি ও প্রথম দিকের খরচের জন্য হাতে কিছু অর্থ রাখুন, কারণ ভাতা পৌঁছানোর আগেই খরচ শুরু হতে পারে। আবেদনে নিজের একাডেমিক ফল ও বিষয়ের সঙ্গে মিল নির্দিষ্টভাবে দেখান। দুটি আবেদনের তথ্য এক রাখুন এবং শেষ মুহূর্তের সার্ভার-চাপ এড়াতে হাতে সময় রেখে দুটোই জমা দিন। জমার নিশ্চিতকরণ দুটোই সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'This scholarship gives a full tuition waiver — except an administration fee of about 140 euros a year — plus 13,200 euros a year for up to two years. Both the master’s application and the scholarship registration close at 11:59 pm CET on 15 January 2027, which is 4:59 am Bangladesh time on 16 January; completing one and forgetting the other loses the scholarship chance. All nationalities can apply, but high academic performance is required, previous degrees must have been obtained outside Flanders, and only one scholarship can be held.',
+      'Keep some money ready for the administration fee and early costs, because spending may begin before the allowance arrives. In the application, show your academic results and subject fit specifically. Keep the information in both applications consistent, and submit both with time to spare to avoid last-moment server pressure. Save both submission confirmations.',
+    ],
+    bulletsBn: [
+      'ভর্তি ও বৃত্তি নিবন্ধন দুটোই শেষ ১৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ CET।',
+      'বাংলাদেশ সময় ১৬ জানুয়ারি ভোর ৪টা ৫৯ মিনিট — আগেই জমা দিন।',
+      'আগের ডিগ্রি Flanders-এর বাইরে থেকে হতে হবে।',
+    ],
+    bulletsEn: [
+      'Admission and scholarship registration both close 11:59 pm CET, 15 January 2027.',
+      'That is 4:59 am Bangladesh time on 16 January — submit early.',
+      'Previous degrees must have been obtained outside Flanders.',
+    ],
+  },
+  'itm-antwerp-dgd-scholarship-2027': {
+    headingBn: 'ITM Antwerp: কোন বৃত্তিতে কী covered, আগে আলাদা করুন',
+    headingEn: 'ITM Antwerp: separate first what each scholarship covers',
+    paragraphsBn: [
+      'MSc Public Health ও MSc Tropical Medicine-এর আবেদন শেষ ১৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ মিনিট CET, অর্থাৎ বাংলাদেশ সময় ১৬ জানুয়ারি ভোর ৪টা ৫৯ মিনিট। Romain De Cock বৃত্তিতে টিউশন, আবাসন, ভ্রমণ ও জীবনযাত্রার ভাতা দেওয়া হয়। তবে DGD বৃত্তিতে কোন খরচ covered তা অফিসিয়াল পাতায় উল্লেখ নেই এবং বাংলাদেশ অগ্রাধিকার-দেশ কি না তাও নিশ্চিত নয় বলে এই পাতায় সতর্ক করা আছে — তাই DGD-র সুবিধা ধরে খরচের পরিকল্পনা করবেন না।',
+      'যোগ্যতায় স্বাস্থ্য-সংশ্লিষ্ট ডিগ্রি লাগবে, পূর্ণকালীন ট্র্যাকের জন্য কমপক্ষে দুই বছরের অভিজ্ঞতা এবং ইংরেজিতে IELTS 6.5 বা সমমান। নিজের অভিজ্ঞতা এই শর্তের সঙ্গে মেলে কি না আবেদনের আগে হিসাব করুন এবং অভিজ্ঞতার প্রমাণপত্র গুছিয়ে রাখুন। কোন প্রোগ্রাম ও কোন বৃত্তির জন্য আবেদন করছেন তা ফরমে স্পষ্ট রাখুন, যাতে ভুল বৃত্তির শর্তে আবেদন না যায়। জমার নিশ্চিতকরণ সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'Applications for MSc Public Health and MSc Tropical Medicine close at 11:59 pm CET on 15 January 2027, which is 4:59 am Bangladesh time on 16 January. The Romain De Cock scholarship covers tuition, accommodation, travel and a living allowance. But this page warns that covered costs for the DGD scholarship are not stated on the official page and Bangladesh priority-country status is not confirmed — so do not plan your budget around DGD benefits.',
+      'Eligibility needs a health-related degree, at least two years of experience for the full-time track, and English at IELTS 6.5 or equivalent. Check before applying whether your experience meets that condition, and prepare proof of experience. Be clear in the form about which programme and which scholarship you are applying for, so the application does not land under the wrong scholarship’s conditions. Keep the submission confirmation.',
+    ],
+    bulletsBn: [
+      'শেষ সময় ১৫ জানুয়ারি ২০২৭ রাত ১১টা ৫৯ CET — আগেই জমা দিন।',
+      'DGD-র covered খরচ ও বাংলাদেশের অগ্রাধিকার নিশ্চিত নয়।',
+      'স্বাস্থ্য ডিগ্রি, দুই বছরের অভিজ্ঞতা ও IELTS 6.5 লাগবে।',
+    ],
+    bulletsEn: [
+      'Deadline 11:59 pm CET on 15 January 2027 — submit early.',
+      'DGD covered costs and Bangladesh priority status are not confirmed.',
+      'Health degree, two years of experience and IELTS 6.5 are required.',
+    ],
+  },
+  'paris-cite-smarts-up-2027': {
+    headingBn: 'Paris Cité SMARTS-UP: শেষ সময় দুপুর, মধ্যরাত নয়',
+    headingEn: 'Paris Cité SMARTS-UP: the deadline is noon, not midnight',
+    paragraphsBn: [
+      'এই বৃত্তিতে ২০২৭–২৮ শিক্ষাবর্ষে এক বছরের জন্য 10,000 ইউরো দেওয়া হয়, তবে টিউশন ফি বৃত্তিধারীকেই দিতে হবে — তাই ফি বাদ দিয়ে হাতে কত থাকবে তা আগেই হিসাব করুন। সবচেয়ে বড় ফাঁদটি সময়ে: আবেদন শেষ ১৫ জানুয়ারি ২০২৭ দুপুর ১২টা CET, মধ্যরাত নয়; বাংলাদেশ সময় তা বিকেল ৫টা। মধ্যরাত ধরে বসে থাকলে আবেদনই জমা হবে না, তাই আগের দিনই জমা দেওয়ার লক্ষ্য রাখুন। বাংলাদেশসহ আন্তর্জাতিক শিক্ষার্থী যারা অংশগ্রহণকারী Graduate School মাস্টার্স প্রোগ্রামে আছেন, তাঁরা যোগ্য।',
+      'নিজের প্রোগ্রামটি অংশগ্রহণকারী Graduate School-এর তালিকায় আছে কি না আবেদনের আগেই যাচাই করুন, কারণ সব মাস্টার্স প্রোগ্রাম এই বৃত্তির আওতায় নয়। টিউশন ফি ও প্যারিসে থাকার খরচ মিলিয়ে বৃত্তির অঙ্কের বাইরে কত লাগবে তার বাস্তব হিসাব করুন; হিসাব না মিললে বৃত্তি পেয়েও পড়া কঠিন হতে পারে। আবেদনের তথ্য ভর্তির তথ্যের সঙ্গে এক রাখুন এবং জমার নিশ্চিতকরণ সংরক্ষণ করুন।',
+    ],
+    paragraphsEn: [
+      'This scholarship gives 10,000 euros for one year in 2027–28, but tuition fees must be paid by the holder — so work out first how much remains after fees. The biggest trap is the time: applications close at 12:00 noon CET on 15 January 2027, not midnight; that is 5:00 pm Bangladesh time. Waiting for midnight means the application never gets submitted, so aim to submit the day before. International students, including from Bangladesh, in a participating Graduate School master’s programme are eligible.',
+      'Check before applying whether your programme is on the participating Graduate School list, because not every master’s programme falls under this scholarship. Add tuition fees and living costs in Paris together and work out realistically how much is needed beyond the scholarship amount; if the numbers do not add up, even winning may not make study possible. Keep the application information consistent with your admission information and save the submission confirmation.',
+    ],
+    bulletsBn: [
+      'শেষ সময় ১৫ জানুয়ারি ২০২৭ দুপুর ১২টা CET — মধ্যরাত নয়।',
+      'টিউশন ফি নিজেকেই দিতে হবে; বাকি হিসাব আগেই করুন।',
+      'প্রোগ্রামটি অংশগ্রহণকারী Graduate School তালিকায় আছে কি না দেখুন।',
+    ],
+    bulletsEn: [
+      'Deadline 12:00 noon CET on 15 January 2027 — not midnight.',
+      'Tuition fees are yours to pay; budget the rest first.',
+      'Check your programme is on the participating Graduate School list.',
     ],
   },
 };

@@ -42,6 +42,7 @@
 
 import { useEffect } from 'react';
 import { JOB_EXAMS, JOB_TABS, jobExamBySlug, jobPatternStatus, jobRulesConfig } from './jobExams';
+import { grade1120FamilyBySlug } from './jobGrade1120';
 import { jobSubjectById } from './jobContent';
 import { nuSyllabusSubjectBySlug } from './nuSyllabus';
 import { NU_GROUPS } from './nuProfile';
@@ -634,6 +635,22 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
     descriptionEn:
       'NTRCA 18th teacher registration mocks — 100 marks, 60 minutes, negative marking −0.25. Subject-wise coverage is shown clearly on the page.',
     crumbEn: 'NTRCA Mocks',
+  },
+  // Worker 4 job UX/SEO audit (23 Dec 2026): the model-test hub is
+  // a real public page (linked from analysis/dashboard) but
+  // resolved to the noindex HOME fallback. Zero model tests are
+  // published, so it stays noindex, follow (isNoindexJobThinPath)
+  // and out of the sitemap until a test is published — the entry
+  // only gives it its own title/meta/self-canonical.
+  '/jobs/model-test': {
+    title: 'মডেল টেস্ট — চাকরি প্রস্তুতি | Eduvelto',
+    description:
+      'চাকরি পরীক্ষার মডেল টেস্ট — অনুশীলন, পূর্বাভাস নয়। প্রকাশিত টেস্ট এলে এখানে আসবে; এখনো কোনো মডেল টেস্ট প্রকাশিত হয়নি। Eduvelto।',
+    crumb: 'মডেল টেস্ট',
+    titleEn: 'Model Tests — Job Preparation | Eduvelto',
+    descriptionEn:
+      'Model tests for job exams — practice, not prediction. Published tests will appear here; no model test is published yet. Eduvelto.',
+    crumbEn: 'Model Tests',
   },
   '/install': {
     title: 'Eduvelto অ্যাপ ইনস্টল করুন — ফোনে পড়ুন | Eduvelto',
@@ -4629,6 +4646,24 @@ function isPracticeDraftPath(path: string): boolean {
   return /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(path);
 }
 
+/** True for public job pages that are thin/empty today (Worker 4
+ *  job UX/SEO audit, 23 Dec 2026): grade 11–20 post-family pages
+ *  (~190 Bangla words, pattern unverified), the model-test hub
+ *  (zero published tests), per-exam written indexes (draft
+ *  questions), and unknown hub tabs (the UI redirects them to the
+ *  hub home, so an indexable self-canonical would be a duplicate).
+ *  They stay LIVE with their own title/meta/self-canonical, carry
+ *  robots 'noindex, follow', and stay out of the sitemap (they are
+ *  not in PRERENDER_STATIC_PATHS) until they carry real public
+ *  content. Known tabs and exam hubs stay indexable. */
+function isNoindexJobThinPath(path: string): boolean {
+  if (path === '/jobs/model-test') return true;
+  if (/^\/jobs\/grade-11-20\/posts\/[^/]+$/.test(path)) return true;
+  const m = path.match(/^\/jobs\/([^/]+)\/([^/]+)$/);
+  if (!m || !jobExamBySlug(m[1])) return false;
+  return !(JOB_TABS as readonly { slug: string }[]).some((t) => t.slug === m[2]);
+}
+
 /** True for thin interactive clusters noindexed 19 Dec 2026
  *  (AdSense Low Value final audit, Part B blocker 4): learn
  *  practice SUBJECT hubs (chapter list + login prompt, 108-184
@@ -5405,6 +5440,63 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
             ? [hubEntry.crumb, group.examBn, group.subjectBn]
             : [hubEntry.crumbEn, group.examEn, group.subjectEn];
       }
+    }
+  }
+
+  if (!entry) {
+    // /jobs/grade-11-20/posts/:postSlug (Worker 4, 23 Dec 2026):
+    // the 6 post-family pages are real public pages linked from
+    // the grade hub, but resolved to the HOME fallback. Dynamic
+    // from the family table; an unknown slug resolves to null.
+    // No pattern claim: every family's pattern is unverified and
+    // depends on the specific circular (jobGrade1120 hard rule).
+    const postMatch = path.match(/^\/jobs\/grade-11-20\/posts\/([^/]+)$/);
+    if (postMatch) {
+      const family = grade1120FamilyBySlug(postMatch[1]);
+      if (!family) return null;
+      const titleEnCandidates = [
+        `${family.nameEn} Preparation | Eduvelto`,
+        `${family.nameEn} | Eduvelto`,
+      ];
+      entry = {
+        title: `${family.nameBn} প্রস্তুতি | Eduvelto`,
+        description: `${family.nameBn} — সম্ভাব্য ধাপ, ব্যবহারিক দক্ষতা ও কমন অনুশীলন। ধরন নির্ভর করে নির্দিষ্ট বিজ্ঞপ্তির ওপর। Eduvelto।`,
+        crumb: family.nameBn,
+        titleEn: titleEnCandidates.find((t) => t.length <= 60) ?? titleEnCandidates[1],
+        descriptionEn: `${family.nameEn} — possible stages, practical skills, common-subject practice. Pattern depends on the specific circular.`,
+        crumbEn: family.nameEn,
+      };
+      crumbs =
+        lang === 'bn'
+          ? ['চাকরি প্রস্তুতি', 'সরকারি চাকরি (১১–২০ গ্রেড)', family.nameBn]
+          : ['Job Preparation', 'Govt Jobs (Grades 11–20)', family.nameEn];
+    }
+  }
+
+  if (!entry) {
+    // /jobs/:exam/written (Worker 4, 23 Dec 2026): the per-exam
+    // written index is public reading material linked from the
+    // hub/post pages, but 'written' is not a JOB_TABS slug, so it
+    // fell into the jobMatch branch below and inherited the plain
+    // exam title as an indexable duplicate. Own entry now;
+    // noindex, follow via isNoindexJobThinPath (draft questions).
+    // Must come before the /jobs/:exam/:tab branch.
+    const writtenMatch = path.match(/^\/jobs\/([^/]+)\/written$/);
+    if (writtenMatch) {
+      const exam = jobExamBySlug(writtenMatch[1]);
+      if (!exam) return null;
+      entry = {
+        title: `${exam.bn} লিখিত প্রস্তুতি | Eduvelto`,
+        description: `${exam.bn} লিখিত পরীক্ষার প্রস্তুতি — প্রশ্ন কী চাইছে, উত্তরের গঠন, নমুনা উত্তর ও নিজে লিখে স্ব-যাচাই। Eduvelto-তে ফ্রি।`,
+        crumb: 'লিখিত প্রস্তুতি',
+        titleEn: `${exam.en} Written Preparation | Eduvelto`,
+        descriptionEn: `${exam.en} written-exam preparation — what the question asks, answer structure, sample answers and self-check writing. Free on Eduvelto.`,
+        crumbEn: 'Written Preparation',
+      };
+      crumbs =
+        lang === 'bn'
+          ? ['চাকরি প্রস্তুতি', exam.bn, 'লিখিত প্রস্তুতি']
+          : ['Job Preparation', exam.en, 'Written Preparation'];
     }
   }
 
@@ -6893,6 +6985,7 @@ export function resolveRouteSeo(pathname: string, lang: SupportedLang = 'bn'): S
     // unpublished health tools redirect at the edge; this meta is
     // the belt-and-braces signal if the SPA is reached directly.
     ...(isPracticeDraftPath(path) ||
+    isNoindexJobThinPath(path) ||
     isNoindexOpportunityDetailPath(path) ||
     isNoindexThinClusterPath(path) ||
     // en/learn articles: body is Bangla (median 88% Bangla chars,

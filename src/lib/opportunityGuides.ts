@@ -9,8 +9,9 @@
 // syllabus, not a verified exam pattern, not a job guarantee.
 // No income figure is ever promised; the income guide names
 // scams explicitly and says what is realistic. No "Verified"
-// badge anywhere. Bodies stay Bangla by design (guide content is
-// data, not UI chrome; language system 24 Nov 2026).
+// badge anywhere. Bodies exist in both languages: Bangla on the
+// items, English in OPPORTUNITY_GUIDE_EN keyed by slug (23 Dec 2026
+// bn/en separation — English pages must not render Bangla bodies).
 
 export type OpportunityGuideKind = 'interview-prep' | 'career-guidance' | 'entrepreneurship' | 'income';
 
@@ -371,6 +372,222 @@ export const INCOME_ITEMS: OpportunityGuideItem[] = [
     ],
   },
 ];
+
+/** English body for every guide item, keyed by slug (23 Dec 2026
+ * bn/en separation: the English guide pages previously rendered the
+ * Bangla intro/sections under an English title). Section and bullet
+ * counts mirror the Bangla item; a test pins that. */
+export interface OpportunityGuideEn {
+  introEn: string;
+  sectionsEn: Array<{ headingEn: string; bulletsEn: string[] }>;
+}
+
+export const OPPORTUNITY_GUIDE_EN: Record<string, OpportunityGuideEn> = {
+  'before-the-interview': {
+    introEn: 'Half of doing well in an interview happens beforehand — learning about the organisation, knowing your own CV by heart, and thinking through answers to common questions in advance.',
+    sectionsEn: [
+      { headingEn: 'Learn about the organisation', bulletsEn: [
+        'Read what the organisation does and whom it serves, from its official website or page.',
+        'Re-read the vacancy notice for the duties of the post and note them down.',
+        'Prepare 2–3 examples that match your skills to those duties.',
+      ] },
+      { headingEn: 'Master your own CV', bulletsEn: [
+        'You must be able to answer for every line you wrote in the CV.',
+        'Listing experience or a skill you cannot explain in the interview works against you.',
+        'Prepare a short story in advance for each of: education, experience and skills.',
+      ] },
+      { headingEn: 'The day-before checklist', bulletsEn: [
+        'Confirm the interview time, address and travel route the day before.',
+        'Keep the needed papers ready (CV, copies of certificates, photographs).',
+        'Settle small things early — clean clothes, a pen — and do not rush in the morning.',
+      ] },
+    ],
+  },
+  'common-questions': {
+    introEn: 'For experience-based questions the STAR method works: Situation, Task, Action (what you did), Result. Answers without examples sound weak.',
+    sectionsEn: [
+      { headingEn: 'Questions that come up often', bulletsEn: [
+        'Tell us about yourself — in one minute, with education and relevant experience.',
+        'Why did you apply for this post? — connect your interest to the organisation and the role.',
+        'What is your biggest strength? — one strength, one example.',
+        'How did you handle a difficult situation? — one true story in STAR form.',
+        'Where do you see yourself in 5 years? — a realistic answer that fits the post.',
+      ] },
+      { headingEn: 'A STAR example', bulletsEn: [
+        'Situation: "While teaching at a madrasa, one class of 40 students had very weak English foundations."',
+        'Task: "My responsibility was to fix their basic grammar."',
+        'Action: "I started 15 minutes of simple sentence practice every day."',
+        'Result: "Within three months most students could write sentences on their own."',
+      ] },
+      { headingEn: 'What not to do', bulletsEn: [
+        'Do not claim experience or skills that are not in your CV.',
+        'Do not speak badly about a previous organisation or teacher.',
+        'If you do not understand a question, do not guess — you may say "Could you please repeat that?"',
+      ] },
+    ],
+  },
+  'interview-day': {
+    introEn: 'Staying calm on the day is the biggest skill. Arriving on time, listening politely and answering honestly are what the board remembers.',
+    sectionsEn: [
+      { headingEn: 'Arrival and conduct', bulletsEn: [
+        'Arrive at least 15 minutes before the scheduled time.',
+        'Greet and introduce yourself, sit when asked; silence your phone.',
+        'Listen carefully until the question ends; do not interrupt.',
+      ] },
+      { headingEn: 'How to answer', bulletsEn: [
+        'Answer briefly and directly — do not speak for five minutes on one question.',
+        'For a question you cannot answer, "I do not know, but I want to learn" beats a memorised wrong answer.',
+        'If salary or benefits come up, first understand the duties of the post; do not rush to name a figure.',
+      ] },
+      { headingEn: 'After the interview', bulletsEn: [
+        'Thank them and take your leave.',
+        'Note down at home which questions came and what went badly — it helps next time.',
+        'Do not phone or message repeatedly about the result — follow the notice’s rules.',
+      ] },
+    ],
+  },
+  'choosing-a-path': {
+    introEn: 'There is no single "best" profession — decide by combining your skills, interests, family situation and market reality. Do not blindly follow someone else’s choice.',
+    sectionsEn: [
+      { headingEn: 'Ask yourself three questions', bulletsEn: [
+        'What am I good at? (for example: teaching, writing, accounts, hands-on work, computers)',
+        'What do I enjoy doing — and would not tire of over a long time?',
+        'Given my situation (studies, family, money), which path is realistic?',
+      ] },
+      { headingEn: 'Comparing three big paths', bulletsEn: [
+        'Government job: more stability, very high competition, preparation takes time.',
+        'Private job: quicker to start, skill and experience matter most; stability may be lower.',
+        'Freelancing / your own work: more freedom, uncertain income, you find your own clients.',
+        'No path is "better" than another — your situation decides which one is right.',
+      ] },
+    ],
+  },
+  'skill-paths': {
+    introEn: 'A degree alone is not enough — one working skill widens your opportunities. You can start from free learning sources.',
+    sectionsEn: [
+      { headingEn: 'Skills in demand', bulletsEn: [
+        'English (writing and speaking) — useful in almost every profession.',
+        'Computers: MS Office, typing, email, Google Docs — the base of office work.',
+        'Video editing, graphic design, digital marketing — in demand in freelancing.',
+        'Teaching, translation, data entry — comparatively easy to start.',
+      ] },
+      { headingEn: 'How to learn', bulletsEn: [
+        'Not five skills at once — give one skill regular time for 3 months.',
+        'Watching videos alone is not enough — practise hands-on daily and make samples.',
+        'Keep proof of learning: sample work, small projects, certificates (from free courses).',
+      ] },
+    ],
+  },
+  'govt-vs-private': {
+    introEn: 'Every path has advantages and disadvantages. Before deciding on someone else’s story, look at your own reality.',
+    sectionsEn: [
+      { headingEn: 'Government jobs', bulletsEn: [
+        'Advantages: job security, regular salary, pension.',
+        'Disadvantages: few posts, competition in the lakhs; preparation can take 1–2 years.',
+        'Warning: anyone asking for money saying "I will get you the job" is running a scam.',
+      ] },
+      { headingEn: 'Private jobs and freelancing', bulletsEn: [
+        'Private: experience grows fast, but the risk of losing the job remains.',
+        'Freelancing: income is low and irregular at first; expecting stable income in 3–6 months is not realistic.',
+        'In both, a portfolio (sample work) matters more than the degree.',
+      ] },
+    ],
+  },
+  'validate-first': {
+    introEn: 'Most small businesses fail because nobody checked, before making the product, whether anyone would buy it. Test small before spending big money.',
+    sectionsEn: [
+      { headingEn: 'Start small', bulletsEn: [
+        'First show the product or service to 10 people you know — would they pay for it?',
+        'If there are no orders, change the product or the price — do not buy large stock.',
+        'Do not start a business on borrowed money or by selling land.',
+      ] },
+      { headingEn: 'What to validate', bulletsEn: [
+        'Who will buy? (Who is the customer, where do they live, what problem do they want solved?)',
+        'At what price? (The price must exceed cost — work it out.)',
+        'Who are the competitors? (Who else sells the same thing, and at what price?)',
+      ] },
+    ],
+  },
+  'money-basics': {
+    introEn: 'The first rule of business: sales money is not profit. What remains after costs is profit — and it has to be written down.',
+    sectionsEn: [
+      { headingEn: 'Daily accounts', bulletsEn: [
+        'Write in a notebook: how much sold today, how much spent (goods, travel, packaging).',
+        'Keep personal spending and business money separate — do not mix them.',
+        'At month end, calculate: sales − all costs = profit or loss.',
+      ] },
+      { headingEn: 'Setting the price', bulletsEn: [
+        'Price = product cost + the value of your time + a small profit.',
+        'Selling only below competitors leaves no profit — the business cannot survive.',
+        'Reduce credit sales — uncollected credit is a loss.',
+      ] },
+    ],
+  },
+  'online-selling': {
+    introEn: 'You can start small with a Facebook page or an online shop — but once buyer trust is lost, it does not return.',
+    sectionsEn: [
+      { headingEn: 'Build trust', bulletsEn: [
+        'Use real photographs of the product; do not make exaggerated claims.',
+        'Write the price, delivery charge and return rules clearly in advance.',
+        'Send orders on time; if delayed, inform the buyer beforehand.',
+      ] },
+      { headingEn: 'What not to do', bulletsEn: [
+        'Do not show fake reviews or fake orders.',
+        'Taking money first and not sending the product is fraud, with legal risk too.',
+        'Do not sell using someone else’s photographs or brand.',
+      ] },
+    ],
+  },
+  'realistic-routes': {
+    introEn: 'Real routes to online income exist — but none is "start today, money tomorrow". Zero income in the first 1–3 months is normal; the first small income can take 3–6 months.',
+    sectionsEn: [
+      { headingEn: 'The realistic routes', bulletsEn: [
+        'Freelancing (writing, design, editing, translation): needs skill, and you must find clients.',
+        'Digital products (notes, templates, guides): make once, sell repeatedly — but buyers take time to find.',
+        'Content (YouTube/Facebook): income from views comes much later, and rules must be met.',
+        'Affiliate (sharing product links): commission is small; no sales means zero income.',
+      ] },
+      { headingEn: 'What is not realistic', bulletsEn: [
+        '"Earn 5,000 taka a day, no skill needed" — such claims are false.',
+        '"Just click in an app and get money" — mostly wasted time, sometimes fraud.',
+        'If anyone offers "guaranteed income", do not believe it — nobody can guarantee income.',
+      ] },
+    ],
+  },
+  'scam-red-flags': {
+    introEn: 'Fraud is most common in the name of online income. If you see any one of the signs below, stop — do not give money or an OTP.',
+    sectionsEn: [
+      { headingEn: 'Red flags', bulletsEn: [
+        'Asking for money first: "registration fee", "verification charge", "training fee" — real work needs no money first.',
+        'Asking for an OTP, password or bank details — never give them.',
+        'Telling you to "confirm the order" through a link outside the official site.',
+        'Telling you to scan a QR code to send money.',
+        'Showing "payment proof" on Telegram/WhatsApp to tempt you.',
+      ] },
+      { headingEn: 'Safe rules', bulletsEn: [
+        'If a work offer comes, check it inside the official platform (for example the Fiverr order dashboard).',
+        'Do not transact money outside the platform.',
+        'If in doubt, ask someone — there is no shame in it; being defrauded is far worse.',
+      ] },
+    ],
+  },
+  'starting-freelancing': {
+    introEn: 'Getting the first work in freelancing is the hardest part. It does not start without three things: skill, sample work and patience.',
+    sectionsEn: [
+      { headingEn: 'First steps', bulletsEn: [
+        'Choose one skill (for example: video editing, writing, design).',
+        'Make 3–5 sample works — your own projects are fine, but honestly label them "sample".',
+        'Give true information in the profile; do not write fake experience.',
+        'Start with small jobs — the first review is the most valuable.',
+      ] },
+      { headingEn: 'Remember', bulletsEn: [
+        'No orders in the first month is normal — keep improving the profile and samples.',
+        'Communicate politely and clearly with clients; deliver on time.',
+        'Never present someone else’s work as your own.',
+      ] },
+    ],
+  },
+};
 
 export function guideItemsFor(kind: OpportunityGuideKind): OpportunityGuideItem[] {
   if (kind === 'interview-prep') return INTERVIEW_PREP_ITEMS;

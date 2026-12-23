@@ -355,7 +355,7 @@ export default function JobResultPage() {
         </AlertBox>
       ) : null}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16, marginTop: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 16, marginTop: 16, alignItems: 'start' }}>
         <Card>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17 }}>{tr({ bn: 'সারাংশ', en: 'Summary' })}</div>
           <div style={{ fontSize: 34, fontWeight: 800, color: 'var(--heading)', marginTop: 8 }}>

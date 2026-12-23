@@ -673,7 +673,7 @@ export default function JobMockPage() {
         {t({ bn: 'ইন্টারনেট ছাড়া জমা দেওয়া যাবে না — সময় থামবে না, সংযোগ ফিরলে জমা দিন। সময় শেষ হলে স্বয়ংক্রিয়ভাবে জমা দেওয়ার চেষ্টা হবে (সংযোগ থাকলে)।', en: 'You cannot submit without internet — time will not stop; submit once the connection returns. When time ends, it will try to submit automatically (if connected).' })}
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 16, alignItems: 'start' }}>
         <div>
           <Card>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>

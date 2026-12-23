@@ -186,10 +186,11 @@ const ADMISSION_GROUP_GUIDES: Record<string, CategoryGuide> = {
       'Use timed model tests to check your speed, and note down the correct concepts behind questions you got wrong. Application, fee payment and admit-card dates follow the official circular — keep proof of each step so you can show it if a problem arises later. Knowing the centre and exam-day instructions in advance lets you focus only on the questions on the day.',
     ],
   },
-  // RU / CU / JU guides added 23 Dec 2026 (Worker 3): these three
-  // universities have no ADMISSION_STRUCTURE entry yet, so no unit
-  // page renders them today — the guidance is ready for when the
-  // structure (and its tests/seo) is added in a separate change.
+  // RU / CU / JU guides added 23 Dec 2026 (Worker 3); the three
+  // universities joined ADMISSION_STRUCTURE later the same day
+  // (Worker 5), so their unit pages now render these guides.
+  // SEO/prerender entries for the new routes are still owed by
+  // the integrator (not in the sitemap yet).
   // Official portals verified 23 Dec 2026: admission.ru.ac.bd
   // (RU guideline page), admission.cu.ac.bd (already cited in
   // jobAdmissionDeadlines), admission.juniv.edu (JU circular via

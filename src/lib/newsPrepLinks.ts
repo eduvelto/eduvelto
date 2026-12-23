@@ -94,11 +94,44 @@ const FALLBACK: NewsPrepLink[] = [
 ];
 
 /**
+ * Job-news preparation links (23 Dec 2026, Worker 3 audit):
+ * Jobs-category stories previously got NO preparation box at
+ * all, so a circular story dead-ended at the source link.
+ * The specific exam hub is linked only when the slug itself
+ * names that exam (bpsc-non-cadre before bcs/bpsc, so a
+ * non-cadre story never lands on the BCS hub); every other
+ * job story gets the jobs hub, the circulars list and the
+ * common-subjects preparation — never a guessed exam/grade.
+ */
+const JOB_FALLBACK: NewsPrepLink[] = [
+  { to: '/jobs', labelBn: 'চাকরি পরীক্ষার প্রস্তুতি', labelEn: 'Job exam preparation' },
+  { to: '/jobs/circulars', labelBn: 'চাকরির বিজ্ঞপ্তি ও শেষ তারিখ', labelEn: 'Job circulars & deadlines' },
+  { to: '/jobs/common', labelBn: 'কমন বিষয়ের প্রস্তুতি', labelEn: 'Common-subject preparation' },
+];
+
+function jobPrepLinks(slug: string): NewsPrepLink[] {
+  const specific: NewsPrepLink | null = slug.includes('bpsc-non-cadre')
+    ? { to: '/jobs/bpsc-non-cadre', labelBn: 'BPSC নন-ক্যাডার প্রস্তুতি', labelEn: 'BPSC non-cadre preparation' }
+    : slug.includes('ntrca')
+      ? { to: '/jobs/ntrca', labelBn: 'NTRCA শিক্ষক নিবন্ধন প্রস্তুতি', labelEn: 'NTRCA teacher registration preparation' }
+      : slug.includes('primary-teacher')
+        ? { to: '/jobs/primary-teacher', labelBn: 'প্রাথমিক শিক্ষক নিয়োগ প্রস্তুতি', labelEn: 'Primary teacher recruitment preparation' }
+        : slug.includes('bangladesh-bank')
+          ? { to: '/jobs/bank', labelBn: 'ব্যাংক চাকরির প্রস্তুতি', labelEn: 'Bank job preparation' }
+          : slug.includes('bcs')
+            ? { to: '/jobs/bcs', labelBn: 'বিসিএস প্রস্তুতি', labelEn: 'BCS preparation' }
+            : null;
+  return specific ? [specific, ...JOB_FALLBACK.slice(1)] : JOB_FALLBACK;
+}
+
+/**
  * Preparation links for a news story. Admission-category stories
  * always get links (specific bank when known, hub fallback
- * otherwise); other categories get none.
+ * otherwise); Jobs-category stories get job-preparation links;
+ * other categories get none.
  */
 export function newsPrepLinks(slug: string, categoryEn: string): NewsPrepLink[] {
+  if (categoryEn === 'Jobs') return jobPrepLinks(slug);
   if (categoryEn !== 'Admissions') return [];
   return BY_SLUG[slug] ?? FALLBACK;
 }

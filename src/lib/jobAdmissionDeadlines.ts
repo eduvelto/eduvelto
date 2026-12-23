@@ -22,7 +22,7 @@
 // their date has passed (the UI also auto-hides past dates, so a
 // stale entry never shows as open — it just stops rendering).
 
-import { dhakaDayKey, endOfDhakaDayMillis } from './dhakaDate';
+import { endOfDhakaDayMillis } from './dhakaDate';
 
 export type DeadlineHub = 'jobs' | 'admissions';
 export type DeadlineKind = 'application' | 'exam' | 'form';
@@ -37,6 +37,13 @@ export interface HubDeadline {
    * YYYY-MM-DD. Date only: the closing TIME, when the source gave
    * one, is in noteBn/noteEn — never invented here. */
   date: string;
+  /** Dhaka closing time HH:MM, ONLY when the quoted news item
+   * states one (it is also in noteBn/noteEn). Omitted = the
+   * source gave a date only, so the whole day counts as open.
+   * When present, the strip drops the row at that instant —
+   * a 5:00 pm deadline must not still read as upcoming at
+   * 9:00 pm the same day. */
+  closeTimeDhaka?: string;
   /** Extra fact from the same news item (closing time, opening
    * date, eligibility limit). Omit when the item gave none. */
   noteBn?: string;
@@ -57,6 +64,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   /* ---------------- Jobs ---------------- */
   {
     hub: 'jobs', kind: 'application', date: '2026-12-23',
+    closeTimeDhaka: '20:00',
     labelBn: 'প্রধানমন্ত্রীর কার্যালয়ের অধীন অধিদপ্তরে নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: directorate under the Prime Minister’s Office',
     noteBn: '২৩ ডিসেম্বর রাত ৮টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -67,6 +75,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2026-12-24',
+    closeTimeDhaka: '17:00',
     labelBn: 'বেপজায় নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: BEPZA recruitment',
     noteBn: 'বিকেল ৫টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -86,6 +95,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2026-12-30',
+    closeTimeDhaka: '17:00',
     labelBn: 'ডাক বিভাগের কেন্দ্রীয় সার্কেলে নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: Postal Department, Central Circle',
     noteBn: 'বিকেল ৫টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -107,6 +117,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2026-12-31',
+    closeTimeDhaka: '17:00',
     labelBn: 'বাংলাদেশ পরিসংখ্যান ব্যুরোতে (BBS) নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: Bangladesh Bureau of Statistics (BBS)',
     noteBn: 'বিকেল ৫টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -117,6 +128,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2026-12-31',
+    closeTimeDhaka: '17:00',
     labelBn: 'যশোর সিভিল সার্জনের কার্যালয়ে পুনঃনিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: Civil Surgeon Office, Jashore (re-recruitment)',
     noteBn: 'শুধু যশোর জেলার প্রার্থীরা আবেদন করতে পারবেন; বিকেল ৫টা পর্যন্ত।',
@@ -127,6 +139,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2027-01-04',
+    closeTimeDhaka: '16:00',
     labelBn: 'বাংলাদেশ পানি উন্নয়ন বোর্ডে নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: Bangladesh Water Development Board',
     noteBn: 'বিকেল ৪টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -137,17 +150,19 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2027-01-10',
+    closeTimeDhaka: '17:00',
     labelBn: 'ধর্ম বিষয়ক মন্ত্রণালয়ে নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: Ministry of Religious Affairs',
     noteBn: 'বিকেল ৫টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
     noteEn: 'Online applications close at 5:00 pm.',
     newsSlug: 'mora-recruitment-10-posts-2026',
-    sourceNameBn: 'ধর্ম বিষয়ক মন্ত্রণালয় (অফিসিয়াল বিজ্ঞপ্তি)',
-    sourceNameEn: 'Ministry of Religious Affairs (official circular)',
+    sourceNameBn: 'ধর্ম বিষয়ক মন্ত্রণালয়ের বিজ্ঞপ্তি (টেলিটক অলজবস তালিকা)',
+    sourceNameEn: 'Ministry of Religious Affairs circular (via Alljobs by Teletalk listing)',
     sourceUrl: 'https://alljobs.teletalk.com.bd/exam-notices/15829', verifiedDate: '2026-12-18', recheck: true,
   },
   {
     hub: 'jobs', kind: 'application', date: '2027-01-12',
+    closeTimeDhaka: '17:00',
     labelBn: 'ভূমি মন্ত্রণালয়ে সার্ভেয়ার পদের আবেদন শেষ',
     labelEn: 'Applications close: Ministry of Land, Surveyor post',
     noteBn: 'বিকেল ৫টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -158,6 +173,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2027-01-19',
+    closeTimeDhaka: '17:00',
     labelBn: 'কাস্টমস গোয়েন্দা ও তদন্ত অধিদপ্তরে (CIID) নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: Customs Intelligence & Investigation Directorate (CIID)',
     noteBn: 'বিকেল ৫টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -169,6 +185,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2027-01-20',
+    closeTimeDhaka: '18:00',
     labelBn: 'BPSC নন-ক্যাডার বিজ্ঞপ্তি (৯৭–১৫৬)/২০২৬-এর আবেদন শেষ',
     labelEn: 'Applications close: BPSC non-cadre circulars (97–156)/2026',
     noteBn: 'আবেদন শুরু ৩০ ডিসেম্বর ২০২৬ দুপুর ১২টা থেকে; শেষ দিন সন্ধ্যা ৬টা পর্যন্ত।',
@@ -179,6 +196,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'jobs', kind: 'application', date: '2027-01-20',
+    closeTimeDhaka: '17:00',
     labelBn: 'BIWTA-তে নিয়োগের আবেদন শেষ',
     labelEn: 'Applications close: BIWTA recruitment',
     noteBn: 'বিকেল ৫টা পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -228,6 +246,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'admissions', kind: 'application', date: '2027-01-10',
+    closeTimeDhaka: '23:59',
     labelBn: 'চট্টগ্রাম বিশ্ববিদ্যালয়ে স্নাতক ভর্তির আবেদন শেষ',
     labelEn: 'Applications close: University of Chittagong undergraduate admission',
     noteBn: 'রাত ১১টা ৫৯ মিনিট পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -248,6 +267,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'admissions', kind: 'application', date: '2027-01-14',
+    closeTimeDhaka: '23:59',
     labelBn: 'MIST-তে স্নাতক ভর্তির আবেদন শেষ',
     labelEn: 'Applications close: MIST undergraduate admission',
     noteBn: 'রাত ১১টা ৫৯ মিনিট পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -266,6 +286,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
   },
   {
     hub: 'admissions', kind: 'application', date: '2027-01-15',
+    closeTimeDhaka: '23:59',
     labelBn: 'GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়ে ভর্তির আবেদন শেষ',
     labelEn: 'Applications close: GST cluster university admission',
     noteBn: 'রাত ১১টা ৫৯ মিনিট পর্যন্ত অনলাইনে আবেদন করা যাবে।',
@@ -291,6 +312,7 @@ export const HUB_DEADLINES: HubDeadline[] = [
  * A date-only deadline never invents a closing time — the whole
  * day counts as open (same rule as job circulars). */
 export function hubDeadlineMillis(d: HubDeadline): number {
+  if (d.closeTimeDhaka) return Date.parse(`${d.date}T${d.closeTimeDhaka}:00+06:00`);
   return endOfDhakaDayMillis(Date.parse(`${d.date}T12:00:00+06:00`));
 }
 
@@ -302,8 +324,7 @@ export function upcomingHubDeadlines(
   nowMs: number = Date.now(),
   limit = 6,
 ): HubDeadline[] {
-  const todayKey = dhakaDayKey(nowMs);
-  return HUB_DEADLINES.filter((d) => d.hub === hub && d.date >= todayKey)
+  return HUB_DEADLINES.filter((d) => d.hub === hub && hubDeadlineMillis(d) >= nowMs)
     .sort((a, b) => a.date.localeCompare(b.date) || a.labelBn.localeCompare(b.labelBn))
     .slice(0, limit);
 }

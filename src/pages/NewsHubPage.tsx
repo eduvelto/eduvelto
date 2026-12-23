@@ -18,6 +18,7 @@ import { Card, Chip } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   defaultNewsEdition,
+  newsArchive,
   newsByEdition,
   newsEdition,
   newsPath,
@@ -50,10 +51,11 @@ export default function NewsHubPage() {
       ? paramEdition
       : defaultNewsEdition(lang === 'bn' ? 'bn' : 'en');
   const items = newsByEdition(edition);
-  const allItems = newsByEdition('all');
   // Slow-3G (20 Dec 2026): render the first page of cards only;
   // the rest mount on demand instead of ~95 cards at once.
   const [visible, setVisible] = useState(PAGE_SIZE);
+  // Archive = the selected edition only (23 Dec 2026 separation).
+  const archiveItems = newsArchive(edition, new Set(items.slice(0, visible).map((n) => n.slug)));
   return (
     <PageShell titleBn="Eduvelto News" titleEn="Eduvelto News" wide maxWidth={960}>
       <Breadcrumb items={[{ label: lang === 'bn' ? 'Eduvelto News' : 'Eduvelto News' }]} />
@@ -107,7 +109,7 @@ export default function NewsHubPage() {
           </button>
         ))}
       </nav>
-      <CurrentAffairsSection hideSummaries />
+      <CurrentAffairsSection hideSummaries edition={edition} />
       <div style={{ display: 'grid', gap: 12 }}>
         {items.slice(0, visible).map((n) => (
           <Card key={n.slug}>
@@ -158,10 +160,11 @@ export default function NewsHubPage() {
       {/* SEO internal-links audit (22 Dec 2026): only the first
           PAGE_SIZE cards are in the prerendered HTML, so every older
           sitemap article was reachable only after a JS button click.
-          This compact archive links every remaining article (headline
-          + date only, no summary duplication) so the hub HTML carries
-          an inbound link to each article in its own language. */}
-      {allItems.length > PAGE_SIZE ? (
+          This compact archive links every remaining article of the
+          SELECTED edition (headline + date only, no summary
+          duplication); the other edition's archive lives under its
+          own tab (23 Dec 2026 edition separation). */}
+      {archiveItems.length > 0 ? (
         <nav
           aria-label={lang === 'bn' ? 'আগের সব খবর' : 'All earlier stories'}
           style={{ marginTop: 28 }}
@@ -170,9 +173,7 @@ export default function NewsHubPage() {
             {lang === 'bn' ? 'আগের সব খবর' : 'All earlier stories'}
           </h2>
           <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 2, fontSize: 15 }}>
-            {allItems
-              .filter((n) => !items.slice(0, visible).some((v) => v.slug === n.slug))
-              .map((n) => (
+            {archiveItems.map((n) => (
               <li key={n.slug}>
                 <Link to={newsPath(n.slug)}>{lang === 'bn' ? n.headlineBn : n.headlineEn}</Link>
                 {' · '}

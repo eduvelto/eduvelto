@@ -144,7 +144,7 @@ export default function JobsCommonPage() {
         </p>
       </section>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {/* Today's daily short mock — live (Step 9): starts when
             today's mock is published, honest "not yet" otherwise. */}
         <Reveal delayMs={0}>
@@ -301,7 +301,7 @@ export default function JobsCommonPage() {
           en: 'A list arranged against the exams’ official syllabuses. Practising topic by topic lets one preparation serve several exams.',
         })}
       </p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {COMMON_TOPICS.map((topic, i) => (
           <Reveal key={topic.bn} delayMs={Math.min(i, 5) * 60}>
             <Card>
@@ -316,6 +316,11 @@ export default function JobsCommonPage() {
               ) : null}
               <p style={{ margin: '10px 0 0' }}>
                 <Chip tone="gold">{t({ bn: 'কমন টপিক', en: 'Common topic' })}</Chip>
+              </p>
+              <p style={{ margin: '10px 0 0' }}>
+                <Link to="/jobs/practice-drafts" style={{ fontWeight: 600 }}>
+                  {t({ bn: 'অনুশীলনী প্রশ্নে অনুশীলন করুন →', en: 'Practise with practice questions →' })}
+                </Link>
               </p>
             </Card>
           </Reveal>

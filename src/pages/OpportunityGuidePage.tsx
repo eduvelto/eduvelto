@@ -18,6 +18,7 @@ import { Breadcrumb } from '../components/Breadcrumb';
 import { AlertBox, Card } from '../components/ui';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
+  OPPORTUNITY_GUIDE_EN,
   OPPORTUNITY_GUIDE_KINDS,
   guideItemsFor,
   type OpportunityGuideKind,
@@ -46,7 +47,12 @@ export default function OpportunityGuidePage({ kind }: { kind: OpportunityGuideK
   return (
     <PageShell titleBn={meta?.titleBn ?? 'গাইড'} titleEn={meta?.titleEn ?? 'Guide'} wide>
       {/* Visible breadcrumb (24 Nov 2026 SEO pass) — labels match the BreadcrumbList JSON-LD in lib/seo.ts. */}
-      <Breadcrumb items={[{ label: 'সুযোগ হাব', to: '/opportunities' }, { label: meta?.titleBn ?? 'গাইড' }]} />
+      <Breadcrumb
+        items={[
+          { label: lang === 'bn' ? 'সুযোগ হাব' : 'Opportunity Hub', to: '/opportunities' },
+          { label: (lang === 'bn' ? meta?.titleBn : meta?.titleEn) ?? (lang === 'bn' ? 'গাইড' : 'Guide') },
+        ]}
+      />
       <AlertBox tone="info">{lang === 'bn' ? DISCLAIMER_BN : DISCLAIMER_EN}</AlertBox>
       <p style={{ margin: '12px 0 16px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
         {t({
@@ -61,12 +67,22 @@ export default function OpportunityGuidePage({ kind }: { kind: OpportunityGuideK
             <h2 style={{ fontSize: 19, margin: '0 0 6px', color: 'var(--heading)' }}>
               {lang === 'bn' ? item.titleBn : item.titleEn}
             </h2>
-            <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.75 }}>{item.introBn}</p>
-            {item.sections.map((s) => (
-              <div key={s.headingBn} style={{ marginBottom: 12 }}>
-                <h3 style={{ fontSize: 16, margin: '0 0 4px', color: 'var(--heading)' }}>{s.headingBn}</h3>
+            {/* bn/en separation (23 Dec 2026): English pages render
+                the English body, never the Bangla intro/sections. */}
+            <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.75 }}>
+              {lang === 'bn' ? item.introBn : OPPORTUNITY_GUIDE_EN[item.slug]?.introEn ?? item.introBn}
+            </p>
+            {(lang === 'bn'
+              ? item.sections.map((s) => ({ heading: s.headingBn, bullets: s.bulletsBn }))
+              : (OPPORTUNITY_GUIDE_EN[item.slug]?.sectionsEn ?? []).map((s) => ({
+                  heading: s.headingEn,
+                  bullets: s.bulletsEn,
+                }))
+            ).map((s) => (
+              <div key={s.heading} style={{ marginBottom: 12 }}>
+                <h3 style={{ fontSize: 16, margin: '0 0 4px', color: 'var(--heading)' }}>{s.heading}</h3>
                 <ul style={{ margin: '0 0 0 18px', padding: 0, fontSize: 15, lineHeight: 1.75 }}>
-                  {s.bulletsBn.map((b) => (
+                  {s.bullets.map((b) => (
                     <li key={b}>{b}</li>
                   ))}
                 </ul>

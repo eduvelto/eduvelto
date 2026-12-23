@@ -87,7 +87,7 @@ export default function JobPracticeTab({ def }: { def: JobExamDef }) {
 
   return (
     <>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))', gap: 12 }}>
         {bundles.map((b, i) => (
           <Reveal key={b.docId} delayMs={i * 40}>
             <Card>

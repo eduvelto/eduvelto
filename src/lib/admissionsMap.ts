@@ -32,10 +32,9 @@
 //   across the country, tests held at each member's centre. The
 //   marker is a representative anchor at Dhaka and the card says
 //   plainly that the cluster spans the country.
-// - Rajshahi, Chittagong and Jahangirnagar universities have NO
-//   Eduvelto admission page yet (the hub intro names them as later
-//   work), so their cards link to the admissions hub itself
-//   (/admissions) instead of a dead page — never a fake link.
+// - Rajshahi, Chittagong and Jahangirnagar universities joined
+//   ADMISSION_STRUCTURE on 23 Dec 2026 (Worker 5), so their cards
+//   now link to their first unit page instead of back to the hub.
 //
 // Dhaka has five markers within ~1 km (DU, BUET, Dhaka Medical
 // College, Dhaka Nursing College, GST anchor). Their stored
@@ -90,7 +89,7 @@ export const ADMISSIONS_MAP_MARKERS: AdmissionsMapMarker[] = [
     divisionEn: 'Rajshahi',
     lat: 24.3713,
     lng: 88.6422,
-    href: '/admissions',
+    href: '/admissions/ru/a',
   },
   {
     id: 'cu',
@@ -102,7 +101,7 @@ export const ADMISSIONS_MAP_MARKERS: AdmissionsMapMarker[] = [
     divisionEn: 'Chattogram',
     lat: 22.4717,
     lng: 91.7769,
-    href: '/admissions',
+    href: '/admissions/cu/a',
   },
   {
     id: 'ju',
@@ -114,7 +113,7 @@ export const ADMISSIONS_MAP_MARKERS: AdmissionsMapMarker[] = [
     divisionEn: 'Dhaka',
     lat: 23.8825,
     lng: 90.267,
-    href: '/admissions',
+    href: '/admissions/ju/a',
   },
   {
     id: 'nu',

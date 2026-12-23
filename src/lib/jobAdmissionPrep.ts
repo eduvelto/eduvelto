@@ -159,6 +159,62 @@ export const ADMISSION_STRUCTURE: AdmissionInstitution[] = [
       },
     ],
   },
+  // RU / CU / JU added 23 Dec 2026 (Worker 5): the three
+  // universities had reader guides (thinGuideEnrichment ru/cu/ju)
+  // and map markers but NO structure entry, so no unit page ever
+  // rendered and the map cards linked back to the hub itself.
+  // Unit names + subject labels only (navigation, patternStatus
+  // UNVERIFIED — no marks/timing/seats are stated here):
+  // - RU A/B/C: store.ts unit labels + 2025-26/2026-27 circular
+  //   summaries (admission.ru.ac.bd); B and C subject lists are the
+  //   union of the business/non-business and science/non-science
+  //   papers, so a candidate sits only part of the list — the
+  //   unit page's unverified notice says to check the circular.
+  // - CU A/B/B1/B2/C/D/D1: store.ts unit/subject labels, unit set
+  //   confirmed by the 2026-27 schedule in src/lib/news.ts
+  //   (tests 29 Jan-8 Feb 2027, admission.cu.ac.bd).
+  // - JU A/B/C/C1/D/E/IBA-JU: 2026-27 circular as reported by
+  //   TBS News 17 Nov 2026 (seven units, subject lists per unit;
+  //   E list is the union of business/non-business papers) and
+  //   src/lib/news.ts (admission.juniv.edu).
+  {
+    slug: 'ru',
+    bn: 'রাজশাহী বিশ্ববিদ্যালয়',
+    en: 'University of Rajshahi',
+    units: [
+      { slug: 'a', bn: 'A ইউনিট (মানবিক)', en: 'A Unit (Humanities)', subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান'], subjectsEn: ['Bangla', 'English', 'General Knowledge'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.ru.ac.bd', officialNameBn: 'রাজশাহী বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'University of Rajshahi admission website' },
+      { slug: 'b', bn: 'B ইউনিট (ব্যবসায় শিক্ষা ও IBA)', en: 'B Unit (Business Studies & IBA)', subjectsBn: ['বাংলা', 'ইংরেজি', 'ব্যবসায় সংগঠন ও ব্যবস্থাপনা', 'হিসাববিজ্ঞান', 'ফিন্যান্স, ব্যাংকিং ও বীমা / উৎপাদন ও বিপণন', 'সাধারণ জ্ঞান', 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)'], subjectsEn: ['Bangla', 'English', 'Business Organisation & Management', 'Accounting', 'Finance, Banking & Insurance / Production & Marketing', 'General Knowledge', 'Information & Communication Technology (ICT)'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.ru.ac.bd', officialNameBn: 'রাজশাহী বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'University of Rajshahi admission website' },
+      { slug: 'c', bn: 'C ইউনিট (বিজ্ঞান)', en: 'C Unit (Science)', subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', 'গণিত', 'জীববিজ্ঞান', 'বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান'], subjectsEn: ['Physics', 'Chemistry', 'Information & Communication Technology (ICT)', 'Mathematics', 'Biology', 'Bangla', 'English', 'General Knowledge'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.ru.ac.bd', officialNameBn: 'রাজশাহী বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'University of Rajshahi admission website' },
+    ],
+  },
+  {
+    slug: 'cu',
+    bn: 'চট্টগ্রাম বিশ্ববিদ্যালয়',
+    en: 'University of Chittagong',
+    units: [
+      { slug: 'a', bn: 'A ইউনিট (বিজ্ঞান)', en: 'A Unit (Science)', subjectsBn: ['পদার্থবিজ্ঞান', 'রসায়ন', 'উচ্চতর গণিত', 'জীববিজ্ঞান', 'ইংরেজি'], subjectsEn: ['Physics', 'Chemistry', 'Higher Mathematics', 'Biology', 'English'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.cu.ac.bd', officialNameBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি পোর্টাল', officialNameEn: 'University of Chittagong admission portal' },
+      { slug: 'b', bn: 'B ইউনিট (কলা ও মানববিদ্যা)', en: 'B Unit (Arts & Humanities)', subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান'], subjectsEn: ['Bangla', 'English', 'General Knowledge'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.cu.ac.bd', officialNameBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি পোর্টাল', officialNameEn: 'University of Chittagong admission portal' },
+      { slug: 'b1', bn: 'B1 উপ-ইউনিট (নাট্যকলা, চারুকলা ও সংগীত)', en: 'B1 Sub-unit (Drama, Fine Arts & Music)', subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান'], subjectsEn: ['Bangla', 'English', 'General Knowledge'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.cu.ac.bd', officialNameBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি পোর্টাল', officialNameEn: 'University of Chittagong admission portal' },
+      { slug: 'b2', bn: 'B2 উপ-ইউনিট (আরবি, ইসলামিক স্টাডিজ ও পালি)', en: 'B2 Sub-unit (Arabic, Islamic Studies & Pali)', subjectsBn: ['বাংলা', 'ইংরেজি', 'আরবি', 'ইসলামিক স্টাডিজ', 'পালি', 'সাধারণ জ্ঞান'], subjectsEn: ['Bangla', 'English', 'Arabic', 'Islamic Studies', 'Pali', 'General Knowledge'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.cu.ac.bd', officialNameBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি পোর্টাল', officialNameEn: 'University of Chittagong admission portal' },
+      { slug: 'c', bn: 'C ইউনিট (ব্যবসায় প্রশাসন)', en: 'C Unit (Business Administration)', subjectsBn: ['ইংরেজি', 'বিশ্লেষণী দক্ষতা', 'সমস্যা সমাধানের দক্ষতা'], subjectsEn: ['English', 'Analytical Skill', 'Problem Solving Skill'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.cu.ac.bd', officialNameBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি পোর্টাল', officialNameEn: 'University of Chittagong admission portal' },
+      { slug: 'd', bn: 'D ইউনিট (সমাজবিজ্ঞান ও আইন)', en: 'D Unit (Social Sciences & Law)', subjectsBn: ['বাংলা', 'ইংরেজি', 'বিশ্লেষণী দক্ষতা', 'সাধারণ জ্ঞান', 'গণিত', 'অর্থনীতি'], subjectsEn: ['Bangla', 'English', 'Analytical Ability', 'General Knowledge', 'Mathematics', 'Economics'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.cu.ac.bd', officialNameBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি পোর্টাল', officialNameEn: 'University of Chittagong admission portal' },
+      { slug: 'd1', bn: 'D1 উপ-ইউনিট (শারীরিক শিক্ষা)', en: 'D1 Sub-unit (Physical Education)', subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান', 'খেলাধুলা ও শারীরিক শিক্ষা'], subjectsEn: ['Bangla', 'English', 'General Knowledge', 'Sports & Physical Education'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.cu.ac.bd', officialNameBn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি পোর্টাল', officialNameEn: 'University of Chittagong admission portal' },
+    ],
+  },
+  {
+    slug: 'ju',
+    bn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়',
+    en: 'Jahangirnagar University',
+    units: [
+      { slug: 'a', bn: 'A ইউনিট (গাণিতিক ও পদার্থবিষয়ক অনুষদ ও IIT)', en: 'A Unit (Mathematical & Physical Sciences and IIT)', subjectsBn: ['বাংলা', 'ইংরেজি', 'গণিত', 'পদার্থবিজ্ঞান', 'রসায়ন', 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)'], subjectsEn: ['Bangla', 'English', 'Mathematics', 'Physics', 'Chemistry', 'Information & Communication Technology (ICT)'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.juniv.edu', officialNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'Jahangirnagar University admission website' },
+      { slug: 'b', bn: 'B ইউনিট (সমাজবিজ্ঞান ও আইন)', en: 'B Unit (Social Sciences & Law)', subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ গণিত', 'সাধারণ জ্ঞান', 'বিশ্লেষণী দক্ষতা'], subjectsEn: ['Bangla', 'English', 'General Mathematics', 'General Knowledge', 'Logical Analysis'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.juniv.edu', officialNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'Jahangirnagar University admission website' },
+      { slug: 'c', bn: 'C ইউনিট (কলা ও মানবিকী, আইন)', en: 'C Unit (Arts & Humanities, Law)', subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান', 'বিভাগ-সংশ্লিষ্ট বিষয়'], subjectsEn: ['Bangla', 'English', 'General Knowledge', 'Department-related subjects'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.juniv.edu', officialNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'Jahangirnagar University admission website' },
+      { slug: 'c1', bn: 'C1 ইউনিট (নাটক ও নাট্যতত্ত্ব, চারুকলা)', en: 'C1 Unit (Drama & Dramatics, Fine Arts)', subjectsBn: ['বাংলা', 'ইংরেজি', 'সাধারণ জ্ঞান', 'বিভাগ-সংশ্লিষ্ট বিষয়'], subjectsEn: ['Bangla', 'English', 'General Knowledge', 'Department-related subjects'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.juniv.edu', officialNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'Jahangirnagar University admission website' },
+      { slug: 'd', bn: 'D ইউনিট (জীববিজ্ঞান অনুষদ)', en: 'D Unit (Biological Sciences)', subjectsBn: ['বাংলা', 'ইংরেজি', 'বুদ্ধিমত্তা', 'রসায়ন', 'জীববিজ্ঞান'], subjectsEn: ['Bangla', 'English', 'Intelligence', 'Chemistry', 'Biology'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.juniv.edu', officialNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'Jahangirnagar University admission website' },
+      { slug: 'e', bn: 'E ইউনিট (বিজনেস স্টাডিজ অনুষদ)', en: 'E Unit (Business Studies)', subjectsBn: ['বাংলা', 'ইংরেজি', 'হিসাববিজ্ঞান', 'ব্যবস্থাপনা', 'গণিত', 'বিশ্লেষণী দক্ষতা', 'ব্যবসায়-সংশ্লিষ্ট সাধারণ জ্ঞান'], subjectsEn: ['Bangla', 'English', 'Accounting', 'Management', 'Mathematics', 'Analytical Ability', 'Business-related General Knowledge'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.juniv.edu', officialNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'Jahangirnagar University admission website' },
+      { slug: 'iba-ju', bn: 'IBA-JU ইউনিট', en: 'IBA-JU Unit', subjectsBn: ['বাংলা', 'ইংরেজি', 'গাণিতিক দক্ষতা ও IQ', 'সাম্প্রতিক বিষয় ও বিশ্লেষণী দক্ষতা'], subjectsEn: ['Bangla', 'English', 'Mathematical Aptitude & IQ', 'Current Affairs & Analytical Skills'], patternStatus: UNVERIFIED, officialUrl: 'https://admission.juniv.edu', officialNameBn: 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ভর্তি ওয়েবসাইট', officialNameEn: 'Jahangirnagar University admission website' },
+    ],
+  },
   {
     slug: 'medical',
     bn: 'মেডিকেল ও ডেন্টাল',

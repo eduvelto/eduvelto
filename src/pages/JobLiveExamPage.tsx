@@ -248,7 +248,7 @@ export default function JobLiveExamPage() {
           </LinkButton>
         </Card>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12, marginTop: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12, marginTop: 16 }}>
           {mocks.map((m, i) => {
             const variantNo = variantIdFromMock(m);
             const overlap = choice?.overlaps.find((o) => o.variantNo === variantNo)?.overlap ?? null;

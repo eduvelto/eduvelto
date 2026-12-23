@@ -118,7 +118,11 @@ import { JOB_SUBJECTS, jobSubjectsForExam } from '../jobContent';
 import { NU_SYLLABUS_COMMON_SLUGS, nuSyllabusSubjectBySlug } from '../nuSyllabus';
 import { NU_GROUPS } from '../nuProfile';
 import { CLASS_LEVELS } from '../classLevels';
-import { OPPORTUNITY_SEED } from '../opportunitySeed';
+import {
+  OPPORTUNITY_GUIDE_ENRICHED_IDS,
+  OPPORTUNITY_SEED,
+  opportunityIndexability,
+} from '../opportunitySeed';
 import { isPublished } from '../opportunities';
 import { PUBLIC_GUIDES } from '../publicGuides';
 import { DICTIONARY_WORDS } from '../dictionary';
@@ -1962,11 +1966,22 @@ describe('resolveRouteSeo — SEO pass 24 Nov 2026 (owner order "SEO korba ajk 1
     expect(items.map((i) => i['name'])).toEqual(published.map((o) => o.titleBn));
   });
 
-  it('all opportunity detail pages + 4 guide pages resolve with real Bangla breadcrumbs; only rolling guide-enriched details stay indexable', () => {
-    // 23 Dec 2026 (Worker 6 audit): closed / unknown-deadline /
-    // thin details carry noindex, follow; the 3 rolling
-    // guide-enriched platforms never expire and stay indexable.
-    const INDEXABLE = new Set(['kaggle-learn', 'google-skillshop', 'upwork']);
+  it('all opportunity detail pages + 4 guide pages resolve with real Bangla breadcrumbs; only indexable guide-enriched details stay indexable', () => {
+    // 23 Dec 2026 (Worker 6 audit + Worker7 nearest-deadline
+    // guides): closed / unknown-deadline / thin details carry
+    // noindex, follow; open guide-enriched details (rolling
+    // platforms plus the nearest-deadline batches) stay indexable
+    // until their deadline passes. Derived, not hand-listed, so
+    // the expectation moves with the calendar exactly as seo.ts does.
+    const INDEXABLE = new Set(
+      OPPORTUNITY_SEED.filter(
+        (o) =>
+          opportunityIndexability(o, {
+            guideEnriched: OPPORTUNITY_GUIDE_ENRICHED_IDS.has(o.docId),
+          }) === 'indexable',
+      ).map((o) => o.docId),
+    );
+    expect(INDEXABLE.size).toBeGreaterThanOrEqual(3);
     for (const o of OPPORTUNITY_SEED.filter((x) => isPublished(x))) {
       const seo = resolveRouteSeo(`/opportunities/${o.docId}`);
       expect(seo, o.docId).not.toBeNull();
@@ -2883,7 +2898,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
   });
 
   it('store hub JSON-LD is one ItemList of every product, no Product blocks (23 Dec 2026)', () => {
-    expect(STORE_PRODUCTS).toHaveLength(99);
+    expect(STORE_PRODUCTS).toHaveLength(103); // +4 previous-year B PDFs (RU/CU/CoU/GST)
     // The 20 sellable Job + Admission PDFs (owner order 5 Dec
     // 07:35 — these come first): p10 + p12–p30, every one ৳150.
     const sellable: StoreProductId[] = [
@@ -2914,7 +2929,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       const seo = resolveRouteSeo(`/${lang}/store`, lang)!;
       const types = jsonLdTypes(seo);
       expect(types.slice(0, 4)).toEqual(['Organization', 'WebSite', 'WebPage', 'BreadcrumbList']);
-      // No per-product Product blocks on the hub (99 blocks /
+      // No per-product Product blocks on the hub (99+ blocks /
       // ~264 KB HTML before 23 Dec 2026); Product + offer live on
       // each landing page, asserted in the landing tests below.
       expect(types.filter((t) => t === 'Product')).toHaveLength(0);
@@ -2924,7 +2939,7 @@ describe('resolveRouteSeo — store SEO (5 Dec 2026)', () => {
       );
       expect(lists).toHaveLength(1);
       const items = lists[0]['itemListElement'] as Array<Record<string, unknown>>;
-      expect(items).toHaveLength(99);
+      expect(items).toHaveLength(STORE_PRODUCTS.length);
       items.forEach((item, i) => {
         const product = STORE_PRODUCTS[i];
         expect(item['@type']).toBe('ListItem');

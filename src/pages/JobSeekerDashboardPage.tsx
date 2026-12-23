@@ -566,7 +566,7 @@ export default function JobSeekerDashboardPage() {
       ) : null}
 
       {/* ============ P1 — আজকের প্রস্তুতি ============ */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {/* Next practice (Gemini #1 + ChatGPT #7): the weakest
             topic WITH a published set — or the honest fallback.
             The recommendation is never invented: pickRecommendation
@@ -1000,7 +1000,7 @@ export default function JobSeekerDashboardPage() {
         </Card>
       </Reveal>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12, marginBottom: 20, marginTop: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12, marginBottom: 20, marginTop: 12 }}>
         {/* Recent attempts (ChatGPT #4, Gemini #4): the last 5,
             each with exam, kind, score/total, date and a link to
             its own result page. Never a placeholder row. */}
@@ -1287,7 +1287,7 @@ export default function JobSeekerDashboardPage() {
       </Reveal>
 
       {/* ============ P4 — দ্রুত প্রবেশ ============ */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12, marginBottom: 20, marginTop: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12, marginBottom: 20, marginTop: 12 }}>
         {/* Wrong-answer notebook (design #11; Step 13 built the
             notebook + its re-practice flow — this card counts +
             links to result pages and to the notebook). */}
@@ -1444,7 +1444,7 @@ export default function JobSeekerDashboardPage() {
       </div>
 
       {/* ============ Supporting cards: profile, mode, target, enrolled ============ */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {/* Profile (design #1). */}
         <Reveal delayMs={0}>
           <Card>
@@ -1592,7 +1592,7 @@ export default function JobSeekerDashboardPage() {
       </div>
 
       {/* ============ P5 — আসন্ন পরীক্ষা ============ */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12, marginBottom: 20 }}>
         {/* Circulars (design #15) — Step 14: the latest 3
             published circulars (verified first, then newest).
             No circular is ever shown without its official

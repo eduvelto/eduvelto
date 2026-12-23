@@ -54,14 +54,19 @@ export function JobNonAffiliationNote() {
  * Group headings use the canonical category name with its
  * number ("১ · BCS ও BPSC" in Bangla, "1 · BCS & BPSC" in English).
  */
-export function JobCategoryGroups({ query = '', groups: groupsProp }: { query?: string; groups?: HomeJobGroup[] }) {
+export function JobCategoryGroups({ query = '', groups: groupsProp, headingLevel = 2 }: { query?: string; groups?: HomeJobGroup[]; headingLevel?: 2 | 3 }) {
   const { lang, t } = useLanguage();
   const q = query.trim().toLowerCase();
+  const Heading = headingLevel === 3 ? 'h3' : 'h2';
   // 13 Dec 2026 (Gemini gap audit): hub search — filter exam cards by
   // name (bn/en/full), recruiting body, slug or category name.
+  // Worker 4 (23 Dec 2026): keep each group's originalIndex so
+  // searching does not renumber the categories (১০ must not become
+  // ১ just because it is the only match).
   const groups = (groupsProp ?? [])
-    .map((g) => ({
+    .map((g, originalIndex) => ({
       ...g,
+      originalIndex,
       exams: q
         ? g.exams.filter((def) =>
             [def.bn, def.en, def.fullBn, def.fullEn, def.orgBn, def.orgEn, def.slug, g.category.bn, g.category.en]
@@ -83,7 +88,7 @@ export function JobCategoryGroups({ query = '', groups: groupsProp }: { query?: 
   };
   if (q && groups.length === 0) {
     return (
-      <p style={{ color: 'var(--muted)', fontSize: 15, margin: '0 0 20px' }}>
+      <p role="status" style={{ color: 'var(--muted)', fontSize: 15, margin: '0 0 20px' }}>
         {t({
           bn: 'এই নামে কোনো পরীক্ষা পাওয়া যায়নি — অন্য নামে খুঁজুন।',
           en: 'No exam found with that name — try another search.',
@@ -93,13 +98,13 @@ export function JobCategoryGroups({ query = '', groups: groupsProp }: { query?: 
   }
   return (
     <>
-      {groups.map((g, gi) => (
+      {groups.map((g) => (
         <div key={g.category.slug}>
-          <p style={{ color: 'var(--heading)', margin: '0 0 6px', fontSize: 16, fontWeight: 700 }}>
-            <span style={{ color: 'var(--heading)' }}>{lang === 'bn' ? bnNum(gi + 1) : String(gi + 1)}</span>
+          <Heading style={{ color: 'var(--heading)', margin: '0 0 6px', fontSize: 16, fontWeight: 700, lineHeight: 1.4 }}>
+            <span style={{ color: 'var(--heading)' }}>{lang === 'bn' ? bnNum(g.originalIndex + 1) : String(g.originalIndex + 1)}</span>
             {' · '}
             <T bn={g.category.bn} en={g.category.en} />
-          </p>
+          </Heading>
           <div style={grid}>
             {g.exams.map((def, i) => (
               <JobCard key={def.slug} def={def} delayMs={Math.min(i, 4) * 60} />
@@ -253,7 +258,7 @@ export function JobCard({ def, delayMs = 0 }: { def: HomeJobCard; delayMs?: numb
         to={`/jobs/${def.slug}`}
         className="ev-class-card"
         style={{ background: def.accent, textDecoration: 'none' }}
-        aria-label={t({ bn: `${def.bn}. কাঠামো দেখুন`, en: `${def.en}. View structure` })}
+        aria-label={t({ bn: `${def.bn}. প্রস্তুতি দেখুন`, en: `${def.en}. View preparation` })}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
           <div>
@@ -297,10 +302,10 @@ export function JobCard({ def, delayMs = 0 }: { def: HomeJobCard; delayMs?: numb
               fontSize: 14,
               padding: '9px 16px',
               borderRadius: 999,
-              minHeight: 40,
+              minHeight: 44,
             }}
           >
-            {t({ bn: 'কাঠামো দেখুন', en: 'View structure' })}
+            {t({ bn: 'প্রস্তুতি দেখুন', en: 'View preparation' })}
           </span>
         </div>
       </Link>
@@ -365,10 +370,10 @@ export function CommonPrepCard({ delayMs = 0 }: { delayMs?: number }) {
               fontSize: 14,
               padding: '9px 16px',
               borderRadius: 999,
-              minHeight: 40,
+              minHeight: 44,
             }}
           >
-            {t({ bn: 'কাঠামো দেখুন', en: 'View structure' })}
+            {t({ bn: 'প্রস্তুতি দেখুন', en: 'View preparation' })}
           </span>
         </div>
       </Link>
@@ -399,7 +404,7 @@ export function JobsSection({ groups }: { groups: HomeJobGroup[] }) {
       </Reveal>
       <p style={{ color: 'var(--muted-ivory)', margin: '-8px 0 14px', fontSize: 14 }}>
         {t({ bn: 'চাকরির পরীক্ষার প্রস্তুতি — সিলেবাস, MCQ ব্যাংক, মক টেস্ট ও ভাইভা প্রস্তুতি এক জায়গায়।', en: 'Preparation for job exams — syllabus, MCQ bank, mock tests and viva preparation in one place.' })}      </p>
-      <JobCategoryGroups groups={groups} />
+      <JobCategoryGroups groups={groups} headingLevel={3} />
       <div style={grid}>
         <CommonPrepCard />
       </div>

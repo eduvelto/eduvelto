@@ -454,6 +454,41 @@ export function isCircularVerified(c: JobCircular): boolean {
   return typeof c.verifiedBy === 'string' && c.verifiedBy.trim().length > 0;
 }
 
+/** Aggregator listing hosts: they re-list other organisations'
+ * circulars, so a link there is NOT the recruiting organisation's
+ * official source — and its closing time can differ from the
+ * circular's own (seen 23 Dec 2026: alljobs showed 3:00 am where
+ * the BBS circular said 5:00 pm). Only hosts evidenced as
+ * aggregators belong here; an unknown org domain is not one. */
+const AGGREGATOR_HOSTS = new Set(['alljobs.teletalk.com.bd']);
+
+export function isAggregatorUrl(url: string | null): boolean {
+  if (!url) return false;
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return AGGREGATOR_HOSTS.has(host.startsWith('www.') ? host.slice(4) : host);
+  } catch {
+    return false;
+  }
+}
+
+/** The PUBLIC claim "verified from the official source" needs
+ * more than a recorded verifier: the stored source link must
+ * actually be an official (non-aggregator) https page. A
+ * circular checked against an aggregator listing may be
+ * verified as a record, but must never carry the official-
+ * source badge, the verified-only filter, or an Apply button
+ * pointing at the listing. */
+export function isVerifiedFromOfficialSource(c: JobCircular): boolean {
+  if (!isCircularVerified(c)) return false;
+  if (isAggregatorUrl(c.officialUrl)) return false;
+  try {
+    return new URL(c.officialUrl).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 /** Whole Dhaka calendar days left until the effective deadline.
  * 0 = today is the last day. Null when there is no deadline. */
 export function circularDaysLeft(c: JobCircular, nowMs: number = Date.now()): number | null {
@@ -515,8 +550,10 @@ export function circularDeadlineLine(c: JobCircular, nowMs: number = Date.now())
  * window. Unverified, unknown-deadline, upcoming and closed
  * circulars never get an Apply button. */
 export function canShowApply(c: JobCircular, nowMs: number = Date.now()): boolean {
-  if (!isCircularVerified(c)) return false;
+  if (!isVerifiedFromOfficialSource(c)) return false;
   if (!isNonEmptyString(c.applyUrl)) return false;
+  // An aggregator listing is not an application portal.
+  if (isAggregatorUrl(c.applyUrl)) return false;
   const status = circularApplicationStatus(c, nowMs);
   return status === 'open' || status === 'closing-soon';
 }
@@ -537,8 +574,8 @@ export function circularDomain(url: string): string {
  * Docs without a published date sort last within their group. */
 export function sortCirculars(list: JobCircular[]): JobCircular[] {
   return [...list].sort((a, b) => {
-    const av = isCircularVerified(a) ? 0 : 1;
-    const bv = isCircularVerified(b) ? 0 : 1;
+    const av = isVerifiedFromOfficialSource(a) ? 0 : 1;
+    const bv = isVerifiedFromOfficialSource(b) ? 0 : 1;
     if (av !== bv) return av - bv;
     const ad = a.publishedDateMillis ?? -1;
     const bd = b.publishedDateMillis ?? -1;
@@ -578,7 +615,7 @@ export function filterCirculars(
   const q = filters.search.trim().toLocaleLowerCase();
   return list.filter((c) => {
     if (filters.examSlug !== null && c.examSlug !== filters.examSlug) return false;
-    if (filters.verifiedOnly && !isCircularVerified(c)) return false;
+    if (filters.verifiedOnly && !isVerifiedFromOfficialSource(c)) return false;
     if (filters.status !== null && circularApplicationStatus(c, nowMs) !== filters.status) return false;
     if (q.length > 0) {
       const hay = [

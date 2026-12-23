@@ -76,9 +76,31 @@ describe('upcomingHubDeadlines', () => {
     expect(upcomingHubDeadlines('jobs', dec23, 3)).toHaveLength(3);
   });
 
-  it('closing instant is end of the Dhaka day, never an invented time', () => {
+  it('a stated closing time is the closing instant (PMO 8:00 pm Dhaka)', () => {
     const d = HUB_DEADLINES[0];
-    expect(new Date(hubDeadlineMillis(d)).toISOString()).toBe('2026-12-23T17:59:59.999Z');
+    expect(d.closeTimeDhaka).toBe('20:00');
+    expect(new Date(hubDeadlineMillis(d)).toISOString()).toBe('2026-12-23T14:00:00.000Z');
+  });
+
+  it('a date-only deadline closes at end of the Dhaka day, never an invented time', () => {
+    const d = HUB_DEADLINES.find((x) => !x.closeTimeDhaka)!;
+    expect(new Date(hubDeadlineMillis(d)).toISOString()).toBe(`${d.date}T17:59:59.999Z`);
+  });
+
+  it('same-day deadline drops out once its stated closing time passes', () => {
+    const before = Date.parse('2026-12-23T19:59:00+06:00');
+    const after = Date.parse('2026-12-23T20:01:00+06:00');
+    expect(upcomingHubDeadlines('jobs', before)[0].date).toBe('2026-12-23');
+    expect(upcomingHubDeadlines('jobs', after).some((d) => d.date === '2026-12-23')).toBe(false);
+    expect(upcomingHubDeadlines('jobs', after)[0].date).toBe('2026-12-24');
+  });
+
+  it('every stated closing time is also stated in the English note', () => {
+    for (const d of HUB_DEADLINES) {
+      if (!d.closeTimeDhaka) continue;
+      expect(d.noteEn, d.newsSlug).toMatch(/\d{1,2}:\d{2} (am|pm)/);
+      expect(d.closeTimeDhaka, d.newsSlug).toMatch(/^([01]\d|2[0-3]):[0-5]\d$/);
+    }
   });
 });
 

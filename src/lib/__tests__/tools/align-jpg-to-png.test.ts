@@ -5,7 +5,8 @@
 // until the coordinator applies the fragment to toolsMeta.ts.
 // Counts refreshed 18 Dec 2026 (phase2 fix5): the 16 Dec sweep
 // removed the browser/no-upload why bullet + upload FAQ from
-// these entries, so why=2 and faqs=2 is the current structure.
+// these entries. Worker6 deepen 23 Dec 2026 raised why 2 -> 4
+// and faqs 2 -> 5 (dimensions / file-size / filename FAQs).
 import { describe, expect, it } from 'vitest';
 import { toolMetaFull } from '../../toolsMetaDetails';
 
@@ -26,13 +27,13 @@ describe('jpg-to-png aligned meta', () => {
     expect(meta?.howToStepsBn).toHaveLength(4);
     expect(meta?.howToStepsEn).toHaveLength(4);
     expect(meta?.howToStepsBn?.[3]).toContain('PNG-তে রূপান্তর করুন');
-    expect(meta?.whyBn).toHaveLength(2);
-    expect(meta?.whyEn).toHaveLength(2);
+    expect(meta?.whyBn).toHaveLength(4);
+    expect(meta?.whyEn).toHaveLength(4);
     expect(meta?.whyBn?.join(' ')).not.toContain('একসাথে অনেক');
   });
 
-  it('has 2 complete mirrored FAQs', () => {
-    expect(meta?.faqs).toHaveLength(2);
+  it('has 5 complete mirrored FAQs', () => {
+    expect(meta?.faqs).toHaveLength(5);
     for (const faq of meta?.faqs ?? []) {
       expect(faq.qBn.length).toBeGreaterThan(0);
       expect(faq.qEn.length).toBeGreaterThan(0);

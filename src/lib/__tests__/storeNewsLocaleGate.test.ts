@@ -20,9 +20,21 @@ import {
   NEWS_ITEMS,
   WORLD_NEWS_CATEGORIES,
   defaultNewsEdition,
+  newsArchive,
   newsByEdition,
   newsEdition,
+  relatedNews,
 } from '../news';
+import {
+  CURRENT_AFFAIRS_ITEMS,
+  currentAffairsByEdition,
+  currentAffairsEdition,
+} from '../currentAffairs';
+import {
+  OPPORTUNITY_GUIDE_EN,
+  guideItemsFor,
+  type OpportunityGuideKind,
+} from '../opportunityGuides';
 
 const EN_FORBIDDEN = /bkash|nagad|trxid|৳|\bBDT\b|\btaka\b|send money/i;
 const BN_FORBIDDEN = /gumroad|\bUSD\b|\$\d/i;
@@ -90,5 +102,76 @@ describe('news edition separation', () => {
     expect(world.every((n) => newsEdition(n) === 'world')).toBe(true);
     expect(defaultNewsEdition('bn')).toBe('bangladesh');
     expect(defaultNewsEdition('en')).toBe('world');
+  });
+});
+
+describe('news edition separation — related, archive, current affairs (Worker7)', () => {
+  it('related stories stay in the same edition and category, newest first', () => {
+    for (const n of NEWS_ITEMS) {
+      const rel = relatedNews(n);
+      expect(rel.length, n.slug).toBeLessThanOrEqual(3);
+      for (const r of rel) {
+        expect(newsEdition(r), `${n.slug} -> ${r.slug}`).toBe(newsEdition(n));
+        expect(r.categoryEn).toBe(n.categoryEn);
+        expect(r.slug).not.toBe(n.slug);
+      }
+      const dates = rel.map((r) => r.date);
+      expect(dates).toEqual([...dates].sort().reverse());
+    }
+  });
+
+  it('hub archive lists only the selected edition, minus shown cards', () => {
+    for (const edition of ['bangladesh', 'world'] as const) {
+      const shown = new Set(newsByEdition(edition).slice(0, 15).map((n) => n.slug));
+      const archive = newsArchive(edition, shown);
+      expect(archive.length).toBeGreaterThan(0);
+      expect(archive.every((n) => newsEdition(n) === edition)).toBe(true);
+      expect(archive.some((n) => shown.has(n.slug))).toBe(false);
+      expect(archive.length + shown.size).toBe(newsByEdition(edition).length);
+    }
+    expect(newsArchive('all', new Set()).length).toBe(NEWS_ITEMS.length);
+  });
+
+  it('current-affairs edition mirrors newsEdition and partitions the daily list', () => {
+    for (const item of CURRENT_AFFAIRS_ITEMS) {
+      const full = NEWS_ITEMS.find((n) => n.slug === item.slug);
+      expect(full, item.slug).toBeDefined();
+      expect(currentAffairsEdition(item), item.slug).toBe(newsEdition(full!));
+    }
+    const bd = currentAffairsByEdition('bangladesh');
+    const world = currentAffairsByEdition('world');
+    expect(bd.length + world.length).toBe(CURRENT_AFFAIRS_ITEMS.length);
+    expect(bd.every((i) => currentAffairsEdition(i) === 'bangladesh')).toBe(true);
+    expect(world.every((i) => currentAffairsEdition(i) === 'world')).toBe(true);
+    expect(currentAffairsByEdition('all')).toBe(CURRENT_AFFAIRS_ITEMS);
+  });
+});
+
+describe('opportunity guide English bodies (Worker7 bn/en separation)', () => {
+  it('every guide item has a complete English body with no Bangla script', () => {
+    const kinds: OpportunityGuideKind[] = [
+      'interview-prep',
+      'career-guidance',
+      'entrepreneurship',
+      'income',
+    ];
+    for (const kind of kinds) {
+      for (const item of guideItemsFor(kind)) {
+        const en = OPPORTUNITY_GUIDE_EN[item.slug];
+        expect(en, item.slug).toBeDefined();
+        expect(en.introEn.length, item.slug).toBeGreaterThan(40);
+        expect(en.sectionsEn.length, item.slug).toBe(item.sections.length);
+        en.sectionsEn.forEach((section, i) => {
+          expect(section.bulletsEn.length, `${item.slug}[${i}]`).toBe(
+            item.sections[i].bulletsBn.length,
+          );
+        });
+        const enText = [
+          en.introEn,
+          ...en.sectionsEn.flatMap((x) => [x.headingEn, ...x.bulletsEn]),
+        ].join('\n');
+        expect(enText, item.slug).not.toMatch(/[\u0980-\u09FF]/);
+      }
+    }
   });
 });

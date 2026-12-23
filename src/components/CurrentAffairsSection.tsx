@@ -18,8 +18,9 @@ import PdfDownloadButton from './PdfDownloadButton';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   CURRENT_AFFAIRS_DATE,
-  CURRENT_AFFAIRS_ITEMS,
+  currentAffairsByEdition,
   currentAffairsFreshness,
+  type CurrentAffairsEdition,
 } from '../lib/currentAffairs';
 import { dhakaDayKey } from '../lib/dhakaDate';
 import { currentAffairsPdfText, pdfFileName } from '../lib/pagePdfText';
@@ -33,11 +34,21 @@ function formatListDate(iso: string, lang: 'bn' | 'en'): string {
   }).format(new Date(`${iso}T00:00:00+06:00`));
 }
 
-export default function CurrentAffairsSection({ hideSummaries = false }: { hideSummaries?: boolean } = {}) {
+export default function CurrentAffairsSection({
+  hideSummaries = false,
+  edition = 'all',
+}: {
+  hideSummaries?: boolean;
+  /** News-hub edition filter (23 Dec 2026 separation); the homepage
+   * keeps the default full daily list. */
+  edition?: CurrentAffairsEdition | 'all';
+} = {}) {
+  const items = currentAffairsByEdition(edition);
   const { lang } = useLanguage();
   const bn = lang === 'bn';
   const freshness = currentAffairsFreshness(dhakaDayKey(Date.now()));
   const dateLabel = formatListDate(CURRENT_AFFAIRS_DATE, bn ? 'bn' : 'en');
+  if (items.length === 0) return null;
 
   return (
     <section aria-label={bn ? 'প্রতিদিনের সাম্প্রতিক তথ্য' : 'Daily Current Affairs'}>
@@ -61,7 +72,7 @@ export default function CurrentAffairsSection({ hideSummaries = false }: { hideS
             getText={() =>
               currentAffairsPdfText({
                 dateLabel,
-                items: CURRENT_AFFAIRS_ITEMS,
+                items,
                 lang: bn ? 'bn' : 'en',
               })
             }
@@ -77,7 +88,7 @@ export default function CurrentAffairsSection({ hideSummaries = false }: { hideS
               : `Latest update — ${dateLabel}. Today's update has not been added yet; the list below is the verified information from that date. Every item carries its source and source-checked date.`}
         </p>
         <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 14 }}>
-          {CURRENT_AFFAIRS_ITEMS.map((item) => (
+          {items.map((item) => (
             <li key={item.slug} style={{ fontSize: 15, lineHeight: 1.7 }}>
               <span style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
                 <strong>

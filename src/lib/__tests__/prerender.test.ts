@@ -1490,7 +1490,7 @@ describe('getOpportunityDetailPaths — seed-derived, expiry-aware (23 Dec 2026)
       nowMs,
     );
 
-  it('at 23 Dec 2026 the 13 guide-enriched listings are indexable (3 rolling + 10 A-Z batch)', () => {
+  it('at 23 Dec 2026 the 23 guide-enriched listings are indexable (3 rolling + 20 nearest-deadline batches)', () => {
     const { paths, excluded } = derive(DEC_23);
     expect(paths).toEqual([
       '/opportunities/kaggle-learn',
@@ -1498,12 +1498,22 @@ describe('getOpportunityDetailPaths — seed-derived, expiry-aware (23 Dec 2026)
       '/opportunities/upwork',
       '/opportunities/eiffel-excellence-scholarship-2027',
       '/opportunities/gates-cambridge-2027',
+      '/opportunities/stipendium-hungaricum-2027',
+      '/opportunities/queen-elizabeth-commonwealth-2027',
+      '/opportunities/au-emerging-global-leader-2027',
+      '/opportunities/kth-scholarship-2027',
+      '/opportunities/ku-leuven-inspiring-outstanding-2027',
       '/opportunities/chinese-government-scholarship-2027',
+      '/opportunities/global-ugrad-2027',
+      '/opportunities/itm-antwerp-dgd-scholarship-2027',
+      '/opportunities/unfccc-remote-internship-2027',
       '/opportunities/aalto-excellence-scholarship-2027',
       '/opportunities/minnesota-global-excellence-2027',
+      '/opportunities/paris-cite-smarts-up-2027',
       '/opportunities/unesco-internship-pool-2026',
       '/opportunities/kaust-fellowship-fall-2027',
       '/opportunities/isdb-icf-undergraduate-scholarship-2027',
+      '/opportunities/aspire-leaders-program-2027',
       '/opportunities/tue-scholarship-for-excellence-2027',
       '/opportunities/waseda-gsaps-mext-2027',
     ]);
@@ -1511,7 +1521,7 @@ describe('getOpportunityDetailPaths — seed-derived, expiry-aware (23 Dec 2026)
     const count = (reason: string) => excluded.filter((e) => e.reason === reason).length;
     expect(count('closed')).toBe(10);
     expect(count('unknown-deadline')).toBe(4);
-    expect(count('thin')).toBe(30);
+    expect(count('thin')).toBe(20);
     // The four expired originals leave the sitemap automatically.
     for (const id of ['bpsc-non-cadre-2026', 'unicef-writer-editor-2026', 'undrr-intern-pm-2026', 'commonwealth-shared-2027']) {
       expect(excluded).toContainEqual({ docId: id, reason: 'closed' });

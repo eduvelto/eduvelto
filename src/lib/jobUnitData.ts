@@ -748,8 +748,8 @@ export const JOB_UNIT_PROFILES: Record<string, JobProfile> = {
       writtenEn: ['Prepare by your post’s circular pattern — the written test may be MCQ or descriptive by post'],
       vivaBn: ['ভাইভার নম্বর পদভেদে আলাদা — নিজের পদের বিজ্ঞপ্তি দেখুন', 'নিচের ভাইভা নির্দেশনাগুলো পড়ুন'],
       vivaEn: ['Viva marks vary by post — see your post’s circular', 'Read the viva guidance below'],
-      vivaNoteBn: '২০২৬ সালের সেপ্টেম্বরের খসড়া মানকরণ (১১–১২: লিখিত ১০০ + ভাইভা ৫০; ১৩–১৬: ৬০+৪০; ১৭–২০: ২৫+২৫) এখনো চূড়ান্ত নয় — কোনো গেজেট হয়নি, তাই এখানে ধরন হিসেবে দেখানো হয়নি।',
-      vivaNoteEn: 'The Sep 2026 draft standardisation (11–12: written 100 + viva 50; 13–16: 60+40; 17–20: 25+25) is not final — no gazette, so it is not shown as the pattern.',
+      vivaNoteBn: 'খসড়া মানকরণের প্রস্তাব এখনো চূড়ান্ত নয় — কোনো গেজেট হয়নি, তাই তার কোনো অঙ্ক এখানে ধরন হিসেবে দেখানো হয়নি। নিজের পদের বিজ্ঞপ্তিই ভিত্তি।',
+      vivaNoteEn: 'The draft standardisation proposal is not final — no gazette, so none of its figures are shown here as the pattern. Your post’s circular is the basis.',
     },
   },
 

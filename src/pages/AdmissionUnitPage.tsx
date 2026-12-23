@@ -111,6 +111,12 @@ function NursingPatternSection({ courseSlug }: { courseSlug: string }) {
           <li>{t({ bn: 'ভর্তি পরীক্ষা: ২৭ ফেব্রুয়ারি ২০২৬, সকাল ১০:০০ – ১১:১৫', en: 'Admission test: 27 February 2026, 10:00 – 11:15 AM' })}</li>
         </ul>
       </Card>
+      <p style={{ marginTop: 12, lineHeight: 1.8, color: 'var(--ink-soft)', fontSize: 14 }}>
+        {t({
+          bn: 'উপরের তারিখগুলো ২০২৫-২৬ শিক্ষাবর্ষের এবং পার হয়ে গেছে — পরের শিক্ষাবর্ষের বিজ্ঞপ্তি প্রকাশিত হলে তারিখ বদলাবে; আবেদনের আগে BNMC-র অফিসিয়াল বিজ্ঞপ্তি দেখুন।',
+          en: 'The dates above are for the 2025-26 session and have passed — they will change when the next session’s circular is published; check the official BNMC circular before applying.',
+        })}
+      </p>
 
       <Card style={{ marginTop: 20 }}>
         <h2 style={{ margin: '0 0 8px', fontSize: 18 }}>
@@ -247,8 +253,8 @@ function EngineeringPatternSection({ unitSlug }: { unitSlug: 'ruet' | 'cuet' | '
       <AlertBox tone="info" >
         <span style={{ lineHeight: 1.8 }}>
           {t({
-            bn: '২০২৬–২৭ শিক্ষাবর্ষের বিজ্ঞপ্তি এখনো প্রকাশিত হয়নি — প্রকাশিত হলে এখানে জানানো হবে। উপরের তথ্য ২০২৫–২৬ শিক্ষাবর্ষের।',
-            en: 'The 2026–27 session circular is not published yet — it will be added here when it is out. The information above is for the 2025–26 session.',
+            bn: 'উপরের তথ্য ২০২৫–২৬ শিক্ষাবর্ষের — ওই তারিখগুলো পার হয়ে গেছে। ২০২৬–২৭ শিক্ষাবর্ষের আবেদন ও পরীক্ষার তারিখ এই পাতায় এখনো হালনাগাদ হয়নি; অফিসিয়াল ভর্তি সাইটে সর্বশেষ বিজ্ঞপ্তি দেখে নিন।',
+            en: 'The information above is for the 2025–26 session — those dates have passed. The 2026–27 application and test dates are not updated on this page yet; check the latest circular on the official admission site.',
           })}
         </span>
       </AlertBox>
@@ -320,10 +326,19 @@ export default function AdmissionUnitPage() {
             en: 'This unit’s page is not built yet. Choose an institution from the admission preparation list.',
           })}
         </AlertBox>
-        <p style={{ marginTop: 16 }}>
-          <Link to="/admissions" style={{ fontWeight: 600 }}>
-            {t({ bn: '← ভর্তি প্রস্তুতিতে ফিরুন', en: '← Back to admission preparation' })}
-          </Link>
+        <p style={{ marginTop: 16, lineHeight: 1.8, color: 'var(--ink-soft)' }}>
+          {t({
+            bn: 'ঢাকা, রাজশাহী, চট্টগ্রাম ও জাহাঙ্গীরনগর বিশ্ববিদ্যালয়, মেডিকেল, নার্সিং, প্রকৌশল, GST ও কৃষি গুচ্ছের ইউনিট পাতা ভর্তি প্রস্তুতির তালিকায় আছে। আবেদনের শেষ তারিখ ও পরীক্ষার খবর শিক্ষার খবরে পাবেন — কোনো তারিখ নিয়ে সন্দেহ থাকলে সংশ্লিষ্ট বিশ্ববিদ্যালয়ের অফিসিয়াল ভর্তি সাইটই চূড়ান্ত।',
+            en: 'Unit pages for Dhaka, Rajshahi, Chittagong and Jahangirnagar universities, Medical, Nursing, Engineering, the GST and Agriculture clusters are in the admission preparation list. Application deadlines and test news are in the education news — if a date is in doubt, the university’s official admission site is final.',
+          })}
+        </p>
+        <p style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <LinkButton to="/admissions" variant="primary">
+            {t({ bn: 'ভর্তি প্রস্তুতির তালিকা', en: 'Admission preparation list' })}
+          </LinkButton>
+          <LinkButton to="/news" variant="accent">
+            {t({ bn: 'ভর্তি ও শিক্ষার খবর', en: 'Admission and education news' })}
+          </LinkButton>
         </p>
       </PageShell>
     );
@@ -342,6 +357,16 @@ export default function AdmissionUnitPage() {
       className="ev-admission-theme"
     >
       <AdmissionUnverifiedNotice profile={profile} />
+      <p style={{ marginTop: 12, lineHeight: 1.8, fontSize: 14, color: 'var(--ink-soft)' }}>
+        {t({ bn: 'অফিসিয়াল ভর্তি সাইট: ', en: 'Official admission site: ' })}
+        <a href={u.officialUrl} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>
+          {t({ bn: u.officialNameBn, en: u.officialNameEn })}
+        </a>
+        {t({
+          bn: ' — আবেদন, ফি ও তারিখের চূড়ান্ত তথ্য সেখানকার বিজ্ঞপ্তিতেই থাকে।',
+          en: ' — the final word on applications, fees and dates is the circular there.',
+        })}
+      </p>
 
       <AdmissionHero profile={profile} />
 

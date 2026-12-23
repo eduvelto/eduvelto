@@ -111,7 +111,12 @@ export default function OpportunityDetailPage() {
   return (
     <PageShell titleBn={o.titleBn} titleEn={o.titleEn} wide>
       {/* Visible breadcrumb (24 Nov 2026 SEO pass) — labels match the BreadcrumbList JSON-LD in lib/seo.ts. */}
-      <Breadcrumb items={[{ label: 'সুযোগ হাব', to: '/opportunities' }, { label: o.titleBn }]} />
+      <Breadcrumb
+        items={[
+          { label: lang === 'bn' ? 'সুযোগ হাব' : 'Opportunity Hub', to: '/opportunities' },
+          { label: lang === 'bn' ? o.titleBn : o.titleEn },
+        ]}
+      />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 12 }}>
         <Chip tone={status === 'closed' ? 'outline' : status === 'closing-soon' ? 'gold' : 'blue'}>
           {t({ bn: OPPORTUNITY_STATUS_BN[status], en: OPPORTUNITY_STATUS_EN[status] })}

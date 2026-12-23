@@ -32,7 +32,8 @@ import {
   circularDomain,
   filterCirculars,
   formatDhakaDate,
-  isCircularVerified,
+  isAggregatorUrl,
+  isVerifiedFromOfficialSource,
   sortCirculars,
   type CircularApplicationStatus,
   type CircularFilters,
@@ -59,7 +60,7 @@ function CircularCard({ c, lang }: { c: JobCircular; lang: string }) {
   const { t } = useLanguage();
   const nowMs = Date.now();
   const status = circularApplicationStatus(c, nowMs);
-  const verified = isCircularVerified(c);
+  const verified = isVerifiedFromOfficialSource(c);
   const deadlineLine = circularDeadlineLine(c, nowMs);
   const showApply = canShowApply(c, nowMs);
   return (
@@ -70,6 +71,8 @@ function CircularCard({ c, lang }: { c: JobCircular; lang: string }) {
         </Chip>
         {verified ? (
           <Chip tone="blue">{t({ bn: 'সরকারি উৎসে যাচাইকৃত ✓', en: 'Verified from official source ✓' })}</Chip>
+        ) : isAggregatorUrl(c.officialUrl) ? (
+          <Chip tone="outline">{t({ bn: 'অ্যাগ্রিগেটর তালিকা থেকে — অফিসিয়াল উৎসে যাচাই হয়নি', en: 'From an aggregator listing — not verified from the official source' })}</Chip>
         ) : (
           <Chip tone="outline">{t({ bn: 'যাচাই করা হয়নি', en: 'Not verified' })}</Chip>
         )}
@@ -110,13 +113,27 @@ function CircularCard({ c, lang }: { c: JobCircular; lang: string }) {
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <dt style={{ color: 'var(--muted)', minWidth: 96 }}>{t({ bn: 'উৎস', en: 'Source' })}</dt>
-          <dd style={{ margin: 0 }}>{circularDomain(c.officialUrl)}</dd>
+          <dd style={{ margin: 0 }}>
+            {circularDomain(c.officialUrl)}
+            {isAggregatorUrl(c.officialUrl)
+              ? t({ bn: ' (অ্যাগ্রিগেটর তালিকা — নিয়োগকারী প্রতিষ্ঠানের নিজের সাইট নয়)', en: ' (aggregator listing — not the recruiting organisation’s own site)' })
+              : ''}
+          </dd>
         </div>
       </dl>
       <p style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '12px 0 0' }}>
         <LinkButton to={`/jobs/circulars/${c.docId}`} variant="outline">
           {t({ bn: 'বিস্তারিত দেখুন →', en: 'See details →' })}
         </LinkButton>
+        {jobExamBySlug(c.examSlug) ? (
+          <LinkButton to={`/jobs/${c.examSlug}`} variant="outline">
+            {t({ bn: 'এই পরীক্ষার প্রস্তুতি →', en: 'Prepare for this exam →' })}
+          </LinkButton>
+        ) : (
+          <LinkButton to="/jobs/common" variant="outline">
+            {t({ bn: 'কমন বিষয়ের প্রস্তুতি →', en: 'Common-subject preparation →' })}
+          </LinkButton>
+        )}
         {showApply && c.applyUrl ? (
           <a
             href={c.applyUrl}
@@ -229,8 +246,8 @@ export default function JobCircularsPage() {
     <PageShell titleBn="চাকরির বিজ্ঞপ্তি" titleEn="Job circulars" wide>
       <p style={{ margin: '0 0 16px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
         {t({
-          bn: 'সরকারি চাকরির বিজ্ঞপ্তি — সব তথ্য সরকারি উৎস থেকে। যাচাই না হলে "যাচাই করা হয়নি" লেখা থাকে; শেষ তারিখ না জানা থাকলে অনুমান করে দেখানো হয় না।',
-          en: 'Government job circulars — all information from official sources. Unverified items say so; an unknown deadline is never guessed.',
+          bn: 'সরকারি চাকরির বিজ্ঞপ্তি — প্রতিটির উৎস পাশে দেখানো আছে। অফিসিয়াল উৎসে যাচাই না হলে তা লেখা থাকে; অ্যাগ্রিগেটর তালিকা থেকে নেওয়া বিজ্ঞপ্তিকে অফিসিয়াল বলা হয় না। শেষ তারিখ না জানা থাকলে অনুমান করে দেখানো হয় না।',
+          en: 'Government job circulars — each item shows its source. Anything not verified from the official source says so; a circular taken from an aggregator listing is never called official. An unknown deadline is never guessed.',
         })}
       </p>
 
@@ -250,6 +267,7 @@ export default function JobCircularsPage() {
           style={{
             width: '100%',
             maxWidth: 480,
+            minHeight: 44,
             padding: '10px 12px',
             borderRadius: 8,
             border: '1px solid var(--border)',
@@ -271,18 +289,19 @@ export default function JobCircularsPage() {
         role="group"
         aria-label={t({ bn: 'পরীক্ষা', en: 'Exam' })}
       >
-        <Chip tone={filters.examSlug === null ? 'navy' : 'outline'}>
+        <Chip tone={filters.examSlug === null ? 'navy' : 'outline'} className="ev-job-filter-chip">
           <button
             type="button"
             onClick={() => updateParams({ exam: null })}
             className="ev-chip-btn"
+            aria-pressed={filters.examSlug === null}
           >
             {t({ bn: 'সব', en: 'All' })}
           </button>
         </Chip>
         {JOB_EXAMS.map((e) => (
-          <Chip key={e.slug} tone={filters.examSlug === e.slug ? 'navy' : 'outline'}>
-            <button type="button" onClick={() => updateParams({ exam: e.slug })} className="ev-chip-btn">
+          <Chip key={e.slug} tone={filters.examSlug === e.slug ? 'navy' : 'outline'} className="ev-job-filter-chip">
+            <button type="button" onClick={() => updateParams({ exam: e.slug })} className="ev-chip-btn" aria-pressed={filters.examSlug === e.slug}>
               {lang === 'bn' ? e.bn : e.en}
             </button>
           </Chip>
@@ -291,17 +310,18 @@ export default function JobCircularsPage() {
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
         {STATUS_FILTERS.map((s) => (
-          <Chip key={s.key ?? 'all'} tone={filters.status === s.key ? 'navy' : 'outline'}>
+          <Chip key={s.key ?? 'all'} tone={filters.status === s.key ? 'navy' : 'outline'} className="ev-job-filter-chip">
             <button
               type="button"
               onClick={() => updateParams({ status: s.key })}
               className="ev-chip-btn"
+              aria-pressed={filters.status === s.key}
             >
               {lang === 'bn' ? s.bn : s.en}
             </button>
           </Chip>
         ))}
-        <Chip tone={filters.verifiedOnly ? 'navy' : 'outline'}>
+        <Chip tone={filters.verifiedOnly ? 'navy' : 'outline'} className="ev-job-filter-chip">
           <button
             type="button"
             onClick={() => updateParams({ verified: filters.verifiedOnly ? null : '1' })}
@@ -316,7 +336,7 @@ export default function JobCircularsPage() {
       {dataError && (
         <AlertBox tone="error">
           {t({ bn: 'বিজ্ঞপ্তি লোড করা যায়নি — সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।', en: 'Could not load circulars — check your connection and try again.' })}{' '}
-          <button type="button" onClick={() => setRetryNonce((n) => n + 1)} style={{ all: 'unset', cursor: 'pointer', fontWeight: 700, textDecoration: 'underline' }}>
+          <button type="button" onClick={() => setRetryNonce((n) => n + 1)} style={{ all: 'unset', cursor: 'pointer', fontWeight: 700, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
             {t({ bn: 'আবার চেষ্টা করুন', en: 'Try again' })}
           </button>
         </AlertBox>

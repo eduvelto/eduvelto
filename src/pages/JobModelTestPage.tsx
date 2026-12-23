@@ -137,7 +137,7 @@ export default function JobModelTestPage() {
           </p>
         </Card>
       </Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 12 }}>
         {MODEL_TEST_KINDS.map((kind, i) => (
           <Reveal key={kind} delayMs={Math.min(i, 2) * 60}>
             <TypeCard kind={kind} />

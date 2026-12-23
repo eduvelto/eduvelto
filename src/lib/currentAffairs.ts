@@ -170,3 +170,32 @@ export function currentAffairsFreshness(
   if (todayDhakaKey === listDate) return 'today';
   return todayDhakaKey > listDate ? 'stale' : 'future';
 }
+
+/** Edition of a current-affairs item, mirroring newsEdition() in
+ * src/lib/news.ts without importing the full news bank into this
+ * slim module (23 Dec 2026 edition separation). A test pins this
+ * against newsEdition() for every slug present in both lists, so
+ * the two derivations cannot drift silently. */
+export type CurrentAffairsEdition = 'bangladesh' | 'world';
+
+const WORLD_CURRENT_AFFAIRS_CATEGORIES: ReadonlySet<string> = new Set([
+  'World Universities',
+  'Scholarships',
+  'International',
+  'World News',
+]);
+
+export function currentAffairsEdition(item: CurrentAffairsItem): CurrentAffairsEdition {
+  return WORLD_CURRENT_AFFAIRS_CATEGORIES.has(item.categoryEn) ? 'world' : 'bangladesh';
+}
+
+/** Items for one edition ('all' = the full daily list, as on the
+ * homepage). The News hub passes its selected edition so the daily
+ * list never mixes editions above the filtered feed. */
+export function currentAffairsByEdition(
+  edition: CurrentAffairsEdition | 'all',
+): CurrentAffairsItem[] {
+  return edition === 'all'
+    ? CURRENT_AFFAIRS_ITEMS
+    : CURRENT_AFFAIRS_ITEMS.filter((item) => currentAffairsEdition(item) === edition);
+}

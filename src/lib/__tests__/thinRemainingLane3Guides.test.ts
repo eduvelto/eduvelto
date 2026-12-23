@@ -45,13 +45,33 @@ const PROJECTED: Array<[string, ThinGuide, number, number]> = [
 describe('thinRemainingLane3Guides', () => {
   it('covers exactly the audited thin pages', () => {
     expect(Object.keys(OPPORTUNITY_GUIDES).sort()).toEqual([
+      'aalto-excellence-scholarship-2027',
+      'aspire-leaders-program-2027',
+      'au-emerging-global-leader-2027',
       'bpsc-non-cadre-2026',
+      'chinese-government-scholarship-2027',
       'commonwealth-shared-2027',
+      'eiffel-excellence-scholarship-2027',
+      'gates-cambridge-2027',
+      'global-ugrad-2027',
       'google-skillshop',
+      'isdb-icf-undergraduate-scholarship-2027',
+      'itm-antwerp-dgd-scholarship-2027',
       'kaggle-learn',
+      'kaust-fellowship-fall-2027',
+      'kth-scholarship-2027',
+      'ku-leuven-inspiring-outstanding-2027',
+      'minnesota-global-excellence-2027',
+      'paris-cite-smarts-up-2027',
+      'queen-elizabeth-commonwealth-2027',
+      'stipendium-hungaricum-2027',
+      'tue-scholarship-for-excellence-2027',
       'undrr-intern-pm-2026',
+      'unesco-internship-pool-2026',
+      'unfccc-remote-internship-2027',
       'unicef-writer-editor-2026',
       'upwork',
+      'waseda-gsaps-mext-2027',
     ]);
     expect(Object.keys(NU_GROUP_GUIDES).sort()).toEqual([
       'business',
@@ -64,7 +84,7 @@ describe('thinRemainingLane3Guides', () => {
       'ntrca',
       'primary-teacher',
     ]);
-    expect(ALL_LANE3_REMAINING_GUIDES).toHaveLength(17);
+    expect(ALL_LANE3_REMAINING_GUIDES).toHaveLength(37);
   });
 
   it('lifts every audited thin page to >=305 main words per locale', () => {
@@ -109,7 +129,15 @@ describe('thinRemainingLane3Guides', () => {
     ]).join(' ');
     expect(text).not.toMatch(/no-upload|never leaves|browser-processing/i);
     expect(text).not.toMatch(/যাচাইকৃত|NEEDS-REVIEW|verified/i);
-    // No digits at all: no new dates, fees, seats or counts.
-    expect(text).not.toMatch(/[0-9০-৯]/);
+    // Opportunity guides restate their own seed record's dates and
+    // conditions (23 Dec 2026 nearest-deadline batches), so digits
+    // are banned only in the non-opportunity guides, where no new
+    // dates, fees, seats or counts may be introduced.
+    const nonOpportunity = ALL_LANE3_REMAINING_GUIDES.filter(
+      ([slug]) => !slug.startsWith('opportunities/'),
+    )
+      .flatMap(([, g]) => [g.headingBn, g.headingEn, ...g.paragraphsBn, ...g.paragraphsEn, ...g.bulletsBn, ...g.bulletsEn])
+      .join(' ');
+    expect(nonOpportunity).not.toMatch(/[0-9০-৯]/);
   });
 });
