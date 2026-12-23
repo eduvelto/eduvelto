@@ -73,6 +73,9 @@ const BY_SLUG: Record<string, NewsPrepLink[]> = {
     store('cou-unit-b-arts-law-admission-question-bank', 'কুমিল্লা বিশ্ববিদ্যালয় B ইউনিট প্রশ্নব্যাংক', 'CoU Unit B question bank'),
     store('cou-unit-c-business-admission-question-bank', 'কুমিল্লা বিশ্ববিদ্যালয় C ইউনিট প্রশ্নব্যাংক', 'CoU Unit C question bank'),
   ],
+  'chittagong-university-ward-quota-permanently-cancelled-2026': ['a', 'b', 'b1', 'b2', 'c', 'd', 'd1'].map((u) =>
+    store(`chittagong-university-admission-question-bank-unit-${u}`, `চবি ${u.toUpperCase()} ইউনিট প্রশ্নব্যাংক`, `CU Unit ${u.toUpperCase()} question bank`),
+  ),
   'chittagong-university-admission-2026-27': ['a', 'b', 'b1', 'b2', 'c', 'd', 'd1'].map((u) =>
     store(`chittagong-university-admission-question-bank-unit-${u}`, `চবি ${u.toUpperCase()} ইউনিট প্রশ্নব্যাংক`, `CU Unit ${u.toUpperCase()} question bank`),
   ),

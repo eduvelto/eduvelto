@@ -103,6 +103,35 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'chittagong-university-ward-quota-permanently-cancelled-2026',
+    categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-23',
+    headlineBn: 'চট্টগ্রাম বিশ্ববিদ্যালয়ে ভর্তিতে পোষ্য (ওয়ার্ড) কোটা স্থায়ীভাবে বাতিল, ২০২৬–২৭ শিক্ষাবর্ষ থেকে থাকছে না',
+    headlineEn: 'Chittagong University Permanently Cancels Ward Quota in Admission, Effective from 2026-27 Session',
+    seoTitleBn: 'চবিতে পোষ্য কোটা স্থায়ীভাবে বাতিল',
+    seoTitleEn: 'CU Ward Quota Permanently Cancelled',
+    summaryBn: 'চট্টগ্রাম বিশ্ববিদ্যালয়ের সিন্ডিকেটের জরুরি সভায় প্রথম বর্ষ স্নাতক (সম্মান) ভর্তিতে পোষ্য (ওয়ার্ড) কোটার আসন ও সংশ্লিষ্ট নিয়ম স্থায়ীভাবে বাতিল করা হয়েছে। ফলে ২০২৬–২৭ শিক্ষাবর্ষের ভর্তি পরীক্ষায় এই কোটা থাকছে না।',
+    summaryEn: 'An emergency syndicate meeting of Chittagong University has permanently cancelled the seats and rules for the ward (dependent) quota in first-year undergraduate admission, so the quota will not apply in the 2026-27 session.',
+    storyBn: [
+      'চট্টগ্রাম বিশ্ববিদ্যালয়ের (চবি) প্রথম বর্ষ স্নাতক (সম্মান) শ্রেণিতে ভর্তির ক্ষেত্রে পোষ্য (ওয়ার্ড) কোটা স্থায়ীভাবে বাতিল করা হয়েছে। বুধবার, ২৩ ডিসেম্বর ২০২৬ সন্ধ্যা ৬টায় বিশ্ববিদ্যালয়ের ড. এ. আর. মল্লিক প্রশাসনিক ভবনে উপাচার্যের দপ্তরের সভাকক্ষে সিন্ডিকেটের ৫৬৯তম জরুরি সভা বসে এবং সেখানেই এই সিদ্ধান্ত চূড়ান্ত হয়। রাত পৌনে ৯টায় উপাচার্যের দপ্তরে আয়োজিত সংবাদ ব্রিফিংয়ে উপাচার্য অধ্যাপক ড. মোহাম্মদ আল-ফোরকান সিদ্ধান্তটি নিশ্চিত করেন।',
+      'সিদ্ধান্তটি এসেছে ধাপে ধাপে। ২২ ডিসেম্বর প্রথম বর্ষ ভর্তি কমিটির জরুরি সভা কোটা বাতিলের সুপারিশ করে, এরপর ২৩ ডিসেম্বর একাডেমিক কাউন্সিলের ২৫১তম সভার ৫৪ নম্বর সিদ্ধান্তে তা অনুমোদিত হয় এবং শেষে সিন্ডিকেট তা স্থায়ীভাবে কার্যকর করে। সিন্ডিকেটের কার্যবিবরণী অনুযায়ী পোষ্য কোটার জন্য নির্ধারিত আসন এবং এ-সংক্রান্ত সব নিয়ম বাতিল করা হয়েছে, অর্থাৎ ২০২৬–২৭ শিক্ষাবর্ষের স্নাতক ভর্তি পরীক্ষা থেকে এই কোটায় আর কোনো আসন থাকবে না। ভারপ্রাপ্ত রেজিস্ট্রারের স্বাক্ষরিত বিজ্ঞপ্তিতেও সিদ্ধান্তটি আনুষ্ঠানিকভাবে জানানো হয়েছে বলে প্রতিবেদনে বলা হয়েছে।',
+      'এই সিদ্ধান্তের পেছনে ছিল শিক্ষার্থীদের আন্দোলন। পোষ্য কোটা স্থায়ীভাবে বাতিলের দাবিতে টানা আন্দোলনের পর তিন শিক্ষার্থী — তাহসান হাবিব, এস এইচ সোহেল ও মো. মানিক প্রামাণিক — ২০ ডিসেম্বর বিকেল সাড়ে ৩টা থেকে প্রশাসনিক ভবনের সামনে আমরণ অনশনে বসেন। ভর্তি কমিটির সিদ্ধান্তের পরও তাঁরা সিন্ডিকেটের আনুষ্ঠানিক সিদ্ধান্ত ছাড়া অনশন না ভাঙার অবস্থানে ছিলেন, যাতে ভবিষ্যতে কোটা পুনর্বহালের সুযোগ না থাকে। চবিতে ভর্তিচ্ছুদের জন্য এখন জরুরি হলো ২০২৬–২৭ শিক্ষাবর্ষের চূড়ান্ত ভর্তি নির্দেশিকা প্রকাশিত হলে আসন ও আবেদনের শর্ত সেখান থেকে মিলিয়ে নেওয়া। এই খবরটি ২৩ ডিসেম্বর ২০২৬ প্রকাশিত দ্য ডেইলি ক্যাম্পাস, আজকের পত্রিকা ও আরটিভির প্রতিবেদনের তথ্য মিলিয়ে লেখা হয়েছে।',
+    ],
+    storyEn: [
+      'Chittagong University (CU) has permanently cancelled the ward (dependent) quota in admission to the first-year undergraduate (honours) programme. The decision was finalised at the 569th emergency meeting of the university syndicate, held at 6pm on Wednesday, 23 December 2026, in the meeting room of the Vice-Chancellor office in the Dr A. R. Mallik administrative building. Vice-Chancellor Professor Dr Mohammad Al-Forkan confirmed the decision at a press briefing in his office at 8:45pm that night.',
+      'The decision came in stages. An emergency meeting of the first-year admission committee recommended cancelling the quota on 22 December, the 251st meeting of the Academic Council approved it through its decision number 54 on 23 December, and the syndicate then made it permanent. Under the syndicate proceedings, both the seats reserved for the ward quota and the rules governing it have been abolished, so no seats will be kept under this quota in the undergraduate admission test for the 2026-27 session. Reports also say the decision was formally announced in a notice signed by the acting registrar.',
+      'The decision followed a student movement. After days of protest demanding permanent cancellation of the quota, three students — Tahsan Habib, S. H. Sohel and Md Manik Pramanik — began a hunger strike unto death in front of the administrative building at 3:30pm on 20 December. Even after the admission committee decision, they held out for a formal syndicate decision so the quota could not be restored in future. Applicants to CU should now check the final admission guidelines for the 2026-27 session when they are published, and confirm seat arrangements and application conditions from that document. This report is based on coverage published on 23 December 2026 by The Daily Campus, Ajker Patrika and RTV.',
+    ],
+    uncertaintyBn: 'বাতিল হওয়া কোটার আসনগুলো কীভাবে পুনর্বণ্টন করা হবে, তা প্রতিবেদনগুলোতে বলা হয়নি। ২০২৬–২৭ শিক্ষাবর্ষের চূড়ান্ত ভর্তি নির্দেশিকা প্রকাশিত হলে আসনের হিসাব সেখান থেকে নিশ্চিত করুন।',
+    uncertaintyEn: 'The reports do not say how the cancelled quota seats will be redistributed. Confirm the seat arrangement from the final 2026-27 admission guidelines when they are published.',
+    sourceNameBn: 'দ্য ডেইলি ক্যাম্পাস (২৩ ডিসেম্বর ২০২৬)', sourceNameEn: 'The Daily Campus (23 December 2026)',
+    sourceUrl: 'https://thedailycampus.com/universities/288699/amp',
+    additionalSources: [
+      { nameBn: 'আজকের পত্রিকা (২৩ ডিসেম্বর ২০২৬)', nameEn: 'Ajker Patrika (23 December 2026)', url: 'https://www.ajkerpatrika.com/bangladesh/chattogram/ajpmrbzcjxmet' },
+      { nameBn: 'আরটিভি (২৩ ডিসেম্বর ২০২৬)', nameEn: 'RTV (23 December 2026)', url: 'https://rtvonline.com/education/campus/423138' },
+    ],
+    verifiedDate: '2026-12-23',
+  },
+  {
     slug: 'nu-degree-pass-first-release-slip-2025-26',
     categoryBn: 'ভর্তি', categoryEn: 'Admissions', date: '2026-12-23',
     headlineBn: 'জাতীয় বিশ্ববিদ্যালয় ডিগ্রি (পাস) ১ম রিলিজ স্লিপের আবেদন আজ বিকেল ৪টা থেকে, শেষ ১২ জানুয়ারি',
