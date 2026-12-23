@@ -14,10 +14,12 @@ const INDEX = SEARCH_INDEX as unknown as readonly { w: string; bn: string }[];
 describe('dictionary related-word internal links', () => {
   it('thin set lookup is case-insensitive and exact', () => {
     // 'the'/'these'/'those' were lifted out of thin 22 Dec 2026;
-    // proper names are the remaining thin set (Sara still thin;
-    // Sydney left thin 22 Dec 2026 via synonyms-160/collocations-98).
-    expect(isThinDictionaryWord('sara')).toBe(true);
-    expect(isThinDictionaryWord('SARA')).toBe(true);
+    // Sydney left thin 22 Dec 2026 via synonyms-160/collocations-98;
+    // Sara left thin 23 Dec 2026 via collocations-99. Only Du
+    // remains thin (no IPA — pronunciation varies by origin).
+    expect(isThinDictionaryWord('sara')).toBe(false);
+    expect(isThinDictionaryWord('du')).toBe(true);
+    expect(isThinDictionaryWord('DU')).toBe(true);
     expect(isThinDictionaryWord('sydney')).toBe(false);
     expect(isThinDictionaryWord('the')).toBe(false);
     expect(isThinDictionaryWord('book')).toBe(false);

@@ -1291,7 +1291,10 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // 13 after the 22 Dec 2026 enrichment batches (generated
     // dictionaryThinWords.ts: 13 thin of 6,865, all proper nouns
     // Allan...Sara; fatigue/gastric/etc. below are complete now).
-    expect(thinSlugs.size).toBe(13);
+    // 1 after collocations batch 99 (23 Dec 2026): genuine fixed
+    // phrases lifted 12 of the 13 proper names; only Du stays thin
+    // (no IPA — pronunciation varies by origin, not invented).
+    expect(thinSlugs.size).toBe(1);
     expect(thinSlugs.has('color')).toBe(false);
     expect(thinSlugs.has('communist')).toBe(false);
     expect(thinSlugs.has('developed')).toBe(false);
@@ -1308,8 +1311,10 @@ describe('getDictionaryWordPaths — World Dictionary (30 Nov 2026)', () => {
     // aah/the were thin in the 83 set; both are complete in the
     // 22 Dec generated set — the 13 remaining thin are proper nouns.
     expect(thinSlugs.has('aah')).toBe(false);
-    expect(thinSlugs.has('allan')).toBe(true);
-    expect(thinSlugs.has('sara')).toBe(true);
+    // Batch 99 (23 Dec 2026) lifted allan/sara; only du stays thin.
+    expect(thinSlugs.has('allan')).toBe(false);
+    expect(thinSlugs.has('sara')).toBe(false);
+    expect(thinSlugs.has('du')).toBe(true);
     expect(thinSlugs.has('academic')).toBe(false);
     expect(thinSlugs.has('across')).toBe(false);
     expect(thinSlugs.has('after')).toBe(false);
