@@ -123,20 +123,23 @@ export default function WordMatchingGame() {
             </p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <div style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
+            <div style={{ display: 'grid', gap: 8, alignContent: 'start', minWidth: 0 }}>
               {left.map((en) => (
                 <button
                   key={en}
                   type="button"
                   disabled={matched.has(en)}
+                  aria-pressed={pickedLeft === en}
+                  aria-label={matched.has(en) ? `${en} — ${lang === 'bn' ? 'মিলেছে' : 'matched'}` : undefined}
                   onClick={() => setPickedLeft(en)}
                   className={`ev-speak-match${pickedLeft === en ? ' ev-speak-match--picked' : ''}${matched.has(en) ? ' ev-speak-match--done' : ''}`}
                 >
                   {en}
+                  {matched.has(en) ? ' ✓' : ''}
                 </button>
               ))}
             </div>
-            <div style={{ display: 'grid', gap: 8, alignContent: 'start' }}>
+            <div style={{ display: 'grid', gap: 8, alignContent: 'start', minWidth: 0 }}>
               {right.map((bn) => {
                 const doneFor = pairs.some((p) => p.bn === bn && matched.has(p.en));
                 return (
@@ -148,6 +151,7 @@ export default function WordMatchingGame() {
                     className={`ev-speak-match${doneFor ? ' ev-speak-match--done' : ''}`}
                   >
                     {bn}
+                    {doneFor ? ' ✓' : ''}
                   </button>
                 );
               })}

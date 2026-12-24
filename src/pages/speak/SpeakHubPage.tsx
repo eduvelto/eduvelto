@@ -61,7 +61,7 @@ function FirstWinCard({
     <Card>
       <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
         <MithuMascot mood={done ? 'cheering' : 'happy'} size={72} />
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 700, color: 'var(--heading)', fontSize: 17, marginBottom: 4 }}>
             {done
               ? lang === 'bn'
@@ -103,6 +103,7 @@ function FirstWinCard({
                         playSpeakWrong();
                       }
                     }}
+                    aria-label={`${opt}${picked !== null && i === question.answerIndex ? ` — ${lang === 'bn' ? 'সঠিক উত্তর' : 'correct answer'}` : picked === i ? ` — ${lang === 'bn' ? 'আপনার উত্তর, ভুল' : 'your answer, wrong'}` : ''}`}
                     style={
                       picked === i
                         ? i === question.answerIndex
@@ -112,6 +113,7 @@ function FirstWinCard({
                     }
                   >
                     {opt}
+                    {picked !== null && i === question.answerIndex ? ' ✓' : picked === i ? ' ✗' : ''}
                   </button>
                 ))}
               </div>
@@ -185,7 +187,7 @@ function ReminderCard({ state, onChanged }: { state: SpeakState; onChanged: (nex
         </label>
         <input type="time" value={state.reminderTime} aria-label={lang === 'bn' ? 'মনে-করানোর সময়' : 'Reminder time'}
           onChange={(e) => { if (e.target.value) onChanged(setReminder(state, { time: e.target.value })); }}
-          style={{ minHeight: 44, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 16, background: 'var(--surface)', color: 'var(--heading)' }} />
+          style={{ minHeight: 44, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--muted)', fontSize: 16, background: 'var(--surface)', color: 'var(--heading)' }} />
         {state.reminderEnabled && typeof Notification !== 'undefined' && Notification.permission === 'default' ? (
           <button type="button" className="ev-speak-option" style={{ padding: '8px 14px', width: 'auto', textAlign: 'center' }}
             onClick={() => { void Notification.requestPermission(); }}>

@@ -122,13 +122,16 @@ export interface LinkButtonProps {
    * or { liveExam: ... } so the mock intro can show the Live Exam
    * context (variantId, overlap, small-bank notice). */
   state?: unknown;
+  /** Accessible name when the visible label repeats (e.g. every
+      card's "Play" / "Start" button in a list). */
+  ariaLabel?: string;
 }
 
 /** A router Link styled exactly like a Button (same sizes, states, touch target). */
 export function LinkButton(props: LinkButtonProps) {
-  const { to, variant = 'primary', size = 'md', children, className = '', state } = props;
+  const { to, variant = 'primary', size = 'md', children, className = '', state, ariaLabel } = props;
   return (
-    <Link to={to} state={state} className={`ev-btn ${variantClass[variant]} ${sizeClass[size]} ${className}`.trim()}>
+    <Link to={to} state={state} aria-label={ariaLabel} className={`ev-btn ${variantClass[variant]} ${sizeClass[size]} ${className}`.trim()}>
       {children}
     </Link>
   );

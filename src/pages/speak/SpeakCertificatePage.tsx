@@ -217,7 +217,7 @@ export default function SpeakCertificatePage() {
       return (
         <Card key={unitId}>
           <h2 style={{ fontSize: 19, margin: '0 0 8px', color: 'var(--heading)' }}>{title}</h2>
-          <p style={{ margin: 0, color: 'var(--error)', fontSize: 14 }}>{state.error}</p>
+          <p role="alert" style={{ margin: 0, color: 'var(--error)', fontSize: 14 }}>{state.error}</p>
         </Card>
       );
     }
@@ -241,13 +241,16 @@ export default function SpeakCertificatePage() {
               ref={(el2) => {
                 previewRefs.current[unitId] = el2;
               }}
+              role="img"
+              aria-label={lang === 'bn' ? `${title} সার্টিফিকেটের preview` : `${title} certificate preview`}
               style={{ margin: '12px 0' }}
             />
             {canvasError !== '' && (
-              <p style={{ color: 'var(--error)', fontSize: 14 }}>{canvasError}</p>
+              <p role="alert" style={{ color: 'var(--error)', fontSize: 14 }}>{canvasError}</p>
             )}
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <Button
+                aria-label={lang === 'bn' ? `${title} সার্টিফিকেট PDF ডাউনলোড করুন` : `Download ${title} certificate PDF`}
                 disabled={canvasBusy}
                 onClick={async () => {
                   const canvas = canvasRefs.current[unitId];
@@ -260,7 +263,10 @@ export default function SpeakCertificatePage() {
               >
                 {lang === 'bn' ? 'PDF ডাউনলোড করুন' : 'Download PDF'}
               </Button>
-              <Button onClick={() => window.print()}>
+              <Button
+                aria-label={lang === 'bn' ? `${title} সার্টিফিকেট প্রিন্ট করুন` : `Print ${title} certificate`}
+                onClick={() => window.print()}
+              >
                 {lang === 'bn' ? 'প্রিন্ট করুন' : 'Print'}
               </Button>
             </div>
@@ -273,7 +279,7 @@ export default function SpeakCertificatePage() {
                 : 'You are eligible! All lessons are done and your exam score is 70% or more.'}
             </AlertBox>
             <label style={{ display: 'block', marginTop: 12, fontSize: 14, lineHeight: 1.7 }}>
-              {lang === 'bn' ? 'সার্টিফিকেটে যে নাম থাকবে' : 'Name on the certificate'}
+              {lang === 'bn' ? `${title} সার্টিফিকেটে যে নাম থাকবে` : `Name on the ${title} certificate`}
               <input
                 type="text"
                 value={name}
@@ -281,11 +287,12 @@ export default function SpeakCertificatePage() {
                 style={{
                   display: 'block',
                   width: '100%',
+                  boxSizing: 'border-box',
                   marginTop: 6,
                   minHeight: 44,
                   padding: '10px 12px',
                   borderRadius: 8,
-                  border: '1px solid var(--hatch-widget-border, #ccc)',
+                  border: '1px solid var(--muted)',
                   background: 'var(--surface)',
                   color: 'var(--heading)',
                   fontSize: 16,
@@ -294,6 +301,7 @@ export default function SpeakCertificatePage() {
             </label>
             <div style={{ marginTop: 12 }}>
               <Button
+                aria-label={lang === 'bn' ? `${title} সার্টিফিকেট নিন` : `Get my ${title} certificate`}
                 onClick={() => handleIssue(unit)}
                 disabled={issuing !== null || name.trim() === ''}
               >
@@ -307,7 +315,7 @@ export default function SpeakCertificatePage() {
               </Button>
             </div>
             {issueError !== '' && (
-              <p style={{ color: 'var(--error)', fontSize: 14, marginTop: 8 }}>{issueError}</p>
+              <p role="alert" style={{ color: 'var(--error)', fontSize: 14, marginTop: 8 }}>{issueError}</p>
             )}
           </>
         ) : (

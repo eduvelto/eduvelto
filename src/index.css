@@ -304,6 +304,18 @@ html[data-theme="dark"] .ev-speak-option--wrong,
 html[data-theme="dark"] .ev-speak-feedback--wrong {
   background: #3d1a1a;
 }
+/* Lane 6 QA2 (24 Dec 2026): the fixed #b3261e wrong/shake border is
+   2.22:1 on the dark card; --error's dark twin is 7.11:1 there and
+   7.56:1 on the dark error tint. Locked-node white text on the
+   lightened dark --muted was 2.24:1; dark ink on it is 6.53:1. */
+html[data-theme="dark"] .ev-speak-option--wrong,
+html[data-theme="dark"] .ev-speak-feedback--wrong,
+html[data-theme="dark"] .ev-speak-match--shake {
+  border-color: var(--error);
+}
+html[data-theme="dark"] .ev-speak-node--locked .ev-speak-node__circle {
+  color: #142b3b;
+}
 /* Navy chip: the job theme lightens --forest in dark mode (#5b8bc0),
    dropping white chip text to 3.56:1. Keep the chip navy. */
 html[data-theme="dark"] .ev-chip-navy {
@@ -5509,7 +5521,11 @@ html[data-theme="dark"] .ev-job-nav-btn:focus-visible {
   min-height: 44px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid var(--amber);
+  /* --amber-deep, not --amber: gold border is 2.04:1 on the soft
+     fill in light mode; amber-deep is 5.02:1 light / 7.98:1 dark
+     (Lane 6 QA2, 24 Dec 2026). Same swap on every speak control
+     below that drew its only boundary in --amber. */
+  border: 1px solid var(--amber-deep);
   background: var(--amber-soft);
   color: var(--heading);
   font-size: 14px;
@@ -5546,7 +5562,7 @@ span.ev-listen-btn--icon {
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid var(--amber);
+  border: 1px solid var(--amber-deep);
   background: var(--amber-soft);
   color: var(--heading);
   font-size: 18px;
@@ -5574,7 +5590,7 @@ span.ev-listen-btn--icon {
   background: var(--card-subtle);
   margin-bottom: 8px;
 }
-.ev-dialogue-line--a { border-left: 3px solid var(--amber); }
+.ev-dialogue-line--a { border-left: 3px solid var(--amber-deep); }
 .ev-dialogue-line--b { border-left: 3px solid var(--forest, #166534); }
 .ev-dialogue-speaker {
   flex: none;
@@ -5587,7 +5603,7 @@ span.ev-listen-btn--icon {
 .ev-dialogue-meaning { font-size: 14px; color: var(--muted); margin-top: 2px; }
 .ev-speak-see {
   padding: 12px;
-  border: 1px solid var(--amber);
+  border: 1px solid var(--amber-deep);
   border-radius: 10px;
   background: var(--card);
   margin-bottom: 10px;
@@ -5624,7 +5640,7 @@ span.ev-listen-btn--icon {
   min-height: 44px;
   padding: 8px 14px;
   border-radius: 8px;
-  border: 1px solid var(--amber);
+  border: 1px solid var(--amber-deep);
   background: var(--card);
   color: var(--heading);
   font-size: 15px;
@@ -5672,7 +5688,7 @@ span.ev-listen-btn--icon {
   overflow-wrap: anywhere;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid var(--amber);
+  border: 1px solid var(--amber-deep);
   background: transparent;
   color: var(--heading);
   font-size: 13px;
@@ -5705,7 +5721,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   font-weight: 800;
   color: #fff;
   background: var(--forest, #166534);
-  border: 3px solid var(--amber);
+  border: 3px solid var(--amber-deep);
 }
 .ev-speak-node__circle--done { background: var(--amber); color: var(--heading); }
 .ev-speak-node--locked .ev-speak-node__circle { background: var(--muted); border-color: var(--muted); }
@@ -5726,7 +5742,11 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   text-align: left;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  /* --muted boundary (6.32:1 light / 6.49:1 dark): the old
+     --hatch-widget-border was 1.23:1 on the white card and the
+     option fill is white-on-white, so the border is the only
+     thing identifying the control (Lane 6 QA2, 24 Dec 2026). */
+  border: 2px solid var(--muted);
   background: var(--hatch-widget-surface, #fff);
   color: var(--heading);
   font-size: 16px;
@@ -5741,7 +5761,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   margin-top: 16px;
   padding: 14px 16px;
   border-radius: 12px;
-  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  border: 2px solid var(--muted);
   background: var(--hatch-widget-surface, #fff);
   color: var(--heading);
 }
@@ -5776,17 +5796,20 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   box-sizing: border-box;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  border: 2px solid var(--muted);
   background: var(--hatch-widget-surface, #fff);
   color: var(--heading);
   font-size: 16px;
 }
-.ev-speak-input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+/* --amber-deep, not --amber: the gold outline is ~2:1 on the light
+   card (focus indicator needs 3:1); amber-deep carries an AA dark
+   twin, so one token works in both themes (Lane 6 QA2, 24 Dec 2026). */
+.ev-speak-input:focus { outline: 2px solid var(--amber-deep); border-color: var(--amber-deep); }
 .ev-speak-blank {
   display: inline-block;
   min-width: 72px;
   padding: 0 8px;
-  border-bottom: 2px dashed var(--amber);
+  border-bottom: 2px dashed var(--amber-deep);
   color: var(--forest, #166534);
   font-weight: 800;
   text-align: center;
@@ -5794,7 +5817,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
 .ev-speak-match {
   padding: 12px 10px;
   border-radius: 12px;
-  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  border: 2px solid var(--muted);
   background: var(--hatch-widget-surface, #fff);
   color: var(--heading);
   font-size: 15px;
@@ -5815,7 +5838,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   padding: 12px 14px;
   margin-bottom: 12px;
   border-radius: 12px;
-  border: 2px dashed var(--hatch-widget-border, #e3ddd0);
+  border: 2px dashed var(--muted);
   font-size: 17px;
   font-weight: 700;
   color: var(--heading);
@@ -5860,7 +5883,7 @@ a.ev-speak-node:focus-visible {
 .ev-speak-banner {
   padding: 12px 16px;
   border-radius: 12px;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--amber-deep);
   background: var(--amber-soft);
   color: var(--heading);
   font-size: 15px;
@@ -5896,7 +5919,7 @@ a.ev-speak-node:focus-visible {
   gap: 4px;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  border: 2px solid var(--muted);
   background: var(--hatch-widget-surface-muted, #f7f5ef);
   color: var(--heading);
   font-size: 13px;
@@ -5904,7 +5927,7 @@ a.ev-speak-node:focus-visible {
   text-align: center;
   opacity: 1;
 }
-.ev-speak-badge--on { border-color: var(--amber); background: var(--amber-soft); color: var(--heading); opacity: 1; }
+.ev-speak-badge--on { border-color: var(--amber-deep); background: var(--amber-soft); color: var(--heading); opacity: 1; }
 .ev-speak-option--ok { border-color: var(--forest, #166534); background: #e6f4ea; }
 .ev-speak-quest { display: flex; flex-wrap: wrap; gap: 6px; }
 .ev-speak-quest__step {
@@ -5918,7 +5941,7 @@ a.ev-speak-node:focus-visible {
   font-weight: 800;
   color: var(--muted);
   background: var(--hatch-widget-surface-muted, #f7f5ef);
-  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  border: 2px solid var(--muted);
 }
 .ev-speak-quest__step--done { background: var(--amber); color: var(--heading); border-color: var(--amber); }
 .ev-speak-quest__step--current { border-color: var(--forest, #166534); color: var(--heading); animation: ev-speak-pulse 1.6s ease-in-out infinite; }
@@ -5943,7 +5966,7 @@ a.ev-speak-node:focus-visible {
 .ev-speak-board__stop {
   aspect-ratio: 1;
   border-radius: 12px;
-  border: 2px solid var(--hatch-widget-border, #e3ddd0);
+  border: 2px solid var(--muted);
   background: var(--hatch-widget-surface-muted, #f7f5ef);
   color: var(--heading);
   font-size: 18px;
@@ -5954,7 +5977,7 @@ a.ev-speak-node:focus-visible {
   position: relative;
 }
 .ev-speak-board__stop--done { background: var(--home-tint-green); border-color: var(--forest, #166534); }
-.ev-speak-board__stop--current { border-color: var(--amber); background: var(--amber-soft); animation: ev-speak-pulse 1.6s ease-in-out infinite; }
+.ev-speak-board__stop--current { border-color: var(--amber-deep); background: var(--amber-soft); animation: ev-speak-pulse 1.6s ease-in-out infinite; }
 .ev-speak-board__mithu { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 
 /* Lane4 22 Dec 2026 — P6 skip link + P9 mobile tap targets (header). */

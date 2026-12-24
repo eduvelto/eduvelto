@@ -139,11 +139,15 @@ export default function SpeedQuizGame() {
             <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
               {lang === 'bn' ? `প্রশ্ন ${index + 1} / ${ROUNDS}` : `Question ${index + 1} / ${ROUNDS}`}
             </p>
-            <span style={{ fontSize: 15, fontWeight: 700, color: timeLeft <= 3 ? 'var(--error)' : 'var(--heading)' }}>
+            <span
+              role="img"
+              aria-label={lang === 'bn' ? `${timeLeft} সেকেন্ড বাকি` : `${timeLeft} seconds left`}
+              style={{ fontSize: 15, fontWeight: 700, color: timeLeft <= 3 ? 'var(--error)' : 'var(--heading)', whiteSpace: 'nowrap' }}
+            >
               ⏱ {timeLeft}s
             </span>
           </div>
-          <div className="ev-speak-track">
+          <div className="ev-speak-track" aria-hidden="true">
             <div className="ev-speak-track__line" />
             <div className="ev-speak-track__runner" style={{ left: `${progress}%` }}>
               <MithuMascot mood="happy" size={48} />
@@ -161,8 +165,10 @@ export default function SpeedQuizGame() {
                 disabled={picked !== null}
                 onClick={() => pick(i)}
                 className={`ev-speak-option${picked === i ? (i === q.answerIndex ? ' ev-speak-option--ok' : ' ev-speak-option--wrong') : ''}${picked !== null && i === q.answerIndex ? ' ev-speak-option--ok' : ''}`}
+                aria-label={`${opt}${picked !== null && i === q.answerIndex ? ` — ${lang === 'bn' ? 'সঠিক উত্তর' : 'correct answer'}` : picked === i ? ` — ${lang === 'bn' ? 'আপনার উত্তর, ভুল' : 'your answer, wrong'}` : ''}`}
               >
                 {opt}
+                {picked !== null && i === q.answerIndex ? ' ✓' : picked === i ? ' ✗' : ''}
               </button>
             ))}
           </div>

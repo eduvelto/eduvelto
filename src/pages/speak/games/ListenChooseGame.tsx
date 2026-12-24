@@ -117,8 +117,10 @@ export default function ListenChooseGame() {
                 disabled={picked !== null}
                 onClick={() => pick(i)}
                 className={`ev-speak-option${picked === i ? (opt === sentence.en ? ' ev-speak-option--ok' : ' ev-speak-option--wrong') : ''}${picked !== null && opt === sentence.en ? ' ev-speak-option--ok' : ''}`}
+                aria-label={`${opt}${picked !== null && opt === sentence.en ? ` — ${lang === 'bn' ? 'সঠিক উত্তর' : 'correct answer'}` : picked === i ? ` — ${lang === 'bn' ? 'আপনার উত্তর, ভুল' : 'your answer, wrong'}` : ''}`}
               >
                 {opt}
+                {picked !== null && opt === sentence.en ? ' ✓' : picked === i ? ' ✗' : ''}
               </button>
             ))}
           </div>

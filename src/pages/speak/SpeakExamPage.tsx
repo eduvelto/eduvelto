@@ -173,15 +173,19 @@ export default function SpeakExamPage({ unit: unitSlug }: { unit: string }) {
                       key={oi}
                       type="button"
                       disabled={submitted}
+                      aria-pressed={chosen === oi}
                       onClick={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
                       style={{
                         textAlign: 'left',
+                        minHeight: 44,
                         padding: '10px 12px',
                         borderRadius: 8,
+                        color: 'var(--heading)',
+                        overflowWrap: 'anywhere',
                         border: isAnswer
-                          ? '2px solid green'
+                          ? '2px solid var(--success)'
                           : isChosenWrong
-                            ? '2px solid red'
+                            ? '2px solid var(--error)'
                             : chosen === oi
                               ? '2px solid var(--hatch-widget-accent, #1a73e8)'
                               : '1px solid var(--hatch-widget-border, #ccc)',

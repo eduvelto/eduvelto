@@ -35,10 +35,15 @@ export interface CaptionStyle {
 }
 
 // Original Eduvelto presets (not copied from any product).
+// Background alphas are floored so caption text stays >= 4.5:1 and
+// the highlighted word >= 3:1 even over a pure-white video frame
+// (measured 24 Dec 2026 QA2; gold-pop was 3.14:1 / 1.50:1 at 0.45).
+// Only minimal/outline sit below that — they rely on the dark text
+// outline (captionTextNeedsOutline) instead of a background box.
 export const CAPTION_STYLES: CaptionStyle[] = [
   { id: 'edu-green', nameBn: 'এডুভেল্টো সবুজ', nameEn: 'Eduvelto Green', color: '#ffffff', highlight: '#d9a441', bg: 'rgba(10,61,44,0.82)', fontScale: 0.052, bold: true },
   { id: 'classic', nameBn: 'ক্লাসিক সাদা', nameEn: 'Classic White', color: '#ffffff', highlight: '#ffe066', bg: 'rgba(0,0,0,0.65)', fontScale: 0.05, bold: true },
-  { id: 'gold-pop', nameBn: 'সোনালি পপ', nameEn: 'Gold Pop', color: '#fff7e0', highlight: '#d9a441', bg: 'rgba(0,0,0,0.45)', fontScale: 0.058, bold: true },
+  { id: 'gold-pop', nameBn: 'সোনালি পপ', nameEn: 'Gold Pop', color: '#fff7e0', highlight: '#d9a441', bg: 'rgba(0,0,0,0.68)', fontScale: 0.058, bold: true },
   { id: 'cream-card', nameBn: 'ক্রিম কার্ড', nameEn: 'Cream Card', color: '#0a3d2c', highlight: '#8a6100', bg: 'rgba(244,241,233,0.94)', fontScale: 0.048, bold: false },
   { id: 'minimal', nameBn: 'মিনিমাল', nameEn: 'Minimal', color: '#ffffff', highlight: '#ffffff', bg: 'rgba(0,0,0,0.0)', fontScale: 0.046, bold: false },
 ];
@@ -392,11 +397,11 @@ export function silenceSavings(segments: SilenceSegment[], keepPadSec = 0.15): n
 
 /** Extra original presets; total style choices in the UI. */
 const EXTRA_STYLES: Array<[string, string, string, string, string, string, number, boolean]> = [
-  ['neon-green', 'নিয়ন সবুজ', 'Neon Green', '#eaffea', '#39ff88', 'rgba(0,30,15,0.55)', 0.055, true],
-  ['sunset', 'সূর্যাস্ত', 'Sunset', '#ffffff', '#ffd166', 'rgba(90,20,40,0.6)', 0.055, true],
+  ['neon-green', 'নিয়ন সবুজ', 'Neon Green', '#eaffea', '#39ff88', 'rgba(0,30,15,0.64)', 0.055, true],
+  ['sunset', 'সূর্যাস্ত', 'Sunset', '#ffffff', '#ffd166', 'rgba(90,20,40,0.66)', 0.055, true],
   ['ocean', 'সমুদ্র নীল', 'Ocean Blue', '#ffffff', '#7dd3fc', 'rgba(8,47,73,0.7)', 0.052, true],
-  ['rose', 'গোলাপি', 'Rose', '#fff1f2', '#fda4af', 'rgba(80,7,36,0.6)', 0.052, true],
-  ['violet', 'বেগুনি', 'Violet', '#f5f3ff', '#c4b5fd', 'rgba(46,16,101,0.65)', 0.052, true],
+  ['rose', 'গোলাপি', 'Rose', '#fff1f2', '#fda4af', 'rgba(80,7,36,0.7)', 0.052, true],
+  ['violet', 'বেগুনি', 'Violet', '#f5f3ff', '#c4b5fd', 'rgba(46,16,101,0.7)', 0.052, true],
   ['mono-box', 'সাদা-কালো বক্স', 'Mono Box', '#111111', '#0a3d2c', 'rgba(255,255,255,0.95)', 0.05, true],
   ['yellow-black', 'হলুদ-কালো', 'Yellow Black', '#111111', '#92400e', 'rgba(253,224,71,0.95)', 0.055, true],
   ['red-alert', 'লাল সতর্ক', 'Red Alert', '#ffffff', '#fde68a', 'rgba(153,27,27,0.75)', 0.055, true],
@@ -405,10 +410,10 @@ const EXTRA_STYLES: Array<[string, string, string, string, string, string, numbe
   ['paper', 'কাগজ', 'Paper', '#1f2937', '#92400e', 'rgba(254,249,195,0.95)', 0.048, false],
   ['sky-card', 'আকাশ কার্ড', 'Sky Card', '#0c4a6e', '#0369a1', 'rgba(224,242,254,0.95)', 0.05, false],
   ['lime-pop', 'লাইম পপ', 'Lime Pop', '#1a2e05', '#3f6212', 'rgba(217,249,157,0.95)', 0.055, true],
-  ['berry', 'বেরি', 'Berry', '#ffffff', '#f0abfc', 'rgba(112,26,117,0.65)', 0.052, true],
+  ['berry', 'বেরি', 'Berry', '#ffffff', '#f0abfc', 'rgba(112,26,117,0.78)', 0.052, true],
   ['slate', 'স্লেট', 'Slate', '#f8fafc', '#fbbf24', 'rgba(51,65,85,0.8)', 0.05, true],
   ['mint', 'মিন্ট', 'Mint', '#052e16', '#166534', 'rgba(220,252,231,0.95)', 0.05, false],
-  ['big-bold', 'বড় বোল্ড', 'Big Bold', '#ffffff', '#d9a441', 'rgba(0,0,0,0.35)', 0.07, true],
+  ['big-bold', 'বড় বোল্ড', 'Big Bold', '#ffffff', '#d9a441', 'rgba(0,0,0,0.68)', 0.07, true],
   ['small-clean', 'ছোট পরিষ্কার', 'Small Clean', '#ffffff', '#fde68a', 'rgba(0,0,0,0.55)', 0.04, false],
   ['outline', 'আউটলাইন', 'Outline', '#ffffff', '#d9a441', 'rgba(0,0,0,0.25)', 0.058, true],
 ];

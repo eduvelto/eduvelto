@@ -62,7 +62,7 @@ export default function SentenceBuilder({ sentences }: SentenceBuilderProps) {
           en: 'Put the words in the right order — click a placed word to take it back.',
         })}
       </p>
-      <div className="ev-sentence-builder__pool" aria-label={t({ bn: 'শব্দের তালিকা', en: 'Words' })}>
+      <div className="ev-sentence-builder__pool" role="group" aria-label={t({ bn: 'শব্দের তালিকা', en: 'Words' })}>
         {shuffled.map(({ w, i }) => {
           const used = picked.includes(i);
           return (
@@ -78,7 +78,7 @@ export default function SentenceBuilder({ sentences }: SentenceBuilderProps) {
           );
         })}
       </div>
-      <div className="ev-sentence-builder__built">
+      <div className="ev-sentence-builder__built" aria-live="polite">
         {picked.length === 0 ? (
           <span className="ev-sentence-builder__empty">
             {t({ bn: 'আপনার বাক্য এখানে আসবে…', en: 'Your sentence will appear here…' })}
@@ -89,6 +89,7 @@ export default function SentenceBuilder({ sentences }: SentenceBuilderProps) {
               key={`${i}-${pos}`}
               type="button"
               className="ev-sentence-builder__word ev-sentence-builder__word--placed"
+              aria-label={t({ bn: `${words[i]} ফেরত নিন`, en: `Take back ${words[i]}` })}
               onClick={() => toggleWord(i)}
             >
               {words[i]}
@@ -110,12 +111,12 @@ export default function SentenceBuilder({ sentences }: SentenceBuilderProps) {
         </button>
       </div>
       {checked === 'correct' && (
-        <p className="ev-sentence-builder__result ev-sentence-builder__result--ok">
+        <p className="ev-sentence-builder__result ev-sentence-builder__result--ok" role="status">
           {t({ bn: 'সঠিক হয়েছে! বাক্যটি:', en: 'Correct! The sentence is:' })} “{model}”
         </p>
       )}
       {checked === 'wrong' && (
-        <p className="ev-sentence-builder__result ev-sentence-builder__result--no">
+        <p className="ev-sentence-builder__result ev-sentence-builder__result--no" role="status">
           {t({
             bn: 'ক্রমটি মেলেনি — শব্দগুলো আবার সাজান। সঠিক বাক্যটি:',
             en: 'The order does not match — try again. The correct sentence is:',

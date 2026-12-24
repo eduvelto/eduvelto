@@ -39,6 +39,7 @@ export default function TilePicker({
             key={i}
             type="button"
             className="ev-speak-tile"
+            aria-label={lang === 'bn' ? `${t} যোগ করুন` : `Add ${t}`}
             disabled={disabled}
             onClick={() => setPicked((p) => [...p, i])}
           >

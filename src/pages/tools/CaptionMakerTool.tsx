@@ -22,8 +22,12 @@ import {
 
 const selectStyle: CSSProperties = {
   minHeight: 44, padding: '10px 12px', borderRadius: 8,
-  border: '1px solid var(--line)', fontSize: 16, background: 'var(--surface)', color: 'var(--heading)',
+  // --muted, not --line: the line token is 1.23:1 on the white
+  // card and these controls are white-on-white (QA2, 24 Dec 2026).
+  border: '1px solid var(--muted)', fontSize: 16, background: 'var(--surface)', color: 'var(--heading)',
+  maxWidth: '100%', boxSizing: 'border-box',
 };
+const fileInputStyle: CSSProperties = { maxWidth: '100%', minHeight: 44, boxSizing: 'border-box' };
 const smallInput: CSSProperties = { ...selectStyle, width: 84, padding: '8px' };
 
 function download(name: string, content: Blob | string, type = 'text/plain;charset=utf-8') {
@@ -608,7 +612,7 @@ export function CaptionMakerTool() {
       />
 
       <label style={labelStyle} htmlFor="cap-file">{t({ bn: 'ভিডিও ফাইল', en: 'Video file' })}</label>
-      <input id="cap-file" type="file" accept="video/*,audio/*" onChange={(e) => onFile(e.target.files?.[0])} />
+      <input id="cap-file" type="file" accept="video/*,audio/*" style={fileInputStyle} onChange={(e) => onFile(e.target.files?.[0])} />
       {fileName ? <p style={{ ...noteStyle, overflowWrap: 'anywhere' }}>{fileName}{duration ? ` · ${duration.toFixed(1)}s` : ''}</p> : null}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12, alignItems: 'flex-end' }}>
@@ -678,7 +682,7 @@ export function CaptionMakerTool() {
         aspectRatio: `${aspect.w} / ${aspect.h}`, background: '#000', borderRadius: 12, overflow: 'hidden',
       }}>
         {videoUrl ? (
-          <video ref={videoRef} src={videoUrl} controls playsInline
+          <video ref={videoRef} src={videoUrl} controls playsInline aria-label={t({ bn: 'ভিডিও preview', en: 'Video preview' })}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
             onTimeUpdate={onTimeUpdate} />
@@ -727,7 +731,7 @@ export function CaptionMakerTool() {
       {wordEdit ? (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 10 }}>
           <label style={labelStyle} htmlFor="cap-word-edit">{t({ bn: 'শব্দ ঠিক করুন', en: 'Fix word' })}</label>
-          <input id="cap-word-edit" type="text" style={{ ...selectStyle, flex: '1 1 180px' }} value={wordEdit.value}
+          <input id="cap-word-edit" type="text" style={{ ...selectStyle, flex: '1 1 180px', minWidth: 0 }} value={wordEdit.value}
             onChange={(e) => setWordEdit({ ...wordEdit, value: e.target.value })} />
           <button type="button" style={primaryButtonStyle} onClick={() => {
             setCues((prev) => prev.map((c) => (c.id === wordEdit.cueId ? replaceWordInCue(c, wordEdit.index, wordEdit.value) : c)));
@@ -784,7 +788,7 @@ export function CaptionMakerTool() {
         })}
       </p>
 
-      <div style={{ marginTop: 16, padding: 12, border: '1px solid var(--line)', borderRadius: 10 }}>
+      <div style={{ marginTop: 16, padding: 12, border: '1px solid var(--muted)', borderRadius: 10 }}>
         <p style={{ fontWeight: 700, margin: '0 0 8px' }}>{t({ bn: 'মোশন টাইটেল ও Brand Kit', en: 'Motion title and Brand Kit' })}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-end' }}>
           <div style={{ flex: '1 1 220px' }}>
@@ -801,7 +805,7 @@ export function CaptionMakerTool() {
           </div>
           <div>
             <label style={labelStyle} htmlFor="cap-brand">{t({ bn: 'Brand নাম', en: 'Brand name' })}</label>
-            <input id="cap-brand" type="text" style={selectStyle} value={brandName} onChange={(e) => setBrandName(e.target.value)} />
+            <input id="cap-brand" type="text" style={{ ...selectStyle, width: 'min(220px, 100%)' }} value={brandName} onChange={(e) => setBrandName(e.target.value)} />
           </div>
           <div>
             <label style={labelStyle} htmlFor="cap-brand-color">{t({ bn: 'Brand রং', en: 'Brand colour' })}</label>
@@ -820,7 +824,7 @@ export function CaptionMakerTool() {
 
       <label style={labelStyle} htmlFor="cap-transcript">{t({ bn: 'অথবা পুরো লেখা বসান', en: 'Or paste the full transcript' })}</label>
       <textarea id="cap-transcript" value={transcript} onChange={(e) => setTranscript(e.target.value)}
-        rows={4} style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, border: '1px solid var(--line)', fontFamily: 'inherit', fontSize: 16 }}
+        rows={4} style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, border: '1px solid var(--muted)', background: 'var(--surface)', color: 'var(--heading)', fontFamily: 'inherit', fontSize: 16 }}
         placeholder={t({ bn: 'ভিডিওতে যা বলা হয়েছে তা এখানে লিখুন…', en: 'Type what is said in the video…' })} />
       <ButtonRow>
         <button type="button" style={primaryButtonStyle} onClick={buildFromTranscript}>
@@ -829,7 +833,7 @@ export function CaptionMakerTool() {
       </ButtonRow>
 
       <label style={labelStyle} htmlFor="cap-import">{t({ bn: 'অথবা তৈরি SRT/VTT ফাইল import করুন', en: 'Or import an existing SRT/VTT file' })}</label>
-      <input id="cap-import" type="file" accept=".srt,.vtt,text/plain"
+      <input id="cap-import" type="file" accept=".srt,.vtt,text/plain" style={fileInputStyle}
         onChange={(e) => { void importCaptionFile(e.target.files?.[0]); e.target.value = ''; }} />
 
       {silenceChecked && !silences.length ? (
@@ -843,11 +847,19 @@ export function CaptionMakerTool() {
           <ul style={{ margin: '6px 0', paddingLeft: 18 }}>
             {silences.slice(0, 20).map((s, i) => (
               <li key={i}>
-                <button type="button" style={{ ...buttonStyle, minHeight: 44, padding: '8px 12px' }} onClick={() => seekTo(s.start)}>
+                <button
+                  type="button"
+                  style={{ ...buttonStyle, minHeight: 44, padding: '8px 12px' }}
+                  aria-label={t({ bn: `নীরব অংশ ${i + 1} (${s.start.toFixed(1)}–${s.end.toFixed(1)} সেকেন্ড) থেকে চালান`, en: `Play from silence ${i + 1} (${s.start.toFixed(1)}–${s.end.toFixed(1)} seconds)` })}
+                  onClick={() => seekTo(s.start)}
+                >
                   {s.start.toFixed(1)}s – {s.end.toFixed(1)}s
                 </button>{' '}
                 <label style={{ display: 'inline-flex', gap: 4, alignItems: 'center', minHeight: 44 }}>
-                  <input type="checkbox" checked={keptSilences.includes(i)}
+                  <input
+                    type="checkbox"
+                    aria-label={t({ bn: `নীরব অংশ ${i + 1} রেখে দিন (কাটবেন না)`, en: `Keep silence ${i + 1} (do not cut)` })}
+                    checked={keptSilences.includes(i)}
                     onChange={(e) => setKeptSilences((prev) => e.target.checked ? [...prev, i] : prev.filter((x) => x !== i))} />
                   {t({ bn: 'রেখে দিন (কাটবেন না)', en: 'Keep (do not cut)' })}
                 </label>
@@ -880,20 +892,21 @@ export function CaptionMakerTool() {
           ) : (
             <p style={noteStyle}>{t({ bn: 'সময় ও পড়ার গতি যাচাইয়ে ঠিক আছে। লেখা নিজে মিলিয়ে নিন।', en: 'Timing and reading-speed checks pass. Still proofread the text yourself.' })}</p>
           )}
-          {cues.map((c) => (
+          {cues.map((c, ci) => (
             <div key={c.id} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8, alignItems: 'center' }}>
               <button type="button" style={{ ...buttonStyle, minHeight: 44 }} onClick={() => seekTo(c.start)}
-                aria-label={t({ bn: 'এই লাইন থেকে চালান', en: 'Play from this line' })}>▶</button>
-              <input aria-label={t({ bn: 'শুরু (সেকেন্ড)', en: 'Start (seconds)' })} type="number" step="0.1" min="0"
+                aria-label={t({ bn: `লাইন ${ci + 1} থেকে চালান`, en: `Play from line ${ci + 1}` })}>▶</button>
+              <input aria-label={t({ bn: `লাইন ${ci + 1} শুরু (সেকেন্ড)`, en: `Line ${ci + 1} start (seconds)` })} type="number" step="0.1" min="0"
                 style={smallInput} key={`s-${c.id}-${c.start}`} defaultValue={c.start}
                 onBlur={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) updateCue(c.id, { start: Math.max(0, v) }); }} />
-              <input aria-label={t({ bn: 'শেষ (সেকেন্ড)', en: 'End (seconds)' })} type="number" step="0.1" min="0"
+              <input aria-label={t({ bn: `লাইন ${ci + 1} শেষ (সেকেন্ড)`, en: `Line ${ci + 1} end (seconds)` })} type="number" step="0.1" min="0"
                 style={smallInput} key={`e-${c.id}-${c.end}`} defaultValue={c.end}
                 onBlur={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) updateCue(c.id, { end: Math.max(0, v) }); }} />
-              <input aria-label={t({ bn: 'ক্যাপশন লেখা', en: 'Caption text' })} type="text"
+              <input aria-label={t({ bn: `লাইন ${ci + 1} ক্যাপশন লেখা`, en: `Line ${ci + 1} caption text` })} type="text"
                 style={{ ...selectStyle, flex: '1 1 220px' }} value={c.text}
                 onChange={(e) => updateCue(c.id, { text: e.target.value })} />
               <button type="button" style={buttonStyle}
+                aria-label={t({ bn: `লাইন ${ci + 1} মুছুন`, en: `Delete line ${ci + 1}` })}
                 onClick={() => setCues((prev) => prev.filter((x) => x.id !== c.id))}>
                 {t({ bn: 'মুছুন', en: 'Delete' })}
               </button>
@@ -910,9 +923,9 @@ export function CaptionMakerTool() {
               {t({ bn: 'সব ০.৫s পরে', en: 'Shift all +0.5s' })}
             </button>
             <button type="button" style={buttonStyle} onClick={addCue}>{t({ bn: 'লাইন যোগ করুন', en: 'Add line' })}</button>
-            <button type="button" style={primaryButtonStyle} onClick={() => downloadCaptions('eduvelto-captions.srt', toSrt(cues))}>SRT</button>
-            <button type="button" style={buttonStyle} onClick={() => downloadCaptions('eduvelto-captions.vtt', toVtt(cues))}>VTT</button>
-            <button type="button" style={buttonStyle} onClick={() => downloadCaptions('eduvelto-captions.ass', toAss(cues, style, aspect.w >= aspect.h ? 1920 : 1080, aspect.w >= aspect.h ? 1080 : 1920))}>ASS</button>
+            <button type="button" style={primaryButtonStyle} aria-label={t({ bn: 'SRT ক্যাপশন ফাইল ডাউনলোড করুন', en: 'Download SRT caption file' })} onClick={() => downloadCaptions('eduvelto-captions.srt', toSrt(cues))}>SRT</button>
+            <button type="button" style={buttonStyle} aria-label={t({ bn: 'VTT ক্যাপশন ফাইল ডাউনলোড করুন', en: 'Download VTT caption file' })} onClick={() => downloadCaptions('eduvelto-captions.vtt', toVtt(cues))}>VTT</button>
+            <button type="button" style={buttonStyle} aria-label={t({ bn: 'ASS ক্যাপশন ফাইল ডাউনলোড করুন', en: 'Download ASS caption file' })} onClick={() => downloadCaptions('eduvelto-captions.ass', toAss(cues, style, aspect.w >= aspect.h ? 1920 : 1080, aspect.w >= aspect.h ? 1080 : 1920))}>ASS</button>
             <select aria-label={t({ bn: 'ভিডিওর মান', en: 'Video quality' })} style={selectStyle} value={exportQuality}
               onChange={(e) => setExportQuality(Number(e.target.value))} disabled={exporting}>
               <option value={720}>720p</option>
