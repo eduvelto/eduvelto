@@ -62,7 +62,7 @@ export default function SentenceBuilder({ sentences }: SentenceBuilderProps) {
           en: 'Put the words in the right order — click a placed word to take it back.',
         })}
       </p>
-      <div className="ev-sentence-builder__pool" aria-label="words">
+      <div className="ev-sentence-builder__pool" aria-label={t({ bn: 'শব্দের তালিকা', en: 'Words' })}>
         {shuffled.map(({ w, i }) => {
           const used = picked.includes(i);
           return (

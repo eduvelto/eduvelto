@@ -4,8 +4,9 @@
 // webkitSpeechRecognition). What the learner says is shown back as
 // TEXT so they can compare it with the model sentence themselves.
 // There is NO score, NO pronunciation grading, NO AI judgement —
-// the component says so plainly. No audio is recorded or uploaded;
-// recognition runs in the browser. When the browser does not
+// the component says so plainly. Recognition is the browser's own
+// service (it may use the network) — public copy must never claim
+// otherwise. When the browser does not
 // support it, the component says so and offers typing instead.
 //
 // Dead-end rule (2 Dec 2026): a tap must never end in silence.

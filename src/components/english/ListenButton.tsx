@@ -150,6 +150,7 @@ export default function ListenButton({
       return (
         <span
           className="ev-listen-btn ev-listen-btn--icon"
+          role="img"
           aria-disabled="true"
           aria-label={t({ bn: 'এই ফোনে ইংরেজি ভয়েস নেই', en: 'No English voice on this phone' })}
           title={t({ bn: 'এই ফোনে ইংরেজি ভয়েস নেই', en: 'No English voice on this phone' })}

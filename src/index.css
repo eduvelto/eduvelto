@@ -266,8 +266,32 @@ html[data-theme="dark"] .ev-speak-continue:focus-visible,
 html[data-theme="dark"] .ev-speak-check:focus-visible,
 html[data-theme="dark"] .ev-speak-ghost:focus-visible,
 html[data-theme="dark"] .ev-speak-freeze:focus-visible,
-html[data-theme="dark"] .ev-speak-sound-toggle:focus-visible {
+html[data-theme="dark"] .ev-speak-sound-toggle:focus-visible,
+html[data-theme="dark"] .ev-listen-btn:focus-visible,
+html[data-theme="dark"] .ev-speak-see__btn:focus-visible,
+html[data-theme="dark"] .ev-sentence-builder__word:focus-visible,
+html[data-theme="dark"] .ev-sentence-builder__check:focus-visible,
+html[data-theme="dark"] .ev-sentence-builder__next:focus-visible,
+html[data-theme="dark"] a.ev-speak-node:focus-visible {
   outline-color: var(--amber);
+}
+/* Lane 6 QA (24 Dec 2026): --forest has no dark twin (#142b3b on the
+   dark card is 1.17:1), so every speak border/fill drawn in forest
+   vanished in dark mode — tile edges, right-answer borders, the
+   progress fill. --brand-green carries an AA dark twin (#7cc9a5). */
+html[data-theme="dark"] .ev-speak-tile,
+html[data-theme="dark"] .ev-dialogue-line--b,
+html[data-theme="dark"] .ev-sentence-builder__word--placed,
+html[data-theme="dark"] .ev-speak-option--right,
+html[data-theme="dark"] .ev-speak-option--ok,
+html[data-theme="dark"] .ev-speak-feedback--ok,
+html[data-theme="dark"] .ev-speak-match--done,
+html[data-theme="dark"] .ev-speak-quest__step--current,
+html[data-theme="dark"] .ev-speak-board__stop--done {
+  border-color: var(--brand-green);
+}
+html[data-theme="dark"] .ev-speak-progress__bar {
+  background: var(--brand-green);
 }
 /* Speak answer states: light green/red fills would glare with the
    now-light heading text; dark tints keep the meaning. */
@@ -5479,7 +5503,10 @@ html[data-theme="dark"] .ev-job-nav-btn:focus-visible {
 /* Listen button, Speak-and-See, Sentence Builder, dialogue bubbles. */
 /* ------------------------------------------------------------------ */
 .ev-listen-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--amber);
@@ -5499,6 +5526,8 @@ html[data-theme="dark"] .ev-job-nav-btn:focus-visible {
    speaker button for tap-to-hear on options, tiles and words. */
 .ev-listen-btn--icon {
   flex: none;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 10px;
   font-size: 16px;
   line-height: 1;
@@ -5513,8 +5542,8 @@ span.ev-listen-btn--icon {
    course — lesson header + stats bar. */
 .ev-speak-sound-toggle {
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid var(--amber);
@@ -5548,12 +5577,13 @@ span.ev-listen-btn--icon {
 .ev-dialogue-line--a { border-left: 3px solid var(--amber); }
 .ev-dialogue-line--b { border-left: 3px solid var(--forest, #166534); }
 .ev-dialogue-speaker {
+  flex: none;
   font-weight: 700;
   color: var(--heading);
   font-size: 14px;
   white-space: nowrap;
 }
-.ev-dialogue-text { font-size: 15px; line-height: 1.7; color: var(--heading); }
+.ev-dialogue-text { min-width: 0; overflow-wrap: anywhere; font-size: 15px; line-height: 1.7; color: var(--heading); }
 .ev-dialogue-meaning { font-size: 14px; color: var(--muted); margin-top: 2px; }
 .ev-speak-see {
   padding: 12px;
@@ -5564,7 +5594,8 @@ span.ev-listen-btn--icon {
 }
 .ev-speak-see__model { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: var(--heading); }
 .ev-speak-see__btn {
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 10px 18px;
   border-radius: 999px;
   border: none;
   background: var(--amber);
@@ -5590,7 +5621,8 @@ span.ev-listen-btn--icon {
   background: var(--card-subtle);
 }
 .ev-sentence-builder__word {
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 8px 14px;
   border-radius: 8px;
   border: 1px solid var(--amber);
   background: var(--card);
@@ -5598,12 +5630,13 @@ span.ev-listen-btn--icon {
   font-size: 15px;
   cursor: pointer;
 }
-.ev-sentence-builder__word:disabled { opacity: 0.35; cursor: default; }
+.ev-sentence-builder__word:disabled { opacity: 0.55; cursor: default; }
 .ev-sentence-builder__word--placed { border-color: var(--forest, #166534); }
 .ev-sentence-builder__empty { font-size: 14px; color: var(--muted); }
 .ev-sentence-builder__actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .ev-sentence-builder__check, .ev-sentence-builder__next {
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 10px 18px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 700;
@@ -5634,7 +5667,10 @@ span.ev-listen-btn--icon {
 .ev-speak-stat { font-size: 15px; font-weight: 700; color: var(--heading); white-space: nowrap; }
 .ev-speak-freeze {
   margin-left: auto;
-  padding: 6px 12px;
+  min-height: 44px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--amber);
   background: transparent;
@@ -5643,7 +5679,7 @@ span.ev-listen-btn--icon {
   font-weight: 700;
   cursor: pointer;
 }
-.ev-speak-freeze:disabled { opacity: 0.45; cursor: default; }
+.ev-speak-freeze:disabled { opacity: 0.6; cursor: default; }
 .ev-speak-path { display: grid; gap: 0; }
 .ev-speak-path__step { position: relative; padding: 10px 0 10px 0; }
 .ev-speak-path__step + .ev-speak-path__step { border-top: 2px dashed var(--hatch-widget-border, #e3ddd0); }
@@ -5673,7 +5709,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
 }
 .ev-speak-node__circle--done { background: var(--amber); color: var(--heading); }
 .ev-speak-node--locked .ev-speak-node__circle { background: var(--muted); border-color: var(--muted); }
-.ev-speak-node__label { font-size: 17px; font-weight: 700; }
+.ev-speak-node__label { min-width: 0; overflow-wrap: anywhere; font-size: 17px; font-weight: 700; }
 .ev-speak-node--locked .ev-speak-node__label { color: var(--heading); }
 .ev-speak-progress {
   flex: 1;
@@ -5696,9 +5732,9 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   font-size: 16px;
   cursor: pointer;
 }
-.ev-speak-option:hover:not(:disabled) { border-color: var(--amber); }
+.ev-speak-option:hover:not(:disabled) { border-color: var(--amber-deep); }
 .ev-speak-option:disabled { cursor: default; }
-.ev-speak-option--picked { border-color: var(--amber); background: var(--amber-soft); }
+.ev-speak-option--picked { border-color: var(--amber-deep); background: var(--amber-soft); }
 .ev-speak-option--right { border-color: var(--forest, #166534); background: #e6f4ea; }
 .ev-speak-option--wrong { border-color: #b3261e; background: #fdecea; }
 .ev-speak-feedback {
@@ -5765,9 +5801,9 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   cursor: pointer;
   text-align: center;
 }
-.ev-speak-match:hover:not(:disabled) { border-color: var(--amber); }
+.ev-speak-match:hover:not(:disabled) { border-color: var(--amber-deep); }
 .ev-speak-match:disabled { cursor: default; }
-.ev-speak-match--picked { border-color: var(--amber); background: var(--amber-soft); }
+.ev-speak-match--picked { border-color: var(--amber-deep); background: var(--amber-soft); }
 /* Token fills (Lane 7 QA, 24 Dec 2026): the old fixed light fills
    #e6f4ea/#fdecea left the lightened dark-mode heading at ~1.1:1.
    --home-tint-green/--error-bg are near-identical in light mode and
@@ -5786,6 +5822,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   line-height: 1.6;
 }
 .ev-speak-tile {
+  min-width: 44px;
   padding: 10px 16px;
   border-radius: 999px;
   border: 2px solid var(--forest, #166534);
@@ -5795,7 +5832,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   font-weight: 700;
   cursor: pointer;
 }
-.ev-speak-tile:disabled { opacity: 0.4; cursor: default; }
+.ev-speak-tile:disabled { opacity: 0.55; cursor: default; }
 /* Speak quality pass (20 Dec 2026): 44px touch targets, a visible
    keyboard focus ring on every speak control, and long words wrap
    inside their button instead of overflowing a phone screen. */
@@ -5807,14 +5844,19 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
 .ev-speak-option:focus-visible, .ev-speak-match:focus-visible,
 .ev-speak-tile:focus-visible, .ev-speak-continue:focus-visible,
 .ev-speak-check:focus-visible, .ev-speak-ghost:focus-visible,
-.ev-speak-freeze:focus-visible, .ev-speak-sound-toggle:focus-visible {
+.ev-speak-freeze:focus-visible, .ev-speak-sound-toggle:focus-visible,
+.ev-listen-btn:focus-visible, .ev-speak-see__btn:focus-visible,
+.ev-sentence-builder__word:focus-visible,
+.ev-sentence-builder__check:focus-visible,
+.ev-sentence-builder__next:focus-visible,
+a.ev-speak-node:focus-visible {
   outline: 3px solid var(--forest, #166534);
   outline-offset: 2px;
 }
 
 /* Eduvelto Speak — Phase B (1 Dec 2026): retention layer + games. */
-.ev-speak-goal { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; }
-.ev-speak-goal-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: var(--heading); }
+.ev-speak-goal { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; }
+.ev-speak-goal-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: var(--heading); }
 .ev-speak-banner {
   padding: 12px 16px;
   border-radius: 12px;

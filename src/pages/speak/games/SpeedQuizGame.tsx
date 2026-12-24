@@ -139,7 +139,7 @@ export default function SpeedQuizGame() {
             <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
               {lang === 'bn' ? `প্রশ্ন ${index + 1} / ${ROUNDS}` : `Question ${index + 1} / ${ROUNDS}`}
             </p>
-            <span style={{ fontSize: 15, fontWeight: 700, color: timeLeft <= 3 ? '#b91c1c' : 'var(--heading)' }}>
+            <span style={{ fontSize: 15, fontWeight: 700, color: timeLeft <= 3 ? 'var(--error)' : 'var(--heading)' }}>
               ⏱ {timeLeft}s
             </span>
           </div>

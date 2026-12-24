@@ -22,7 +22,7 @@ import {
 
 const selectStyle: CSSProperties = {
   minHeight: 44, padding: '10px 12px', borderRadius: 8,
-  border: '1px solid var(--line)', fontSize: 15, background: 'var(--surface)', color: 'var(--heading)',
+  border: '1px solid var(--line)', fontSize: 16, background: 'var(--surface)', color: 'var(--heading)',
 };
 const smallInput: CSSProperties = { ...selectStyle, width: 84, padding: '8px' };
 
@@ -482,11 +482,13 @@ export function CaptionMakerTool() {
           const tx = W / 2 + (snapMotion.kind === 'card' ? -(1 - ease) * W * 0.1 : 0);
           g.fillStyle = snapBrandColor;
           g.beginPath();
-          if (typeof g.roundRect === 'function') g.roundRect(tx - tw2 / 2, ty - tPx * 0.85, tw2, tPx * 1.7, tPx * 0.3); else g.rect(tx - tw2 / 2, ty - tPx * 0.85, tw2, tPx * 1.7);
+          const titleBoxH = snapBrand ? tPx * 2.3 : tPx * 1.7;
+          if (typeof g.roundRect === 'function') g.roundRect(tx - tw2 / 2, ty - titleBoxH / 2, tw2, titleBoxH, tPx * 0.3); else g.rect(tx - tw2 / 2, ty - titleBoxH / 2, tw2, titleBoxH);
           g.fill();
           if (snapMotion.kind === 'goldline') { g.fillStyle = '#d9a441'; g.fillRect(tx - tw2 * ease / 2, ty + tPx * 0.95, tw2 * ease, Math.max(3, tPx * 0.08)); }
-          g.fillStyle = '#ffffff'; g.fillText(shown, tx, ty);
-          if (snapBrand) { g.font = `500 ${Math.round(tPx * 0.42)}px "${snapFont}", sans-serif`; g.fillText(snapBrand, tx, ty + tPx * 1.25); }
+          const titleInk = captionTextNeedsOutline(snapBrandColor) ? '#142b3b' : '#ffffff';
+          g.fillStyle = titleInk; g.fillText(shown, tx, snapBrand ? ty - tPx * 0.28 : ty);
+          if (snapBrand) { g.font = `500 ${Math.round(tPx * 0.42)}px "${snapFont}", sans-serif`; g.fillText(snapBrand, tx, ty + tPx * 0.52); }
           g.restore();
         }
         const c = activeCue(keep.length ? cues : snapCues, video.currentTime);
@@ -607,7 +609,7 @@ export function CaptionMakerTool() {
 
       <label style={labelStyle} htmlFor="cap-file">{t({ bn: 'ভিডিও ফাইল', en: 'Video file' })}</label>
       <input id="cap-file" type="file" accept="video/*,audio/*" onChange={(e) => onFile(e.target.files?.[0])} />
-      {fileName ? <p style={noteStyle}>{fileName}{duration ? ` · ${duration.toFixed(1)}s` : ''}</p> : null}
+      {fileName ? <p style={{ ...noteStyle, overflowWrap: 'anywhere' }}>{fileName}{duration ? ` · ${duration.toFixed(1)}s` : ''}</p> : null}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12, alignItems: 'flex-end' }}>
         <div>
@@ -642,11 +644,11 @@ export function CaptionMakerTool() {
         </div>
         <div>
           <label style={labelStyle} htmlFor="cap-size">{t({ bn: `লেখার আকার ${fontScalePct}%`, en: `Text size ${fontScalePct}%` })}</label>
-          <input id="cap-size" type="range" min="60" max="160" step="5" value={fontScalePct} onChange={(e) => setFontScalePct(Number(e.target.value))} />
+          <input id="cap-size" type="range" min="60" max="160" step="5" value={fontScalePct} onChange={(e) => setFontScalePct(Number(e.target.value))} style={{ width: 'min(220px, 72vw)', minHeight: 44 }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cap-pos">{t({ bn: 'ক্যাপশনের উচ্চতা', en: 'Caption position' })}</label>
-          <input id="cap-pos" type="range" min="4" max="40" step="1" value={captionPos} onChange={(e) => setCaptionPos(Number(e.target.value))} />
+          <input id="cap-pos" type="range" min="4" max="40" step="1" value={captionPos} onChange={(e) => setCaptionPos(Number(e.target.value))} style={{ width: 'min(220px, 72vw)', minHeight: 44 }} />
         </div>
         <div>
           <label style={labelStyle} htmlFor="cap-color">{t({ bn: 'লেখার রং', en: 'Text colour' })}</label>
@@ -691,7 +693,7 @@ export function CaptionMakerTool() {
         {showTitle && titleText.trim() && time < 3.2 ? (
           <div style={{
             position: 'absolute', left: '6%', right: '6%', top: '10%', textAlign: 'center',
-            background: brandColor, color: '#fff', borderRadius: 10, padding: '10px 12px',
+            background: brandColor, color: captionTextNeedsOutline(brandColor) ? '#142b3b' : '#fff', borderRadius: 10, padding: '10px 12px', overflowWrap: 'anywhere',
             fontWeight: 700, fontSize: 'clamp(18px, 5vw, 28px)', lineHeight: 1.3, pointerEvents: 'none',
             opacity: Math.min(1, time / 0.9 + 0.15), fontFamily: `"${fontFamily}", sans-serif`,
           }}>
@@ -704,14 +706,16 @@ export function CaptionMakerTool() {
             position: 'absolute', left: '6%', right: '6%', bottom: `${captionPos}%`, textAlign: 'center',
             background: style.bg, color: style.color, borderRadius: 10, padding: '8px 10px',
             fontWeight: style.bold ? 700 : 500, fontSize: `clamp(14px, ${4.6 * fontScalePct / 100}vw, ${Math.round(24 * fontScalePct / 100)}px)`,
-            lineHeight: 1.35, fontFamily: `"${fontFamily}", sans-serif`,
+            lineHeight: 1.35, fontFamily: `"${fontFamily}", sans-serif`, pointerEvents: 'none', overflowWrap: 'anywhere',
             textShadow: captionTextNeedsOutline(style.color) ? '0 1px 4px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.65)' : undefined,
           }}>
             {cue.text.split(/\s+/).filter(Boolean).map((word, i) => (
               <button key={i} type="button"
                 title={t({ bn: 'শব্দ ঠিক করতে ক্লিক করুন', en: 'Click to fix this word' })}
+                aria-label={t({ bn: `${word} — শব্দ ঠিক করুন`, en: `${word} — fix this word` })}
                 onClick={() => setWordEdit({ cueId: cue.id, index: i, value: word })}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 2px', font: 'inherit',
+                style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'inline-block', maxWidth: '100%',
+                  padding: '10px 4px', margin: '-6px 0', font: 'inherit', pointerEvents: 'auto', overflowWrap: 'anywhere',
                   color: i === activeWordIndex(cue, time) ? style.highlight : style.color }}>
                 {word}
               </button>
@@ -816,7 +820,7 @@ export function CaptionMakerTool() {
 
       <label style={labelStyle} htmlFor="cap-transcript">{t({ bn: 'অথবা পুরো লেখা বসান', en: 'Or paste the full transcript' })}</label>
       <textarea id="cap-transcript" value={transcript} onChange={(e) => setTranscript(e.target.value)}
-        rows={4} style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, border: '1px solid var(--line)', fontFamily: 'inherit', fontSize: 15 }}
+        rows={4} style={{ width: '100%', boxSizing: 'border-box', padding: 10, borderRadius: 8, border: '1px solid var(--line)', fontFamily: 'inherit', fontSize: 16 }}
         placeholder={t({ bn: 'ভিডিওতে যা বলা হয়েছে তা এখানে লিখুন…', en: 'Type what is said in the video…' })} />
       <ButtonRow>
         <button type="button" style={primaryButtonStyle} onClick={buildFromTranscript}>
@@ -839,10 +843,10 @@ export function CaptionMakerTool() {
           <ul style={{ margin: '6px 0', paddingLeft: 18 }}>
             {silences.slice(0, 20).map((s, i) => (
               <li key={i}>
-                <button type="button" style={{ ...buttonStyle, minHeight: 36, padding: '4px 10px' }} onClick={() => seekTo(s.start)}>
+                <button type="button" style={{ ...buttonStyle, minHeight: 44, padding: '8px 12px' }} onClick={() => seekTo(s.start)}>
                   {s.start.toFixed(1)}s – {s.end.toFixed(1)}s
                 </button>{' '}
-                <label style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
+                <label style={{ display: 'inline-flex', gap: 4, alignItems: 'center', minHeight: 44 }}>
                   <input type="checkbox" checked={keptSilences.includes(i)}
                     onChange={(e) => setKeptSilences((prev) => e.target.checked ? [...prev, i] : prev.filter((x) => x !== i))} />
                   {t({ bn: 'রেখে দিন (কাটবেন না)', en: 'Keep (do not cut)' })}
@@ -850,11 +854,11 @@ export function CaptionMakerTool() {
               </li>
             ))}
           </ul>
-          <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center', minHeight: 44 }}>
             <input type="checkbox" checked={skipSilence} onChange={(e) => setSkipSilence(e.target.checked)} />
             {t({ bn: 'Preview-তে নীরব অংশ এড়িয়ে যান', en: 'Skip silences in preview' })}
           </label>
-          <label style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 6 }}>
+          <label style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 6, minHeight: 44 }}>
             <input type="checkbox" checked={autoCutExport} onChange={(e) => setAutoCutExport(e.target.checked)} />
             {t({ bn: 'Export ভিডিওতে Auto Cut করুন (নীরব অংশ কেটে)', en: 'Auto Cut in exported video (remove silences)' })}
           </label>
@@ -865,7 +869,7 @@ export function CaptionMakerTool() {
         <div style={{ marginTop: 16 }}>
           <p style={{ fontWeight: 700 }}>{t({ bn: `ক্যাপশন লাইন: ${cues.length}টি — লেখা ও সময় ঠিক করুন`, en: `Caption lines: ${cues.length} — edit text and timing` })}</p>
           {issues.length ? (
-            <div role="status" style={{ marginTop: 8, padding: '10px 12px', borderRadius: 8, background: '#fffbeb', color: '#92400e' }}>
+            <div role="status" style={{ marginTop: 8, padding: '10px 12px', borderRadius: 8, background: 'var(--soon-bg)', color: 'var(--amber-dark-text)' }}>
               <strong>{t({ bn: `যাচাইয়ে ${issues.length}টি সমস্যা:`, en: `${issues.length} quality issue(s):` })}</strong>
               <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
                 {issues.slice(0, 8).map((issue, i) => (
@@ -935,8 +939,8 @@ export function CaptionMakerTool() {
         </div>
       ) : null}
 
-      {notice ? <div role="status" style={{ marginTop: 12, padding: '10px 12px', borderRadius: 8, background: '#ecfdf5', color: '#065f46' }}>{notice}</div> : null}
-      {error ? <div role="alert" style={{ marginTop: 12, padding: '10px 12px', borderRadius: 8, background: '#fef2f2', color: '#991b1b' }}>{error}</div> : null}
+      {notice ? <div role="status" style={{ marginTop: 12, padding: '10px 12px', borderRadius: 8, background: 'var(--home-tint-green)', color: 'var(--success)' }}>{notice}</div> : null}
+      {error ? <div role="alert" style={{ marginTop: 12, padding: '10px 12px', borderRadius: 8, background: 'var(--error-bg)', color: 'var(--error-text)' }}>{error}</div> : null}
     </section>
   );
 }

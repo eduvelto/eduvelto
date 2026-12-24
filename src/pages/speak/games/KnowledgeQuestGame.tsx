@@ -129,7 +129,7 @@ export default function KnowledgeQuestGame() {
             <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
               {lang === 'bn' ? `ধাপ ${step + 1} / ${STEPS}` : `Step ${step + 1} / ${STEPS}`}
             </p>
-            <span aria-label={`${hearts} hearts`} style={{ fontSize: 16, whiteSpace: 'nowrap' }}>
+            <span role="img" aria-label={lang === 'bn' ? `${hearts}টি হার্ট বাকি` : `${hearts} hearts left`} style={{ fontSize: 16, whiteSpace: 'nowrap' }}>
               {'♥'.repeat(hearts)}
               {'♡'.repeat(Math.max(0, 3 - hearts))}
             </span>

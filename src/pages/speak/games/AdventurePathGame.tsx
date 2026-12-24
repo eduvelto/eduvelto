@@ -140,7 +140,7 @@ export default function AdventurePathGame() {
             <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
               {lang === 'bn' ? `থাম ${stop + 1} / ${STOPS}` : `Stop ${stop + 1} / ${STOPS}`}
             </p>
-            <span aria-label={`${hearts} hearts`} style={{ fontSize: 16, whiteSpace: 'nowrap' }}>
+            <span role="img" aria-label={lang === 'bn' ? `${hearts}টি হার্ট বাকি` : `${hearts} hearts left`} style={{ fontSize: 16, whiteSpace: 'nowrap' }}>
               {'♥'.repeat(hearts)}
               {'♡'.repeat(Math.max(0, 3 - hearts))}
             </span>
