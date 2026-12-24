@@ -5166,6 +5166,10 @@ const OPPORTUNITY_SEO_TITLES: Record<string, { bn: string; en: string }> = {
   'ernst-mach-grant-austria-2027': { bn: 'Ernst Mach Grant ২০২৭/২৮ — অস্ট্রিয়া', en: 'Ernst Mach Grant 2027/28 — Austria' },
   'tue-scholarship-for-excellence-2027': { bn: 'TU/e Scholarship for Excellence ২০২৭', en: 'TU/e Scholarship for Excellence 2027' },
   'waseda-gsaps-mext-2027': { bn: 'Waseda GSAPS MEXT বৃত্তি ২০২৭', en: 'Waseda GSAPS MEXT Scholarship 2027' },
+  // 24 Dec 2026 daily-update listings (same short-form rule).
+  'erasmus-mundus-floodrisk-2027': { bn: 'Erasmus Mundus FloodRISK বৃত্তি ২০২৭', en: 'Erasmus Mundus FloodRISK Scholarship 2027' },
+  'erasmus-mundus-groundwatch-2027': { bn: 'Erasmus Mundus GroundwatCH বৃত্তি ২০২৭', en: 'Erasmus Mundus GroundwatCH Scholarship 2027' },
+  'erasmus-mundus-each-2027': { bn: 'Erasmus Mundus EACH বৃত্তি ২০২৭', en: 'Erasmus Mundus EACH Scholarship 2027' },
 };
 
 /**

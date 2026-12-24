@@ -4024,7 +4024,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert between litres, millilitres, gallons, cups, spoons and more.',
     crumbBn: 'আয়তন কনভার্টার',
     crumbEn: 'Volume Converter',
-    relatedSlugs: ['cooking-measurement-converter', 'unit-converter', 'weight-converter', 'percentage-converter'],
+    relatedSlugs: ['cooking-measurement-converter', 'unit-converter', 'weight-converter'],
   },
   {
     slug: 'data-storage-converter',

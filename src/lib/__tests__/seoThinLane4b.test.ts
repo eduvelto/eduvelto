@@ -67,7 +67,9 @@ describe('seo thin lane4b detail floors', () => {
         expect(core, `${slug} ${lang} detail words (${core})`).toBeGreaterThanOrEqual(270);
         expect(total, `${slug} ${lang} total words (${total})`).toBeGreaterThanOrEqual(470);
       }
-      expect(details.faqs?.length ?? 0, `${slug} faq count`).toBe(3);
+      // Floor, not exact: volume-converter was deepened again on
+      // 24 Dec (tools batch b) to 5 FAQs, above this lane's 3.
+      expect(details.faqs?.length ?? 0, `${slug} faq count`).toBeGreaterThanOrEqual(3);
       const questions = (details.faqs ?? []).map((f) => f.qEn);
       expect(new Set(questions).size, `${slug} duplicate faq`).toBe(questions.length);
       // New FAQs must not repeat the structured guide's questions.

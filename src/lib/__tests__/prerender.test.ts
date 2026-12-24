@@ -1522,11 +1522,13 @@ describe('getOpportunityDetailPaths — seed-derived, expiry-aware (23 Dec 2026)
       '/opportunities/tue-scholarship-for-excellence-2027',
       '/opportunities/waseda-gsaps-mext-2027',
     ]);
-    expect(paths.length + excluded.length).toBe(57);
+    // 61 since the 24 Dec daily update (+4 listings, all thin —
+    // no guide yet, so they stay out of the sitemap).
+    expect(paths.length + excluded.length).toBe(61);
     const count = (reason: string) => excluded.filter((e) => e.reason === reason).length;
     expect(count('closed')).toBe(10);
     expect(count('unknown-deadline')).toBe(4);
-    expect(count('thin')).toBe(20);
+    expect(count('thin')).toBe(24);
     // The four expired originals leave the sitemap automatically.
     for (const id of ['bpsc-non-cadre-2026', 'unicef-writer-editor-2026', 'undrr-intern-pm-2026', 'commonwealth-shared-2027']) {
       expect(excluded).toContainEqual({ docId: id, reason: 'closed' });
