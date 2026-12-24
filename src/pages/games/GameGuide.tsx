@@ -12,6 +12,7 @@ import { ExtraGuideSections } from '../ThinLane3Guide';
 import ThinGuideSection from '../../components/ThinGuideSection';
 import { WORD_SCRAMBLE_BORDERLINE_GUIDE } from '../../lib/thinBorderline20261222';
 import { seoThinLane5GameGuideBySlug } from '../../lib/seoThinLane5Games';
+import { seoThinNextGameGuideBySlug } from '../../lib/seoThinNextGames';
 
 export default function GameGuide({ slug }: { slug: string }) {
   const { lang } = useLanguage();
@@ -26,6 +27,7 @@ export default function GameGuide({ slug }: { slug: string }) {
   const tips = bn ? guide.tipsBn : guide.tipsEn;
   const extra = gameExtraGuideBySlug(slug);
   const lane5Guide = seoThinLane5GameGuideBySlug(slug);
+  const nextGuide = seoThinNextGameGuideBySlug(slug);
 
   return (
     <section
@@ -76,6 +78,7 @@ export default function GameGuide({ slug }: { slug: string }) {
           <ThinGuideSection guide={WORD_SCRAMBLE_BORDERLINE_GUIDE} />
         ) : null}
         {lane5Guide ? <ThinGuideSection guide={lane5Guide} /> : null}
+        {nextGuide ? <ThinGuideSection guide={nextGuide} /> : null}
         {extra ? (
           <ExtraGuideSections
             guide={extra}
