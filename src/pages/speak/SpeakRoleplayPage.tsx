@@ -134,7 +134,7 @@ export default function SpeakRoleplayPage() {
           </p>
           <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginBottom: 16 }}>
             <MithuMascot mood={picked !== null ? (pickedCorrect ? 'cheering' : 'thinking') : 'happy'} size={64} />
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--heading)', margin: '0 0 4px', lineHeight: 1.6 }}>
                 “{current.mithuEn}”
               </p>

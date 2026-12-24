@@ -134,12 +134,17 @@ export default function KnowledgeQuestGame() {
               {'♡'.repeat(Math.max(0, 3 - hearts))}
             </span>
           </div>
-          <div className="ev-speak-quest" style={{ marginBottom: 16 }}>
+          <div
+            className="ev-speak-quest"
+            style={{ marginBottom: 16 }}
+            role="img"
+            aria-label={lang === 'bn' ? `অগ্রগতি: ধাপ ${step + 1} / ${questions.length}` : `Progress: step ${step + 1} of ${questions.length}`}
+          >
             {questions.map((_, i) => (
               <span
                 key={i}
                 className={`ev-speak-quest__step${i < step ? ' ev-speak-quest__step--done' : ''}${i === step ? ' ev-speak-quest__step--current' : ''}`}
-                aria-label={lang === 'bn' ? `ধাপ ${i + 1}` : `Step ${i + 1}`}
+                aria-hidden="true"
               >
                 {i < step ? '✓' : i + 1}
               </span>
@@ -156,9 +161,11 @@ export default function KnowledgeQuestGame() {
                 disabled={picked !== null}
                 onClick={() => pick(i)}
                 className={`ev-speak-option${picked === i ? (i === correctIndex ? ' ev-speak-option--ok' : ' ev-speak-option--wrong') : ''}${picked !== null && i === correctIndex ? ' ev-speak-option--ok' : ''}`}
+                aria-label={`${LETTERS[i]}. ${opt.text}${picked !== null && i === correctIndex ? ` — ${lang === 'bn' ? 'সঠিক উত্তর' : 'correct answer'}` : picked === i ? ` — ${lang === 'bn' ? 'আপনার উত্তর, ভুল' : 'your answer, wrong'}` : ''}`}
               >
                 <span style={{ fontWeight: 700, marginRight: 8 }}>{LETTERS[i]}.</span>
                 {opt.text}
+                {picked !== null && i === correctIndex ? ' ✓' : picked === i ? ' ✗' : ''}
               </button>
             ))}
           </div>

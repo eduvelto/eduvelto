@@ -141,6 +141,7 @@ export default function SpeakReviewPage() {
                     disabled={picked !== null}
                     onClick={() => pick(i)}
                     className={`ev-speak-option${isPicked ? ' ev-speak-option--picked' : ''}${picked !== null && isCorrect ? ' ev-speak-option--right' : ''}${picked !== null && isPicked && !isCorrect ? ' ev-speak-option--wrong' : ''}`}
+                    aria-label={`${opt.text}${picked !== null && isCorrect ? ` — ${lang === 'bn' ? 'সঠিক উত্তর' : 'correct answer'}` : picked !== null && isPicked ? ` — ${lang === 'bn' ? 'আপনার উত্তর, ভুল' : 'your answer, wrong'}` : ''}`}
                   >
                     {opt.text}
                     {picked !== null && isCorrect ? ' ✓' : picked !== null && isPicked && !isCorrect ? ' ✗' : ''}

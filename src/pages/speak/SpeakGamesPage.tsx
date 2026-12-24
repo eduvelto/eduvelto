@@ -105,7 +105,11 @@ export default function SpeakGamesPage() {
             <p style={{ margin: '0 0 10px', color: 'var(--muted)', fontSize: 14, lineHeight: 1.7 }}>
               {lang === 'bn' ? g.descBn : g.descEn}
             </p>
-            <LinkButton to={`/english-course/speak/games/${g.slug}`} variant="primary">
+            <LinkButton
+              to={`/english-course/speak/games/${g.slug}`}
+              variant="primary"
+              ariaLabel={lang === 'bn' ? `${g.titleBn} খেলো` : `Play ${g.titleEn}`}
+            >
               {lang === 'bn' ? 'খেলো' : 'Play'}
             </LinkButton>
           </Card>

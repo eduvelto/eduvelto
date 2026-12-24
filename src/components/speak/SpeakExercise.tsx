@@ -193,7 +193,7 @@ function McqView({
           const isWrongPick = revealed && picked === i && i !== exercise.answerIndex;
           return (
             <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <ListenButton text={opt} variant="icon" labelBn="এই অপশনটি শুনুন" labelEn="Hear this option" />
+              <ListenButton text={opt} variant="icon" labelBn={`শুনুন: ${opt}`} labelEn={`Hear: ${opt}`} />
               <button
                 type="button"
                 className={`ev-speak-option${picked === i ? ' ev-speak-option--picked' : ''}${isRight ? ' ev-speak-option--right' : ''}${isWrongPick ? ' ev-speak-option--wrong' : ''}`}
@@ -259,7 +259,7 @@ function FillView({
           const isWrongPick = revealed && picked === i && i !== exercise.answerIndex;
           return (
             <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <ListenButton text={opt} variant="icon" labelBn="এই শব্দটি শুনুন" labelEn="Hear this word" />
+              <ListenButton text={opt} variant="icon" labelBn={`শুনুন: ${opt}`} labelEn={`Hear: ${opt}`} />
               <button
                 type="button"
                 className={`ev-speak-option${picked === i ? ' ev-speak-option--picked' : ''}${isRight ? ' ev-speak-option--right' : ''}${isWrongPick ? ' ev-speak-option--wrong' : ''}`}

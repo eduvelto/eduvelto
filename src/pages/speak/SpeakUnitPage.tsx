@@ -84,7 +84,13 @@ export default function SpeakUnitPage({ unit: unitSlug }: { unit: string }) {
                   </p>
                 </div>
                 {!isLocked ? (
-                  <LinkButton to={lesson.path} variant={done ? 'outline' : 'primary'}>
+                  <LinkButton
+                    to={lesson.path}
+                    variant={done ? 'outline' : 'primary'}
+                    ariaLabel={done
+                      ? (lang === 'bn' ? `${lesson.titleBn} আবার করুন` : `Practise ${lesson.titleEn} again`)
+                      : (lang === 'bn' ? `${lesson.titleBn} শুরু করুন` : `Start ${lesson.titleEn}`)}
+                  >
                     {done ? (lang === 'bn' ? 'আবার করুন' : 'Practise again') : lang === 'bn' ? 'শুরু করুন' : 'Start'}
                   </LinkButton>
                 ) : null}

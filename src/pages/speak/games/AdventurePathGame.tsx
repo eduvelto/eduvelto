@@ -145,7 +145,11 @@ export default function AdventurePathGame() {
               {'♡'.repeat(Math.max(0, 3 - hearts))}
             </span>
           </div>
-          <div className="ev-speak-board">
+          <div
+            className="ev-speak-board"
+            role="img"
+            aria-label={lang === 'bn' ? `অগ্রগতি: থাম ${stop + 1} / ${STOPS}` : `Progress: stop ${stop + 1} of ${STOPS}`}
+          >
             {Array.from({ length: STOPS }, (_, i) => {
               const { row, col } = stopPosition(i);
               const isStar = STAR_STOPS.includes(i);
@@ -154,6 +158,7 @@ export default function AdventurePathGame() {
                   key={i}
                   className={`ev-speak-board__stop${i < stop ? ' ev-speak-board__stop--done' : ''}${i === stop ? ' ev-speak-board__stop--current' : ''}`}
                   style={{ gridRow: row + 1, gridColumn: col + 1 }}
+                  aria-hidden="true"
                 >
                   {i === stop ? (
                     <span className="ev-speak-board__mithu">
@@ -181,9 +186,11 @@ export default function AdventurePathGame() {
                 disabled={picked !== null}
                 onClick={() => pick(i)}
                 className={`ev-speak-option${picked === i ? (i === correctIndex ? ' ev-speak-option--ok' : ' ev-speak-option--wrong') : ''}${picked !== null && i === correctIndex ? ' ev-speak-option--ok' : ''}`}
+                aria-label={`${LETTERS[i]}. ${opt.text}${picked !== null && i === correctIndex ? ` — ${lang === 'bn' ? 'সঠিক উত্তর' : 'correct answer'}` : picked === i ? ` — ${lang === 'bn' ? 'আপনার উত্তর, ভুল' : 'your answer, wrong'}` : ''}`}
               >
                 <span style={{ fontWeight: 700, marginRight: 8 }}>{LETTERS[i]}.</span>
                 {opt.text}
+                {picked !== null && i === correctIndex ? ' ✓' : picked === i ? ' ✗' : ''}
               </button>
             ))}
           </div>

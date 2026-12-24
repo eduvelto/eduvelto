@@ -148,7 +148,8 @@ export default function SpeakDailyPage() {
               aria-label={lang === 'bn' ? 'অগ্রগতি' : 'Progress'}
               aria-valuemin={0}
               aria-valuemax={total}
-              aria-valuenow={index}
+              aria-valuenow={index + 1}
+              aria-valuetext={lang === 'bn' ? `প্রশ্ন ${index + 1} / ${total}` : `Question ${index + 1} of ${total}`}
             >
               <div className="ev-speak-progress__bar" style={{ width: `${((index + 1) / total) * 100}%` }} />
             </div>

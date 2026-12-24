@@ -79,6 +79,7 @@ export default function SpeakShopPage() {
                   </Button>
                 ) : (
                   <Button
+                    aria-label={lang === 'bn' ? `${item.nameBn} কিনুন (${item.cost} রত্ন)` : `Buy ${item.nameEn} (${item.cost} gems)`}
                     disabled={state.gems < item.cost}
                     onClick={() => {
                       const next = buyAccessory(state, item.id);
