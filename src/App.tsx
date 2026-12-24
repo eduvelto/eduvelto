@@ -1570,6 +1570,11 @@ export default function App() {
         <Route path="news/university-of-gothenburg-axel-adler-scholarship-2027" element={<NewsArticlePage slug="university-of-gothenburg-axel-adler-scholarship-2027" />} />
         <Route path="news/chittagong-university-admission-2026-27" element={<NewsArticlePage slug="chittagong-university-admission-2026-27" />} />
         <Route path="news/bangladesh-education-holiday-list-academic-calendar-2027" element={<NewsArticlePage slug="bangladesh-education-holiday-list-academic-calendar-2027" />} />
+        <Route path="news/erasmus-mundus-floodrisk-scholarship-2027" element={<NewsArticlePage slug="erasmus-mundus-floodrisk-scholarship-2027" />} />
+        <Route path="news/erasmus-mundus-groundwatch-scholarship-2027" element={<NewsArticlePage slug="erasmus-mundus-groundwatch-scholarship-2027" />} />
+        <Route path="news/erasmus-mundus-each-analytical-chemistry-2027" element={<NewsArticlePage slug="erasmus-mundus-each-analytical-chemistry-2027" />} />
+        <Route path="news/forest-department-recruitment-345-posts-2026" element={<NewsArticlePage slug="forest-department-recruitment-345-posts-2026" />} />
+        <Route path="news/government-textile-engineering-colleges-admission-2026-27" element={<NewsArticlePage slug="government-textile-engineering-colleges-admission-2026-27" />} />
         <Route path="news/dls-recruitment-221-posts-deadline-23-december-2026" element={<NewsArticlePage slug="dls-recruitment-221-posts-deadline-23-december-2026" />} />
         <Route path="news/chittagong-university-ward-quota-permanently-cancelled-2026" element={<NewsArticlePage slug="chittagong-university-ward-quota-permanently-cancelled-2026" />} />
         <Route path="news/nu-degree-pass-first-release-slip-2025-26" element={<NewsArticlePage slug="nu-degree-pass-first-release-slip-2025-26" />} />

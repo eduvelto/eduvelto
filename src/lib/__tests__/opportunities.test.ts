@@ -313,9 +313,9 @@ describe('opportunityDomain + verificationLevelLine + formatOpportunityDate', ()
 
 describe('seed integrity — verified listings (23 Nov + daily updates)', () => {
   it('all seed rows validate and render (no row is silently dropped)', () => {
-    expect(OPPORTUNITY_SEED).toHaveLength(57);
+    expect(OPPORTUNITY_SEED).toHaveLength(61);
     const rendered = seedOpportunities();
-    expect(rendered).toHaveLength(57);
+    expect(rendered).toHaveLength(61);
     expect(rendered.map((o) => o.docId).sort()).toEqual([
       'aalto-excellence-scholarship-2027',
       'adb-japan-scholarship',
@@ -331,8 +331,12 @@ describe('seed integrity — verified listings (23 Nov + daily updates)', () => 
       'eiffel-excellence-scholarship-2027',
       'ens-paris-international-selection-2027',
       'epfl-excellence-fellowship-2027',
+      'erasmus-mundus-each-2027',
+      'erasmus-mundus-floodrisk-2027',
+      'erasmus-mundus-groundwatch-2027',
       'erasmus-mundus-joint-masters-2027',
       'ernst-mach-grant-austria-2027',
+      'forest-department-recruitment-2026',
       'gates-cambridge-2027',
       'geneva-academy-llm-mas-scholarship-2027',
       'global-ugrad-2027',
@@ -456,7 +460,7 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
     return groups;
   };
 
-  it('at 23 Dec 2026: 23 indexable, 10 closed, 4 unknown-deadline, 20 thin', () => {
+  it('at 23 Dec 2026: 23 indexable, 10 closed, 4 unknown-deadline, 24 thin (incl. 4 added 24 Dec)', () => {
     const groups = byReason(DEC_23);
     expect(groups.get('indexable')).toEqual([
       'kaggle-learn',
@@ -504,7 +508,7 @@ describe('opportunityIndexability — sitemap/prerender gates (23 Dec 2026 audit
       'adb-japan-scholarship',
       'nl-scholarship-2027',
     ]);
-    expect(groups.get('thin')).toHaveLength(20);
+    expect(groups.get('thin')).toHaveLength(24);
     expect(indexableOpportunityPaths(GUIDE_IDS, DEC_23)).toEqual([
       '/opportunities/kaggle-learn',
       '/opportunities/google-skillshop',
