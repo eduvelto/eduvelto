@@ -60,7 +60,8 @@ async function renderExplorer(lang: 'bn' | 'en'): Promise<string> {
 describe('DictionaryExplorerPage — verified word families', () => {
   it('renders the verified word families section with real forms (bn)', async () => {
     const html = await renderExplorer('bn');
-    expect(html).toContain('শব্দ-পরিবার (যাচাইকৃত)');
+    expect(html).toContain('শব্দ-পরিবার');
+    expect(html).not.toContain('শব্দ-পরিবার (যাচাইকৃত)');
     // Spot-checks from the Step 4 overlay (dictionaryWordFamily.test.ts
     // pins the full 26-word / 34-form set).
     expect(html).toContain('/bn/dictionary/time');
@@ -74,7 +75,8 @@ describe('DictionaryExplorerPage — verified word families', () => {
 
   it('renders the verified word families section (en)', async () => {
     const html = await renderExplorer('en');
-    expect(html).toContain('Word families (verified)');
+    expect(html).toContain('Word families');
+    expect(html).not.toContain('Word families (verified)');
     expect(html).toContain('/en/dictionary/time');
     expect(html).toContain('timely');
     expect(html).not.toContain('will appear here when it is recorded');

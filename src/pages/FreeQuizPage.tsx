@@ -25,7 +25,6 @@ import {
   FREE_QUIZ_COUNT,
   FREE_QUIZ_TIME_LIMIT_SECONDS,
   freeQuizCategoryName,
-  freeQuizPoolFor,
   selectFreeQuizQuestions,
   type FreeQuizCategorySelection,
   type FreeQuizQuestion,
@@ -229,8 +228,6 @@ export default function FreeQuizPage() {
     if (ctx) ctx.drawImage(canvas, 0, 0);
   }, [cert]);
 
-  const poolTotal = freeQuizPoolFor(category).length;
-
   // Share-and-win (owner order 28 Nov 2026, 12:53).
   const [searchParams] = useSearchParams();
   const incomingRef = searchParams.get('ref') ?? '';
@@ -333,7 +330,7 @@ export default function FreeQuizPage() {
                   variant={category === c.id ? 'primary' : 'outline'}
                   onClick={() => setCategory(c.id)}
                 >
-                  {t({ bn: `${c.nameBn} (${c.count})`, en: `${c.nameEn} (${c.count})` })}
+                  {t({ bn: c.nameBn, en: c.nameEn })}
                 </Button>
               ))}
             </div>
@@ -341,8 +338,8 @@ export default function FreeQuizPage() {
               {category === 'all' ? (
                 <p style={{ margin: 0 }}>
                   {t({
-                    bn: '৪টি বিভাগের মোট ৩০৯টি প্রশ্ন থেকে ১০টি আসবে।',
-                    en: '10 questions drawn from 309 questions across all 4 categories.',
+                    bn: 'সব বিভাগ থেকে মিলিয়ে ১০টি প্রশ্ন আসবে।',
+                    en: '10 questions drawn from all categories together.',
                   })}
                 </p>
               ) : (
@@ -661,12 +658,6 @@ export default function FreeQuizPage() {
               {t({ bn: 'বিভাগ বদলান', en: 'Change category' })}
             </Button>
           </div>
-          <p style={{ marginTop: 16, fontSize: 13, color: 'var(--muted)' }}>
-            {t({
-              bn: `প্রশ্নভাণ্ডার: এই বিভাগে ${poolTotal}টি প্রশ্ন।`,
-              en: `Question bank: ${poolTotal} questions in this selection.`,
-            })}
-          </p>
         </>
       ) : null}
 
