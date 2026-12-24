@@ -212,6 +212,55 @@ describe('resizeImageDetailed (P1-2 guards)', () => {
     expect(result.height).toBe(200);
   });
 
+  it('exactDimensions + KB target keeps 300x300 and drops quality instead (Teletalk photo)', async () => {
+    const deps = fakeDepsSized(1200, 900);
+    // 300x300 encode = 900 x quality bytes; a 100 B target (effective
+    // 98 B) needs quality <= ~0.109 — below the old 0.3 floor, which
+    // used to step the pixels down to 225x225 and fail the form check.
+    const result = await resizeImageDetailed(makeImageFile(100000), {
+      width: 300,
+      height: 300,
+      targetBytes: 100,
+      exactDimensions: true,
+    }, deps);
+    expect(result.width).toBe(300);
+    expect(result.height).toBe(300);
+    expect(result.targetMet).toBe(true);
+    expect(result.blob.size).toBeLessThanOrEqual(98);
+    expect(result.quality).toBeLessThan(0.3);
+  });
+
+  it('exactDimensions reports honestly and still keeps the pixels when the KB target is unreachable', async () => {
+    const deps = fakeDepsSized(1200, 900);
+    const result = await resizeImageDetailed(makeImageFile(100000), {
+      width: 300,
+      height: 80,
+      targetBytes: 10,
+      exactDimensions: true,
+    }, deps);
+    expect(result.width).toBe(300);
+    expect(result.height).toBe(80);
+    expect(result.targetMet).toBe(false);
+    expect(result.attempts).toBe(9); // 1 first + 8 quality steps, no dimension steps
+  });
+
+  it('exactDimensions overrides lock-aspect, dontEnlarge and neverBigger', async () => {
+    const deps = fakeDepsSized(200, 150);
+    // Small source, exact 300x300 asked: upscale to the exact pixels
+    // and deliver the re-encode even though it is bigger than the file.
+    const result = await resizeImageDetailed(makeImageFile(100), {
+      width: 300,
+      height: 300,
+      lockAspectRatio: true,
+      dontEnlarge: true,
+      neverBigger: true,
+      exactDimensions: true,
+    }, deps);
+    expect(result.width).toBe(300);
+    expect(result.height).toBe(300);
+    expect(result.deliveredOriginal).toBe(false);
+  });
+
   it('resizeImage still returns just the Blob (other pages rely on it)', async () => {
     const deps = fakeDepsSized(800, 600);
     const blob = await resizeImage(makeImageFile(1000), { width: 400, height: 300 }, deps);
