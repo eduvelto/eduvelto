@@ -293,3 +293,28 @@ describe('checkJobAge', () => {
     expect(checkJobAge(rule, new Date('invalid'), asOf)).toBeNull();
   });
 });
+
+describe('job hubs depth2 (24 Dec 2026): common-posts rules + army/navy examples', () => {
+  it('ministries and grade-11-20 carry the 2019 common-posts splits, no topic syllabus invented', () => {
+    for (const slug of ['ministries', 'grade-11-20']) {
+      const p = jobUnitProfile(slug)!;
+      const en = p.prep!.writtenEn.join(' ');
+      expect(en).toContain('Bangla 20, English 20, Mathematics 15, GK 15');
+      expect(en).toContain('Bangla 20, English 20, Mathematics 20, GK 10');
+      expect(en).toContain('pass 50%');
+      expect(p.prep!.writtenBn.join(' ')).toContain('কমন পদ');
+    }
+    expect(jobUnitProfile('ministries')!.prep!.writtenEn.join(' ')).toContain('no topic-wise syllabus');
+  });
+
+  it('defence adds Army Soldier and Navy Sailor stages/subjects with no invented marks', () => {
+    const d = jobUnitProfile('defence')!;
+    const preli = d.prep!.preliEn.join(' ');
+    expect(preli).toContain('Army Soldier');
+    expect(preli).toContain('Navy Sailor');
+    expect(preli).toContain('no stage-wise marks');
+    expect(preli).toContain('Air Force pattern is not verified yet');
+    expect(d.circularSourceEn).toContain('25 Nov 2026');
+    expect(d.prep!.writtenBn.join(' ')).toContain('নাবিক');
+  });
+});
