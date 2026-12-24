@@ -1570,6 +1570,7 @@ export default function App() {
         <Route path="news/university-of-gothenburg-axel-adler-scholarship-2027" element={<NewsArticlePage slug="university-of-gothenburg-axel-adler-scholarship-2027" />} />
         <Route path="news/chittagong-university-admission-2026-27" element={<NewsArticlePage slug="chittagong-university-admission-2026-27" />} />
         <Route path="news/bangladesh-education-holiday-list-academic-calendar-2027" element={<NewsArticlePage slug="bangladesh-education-holiday-list-academic-calendar-2027" />} />
+        <Route path="news/diploma-engineering-3rd-4th-semester-final-list-2026" element={<NewsArticlePage slug="diploma-engineering-3rd-4th-semester-final-list-2026" />} />
         <Route path="news/50th-bcs-non-cadre-result-2026" element={<NewsArticlePage slug="50th-bcs-non-cadre-result-2026" />} />
         <Route path="news/bangladesh-free-textbook-distribution-festival-2027" element={<NewsArticlePage slug="bangladesh-free-textbook-distribution-festival-2027" />} />
         <Route path="news/erasmus-mundus-floodrisk-scholarship-2027" element={<NewsArticlePage slug="erasmus-mundus-floodrisk-scholarship-2027" />} />

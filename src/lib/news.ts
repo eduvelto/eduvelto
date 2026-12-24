@@ -103,6 +103,34 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'diploma-engineering-3rd-4th-semester-final-list-2026',
+    categoryBn: 'ভর্তি', categoryEn: 'Admission', date: '2026-12-24',
+    headlineBn: 'ডিপ্লোমা ইন ইঞ্জিনিয়ারিংয়ে সরাসরি ৩য় ও ৪র্থ পর্বে ভর্তির চূড়ান্ত তালিকা প্রকাশ, ভুল থাকলে সংশোধন ২৭ ডিসেম্বরের মধ্যে',
+    headlineEn: 'Final List Published for Direct 3rd and 4th Semester Diploma in Engineering Admission, Corrections by 27 December',
+    seoTitleBn: 'ডিপ্লোমা ৩য় ও ৪র্থ পর্বে ভর্তির চূড়ান্ত তালিকা',
+    seoTitleEn: 'Diploma 3rd and 4th Semester Final Admission List',
+    summaryBn: 'চার বছর মেয়াদি ডিপ্লোমা ইন ইঞ্জিনিয়ারিং শিক্ষাক্রমে সরাসরি তৃতীয় ও চতুর্থ পর্বের শূন্য আসনে ভর্তি হওয়া শিক্ষার্থীদের চূড়ান্ত তালিকা প্রকাশ করেছে বাংলাদেশ কারিগরি শিক্ষা বোর্ড। বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ বোর্ডের ওয়েবসাইটে প্রকাশিত বিজ্ঞপ্তি অনুযায়ী কাগজপত্র যাচাই-বাছাই শেষে তৃতীয় পর্বে ৪৫২ জন, চতুর্থ পর্বে ২০১ জন এবং মেরিন ট্রেডে ৫ জনসহ মোট ৬৫৮ জন শিক্ষার্থীর তথ্য চূড়ান্ত করা হয়েছে। তালিকায় ভুল থাকলে বা কারও তথ্য বাদ পড়লে ২৭ ডিসেম্বরের মধ্যে প্রমাণকসহ বোর্ডে যোগাযোগ করতে হবে।',
+    summaryEn: 'The Bangladesh Technical Education Board has published the final list of students admitted directly to vacant seats in the third and fourth semesters of the four-year Diploma in Engineering programme. According to the notice published on the board website on Thursday, 24 December 2026, after verification of documents the information of 658 students has been finalised: 452 in the third semester, 201 in the fourth semester and 5 in Marine Trade. Anyone finding an error, or whose information is missing, must contact the board with supporting documents by 27 December.',
+    storyBn: [
+      'ডিপ্লোমা ইন ইঞ্জিনিয়ারিং শিক্ষাক্রমে সরাসরি তৃতীয় ও চতুর্থ পর্বে ভর্তি হওয়া শিক্ষার্থীদের চূড়ান্ত তথ্য প্রকাশ করেছে বাংলাদেশ কারিগরি শিক্ষা বোর্ড। বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ বোর্ডের কারিকুলাম বিভাগ থেকে প্রকাশিত বিজ্ঞপ্তিতে জানানো হয়েছে, অনুমোদিত সরকারি ও বেসরকারি শিক্ষাপ্রতিষ্ঠানের শূন্য আসনে সরাসরি ভর্তির জন্য আবেদন করা শিক্ষার্থীদের জমা দেওয়া কাগজপত্র যাচাই-বাছাই শেষে চূড়ান্ত তালিকা বোর্ডের ওয়েবসাইট www.bteb.gov.bd-তে প্রকাশ করা হয়েছে। তালিকায় তৃতীয় পর্বে ৪৫২ জন, চতুর্থ পর্বে ২০১ জন এবং মেরিন ট্রেডে ৫ জনসহ মোট ৬৫৮ জন শিক্ষার্থীর তথ্য রয়েছে।',
+      'প্রকাশিত তালিকায় কোনো শিক্ষার্থীর তথ্য বা টেকনোলজিসংক্রান্ত ভুল থাকলে কিংবা কারও তথ্য বাদ পড়লে আগামী ২৭ ডিসেম্বর ২০২৬-এর মধ্যে প্রয়োজনীয় প্রমাণকসহ কারিকুলাম বিভাগের ৭০৩ নম্বর কক্ষে যোগাযোগ করে সংশোধনের জন্য বলা হয়েছে। নির্ধারিত তারিখের পর কোনো অভিযোগ গ্রহণ করা হবে না বলে বিজ্ঞপ্তিতে স্পষ্ট করা হয়েছে, তাই তালিকায় নিজের নাম, প্রতিষ্ঠান ও টেকনোলজি এখনই মিলিয়ে দেখা জরুরি।',
+      'বিজ্ঞপ্তিতে ডুপ্লিকেট ভর্তি হওয়া শিক্ষার্থীদের বিষয়েও বিশেষ নির্দেশনা দেওয়া হয়েছে। যেসব শিক্ষার্থীর একাধিক ভর্তি রয়েছে, তাদের দ্রুত বোর্ডের রেজিস্ট্রেশন শাখায় মূল রেজিস্ট্রেশন কার্ড নিয়ে যোগাযোগ করে আগের ভর্তি বাতিল করতে বলা হয়েছে। সরাসরি তৃতীয় ও চতুর্থ পর্বে ভর্তি হওয়া শিক্ষার্থীদের জন্য এই চূড়ান্ত তালিকাই এখন ভর্তির স্বীকৃতির মূল ভিত্তি, তাই কোনো অসঙ্গতি থাকলে নির্ধারিত সময়ের মধ্যেই তা ঠিক করে নিতে হবে।',
+    ],
+    storyEn: [
+      'The Bangladesh Technical Education Board has published the final information of students admitted directly to the third and fourth semesters of the Diploma in Engineering programme. According to the notice issued by the board Curriculum Division on Thursday, 24 December 2026, after verification of the documents submitted by applicants for direct admission to vacant seats in approved government and private institutions, the final list has been published on the board website, www.bteb.gov.bd. The list contains 658 students in total: 452 in the third semester, 201 in the fourth semester and 5 in Marine Trade.',
+      'If there is any error in a student information or technology in the published list, or if anyone information has been left out, the student has been asked to contact room 703 of the Curriculum Division with the necessary supporting documents by 27 December 2026 for correction. The notice makes clear that no complaint will be accepted after the deadline, so students should check their name, institution and technology in the list now.',
+      'The notice also gives special instructions for students with duplicate admissions. Those who have more than one admission have been asked to contact the board Registration Branch quickly with their original registration card and cancel the previous admission. For students admitted directly to the third and fourth semesters, this final list is now the main basis of admission recognition, so any inconsistency must be corrected within the stated time.',
+    ],
+    uncertaintyBn: 'তালিকা বোর্ডের ওয়েবসাইটে প্রকাশিত; নিজের তথ্য সেখানে মিলিয়ে দেখুন। সংশোধনের শেষ তারিখ ২৭ ডিসেম্বর ২০২৬, এরপর অভিযোগ গ্রহণ করা হবে না।',
+    uncertaintyEn: 'The list is published on the board website; check your own information there. The correction deadline is 27 December 2026, after which no complaint will be accepted.',
+    sourceNameBn: 'বাংলাদেশ কারিগরি শিক্ষা বোর্ড (অফিসিয়াল বিজ্ঞপ্তি, ২৪ ডিসেম্বর ২০২৬)', sourceNameEn: 'Bangladesh Technical Education Board (official notice, 24 December 2026)',
+    sourceUrl: 'https://bteb.gov.bd/pages/notices?page=1&page_size=10',
+    additionalSources: [
+      { nameBn: 'দৈনিক শিক্ষা (২৪ ডিসেম্বর ২০২৬)', nameEn: 'Dainik Shiksha (24 December 2026)', url: 'https://www.dainikshiksha.com/bn/news/publication-of-information-regarding-students-admitted-directly-into-the-third-and-fourth-semesters-of-the-diploma-in-engineering-program-394588' },
+    ],
+    verifiedDate: '2026-12-24',
+  },
+  {
     slug: '50th-bcs-non-cadre-result-2026',
     categoryBn: 'পরীক্ষার ফল', categoryEn: 'Exam Results', date: '2026-12-24',
     headlineBn: '৫০তম বিসিএসের নন-ক্যাডার ফল প্রকাশ: ৩৯৯ পদের বিপরীতে মনোনয়ন পেলেন ৩৯৬ জন',
