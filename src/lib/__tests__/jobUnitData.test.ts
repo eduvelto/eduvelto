@@ -215,6 +215,40 @@ describe('jobUnitProfile', () => {
     expect(primary.prep!.writtenEn.join(' ')).toContain('not in the Rules');
     expect(primary.prep!.writtenEn.join(' ')).toContain('Jan 2026 exam notice');
   });
+
+  it('NTRCA hub carries the official 18th preliminary topic syllabus, 19th held', () => {
+    const ntrca = jobUnitProfile('ntrca')!;
+    const preliEn = ntrca.prep!.preliEn.join(' ');
+    expect(preliEn).toContain('official syllabus, 18th');
+    expect(preliEn).toContain('sandhi, karak');
+    expect(preliEn).toContain('right forms of verb');
+    expect(preliEn).toContain('No separate 19th syllabus has been published');
+    expect(ntrca.prep!.writtenEn.join(' ')).toContain('300-series');
+    expect(ntrca.prep!.writtenEn.join(' ')).toContain('400-series');
+  });
+
+  it('BPSC non-cadre written sub-splits sum to their subject totals', () => {
+    const p = jobUnitProfile('bpsc-non-cadre')!;
+    const writtenEn = p.prep!.writtenEn.join(' ');
+    // Bangla 15+5+10+5+15=50, English 15+10+10+15=50,
+    // GK 15+15+10=40, Math/Mental 15+15+10+20=60 (Policy 2023).
+    expect(writtenEn).toContain('essay 15, summary/precis 5, letter writing 10');
+    expect(writtenEn).toContain('Bangladesh Affairs 15, International Affairs 15, Science & Technology 10');
+    expect(writtenEn).toContain('arithmetic 15, algebra 15, geometry 10, mental ability 20');
+    expect(writtenEn).toContain('do not assume the 50-mark splits');
+  });
+
+  it('Defence hub adds the SI 2026 example and drops the false 18–32 window', () => {
+    const defence = jobUnitProfile('defence')!;
+    // General 32-year window expressly excludes defence/law enforcement.
+    expect(defence.age).toBeUndefined();
+    expect(defence.circularSourceEn).toContain('3 Dec 2026');
+    const writtenEn = defence.prep!.writtenEn.join(' ');
+    expect(writtenEn).toContain('250 marks in total');
+    expect(writtenEn).toContain('Psychology 50 (1 hour)');
+    expect(defence.prep!.preliEn.join(' ')).toContain('does not state the number of vacancies');
+    expect(defence.prep!.vivaEn.join(' ')).toContain('intelligence and oral test: 50 marks');
+  });
 });
 
 describe('jobAgeAt', () => {
