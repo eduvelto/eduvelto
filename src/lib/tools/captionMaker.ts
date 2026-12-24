@@ -39,7 +39,7 @@ export const CAPTION_STYLES: CaptionStyle[] = [
   { id: 'edu-green', nameBn: 'এডুভেল্টো সবুজ', nameEn: 'Eduvelto Green', color: '#ffffff', highlight: '#d9a441', bg: 'rgba(10,61,44,0.82)', fontScale: 0.052, bold: true },
   { id: 'classic', nameBn: 'ক্লাসিক সাদা', nameEn: 'Classic White', color: '#ffffff', highlight: '#ffe066', bg: 'rgba(0,0,0,0.65)', fontScale: 0.05, bold: true },
   { id: 'gold-pop', nameBn: 'সোনালি পপ', nameEn: 'Gold Pop', color: '#fff7e0', highlight: '#d9a441', bg: 'rgba(0,0,0,0.45)', fontScale: 0.058, bold: true },
-  { id: 'cream-card', nameBn: 'ক্রিম কার্ড', nameEn: 'Cream Card', color: '#0a3d2c', highlight: '#b57f1e', bg: 'rgba(244,241,233,0.94)', fontScale: 0.048, bold: false },
+  { id: 'cream-card', nameBn: 'ক্রিম কার্ড', nameEn: 'Cream Card', color: '#0a3d2c', highlight: '#8a6100', bg: 'rgba(244,241,233,0.94)', fontScale: 0.048, bold: false },
   { id: 'minimal', nameBn: 'মিনিমাল', nameEn: 'Minimal', color: '#ffffff', highlight: '#ffffff', bg: 'rgba(0,0,0,0.0)', fontScale: 0.046, bold: false },
 ];
 
@@ -398,16 +398,16 @@ const EXTRA_STYLES: Array<[string, string, string, string, string, string, numbe
   ['rose', 'গোলাপি', 'Rose', '#fff1f2', '#fda4af', 'rgba(80,7,36,0.6)', 0.052, true],
   ['violet', 'বেগুনি', 'Violet', '#f5f3ff', '#c4b5fd', 'rgba(46,16,101,0.65)', 0.052, true],
   ['mono-box', 'সাদা-কালো বক্স', 'Mono Box', '#111111', '#0a3d2c', 'rgba(255,255,255,0.95)', 0.05, true],
-  ['yellow-black', 'হলুদ-কালো', 'Yellow Black', '#111111', '#b45309', 'rgba(253,224,71,0.95)', 0.055, true],
+  ['yellow-black', 'হলুদ-কালো', 'Yellow Black', '#111111', '#92400e', 'rgba(253,224,71,0.95)', 0.055, true],
   ['red-alert', 'লাল সতর্ক', 'Red Alert', '#ffffff', '#fde68a', 'rgba(153,27,27,0.75)', 0.055, true],
-  ['teal-card', 'টিল কার্ড', 'Teal Card', '#042f2e', '#0f766e', 'rgba(204,251,241,0.95)', 0.05, false],
+  ['teal-card', 'টিল কার্ড', 'Teal Card', '#042f2e', '#115e59', 'rgba(204,251,241,0.95)', 0.05, false],
   ['night', 'রাতের', 'Night', '#e5e7eb', '#d9a441', 'rgba(17,24,39,0.8)', 0.05, false],
   ['paper', 'কাগজ', 'Paper', '#1f2937', '#92400e', 'rgba(254,249,195,0.95)', 0.048, false],
   ['sky-card', 'আকাশ কার্ড', 'Sky Card', '#0c4a6e', '#0369a1', 'rgba(224,242,254,0.95)', 0.05, false],
   ['lime-pop', 'লাইম পপ', 'Lime Pop', '#1a2e05', '#3f6212', 'rgba(217,249,157,0.95)', 0.055, true],
   ['berry', 'বেরি', 'Berry', '#ffffff', '#f0abfc', 'rgba(112,26,117,0.65)', 0.052, true],
   ['slate', 'স্লেট', 'Slate', '#f8fafc', '#fbbf24', 'rgba(51,65,85,0.8)', 0.05, true],
-  ['mint', 'মিন্ট', 'Mint', '#052e16', '#15803d', 'rgba(220,252,231,0.95)', 0.05, false],
+  ['mint', 'মিন্ট', 'Mint', '#052e16', '#166534', 'rgba(220,252,231,0.95)', 0.05, false],
   ['big-bold', 'বড় বোল্ড', 'Big Bold', '#ffffff', '#d9a441', 'rgba(0,0,0,0.35)', 0.07, true],
   ['small-clean', 'ছোট পরিষ্কার', 'Small Clean', '#ffffff', '#fde68a', 'rgba(0,0,0,0.55)', 0.04, false],
   ['outline', 'আউটলাইন', 'Outline', '#ffffff', '#d9a441', 'rgba(0,0,0,0.25)', 0.058, true],
@@ -416,6 +416,21 @@ for (const [id, nameBn, nameEn, color, highlight, bg, fontScale, bold] of EXTRA_
   if (!CAPTION_STYLES.some((s) => s.id === id)) {
     CAPTION_STYLES.push({ id, nameBn, nameEn, color, highlight, bg, fontScale, bold });
   }
+}
+
+/**
+ * Light caption text over a translucent background (gold-pop,
+ * big-bold, outline, minimal) can vanish on a bright video frame —
+ * white on rgba(0,0,0,0.25) over white is 1.84:1. Such text gets a
+ * dark outline/shadow in preview and burn-in; dark text on a light
+ * card needs none. Non-hex colours are treated as needing it.
+ */
+export function captionTextNeedsOutline(color: string): boolean {
+  const m = /^#([0-9a-f]{6})$/i.exec(color.trim());
+  if (!m) return true;
+  const n = parseInt(m[1], 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return lum > 0.55;
 }
 
 export const CAPTION_LANGUAGES = [

@@ -118,8 +118,13 @@ export default function ListenButton({
       return;
     }
     setVoice(fresh);
-    setSpeaking(true);
-    speakEnglish(text, rate, () => setSpeaking(false));
+    // speakEnglish can still refuse (voice vanished between the check
+    // and the call): never flip to "Stop" for audio that never played.
+    if (speakEnglish(text, rate, () => setSpeaking(false))) {
+      setSpeaking(true);
+    } else {
+      setVoice(null);
+    }
   }
 
   function stop(): void {

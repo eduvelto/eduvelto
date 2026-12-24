@@ -232,11 +232,42 @@ html[data-theme="dark"] .ev-step-num {
   color: #142b3b;
 }
 /* Same amber-bg + heading-text pair in the Speak course (13 Dec 2026
-   audit): continue/check buttons and the done node. */
+   audit): continue/check buttons and the done node. Lane 7 QA
+   (24 Dec 2026) found three more of the same pair the audit missed —
+   the mic button, the sentence-builder check and the quest done
+   step all measured 1.50:1 in dark mode. */
 html[data-theme="dark"] .ev-speak-continue,
 html[data-theme="dark"] .ev-speak-check,
-html[data-theme="dark"] .ev-speak-node__circle--done {
+html[data-theme="dark"] .ev-speak-node__circle--done,
+html[data-theme="dark"] .ev-speak-see__btn,
+html[data-theme="dark"] .ev-sentence-builder__check,
+html[data-theme="dark"] .ev-speak-quest__step--done {
   color: #142b3b;
+}
+/* Lane 7 QA (24 Dec 2026): fixed-hex result/error text and the
+   forest-coloured blank are dark-on-dark in dark mode
+   (#b3261e on card = 2.22:1, --forest #142b3b on card = 1.17:1).
+   The theme tokens already carry AA dark twins. */
+html[data-theme="dark"] .ev-speak-see__error,
+html[data-theme="dark"] .ev-sentence-builder__result--no {
+  color: var(--error);
+}
+html[data-theme="dark"] .ev-sentence-builder__result--ok {
+  color: var(--success);
+}
+html[data-theme="dark"] .ev-speak-blank {
+  color: var(--brand-green);
+}
+/* Focus ring: --forest outline is ~1.1:1 on the dark page. */
+html[data-theme="dark"] .ev-speak-option:focus-visible,
+html[data-theme="dark"] .ev-speak-match:focus-visible,
+html[data-theme="dark"] .ev-speak-tile:focus-visible,
+html[data-theme="dark"] .ev-speak-continue:focus-visible,
+html[data-theme="dark"] .ev-speak-check:focus-visible,
+html[data-theme="dark"] .ev-speak-ghost:focus-visible,
+html[data-theme="dark"] .ev-speak-freeze:focus-visible,
+html[data-theme="dark"] .ev-speak-sound-toggle:focus-visible {
+  outline-color: var(--amber);
 }
 /* Speak answer states: light green/red fills would glare with the
    now-light heading text; dark tints keep the meaning. */
@@ -5737,8 +5768,12 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
 .ev-speak-match:hover:not(:disabled) { border-color: var(--amber); }
 .ev-speak-match:disabled { cursor: default; }
 .ev-speak-match--picked { border-color: var(--amber); background: var(--amber-soft); }
-.ev-speak-match--done { border-color: var(--forest, #166534); background: #e6f4ea; opacity: 0.7; }
-.ev-speak-match--shake { border-color: #b3261e; background: #fdecea; }
+/* Token fills (Lane 7 QA, 24 Dec 2026): the old fixed light fills
+   #e6f4ea/#fdecea left the lightened dark-mode heading at ~1.1:1.
+   --home-tint-green/--error-bg are near-identical in light mode and
+   carry dark twins (heading 10.92:1 / 12.37:1). */
+.ev-speak-match--done { border-color: var(--forest, #166534); background: var(--home-tint-green); opacity: 0.7; }
+.ev-speak-match--shake { border-color: #b3261e; background: var(--error-bg); }
 .ev-speak-order-answer {
   min-height: 52px;
   padding: 12px 14px;
@@ -5876,7 +5911,7 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   justify-content: center;
   position: relative;
 }
-.ev-speak-board__stop--done { background: #e6f4ea; border-color: var(--forest, #166534); }
+.ev-speak-board__stop--done { background: var(--home-tint-green); border-color: var(--forest, #166534); }
 .ev-speak-board__stop--current { border-color: var(--amber); background: var(--amber-soft); animation: ev-speak-pulse 1.6s ease-in-out infinite; }
 .ev-speak-board__mithu { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 

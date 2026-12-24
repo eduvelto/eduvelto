@@ -185,7 +185,7 @@ export default function SpeakExamPage({ unit: unitSlug }: { unit: string }) {
                             : chosen === oi
                               ? '2px solid var(--hatch-widget-accent, #1a73e8)'
                               : '1px solid var(--hatch-widget-border, #ccc)',
-                        background: isAnswer ? '#e6f4ea' : isChosenWrong ? '#fce8e6' : 'transparent',
+                        background: isAnswer ? 'var(--home-tint-green)' : isChosenWrong ? 'var(--error-bg)' : 'transparent',
                         cursor: submitted ? 'default' : 'pointer',
                         fontSize: 15,
                       }}

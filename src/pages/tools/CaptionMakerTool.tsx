@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ToolHero, ButtonRow, labelStyle, cardStyle, primaryButtonStyle, buttonStyle, noteStyle } from './toolUi';
 import {
-  ASPECT_RATIOS, CAPTION_LANGUAGES, CAPTION_STYLES, MOTION_PRESETS, activeCue,
+  ASPECT_RATIOS, CAPTION_LANGUAGES, CAPTION_STYLES, MOTION_PRESETS, activeCue, captionTextNeedsOutline,
   activeWordIndex, appendRecognizedCues, assignTimings, cuesFromChunks,
   detectSilences, keepSegments, mixToMono, motionProgress, parseCaptionText,
   remapCuesAfterCut, repairCues, shiftCues,
@@ -435,7 +435,7 @@ export function CaptionMakerTool() {
       });
       const chunks: Blob[] = [];
       recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-      const done = new Promise<void>((resolve) => { recorder.onstop = () => resolve(); });
+      const done = new Promise<void>((resolve) => { recorder.onstop = () => resolve(); recorder.onerror = () => resolve(); });
       // Wait for the seek to 0 to land before recording, or the export can
       // start mid-video while captions assume t=0.
       await new Promise<void>((resolve) => {
@@ -524,6 +524,12 @@ export function CaptionMakerTool() {
             const y = yBottom - boxH + fontPx * 0.25 + lineH * (li + 0.5);
             lineWords.forEach((wd, i) => {
               g.fillStyle = wordIdx === active ? snapStyle.highlight : snapStyle.color;
+              if (captionTextNeedsOutline(snapStyle.color)) {
+                g.strokeStyle = 'rgba(0,0,0,0.55)';
+                g.lineWidth = Math.max(2, fontPx / 7);
+                g.lineJoin = 'round';
+                g.strokeText(wd, x, y);
+              }
               g.fillText(wd, x, y);
               x += widths[i] + space;
               wordIdx++;
@@ -699,6 +705,7 @@ export function CaptionMakerTool() {
             background: style.bg, color: style.color, borderRadius: 10, padding: '8px 10px',
             fontWeight: style.bold ? 700 : 500, fontSize: `clamp(14px, ${4.6 * fontScalePct / 100}vw, ${Math.round(24 * fontScalePct / 100)}px)`,
             lineHeight: 1.35, fontFamily: `"${fontFamily}", sans-serif`,
+            textShadow: captionTextNeedsOutline(style.color) ? '0 1px 4px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.65)' : undefined,
           }}>
             {cue.text.split(/\s+/).filter(Boolean).map((word, i) => (
               <button key={i} type="button"
