@@ -20,6 +20,9 @@ const POOLS = ['qpg-library', 'qpg-practice', 'qpg-primary', 'qpg-secondary'];
 // subscript formatting ('NaNH 2' === 'NaNH₂', '__' === '____').
 const strong = (s: string) =>
   s
+    // NFKC (24 Dec 2026): য়/ড়/ঢ় precomposed vs decomposed
+    // spellings hid 113 duplicate groups from this audit.
+    .normalize('NFKC')
     .toLowerCase()
     .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)])
     .replace(/[\s\p{P}]/gu, '');

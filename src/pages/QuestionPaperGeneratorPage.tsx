@@ -84,6 +84,7 @@ import {
   replaceQpgQuestion,
   reviewQpgPaper,
   saveQpgFlowPrefill,
+  dedupeQpgQuestions,
   selectQpgQuestions,
   QPG_PENDING_TRACK3_EXAMS,
   type QpgChapter,
@@ -457,7 +458,13 @@ export default function QuestionPaperGeneratorPage() {
   const [jobCount, setJobCount] = useState(10);
   const jobExam = modelTests.find((t) => t.examSlug === jobExamSlug) ?? modelTests[0];
   const jobSubject = jobExam.subjects.find((s) => s.nameEn === jobSubjectEn) ?? jobExam.subjects[0];
-  const jobAvailable = qpgModelSectionQuestions(jobExam.examSlug, jobSubject.nameEn);
+  // Dedupe (24 Dec 2026 audit): model/practice pools bypass
+  // selectQpgQuestions, so exact stem+options copies — incl.
+  // য়-composition variants, 3 with conflicting keys — could print
+  // twice in one section paper. First occurrence wins.
+  const jobAvailable = dedupeQpgQuestions(
+    qpgModelSectionQuestions(jobExam.examSlug, jobSubject.nameEn),
+  );
   // Practice-bank pools (batch 2, 11 Dec 2026): exam-track x subject
   // pools from the Job/Admission practice banks. Labelled practice,
   // never verified pattern questions; counts are not displayed.
@@ -479,7 +486,7 @@ export default function QuestionPaperGeneratorPage() {
     loadQpgPracticePool(practicePool.id)
       .then((qs) => {
         if (cancelled) return;
-        setPracticeQuestions(qs);
+        setPracticeQuestions(dedupeQpgQuestions(qs));
         setPracticeError('');
       })
       .catch(() => {

@@ -33,6 +33,9 @@ const LIBRARY_DIR = join(process.cwd(), 'public', 'qpg-library');
 // options is a different question, not a duplicate.
 const normText = (s: string) =>
   s
+    // NFKC (24 Dec 2026): য়/ড়/ঢ় composition variants hid
+    // 128 further duplicate copies from this key.
+    .normalize('NFKC')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase()
@@ -68,15 +71,16 @@ describe('qpg practice manifest', () => {
       'medical-admission', 'nursing-admission', 'engineering-admission',
     ]);
     const total = QPG_PRACTICE_MANIFEST.reduce((a, p) => a + p.count, 0);
-    // 22,903 after the 22 Dec 2026 dedupe audit removed 156 copies.
-    expect(total).toBeGreaterThan(22800);
+    // 22,903 after the 22 Dec 2026 dedupe audit removed 156 copies;
+    // 22,775 after the 24 Dec 2026 NFKC audit removed 128 more.
+    expect(total).toBeGreaterThan(22700);
     expect(QPG_PRACTICE_MANIFEST.length).toBeGreaterThan(110);
     const job = QPG_PRACTICE_MANIFEST.filter((p) => p.bank === 'job')
       .reduce((a, p) => a + p.count, 0);
     const admission = QPG_PRACTICE_MANIFEST.filter((p) => p.bank === 'admission')
       .reduce((a, p) => a + p.count, 0);
     expect(job).toBeGreaterThan(11000);
-    expect(admission).toBeGreaterThan(11000);
+    expect(admission).toBeGreaterThan(10900); // 10,957 after 24 Dec dedupe
   });
 
   it('every chunk file exists, is reasonably sized, and matches its count', () => {

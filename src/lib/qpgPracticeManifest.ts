@@ -216,7 +216,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-bcs-ict-1",
    "practice-bcs-ict-2"
   ],
-  "count": 271,
+  "count": 270,
   "placements": [
    {
     "stream": "general",
@@ -447,7 +447,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-primary-teacher-bangla-2",
    "practice-primary-teacher-bangla-3"
   ],
-  "count": 436,
+  "count": 435,
   "placements": []
  },
  {
@@ -500,7 +500,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-primary-teacher-general-knowledge-2",
    "practice-primary-teacher-general-knowledge-3"
   ],
-  "count": 401,
+  "count": 400,
   "placements": []
  },
  {
@@ -850,7 +850,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-ministries-international-affairs"
   ],
-  "count": 11,
+  "count": 10,
   "placements": []
  },
  {
@@ -1193,7 +1193,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-cu-admission-bangla"
   ],
-  "count": 165,
+  "count": 164,
   "placements": [
    {
     "stream": "general",
@@ -1282,7 +1282,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-cu-admission-general-knowledge"
   ],
-  "count": 116,
+  "count": 111,
   "placements": []
  },
  {
@@ -1314,7 +1314,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-cu-admission-math"
   ],
-  "count": 113,
+  "count": 111,
   "placements": [
    {
     "stream": "general",
@@ -1360,7 +1360,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-ju-admission-analytical-ability-2",
    "practice-ju-admission-analytical-ability-3"
   ],
-  "count": 372,
+  "count": 371,
   "placements": []
  },
  {
@@ -1472,7 +1472,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-ju-admission-general-knowledge-3",
    "practice-ju-admission-general-knowledge-4"
   ],
-  "count": 677,
+  "count": 676,
   "placements": []
  },
  {
@@ -1555,7 +1555,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-ru-admission-bangla-1",
    "practice-ru-admission-bangla-2"
   ],
-  "count": 212,
+  "count": 210,
   "placements": [
    {
     "stream": "general",
@@ -1578,7 +1578,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-ru-admission-biology-1",
    "practice-ru-admission-biology-2"
   ],
-  "count": 222,
+  "count": 219,
   "placements": [
    {
     "stream": "general",
@@ -1601,7 +1601,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-ru-admission-chemistry-1",
    "practice-ru-admission-chemistry-2"
   ],
-  "count": 226,
+  "count": 224,
   "placements": [
    {
     "stream": "general",
@@ -1668,7 +1668,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-ru-admission-general-knowledge"
   ],
-  "count": 158,
+  "count": 156,
   "placements": []
  },
  {
@@ -1684,7 +1684,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-ru-admission-general-science"
   ],
-  "count": 133,
+  "count": 132,
   "placements": []
  },
  {
@@ -1723,7 +1723,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-ru-admission-math-1",
    "practice-ru-admission-math-2"
   ],
-  "count": 226,
+  "count": 224,
   "placements": [
    {
     "stream": "general",
@@ -1746,7 +1746,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-ru-admission-physics-1",
    "practice-ru-admission-physics-2"
   ],
-  "count": 235,
+  "count": 234,
   "placements": [
    {
     "stream": "general",
@@ -1768,7 +1768,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-gst-admission-accounting"
   ],
-  "count": 134,
+  "count": 104,
   "placements": [
    {
     "stream": "general",
@@ -1792,7 +1792,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-gst-admission-bangla-2",
    "practice-gst-admission-bangla-3"
   ],
-  "count": 430,
+  "count": 419,
   "placements": [
    {
     "stream": "general",
@@ -1814,7 +1814,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-gst-admission-biology"
   ],
-  "count": 88,
+  "count": 87,
   "placements": [
    {
     "stream": "general",
@@ -1898,7 +1898,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-gst-admission-management"
   ],
-  "count": 57,
+  "count": 40,
   "placements": [
    {
     "stream": "general",
@@ -1943,7 +1943,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-gst-admission-physics-1",
    "practice-gst-admission-physics-2"
   ],
-  "count": 252,
+  "count": 244,
   "placements": [
    {
     "stream": "general",
@@ -1987,7 +1987,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-nu-admission-bangla"
   ],
-  "count": 40,
+  "count": 39,
   "placements": [
    {
     "stream": "general",
@@ -2031,7 +2031,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-nu-admission-general-knowledge"
   ],
-  "count": 162,
+  "count": 161,
   "placements": []
  },
  {
@@ -2153,7 +2153,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-nursing-admission-bangla-2",
    "practice-nursing-admission-bangla-3"
   ],
-  "count": 405,
+  "count": 399,
   "placements": [
    {
     "stream": "general",
@@ -2177,7 +2177,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-nursing-admission-biology-2",
    "practice-nursing-admission-biology-3"
   ],
-  "count": 390,
+  "count": 381,
   "placements": [
    {
     "stream": "general",
@@ -2200,7 +2200,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-nursing-admission-chemistry-1",
    "practice-nursing-admission-chemistry-2"
   ],
-  "count": 265,
+  "count": 259,
   "placements": [
    {
     "stream": "general",
@@ -2224,7 +2224,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-nursing-admission-english-2",
    "practice-nursing-admission-english-3"
   ],
-  "count": 435,
+  "count": 434,
   "placements": [
    {
     "stream": "general",
@@ -2248,7 +2248,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-nursing-admission-general-knowledge-2",
    "practice-nursing-admission-general-knowledge-3"
   ],
-  "count": 494,
+  "count": 488,
   "placements": []
  },
  {
@@ -2264,7 +2264,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
   "chunks": [
    "practice-nursing-admission-general-science"
   ],
-  "count": 21,
+  "count": 20,
   "placements": []
  },
  {
@@ -2281,7 +2281,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-nursing-admission-math-1",
    "practice-nursing-admission-math-2"
   ],
-  "count": 215,
+  "count": 214,
   "placements": [
    {
     "stream": "general",
@@ -2304,7 +2304,7 @@ export const QPG_PRACTICE_MANIFEST: QpgPracticePoolMeta[] = [
    "practice-nursing-admission-physics-1",
    "practice-nursing-admission-physics-2"
   ],
-  "count": 246,
+  "count": 244,
   "placements": [
    {
     "stream": "general",

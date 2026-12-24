@@ -35,7 +35,8 @@ const STATS_ONLY = process.argv.includes('--stats');
 const BN_DIGITS = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
 const normDigits = (s) => s.replace(/[০-৯]/g, (d) => BN_DIGITS[d]);
 const clean = (s) => s.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
-const normText = (s) => clean(s).toLowerCase().replace(/[।.,;:!?'"‘’“”()\-–—]/g, '').replace(/\s+/g, ' ');
+// NFKC: য়/ড়/ঢ় composition variants of one question must collide.
+const normText = (s) => clean(s).normalize('NFKC').toLowerCase().replace(/[।.,;:!?'"‘’“”()\-–—]/g, '').replace(/\s+/g, ' ');
 
 // Folder -> picker placement. SSC packs serve Class 9 (Class 10 shares
 // the pool, same as the academic set); HSC packs serve Class 11

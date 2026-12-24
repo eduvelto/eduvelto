@@ -45,6 +45,10 @@ const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 // (audit 22 Dec 2026, incl. 5 copies with a wrong answer key).
 const normText = (s) =>
   clean(s)
+    // NFKC: য়/ড়/ঢ় precomposed vs decomposed spellings of one
+    // question must collide (24 Dec 2026 audit: 113 duplicate
+    // groups, 3 with conflicting keys, survived without it).
+    .normalize('NFKC')
     .toLowerCase()
     .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)])
     .replace(/[।.,;:!?'\"‘’“”()\-–—_]/g, '')

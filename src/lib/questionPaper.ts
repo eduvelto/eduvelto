@@ -984,6 +984,63 @@ export interface QpgSelectionResult {
   reasonsEn: string[];
 }
 
+/** Identity key for duplicate detection (NCTB/QM audit 24 Dec 2026).
+ *  NFKC first: Bangla য়/ড়/ঢ় exist both precomposed (U+09DF etc.)
+ *  and decomposed (য + ়), and the pools mix both spellings of the
+ *  same question — without NFKC those copies look distinct, which
+ *  let 113 stem+options duplicate groups (3 with conflicting answer
+ *  keys) survive the export dedupe, the 22 Dec audit test and this
+ *  selection. Punctuation/spacing/blank-length variants also
+ *  collapse; math signs (+ - × ÷ = < > ^ % /) are KEPT so '-2' and
+ *  '2' (or 'a-b' and 'a+b') never collide. */
+export function qpgQuestionIdentityKey(text: string): string {
+  return text
+    .normalize('NFKC')
+    .replace(/\*\*/g, '')
+    .toLowerCase()
+    .replace(/[—–−]/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/[^\p{L}\p{N}\p{M}+\-×÷=<>^%/]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Drop duplicate questions from a pool, first occurrence wins.
+ *  Exact duplicates = same stem identity + same option set (option
+ *  order ignored) — one question however many copies the pool
+ *  holds, including copies whose answer key disagrees. Generic
+ *  stems with different options stay distinct. Cross-type rule:
+ *  the same stem under two types (MCQ + short variants in the
+ *  library chunks) is offered once, under the first type seen, so
+ *  a combined paper never prints it twice. No question data is
+ *  deleted from the pools; this only governs what one paper /
+ *  selection may contain. */
+export function dedupeQpgQuestions<T extends QpgQuestion>(questions: readonly T[]): T[] {
+  const seenExact = new Set<string>();
+  const stemFirstType = new Map<string, QpgQuestionType>();
+  return questions.filter((q) => {
+    const key = qpgQuestionIdentityKey(q.questionText);
+    if (!key) return true;
+    if (q.options && q.options.length > 0) {
+      const exactKey =
+        key +
+        '||' +
+        q.options
+          .map((o) => qpgQuestionIdentityKey(o.text))
+          .sort()
+          .join('|');
+      if (seenExact.has(exactKey)) return false;
+      seenExact.add(exactKey);
+    }
+    const firstType = stemFirstType.get(key);
+    if (firstType === undefined) {
+      stemFirstType.set(key, q.type);
+      return true;
+    }
+    return firstType === q.type;
+  });
+}
+
 export function selectQpgQuestions(
   sel: QpgSelection,
   /** Pool to select from — the page passes the CACHE-FIRST chapter
@@ -1102,55 +1159,10 @@ export function selectQpgQuestions(
       );
     }
   }
-  // Cross-type duplicate stems (21 Dec 2026 audit: 302 MCQ+short
-  // pairs with identical stems inside single qpg-library subject
-  // files). Both variants stay in the pool — a short-only or
-  // MCQ-only selection still sees its own variant — but one
-  // selection must never offer the same stem twice under two
-  // types, or the auto-selected combined paper prints it twice
-  // (reviewQpgPaper only warns after the fact). Same-type repeats
-  // are kept: generic stems ("নিচের কোনটি সঠিক?") with different
-  // options are distinct questions. First occurrence wins, so
-  // pool order decides the kept variant (library chunks list MCQ
-  // units before short units). No question is deleted; removing
-  // a variant from the pool needs the owner's keep-one rule.
-  const stemFirstType = new Map<string, QpgQuestionType>();
-  // Exact duplicates (22 Dec 2026 Day-2 audit: 47 same-file
-  // stem+options duplicate groups inside qpg-practice chunks, plus
-  // same-stem+options pairs whose keys disagreed). The same stem
-  // with the same option set is one question however many copies
-  // the pool holds — offer it once per selection. Generic stems
-  // with different options stay distinct (option set differs).
-  // Non-MCQ questions have no options, so their exact key is the
-  // stem alone only when type also matches the first occurrence
-  // (handled by the cross-type rule below).
-  const seenExact = new Set<string>();
-  filtered = filtered.filter((q) => {
-    const key = q.questionText
-      .replace(/\*\*/g, '')
-      .toLowerCase()
-      .replace(/[।.,;:!?'\"‘’“”()]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!key) return true;
-    if (q.options && q.options.length > 0) {
-      const exactKey =
-        key +
-        '||' +
-        q.options
-          .map((o) => o.text.replace(/\s+/g, ' ').trim().toLowerCase())
-          .sort()
-          .join('|');
-      if (seenExact.has(exactKey)) return false;
-      seenExact.add(exactKey);
-    }
-    const firstType = stemFirstType.get(key);
-    if (firstType === undefined) {
-      stemFirstType.set(key, q.type);
-      return true;
-    }
-    return firstType === q.type;
-  });
+  // Duplicate stems/copies (cross-type MCQ+short pairs and exact
+  // stem+options copies, incl. য়-composition variants) are offered
+  // once per selection — see dedupeQpgQuestions.
+  filtered = dedupeQpgQuestions(filtered);
   const available = filtered.length;
   const requested = Number.isFinite(sel.count) ? Math.max(0, Math.floor(sel.count)) : 0;
   const questions = filtered.slice(0, requested);
