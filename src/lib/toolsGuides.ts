@@ -4218,6 +4218,46 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         ],
     },
   },
+  'income-expense-tracker': {
+    bn: {
+      title: `আয়-ব্যয় ও জমা হিসাব`,
+      intro: `এই টুলে প্রতিদিনের আয়, ব্যয় ও জমা (সঞ্চয়) লিখে রাখা যায়। বেতন, ব্যবসা, টিউশনি বা প্রবাসী আয় যোগ করুন, বাসা ভাড়া, বাজার, যাতায়াতসহ খরচের খাত বেছে ব্যয় লিখুন, আর ব্যাংক, বিকাশ-নগদ, ডিপিএস বা নগদে জমা রাখা টাকা আলাদা করে লিখুন। মাস শেষে মোট আয়, মোট ব্যয়, এই মাসের জমা, হাতে থাকা টাকা ও সব মিলিয়ে মোট জমা এক নজরে দেখা যায়। হিসাব এই ডিভাইসেই থাকে, তাই ওয়েবসাইট ও অ্যাপ দুটোতেই একইভাবে কাজ করে।`,
+      howTo: [
+        `আয়, ব্যয় বা জমা — ধরন বেছে নিন।`,
+        `টাকার পরিমাণ, খাত ও তারিখ লিখুন, চাইলে ছোট নোট দিন।`,
+        `“হিসাব যোগ করুন” চাপুন; মাস বদলে আগের মাসের হিসাব দেখুন।`,
+        `মাঝে মাঝে CSV ডাউনলোড করে হিসাবের কপি রাখুন।`,
+      ],
+      formula: `সূত্র: হাতে আছে = মোট আয় − মোট ব্যয় − এই মাসের জমা। জমার হার = জমা ÷ আয় × ১০০। সব মিলিয়ে মোট জমা হলো সব মাসের জমার যোগফল।`,
+      example: `উদাহরণ: মাসে আয় ৪০,০০০ টাকা, ব্যয় ২৮,০০০ টাকা, জমা ৮,০০০ টাকা হলে হাতে থাকে ৪,০০০ টাকা এবং জমার হার হয় ২০%।`,
+      faq: [
+        { q: `জমা আর ব্যয়ের পার্থক্য কী?`, a: `ব্যয় হলো খরচ হয়ে যাওয়া টাকা, আর জমা হলো ভবিষ্যতের জন্য আলাদা করে রাখা টাকা — ব্যাংক, বিকাশ-নগদ, ডিপিএস, সমিতি বা নগদ। দুটো আলাদা লিখলে বোঝা যায় টাকা খরচ হচ্ছে, নাকি জমছে।` },
+        { q: `হিসাব কোথায় সংরক্ষিত থাকে?`, a: `হিসাব আপনার নিজের ডিভাইসে থাকে। ব্রাউজার বা অ্যাপের ডেটা মুছে ফেললে হিসাবও মুছে যাবে, তাই মাঝে মাঝে CSV ডাউনলোড করে নিরাপদ জায়গায় রাখুন।` },
+        { q: `ভুল হিসাব লিখলে কী করব?`, a: `তালিকা থেকে ভুল লাইনটি মুছে সঠিক পরিমাণে আবার যোগ করুন। তারিখ ভুল হলে সেটি অন্য মাসে দেখাবে, তাই তারিখ ঠিক করে আবার লিখুন।` },
+        { q: `প্রতিদিন লিখতে হবে কি?`, a: `প্রতিদিন ছোট খরচ লিখলেই হিসাব ঠিক থাকে। বাজার, যাতায়াতের মতো ছোট ব্যয় না লিখলে মাস শেষে হাতে থাকা টাকার সঙ্গে হিসাব মিলবে না। দিন শেষে এক মিনিটে লিখে ফেলার অভ্যাস সবচেয়ে কাজে দেয়।` },
+        { q: `জমার হার কত ভালো?`, a: `আয়ের অন্তত ২০% জমা রাখতে পারলে ভালো ধরা হয়, তবে আয় ও পারিবারিক খরচ অনুযায়ী কম-বেশি হতে পারে। মূল কথা হলো প্রতি মাসে কিছু না কিছু জমা রাখা এবং জমা ভাঙা কমানো।` },
+      ],
+    },
+    en: {
+      title: `Income, Expense & Savings Tracker`,
+      intro: `This tool keeps a daily record of your income, expenses and savings. Add salary, business, tuition or remittance income, record spending by category such as rent, groceries and transport, and log money set aside in a bank, bKash or Nagad, a DPS or cash. At any time you can see the month's total income, total expenses, savings this month, cash in hand, and your all-time savings. Records stay on your device, so it works the same on the website and in the app.`,
+      howTo: [
+        `Choose the type: income, expense or savings.`,
+        `Enter the amount, category and date, with an optional note.`,
+        `Tap “Add entry”; change the month to view earlier records.`,
+        `Download the CSV now and then as a backup copy.`,
+      ],
+      formula: `Formula: in hand = total income − total expenses − savings this month. Savings rate = savings ÷ income × 100. All-time savings is the sum of savings across every month.`,
+      example: `Example: income 40,000, expenses 28,000 and savings 8,000 in a month leaves 4,000 in hand, a savings rate of 20%.`,
+      faq: [
+        { q: `What is the difference between expense and savings?`, a: `An expense is money spent; savings is money set aside for the future in a bank, mobile banking, a DPS, a society fund or cash. Recording them separately shows whether money is being spent or built up.` },
+        { q: `Where are my records stored?`, a: `On your own device. Clearing browser or app data removes them, so download the CSV from time to time and keep it somewhere safe.` },
+        { q: `What if I enter a wrong amount?`, a: `Delete the wrong line from the list and add it again with the correct amount. A wrong date puts the entry in another month, so re-enter it with the right date.` },
+        { q: `Do I need to record every day?`, a: `Small daily spending is what makes the record accurate. If groceries and transport go unrecorded, the month-end cash will not match. One minute at the end of the day is the habit that works.` },
+        { q: `What savings rate is good?`, a: `Saving at least 20% of income is a common target, though the right figure depends on income and family costs. What matters most is saving something every month and rarely dipping into it.` },
+      ],
+    },
+  },
   'expense-splitter': {
     bn: {
       title: `খরচ ভাগ করা`,

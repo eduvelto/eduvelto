@@ -2550,6 +2550,17 @@ export const TOOLS_META: ToolMeta[] = [
     relatedSlugs: ['expense-splitter', 'salary-to-hourly-converter', 'retirement-savings-planner'],
   },
   {
+    slug: 'income-expense-tracker',
+    category: 'finance',
+    titleBn: 'আয়-ব্যয় ও জমা হিসাব',
+    titleEn: 'Income, Expense & Savings Tracker',
+    descriptionBn: 'প্রতিদিনের আয়, ব্যয় ও জমা (সঞ্চয়) লিখে রাখুন — মাসের মোট আয়, মোট ব্যয়, জমা ও হাতে থাকা টাকা এক নজরে দেখুন।',
+    descriptionEn: 'Record daily income, expenses and savings, and see monthly totals, savings and cash in hand at a glance.',
+    crumbBn: 'আয়-ব্যয় হিসাব',
+    crumbEn: 'Hisab Tracker',
+    relatedSlugs: ['budget-planner', 'expense-splitter', 'bkash-nagad-calculator'],
+  },
+  {
     slug: 'expense-splitter',
     category: 'finance',
     titleBn: 'খরচ ভাগাভাগি ক্যালকুলেটর',

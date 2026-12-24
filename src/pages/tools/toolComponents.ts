@@ -49,6 +49,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   'text-to-speech': lazy(() => import('./TextToSpeechTool').then((m) => ({ default: m.TextToSpeechTool }))),
   'invoice-generator': lazy(() => import('./InvoiceGeneratorTool').then((m) => ({ default: m.InvoiceGeneratorTool }))),
   'budget-planner': lazy(() => import('./BudgetPlannerTool').then((m) => ({ default: m.BudgetPlannerTool }))),
+  'income-expense-tracker': lazy(() => import('./HisabTrackerTool').then((m) => ({ default: m.HisabTrackerTool }))),
   'emergency-numbers': lazy(() => import('./EmergencyNumbersTool').then((m) => ({ default: m.EmergencyNumbersTool }))),
   'certificate-maker': lazy(() => import('./CertificateMakerTool').then((m) => ({ default: m.CertificateMakerTool }))),
   // Testimonial certificate maker, wired 8 Dec 2026 (owner order):

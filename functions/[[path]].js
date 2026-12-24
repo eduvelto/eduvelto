@@ -611,7 +611,7 @@ const TOOL_SLUGS = new Set([
   'daily-hadith', 'qibla-direction', 'sehri-iftar-time', 'land-measurement',
   'electricity-bill-calculator', 'age-calculator', 'unit-converter', 'video-compressor',
   'video-trimmer', 'caption-maker', 'video-format-converter', 'video-to-audio-converter', 'music-player',
-  'tip-calculator', 'invoice-generator', 'budget-planner', 'expense-splitter',
+  'tip-calculator', 'invoice-generator', 'budget-planner', 'income-expense-tracker', 'expense-splitter',
   'break-even-calculator', 'meeting-time-planner', 'world-date-converter', 'meme-generator',
   'exif-viewer-remover', 'emergency-numbers', 'govt-service-links', 'results-hub',
   'dictionary', 'text-to-speech', 'notes-todo', 'tasbih-counter',

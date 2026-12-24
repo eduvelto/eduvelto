@@ -891,6 +891,7 @@ export const TOOL_ICON_BY_SLUG: Record<string, ToolIconName> = {
   'tip-calculator': 'receipt',
   'invoice-generator': 'receipt',
   'budget-planner': 'pie',
+  'income-expense-tracker': 'pie',
   'expense-splitter': 'users',
   'break-even-calculator': 'growth',
   'bkash-nagad-calculator': 'phoneCoin',

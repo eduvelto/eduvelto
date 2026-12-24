@@ -64,7 +64,7 @@ describe('TOOLS_META', () => {
     // 16 Dec 2026 duplicate fix: reverse-text-generator merged into
     // reverse-text (handwritten 455 -> 454); readability calculator
     // spec merged into checker (generated count drops by one too).
-    expect(TOOLS_META.length).toBe(455 + GENERATED_TOOL_SPECS.length); // 20 Dec 2026: + caption-maker (owner-ordered Caption Lab MVP)
+    expect(TOOLS_META.length).toBe(456 + GENERATED_TOOL_SPECS.length); // 20 Dec 2026: + caption-maker (owner-ordered Caption Lab MVP)
   });
 
   it('has no duplicate slugs', () => {
