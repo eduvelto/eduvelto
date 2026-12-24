@@ -22,7 +22,7 @@ describe('classLevels (19 Dec 2026)', () => {
     const slugs = CLASS_LEVELS.map((c) => c.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) expect(classLevelBySlug(slug)?.slug).toBe(slug);
-    expect(classLevelBySlug('class-1-5')).toBeUndefined();
+    expect(classLevelBySlug('class-1-5')?.educationType).toBe('Primary'); // NCTB Class 1-5, owner 24 Dec 2026
   });
 
   it('Class 6–8 matches NCTB rows on classLevel alone, whatever the educationType', () => {

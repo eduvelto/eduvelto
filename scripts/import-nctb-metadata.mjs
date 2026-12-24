@@ -270,6 +270,14 @@ async function setReviewStatus(collection, id, status) {
 // HSC reuses 'HSC'. Never invent Class 9/10/11/12, Class 1–5 or
 // Honours values.
 const ALLOWED_PAIRS = [
+  // Owner order 24 Dec 2026: NCTB Class 1-7 books added with NCTB
+  // credit (reverses the 27 Nov 2026 Class 1-5 removal for NCTB
+  // textbook listings). Primary rows carry educationType 'Primary'.
+  ['Class 1', 'Primary'],
+  ['Class 2', 'Primary'],
+  ['Class 3', 'Primary'],
+  ['Class 4', 'Primary'],
+  ['Class 5', 'Primary'],
   ['Class 6', 'Class 8'],
   ['Class 7', 'Class 8'],
   ['Class 8', 'Class 8'],
@@ -436,12 +444,11 @@ async function main() {
   entries.forEach(validateEntry);
   // 7. Duplicate id or sourceUrl within the manifest -> abort.
   const ids = new Set();
-  const urls = new Set();
   for (const e of entries) {
     if (ids.has(e.id)) fail(`duplicate id ${e.id} in manifest`);
-    if (urls.has(e.sourceUrl)) fail(`duplicate sourceUrl ${e.sourceUrl} in manifest`);
     ids.add(e.id);
-    urls.add(e.sourceUrl);
+    // sourceUrl may repeat within a class: it is the official NCTB
+    // class page where NCTB publishes that class's free PDF links.
   }
 
   let plan = entries;

@@ -41,19 +41,25 @@ describe('NCTB Class 6–7 prep: taxonomy plumbing', () => {
     expect(libraryDepartmentOptions('Class 8', 'Class 8')).toContain('English');
   });
 
-  it('Classes 1–5 stay absent (owner removal, 27 Nov 2026)', () => {
+  it('Classes 1–5 present as NCTB Primary (owner order 24 Dec 2026, NCTB credit)', () => {
     for (const cl of ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5']) {
-      expect(ALL_CLASS_LEVELS).not.toContain(cl);
+      expect(ALL_CLASS_LEVELS).toContain(cl);
     }
-    expect(classLevelBySlug('class-1-5')).toBeUndefined();
+    expect(classLevelBySlug('class-1-5')?.educationType).toBe('Primary');
+    expect(EDUCATION_TYPES).toContain('Primary');
+    expect(LIBRARY_CLASSES['Primary']).toEqual(['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5']);
   });
 
   it('Directory cascade offers Lower Secondary with Class 6/7/8 and no group step', () => {
     const general = CASCADE_STREAMS.find((s) => s.stream === 'general');
     expect(general?.levels.map((l) => l.value)).toEqual([
+      'Primary',
       'Lower Secondary',
       'Secondary',
       'Higher Secondary',
+    ]);
+    expect(cascadeClasses('general', 'Primary').map((o) => o.value)).toEqual([
+      'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5',
     ]);
     expect(cascadeClasses('general', 'Lower Secondary').map((o) => o.value)).toEqual([
       'Class 6',
@@ -73,10 +79,13 @@ describe('NCTB Class 6–7 prep: taxonomy plumbing', () => {
     expect(
       cascadeToDirectoryFilters({ stream: 'general', level: 'Lower Secondary', classLevel: 'Class 7', group: '' }),
     ).toEqual({ type: 'Class 8', classLevel: 'Class 7' });
-    // General "All" now includes the Class 8 type alongside SSC/HSC.
+    expect(
+      cascadeToDirectoryFilters({ stream: 'general', level: 'Primary', classLevel: 'Class 3', group: '' }),
+    ).toEqual({ type: 'Primary', classLevel: 'Class 3' });
+    // General "All" now includes Primary + Class 8 alongside SSC/HSC.
     expect(
       cascadeToDirectoryFilters({ stream: 'general', level: '', classLevel: '', group: '' }),
-    ).toEqual({ types: ['Class 8', 'SSC', 'HSC'] });
+    ).toEqual({ types: ['Primary', 'Class 8', 'SSC', 'HSC'] });
     // Existing mappings unchanged.
     expect(
       cascadeToDirectoryFilters({ stream: 'general', level: 'Secondary', classLevel: 'SSC', group: 'Science' }),

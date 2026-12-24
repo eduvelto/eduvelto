@@ -1441,7 +1441,7 @@ describe('resolveRouteSeo — SEO 50–100 pages (23 Nov 2026)', () => {
   });
 
   it('no class page is in the sitemap or resolves SEO (removed 22 Dec 2026)', () => {
-    expect(CLASS_LEVELS.length).toBe(5); // data kept as backup
+    expect(CLASS_LEVELS.length).toBe(6); // +Class 1-5 NCTB Primary, owner 24 Dec 2026
     expect(SITEMAP_URLS.filter((p) => p === '/class' || p.startsWith('/class/'))).toEqual([]);
     for (const level of CLASS_LEVELS) {
       expect(resolveRouteSeo(`/class/${level.slug}`), `/class/${level.slug}`).toBeNull();

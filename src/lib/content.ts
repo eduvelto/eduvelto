@@ -364,7 +364,10 @@ export function cascadeToDirectoryFilters(sel: CascadeSelection): DirectoryFilte
   if (!sel.stream) return f;
   switch (sel.stream) {
     case 'general': {
-      if (
+      if (/^Class [1-5]$/.test(sel.classLevel)) {
+        f.type = 'Primary';
+        f.classLevel = sel.classLevel;
+      } else if (
         sel.classLevel === 'Class 6' ||
         sel.classLevel === 'Class 7' ||
         sel.classLevel === 'Class 8'
@@ -377,6 +380,8 @@ export function cascadeToDirectoryFilters(sel: CascadeSelection): DirectoryFilte
         // A class selection fixes the type exactly — no `in` needed.
         f.type = sel.classLevel;
         f.classLevel = sel.classLevel;
+      } else if (sel.level === 'Primary') {
+        f.type = 'Primary';
       } else if (sel.level === 'Lower Secondary') {
         f.type = 'Class 8';
       } else if (sel.level === 'Secondary') {
@@ -385,7 +390,7 @@ export function cascadeToDirectoryFilters(sel: CascadeSelection): DirectoryFilte
         f.type = 'HSC';
       } else {
         // Stream chosen, level All: every general type.
-        f.types = ['Class 8', 'SSC', 'HSC'];
+        f.types = ['Primary', 'Class 8', 'SSC', 'HSC'];
       }
       if (sel.group) f.program = sel.group;
       break;

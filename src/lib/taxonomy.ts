@@ -57,14 +57,16 @@
 // When live rows carry the new fields, flip the one-line switch there to
 // query them directly.
 
-export const EDUCATION_TYPES: string[] = ['Class 8', 'HSC', 'Madrasa', 'SSC', 'Technical'];
+export const EDUCATION_TYPES: string[] = ['Primary', 'Class 8', 'HSC', 'Madrasa', 'SSC', 'Technical'];
 
-export const ALL_CLASS_LEVELS: string[] = ['Alim', 'Bmt', 'Class 6', 'Class 7', 'Class 8', 'Dakhil', 'Fazil', 'HSC', 'Hsc Vocational', 'Kamil', 'SSC', 'Ssc Vocational'];
+export const ALL_CLASS_LEVELS: string[] = ['Alim', 'Bmt', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Dakhil', 'Fazil', 'HSC', 'Hsc Vocational', 'Kamil', 'SSC', 'Ssc Vocational'];
 
 export const ALL_DEPARTMENTS: string[] = ['Bmt', 'Commerce', 'Hsc Vocational', 'Humanities', 'Madrasa', 'Science', 'Ssc Vocational'];
 
 // Library: educationType -> classLevel -> departments.
 export const LIBRARY_CLASSES: Record<string, string[]> = {
+  // NCTB primary textbooks (owner order 24 Dec 2026, NCTB credit).
+  'Primary': ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'],
   // 'Class 8' is the educationType the 12 live Class 8 books carry and
   // the value scripts/import-nctb-metadata.mjs assigns to future
   // Class 6/7 NCTB rows (ALLOWED_PAIRS) — one type, three classLevels.
@@ -76,6 +78,13 @@ export const LIBRARY_CLASSES: Record<string, string[]> = {
 };
 
 export const LIBRARY_DEPARTMENTS: Record<string, Record<string, string[]>> = {
+  'Primary': {
+    'Class 1': ['English', 'গণিত', 'বাংলা'],
+    'Class 2': ['English', 'গণিত', 'বাংলা'],
+    'Class 3': ['English', 'ইসলাম শিক্ষা', 'খ্রিষ্টধর্ম শিক্ষা', 'গণিত', 'বাংলা', 'বাংলাদেশ ও বিশ্বপরিচয়', 'বিজ্ঞান', 'বৌদ্ধধর্ম শিক্ষা', 'হিন্দুধর্ম শিক্ষা'],
+    'Class 4': ['English', 'ইসলাম শিক্ষা', 'খ্রিষ্টধর্ম শিক্ষা', 'গণিত', 'বাংলা', 'বাংলাদেশ ও বিশ্বপরিচয়', 'বিজ্ঞান', 'বৌদ্ধধর্ম শিক্ষা', 'হিন্দুধর্ম শিক্ষা'],
+    'Class 5': ['English', 'ইসলাম শিক্ষা', 'খ্রিষ্টধর্ম শিক্ষা', 'গণিত', 'বাংলা', 'বাংলাদেশ ও বিশ্বপরিচয়', 'বিজ্ঞান', 'বৌদ্ধধর্ম শিক্ষা', 'হিন্দুধর্ম শিক্ষা'],
+  },
   // Department values are the subject names themselves on the live
   // Class 8 rows (scripts/fixtures/books.json). Class 6/7 reuse the
   // same list as matcher-ready values only — 0 live rows today; the
@@ -185,6 +194,18 @@ export const CASCADE_STREAMS: CascadeStreamDef[] = [
     bn: 'সাধারণ শিক্ষা',
     en: 'General Education',
     levels: [
+      {
+        value: 'Primary',
+        bn: 'প্রাথমিক',
+        en: 'Primary',
+        classes: [
+          { value: 'Class 1', bn: 'শ্রেণি ১', en: 'Class 1' },
+          { value: 'Class 2', bn: 'শ্রেণি ২', en: 'Class 2' },
+          { value: 'Class 3', bn: 'শ্রেণি ৩', en: 'Class 3' },
+          { value: 'Class 4', bn: 'শ্রেণি ৪', en: 'Class 4' },
+          { value: 'Class 5', bn: 'শ্রেণি ৫', en: 'Class 5' },
+        ],
+      },
       {
         value: 'Lower Secondary',
         bn: 'নিম্ন মাধ্যমিক',

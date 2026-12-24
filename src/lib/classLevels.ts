@@ -58,6 +58,19 @@ export interface ClassLevelDef {
 
 export const CLASS_LEVELS: ClassLevelDef[] = [
   {
+    // NCTB primary textbooks, owner order 24 Dec 2026 (NCTB credit).
+    slug: 'class-1-5',
+    bn: 'শ্রেণি ১–৫',
+    en: 'Class 1–5',
+    tagBn: 'প্রাথমিক',
+    tagEn: 'Primary',
+    accent: '#15803D',
+    accentSoft: '#E6F4EA',
+    accentDeep: '#14532D',
+    educationType: 'Primary',
+    classLevels: ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'],
+  },
+  {
     slug: 'class-6-8',
     bn: 'শ্রেণি ৬–৮',
     en: 'Class 6–8',
@@ -136,7 +149,7 @@ export function levelMatchesRow(
   row: { educationType?: string; type?: string; classLevel: string },
 ): boolean {
   if (!def.classLevels.includes(row.classLevel)) return false;
-  if (def.slug === 'class-6-8') return true;
+  if (def.slug === 'class-6-8' || def.slug === 'class-1-5') return true;
   const type = row.educationType ?? row.type ?? '';
   return type === def.educationType;
 }
