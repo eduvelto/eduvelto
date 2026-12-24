@@ -191,11 +191,11 @@ export default function SpeakAndSee({ modelEn }: { modelEn: string }) {
         </p>
       )}
       {heard !== '' && (
-        <p className="ev-speak-see__heard">
+        <p className="ev-speak-see__heard" aria-live="polite">
           <strong>{t({ bn: 'শোনা গেল:', en: 'Heard:' })}</strong> “{heard}”
         </p>
       )}
-      {error !== '' && <p className="ev-speak-see__error">{error}</p>}
+      {error !== '' && <p className="ev-speak-see__error" role="alert">{error}</p>}
       <p className="ev-speak-see__honest">
         {t({
           bn: 'এটি ব্রাউজারের Speech Recognition — আপনার বলা কথা শুধু লেখা হিসেবে দেখানো হয়। কোনো নম্বর বা উচ্চারণের স্কোর দেওয়া হয় না; নিজে মিলিয়ে দেখুন।',

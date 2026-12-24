@@ -106,8 +106,8 @@ function FirstWinCard({
                     style={
                       picked === i
                         ? i === question.answerIndex
-                          ? { borderColor: 'var(--forest, #166534)', background: '#e6f4ea' }
-                          : { borderColor: '#b91c1c', background: '#fdecea' }
+                          ? { borderColor: 'var(--forest, #166534)', background: 'var(--home-tint-green)' }
+                          : { borderColor: '#b91c1c', background: 'var(--error-bg)' }
                         : undefined
                     }
                   >
@@ -301,7 +301,7 @@ export default function SpeakHubPage() {
                   className="ev-speak-option"
                   aria-pressed={goal === g}
                   onClick={() => setState(setDailyGoal(state, g))}
-                  style={goal === g ? { borderColor: 'var(--forest, #166534)', background: '#e6f4ea', padding: '4px 10px' } : { padding: '4px 10px' }}
+                  style={goal === g ? { borderColor: 'var(--forest, #166534)', background: 'var(--home-tint-green)', padding: '4px 10px' } : { padding: '4px 10px' }}
                 >
                   {g} XP
                 </button>

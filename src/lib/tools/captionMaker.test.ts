@@ -272,3 +272,34 @@ describe('spoken-caption lane 22 Dec 2026 regressions', () => {
     expect(shiftCues(cues, Number.POSITIVE_INFINITY)).toEqual(cues);
   });
 });
+
+import { captionTextNeedsOutline } from './captionMaker';
+
+describe('caption contrast (Lane 7 QA, 24 Dec 2026)', () => {
+  it('light text needs an outline over translucent backgrounds, dark card text does not', () => {
+    expect(captionTextNeedsOutline('#ffffff')).toBe(true);
+    expect(captionTextNeedsOutline('#fff7e0')).toBe(true);
+    expect(captionTextNeedsOutline('#0a3d2c')).toBe(false);
+    expect(captionTextNeedsOutline('#111111')).toBe(false);
+    expect(captionTextNeedsOutline('not-a-colour')).toBe(true);
+  });
+
+  it('light-card karaoke highlights meet AA on their own card', () => {
+    const lum = (hex: string) => {
+      const n = parseInt(hex.slice(1), 16);
+      const f = (c: number) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+      return 0.2126 * f((n >> 16) & 255) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255);
+    };
+    const ratio = (a: string, b: string) => {
+      const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    for (const id of ['cream-card', 'yellow-black', 'teal-card', 'mint']) {
+      const style = CAPTION_STYLES.find((s) => s.id === id)!;
+      const bg = style.bg.match(/rgba\((\d+),(\d+),(\d+),/)!;
+      const bgHex = '#' + [bg[1], bg[2], bg[3]].map((v) => Number(v).toString(16).padStart(2, '0')).join('');
+      expect(ratio(style.highlight, bgHex), id).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(style.color, bgHex), id).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
