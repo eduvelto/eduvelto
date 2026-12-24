@@ -6720,10 +6720,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `পিথাগোরাস উপপাদ্য ক্যালকুলেটর`,
       intro: `পিথাগোরাস উপপাদ্য ক্যালকুলেটর সমকোণী ত্রিভুজের অজানা বাহু বের করে। তিনটি বাহুর মধ্যে ঠিক দুটি জানা থাকতে হবে; তৃতীয়টি বের হয়। অতিভুজ (c) সবচেয়ে বড় বাহু, তাই তা অন্য বাহুর চেয়ে বড় হতেই হবে।`,
       howTo: [
-        `জানা দুটি বাহুর মান লিখুন (বাংলা সংখ্যাও চলবে)।`,
-        `অজানা বাহুর ঘরটি খালি রাখুন।`,
-        `হিসাবের বোতাম চাপুন বা ফলাফল নিজে থেকে আসতে দিন।`,
-        `অজানা বাহু ও ব্যবহৃত সূত্র দেখুন।`,
+        `কোন বাহুটি অজানা তা বাছুন — অতিভুজ (c), লম্ব বাহু a বা লম্ব বাহু b।`,
+        `বাকি দুটি বাহুর মান লিখুন (বাংলা সংখ্যাও চলবে)।`,
+        `অজানা বাহু, কোণ, ক্ষেত্রফল ও পরিসীমা দেখুন।`,
       ],
       formula: `সূত্র: অতিভুজ অজানা হলে c = √(a² + b²)। লম্ব অজানা হলে a = √(c² − b²); ভূমি অজানা হলে b = √(c² − a²)। সব বাহু শূন্যের বেশি হতে হবে।`,
       example: `উদাহরণ: a = 3, b = 4 হলে c = √(9 + 16) = √25 = 5; ক্ষেত্রফল 6, পরিসীমা 12, কোণ A = 36.869898°। আর c = 13, b = 5 হলে a = √(169 − 25) = √144 = 12।`,
@@ -6738,10 +6737,9 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
       title: `Pythagorean Theorem Calculator`,
       intro: `The Pythagorean Theorem Calculator finds the unknown side of a right-angled triangle. Exactly two of the three sides must be known; the third is worked out. The hypotenuse (c) is the longest side, so it must be larger than the other side.`,
       howTo: [
-        `Enter the two known sides (Bangla digits work too).`,
-        `Leave the unknown side blank.`,
-        `Press calculate, or let the result appear on its own.`,
-        `Read the unknown side and the formula used.`,
+        `Choose which side is missing — the hypotenuse (c), leg a or leg b.`,
+        `Enter the other two sides (Bangla digits work too).`,
+        `Read the missing side, angles, area and perimeter.`,
       ],
       formula: `Formulas: if the hypotenuse is unknown, c = √(a² + b²). If a is unknown, a = √(c² − b²); if b is unknown, b = √(c² − a²). All sides must be greater than zero.`,
       example: `Example: with a = 3 and b = 4, c = √(9 + 16) = √25 = 5; the area is 6, the perimeter 12 and angle A is 36.869898°. And with c = 13 and b = 5, a = √(169 − 25) = √144 = 12.`,
@@ -8202,7 +8200,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
 'keyword-density-checker': {
     bn: {
       title: `কীওয়ার্ড ঘনত্ব পরীক্ষক`,
-      intro: `কীওয়ার্ড ঘনত্ব বলে দেয় একটি শব্দ আপনার লেখায় কতবার এসেছে, মোট শব্দের কত শতাংশ জুড়ে আছে। লেখা লিখতে গিয়ে কোনো শব্দ বারবার আসছে কি না, তা দেখতে এটি কাজে লাগে। সবচেয়ে বেশি আসা ১০টি শব্দের তালিকাও দেখায়।`,
+      intro: `কীওয়ার্ড ঘনত্ব বলে দেয় একটি শব্দ আপনার লেখায় কতবার এসেছে, মোট শব্দের কত শতাংশ জুড়ে আছে। লেখা লিখতে গিয়ে কোনো শব্দ বারবার আসছে কি না, তা দেখতে এটি কাজে লাগে। সবচেয়ে বেশি আসা ৮টি শব্দের তালিকাও দেখায়।`,
       howTo: [
         `বড় ঘরে আপনার লেখাটি পেস্ট করুন।`,
         `কীওয়ার্ডের ঘরে যে শব্দটি মাপতে চান তা লিখুন।`,
@@ -8215,12 +8213,12 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `মোট শব্দ কীভাবে গোনা হয়?`, a: `ফাঁকা জায়গায় ভাগ করে শব্দ গোনা হয়; খালি অংশ বাদ যায়।` },
         { q: `বড়-ছোট হাত কি ফলাফল বদলায়?`, a: `না, লেখা ও কীওয়ার্ড দুটোই ছোট হাতের করে গোনা হয়।` },
         { q: `খালি লেখা দিলে কী হয়?`, a: `ফলাফল আসে না; লেখা ও কীওয়ার্ড — দুটোই লাগে।` },
-        { q: `সবচেয়ে বেশি আসা শব্দ কি দেখা যায়?`, a: `হ্যাঁ, নিচে সবচেয়ে বেশি আসা ১০টি শব্দ সংখ্যাসহ দেখানো হয়।` },
+        { q: `সবচেয়ে বেশি আসা শব্দ কি দেখা যায়?`, a: `হ্যাঁ, নিচে সবচেয়ে বেশি আসা ৮টি শব্দ সংখ্যাসহ দেখানো হয়।` },
       ],
     },
     en: {
       title: `Keyword Density Checker`,
-      intro: `Keyword density tells you how often a word appears in your text and what share of all words it takes. It helps you spot a word you have repeated too often. It also shows the 10 most frequent words.`,
+      intro: `Keyword density tells you how often a word appears in your text and what share of all words it takes. It helps you spot a word you have repeated too often. It also shows the 8 most frequent words.`,
       howTo: [
         `Paste your text in the big box.`,
         `Type the word you want to measure in the keyword box.`,
@@ -8233,7 +8231,7 @@ export const TOOL_GUIDE_SECTIONS: Record<string, ToolGuideSections> = {
         { q: `How are total words counted?`, a: `The text is split on spaces and empty parts are skipped.` },
         { q: `Does upper case change the result?`, a: `No, both the text and the keyword are lower-cased before counting.` },
         { q: `What if the text is empty?`, a: `There is no result; both the text and the keyword are needed.` },
-        { q: `Can I see the most frequent words?`, a: `Yes, the 10 most frequent words are listed below with their counts.` },
+        { q: `Can I see the most frequent words?`, a: `Yes, the 8 most frequent words are listed below with their counts.` },
       ],
     },
   },
