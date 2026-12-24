@@ -211,7 +211,7 @@ export function BatchRenameTool() {
         busyLabelBn="সাজানো হচ্ছে…"
         busyLabelEn="Renaming…"
         noteBn="নতুন নামের কপিগুলো ZIP ফাইলে পাওয়া যায় — আসল ফাইল ছোঁয়া হয় না।"
-        noteEn="The originals are not touched or uploaded."
+        noteEn="Renamed copies come in a ZIP file — the originals are not touched."
         dropZone={
           <MultiFileDropZone
             inputId="batch-rename-files"

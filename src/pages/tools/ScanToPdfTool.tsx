@@ -2182,7 +2182,7 @@ export function ScanToPdfTool({
       const out = await protectPdf(blob, protectPw);
       return {
         blob: out,
-        noteBn: 'PDF পাসওয়ার্ড দিয়ে সুরক্ষিত হয়েছে — পাসওয়ার্ড এই ডিভাইস ছাড়েনি।',
+        noteBn: 'PDF পাসওয়ার্ড দিয়ে সুরক্ষিত হয়েছে।',
         noteEn: 'PDF protected with a password — the password never left this device.',
       };
     });

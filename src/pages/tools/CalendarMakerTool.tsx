@@ -918,7 +918,7 @@ export function CalendarMakerTool() {
         <p style={noteStyle}>
           {t({
             bn: 'ছাপার নোট: এই পিডিএফ RGB রঙে তৈরি, আসল CMYK নয় — ছাপার দোকানকে RGB ফাইলটিই দিন। পাতার কিনারা থেকে ৩ মিমি ভেতরে নিরাপদ জায়গা রাখা হয়েছে। পিডিএফে বাংলা/আরবি লেখা প্রিভিউয়ের মতোই ছবি হিসেবে থাকে, তাই ঠিকভাবে দেখাবে।',
-            en: 'Print note: this PDF is made in the browser, in RGB colours. True CMYK is not possible in a browser — give the printer this RGB file. A 3 mm safe margin is kept inside the page edge. Bangla/Arabic text stays in the PDF as an image of the preview, so it prints correctly.',
+            en: 'Print note: this PDF is in RGB colours, not true CMYK — give the printer this RGB file. A 3 mm safe margin is kept inside the page edge. Bangla/Arabic text stays in the PDF as an image of the preview, so it prints correctly.',
           })}
         </p>
         <p style={noteStyle}>

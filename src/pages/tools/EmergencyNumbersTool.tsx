@@ -159,7 +159,7 @@ export function EmergencyNumbersTool() {
         </h2>
         <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: 14, margin: 0 }}>
           {t({
-            bn: 'জরুরি অবস্থায় প্রথমে ৯৯৯-এ কল করুন। নম্বরে ট্যাপ করলে সরাসরি কল যাবে। সব তথ্য আপনার ডিভাইসেই আছে, ইন্টারনেট লাগে না।',
+            bn: 'জরুরি অবস্থায় প্রথমে ৯৯৯-এ কল করুন। নম্বরে ট্যাপ করলে সরাসরি কল যাবে।',
             en: 'In an emergency, call 999 first. Tap a number to call it directly. Everything here is stored on your device — no internet needed.',
           })}
         </p>

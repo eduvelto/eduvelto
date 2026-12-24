@@ -113,7 +113,7 @@ export function DuplicateFileFinderTool() {
 
   return (
     <section className="ev-card" style={{ marginTop: 16, padding: '18px 16px' }}>
-      <ToolHero titleBn="ডুপ্লিকেট ফাইল খুঁজুন" titleEn="Duplicate File Finder" descBn="নাম যাই হোক, একই বিষয়বস্তুর ফাইলগুলো খুঁজুন — SHA-256 ফিঙ্গারপ্রিন্ট দিয়ে। ফাইল আপনার কম্পিউটার ছাড়ে না।" descEn="Find files with exactly the same content, whatever their names, by comparing SHA-256 fingerprints." />
+      <ToolHero titleBn="ডুপ্লিকেট ফাইল খুঁজুন" titleEn="Duplicate File Finder" descBn="নাম যাই হোক, একই বিষয়বস্তুর ফাইলগুলো খুঁজুন — SHA-256 ফিঙ্গারপ্রিন্ট দিয়ে।" descEn="Find files with exactly the same content, whatever their names, by comparing SHA-256 fingerprints." />
       <PdfBatchLayout
         hasFile={files.length > 0}
         onRemoveFiles={() => { setFiles([]); clearResults(); }}

@@ -91,7 +91,7 @@ export function JsonDiffTool() {
         runLabelEn="Compare JSON"
         busyLabelBn="মেলানো হচ্ছে…"
         busyLabelEn="Comparing…"
-        noteBn="কি-এর ক্রম আর সাজানোর পার্থক্য উপেক্ষা করা হয় — শুধু ডেটার আসল পরিবর্তনই জানানো হয়। দুটি ডকুমেন্টই ব্রাউজারে থাকে।"
+        noteBn="কি-এর ক্রম আর সাজানোর পার্থক্য উপেক্ষা করা হয় — শুধু ডেটার আসল পরিবর্তনই জানানো হয়।"
         noteEn="Key order and formatting differences are ignored."
         dropZone={
           <div>
