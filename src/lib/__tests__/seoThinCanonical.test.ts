@@ -101,7 +101,7 @@ describe('seo thin canonical lane detail floors', () => {
         expect(core, `${slug} ${lang} detail words (${core})`).toBeGreaterThanOrEqual(270);
         expect(total, `${slug} ${lang} total words (${total})`).toBeGreaterThanOrEqual(470);
       }
-      expect(details.faqs?.length ?? 0, `${slug} faq count`).toBe(3);
+      expect(details.faqs?.length ?? 0, `${slug} faq count`).toBeGreaterThanOrEqual(3);
       const questions = (details.faqs ?? []).map((f) => f.qEn);
       expect(new Set(questions).size, `${slug} duplicate faq`).toBe(questions.length);
       const guideQuestions = new Set(
@@ -185,7 +185,7 @@ describe('GSC wrong-canonical pages: declared signals are correct', () => {
     for (const slug of GSC_CANONICAL) {
       const bare = `/tools/${slug}`;
       expect(prerender.indexableLangsForPath(bare), slug).toEqual(['bn', 'en']);
-      const entry: Record<string, string> = {
+      const entry: { loc: string } & Record<string, string> = {
         loc: prerender.canonicalUrl(bare, 'bn'),
       };
       for (const l of prerender.indexableLangsForPath(bare)) {

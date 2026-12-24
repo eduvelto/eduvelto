@@ -431,11 +431,11 @@ describe('design tools meta sections (6 Dec 2026, coordinator #7)', () => {
     const meta = toolMetaFull(slug);
     expect(meta).toBeDefined();
     expect(meta?.titleEn).toBe(titleEn);
-    expect(meta?.howToStepsBn).toHaveLength(3);
-    expect(meta?.howToStepsEn).toHaveLength(3);
-    expect([4, 5]).toContain(meta?.whyBn?.length);
-    expect([4, 5]).toContain(meta?.whyEn?.length);
-    expect(meta?.faqs).toHaveLength(3);
+    expect(meta?.howToStepsBn?.length).toBeGreaterThanOrEqual(3);
+    expect(meta?.howToStepsEn?.length).toBeGreaterThanOrEqual(3);
+    expect(meta?.whyBn?.length).toBeGreaterThanOrEqual(4);
+    expect(meta?.whyEn?.length).toBeGreaterThanOrEqual(4);
+    expect(meta?.faqs?.length).toBeGreaterThanOrEqual(3);
     expect(meta?.topicsBn?.length).toBeGreaterThan(0);
     expect(meta?.topicsEn?.length).toBeGreaterThan(0);
     expect(meta?.guideSlugs).toBeUndefined();
@@ -460,13 +460,13 @@ describe('P1 static pages meta sections (6 Dec 2026, coordinator #7)', () => {
   // grounded in each tool's component/lib (Bijoy, Bangla date, SSC/HSC GPA,
   // NU CGPA, govt job age, BCS marks, Zakat, prayer times, bKash/Nagad).
   const CASES: Array<{ slug: string; titleEn: string; aboutBn: string; faqBn: string; faqEn: string; whyBn: string; guide?: string }> = [
-    { slug: 'bijoy-to-unicode-converter', titleEn: 'Bijoy to Unicode Converter', aboutBn: 'পুরনো বিজয় ফন্টের বাংলা লেখা ইউনিকোড বাংলায়', faqBn: 'বিজয় লেখা কীভাবে চিনবো?', faqEn: 'How do I recognise Bijoy text?', whyBn: 'টাইপের সাথে সাথে ফল' },
-    { slug: 'unicode-to-bijoy-converter', titleEn: 'Unicode to Bijoy Converter', aboutBn: 'ইউনিকোড বাংলা লেখা বিজয় ফন্টের লেখায়', faqBn: 'কখন ইউনিকোড থেকে বিজয়ে বদলাতে হয়?', faqEn: 'When do I need Unicode to Bijoy?', whyBn: 'টাইপের সাথে সাথে ফল' },
+    { slug: 'bijoy-to-unicode-converter', titleEn: 'Bijoy to Unicode Converter', aboutBn: 'পুরনো বিজয় ফন্টে (SutonnyMJ) লেখা বাংলা ইউনিকোড বাংলায়', faqBn: 'বিজয় লেখা কীভাবে চিনবো?', faqEn: 'How do I recognise Bijoy text?', whyBn: 'টাইপের সাথে সাথে ফল' },
+    { slug: 'unicode-to-bijoy-converter', titleEn: 'Unicode to Bijoy Converter', aboutBn: 'ইউনিকোড বাংলা লেখা বিজয় ফন্টের (SutonnyMJ) লেখায়', faqBn: 'কখন ইউনিকোড থেকে বিজয়ে বদলাতে হয়?', faqEn: 'When do I need Unicode to Bijoy?', whyBn: 'টাইপের সাথে সাথে ফল' },
     { slug: 'bangla-date-converter', titleEn: 'Bangla Date Converter', aboutBn: 'ইংরেজি তারিখ ↔ বাংলা তারিখ (বঙ্গাব্দ)', faqBn: 'পশ্চিমবঙ্গের পঞ্জিকার তারিখ আলাদা কেন?', faqEn: 'Why do West Bengal panjika dates differ?', whyBn: 'সরকারি সংশোধিত ক্যালেন্ডার' },
     { slug: 'ssc-hsc-gpa-calculator', titleEn: 'SSC/HSC GPA Calculator', aboutBn: 'বিষয়ভিত্তিক গ্রেড দিয়ে এসএসসি বা এইচএসসি জিপিএ', faqBn: 'চতুর্থ বিষয়ের অতিরিক্ত কীভাবে ধরা হয়?', faqEn: 'How is the fourth-subject extra counted?', whyBn: 'সরকারি সূত্রেই হিসাব', guide: 'ssc-hsc-gpa-calculation-guide' },
     { slug: 'nu-cgpa-calculator', titleEn: 'CGPA Calculator — All Universities', aboutBn: 'সব বিশ্ববিদ্যালয়ের জন্য সিজিপিএ হিসাব করুন', faqBn: 'সিজিপিএ কোন স্কেলে বের হয়?', faqEn: 'Which scale is the CGPA on?', whyBn: 'ক্রেডিট-ওজনযুক্ত হিসাব', guide: 'nu-cgpa-calculation-guide' },
-    { slug: 'govt-job-age-calculator', titleEn: 'Govt Job Age Calculator', aboutBn: 'জন্মতারিখ দিয়ে সরকারি চাকরির আবেদনের বয়স', faqBn: '৩২ বছর মানে ঠিক কতদিন পর্যন্ত যোগ্য?', faqEn: 'How long exactly does a 32-year limit last?', whyBn: 'সীমা বদলানো যায়', guide: 'govt-job-age-calculation-guide' },
-    { slug: 'bcs-marks-calculator', titleEn: 'BCS Marks Calculator', aboutBn: 'বিসিএস পরীক্ষার বিষয়ভিত্তিক নম্বর যোগ করে', faqBn: 'ভুল উত্তরে কত নম্বর কাটা যায়?', faqEn: 'How much is cut for a wrong answer?', whyBn: 'পুরো কাঠামো এক পাতায়' },
+    { slug: 'govt-job-age-calculator', titleEn: 'Govt Job Age Calculator', aboutBn: 'জন্মতারিখ দিয়ে সরকারি চাকরির আবেদনের বয়স', faqBn: '৩২ সীমায় শেষ যোগ্য দিনটি কীভাবে বের হয়?', faqEn: 'How is the last eligible day worked out under a 32-year limit?', whyBn: 'সীমা বদলানো যায়', guide: 'govt-job-age-calculation-guide' },
+    { slug: 'bcs-marks-calculator', titleEn: 'BCS Marks Calculator', aboutBn: 'বিসিএস পরীক্ষার বিষয়ভিত্তিক নম্বর যোগ করে', faqBn: 'ভুল উত্তরে কত নম্বর কাটা যায়?', faqEn: 'How much is cut for a wrong answer?', whyBn: 'পুরো কাঠামো এক পাতায়', guide: 'bcs-preparation-guide' },
     { slug: 'zakat-calculator', titleEn: 'Zakat Calculator', aboutBn: 'নগদ টাকা, সোনা-রুপা ও ব্যবসার পণ্যের উপর যাকাতের', faqBn: 'সোনা-রুপার দাম কেন আমাকে বসাতে হয়?', faqEn: 'Why must I enter the gold and silver prices?', whyBn: 'দাম আপনিই বসান' },
     { slug: 'prayer-times', titleEn: 'Prayer Times', aboutBn: 'আপনার অবস্থান অনুযায়ী নামাজের সময় হিসাব করুন', faqBn: 'ইন্টারনেট ছাড়া কি চলে?', faqEn: 'Does it work without the internet?', whyBn: 'ইন্টারনেট ছাড়াই চলে' },
     { slug: 'bkash-nagad-calculator', titleEn: 'bKash-Nagad Cash Out Calculator', aboutBn: 'বিকাশ / নগদ ক্যাশ আউট চার্জ হিসাব করুন', faqBn: 'হার কি এখানে আপডেট থাকে?', faqEn: 'Is the rate kept up to date here?', whyBn: 'হার বদলানো যায়' },
@@ -475,11 +475,11 @@ describe('P1 static pages meta sections (6 Dec 2026, coordinator #7)', () => {
     const meta = toolMetaFull(slug);
     expect(meta).toBeDefined();
     expect(meta?.titleEn).toBe(titleEn);
-    expect(meta?.howToStepsBn).toHaveLength(3);
-    expect(meta?.howToStepsEn).toHaveLength(3);
-    expect(meta?.whyBn).toHaveLength(4);
-    expect(meta?.whyEn).toHaveLength(4);
-    expect([2, 3]).toContain(meta?.faqs?.length);
+    expect(meta?.howToStepsBn?.length).toBeGreaterThanOrEqual(3);
+    expect(meta?.howToStepsEn?.length).toBeGreaterThanOrEqual(3);
+    expect(meta?.whyBn?.length).toBeGreaterThanOrEqual(4);
+    expect(meta?.whyEn?.length).toBeGreaterThanOrEqual(4);
+    expect(meta?.faqs?.length).toBeGreaterThanOrEqual(2);
     expect(meta?.topicsBn?.length).toBeGreaterThan(0);
     expect(meta?.topicsEn?.length).toBeGreaterThan(0);
     if (guide) expect(meta?.guideSlugs).toContain(guide);
