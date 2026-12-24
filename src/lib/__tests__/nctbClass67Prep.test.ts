@@ -131,7 +131,7 @@ describe('NCTB Class 6–7 prep: manifest template honesty', () => {
     expect(JSON.stringify(template)).not.toMatch(/https?:\/\/[^\s"]*nctb\.gov\.bd/);
   });
 
-  it('live fixture still holds 0 Class 6/7 books and 12 Class 8 books', () => {
+  it('fixture holds NCTB Class 1-7 (77) plus 12 Class 8 books', () => {
     const fixture = readJson('../../../scripts/fixtures/books.json') as {
       data: { books: Array<{ classLevel: string }> };
     };
@@ -139,8 +139,10 @@ describe('NCTB Class 6–7 prep: manifest template honesty', () => {
     for (const b of fixture.data.books) {
       byClass.set(b.classLevel, (byClass.get(b.classLevel) ?? 0) + 1);
     }
-    expect(byClass.get('Class 6') ?? 0).toBe(0);
-    expect(byClass.get('Class 7') ?? 0).toBe(0);
+    expect(byClass.get('Class 6')).toBe(22);
+    expect(byClass.get('Class 7')).toBe(22);
+    expect(byClass.get('Class 1')).toBe(3);
+    expect(byClass.get('Class 5')).toBe(9);
     expect(byClass.get('Class 8')).toBe(12);
   });
 });

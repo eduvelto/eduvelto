@@ -2052,6 +2052,7 @@ export function parseChapterRestDoc(doc) {
  *  always self-consistent — and they are exactly what the page's
  *  fallback (booksForClass over the live list) would compute. */
 export const CLASS_LEVEL_BOOK_FILTERS = [
+  { slug: 'class-1-5', educationType: 'Primary', classLevels: ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'] },
   // 19 Dec 2026 (AdSense class-detail prerender): mirror the current
   // classLevels.ts mapping — Class 6–8 spans 'Class 6'/'Class 7'/
   // 'Class 8' rows whose educationType varies by source (NCTB
@@ -2077,7 +2078,7 @@ export function booksForClassLevel(books, slug) {
   return books.filter(
     (b) =>
       filter.classLevels.includes(b.classLevel) &&
-      (slug === 'class-6-8' || b.educationType === filter.educationType),
+      (slug === 'class-6-8' || slug === 'class-1-5' || b.educationType === filter.educationType),
   );
 }
 
