@@ -408,6 +408,7 @@ const NEWS_SLUGS = new Set([
   'university-of-gothenburg-axel-adler-scholarship-2027',
   'chittagong-university-admission-2026-27',
   'bangladesh-education-holiday-list-academic-calendar-2027',
+  '50th-bcs-non-cadre-result-2026',
   'bangladesh-free-textbook-distribution-festival-2027',
   'erasmus-mundus-floodrisk-scholarship-2027',
   'erasmus-mundus-groundwatch-scholarship-2027',

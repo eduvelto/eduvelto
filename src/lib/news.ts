@@ -103,6 +103,35 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: '50th-bcs-non-cadre-result-2026',
+    categoryBn: 'পরীক্ষার ফল', categoryEn: 'Exam Results', date: '2026-12-24',
+    headlineBn: '৫০তম বিসিএসের নন-ক্যাডার ফল প্রকাশ: ৩৯৯ পদের বিপরীতে মনোনয়ন পেলেন ৩৯৬ জন',
+    headlineEn: '50th BCS Non-Cadre Result Published: 396 Nominated Against 399 Posts',
+    seoTitleBn: '৫০তম বিসিএস নন-ক্যাডার ফল প্রকাশ',
+    seoTitleEn: '50th BCS Non-Cadre Result Published',
+    summaryBn: 'বাংলাদেশ সরকারি কর্ম কমিশন (পিএসসি) ৫০তম বিসিএস পরীক্ষা-২০২৫-এর অধীন নন-ক্যাডার পদে চূড়ান্ত মনোনয়নের ফল প্রকাশ করেছে। বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ সন্ধ্যায় প্রকাশিত অফিসিয়াল নোটিশ অনুযায়ী বিভিন্ন মন্ত্রণালয় ও বিভাগের নবম থেকে দ্বাদশ গ্রেডের ৩৯৯টি শূন্য পদের বিপরীতে ৩৯৬ জন প্রার্থীকে সাময়িকভাবে মনোনয়ন দেওয়া হয়েছে। যোগ্য প্রার্থী না পাওয়ায় তিনটি পদ শূন্য রাখা হয়েছে।',
+    summaryEn: 'The Bangladesh Public Service Commission (PSC) has published the final nomination result for non-cadre posts under the 50th BCS Examination 2025. According to the official notice published on the evening of Thursday, 24 December 2026, 396 candidates have been provisionally nominated against 399 vacant posts in grades 9 to 12 across various ministries and divisions. Three posts have been kept vacant for lack of eligible candidates.',
+    storyBn: [
+      '৫০তম বিসিএসের নন-ক্যাডার পদের ফল প্রকাশ করেছে বাংলাদেশ সরকারি কর্ম কমিশন (পিএসসি)। বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ সন্ধ্যায় পিএসসির অফিসিয়াল ওয়েবসাইটে প্রকাশিত নোটিশে জানানো হয়েছে, নন-ক্যাডার পদে নিয়োগ (বিশেষ) বিধিমালা, ২০২৩-এর বিধি ৬(১) অনুসরণ করে বিভিন্ন মন্ত্রণালয় ও বিভাগের নবম, দশম, একাদশ ও দ্বাদশ গ্রেডের মোট ৩৯৯টি শূন্য পদের বিপরীতে ৩৯৬ জন প্রার্থীকে নিয়োগের জন্য সাময়িকভাবে মনোনয়ন দেওয়া হয়েছে। মনোনীতদের মধ্যে সবচেয়ে বেশি ২৬৩ জন সুপারিশ পেয়েছেন অর্থ মন্ত্রণালয়ের অধীন মহা হিসাব-নিরীক্ষক ও নিয়ন্ত্রকের কার্যালয়ের অডিটর পদে।',
+      'যোগ্য প্রার্থী না পাওয়ায় মোট তিনটি পদে মনোনয়ন দেওয়া সম্ভব হয়নি — নবম গ্রেডের একটি ও দশম গ্রেডের দুটি পদ শূন্য রাখা হয়েছে। পিএসসি স্পষ্ট করেছে, এই মনোনয়ন নিয়োগের নিশ্চয়তা নয়; কোনো প্রার্থীর বিরুদ্ধে মিথ্যা তথ্য, তথ্য গোপন, জাল সনদ বা প্রতারণার প্রমাণ পাওয়া গেলে মনোনয়ন বাতিল হবে এবং নিয়োগের পরও প্রমাণিত হলে চাকরি থেকে বরখাস্তসহ আইনানুগ ব্যবস্থা নেওয়া যাবে। প্রার্থীরা পিএসসির ওয়েবসাইট www.bpsc.gov.bd এবং bpsc.teletalk.com.bd থেকে ফল দেখতে পারবেন; নিজের রেজিস্ট্রেশন নম্বর মিলিয়ে ফল নিশ্চিত করুন।',
+      'এর আগে গত ১৫ ডিসেম্বর ২০২৬ ৫০তম বিসিএসের ক্যাডার পদের চূড়ান্ত ফল প্রকাশ করে পিএসসি, যেখানে বিভিন্ন ক্যাডারে ১ হাজার ৪৩৪ জনকে নিয়োগের সুপারিশ করা হয়। সাধারণত ক্যাডার ও নন-ক্যাডার ফল একই দিনে প্রকাশিত হলেও এবার নন-ক্যাডার তালিকা আলাদাভাবে পরে প্রকাশ করা হলো; মৌখিক পরীক্ষায় উত্তীর্ণ প্রার্থীরা এই তালিকার অপেক্ষায় ছিলেন। বৃহস্পতিবার দুপুরে পিএসসির জনসংযোগ কর্মকর্তা এস এম মতিউর রহমান ফল প্রকাশের বিষয়টি নিশ্চিত করেছিলেন, সন্ধ্যায় অফিসিয়াল নোটিশ প্রকাশিত হয়।',
+    ],
+    storyEn: [
+      'The Bangladesh Public Service Commission (PSC) has published the non-cadre result of the 50th BCS. According to the official notice published on the PSC website on the evening of Thursday, 24 December 2026, 396 candidates have been provisionally nominated for appointment against 399 vacant posts in grades 9, 10, 11 and 12 across various ministries and divisions, under Rule 6(1) of the Non-Cadre Post Appointment (Special) Rules, 2023. The largest group, 263 candidates, has been recommended for the post of Auditor in the Office of the Comptroller and Auditor General under the Ministry of Finance.',
+      'Nomination could not be made to three posts for lack of eligible candidates — one post in grade 9 and two posts in grade 10 have been kept vacant. The PSC has made clear that nomination does not guarantee appointment; if false information, concealment, forged certificates or fraud are proved against any candidate, the nomination will be cancelled, and if proved after appointment, the person may be dismissed from service and face legal action. Candidates can check the result at www.bpsc.gov.bd and bpsc.teletalk.com.bd; confirm your own registration number against the list.',
+      'Earlier, on 15 December 2026, the PSC published the final cadre result of the 50th BCS, recommending 1,434 candidates for various cadres. Cadre and non-cadre results are usually published on the same day, but this time the non-cadre list came separately afterwards, and candidates who had passed the viva voce had been waiting for it. PSC public relations officer S. M. Matiur Rahman confirmed on Thursday afternoon that the result would be published, and the official notice appeared in the evening.',
+    ],
+    uncertaintyBn: 'মনোনয়ন সাময়িক; চূড়ান্ত নিয়োগ সংশ্লিষ্ট মন্ত্রণালয়/বিভাগের যাচাই ও প্রক্রিয়া শেষে হবে। নিজের রেজিস্ট্রেশন নম্বর অফিসিয়াল নোটিশে মিলিয়ে দেখুন।',
+    uncertaintyEn: 'The nomination is provisional; final appointment follows verification and process by the concerned ministry or division. Check your registration number in the official notice.',
+    sourceNameBn: 'বাংলাদেশ সরকারি কর্ম কমিশন (অফিসিয়াল নোটিশ, ২৪ ডিসেম্বর ২০২৬)', sourceNameEn: 'Bangladesh Public Service Commission (official notice, 24 December 2026)',
+    sourceUrl: 'https://bpsc.gov.bd/pages/notices/৫০তম-বিসিএস-পরীক্ষা-২০২৫-এর-অধীন-নন-ক্যাডার-পদে-চূড়ান্ত-মনোনয়ন-os9xyx-6b2cfa0299a5e3dc677bba55',
+    additionalSources: [
+      { nameBn: 'প্রথম আলো (২৪ ডিসেম্বর ২০২৬)', nameEn: 'Prothom Alo (24 December 2026)', url: 'https://www.prothomalo.com/chakri/chakri-news/ahl156kou4' },
+      { nameBn: 'জাগো নিউজ (২৪ ডিসেম্বর ২০২৬)', nameEn: 'Jago News (24 December 2026)', url: 'https://www.jagonews24.com/education/news/1193545' },
+    ],
+    verifiedDate: '2026-12-24',
+  },
+  {
     slug: 'bangladesh-free-textbook-distribution-festival-2027',
     categoryBn: 'শিক্ষা', categoryEn: 'Education', date: '2026-12-24',
     headlineBn: '২০২৭ শিক্ষাবর্ষের বিনামূল্যের পাঠ্যবই বিতরণ শুরু, সারা দেশে প্রায় ৩১ কোটি বই',
