@@ -103,6 +103,35 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'bangladesh-free-textbook-distribution-festival-2027',
+    categoryBn: 'শিক্ষা', categoryEn: 'Education', date: '2026-12-24',
+    headlineBn: '২০২৭ শিক্ষাবর্ষের বিনামূল্যের পাঠ্যবই বিতরণ শুরু, সারা দেশে প্রায় ৩১ কোটি বই',
+    headlineEn: 'Free Textbook Distribution for 2027 Academic Year Begins, About 310 Million Books Nationwide',
+    seoTitleBn: 'পাঠ্যবই বিতরণ উৎসব ২০২৭ শুরু',
+    seoTitleEn: 'Free Textbook Festival 2027 Begins',
+    summaryBn: 'নতুন শিক্ষাবর্ষ শুরুর আগেই সারা দেশে ২০২৭ শিক্ষাবর্ষের বিনামূল্যের পাঠ্যবই বিতরণ কার্যক্রমের উদ্বোধন হয়েছে। বৃহস্পতিবার সকাল ৯টা ৫৮ মিনিটে রাজধানীর বনানী বিদ্যানিকেতন স্কুল অ্যান্ড কলেজে শিক্ষার্থীদের হাতে নতুন বই তুলে দিয়ে ‘পাঠ্যপুস্তক বিতরণ উৎসব-২০২৭’ উদ্বোধন করেন প্রধানমন্ত্রী তারেক রহমান। প্রাক্-প্রাথমিক থেকে মাধ্যমিক, মাদ্রাসা ও কারিগরি স্তরে প্রায় ৩১ কোটি বই বিতরণ করা হবে।',
+    summaryEn: 'Distribution of free textbooks for the 2027 academic year has begun across Bangladesh before the new school year starts. Prime Minister Tarique Rahman inaugurated the Textbook Distribution Festival 2027 at Banani Bidyaniketan School and College in Dhaka at 9:58am on Thursday, handing new books to students. About 310 million books will be distributed from pre-primary to secondary level, including madrasa and technical streams.',
+    storyBn: [
+      '২০২৭ শিক্ষাবর্ষের বিনামূল্যের পাঠ্যবই বিতরণ আনুষ্ঠানিকভাবে শুরু হয়েছে। বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬ সকাল ৯টা ৫৮ মিনিটে রাজধানীর বনানী বিদ্যানিকেতন স্কুল অ্যান্ড কলেজে বেলুন ও শান্তির প্রতীক পায়রা উড়িয়ে এবং শিক্ষার্থীদের হাতে নতুন বই তুলে দিয়ে ‘পাঠ্যপুস্তক বিতরণ উৎসব-২০২৭’-এর উদ্বোধন করেন প্রধানমন্ত্রী তারেক রহমান। শিক্ষা মন্ত্রণালয়ের আওতাধীন জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (এনসিটিবি) কেন্দ্রীয় এই অনুষ্ঠানের আয়োজন করে; অনুষ্ঠানে সভাপতিত্ব করেন শিক্ষা এবং প্রাথমিক ও গণশিক্ষামন্ত্রী ড. আ ন ম এহছানুল হক মিলন।',
+      'এবার প্রাক্-প্রাথমিক, প্রাথমিক, মাধ্যমিক, মাদ্রাসা ও কারিগরি স্তরের শিক্ষার্থীদের মধ্যে প্রায় ৩১ কোটি পাঠ্যবই বিতরণ করা হবে। প্রতিবেদন অনুযায়ী এনসিটিবি নতুন শিক্ষাবর্ষ শুরুর প্রায় এক মাস আগেই শতভাগ বই উপজেলা পর্যায়ে পৌঁছে দিয়েছে। উদ্বোধনী অনুষ্ঠানে প্রধানমন্ত্রী বলেন, নতুন বছর শুরুর আগেই শিক্ষার্থীদের জন্য প্রায় ৩১ কোটি নতুন বই ছাপানো হয়েছে এবং এবারই প্রথম প্রতিটি বই বাংলাদেশে ছাপা হয়েছে।',
+      'দীর্ঘদিনের প্রচলিত সূচিতে পরিবর্তন এনে এবার ১ জানুয়ারির আগেই শিক্ষার্থীদের হাতে নতুন বই তুলে দেওয়ার উদ্যোগ নেওয়া হয়েছে, যাতে নতুন শিক্ষাবর্ষের প্রথম দিন থেকেই ক্লাসে বই ব্যবহার করা যায়। কেন্দ্রীয় উদ্বোধনের পর সারা দেশে জেলা ও উপজেলা পর্যায়ে শিক্ষার্থীদের মধ্যে বই বিতরণ শুরু হয়েছে। অভিভাবক ও শিক্ষার্থীদের নিজ নিজ শিক্ষাপ্রতিষ্ঠান থেকে বই পাওয়ার তারিখ ও শ্রেণিভিত্তিক নির্দেশনা জেনে নেওয়ার পরামর্শ দেওয়া হচ্ছে। এই খবরটি ২৪ ডিসেম্বর ২০২৬ প্রকাশিত দ্য বিজনেস স্ট্যান্ডার্ড (টিবিএস), ঢাকা ট্রিবিউন ও রাইজিংবিডির প্রতিবেদনের তথ্য মিলিয়ে লেখা হয়েছে।',
+    ],
+    storyEn: [
+      'Distribution of free textbooks for the 2027 academic year has formally begun in Bangladesh. Prime Minister Tarique Rahman inaugurated the Textbook Distribution Festival 2027 at 9:58am on Thursday, 24 December 2026, at Banani Bidyaniketan School and College in Dhaka, releasing balloons and doves as a symbol of peace and handing new books to students. The central event was organised by the National Curriculum and Textbook Board (NCTB) under the Ministry of Education, and chaired by Education and Primary and Mass Education Minister Dr A. N. M. Ehsanul Hoque Milon.',
+      'About 310 million textbooks will be distributed this year to students at pre-primary, primary and secondary levels, including madrasa and technical streams. Reports say NCTB delivered all books to upazila level about a month before the new academic year begins. At the inauguration, the Prime Minister said about 310 million new books had been printed for students before the new year, and that this was the first time every book was printed in Bangladesh.',
+      'Breaking with the long-standing schedule, the government has moved to hand books to students before 1 January this year, so that classes can use them from the first day of the new academic year. After the central inauguration, distribution began at district and upazila level across the country. Parents and students are advised to check the collection date and class-wise instructions with their own institutions. This report is based on coverage published on 24 December 2026 by The Business Standard (TBS), Dhaka Tribune and RisingBD.',
+    ],
+    uncertaintyBn: 'শ্রেণি ও প্রতিষ্ঠানভেদে বই পাওয়ার নির্দিষ্ট তারিখ প্রতিবেদনগুলোতে দেওয়া হয়নি; নিজের শিক্ষাপ্রতিষ্ঠান থেকে তারিখ নিশ্চিত করুন।',
+    uncertaintyEn: 'The reports do not give collection dates by class or institution; confirm the date with your own school or college.',
+    sourceNameBn: 'দ্য বিজনেস স্ট্যান্ডার্ড (২৪ ডিসেম্বর ২০২৬)', sourceNameEn: 'The Business Standard (24 December 2026)',
+    sourceUrl: 'https://www.tbsnews.net/bangla/bangladesh/news-details-582421',
+    additionalSources: [
+      { nameBn: 'ঢাকা ট্রিবিউন (২৪ ডিসেম্বর ২০২৬)', nameEn: 'Dhaka Tribune (24 December 2026)', url: 'https://bangla.dhakatribune.com/bangladesh/115481/%E0%A6%86%E0%A6%9C-%E0%A6%AC%E0%A6%87-%E0%A6%89%E0%A7%8E%E0%A6%B8%E0%A6%AC-%E0%A6%89%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%8B%E0%A6%A7%E0%A6%A8-%E0%A6%95%E0%A6%B0%E0%A6%AC%E0%A7%87%E0%A6%A8-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%8D%E0%A6%B0%E0%A7%80' },
+      { nameBn: 'রাইজিংবিডি (২৪ ডিসেম্বর ২০২৬)', nameEn: 'RisingBD (24 December 2026)', url: 'https://www.risingbd.com/amp/news/677179' },
+    ],
+    verifiedDate: '2026-12-24',
+  },
+  {
     slug: 'erasmus-mundus-floodrisk-scholarship-2027',
     categoryBn: 'বিশ্বের বিশ্ববিদ্যালয়', categoryEn: 'World Universities', date: '2026-12-24',
     headlineBn: 'ইউরোপে বন্যা ঝুঁকি ব্যবস্থাপনায় Erasmus Mundus বৃত্তি: বাংলাদেশিদের আবেদন শেষ ৩ জানুয়ারি',
