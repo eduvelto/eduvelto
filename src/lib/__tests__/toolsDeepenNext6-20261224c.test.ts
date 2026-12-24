@@ -92,11 +92,11 @@ describe('deepen next 6 zero-content tools (24 Dec 2026, batch c)', () => {
     }
   });
 
-  it('registry stays 644 and details records are 209 after wave-2 integration', () => {
+  it('registry stays 644 and details records are 215 after batch d', () => {
     expect(TOOLS_META).toHaveLength(644);
-    expect(Object.keys(TOOL_DETAILS)).toHaveLength(209);
+    expect(Object.keys(TOOL_DETAILS)).toHaveLength(215);
     const noDetails = TOOLS_META.filter((t) => !TOOL_DETAILS[t.slug]);
-    expect(noDetails).toHaveLength(435);
+    expect(noDetails).toHaveLength(429);
     for (const slug of DEEP_SLUGS) {
       expect(noDetails.map((t) => t.slug)).not.toContain(slug);
     }
