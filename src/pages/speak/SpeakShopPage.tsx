@@ -59,6 +59,7 @@ export default function SpeakShopPage() {
                 </div>
                 {equipped ? (
                   <Button
+                    aria-label={lang === 'bn' ? `${item.nameBn} খুলে ফেলুন` : `Take off ${item.nameEn}`}
                     onClick={() => {
                       const next = equipAccessory(state, null);
                       if (next) setState(next);
@@ -68,6 +69,7 @@ export default function SpeakShopPage() {
                   </Button>
                 ) : owned ? (
                   <Button
+                    aria-label={lang === 'bn' ? `${item.nameBn} পরান` : `Equip ${item.nameEn}`}
                     onClick={() => {
                       const next = equipAccessory(state, item.id);
                       if (next) setState(next);

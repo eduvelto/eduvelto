@@ -880,20 +880,21 @@ export function CaptionMakerTool() {
           ) : (
             <p style={noteStyle}>{t({ bn: 'সময় ও পড়ার গতি যাচাইয়ে ঠিক আছে। লেখা নিজে মিলিয়ে নিন।', en: 'Timing and reading-speed checks pass. Still proofread the text yourself.' })}</p>
           )}
-          {cues.map((c) => (
+          {cues.map((c, ci) => (
             <div key={c.id} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8, alignItems: 'center' }}>
               <button type="button" style={{ ...buttonStyle, minHeight: 44 }} onClick={() => seekTo(c.start)}
-                aria-label={t({ bn: 'এই লাইন থেকে চালান', en: 'Play from this line' })}>▶</button>
-              <input aria-label={t({ bn: 'শুরু (সেকেন্ড)', en: 'Start (seconds)' })} type="number" step="0.1" min="0"
+                aria-label={t({ bn: `লাইন ${ci + 1} থেকে চালান`, en: `Play from line ${ci + 1}` })}>▶</button>
+              <input aria-label={t({ bn: `লাইন ${ci + 1} শুরু (সেকেন্ড)`, en: `Line ${ci + 1} start (seconds)` })} type="number" step="0.1" min="0"
                 style={smallInput} key={`s-${c.id}-${c.start}`} defaultValue={c.start}
                 onBlur={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) updateCue(c.id, { start: Math.max(0, v) }); }} />
-              <input aria-label={t({ bn: 'শেষ (সেকেন্ড)', en: 'End (seconds)' })} type="number" step="0.1" min="0"
+              <input aria-label={t({ bn: `লাইন ${ci + 1} শেষ (সেকেন্ড)`, en: `Line ${ci + 1} end (seconds)` })} type="number" step="0.1" min="0"
                 style={smallInput} key={`e-${c.id}-${c.end}`} defaultValue={c.end}
                 onBlur={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) updateCue(c.id, { end: Math.max(0, v) }); }} />
-              <input aria-label={t({ bn: 'ক্যাপশন লেখা', en: 'Caption text' })} type="text"
+              <input aria-label={t({ bn: `লাইন ${ci + 1} ক্যাপশন লেখা`, en: `Line ${ci + 1} caption text` })} type="text"
                 style={{ ...selectStyle, flex: '1 1 220px' }} value={c.text}
                 onChange={(e) => updateCue(c.id, { text: e.target.value })} />
               <button type="button" style={buttonStyle}
+                aria-label={t({ bn: `লাইন ${ci + 1} মুছুন`, en: `Delete line ${ci + 1}` })}
                 onClick={() => setCues((prev) => prev.filter((x) => x.id !== c.id))}>
                 {t({ bn: 'মুছুন', en: 'Delete' })}
               </button>

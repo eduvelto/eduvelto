@@ -66,7 +66,7 @@ export default function SpeakStatsBar({
         <span aria-hidden="true">🔥</span> {state.streak} {lang === 'bn' ? 'দিন' : 'day streak'}
       </span>
       <span className="ev-speak-stat" title={lang === 'bn' ? 'রত্ন' : 'Gems'}>
-        <span aria-hidden="true">◆</span> {state.gems}
+        <span aria-hidden="true">◆</span> {state.gems} {lang === 'bn' ? 'রত্ন' : 'gems'}
       </span>
       <DailyGoalRing todayXp={state.todayDate === localDateString(new Date()) ? state.todayXp : 0} goalXp={state.dailyGoalXp ?? SPEAK_DAILY_GOAL_XP} />
       <SpeakSoundToggle />

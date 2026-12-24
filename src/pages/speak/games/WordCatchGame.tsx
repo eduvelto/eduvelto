@@ -184,7 +184,11 @@ export default function WordCatchGame() {
             <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--heading)' }}>
               {lang === 'bn' ? `ধরতে হবে: ${target.bn}` : `Catch: ${target.bn}`}
             </span>
-            <span style={{ fontSize: 15, color: 'var(--muted)' }}>
+            <span
+              role="img"
+              aria-label={lang === 'bn' ? `${timeLeft} সেকেন্ড বাকি, ${lives}টি জীবন বাকি` : `${timeLeft} seconds left, ${lives} lives left`}
+              style={{ fontSize: 15, color: 'var(--muted)', whiteSpace: 'nowrap' }}
+            >
               ⏱ {timeLeft}s · {'♥'.repeat(lives)}
               {'♡'.repeat(Math.max(0, 3 - lives))}
             </span>
@@ -194,7 +198,7 @@ export default function WordCatchGame() {
               position: 'relative',
               height: BOARD_HEIGHT,
               overflow: 'hidden',
-              border: '2px solid var(--border)',
+              border: '2px solid var(--line-strong)',
               borderRadius: 16,
               background: 'var(--surface-muted)',
             }}
@@ -222,9 +226,15 @@ export default function WordCatchGame() {
                     position: 'absolute',
                     left: `${w.x}%`,
                     top: w.y,
+                    // 44px tap target, and a long word spawned near the
+                    // right edge wraps inside the board instead of
+                    // being clipped by its overflow:hidden.
+                    minHeight: 44,
+                    maxWidth: `calc(${100 - w.x}% - 8px)`,
+                    overflowWrap: 'anywhere',
                     padding: '6px 12px',
                     borderRadius: 999,
-                    border: '1px solid var(--border)',
+                    border: '1px solid var(--amber-deep)',
                     background: 'var(--surface)',
                     color: 'var(--heading)',
                     fontSize: 16,

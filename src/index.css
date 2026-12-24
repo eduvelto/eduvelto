@@ -304,6 +304,18 @@ html[data-theme="dark"] .ev-speak-option--wrong,
 html[data-theme="dark"] .ev-speak-feedback--wrong {
   background: #3d1a1a;
 }
+/* Lane 6 QA2 (24 Dec 2026): the fixed #b3261e wrong/shake border is
+   2.22:1 on the dark card; --error's dark twin is 7.11:1 there and
+   7.56:1 on the dark error tint. Locked-node white text on the
+   lightened dark --muted was 2.24:1; dark ink on it is 6.53:1. */
+html[data-theme="dark"] .ev-speak-option--wrong,
+html[data-theme="dark"] .ev-speak-feedback--wrong,
+html[data-theme="dark"] .ev-speak-match--shake {
+  border-color: var(--error);
+}
+html[data-theme="dark"] .ev-speak-node--locked .ev-speak-node__circle {
+  color: #142b3b;
+}
 /* Navy chip: the job theme lightens --forest in dark mode (#5b8bc0),
    dropping white chip text to 3.56:1. Keep the chip navy. */
 html[data-theme="dark"] .ev-chip-navy {
@@ -5781,7 +5793,10 @@ a.ev-speak-node:hover { background: var(--amber-soft); }
   color: var(--heading);
   font-size: 16px;
 }
-.ev-speak-input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+/* --amber-deep, not --amber: the gold outline is ~2:1 on the light
+   card (focus indicator needs 3:1); amber-deep carries an AA dark
+   twin, so one token works in both themes (Lane 6 QA2, 24 Dec 2026). */
+.ev-speak-input:focus { outline: 2px solid var(--amber-deep); border-color: var(--amber-deep); }
 .ev-speak-blank {
   display: inline-block;
   min-width: 72px;
