@@ -1831,7 +1831,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert colours between HEX, RGB, HSL, CMYK and named colours.',
     crumbBn: 'রং কনভার্টার',
     crumbEn: 'Color Converter',
-    relatedSlugs: ['css-gradient-generator', 'image-color-picker', 'meta-tag-generator'],
+    relatedSlugs: ['image-color-picker', 'color-shades-generator', 'contrast-ratio-checker'],
   },
   {
     slug: 'css-gradient-generator',
@@ -1853,7 +1853,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Generate meta tags and an Open Graph preview for a website.',
     crumbBn: 'মেটা ট্যাগ',
     crumbEn: 'Meta Tag',
-    relatedSlugs: ['robots-sitemap-generator', 'css-gradient-generator', 'url-encoder-decoder'],
+    relatedSlugs: ['og-image-maker', 'robots-sitemap-generator', 'url-encoder-decoder'],
   },
   {
     slug: 'robots-sitemap-generator',
@@ -2071,7 +2071,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Turn Excel sheets into JSON — numbers stay numbers and dates become ISO text.',
     crumbBn: 'Excel থেকে JSON',
     crumbEn: 'Excel to JSON',
-    relatedSlugs: ['csv-viewer', 'json-to-yaml', 'csv-to-pdf'],
+    relatedSlugs: ['csv-viewer', 'json-to-yaml', 'json-to-csv'],
     
   },
   {
@@ -2119,7 +2119,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Turn XML text into JSON, with attributes, CDATA and namespaces kept.',
     crumbBn: 'XML থেকে JSON',
     crumbEn: 'XML to JSON',
-    relatedSlugs: ['json-to-xml', 'yaml-to-json', 'json-to-yaml'],
+    relatedSlugs: ['json-to-xml', 'json-formatter', 'yaml-to-json'],
     
   },
   {
@@ -2203,7 +2203,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'See the difference between two JSON documents — added, removed and changed, with paths.',
     crumbBn: 'JSON তুলনা',
     crumbEn: 'JSON Diff',
-    relatedSlugs: ['json-to-typescript', 'json-to-xml', 'xml-to-json'],
+    relatedSlugs: ['json-formatter', 'json-to-typescript', 'xml-to-json'],
     
   },
   {
@@ -2580,7 +2580,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Find a meeting time that suits everyone across different time zones.',
     crumbBn: 'মিটিং সময়',
     crumbEn: 'Meeting Time',
-    relatedSlugs: ['world-date-converter', 'exam-countdown-timer', 'pomodoro-timer'],
+    relatedSlugs: ['time-zone-converter', 'world-date-converter', 'calendar-3-in-1'],
   },
   {
     slug: 'world-date-converter',
@@ -2999,7 +2999,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Estimate the likely ovulation window from menstrual cycle dates.',
     crumbBn: 'ডিম্বস্ফোটন',
     crumbEn: 'Ovulation',
-    relatedSlugs: ['pregnancy-due-date-calculator', 'bmi-calculator', 'water-intake-calculator'],
+    relatedSlugs: ['period-tracker', 'pregnancy-due-date-calculator', 'pregnancy-week-calculator'],
   },
   {
     slug: 'credit-card-validator',
@@ -3323,7 +3323,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Extract CSV data from an Excel (.xlsx) file',
     crumbBn: 'Excel থেকে CSV',
     crumbEn: 'Excel to CSV',
-    relatedSlugs: ['csv-to-excel', 'json-to-csv', 'text-sorter'],
+    relatedSlugs: ['csv-to-excel', 'excel-to-json', 'csv-viewer'],
   },
   {
     slug: 'json-to-csv',
@@ -3609,7 +3609,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Find the area of a rectangle, circle, triangle, square, parallelogram, trapezium or ellipse.',
     crumbBn: 'ক্ষেত্রফল ক্যালকুলেটর',
     crumbEn: 'Area Calculator',
-    relatedSlugs: ['scientific-calculator', 'unit-converter', 'land-measurement'],
+    relatedSlugs: ['triangle-calculator', 'land-measurement', 'area-unit-converter'],
   },
   {
     slug: 'volume-calculator',
@@ -4024,7 +4024,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert between litres, millilitres, gallons, cups, spoons and more.',
     crumbBn: 'আয়তন কনভার্টার',
     crumbEn: 'Volume Converter',
-    relatedSlugs: ['unit-converter', 'percentage-converter', 'scientific-calculator'],
+    relatedSlugs: ['cooking-measurement-converter', 'unit-converter', 'weight-converter'],
   },
   {
     slug: 'data-storage-converter',
@@ -4046,7 +4046,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert internet speeds between Mbps, Gbps, KB/s and MB/s.',
     crumbBn: 'ডেটা ট্রান্সফার স্পিড কনভার্টার',
     crumbEn: 'Data Transfer Speed Converter',
-    relatedSlugs: ['unit-converter', 'percentage-converter', 'scientific-calculator'],
+    relatedSlugs: ['internet-speed-test', 'download-time-calculator', 'unit-converter'],
   },
   {
     slug: 'pressure-converter',
@@ -4366,7 +4366,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Work out the cost of 1,000 ad impressions from your spend.',
     crumbBn: 'সিপিএম (CPM) ক্যালকুলেটর',
     crumbEn: 'CPM Calculator',
-    relatedSlugs: ['budget-planner', 'expense-splitter', 'break-even-calculator'],
+    relatedSlugs: ['adsense-revenue-calculator', 'profit-margin-calculator', 'break-even-calculator'],
   },
   {
     slug: 'ctr-calculator',
@@ -5057,7 +5057,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Generate business name ideas from your business type and style.',
     crumbBn: 'ব্যবসার নাম',
     crumbEn: 'Business Name',
-    relatedSlugs: ['slogan-generator', 'cv-builder', 'bio-username-generator'],
+    relatedSlugs: ['slogan-generator', 'bio-username-generator', 'invoice-generator'],
   },
   // Missing world-top tools batch 1 (3 Dec 2026, worker 1): 4 tools.
   {
