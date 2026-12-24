@@ -32,8 +32,8 @@ describe('svg-to-jpg aligned meta', () => {
     expect(meta?.whyBn?.join(' ')).not.toContain('একসাথে অনেক');
   });
 
-  it('has 2 complete mirrored FAQs', () => {
-    expect(meta?.faqs).toHaveLength(2);
+  it('has 5 complete mirrored FAQs', () => {
+    expect(meta?.faqs).toHaveLength(5);
     for (const faq of meta?.faqs ?? []) {
       expect(faq.qBn.length).toBeGreaterThan(0);
       expect(faq.qEn.length).toBeGreaterThan(0);

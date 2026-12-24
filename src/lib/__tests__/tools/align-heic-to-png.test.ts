@@ -27,13 +27,13 @@ describe('heic-to-png aligned meta', () => {
     expect(meta?.howToStepsEn).toHaveLength(4);
     expect(meta?.howToStepsBn?.[0]).toContain('.heic');
     expect(meta?.howToStepsBn?.[3]).toContain('PNG-তে রূপান্তর করুন');
-    expect(meta?.whyBn).toHaveLength(2);
-    expect(meta?.whyEn).toHaveLength(2);
+    expect(meta?.whyBn).toHaveLength(3);
+    expect(meta?.whyEn).toHaveLength(3);
     expect(meta?.whyBn?.join(' ')).not.toContain('একসাথে অনেক');
   });
 
-  it('has 2 complete mirrored FAQs', () => {
-    expect(meta?.faqs).toHaveLength(2);
+  it('has 4 complete mirrored FAQs', () => {
+    expect(meta?.faqs).toHaveLength(4);
     for (const faq of meta?.faqs ?? []) {
       expect(faq.qBn.length).toBeGreaterThan(0);
       expect(faq.qEn.length).toBeGreaterThan(0);
@@ -45,10 +45,10 @@ describe('heic-to-png aligned meta', () => {
     expect(meta?.faqs?.[1].aBn).toContain('স্বচ্ছতা ধরে রাখতে পারে');
   });
 
-  it('has topics, no guide slugs, and one captioned how-to image', () => {
+  it('has topics, a guide slug, and one captioned how-to image', () => {
     expect(meta?.topicsBn).toContain('আইফোন');
     expect(meta?.topicsEn).toContain('iPhone');
-    expect(meta?.guideSlugs).toEqual([]);
+    expect(meta?.guideSlugs).toEqual(['image-compress-resize-guide']);
     expect(meta?.howToImages).toHaveLength(1);
     const image = meta?.howToImages?.[0];
     expect(typeof image).toBe('object');

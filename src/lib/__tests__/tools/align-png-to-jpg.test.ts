@@ -16,10 +16,10 @@ describe('png-to-jpg aligned meta', () => {
     expect(meta).toBeDefined();
     expect(meta?.aboutBn).toContain('স্বচ্ছ অংশ সাদা হয়ে যায়');
     expect(meta?.aboutEn).toContain('Transparent areas become white');
-    expect(meta?.whatItDoesBn).toContain('PNG — আপনার কাছে থাকা ফাইল');
-    expect(meta?.whatItDoesBn).toContain('JPG — আপনার দরকারি ফাইল');
-    expect(meta?.whatItDoesEn).toContain('PNG — the file you already have');
-    expect(meta?.whatItDoesEn).toContain('JPG — the file you need');
+    expect(meta?.whatItDoesBn).toContain('PNG ছবির প্রতিটি পিক্সেল হুবহু রাখে');
+    expect(meta?.whatItDoesBn).toContain('স্বচ্ছ জায়গা সাদা হয়ে যায়');
+    expect(meta?.whatItDoesEn).toContain('PNG keeps every pixel exactly');
+    expect(meta?.whatItDoesEn).toContain('transparent areas become white');
   });
 
   it('has 4 mirrored how-to steps and honest why-use bullets', () => {
@@ -32,8 +32,9 @@ describe('png-to-jpg aligned meta', () => {
     expect(meta?.whyBn?.join(' ')).not.toContain('একসাথে অনেক');
   });
 
-  it('has 2 complete mirrored FAQs', () => {
-    expect(meta?.faqs).toHaveLength(2);
+  it('has 5 complete mirrored FAQs', () => {
+    expect(meta?.faqs).toHaveLength(5);
+    expect(JSON.stringify(meta?.faqs)).not.toContain('SVG');
     for (const faq of meta?.faqs ?? []) {
       expect(faq.qBn.length).toBeGreaterThan(0);
       expect(faq.qEn.length).toBeGreaterThan(0);
