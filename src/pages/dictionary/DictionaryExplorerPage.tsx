@@ -241,12 +241,12 @@ export default function DictionaryExplorerPage() {
           a dictionary word. */}
       <section style={dictCardStyle}>
         <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>
-          {t({ bn: 'শব্দ-পরিবার (যাচাইকৃত)', en: 'Word families (verified)' })}
+          {t({ bn: 'শব্দ-পরিবার', en: 'Word families' })}
         </h2>
         <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 12px' }}>
           {t({
-            bn: 'এই রূপগুলো দুটি স্বতন্ত্র উৎস (Open English WordNet + Wiktionary) দিয়ে যাচাই করা। যেসব শব্দের পরিবার এখনো যাচাই হয়নি, সেগুলো এখানে নেই — যাচাই হলে যোগ হবে।',
-            en: 'These forms are verified against two independent sources (Open English WordNet + Wiktionary). Words whose families have not been verified yet are not listed here — they will be added once verified.',
+            bn: 'এই রূপগুলো দুটি স্বতন্ত্র উৎস (Open English WordNet + Wiktionary) থেকে নেওয়া। সব শব্দের পরিবার এখনো এখানে নেই — তৈরি হলে যোগ হবে।',
+            en: 'These forms are drawn from two independent sources (Open English WordNet + Wiktionary). Not every word family is listed here yet — more will be added as they are prepared.',
           })}
         </p>
         {ORDERED_FAMILY_RECORDS.slice(0, familyVisible).map((record) => (
@@ -321,8 +321,8 @@ export default function DictionaryExplorerPage() {
         </h2>
         <p style={{ fontSize: 14, color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 12px' }}>
           {t({
-            bn: 'এগুলো বানানে মিল থাকা শব্দের দল — শব্দ-পরিবার (word family) নয়। যাচাইকৃত শব্দ-পরিবার উপরের অংশে আছে। একটি শুরু বেছে নিলে সেই দলের শব্দগুলো অল্প অল্প করে দেখানো হবে।',
-            en: 'These are groups of words that share spelling — not word families. The verified word families are in the section above. Choose a beginning to see its group, a page at a time.',
+            bn: 'এগুলো বানানে মিল থাকা শব্দের দল — শব্দ-পরিবার (word family) নয়। শব্দ-পরিবার উপরের অংশে আছে। একটি শুরু বেছে নিলে সেই দলের শব্দগুলো অল্প অল্প করে দেখানো হবে।',
+            en: 'These are groups of words that share spelling — not word families. The word families are in the section above. Choose a beginning to see its group, a page at a time.',
           })}
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
