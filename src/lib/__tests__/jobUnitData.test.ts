@@ -173,6 +173,48 @@ describe('jobUnitProfile', () => {
     const english = trend.rows.find((r) => r.subjectEn === 'English')!;
     expect(english.values).toEqual([35, 32, 34, 31, 35]);
   });
+
+  it('BCS hub carries the official 50th syllabus split, no stale count claims', () => {
+    const bcs = jobUnitProfile('bcs')!;
+    expect(bcs.circularSourceEn).toContain('50th BCS preliminary syllabus (9 Dec 2025');
+    const preliEn = bcs.prep!.preliEn.join(' ');
+    expect(preliEn).toContain('Bangla 30, English 30, Bangladesh Affairs 25');
+    expect(preliEn).toContain('Mathematical Reasoning 20');
+    expect(preliEn).toContain('ancient and medieval 5, modern period (1800–present) 10');
+    expect(preliEn).toContain('national issues and Liberation War history 6');
+    // Removed public count/statistic claims from the old prep copy.
+    expect(preliEn).not.toContain('19.9%');
+    expect(preliEn).not.toContain('literature 220');
+    expect(bcs.prep!.preliBn.join(' ')).not.toContain('১৯.৯%');
+    // Viva dispute stays unresolved — no viva mark invented.
+    expect(bcs.prep!.vivaNoteEn).toContain('Sources disagree');
+  });
+
+  it('Bank hub distinguishes Officer vs Senior Officer patterns', () => {
+    const bank = jobUnitProfile('bank')!;
+    const preliEn = bank.prep!.preliEn.join(' ');
+    expect(preliEn).toContain('Officer (General): Bangla 25, English 25');
+    expect(preliEn).toContain('Circular 115/2025');
+    expect(preliEn).toContain('Assistant Director (AD)');
+    expect(preliEn).toContain('negative marking differs by exam');
+    expect(bank.trend!.caveatEn).toContain('Officer (General) split differs');
+    expect(bank.prep!.writtenEn.join(' ')).toContain('Notice 348/2026');
+  });
+
+  it('Primary hub cites the 2025 Rules and holds topic counts', () => {
+    const primary = jobUnitProfile('primary-teacher')!;
+    expect(primary.trend!.rows.map((r) => r.values[0])).toEqual([25, 25, 20, 20]);
+    expect(primary.trend!.rows.reduce((a, r) => a + r.values[0], 0)).toBe(90);
+    expect(primary.trend!.sourceEn).toContain('Recruitment Rules 2025 (28 Aug 2025)');
+    expect(primary.trend!.caveatEn).toContain('no topic-wise split');
+    const preliEn = primary.prep!.preliEn.join(' ');
+    expect(preliEn).toContain('not an official topic syllabus');
+    expect(preliEn).not.toContain('percentage 3');
+    expect(preliEn).not.toContain('(2 each)');
+    // −0.25 provenance: exam notice/admit card, not the Rules.
+    expect(primary.prep!.writtenEn.join(' ')).toContain('not in the Rules');
+    expect(primary.prep!.writtenEn.join(' ')).toContain('Jan 2026 exam notice');
+  });
 });
 
 describe('jobAgeAt', () => {
