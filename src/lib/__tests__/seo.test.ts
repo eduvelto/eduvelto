@@ -3314,7 +3314,12 @@ describe('resolveRouteSeo — thin dictionary words are noindexed but stay in th
     // related words + fixed phrases and left thin; the other 13
     // proper names stay honestly thin (no genuine synonym/CEFR/
     // word-family/collocation — see lane report).
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(13);
+    // 1 after collocations batch 99 (23 Dec 2026): genuine fixed
+    // phrases (Edgar Allan Poe, Lake Constance, Jim Corbett
+    // National Park, ...) lifted 12 of 13; Du alone stays thin —
+    // its IPA varies by origin and is not invented, and no CEFR/
+    // word-family exists for a surname.
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(1);
   });
 });
 

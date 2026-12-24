@@ -83,13 +83,13 @@ describe('worker6 deep popular tools (23 Dec 2026)', () => {
 });
 
 describe('worker6 dictionary thin honest handling (23 Dec 2026)', () => {
-  it('the 13 thin proper names stay thin — no invented enrichment', () => {
-    expect(THIN_DICTIONARY_WORD_COUNT).toBe(13);
-    expect([...THIN_DICTIONARY_WORDS].sort()).toEqual([
-      'allan', 'blanche', 'clarke', 'constance', 'corbett', 'du',
-      'eliot', 'gould', 'lamont', 'macdonald', 'richards', 'roberts',
-      'sara',
-    ]);
+  it('only Du stays thin after batch 99 — no invented enrichment', () => {
+    // 13 thin proper names on 23 Dec morning; collocations batch 99
+    // (23 Dec 2026) added genuine fixed phrases for all 13, lifting
+    // 12 to complete. Du stays thin: no IPA (pronunciation varies
+    // by origin), no CEFR/word-family for a surname — not invented.
+    expect(THIN_DICTIONARY_WORD_COUNT).toBe(1);
+    expect([...THIN_DICTIONARY_WORDS].sort()).toEqual(['du']);
   });
 
   it('Blanche/Du/Gould/Lamont carry checked honestly-empty records', () => {
