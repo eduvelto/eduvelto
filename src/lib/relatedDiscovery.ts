@@ -4,7 +4,6 @@
 // so every tool receives at least one inbound related link.
 export const RELATED_DISCOVERY: Record<string, string> = {
   'application-fee-calculator': 'application-deadline-tracker',
-  'area-calculator': 'triangle-calculator',
   'bkash-nagad-calculator': 'cash-note-counter',
   'body-water-calculator': 'one-rep-max-calculator',
   'book-reading-goal-calculator': 'time-use-calculator',
