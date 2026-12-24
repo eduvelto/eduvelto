@@ -3814,7 +3814,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert text into binary code of 0s and 1s.',
     crumbBn: 'টেক্সট থেকে বাইনারি কনভার্টার',
     crumbEn: 'Text to Binary Converter',
-    relatedSlugs: ['base64-encoder-decoder', 'text-to-pdf', 'url-encoder-decoder'],
+    relatedSlugs: ['binary-to-text-converter', 'base64-encoder-decoder', 'morse-code-converter'],
   },
   {
     slug: 'binary-to-text-converter',
@@ -3825,7 +3825,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Turn binary code (0s and 1s) back into readable text.',
     crumbBn: 'বাইনারি থেকে টেক্সট কনভার্টার',
     crumbEn: 'Binary to Text Converter',
-    relatedSlugs: ['base64-encoder-decoder', 'text-to-pdf', 'url-encoder-decoder'],
+    relatedSlugs: ['text-to-binary-converter', 'base64-encoder-decoder', 'morse-code-converter'],
   },
   {
     slug: 'morse-code-converter',
@@ -3858,7 +3858,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Browse emojis by category or search and copy them — real Unicode emoji.',
     crumbBn: 'ইমোজি পিকার',
     crumbEn: 'Emoji Picker',
-    relatedSlugs: ['fancy-text-generator', 'text-to-speech', 'dictionary'],
+    relatedSlugs: ['fancy-text-generator', 'hashtag-generator', 'bio-username-generator'],
   },
   {
     slug: 'invisible-character-generator',
@@ -4024,7 +4024,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert between litres, millilitres, gallons, cups, spoons and more.',
     crumbBn: 'আয়তন কনভার্টার',
     crumbEn: 'Volume Converter',
-    relatedSlugs: ['cooking-measurement-converter', 'unit-converter', 'weight-converter'],
+    relatedSlugs: ['cooking-measurement-converter', 'unit-converter', 'weight-converter', 'percentage-converter'],
   },
   {
     slug: 'data-storage-converter',
@@ -4035,7 +4035,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Convert between bits, bytes, KB, MB, GB, TB, PB and KiB/MiB/GiB.',
     crumbBn: 'ডেটা স্টোরেজ কনভার্টার',
     crumbEn: 'Data Storage Converter',
-    relatedSlugs: ['unit-converter', 'percentage-converter', 'scientific-calculator'],
+    relatedSlugs: ['data-transfer-speed-converter', 'download-time-calculator', 'unit-converter'],
   },
   {
     slug: 'data-transfer-speed-converter',
@@ -4523,7 +4523,7 @@ export const TOOLS_META: ToolMeta[] = [
     descriptionEn: 'Format and beautify SQL queries — uppercase keywords, one clause per line.',
     crumbBn: 'SQL ফরম্যাটার',
     crumbEn: 'SQL Formatter',
-    relatedSlugs: ['xml-formatter', 'json-to-csv', 'url-encoder-decoder'],
+    relatedSlugs: ['json-formatter', 'xml-formatter', 'csv-to-json-converter'],
   },
   // ---- 13. Global batch (28 Nov 2026, owner order): 6 browser-side tools ----
   // Currency converter is USER-ENTERED RATE ONLY (binding FOREVER-AUTO
