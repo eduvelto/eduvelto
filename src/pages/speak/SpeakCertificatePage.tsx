@@ -217,7 +217,7 @@ export default function SpeakCertificatePage() {
       return (
         <Card key={unitId}>
           <h2 style={{ fontSize: 19, margin: '0 0 8px', color: 'var(--heading)' }}>{title}</h2>
-          <p style={{ margin: 0, color: '#b3261e', fontSize: 14 }}>{state.error}</p>
+          <p style={{ margin: 0, color: 'var(--error)', fontSize: 14 }}>{state.error}</p>
         </Card>
       );
     }
@@ -244,7 +244,7 @@ export default function SpeakCertificatePage() {
               style={{ margin: '12px 0' }}
             />
             {canvasError !== '' && (
-              <p style={{ color: '#b3261e', fontSize: 14 }}>{canvasError}</p>
+              <p style={{ color: 'var(--error)', fontSize: 14 }}>{canvasError}</p>
             )}
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <Button
@@ -282,10 +282,13 @@ export default function SpeakCertificatePage() {
                   display: 'block',
                   width: '100%',
                   marginTop: 6,
+                  minHeight: 44,
                   padding: '10px 12px',
                   borderRadius: 8,
                   border: '1px solid var(--hatch-widget-border, #ccc)',
-                  fontSize: 15,
+                  background: 'var(--surface)',
+                  color: 'var(--heading)',
+                  fontSize: 16,
                 }}
               />
             </label>
@@ -304,7 +307,7 @@ export default function SpeakCertificatePage() {
               </Button>
             </div>
             {issueError !== '' && (
-              <p style={{ color: '#b3261e', fontSize: 14, marginTop: 8 }}>{issueError}</p>
+              <p style={{ color: 'var(--error)', fontSize: 14, marginTop: 8 }}>{issueError}</p>
             )}
           </>
         ) : (

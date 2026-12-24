@@ -27,7 +27,7 @@ function DailyGoalRing({ todayXp, goalXp }: { todayXp: number; goalXp: number })
       title={label}
       aria-label={label}
     >
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r={r} fill="none" stroke="var(--hatch-widget-border, #d8dee2)" strokeWidth="5" />
         <circle
           cx="20"

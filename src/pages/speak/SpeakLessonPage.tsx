@@ -39,7 +39,7 @@ function HeartRow({ hearts }: { hearts: number }) {
         <svg key={i} width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
           <path
             d="M10 17 C4 13 2 9.5 2 6.8 C2 4.4 4 2.8 6 2.8 C7.5 2.8 9 3.8 10 5.2 C11 3.8 12.5 2.8 14 2.8 C16 2.8 18 4.4 18 6.8 C18 9.5 16 13 10 17 Z"
-            fill={i < hearts ? '#c0392b' : '#d8dee2'}
+            fill={i < hearts ? 'var(--error)' : 'var(--line-strong)'}
           />
         </svg>
       ))}

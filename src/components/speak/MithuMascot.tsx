@@ -7,6 +7,8 @@
 // name, original drawing, original design. Three moods: happy
 // (default), thinking, cheering.
 
+import { useLanguage } from '../../i18n/LanguageContext';
+
 export type MithuMood = 'happy' | 'thinking' | 'cheering';
 
 /** Mithu accessories — bought with earned gems only (see SPEAK_ACCESSORIES). */
@@ -23,6 +25,7 @@ export default function MithuMascot({
   label?: string;
   accessory?: MithuAccessory | string | null;
 }) {
+  const { lang } = useLanguage();
   const beakOpen = mood === 'cheering';
   const eyeLook = mood === 'thinking' ? '2' : '0';
   return (
@@ -31,7 +34,7 @@ export default function MithuMascot({
       height={size}
       viewBox="0 0 120 120"
       role="img"
-      aria-label={label ?? 'মিঠু — Eduvelto-র তোতা বন্ধু'}
+      aria-label={label ?? (lang === 'bn' ? 'মিঠু — Eduvelto-র তোতা বন্ধু' : 'Mithu — Eduvelto’s parrot friend')}
       style={{ display: 'block' }}
     >
       {/* tail feathers */}

@@ -142,7 +142,7 @@ export default function SpeakExamPage({ unit: unitSlug }: { unit: string }) {
         </p>
       ) : null}
       {submitted && saveState === 'failed' ? (
-        <p style={{ fontSize: 14, color: '#b3261e', marginTop: 8, lineHeight: 1.7 }}>
+        <p style={{ fontSize: 14, color: 'var(--error)', marginTop: 8, lineHeight: 1.7 }}>
           {lang === 'bn'
             ? 'ফলাফল সংরক্ষণ করা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন। আপনার নম্বর উপরে দেখানো হয়েছে।'
             : 'Your result could not be saved — check your connection and try again. Your score is shown above.'}

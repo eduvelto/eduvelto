@@ -106,8 +106,8 @@ function FirstWinCard({
                     style={
                       picked === i
                         ? i === question.answerIndex
-                          ? { borderColor: 'var(--forest, #166534)', background: 'var(--home-tint-green)' }
-                          : { borderColor: '#b91c1c', background: 'var(--error-bg)' }
+                          ? { borderColor: 'var(--brand-green)', background: 'var(--home-tint-green)' }
+                          : { borderColor: 'var(--error)', background: 'var(--error-bg)' }
                         : undefined
                     }
                   >
@@ -185,9 +185,9 @@ function ReminderCard({ state, onChanged }: { state: SpeakState; onChanged: (nex
         </label>
         <input type="time" value={state.reminderTime} aria-label={lang === 'bn' ? 'মনে-করানোর সময়' : 'Reminder time'}
           onChange={(e) => { if (e.target.value) onChanged(setReminder(state, { time: e.target.value })); }}
-          style={{ minHeight: 44, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 15 }} />
+          style={{ minHeight: 44, padding: '8px 10px', borderRadius: 8, border: '1px solid var(--line)', fontSize: 16, background: 'var(--surface)', color: 'var(--heading)' }} />
         {state.reminderEnabled && typeof Notification !== 'undefined' && Notification.permission === 'default' ? (
-          <button type="button" className="ev-speak-option" style={{ padding: '8px 12px' }}
+          <button type="button" className="ev-speak-option" style={{ padding: '8px 14px', width: 'auto', textAlign: 'center' }}
             onClick={() => { void Notification.requestPermission(); }}>
             {lang === 'bn' ? 'Notification অনুমতি দিন' : 'Allow notifications'}
           </button>
@@ -301,7 +301,7 @@ export default function SpeakHubPage() {
                   className="ev-speak-option"
                   aria-pressed={goal === g}
                   onClick={() => setState(setDailyGoal(state, g))}
-                  style={goal === g ? { borderColor: 'var(--forest, #166534)', background: 'var(--home-tint-green)', padding: '4px 10px' } : { padding: '4px 10px' }}
+                  style={goal === g ? { borderColor: 'var(--brand-green)', background: 'var(--home-tint-green)', padding: '8px 14px', width: 'auto', textAlign: 'center' } : { padding: '8px 14px', width: 'auto', textAlign: 'center' }}
                 >
                   {g} XP
                 </button>
