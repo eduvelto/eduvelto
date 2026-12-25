@@ -1026,6 +1026,7 @@ export const PRERENDER_STATIC_PATHS = [
   '/news/university-of-gothenburg-axel-adler-scholarship-2027',
   '/news/chittagong-university-admission-2026-27',
   '/news/bangladesh-education-holiday-list-academic-calendar-2027',
+  '/news/ideal-school-motijheel-admission-result-2027-classes-4-5-6',
   '/news/diploma-engineering-3rd-4th-semester-final-list-2026',
   '/news/50th-bcs-non-cadre-result-2026',
   '/news/bangladesh-free-textbook-distribution-festival-2027',

@@ -14,7 +14,7 @@ import { resolveRouteSeo } from '../seo';
 
 describe('Eduvelto News data', () => {
   it('has 58 stories with unique slugs and resolves every route', () => {
-    expect(NEWS_ITEMS.length).toBe(133); // 132 + diploma 3rd/4th semester final list 24 Dec 2026
+    expect(NEWS_ITEMS.length).toBe(134); // 133 + Ideal School classes 4-6 admission result 25 Dec 2026
     const slugs = NEWS_ITEMS.map((n) => n.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(NEWS_ROUTES).toContain('/news');

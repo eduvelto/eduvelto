@@ -103,6 +103,36 @@ export function newsPath(slug: string): string {
 
 export const NEWS_ITEMS: NewsItem[] = [
   {
+    slug: 'ideal-school-motijheel-admission-result-2027-classes-4-5-6',
+    categoryBn: 'ভর্তি', categoryEn: 'Admission', date: '2026-12-25',
+    headlineBn: 'মতিঝিল আইডিয়াল স্কুলে চতুর্থ, পঞ্চম ও ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার ফল প্রকাশ',
+    headlineEn: 'Motijheel Ideal School Publishes Admission Test Results for Classes 4, 5 and 6',
+    seoTitleBn: 'আইডিয়াল স্কুল ভর্তি ফল ২০২৭: চতুর্থ-ষষ্ঠ শ্রেণি',
+    seoTitleEn: 'Ideal School Admission Result 2027: Class 4-6',
+    summaryBn: 'রাজধানীর মতিঝিল আইডিয়াল স্কুল অ্যান্ড কলেজে ২০২৭ শিক্ষাবর্ষে চতুর্থ, পঞ্চম ও ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার ফল প্রকাশ করা হয়েছে। শুক্রবার, ২৫ ডিসেম্বর ২০২৬ প্রতিষ্ঠানটির অফিসিয়াল ওয়েবসাইট iscm.edu.bd-তে মতিঝিল, মুগদা ও বনশ্রী ক্যাম্পাসের জন্য বাংলা ও ইংরেজি মাধ্যম এবং ছাত্র-ছাত্রী অনুযায়ী আলাদা আলাদা ফলের নোটিশ দেওয়া হয়েছে। অভিভাবকেরা ওয়েবসাইটের নোটিশ অংশ থেকে নিজ নিজ ক্যাম্পাস, শ্রেণি ও মাধ্যমের নোটিশ খুলে সংযুক্ত ফাইলে ফল দেখতে পারবেন।',
+    summaryEn: 'Ideal School and College, Motijheel, Dhaka has published the admission test results for Classes 4, 5 and 6 for the 2027 academic year. On Friday, 25 December 2026, separate result notices for the Motijheel, Mugda and Banasree campuses, by Bangla and English version and for boys and girls, were posted on the institution official website, iscm.edu.bd. Parents can open the notice for their own campus, class and version in the website notice section and see the result in the attached file.',
+    storyBn: [
+      'মতিঝিল আইডিয়াল স্কুল অ্যান্ড কলেজে ২০২৭ শিক্ষাবর্ষে চতুর্থ, পঞ্চম ও ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার ফল প্রকাশ করা হয়েছে। শুক্রবার, ২৫ ডিসেম্বর ২০২৬ প্রতিষ্ঠানটির অফিসিয়াল ওয়েবসাইট iscm.edu.bd-তে এই তিন শ্রেণির ফলের নোটিশ প্রকাশ করা হয়। মতিঝিল, মুগদা ও বনশ্রী ক্যাম্পাসের জন্য বাংলা ও ইংরেজি মাধ্যম এবং ছাত্র ও ছাত্রী অনুযায়ী আলাদা আলাদা নোটিশ দেওয়া হয়েছে, প্রতিটি নোটিশের সঙ্গে ফলের সংযুক্ত ফাইল রয়েছে।',
+      'ফল দেখতে অভিভাবকদের প্রতিষ্ঠানের ওয়েবসাইটে গিয়ে নোটিশ অংশ থেকে নিজের ক্যাম্পাস, শ্রেণি, মাধ্যম ও ছাত্র-ছাত্রী অনুযায়ী সঠিক নোটিশটি বেছে নিতে হবে এবং সংযুক্ত ফাইলটি খুলে বা ডাউনলোড করে ফল মিলিয়ে দেখতে হবে। ভুল ক্যাম্পাস বা ভুল মাধ্যমের তালিকা দেখলে ফল সম্পর্কে বিভ্রান্তি তৈরি হতে পারে, তাই নোটিশের শিরোনাম ভালো করে মিলিয়ে নেওয়া জরুরি।',
+      'এর আগে বৃহস্পতিবার, ২৪ ডিসেম্বর রাত ১১টার পর ওয়েবসাইটে ফল পাওয়া যাবে বলে অধ্যক্ষের সই করা বিজ্ঞপ্তিতে জানানো হয়েছিল। তবে নির্ধারিত সময়ে ফল না পাওয়ার অভিযোগ করেন অভিভাবকেরা; শুক্রবার রাত ২টা পর্যন্তও ফল পাওয়া যায়নি বলে সংবাদমাধ্যমে জানানো হয়। শেষ পর্যন্ত শুক্রবার সকালে ওয়েবসাইটে ফল প্রকাশ করা হয়েছে। চতুর্থ, পঞ্চম ও ষষ্ঠ শ্রেণির ভর্তি পরীক্ষা অনুষ্ঠিত হয়েছিল ১৮ ডিসেম্বর।',
+      'প্রতিষ্ঠানটির আগের নির্দেশনা অনুযায়ী দ্বিতীয় ও তৃতীয় শ্রেণির ফল ২৬ ডিসেম্বর এবং সপ্তম, অষ্টম ও নবম শ্রেণির ফল ২৭ ডিসেম্বর প্রকাশের কথা রয়েছে। নির্বাচিত শিক্ষার্থীদের ভর্তির তারিখ, প্রয়োজনীয় কাগজপত্র ও ফি সংক্রান্ত পরবর্তী নির্দেশনা প্রতিষ্ঠানের ওয়েবসাইট ও নোটিশ বোর্ডে জানানো হবে; সেই নির্দেশনা না দেখে কোনো তারিখ ধরে নেওয়া ঠিক হবে না।',
+    ],
+    storyEn: [
+      'Ideal School and College, Motijheel has published the admission test results for Classes 4, 5 and 6 for the 2027 academic year. The result notices for the three classes were posted on the institution official website, iscm.edu.bd, on Friday, 25 December 2026. Separate notices have been given for the Motijheel, Mugda and Banasree campuses, by Bangla and English version and for boys and girls, and each notice carries the result as an attached file.',
+      'To see the result, parents should go to the institution website, choose the correct notice from the notice section by campus, class, version and boy or girl, and open or download the attached file. Checking the list for the wrong campus or version can cause confusion, so the notice title should be matched carefully.',
+      'A notice signed by the principal had earlier said the results would be available on the website after 11 pm on Thursday, 24 December. Parents, however, complained that the results were not available at the stated time, and media reports said they had still not been found by 2 am on Friday. The results were finally published on the website on Friday morning. The admission tests for Classes 4, 5 and 6 were held on 18 December.',
+      'Under the institution earlier schedule, results for Classes 2 and 3 are due on 26 December and for Classes 7, 8 and 9 on 27 December. Further instructions for selected students, including admission dates, required documents and fees, will be given on the institution website and notice board; no date should be assumed before that instruction is published.',
+    ],
+    uncertaintyBn: 'ফল প্রতিষ্ঠানের অফিসিয়াল ওয়েবসাইট iscm.edu.bd-তে ক্যাম্পাস, শ্রেণি ও মাধ্যম অনুযায়ী আলাদা নোটিশে প্রকাশিত; নিজের সঠিক নোটিশের সংযুক্ত ফাইলে ফল মিলিয়ে দেখুন। ভর্তির তারিখ ও কাগজপত্রের নির্দেশনা এখনো আলাদাভাবে জানানো হয়নি।',
+    uncertaintyEn: 'Results are published on the institution official website, iscm.edu.bd, in separate notices by campus, class and version; check the attached file in your own correct notice. Admission dates and document instructions have not yet been announced separately.',
+    sourceNameBn: 'আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল (অফিসিয়াল ওয়েবসাইটের ফলের নোটিশ, ২৫ ডিসেম্বর ২০২৬)', sourceNameEn: 'Ideal School and College, Motijheel (official website result notices, 25 December 2026)',
+    sourceUrl: 'https://iscm.edu.bd/',
+    additionalSources: [
+      { nameBn: 'জাগো নিউজ ২৪ (২৪ ডিসেম্বর ২০২৬)', nameEn: 'Jago News 24 (24 December 2026)', url: 'https://www.jagonews24.com/education/news/1193645' },
+    ],
+    verifiedDate: '2026-12-25',
+  },
+  {
     slug: 'diploma-engineering-3rd-4th-semester-final-list-2026',
     categoryBn: 'ভর্তি', categoryEn: 'Admission', date: '2026-12-24',
     headlineBn: 'ডিপ্লোমা ইন ইঞ্জিনিয়ারিংয়ে সরাসরি ৩য় ও ৪র্থ পর্বে ভর্তির চূড়ান্ত তালিকা প্রকাশ, ভুল থাকলে সংশোধন ২৭ ডিসেম্বরের মধ্যে',
