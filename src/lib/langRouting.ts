@@ -339,6 +339,7 @@ export const LEGACY_PUBLIC_SEGMENTS: readonly string[] = [
   'suggestions',
   'privacy',
   'privacy-policy',
+  'tools-app-privacy',
   'terms',
   'editorial-policy',
   'content-accuracy',

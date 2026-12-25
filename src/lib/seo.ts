@@ -1111,6 +1111,15 @@ const STATIC_ROUTES: Record<string, RouteSeoEntry> = {
       'La política de privacidad de Eduvelto: cómo se usa su información.',
     crumbEs: 'Política de privacidad',
   },
+  // Android app privacy policy (25 Dec 2026, Google Play listing).
+  '/tools-app-privacy': {
+    title: 'প্রাইভেসি পলিসি — Eduvelto Tools (Android অ্যাপ)',
+    description: 'Eduvelto Tools Android অ্যাপের প্রাইভেসি পলিসি — অ্যাকাউন্ট ছাড়াই টুল, AI টুলে লেখা কীভাবে পাঠানো হয় এবং আপনার পছন্দ সম্পর্কে জানুন।',
+    crumb: 'অ্যাপ প্রাইভেসি পলিসি',
+    titleEn: 'Privacy Policy — Eduvelto Tools (Android app)',
+    descriptionEn: 'Privacy policy for the Eduvelto Tools Android app — no account needed, how AI tool text is sent, and your choices.',
+    crumbEn: 'App Privacy Policy',
+  },
   // APPROVED by the owner 23 Nov 2026 06:57 ("onomoti dilam"), after a
   // full parent check of the text for mistakes (none found). /terms
   // joins the sitemap at merge time (added to sitemap.xml +

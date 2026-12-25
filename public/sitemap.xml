@@ -3048,6 +3048,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/privacy-policy" />
   </url>
   <url>
+    <loc>https://eduvelto.com/bn/tools-app-privacy</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools-app-privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools-app-privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools-app-privacy" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/en/tools-app-privacy</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools-app-privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools-app-privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools-app-privacy" />
+  </url>
+  <url>
     <loc>https://eduvelto.com/bn/terms</loc>
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/terms" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/terms" />
@@ -11147,6 +11159,18 @@
     <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/budget-planner" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/budget-planner" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools/budget-planner" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/bn/tools/income-expense-tracker</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/income-expense-tracker" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/income-expense-tracker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools/income-expense-tracker" />
+  </url>
+  <url>
+    <loc>https://eduvelto.com/en/tools/income-expense-tracker</loc>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://eduvelto.com/bn/tools/income-expense-tracker" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eduvelto.com/en/tools/income-expense-tracker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eduvelto.com/en/tools/income-expense-tracker" />
   </url>
   <url>
     <loc>https://eduvelto.com/bn/tools/expense-splitter</loc>

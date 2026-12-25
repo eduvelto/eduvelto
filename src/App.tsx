@@ -361,6 +361,7 @@ const StoreProductPage = lazy(() => import('./pages/StoreProductPage'));
 // main 054c230 + the live site do, so the route is restored here.
 const FounderPage = lazy(() => import('./pages/FounderPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
+const ToolsAppPrivacyPage = lazy(() => import('./pages/ToolsAppPrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const WhyEduveltoPage = lazy(() => import('./pages/WhyEduveltoPage'));
@@ -1814,6 +1815,7 @@ export default function App() {
         <Route path="store/medical-last-minute-note" element={<MedicalNotePage />} />
         <Route path="store/:slug" element={<StoreProductPage />} />
         <Route path="privacy-policy" element={<PrivacyPage />} />
+        <Route path="tools-app-privacy" element={<ToolsAppPrivacyPage />} />
         <Route path="terms" element={<TermsPage />} />
         {/* Brand-SEO wave 1 (24 Nov 2026, F-08): trust/policy pages
             Google expects — editorial policy, content accuracy,

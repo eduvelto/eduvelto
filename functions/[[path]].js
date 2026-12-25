@@ -145,7 +145,7 @@ const LANG_EXACT = new Set([
   'life', 'life/budget', 'life/calculators', 'life/converters', 'life/planner',
   'life/pdf-tools', 'life/health', 'life/government', 'life/travel', 'life/services',
   'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
-  'store', 'privacy-policy', 'terms', 'editorial-policy', 'content-accuracy',
+  'store', 'privacy-policy', 'tools-app-privacy', 'terms', 'editorial-policy', 'content-accuracy',
   'certificate-policy', 'disclaimer',
   // 12 Dec 2026 (SEO audit): these three policy pages are prerendered
   // and in the sitemap, but were missing here — the matcher 404ed
@@ -734,7 +734,7 @@ const TOOL_SLUGS = new Set([
 const BARE_EXACT = new Set([
   'bcs', 'bank', 'primary', 'ntrca', 'admission', 'guides', 'support',
   'suggestions', 'skills', 'search', 'study', 'about', 'why-eduvelto', 'founder',
-  'contact', 'privacy', 'privacy-policy', 'terms', 'editorial-policy',
+  'contact', 'privacy', 'privacy-policy', 'tools-app-privacy', 'terms', 'editorial-policy',
   'content-accuracy', 'certificate-policy', 'disclaimer', 'install',
   'ai-teacher', 'ai-assistant', 'register', 'register/role', 'login',
   'offline', 'profile', 'profile/guardian-links', 'dashboard', 'student',
@@ -2390,7 +2390,7 @@ async function handleRequest(context) {
     // homepage prerender with 200 and only redirected client-side,
     // so crawlers saw a duplicate home page instead of the policy.
     // 301 to the lang-prefixed canonical like faq above.
-    'about', 'contact', 'privacy-policy', 'terms', 'editorial-policy',
+    'about', 'contact', 'privacy-policy', 'tools-app-privacy', 'terms', 'editorial-policy',
     'founder', 'content-accuracy', 'disclaimer', 'certificate-policy',
     // AdSense bare-route sweep (19 Dec 2026): the remaining
     // LEGACY_PUBLIC_SEGMENTS single-segment routes (src/lib/

@@ -465,6 +465,7 @@ export const PRERENDER_STATIC_PATHS = [
   // src/lib/seo.ts. Honest coming-soon page: no PDF for sale yet.
   '/suggestions',
   '/privacy-policy',
+  '/tools-app-privacy',
   '/terms',
   '/editorial-policy',
   '/content-accuracy',
@@ -1419,6 +1420,7 @@ export const LINK_REWRITE_SEGMENTS = [
   'contact',
   'privacy',
   'privacy-policy',
+  'tools-app-privacy',
   'terms',
   'editorial-policy',
   'content-accuracy',
