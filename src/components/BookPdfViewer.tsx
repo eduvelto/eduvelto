@@ -203,12 +203,30 @@ export default function BookPdfViewer({
         {status === 'loading' ? (
           <Skeleton height={420} />
         ) : mode === 'nctb' && driveId ? (
-          <iframe
-            title={t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}
-            src={`https://drive.google.com/file/d/${driveId}/preview?rm=minimal`}
-            style={{ width: '100%', height: '78vh', border: 0, borderRadius: 8, background: '#f0ede4' }}
-            allow="autoplay"
-          />
+          <div style={{ position: 'relative', borderRadius: 8, overflow: 'hidden', background: '#f0ede4' }}>
+            <iframe
+              title={t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}
+              src={`https://drive.google.com/file/d/${driveId}/preview?rm=minimal`}
+              style={{ display: 'block', width: '100%', height: '78vh', border: 0, background: '#f0ede4' }}
+              sandbox="allow-scripts allow-same-origin"
+              referrerPolicy="no-referrer"
+              allow="autoplay"
+            />
+            {/* Cover Google preview's pop-out corner: tapping it opened
+                the Drive page where the book can be downloaded (owner
+                video 26 Dec 2026). The sandbox above also blocks
+                popups, top navigation and downloads. */}
+            <div
+              aria-hidden="true"
+              onClick={(e) => e.preventDefault()}
+              onContextMenu={(e) => e.preventDefault()}
+              style={{
+                position: 'absolute', top: 0, right: 0, width: 64, height: 64,
+                background: '#f0ede4', borderBottomLeftRadius: 8, zIndex: 2,
+                touchAction: 'none',
+              }}
+            />
+          </div>
         ) : status === 'error' ? (
           <div>
             <AlertBox tone="error">{error}</AlertBox>
