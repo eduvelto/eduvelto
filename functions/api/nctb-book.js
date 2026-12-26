@@ -179,13 +179,13 @@ function driveCandidates(url) {
 }
 
 /** Drive virus-scan interstitial is an HTML form; submit it server-side. */
-async function submitDriveForm(html) {
+async function submitDriveForm(html, cookie) {
   // Viewer/warning pages may carry a direct download href instead of a form.
   for (const m of String(html).matchAll(/href=["']([^"']*(?:export=download|drive\.usercontent)[^"']*)["']/gi)) {
     try {
       const u = new URL(decodeEntities(m[1]), 'https://drive.google.com');
       if (ALLOWED_HOST_RE.test(u.hostname)) {
-        const r = await fetchAllowed(u.toString(), { accept: 'application/pdf' });
+        const r = await fetchAllowed(u.toString(), { accept: 'application/pdf', cookie });
         if (!(r.headers.get('content-type') ?? '').includes('text/html')) return r;
       }
     } catch { /* try form below */ }
@@ -199,10 +199,10 @@ async function submitDriveForm(html) {
   }
   if (!params.has('confirm')) params.set('confirm', 't');
   const sep = action.includes('?') ? '&' : '?';
-  return fetchAllowed(`${action}${sep}${params.toString()}`, { accept: 'application/pdf' });
+  return fetchAllowed(`${action}${sep}${params.toString()}`, { accept: 'application/pdf', cookie });
 }
 
-async function fetchAllowed(url, { accept } = {}) {
+async function fetchAllowed(url, { accept, cookie } = {}) {
   let current = url;
   for (let hop = 0; hop < 6; hop += 1) {
     const u = new URL(current);
@@ -215,6 +215,7 @@ async function fetchAllowed(url, { accept } = {}) {
         'user-agent':
           'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36',
         'accept-language': 'bn,en;q=0.8',
+        ...(cookie ? { cookie } : {}),
         ...(accept ? { accept } : {}),
       },
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -295,7 +296,8 @@ export async function onRequestGet(context) {
       });
       if ((pdfRes.headers.get('content-type') ?? '').includes('text/html')) {
         const html = await pdfRes.text().catch(() => '');
-        const formRes = html ? await submitDriveForm(html).catch(() => null) : null;
+        const cookie = (pdfRes.headers.get('set-cookie') ?? '').split(';')[0];
+        const formRes = html ? await submitDriveForm(html, cookie).catch(() => null) : null;
         if (formRes) pdfRes = formRes;
         else { const t = (html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? html.slice(0,80)).replace(/[^\w .:-]/g,'').slice(0,60); attempts.push(`html-no-form:${t}`); continue; }
       }
@@ -312,6 +314,7 @@ export async function onRequestGet(context) {
       if (first.done || !first.value || first.value.length < 4) continue;
       const head = first.value;
       if (head[0] !== 0x25 || head[1] !== 0x50 || head[2] !== 0x44 || head[3] !== 0x46) {
+        attempts.push(`magic:${[...head.slice(0, 8)].map((b) => b.toString(16)).join('')}`);
         try { await reader.cancel(); } catch { /* already closed */ }
         continue;
       }
