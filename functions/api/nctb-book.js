@@ -180,6 +180,16 @@ function driveCandidates(url) {
 
 /** Drive virus-scan interstitial is an HTML form; submit it server-side. */
 async function submitDriveForm(html) {
+  // Viewer/warning pages may carry a direct download href instead of a form.
+  for (const m of String(html).matchAll(/href=["']([^"']*(?:export=download|drive\.usercontent)[^"']*)["']/gi)) {
+    try {
+      const u = new URL(decodeEntities(m[1]), 'https://drive.google.com');
+      if (ALLOWED_HOST_RE.test(u.hostname)) {
+        const r = await fetchAllowed(u.toString(), { accept: 'application/pdf' });
+        if (!(r.headers.get('content-type') ?? '').includes('text/html')) return r;
+      }
+    } catch { /* try form below */ }
+  }
   const form = String(html).match(/<form[^>]+action=["']([^"']+)["'][^>]*>([\s\S]*?)<\/form>/i);
   if (!form) return null;
   const action = decodeEntities(form[1]);
