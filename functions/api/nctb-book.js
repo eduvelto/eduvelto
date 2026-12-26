@@ -245,11 +245,13 @@ export async function onRequestGet(context) {
 
   // First link in the matched row first (Bangla version link-1);
   // the rest of the row's links are fallbacks, in order.
+  const attempts = [];
   for (const link of links) {
     try {
       const pdfRes = await fetchAllowed(driveDirectUrl(link), {
         accept: 'application/pdf',
       });
+      attempts.push(`${new URL(link).hostname}:${pdfRes.status}:${(pdfRes.headers.get('content-type') ?? '').split(';')[0]}`);
       if (!pdfRes.ok || !pdfRes.body) continue;
       const declared = Number(pdfRes.headers.get('content-length') ?? 0);
       if (declared > MAX_PDF_BYTES) continue;
@@ -288,9 +290,11 @@ export async function onRequestGet(context) {
           'x-eduvelto-source': 'National Curriculum and Textbook Board (NCTB)',
         },
       });
-    } catch {
-      // Try the next link in the row.
+    } catch (e) {
+      attempts.push(`${new URL(link).hostname}:throw:${String(e?.message ?? e).slice(0, 40)}`);
     }
   }
-  return jsonError('nctb-pdf-failed', 502);
+  const res = jsonError('nctb-pdf-failed', 502);
+  res.headers.set('x-eduvelto-detail', attempts.join(',').slice(0, 300));
+  return res;
 }
