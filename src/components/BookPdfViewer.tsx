@@ -57,6 +57,7 @@ export default function BookPdfViewer({
   const [currentPage, setCurrentPage] = useState(1);
   const [zoom, setZoom] = useState(1);
   const [retryCount, setRetryCount] = useState(0);
+  const [driveId, setDriveId] = useState('');
   const docRef = useRef<PdfDocumentProxy | null>(null);
   const canvasRefs = useRef<(HTMLCanvasElement | null)[]>([]);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -70,8 +71,23 @@ export default function BookPdfViewer({
       setStatus('loading');
       setError('');
       try {
-        const token = mode === 'library' && user ? await user.getIdToken() : null;
-        const endpoint = mode === 'nctb' ? '/api/nctb-book' : '/api/book-pdf';
+        if (mode === 'nctb') {
+          // In-site preview reader: Google renders the official NCTB
+          // file inside this page (minimal toolbar, no download
+          // button); direct byte streaming hits Drive quota pages.
+          const meta = await fetch(`/api/nctb-book?book=${encodeURIComponent(bookId)}&meta=1`);
+          if (!meta.ok) throw new Error(`HTTP ${meta.status}`);
+          const data = (await meta.json()) as { driveIds?: string[] };
+          const id = data.driveIds?.[0] ?? '';
+          if (!id) throw new Error('no-drive-id');
+          if (!cancelled) {
+            setDriveId(id);
+            setStatus('ready');
+          }
+          return;
+        }
+        const token = user ? await user.getIdToken() : null;
+        const endpoint = '/api/book-pdf';
         const res = await fetch(`${endpoint}?book=${encodeURIComponent(bookId)}`, {
           headers: token ? { authorization: `Bearer ${token}` } : {},
         });
@@ -186,6 +202,13 @@ export default function BookPdfViewer({
         ) : null}
         {status === 'loading' ? (
           <Skeleton height={420} />
+        ) : mode === 'nctb' && driveId ? (
+          <iframe
+            title={t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}
+            src={`https://drive.google.com/file/d/${driveId}/preview?rm=minimal`}
+            style={{ width: '100%', height: '78vh', border: 0, borderRadius: 8, background: '#f0ede4' }}
+            allow="autoplay"
+          />
         ) : status === 'error' ? (
           <div>
             <AlertBox tone="error">{error}</AlertBox>

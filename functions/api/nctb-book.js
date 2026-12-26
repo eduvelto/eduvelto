@@ -285,6 +285,17 @@ export async function onRequestGet(context) {
   const links = findBookPdfLinks(pageHtml, classPage.toString(), title);
   if (links.length === 0) return jsonError('book-row-not-found', 502);
 
+  // meta=1: Drive file ids for the in-site preview reader. Direct
+  // download from Cloudflare IPs hits Drive's quota page for these
+  // popular files, so the site renders Google's own preview (minimal
+  // toolbar, no download button) inside the book page instead.
+  if (url.searchParams.get('meta') === '1') {
+    const driveIds = links.map((l) => driveId(l)).filter(Boolean);
+    return new Response(JSON.stringify({ driveIds }), {
+      headers: { 'content-type': 'application/json', 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' },
+    });
+  }
+
   // First link in the matched row first (Bangla version link-1);
   // the rest of the row's links are fallbacks, in order.
   const attempts = [];
