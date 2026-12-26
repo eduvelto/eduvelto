@@ -1756,6 +1756,7 @@ export default function App() {
         <Route path="books" element={<LibraryPage />} />
         <Route path="books/:bookId" element={<BookPage />} />
         <Route path="books/:bookId/chapters/:chapterId" element={<ChapterPage />} />
+        <Route path="library/:bookId/chapters/:chapterId" element={<ChapterPage />} />
         <Route path="lessons/:lessonId" element={<LessonPage />} />
         <Route path="install" element={<InstallPage />} />
         <Route path="ai-teacher" element={<AiTeacherPage />} />

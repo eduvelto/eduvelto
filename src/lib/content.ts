@@ -759,13 +759,82 @@ export async function listPublishedChapters(
   return chapters;
 }
 
-/** One lesson by id (lesson id == chapter id in the loader's model). */
+/** One lesson by id. NOTE: a lesson id is NOT always its chapter id —
+ * Class 8 chapters hold part lessons (`<chapterId>--part-a/b/c`), so
+ * chapter screens must use listPublishedLessonsForChapter below. */
 export async function getPublishedLesson(lessonId: string): Promise<Lesson | null> {
   if (!db) return null;
   const snap = await getDoc(doc(db, 'lessons', lessonId));
   if (!snap.exists()) return null;
   const lesson = toLesson(snap.id, snap.data());
   return lesson.reviewStatus === 'Published' ? lesson : null;
+}
+
+/** Part order for a chapter's lessons: A (MCQ), B (short), C (broad),
+ * then anything else by set/title. Pure — unit-tested. */
+export function sortChapterLessons(lessons: Lesson[]): Lesson[] {
+  const rank = (p: string) => {
+    const i = ['A', 'B', 'C'].indexOf((p || '').toUpperCase());
+    return i === -1 ? 3 : i;
+  };
+  return [...lessons].sort(
+    (a, b) =>
+      a.set - b.set ||
+      rank(a.part) - rank(b.part) ||
+      a.part.localeCompare(b.part) ||
+      a.title.localeCompare(b.title) ||
+      a.id.localeCompare(b.id),
+  );
+}
+
+/**
+ * Published lessons of one chapter, looked up by the lesson's
+ * `chapterId` field — the only reliable link (26 Dec 2026 audit: all
+ * 874 Published chapters have lessons this way, but 199 Class 8
+ * chapters have NO lesson whose id equals the chapter id, so the old
+ * getPublishedLesson(chapterId) showed "পাঠ পাওয়া যায়নি").
+ * Guests pass previewOnly so the query itself satisfies the rules
+ * (same shape as listPublishedChapters). Falls back to the legacy
+ * id-equals-chapter-id doc when the query finds nothing.
+ */
+export async function listPublishedLessonsForChapter(
+  chapterId: string,
+  opts?: { previewOnly?: boolean },
+): Promise<Lesson[]> {
+  if (!db) return [];
+  const constraints = [
+    where('chapterId', '==', chapterId),
+    where('reviewStatus', '==', 'Published'),
+  ];
+  if (opts?.previewOnly) constraints.push(where('isPreview', '==', true));
+  const snap = await getDocs(query(collection(db, 'lessons'), ...constraints));
+  const lessons = snap.docs
+    .map((s) => toLesson(s.id, s.data()))
+    .filter((l) => l.reviewStatus === 'Published');
+  if (lessons.length > 0) return sortChapterLessons(lessons);
+  const legacy = await getPublishedLesson(chapterId);
+  return legacy && (!opts?.previewOnly || legacy.isPreview) ? [legacy] : [];
+}
+
+/**
+ * Published lessons of one book in ONE query (bookId field), for the
+ * book page's last-moment section — replaces one getDoc per chapter,
+ * which missed every Class 8 part lesson. Guests pass previewOnly.
+ */
+export async function listPublishedLessonsForBook(
+  bookId: string,
+  opts?: { previewOnly?: boolean },
+): Promise<Lesson[]> {
+  if (!db) return [];
+  const constraints = [
+    where('bookId', '==', bookId),
+    where('reviewStatus', '==', 'Published'),
+  ];
+  if (opts?.previewOnly) constraints.push(where('isPreview', '==', true));
+  const snap = await getDocs(query(collection(db, 'lessons'), ...constraints));
+  return snap.docs
+    .map((s) => toLesson(s.id, s.data()))
+    .filter((l) => l.reviewStatus === 'Published');
 }
 
 /** One chapter by id; null when missing or not Published. */

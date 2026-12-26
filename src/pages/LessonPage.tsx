@@ -1,10 +1,12 @@
 // Eduvelto — one lesson (Phase 2, Step 3).
 //
 // AUTH GATING (owner instruction 22 Nov 2026): a signed-out visitor
-// reads the lesson body ONLY for a preview chapter. The lesson id IS
-// the chapter id in the loader's model, so the page fetches the chapter
-// metadata first and fetches the lesson ONLY when the chapter is a
-// preview (or the visitor is signed in).
+// reads the lesson body ONLY for a preview chapter. A lesson id is
+// NOT always its chapter id (Class 8 part lessons are
+// `<chapterId>--part-a` etc., linked from bookmarks), so: chapter
+// metadata first when the id is a chapter; otherwise the lesson doc
+// itself decides (rules deny a guest any non-preview lesson read,
+// which the catch below turns into the wall).
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -35,20 +37,26 @@ export default function LessonPage() {
       try {
         // Chapter metadata first: it decides whether the lesson body
         // may be fetched for a guest at all.
-        const ch = await getPublishedChapter(lessonId);
+        // A part-lesson id has no chapter doc; the rules deny that
+        // read instead of returning empty, so a denial here only
+        // means "not a chapter id" — the lesson fetch below decides.
+        const ch = await getPublishedChapter(lessonId).catch((e) => {
+          if (isPermissionDeniedError(e)) return null;
+          throw e;
+        });
         if (!live) return;
-        if (!ch) {
-          setLoaded(true);
-          setError(t({ bn: 'এই পাঠটি পাওয়া যায়নি বা এখনো প্রকাশিত হয়নি।', en: 'This lesson was not found or is not published yet.' }));
-          return;
-        }
-        if (!user && !ch.isPreview) {
+        if (ch && !user && !ch.isPreview) {
           setLoaded(true);
           setWalled(true);
           return;
         }
         const l = await getPublishedLesson(lessonId);
         if (!live) return;
+        if (l && !user && !l.isPreview) {
+          setLoaded(true);
+          setWalled(true);
+          return;
+        }
         setLesson(l);
         setLoaded(true);
         if (!l) {

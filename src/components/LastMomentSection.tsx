@@ -12,7 +12,7 @@
 // progress); its wording is "সিলেবাসের বিষয় অনুযায়ী সাজানো".
 // No counts are rendered anywhere here.
 import { useEffect, useState } from 'react';
-import { getPublishedLesson, type Chapter, type LessonQuestion } from '../lib/content';
+import { listPublishedLessonsForBook, sortChapterLessons, type Chapter, type LessonQuestion } from '../lib/content';
 import { groupQuestionsByTopic, type TopicBlock } from '../lib/lastMoment';
 import { pickLessonAnswers } from '../lib/lessonAnswers';
 import { AlertBox, Card, Skeleton } from './ui';
@@ -89,7 +89,7 @@ function RevealAnswer({ q }: { q: LessonQuestion }) {
   );
 }
 
-export default function LastMomentSection({ chapters }: { chapters: Chapter[] | null }) {
+export default function LastMomentSection({ chapters, bookId, previewOnly }: { chapters: Chapter[] | null; bookId?: string; previewOnly?: boolean }) {
   const { t } = useLanguage();
   const [blocks, setBlocks] = useState<TopicBlock[] | null>(null);
   const [error, setError] = useState('');
@@ -101,8 +101,14 @@ export default function LastMomentSection({ chapters }: { chapters: Chapter[] | 
     let cancelled = false;
     (async () => {
       try {
-        const lessons = (await Promise.all(chapters.map((c) => getPublishedLesson(c.id)))).filter(
-          (l): l is NonNullable<typeof l> => l !== null,
+        // One bookId query, then keep only the lessons of the
+        // chapters this visitor may see, in chapter order (part
+        // lessons included — a chapter-id getDoc missed them all).
+        const order = new Map(chapters.map((c, i) => [c.id, i]));
+        const all = bookId ? await listPublishedLessonsForBook(bookId, { previewOnly }) : [];
+        // Stable sort: part order first, then chapter order on top.
+        const lessons = sortChapterLessons(all.filter((l) => order.has(l.chapterId))).sort(
+          (a, b) => order.get(a.chapterId)! - order.get(b.chapterId)!,
         );
         if (cancelled) return;
         const grouped = groupQuestionsByTopic(lessons);
@@ -115,7 +121,7 @@ export default function LastMomentSection({ chapters }: { chapters: Chapter[] | 
     return () => {
       cancelled = true;
     };
-  }, [chapters, t]);
+  }, [chapters, bookId, previewOnly, t]);
 
   if (!chapters) return null;
   if (error) {

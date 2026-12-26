@@ -1,7 +1,8 @@
 // Eduvelto — one chapter, rendered as its lesson (Phase 2, Step 2 + Step 3).
 //
-// The lesson id IS the chapter id in the loader's data model, so this
-// page fetches both docs and renders the shared LessonReader.
+// A chapter can hold several part lessons (Class 8: part A/B/C with
+// ids `<chapterId>--part-a` etc.), so lessons are fetched by their
+// chapterId field and each renders in the shared LessonReader.
 //
 // AUTH GATING (owner instruction 22 Nov 2026): a signed-out visitor
 // reads the lesson body ONLY for the book's preview chapter. The page
@@ -22,7 +23,7 @@ import { isPermissionDeniedError } from '../lib/gating';
 import {
   getPublishedBook,
   getPublishedChapter,
-  getPublishedLesson,
+  listPublishedLessonsForChapter,
   type Book,
   type Lesson,
 } from '../lib/content';
@@ -32,7 +33,7 @@ export default function ChapterPage() {
   const { user, loading: authLoading } = useAuth();
   const { bookId, chapterId } = useParams<{ bookId: string; chapterId: string }>();
   const [book, setBook] = useState<Book | null>(null);
-  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [lessons, setLessons] = useState<Lesson[]>([]);
   const [error, setError] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [walled, setWalled] = useState(false);
@@ -64,11 +65,11 @@ export default function ChapterPage() {
           setWalled(true);
           return;
         }
-        const l = await getPublishedLesson(chapterId);
+        const ls = await listPublishedLessonsForChapter(chapterId, { previewOnly: !user });
         if (!live) return;
-        setLesson(l);
+        setLessons(ls);
         setLoaded(true);
-        if (!l) {
+        if (ls.length === 0) {
           setError(t({ bn: 'এই পাঠটি পাওয়া যায়নি বা এখনো প্রকাশিত হয়নি।', en: 'This lesson was not found or is not published yet.' }));
         }
       } catch (e) {
@@ -88,7 +89,7 @@ export default function ChapterPage() {
   }, [bookId, chapterId, authLoading, user]);
 
   return (
-    <PageShell titleBn={lesson ? lesson.title : 'পাঠ'} titleEn={lesson ? lesson.title : 'Lesson'}>
+    <PageShell titleBn={lessons[0] ? lessons[0].title : 'পাঠ'} titleEn={lessons[0] ? lessons[0].title : 'Lesson'}>
       {!loaded ? <Skeleton lines={5} /> : null}
       {walled ? <LoginWall kind="chapter" /> : null}
       {error ? (
@@ -97,15 +98,18 @@ export default function ChapterPage() {
           {bookId ? <Link to={`/library/${bookId}`}>{t({ bn: '← বইয়ে ফিরুন', en: '← Back to the book' })}</Link> : null}
         </AlertBox>
       ) : null}
-      {lesson && book ? (
+      {book
+        ? lessons.map((lesson) => (
         <LessonReader
+          key={lesson.id}
           lesson={lesson}
           bookTitle={book.title}
           subject={book.department}
           backTo={`/library/${book.id}`}
           backLabel={t({ bn: `${book.title} / বই`, en: `${book.title} / Book` })}
         />
-      ) : null}
+          ))
+        : null}
     </PageShell>
   );
 }

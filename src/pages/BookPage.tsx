@@ -180,7 +180,7 @@ export default function BookPage() {
               (topic-wise) then the read-only book PDF viewer — both
               above the ৳149 suggestion card, which stays below and
               sales-gated as today. */}
-          <LastMomentSection chapters={chapters} />
+          <LastMomentSection chapters={chapters} bookId={book.id} previewOnly={!user} />
           {book.hasPdf ? <BookPdfViewer bookId={book.id} /> : null}
           {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — UI-only
               until verified content exists (sales gate in lib/orders.ts). */}
