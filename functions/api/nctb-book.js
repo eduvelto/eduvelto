@@ -161,6 +161,37 @@ export function driveDirectUrl(url) {
   return url;
 }
 
+function driveId(url) {
+  const u = new URL(url);
+  if (u.hostname !== 'drive.google.com' && u.hostname !== 'docs.google.com') return null;
+  return u.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/)?.[1] ?? u.searchParams.get('id');
+}
+
+function driveCandidates(url) {
+  const id = driveId(url);
+  if (!id) return [url];
+  const e = encodeURIComponent(id);
+  return [
+    `https://drive.usercontent.google.com/download?id=${e}&export=download&confirm=t`,
+    `https://drive.google.com/uc?export=download&confirm=t&id=${e}`,
+    `https://docs.google.com/uc?export=download&confirm=t&id=${e}`,
+  ];
+}
+
+/** Drive virus-scan interstitial is an HTML form; submit it server-side. */
+async function submitDriveForm(html) {
+  const form = String(html).match(/<form[^>]+action=["']([^"']+)["'][^>]*>([\s\S]*?)<\/form>/i);
+  if (!form) return null;
+  const action = decodeEntities(form[1]);
+  const params = new URLSearchParams();
+  for (const m of form[2].matchAll(/<input[^>]+name=["']([^"']+)["'][^>]*value=["']([^"']*)["']/gi)) {
+    params.set(m[1], decodeEntities(m[2]));
+  }
+  if (!params.has('confirm')) params.set('confirm', 't');
+  const sep = action.includes('?') ? '&' : '?';
+  return fetchAllowed(`${action}${sep}${params.toString()}`, { accept: 'application/pdf' });
+}
+
 async function fetchAllowed(url, { accept } = {}) {
   let current = url;
   for (let hop = 0; hop < 6; hop += 1) {
@@ -247,10 +278,17 @@ export async function onRequestGet(context) {
   // the rest of the row's links are fallbacks, in order.
   const attempts = [];
   for (const link of links) {
+   for (const candidate of driveCandidates(link)) {
     try {
-      const pdfRes = await fetchAllowed(driveDirectUrl(link), {
+      let pdfRes = await fetchAllowed(candidate, {
         accept: 'application/pdf',
       });
+      if ((pdfRes.headers.get('content-type') ?? '').includes('text/html')) {
+        const html = await pdfRes.text().catch(() => '');
+        const formRes = html ? await submitDriveForm(html).catch(() => null) : null;
+        if (formRes) pdfRes = formRes;
+        else { attempts.push(`${new URL(link).hostname}:html-no-form`); continue; }
+      }
       attempts.push(`${new URL(link).hostname}:${pdfRes.status}:${(pdfRes.headers.get('content-type') ?? '').split(';')[0]}`);
       if (!pdfRes.ok || !pdfRes.body) continue;
       const declared = Number(pdfRes.headers.get('content-length') ?? 0);
@@ -293,6 +331,7 @@ export async function onRequestGet(context) {
     } catch (e) {
       attempts.push(`${new URL(link).hostname}:throw:${String(e?.message ?? e).slice(0, 40)}`);
     }
+   }
   }
   const res = jsonError('nctb-pdf-failed', 502);
   res.headers.set('x-eduvelto-detail', attempts.join(',').slice(0, 300));
