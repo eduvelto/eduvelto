@@ -155,24 +155,21 @@ export default function BookPage() {
             {isNctbBook(book) ? (
               <Card style={{ marginTop: 16, borderTop: '4px solid #D9A441' }}>
                 <p style={{ margin: '0 0 8px', fontWeight: 700 }}>
-                  {t({ bn: 'অফিসিয়াল NCTB PDF', en: 'Official NCTB PDF' })}
+                  {t({ bn: 'এখানেই পড়ুন', en: 'Read it here' })}
                 </p>
-                {/* Source note (AdSense checklist Priority 2, 22 Dec
-                    2026): publisher ownership + metadata-only +
-                    rights-holder contact. The official link renders
-                    ONLY when the stored sourceUrl is on the official
-                    NCTB host — never a constructed or third-party URL. */}
+                {/* Owner order (26 Dec 2026): NCTB textbooks are read
+                    INSIDE Eduvelto — no external link, no download
+                    button. The reader below streams the book from
+                    the official NCTB source server-side
+                    (/api/nctb-book); Eduvelto does not host/mirror
+                    the file and claims no ownership. Credit +
+                    rights-holder contact stay on the page. */}
                 <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 1.7 }}>
                   {t({
-                    bn: 'উৎস: এই পাঠ্যবইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) প্রকাশনা। Eduvelto এই বইয়ের মালিকানা দাবি করে না এবং বইটি এখানে হোস্ট করা হয়নি — এই পাতায় শুধু বইয়ের তথ্য ও অফিসিয়াল উৎসের লিংক দেওয়া আছে, যেখান থেকে বইটি বিনামূল্যে ডাউনলোড করা যায়। আপনি স্বত্বাধিকারী হলে এবং এই তালিকা বদলাতে বা সরাতে চাইলে লিখুন: ahmmizan23@gmail.com।',
-                    en: 'Source: this textbook is published by the National Curriculum and Textbook Board (NCTB). Eduvelto does not claim ownership of this book and does not host it — this page lists only the book’s information with a link to the official source, where the book can be downloaded free. If you are the rights holder and want this listing changed or removed, contact us: ahmmizan23@gmail.com.',
+                    bn: 'উৎস ও কৃতিত্ব: এই পাঠ্যবইটি জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ডের (NCTB) প্রকাশনা। Eduvelto এই বইয়ের মালিকানা দাবি করে না এবং বইটি এখানে হোস্ট করা হয়নি — নিচের পাঠকটি অফিসিয়াল NCTB উৎস থেকে বইটি এনে এই পাতাতেই পড়তে দেয়, ডাউনলোড করা যায় না। আপনি স্বত্বাধিকারী হলে এবং এই তালিকা বদলাতে বা সরাতে চাইলে লিখুন: ahmmizan23@gmail.com।',
+                    en: 'Source and credit: this textbook is published by the National Curriculum and Textbook Board (NCTB). Eduvelto does not claim ownership of this book and does not host it — the reader below brings the book from the official NCTB source so it can be read on this page; it cannot be downloaded. If you are the rights holder and want this listing changed or removed, contact us: ahmmizan23@gmail.com.',
                   })}
                 </p>
-                {/^https:\/\/(www\.)?nctb\.gov\.bd\//.test(book.sourceUrl) ? (
-                  <a href={book.sourceUrl} target="_blank" rel="noopener noreferrer" className="ev-btn ev-btn-primary" style={{ fontWeight: 700, display: 'inline-flex', minHeight: 52, alignItems: 'center', padding: '12px 20px', textDecoration: 'none' }}>
-                    {t({ bn: 'nctb.gov.bd থেকে ডাউনলোড করুন ↗', en: 'Download from nctb.gov.bd ↗' })}
-                  </a>
-                ) : null}
               </Card>
             ) : null}
           </Card>
@@ -181,7 +178,11 @@ export default function BookPage() {
               above the ৳149 suggestion card, which stays below and
               sales-gated as today. */}
           <LastMomentSection chapters={chapters} bookId={book.id} previewOnly={!user} />
-          {book.hasPdf ? <BookPdfViewer bookId={book.id} /> : null}
+          {isNctbBook(book) ? (
+            <BookPdfViewer bookId={book.id} mode="nctb" />
+          ) : book.hasPdf ? (
+            <BookPdfViewer bookId={book.id} />
+          ) : null}
           {/* Phase 3 (25 Nov 2026): ৳149 suggestion-PDF card — UI-only
               until verified content exists (sales gate in lib/orders.ts). */}
           <SuggestionPdfCard examName={book.title} />
@@ -191,12 +192,12 @@ export default function BookPage() {
           {/* NCTB textbook (Dec 2026): an NCTB book never has lessons
               on Eduvelto — the "no lessons yet" / sign-in-to-read
               messages would both be false, so the whole Lessons
-              section is replaced by one honest line. */}
+              section is replaced by the in-site reader + one honest line. */}
           {isNctbBook(book) ? (
             <p style={{ margin: '0 0 12px', color: 'var(--muted)', fontSize: 15 }}>
               {t({
-                bn: 'এই বইয়ের কোনো পাঠ Eduvelto-তে নেই — উপরের অফিসিয়াল লিংক থেকে PDF ডাউনলোড করে পড়ুন।',
-                en: 'This book has no lessons on Eduvelto — download the PDF from the official link above to read it.',
+                bn: 'এই NCTB পাঠ্যবইটি উপরের পাঠকেই পড়ুন — কৃতিত্ব: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)।',
+                en: 'Read this NCTB textbook in the reader above — credit: National Curriculum and Textbook Board (NCTB).',
               })}
             </p>
           ) : (

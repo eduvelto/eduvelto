@@ -7111,8 +7111,8 @@ export function bookSeoData(
   const description =
     book.sourceType === 'nctb-official'
       ? lang === 'bn'
-        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}NCTB পাঠ্যবই — অফিসিয়াল PDF NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।`
-        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}An NCTB textbook — download the official PDF free from NCTB’s website.`
+        ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}NCTB পাঠ্যবই — Eduvelto-তেই বিনামূল্যে পড়ুন, কৃতিত্ব: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)।`
+        : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}An NCTB textbook — read it free on Eduvelto, credit: National Curriculum and Textbook Board (NCTB).`
       : lang === 'bn'
         ? `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}। ` : ''}Eduvelto ডিজিটাল লাইব্রেরির বই — বিনামূল্যে পড়ুন (সম্পূর্ণ বই ফ্রি লগইনে)।`
         : `${book.title} — ${parts.length > 0 ? `${parts.join(' · ')}. ` : ''}A book in the Eduvelto digital library — free to read (full book with a free sign-in).`;
@@ -7180,10 +7180,10 @@ export function buildBookSummary(book: BookSeoDoc, lang: SupportedLang = 'bn'): 
   if (book.sourceType === 'nctb-official') {
     if (lang === 'bn') {
       const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}। ` : `${book.title}। `;
-      return `${lead}এই NCTB পাঠ্যবইটি Eduvelto-তে পড়া যায় না — অফিসিয়াল PDF NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন।`;
+      return `${lead}এই NCTB পাঠ্যবইটি Eduvelto-তেই পড়ুন — কৃতিত্ব: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)।`;
     }
     const lead = facts.length > 0 ? `${book.title} — ${facts.join(' · ')}. ` : `${book.title}. `;
-    return `${lead}This NCTB textbook cannot be read on Eduvelto — download the official PDF free from NCTB’s website.`;
+    return `${lead}Read this NCTB textbook on Eduvelto — credit: National Curriculum and Textbook Board (NCTB).`;
   }
   // No chapter/question counts (owner no-numbers rule, 1 Dec 2026).
   if (lang === 'bn') {

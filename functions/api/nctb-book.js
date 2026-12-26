@@ -1,0 +1,263 @@
+// Cloudflare Pages Function — GET /api/nctb-book?book=<bookId>
+//
+// Owner order (26 Dec 2026): NCTB textbooks must be READABLE inside
+// eduvelto.com — no external link, no download button. This endpoint
+// is the server half of that reader:
+//
+//   1. Reads the book doc from Firestore REST (public read) and
+//      verifies it is an NCTB book whose stored sourceUrl is on the
+//      official nctb.gov.bd host. Nothing is constructed from user
+//      input: the only URL fetched first is the stored official
+//      class page.
+//   2. Fetches that official class page, finds the table row whose
+//      text contains the book title, and takes the FIRST PDF link in
+//      that row (Bangla version link-1, same rule as the Books app).
+//      Later links in the row are tried in order if one fails.
+//   3. Streams the PDF bytes back inline so the in-site pdf.js
+//      viewer (BookPdfViewer, mode="nctb") renders it page by page.
+//      No download/print/open affordance is served; the response is
+//      `Content-Disposition: inline` and the viewer has no save UI.
+//
+// NCTB does not host the PDFs on nctb.gov.bd itself — the class-page
+// rows link to Google Drive files. Drive view links are converted to
+// the direct-download form server-side only; the Drive URL is never
+// sent to the browser. Redirects are followed manually and every hop
+// must stay on an allow-listed host (nctb.gov.bd, drive.google.com,
+// docs.google.com, *.googleusercontent.com) — SSRF guard.
+//
+// Honest limits: Eduvelto does not store/mirror the PDF (no-store,
+// fetched per read from the official source, credit shown in the UI).
+// This is read-in-site, not DRM: screenshots cannot be stopped, and
+// the same file is public on NCTB's own site. If NCTB changes its
+// class-page layout, the row match fails and the endpoint returns a
+// clean 502 the viewer shows with a retry button — never a wrong book
+// (no fallback to "any PDF on the page").
+
+const FIRESTORE_BASE =
+  'https://firestore.googleapis.com/v1/projects/eduvelto/databases/(default)/documents';
+const BOOK_ID_RE = /^[a-z0-9][a-z0-9-]{2,80}$/;
+const NCTB_HOST_RE = /^(www\.)?nctb\.gov\.bd$/;
+const ALLOWED_HOST_RE =
+  /^((www\.)?nctb\.gov\.bd|drive\.google\.com|docs\.google\.com|drive\.usercontent\.google\.com|[a-z0-9-]+\.googleusercontent\.com)$/;
+const MAX_PDF_BYTES = 120 * 1024 * 1024; // NCTB books are far below this
+const FETCH_TIMEOUT_MS = 30000;
+
+function jsonError(error, status) {
+  return new Response(JSON.stringify({ error }), {
+    status,
+    headers: {
+      'content-type': 'application/json',
+      'x-content-type-options': 'nosniff',
+      'cache-control': 'no-store',
+    },
+  });
+}
+
+function decodeEntities(s) {
+  return String(s ?? '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'");
+}
+
+function stripTags(html) {
+  return decodeEntities(
+    String(html ?? '')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' '),
+  );
+}
+
+function norm(s) {
+  return stripTags(s)
+    .toLowerCase()
+    .normalize('NFC')
+    .replace(/[^\p{L}\p{N} ]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const A_TAG_RE = /<a\s+[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+const TR_RE = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+
+function pdfLinksIn(html, baseUrl) {
+  const out = [];
+  for (const m of String(html).matchAll(A_TAG_RE)) {
+    const href = decodeEntities(m[1]).trim();
+    const low = href.toLowerCase();
+    const isPdf =
+      low.includes('.pdf') ||
+      low.includes('drive.google.com') ||
+      low.includes('docs.google.com');
+    if (!isPdf) continue;
+    try {
+      const abs = new URL(href, baseUrl);
+      if (abs.protocol === 'http:') abs.protocol = 'https:';
+      if (abs.protocol !== 'https:') continue;
+      if (!ALLOWED_HOST_RE.test(abs.hostname)) continue;
+      const s = abs.toString();
+      if (!out.includes(s)) out.push(s);
+    } catch {
+      // Unparseable href — skip, never guess.
+    }
+  }
+  return out;
+}
+
+/**
+ * PDF links for one NCTB book on its official class page: links from
+ * the table row whose text contains the book title, in row order.
+ * Returns [] when no row matches — the caller must error, not fall
+ * back to some other book's PDF.
+ */
+export function findBookPdfLinks(pageHtml, pageUrl, bookTitle) {
+  const want = norm(bookTitle);
+  if (!want) return [];
+  for (const m of String(pageHtml).matchAll(TR_RE)) {
+    const row = m[1];
+    const links = pdfLinksIn(row, pageUrl);
+    if (links.length === 0) continue;
+    if (norm(row).includes(want)) return links;
+  }
+  return [];
+}
+
+/** Drive view/share link -> direct file form (server-side only). */
+export function driveDirectUrl(url) {
+  const u = new URL(url);
+  if (u.hostname === 'drive.google.com' || u.hostname === 'docs.google.com') {
+    const fileMatch = u.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+    const id = fileMatch?.[1] ?? u.searchParams.get('id');
+    if (id) {
+      return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download&confirm=t`;
+    }
+  }
+  return url;
+}
+
+async function fetchAllowed(url, { accept } = {}) {
+  let current = url;
+  for (let hop = 0; hop < 6; hop += 1) {
+    const u = new URL(current);
+    if (u.protocol !== 'https:' || !ALLOWED_HOST_RE.test(u.hostname)) {
+      throw new Error('host-not-allowed');
+    }
+    const res = await fetch(current, {
+      redirect: 'manual',
+      headers: {
+        'user-agent':
+          'Mozilla/5.0 (compatible; EduveltoReader/1.0; +https://eduvelto.com)',
+        ...(accept ? { accept } : {}),
+      },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers.get('location');
+      if (!loc) throw new Error('redirect-without-location');
+      current = new URL(loc, current).toString();
+      continue;
+    }
+    return res;
+  }
+  throw new Error('too-many-redirects');
+}
+
+async function fetchBookDoc(bookId) {
+  try {
+    const res = await fetch(
+      `${FIRESTORE_BASE}/books/${encodeURIComponent(bookId)}`,
+      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
+    );
+    if (res.status === 404) return { notFound: true };
+    if (!res.ok) return { failed: true };
+    return { doc: await res.json().catch(() => null) };
+  } catch {
+    return { failed: true };
+  }
+}
+
+export async function onRequestGet(context) {
+  const url = new URL(context.request.url);
+  const bookId = url.searchParams.get('book') ?? '';
+  if (!BOOK_ID_RE.test(bookId)) return jsonError('bad-book', 400);
+
+  const { doc, notFound, failed } = await fetchBookDoc(bookId);
+  if (notFound) return jsonError('book-not-found', 404);
+  if (failed || !doc) return jsonError('book-fetch-failed', 502);
+
+  const fields = doc.fields ?? {};
+  const sourceType = fields.sourceType?.stringValue ?? '';
+  const sourceUrl = fields.sourceUrl?.stringValue ?? '';
+  const title = fields.title?.stringValue ?? '';
+  if (sourceType !== 'nctb-official' || !title) {
+    return jsonError('not-nctb-book', 404);
+  }
+  let classPage;
+  try {
+    classPage = new URL(sourceUrl);
+  } catch {
+    return jsonError('bad-source', 502);
+  }
+  if (classPage.protocol !== 'https:' || !NCTB_HOST_RE.test(classPage.hostname)) {
+    return jsonError('bad-source', 502);
+  }
+
+  let pageHtml;
+  try {
+    const pageRes = await fetchAllowed(classPage.toString(), {
+      accept: 'text/html',
+    });
+    if (!pageRes.ok) return jsonError('nctb-page-failed', 502);
+    pageHtml = await pageRes.text();
+  } catch {
+    return jsonError('nctb-page-failed', 502);
+  }
+
+  const links = findBookPdfLinks(pageHtml, classPage.toString(), title);
+  if (links.length === 0) return jsonError('book-row-not-found', 502);
+
+  // First link in the matched row first (Bangla version link-1);
+  // the rest of the row's links are fallbacks, in order.
+  for (const link of links) {
+    try {
+      const pdfRes = await fetchAllowed(driveDirectUrl(link), {
+        accept: 'application/pdf',
+      });
+      if (!pdfRes.ok || !pdfRes.body) continue;
+      const declared = Number(pdfRes.headers.get('content-length') ?? 0);
+      if (declared > MAX_PDF_BYTES) continue;
+      const bytes = new Uint8Array(await pdfRes.arrayBuffer());
+      if (bytes.length === 0 || bytes.length > MAX_PDF_BYTES) continue;
+      // %PDF magic — a Drive HTML interstitial must never reach the
+      // viewer as a "book".
+      if (
+        bytes[0] !== 0x25 || bytes[1] !== 0x50 ||
+        bytes[2] !== 0x44 || bytes[3] !== 0x46
+      ) {
+        continue;
+      }
+      return new Response(bytes, {
+        status: 200,
+        headers: {
+          'content-type': 'application/pdf',
+          'content-disposition': `inline; filename="${bookId}.pdf"`,
+          'content-length': String(bytes.length),
+          // Fetched fresh from the official source per read; the
+          // browser may keep it briefly for re-open, CDNs must not
+          // mirror it.
+          'cache-control': 'private, max-age=3600',
+          'x-content-type-options': 'nosniff',
+          'x-eduvelto-source': 'National Curriculum and Textbook Board (NCTB)',
+        },
+      });
+    } catch {
+      // Try the next link in the row.
+    }
+  }
+  return jsonError('nctb-pdf-failed', 502);
+}

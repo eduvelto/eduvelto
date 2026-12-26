@@ -38,7 +38,17 @@ async function loadPdfJs(): Promise<PdfJsLib> {
   return pdfjs;
 }
 
-export default function BookPdfViewer({ bookId }: { bookId: string }) {
+export default function BookPdfViewer({
+  bookId,
+  mode = 'library',
+}: {
+  bookId: string;
+  /** 'nctb': in-site NCTB textbook reader (26 Dec 2026 owner order) —
+   *  bytes come from /api/nctb-book (official NCTB source, streamed
+   *  server-side), readable by everyone with no sign-in, credit line
+   *  shown, still no download/print/open button. */
+  mode?: 'library' | 'nctb';
+}) {
   const { t } = useLanguage();
   const { user } = useAuth();
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -60,8 +70,9 @@ export default function BookPdfViewer({ bookId }: { bookId: string }) {
       setStatus('loading');
       setError('');
       try {
-        const token = user ? await user.getIdToken() : null;
-        const res = await fetch(`/api/book-pdf?book=${encodeURIComponent(bookId)}`, {
+        const token = mode === 'library' && user ? await user.getIdToken() : null;
+        const endpoint = mode === 'nctb' ? '/api/nctb-book' : '/api/book-pdf';
+        const res = await fetch(`${endpoint}?book=${encodeURIComponent(bookId)}`, {
           headers: token ? { authorization: `Bearer ${token}` } : {},
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -90,7 +101,7 @@ export default function BookPdfViewer({ bookId }: { bookId: string }) {
       docRef.current = null;
       if (doc) void doc.destroy();
     };
-  }, [bookId, user, retryCount, t]);
+  }, [bookId, user, retryCount, t, mode]);
 
   // Render every page into its canvas whenever the doc or zoom changes.
   useEffect(() => {
@@ -157,11 +168,16 @@ export default function BookPdfViewer({ bookId }: { bookId: string }) {
       <Card style={{ borderTop: '3px solid #d9a441' }}>
         <h2 style={{ margin: '0 0 4px', fontSize: 20 }}>{t({ bn: 'বইটি পড়ুন', en: 'Read the book' })}</h2>
         <p style={{ margin: '0 0 16px', color: 'var(--ink-soft)', fontSize: 14, lineHeight: 1.6 }}>
-          {user
-            ? t({ bn: 'বইটি এখানেই পড়ুন — ডাউনলোড করা যাবে না।', en: 'Read the book right here — it cannot be downloaded.' })
-            : t({ bn: 'এটি প্রাকদর্শন — সম্পূর্ণ বই পড়তে লগইন করুন।', en: 'This is a preview — sign in to read the full book.' })}
+          {mode === 'nctb'
+            ? t({
+                bn: 'বইটি এখানেই পড়ুন — ডাউনলোড করা যাবে না। কৃতিত্ব: জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)।',
+                en: 'Read the book right here — it cannot be downloaded. Credit: National Curriculum and Textbook Board (NCTB).',
+              })
+            : user
+              ? t({ bn: 'বইটি এখানেই পড়ুন — ডাউনলোড করা যাবে না।', en: 'Read the book right here — it cannot be downloaded.' })
+              : t({ bn: 'এটি প্রাকদর্শন — সম্পূর্ণ বই পড়তে লগইন করুন।', en: 'This is a preview — sign in to read the full book.' })}
         </p>
-        {!user ? (
+        {mode === 'library' && !user ? (
           <p style={{ margin: '0 0 16px' }}>
             <Link to="/login" className="ev-btn ev-btn-primary" style={{ minHeight: 44, display: 'inline-flex', alignItems: 'center', padding: '8px 18px' }}>
               {t({ bn: 'লগইন করুন', en: 'Sign in' })}

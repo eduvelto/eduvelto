@@ -3339,10 +3339,12 @@ describe('NCTB textbook SEO (Dec 2026)', () => {
   it('buildBookSummary never says "read free in the library" for an NCTB book', () => {
     const bn = buildBookSummary(nctbBook, 'bn');
     expect(bn).toContain('NCTB');
-    expect(bn).toContain('NCTB-র ওয়েবসাইট থেকে বিনামূল্যে ডাউনলোড করুন');
+    expect(bn).toContain('Eduvelto-তেই পড়ুন');
+    expect(bn).not.toContain('ডাউনলোড করুন');
     expect(bn).not.toContain('সম্পূর্ণ ফ্রিতে পড়ুন');
     const en = buildBookSummary(nctbBook, 'en');
-    expect(en).toContain('cannot be read on Eduvelto');
+    expect(en).toContain('Read this NCTB textbook on Eduvelto');
+    expect(en).not.toContain('cannot be read on Eduvelto');
     expect(en).not.toContain('completely free in the Eduvelto digital library');
   });
 
