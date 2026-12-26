@@ -860,15 +860,18 @@ describe('__INITIAL_DATA__ payload builders', () => {
     expect(JSON.stringify(payload)).not.toContain('questions');
   });
 
-  it('buildLibraryPayload carries page 1 (50 books) + the id cursor', () => {
+  it('buildLibraryPayload carries the first 50 in NCTB-first order (26 Dec 2026)', () => {
     const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books } = normalizeBooksFixture(raw);
     const payload = buildLibraryPayload('/bn/books', books);
     expect(payload.kind).toBe('library');
     expect(payload.books).toHaveLength(50);
     expect(payload.hasMore).toBe(true);
-    // Document-ID order: the 50th book by id is the cursor.
-    expect(payload.lastDocId).toBe('mad-alim-al-fiqh-1st-paper');
+    // NCTB textbooks first: all 50 payload books are NCTB listings,
+    // starting from Class 1; lastDocId is the last payload book.
+    expect(payload.books.every((b) => b.sourceType === 'nctb-official')).toBe(true);
+    expect(payload.books[0].classLevel).toBe('Class 1');
+    expect(payload.lastDocId).toBe(payload.books[49].id);
     // Never the whole library on one page.
     expect(payload.books.length).toBeLessThan(books.length);
   });

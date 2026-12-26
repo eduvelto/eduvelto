@@ -2717,13 +2717,35 @@ export function previewChaptersByBook(chapters) {
   return byBook;
 }
 
-/** Library-hub payload: the FIRST page (50 books, default filters,
- *  document-ID order — the client re-sorts with compareBooks, the
- *  same as the live fetch). lastDocId is the document-ID-order
- *  cursor for the next page; hasMore is false only when the whole
- *  published library fits on page 1. */
+const LIBRARY_GUIDE_CLASS_LEVELS = new Set([
+  'Class 1', 'Class 2', 'Class 3', 'Class 4',
+  'Class 5', 'Class 6', 'Class 7', 'Class 8', 'SSC', 'HSC',
+]);
+const LIBRARY_CLASS_ORDER = {
+  'Class 1': 1, 'Class 2': 2, 'Class 3': 3, 'Class 4': 4,
+  'Class 5': 5, 'Class 6': 6, 'Class 7': 7, 'Class 8': 8,
+  SSC: 9, HSC: 10,
+};
+function librarySectionRank(book) {
+  if (book.sourceType === 'nctb-official') return 0;
+  if (LIBRARY_GUIDE_CLASS_LEVELS.has(book.classLevel)) return 1;
+  return 2;
+}
+
+/** Library-hub payload: the FIRST 50 books in app order — NCTB
+ *  textbooks first, Eduvelto Guide Book below, other books last;
+ *  class 1→8, SSC, HSC inside each section (owner order
+ *  26 Dec 2026). Mirrors src/lib/librarySections.ts. */
 export function buildLibraryPayload(path, books) {
-  const page = books.slice(0, 50);
+  const ordered = [...books].sort(
+    (a, b) =>
+      librarySectionRank(a) - librarySectionRank(b) ||
+      (LIBRARY_CLASS_ORDER[a.classLevel] ?? 99) - (LIBRARY_CLASS_ORDER[b.classLevel] ?? 99) ||
+      String(a.classLevel).localeCompare(String(b.classLevel)) ||
+      String(a.subject ?? '').localeCompare(String(b.subject ?? '')) ||
+      String(a.title ?? '').localeCompare(String(b.title ?? '')),
+  );
+  const page = ordered.slice(0, 50);
   return {
     kind: 'library',
     path,

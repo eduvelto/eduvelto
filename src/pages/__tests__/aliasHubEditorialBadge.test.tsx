@@ -27,6 +27,8 @@ vi.mock('../../lib/auth', () => ({
 
 vi.mock('../../lib/content', () => ({
   getAllPublishedBooksCached: () => Promise.resolve([]),
+  getAllPublishedDirectoryCached: () => Promise.resolve([]),
+  isNctbBook: (b: { sourceType?: string } | null | undefined) => b?.sourceType === 'nctb-official',
   listPublishedBooksPage: () => Promise.resolve({ items: [], lastDoc: null, hasMore: false }),
   listPublishedBooksPageById: () => Promise.resolve({ items: [], lastDocId: null }),
   sortBooks: (books: unknown[]) => books,
