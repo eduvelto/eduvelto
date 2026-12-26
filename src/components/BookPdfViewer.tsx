@@ -180,21 +180,21 @@ export default function BookPdfViewer({ bookId }: { bookId: string }) {
         ) : (
           <div onContextMenu={(e) => e.preventDefault()}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 12 }}>
-              <button type="button" className="ev-btn ev-btn-outline" disabled={currentPage <= 1} onClick={() => scrollToPage(currentPage - 1)} style={{ minHeight: 40 }}>
+              <button type="button" className="ev-btn ev-btn-outline" disabled={currentPage <= 1} onClick={() => scrollToPage(currentPage - 1)} style={{ minHeight: 48 }}>
                 {t({ bn: '← আগের পাতা', en: '← Previous page' })}
               </button>
               <span style={{ fontSize: 14, minWidth: 90, textAlign: 'center' }}>
                 {t({ bn: `পাতা ${currentPage} / ${numPages}`, en: `Page ${currentPage} of ${numPages}` })}
               </span>
-              <button type="button" className="ev-btn ev-btn-outline" disabled={currentPage >= numPages} onClick={() => scrollToPage(currentPage + 1)} style={{ minHeight: 40 }}>
+              <button type="button" className="ev-btn ev-btn-outline" disabled={currentPage >= numPages} onClick={() => scrollToPage(currentPage + 1)} style={{ minHeight: 48 }}>
                 {t({ bn: 'পরের পাতা →', en: 'Next page →' })}
               </button>
               <span style={{ flex: 1 }} />
-              <button type="button" className="ev-btn ev-btn-outline" disabled={zoom <= MIN_ZOOM} onClick={() => setZoom((z) => Math.max(MIN_ZOOM, +(z - 0.25).toFixed(2)))} style={{ minHeight: 40, minWidth: 44 }} aria-label={t({ bn: 'ছোট করুন', en: 'Zoom out' })}>
+              <button type="button" className="ev-btn ev-btn-outline" disabled={zoom <= MIN_ZOOM} onClick={() => setZoom((z) => Math.max(MIN_ZOOM, +(z - 0.25).toFixed(2)))} style={{ minHeight: 48, minWidth: 52 }} aria-label={t({ bn: 'ছোট করুন', en: 'Zoom out' })}>
                 −
               </button>
               <span style={{ fontSize: 14, minWidth: 52, textAlign: 'center' }}>{Math.round(zoom * 100)}%</span>
-              <button type="button" className="ev-btn ev-btn-outline" disabled={zoom >= MAX_ZOOM} onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z + 0.25).toFixed(2)))} style={{ minHeight: 40, minWidth: 44 }} aria-label={t({ bn: 'বড় করুন', en: 'Zoom in' })}>
+              <button type="button" className="ev-btn ev-btn-outline" disabled={zoom >= MAX_ZOOM} onClick={() => setZoom((z) => Math.min(MAX_ZOOM, +(z + 0.25).toFixed(2)))} style={{ minHeight: 48, minWidth: 52 }} aria-label={t({ bn: 'বড় করুন', en: 'Zoom in' })}>
                 +
               </button>
             </div>

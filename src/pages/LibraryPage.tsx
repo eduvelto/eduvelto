@@ -508,17 +508,18 @@ export default function LibraryPage() {
               ) : null}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                 {searchPageBooks.map((b) => (
-                  <Card key={b.bookId || b.id} hover>
-                    <Link to={`/books/${b.bookId}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-                      {b.title}
-                    </Link>
+                  <Link key={b.bookId || b.id} to={`/books/${b.bookId || b.id}`} style={{ display: 'block', textDecoration: 'none', color: 'inherit' }} aria-label={b.title}>
+                  <Card hover style={{ height: '100%', cursor: 'pointer' }}>
+                    <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>{b.title}</span>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
                       <Chip>{labelFor(b.department, lang)}</Chip>
                       <Chip tone="outline">{labelFor(b.classLevel, lang)}</Chip>
                       {b.paperCode ? <Chip tone="outline" className="ev-chip-wrap">{t({ bn: `কোড ${b.paperCode}`, en: `Code ${b.paperCode}` })}</Chip> : null}
                     </div>
+                    <span style={{ display: 'inline-flex', marginTop: 12, minHeight: 44, alignItems: 'center', fontWeight: 700, color: 'var(--link)' }}>{t({ bn: 'বইটি খুলুন →', en: 'Open book →' })}</span>
                   </Card>
+                  </Link>
                 ))}
               </div>
               {searchPageCount > 1 ? (
@@ -539,10 +540,9 @@ export default function LibraryPage() {
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 12 }}>
                 {pageBooks.map((b) => (
-                  <Card key={b.bookId || b.id} hover>
-                    <Link to={`/books/${b.bookId || b.id}`} style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>
-                      {b.title}
-                    </Link>
+                  <Link key={b.bookId || b.id} to={`/books/${b.bookId || b.id}`} style={{ display: 'block', textDecoration: 'none', color: 'inherit' }} aria-label={b.title}>
+                  <Card hover style={{ height: '100%', cursor: 'pointer' }}>
+                    <span style={{ fontWeight: 700, fontSize: 16, color: 'var(--heading)', lineHeight: 1.5 }}>{b.title}</span>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       {isNctbBook(b) ? <Chip tone="gold">{t({ bn: 'NCTB পাঠ্যবই', en: 'NCTB textbook' })}</Chip> : null}
                       <Chip>{labelFor(b.department, lang)}</Chip>
@@ -554,7 +554,9 @@ export default function LibraryPage() {
                         {t({ bn: 'বাংলা উত্তরসহ', en: 'with Bangla answers' })}
                       </p>
                     ) : null}
+                    <span style={{ display: 'inline-flex', marginTop: 12, minHeight: 44, alignItems: 'center', fontWeight: 700, color: 'var(--link)' }}>{t({ bn: 'বইটি খুলুন →', en: 'Open book →' })}</span>
                   </Card>
+                  </Link>
                 ))}
               </div>
               {currentPage?.hasMore || pageIndex > 0 ? (

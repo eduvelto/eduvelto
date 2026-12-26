@@ -95,7 +95,7 @@ export default function BookPage() {
           scripts/prerender.mjs + bookSeoData in lib/seo.ts). */}
       {book ? <SeoHead {...bookSeoData(book, lang)} lang={lang} /> : null}
       <p style={{ margin: '0 0 16px' }}>
-        <Link to={langUrl('/books', lang)} style={{ fontWeight: 600 }}>
+        <Link to={langUrl('/books', lang)} style={{ fontWeight: 600, display: 'inline-flex', minHeight: 48, alignItems: 'center', padding: '0 8px' }}>
           {t({ bn: '← লাইব্রেরি', en: '← Library' })}
         </Link>
       </p>
@@ -169,7 +169,7 @@ export default function BookPage() {
                   })}
                 </p>
                 {/^https:\/\/(www\.)?nctb\.gov\.bd\//.test(book.sourceUrl) ? (
-                  <a href={book.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+                  <a href={book.sourceUrl} target="_blank" rel="noopener noreferrer" className="ev-btn ev-btn-primary" style={{ fontWeight: 700, display: 'inline-flex', minHeight: 52, alignItems: 'center', padding: '12px 20px', textDecoration: 'none' }}>
                     {t({ bn: 'nctb.gov.bd থেকে ডাউনলোড করুন ↗', en: 'Download from nctb.gov.bd ↗' })}
                   </a>
                 ) : null}
@@ -221,9 +221,9 @@ export default function BookPage() {
                 {t({ bn: 'এই বইয়ের পাঠ পড়তে লগইন করুন।', en: 'Sign in to read this book.' })}
               </p>
               <p style={{ margin: 0 }}>
-                <Link to="/login" state={back} style={{ fontWeight: 600 }}>{t({ bn: 'লগইন করুন', en: 'Sign in' })}</Link>
+                <Link to="/login" state={back} style={{ fontWeight: 600, display: 'inline-flex', minHeight: 48, alignItems: 'center', padding: '0 8px' }}>{t({ bn: 'লগইন করুন', en: 'Sign in' })}</Link>
                 {' · '}
-                <Link to="/register" state={back} style={{ fontWeight: 600 }}>{t({ bn: 'রেজিস্ট্রেশন করুন', en: 'Register' })}</Link>
+                <Link to="/register" state={back} style={{ fontWeight: 600, display: 'inline-flex', minHeight: 48, alignItems: 'center', padding: '0 8px' }}>{t({ bn: 'রেজিস্ট্রেশন করুন', en: 'Register' })}</Link>
               </p>
             </Card>
           ) : null}
@@ -256,9 +256,9 @@ export default function BookPage() {
                 {t({ bn: 'এই বইয়ের বাকি পাঠ পড়তে লগইন করুন। প্রথম পাঠটি অতিথি হিসেবে পড়া যায়।', en: 'Sign in to read the rest of this book. The first lesson can be read as a guest.' })}
               </p>
               <p style={{ margin: 0 }}>
-                <Link to="/login" state={back} style={{ fontWeight: 600 }}>{t({ bn: 'লগইন করুন', en: 'Sign in' })}</Link>
+                <Link to="/login" state={back} style={{ fontWeight: 600, display: 'inline-flex', minHeight: 48, alignItems: 'center', padding: '0 8px' }}>{t({ bn: 'লগইন করুন', en: 'Sign in' })}</Link>
                 {' · '}
-                <Link to="/register" state={back} style={{ fontWeight: 600 }}>{t({ bn: 'রেজিস্ট্রেশন করুন', en: 'Register' })}</Link>
+                <Link to="/register" state={back} style={{ fontWeight: 600, display: 'inline-flex', minHeight: 48, alignItems: 'center', padding: '0 8px' }}>{t({ bn: 'রেজিস্ট্রেশন করুন', en: 'Register' })}</Link>
               </p>
             </Card>
           ) : null}
