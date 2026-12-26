@@ -43,12 +43,16 @@ const MAX_PDF_BYTES = 120 * 1024 * 1024; // NCTB books are far below this
 const FETCH_TIMEOUT_MS = 30000;
 
 function jsonError(error, status) {
+  // 502 bodies are replaced by intermediaries with a plain
+  // 'error code: 502', hiding the stage — use 503 + a header so
+  // failures stay diagnosable from outside.
   return new Response(JSON.stringify({ error }), {
-    status,
+    status: status === 502 ? 503 : status,
     headers: {
       'content-type': 'application/json',
       'x-content-type-options': 'nosniff',
       'cache-control': 'no-store',
+      'x-eduvelto-error': error,
     },
   });
 }
@@ -118,11 +122,28 @@ function pdfLinksIn(html, baseUrl) {
 export function findBookPdfLinks(pageHtml, pageUrl, bookTitle) {
   const want = norm(bookTitle);
   if (!want) return [];
-  for (const m of String(pageHtml).matchAll(TR_RE)) {
+  const html = String(pageHtml);
+  // Fast path (Pages free-plan CPU is tight): find the title in the
+  // raw HTML, then only inspect its enclosing table row(s).
+  const lower = html.toLowerCase();
+  const needle = String(bookTitle).toLowerCase().normalize('NFC');
+  let at = lower.indexOf(needle);
+  while (at !== -1) {
+    const rowStart = lower.lastIndexOf('<tr', at);
+    const rowEnd = lower.indexOf('</tr>', at);
+    if (rowStart !== -1 && rowEnd !== -1) {
+      const row = html.slice(rowStart, rowEnd);
+      const links = pdfLinksIn(row, pageUrl);
+      if (links.length > 0 && norm(row).includes(want)) return links;
+    }
+    at = lower.indexOf(needle, at + needle.length);
+  }
+  // Fallback: full row scan (title split by tags/entities).
+  for (const m of html.matchAll(TR_RE)) {
     const row = m[1];
+    if (!norm(row).includes(want)) continue;
     const links = pdfLinksIn(row, pageUrl);
-    if (links.length === 0) continue;
-    if (norm(row).includes(want)) return links;
+    if (links.length > 0) return links;
   }
   return [];
 }
@@ -151,7 +172,8 @@ async function fetchAllowed(url, { accept } = {}) {
       redirect: 'manual',
       headers: {
         'user-agent':
-          'Mozilla/5.0 (compatible; EduveltoReader/1.0; +https://eduvelto.com)',
+          'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36',
+        'accept-language': 'bn,en;q=0.8',
         ...(accept ? { accept } : {}),
       },
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -231,22 +253,33 @@ export async function onRequestGet(context) {
       if (!pdfRes.ok || !pdfRes.body) continue;
       const declared = Number(pdfRes.headers.get('content-length') ?? 0);
       if (declared > MAX_PDF_BYTES) continue;
-      const bytes = new Uint8Array(await pdfRes.arrayBuffer());
-      if (bytes.length === 0 || bytes.length > MAX_PDF_BYTES) continue;
-      // %PDF magic — a Drive HTML interstitial must never reach the
-      // viewer as a "book".
-      if (
-        bytes[0] !== 0x25 || bytes[1] !== 0x50 ||
-        bytes[2] !== 0x44 || bytes[3] !== 0x46
-      ) {
+      const ctype = (pdfRes.headers.get('content-type') ?? '').toLowerCase();
+      if (ctype.includes('text/html')) continue; // Drive interstitial
+      // Peek the first chunk for %PDF magic, then stream the rest —
+      // buffering a whole book blows the free-plan CPU/memory budget.
+      const reader = pdfRes.body.getReader();
+      const first = await reader.read();
+      if (first.done || !first.value || first.value.length < 4) continue;
+      const head = first.value;
+      if (head[0] !== 0x25 || head[1] !== 0x50 || head[2] !== 0x44 || head[3] !== 0x46) {
+        try { await reader.cancel(); } catch { /* already closed */ }
         continue;
       }
-      return new Response(bytes, {
+      const stream = new ReadableStream({
+        start(controller) { controller.enqueue(head); },
+        async pull(controller) {
+          const { done, value } = await reader.read();
+          if (done) controller.close();
+          else controller.enqueue(value);
+        },
+        cancel() { return reader.cancel(); },
+      });
+      return new Response(stream, {
         status: 200,
         headers: {
           'content-type': 'application/pdf',
           'content-disposition': `inline; filename="${bookId}.pdf"`,
-          'content-length': String(bytes.length),
+          ...(declared ? { 'content-length': String(declared) } : {}),
           // Fetched fresh from the official source per read; the
           // browser may keep it briefly for re-open, CDNs must not
           // mirror it.
