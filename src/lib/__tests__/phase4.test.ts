@@ -141,11 +141,11 @@ describe('book search index (Phase 4, Part 1)', () => {
     ]);
   });
 
-  it('the generated index file has 182 compact entries', () => {
+  it('the generated index file has 319 compact entries', () => {
     const data = JSON.parse(readFileSync(resolve(PUBLIC, 'book-search-index.json'), 'utf8'));
     expect(data.version).toBe(1);
-    expect(data.count).toBe(182);
-    expect(data.entries).toHaveLength(182);
+    expect(data.count).toBe(319);
+    expect(data.entries).toHaveLength(319);
     for (const e of data.entries) {
       expect(Object.keys(e).sort()).toEqual(['classLevel', 'id', 'subject', 'title']);
       expect(e.id).not.toBe('');

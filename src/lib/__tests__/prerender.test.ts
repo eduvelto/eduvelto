@@ -236,10 +236,10 @@ describe('PRERENDER_STATIC_PATHS', () => {
 });
 
 describe('normalizeBooksFixture (committed fixture)', () => {
-  it('loads all 259 real books (182 + 77 NCTB Class 1-7), skips none, uses doc id + single title', () => {
+  it('loads all 319 real books (182 + 137 NCTB Class 1-12), skips none, uses doc id + single title', () => {
     const raw = JSON.parse(readFileSync(FIXTURE_PATH, 'utf8'));
     const { books, skipped } = normalizeBooksFixture(raw);
-    expect(books.length).toBe(259);
+    expect(books.length).toBe(319);
     expect(skipped).toBe(0);
     const first = books.find((b) => b.id === 'c8-agriculture');
     expect(first?.title).toBe('কৃষিশিক্ষা');
@@ -810,16 +810,16 @@ describe('buildClassLevelCounts (committed fixture)', () => {
     const counts = buildClassLevelCounts(books);
     expect(counts).toEqual([
       { slug: 'class-1-5', bookCount: 33, subjectCount: 9 },
-      { slug: 'class-6-8', bookCount: 56, subjectCount: 25 },
-      { slug: 'class-9-10', bookCount: 26, subjectCount: 3 },
-      { slug: 'hsc', bookCount: 37, subjectCount: 3 },
+      { slug: 'class-6-8', bookCount: 78, subjectCount: 26 },
+      { slug: 'class-9-10', bookCount: 59, subjectCount: 34 },
+      { slug: 'hsc', bookCount: 42, subjectCount: 6 },
       { slug: 'technical', bookCount: 72, subjectCount: 3 },
       { slug: 'madrasa', bookCount: 35, subjectCount: 1 },
     ]);
     // Every fixture book belongs to exactly one level (Honours was
     // removed 30 Nov 2026 and is not in the fixture), so the level
-    // total is the whole fixture: 259.
-    expect(counts.reduce((s, c) => s + c.bookCount, 0)).toBe(259);
+    // total is the whole fixture: 319.
+    expect(counts.reduce((s, c) => s + c.bookCount, 0)).toBe(319);
   });
 
   it('agrees with the TS booksForClass / subjectsForClass formulas', () => {
@@ -879,7 +879,7 @@ describe('__INITIAL_DATA__ payload builders', () => {
     const payload = buildClassIndexPayload('/bn/class', books);
     expect(payload?.kind).toBe('class-index');
     expect(payload?.levels).toHaveLength(6);
-    expect(payload?.levels.reduce((s, l) => s + l.bookCount, 0)).toBe(259);
+    expect(payload?.levels.reduce((s, l) => s + l.bookCount, 0)).toBe(319);
   });
 
   it('buildClassDetailPayload carries first book page + aggregates (19 Dec 2026)', () => {
@@ -888,9 +888,9 @@ describe('__INITIAL_DATA__ payload builders', () => {
     const payload = buildClassDetailPayload('/bn/class/hsc', 'hsc', books);
     expect(payload?.kind).toBe('class-detail');
     expect(payload?.slug).toBe('hsc');
-    expect(payload?.bookCount).toBe(37);
+    expect(payload?.bookCount).toBe(42);
     expect(payload?.books).toHaveLength(20); // dashboard page size
-    expect(payload?.subjects.reduce((s, x) => s + x.bookCount, 0)).toBe(37);
+    expect(payload?.subjects.reduce((s, x) => s + x.bookCount, 0)).toBe(42);
     // No counts in public payloads (23 Dec 2026).
     expect(payload).not.toHaveProperty('totalChapters');
     expect(JSON.stringify(payload)).not.toContain('questionCount');
@@ -910,7 +910,7 @@ describe('__INITIAL_DATA__ payload builders', () => {
       { id: 'ssc-leak', title: 'SSC leak', educationType: 'NCTB', classLevel: 'SSC', department: 'Bangla', questionCount: 0, chapterCount: 5 },
     ];
     const c68 = buildClassDetailPayload('/bn/class/class-6-8', 'class-6-8', mixed as never);
-    expect(c68?.bookCount).toBe(57); // 56 fixture Class 6-8 + 1 mixed NCTB row
+    expect(c68?.bookCount).toBe(79); // 78 fixture Class 6-8 + 1 mixed NCTB row
     expect(c68?.books.map((b) => b.id)).toContain('c6-bangla');
     expect(c68?.books.map((b) => b.id)).not.toContain('ssc-leak');
   });
