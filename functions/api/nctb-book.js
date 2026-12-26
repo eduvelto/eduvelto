@@ -287,7 +287,7 @@ export async function onRequestGet(context) {
         const html = await pdfRes.text().catch(() => '');
         const formRes = html ? await submitDriveForm(html).catch(() => null) : null;
         if (formRes) pdfRes = formRes;
-        else { attempts.push(`${new URL(link).hostname}:html-no-form`); continue; }
+        else { const t = (html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? html.slice(0,80)).replace(/[^\w .:-]/g,'').slice(0,60); attempts.push(`html-no-form:${t}`); continue; }
       }
       attempts.push(`${new URL(link).hostname}:${pdfRes.status}:${(pdfRes.headers.get('content-type') ?? '').split(';')[0]}`);
       if (!pdfRes.ok || !pdfRes.body) continue;
