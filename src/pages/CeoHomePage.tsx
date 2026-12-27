@@ -55,7 +55,7 @@ export default function CeoHomePage() {
         <span>
           <strong>{t({ bn: 'অনুমোদন কেন্দ্র', en: 'Approval Center' })}</strong>
           <span className="ev-ceo-list-sub">
-            {t({ bn: 'পেইড সার্ভিস, ডেপ্লয়, মাইগ্রেশনসহ ৭টি অনুমোদনের ইতিহাস', en: 'History of the 7 approvals — paid services, deploys, migrations and more' })}
+            {t({ bn: 'গাইড রিভিউ, ডেপ্লয়, স্টোরসহ সব review ও অনুমোদন এখানে', en: 'All reviews and approvals here — guide review, deploys, store and more' })}
           </span>
         </span>
         <span aria-hidden="true">›</span>

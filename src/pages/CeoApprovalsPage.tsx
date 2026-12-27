@@ -24,6 +24,15 @@ import {
 } from '../lib/admin';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CeoEmpty, CeoSoonPill } from '../components/CeoShared';
+import {
+  CEO_QUEUE_CATEGORIES,
+  CEO_REVIEW_QUEUE,
+  loadCeoDecisions,
+  pendingCeoItems,
+  saveCeoDecision,
+  type CeoDecision,
+  type CeoDecisionMap,
+} from '../lib/ceoReviewQueue';
 
 type CategoryKey =
   | 'paid-service'
@@ -107,6 +116,16 @@ export default function CeoApprovalsPage() {
   const { lang, t } = useLanguage();
   const [rows, setRows] = useState<AuditRow[]>([]);
   const [failed, setFailed] = useState(false);
+  const [decisions, setDecisions] = useState<CeoDecisionMap>(() =>
+    loadCeoDecisions(),
+  );
+  const pending = pendingCeoItems(CEO_REVIEW_QUEUE, decisions);
+
+  const decide = (id: string, decision: CeoDecision) => {
+    setDecisions((prev) =>
+      saveCeoDecision(prev, id, decision, new Date().toISOString()),
+    );
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -125,6 +144,81 @@ export default function CeoApprovalsPage() {
 
   return (
     <div>
+      {/* Review/approval queue (owner order 27 Dec 2026): everything
+          awaiting the owner's review or approval lives here. Decisions
+          are recorded on this device until a Firestore write path
+          exists; approving records the decision, it never executes a
+          deploy/spend/deletion by itself. */}
+      <h2 style={{ margin: '0 0 4px', fontSize: 18 }}>
+        {t({ bn: 'রিভিউ ও অনুমোদনের তালিকা', en: 'Review & approval queue' })}
+      </h2>
+      <p className="ev-ceo-note" style={{ marginTop: 0 }}>
+        {t({
+          bn: `যা review বা approve করতে হবে সব এখানে। বাকি আছে ${pending.length}টি। সিদ্ধান্ত এই device-এ লেখা থাকে; approve করলেই deploy/খরচ নিজে থেকে হয় না।`,
+          en: `Everything awaiting your review or approval is here. ${pending.length} item(s) pending. Decisions are recorded on this device; approving never executes a deploy or spend by itself.`,
+        })}
+      </p>
+      <div className="ev-ceo-list" style={{ marginBottom: 24 }}>
+        {CEO_REVIEW_QUEUE.map((item) => {
+          const rec = decisions[item.id];
+          const cat = CEO_QUEUE_CATEGORIES[item.category];
+          return (
+            <section
+              key={item.id}
+              className="ev-ceo-card"
+              aria-label={lang === 'bn' ? item.titleBn : item.titleEn}
+            >
+              <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>
+                    {lang === 'bn' ? item.titleBn : item.titleEn}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 14, color: '#68747B' }}>
+                    {lang === 'bn' ? item.detailBn : item.detailEn}
+                  </p>
+                  <p style={{ margin: '6px 0 0', fontSize: 13, color: '#68747B' }}>
+                    {lang === 'bn' ? cat.bn : cat.en} · {item.addedAt}
+                  </p>
+                </div>
+                {rec ? (
+                  <span
+                    className={
+                      rec.decision === 'approved'
+                        ? 'ev-ceo-pill-approved'
+                        : 'ev-ceo-pill-norecord'
+                    }
+                  >
+                    {rec.decision === 'approved'
+                      ? t({ bn: 'অনুমোদিত', en: 'Approved' })
+                      : t({ bn: 'বাতিল', en: 'Rejected' })}
+                  </span>
+                ) : (
+                  <span className="ev-ceo-pill-norecord">
+                    {t({ bn: 'বাকি', en: 'Pending' })}
+                  </span>
+                )}
+              </div>
+              <div className="ev-ceo-approve-row">
+                <button
+                  type="button"
+                  className="ev-ceo-outline-btn"
+                  onClick={() => decide(item.id, 'approved')}
+                >
+                  {t({ bn: 'অনুমোদন দিন', en: 'Approve' })}
+                </button>
+                <button
+                  type="button"
+                  className="ev-ceo-outline-btn"
+                  onClick={() => decide(item.id, 'rejected')}
+                >
+                  {t({ bn: 'বাতিল করুন', en: 'Reject' })}
+                </button>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
       <p className="ev-ceo-note" style={{ marginTop: 0 }}>
         {t({
           bn: 'নিচের ৭টি কাজ মালিকের স্পষ্ট অনুমোদন ছাড়া হয় না। প্রতিটি বিভাগে অনুমোদনের ইতিহাস দেখা যায় — ইতিহাস আসে আসল অডিট লগ (adminActions) থেকে।',
