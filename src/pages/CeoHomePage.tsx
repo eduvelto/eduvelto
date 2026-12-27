@@ -61,6 +61,18 @@ export default function CeoHomePage() {
         <span aria-hidden="true">›</span>
       </Link>
       ) : null}
+      {profile?.role === 'owner' ? (
+        <Link to="/ceo/guide-review" className="ev-ceo-wide-link">
+          <span aria-hidden="true">📖</span>
+          <span>
+            <strong>{t({ bn: 'গাইড রিভিউ', en: 'Guide Review' })}</strong>
+            <span className="ev-ceo-list-sub">
+              {t({ bn: 'নতুন SMART guide Draft অবস্থায় শুধু আপনার review-এর জন্য', en: 'New SMART guide in Draft, for your review only' })}
+            </span>
+          </span>
+          <span aria-hidden="true">›</span>
+        </Link>
+      ) : null}
 
       <p className="ev-ceo-note">
         {t({
