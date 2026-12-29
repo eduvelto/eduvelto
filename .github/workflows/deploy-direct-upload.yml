@@ -1,7 +1,7 @@
 name: Deploy ready dist (Direct Upload)
 
 # Runs on push to deploy/gh-actions-direct-upload. Downloads the prebuilt
-# dist tarball (AdSense fixes + dictionary 15,665 + daily news + EduPrep
+# dist tarball (AdSense fixes + dictionary 15,915 + tool SEO titles + EduPrep feed v5 + EduPrep privacy + daily news + EduPrep
 # feed + Spoken fixes, built 2026-12-30), verifies its SHA-256, deploys a
 # preview, verifies it, then deploys production. Uses Wrangler Direct
 # Upload, so it does not consume
@@ -30,8 +30,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1mC5AYILrJm1QO8_r_RfFQFVm-r3707mH&export=download&confirm=t"
-      DIST_SHA256: "874e13a6bbd41bef4a18972195572bfa29643e2a94fa18d5bc1abe9bffdc699d"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1nTKb4h6g3zjZXsAvQm8ndEt11cytuEb2&export=download&confirm=t"
+      DIST_SHA256: "dbddc1b40d5c1335c528bf8a02acd6c7dbeb609de0f70230c8fb953e74c34ea0"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -98,8 +98,15 @@ jobs:
             sleep 10
           done
           grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" preview.html
-          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o /dev/null
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json
+          grep -q '"version": 5' feed.json || grep -q '"version":5' feed.json
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/sitemap.xml" -o /dev/null
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/eduprep-privacy" -o privacy.html
+          grep -q "Privacy Policy — EduPrep App" privacy.html
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/recipe-scaler" -o tool.html
+          grep -q "Recipe Scaler — Scale Ingredients by Servings" tool.html
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
+          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==15915,len(d);print('dict',len(d))"
           echo "Preview verified."
 
       - name: Deploy production (main)
