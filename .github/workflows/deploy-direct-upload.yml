@@ -32,6 +32,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       DIST_URL: "https://drive.usercontent.google.com/download?id=1qH1sXJgRNueIsPT39fNTTf313KBEsE4w&export=download&confirm=t"
       DIST_SHA256: "09983d8c49c003c87ddf7539401763e27ae094b2c69fd0aba3d028c0e65c77c4"
+      TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
+      TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
       - name: Check secrets are present
         run: |
@@ -39,6 +41,18 @@ jobs:
             echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repository secret."
             exit 1
           fi
+
+      - name: Checkout public asset dirs (dist symlinks point here)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            public/products
+            public/samples
+            public/models
+            public/tool-shots
+            public/qpg-library
+            public/qpg-practice
+          sparse-checkout-cone-mode: false
 
       - name: Download and verify dist tarball
         run: |
@@ -54,6 +68,22 @@ jobs:
           test -f dist/eduprep-feed.json
           grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" dist/index.html
           echo "dist files: $(find dist -type f | wc -l)"
+
+      - name: Restore symlinked dist dirs with real files
+        run: |
+          for d in products samples models tool-shots qpg-library qpg-practice; do
+            rm -rf "dist/$d"
+            cp -r "public/$d" "dist/$d"
+            echo "$d: $(find "dist/$d" -type f | wc -l) files"
+          done
+          curl -fL --retry 3 -o tesseract.tar.gz "$TESS_URL"
+          echo "$TESS_SHA256  tesseract.tar.gz" | sha256sum -c -
+          rm -rf dist/tesseract
+          tar -xzf tesseract.tar.gz -C dist
+          test -f dist/tesseract/worker.min.js
+          test -f dist/models/modnet.onnx
+          test -z "$(find dist -xtype l -print -quit)"
+          echo "dist files total: $(find dist -type f | wc -l)"
 
       - name: Install Wrangler
         run: npm install -g wrangler@4
