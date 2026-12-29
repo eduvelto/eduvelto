@@ -1,7 +1,7 @@
 name: Deploy ready dist (Direct Upload)
 
 # Runs on push to deploy/gh-actions-direct-upload. Downloads the prebuilt
-# dist tarball (AdSense fixes + dictionary 15,015 + daily news + EduPrep
+# dist tarball (AdSense fixes + dictionary 15,665 + daily news + EduPrep
 # feed + Spoken fixes, built 2026-12-30), verifies its SHA-256, deploys a
 # preview, verifies it, then deploys production. Uses Wrangler Direct
 # Upload, so it does not consume
@@ -30,8 +30,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1qH1sXJgRNueIsPT39fNTTf313KBEsE4w&export=download&confirm=t"
-      DIST_SHA256: "09983d8c49c003c87ddf7539401763e27ae094b2c69fd0aba3d028c0e65c77c4"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1mC5AYILrJm1QO8_r_RfFQFVm-r3707mH&export=download&confirm=t"
+      DIST_SHA256: "874e13a6bbd41bef4a18972195572bfa29643e2a94fa18d5bc1abe9bffdc699d"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
