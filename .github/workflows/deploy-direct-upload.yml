@@ -1,0 +1,87 @@
+name: Deploy ready dist (Direct Upload)
+
+# Runs on push to deploy/gh-actions-direct-upload. Downloads the prebuilt
+# dist tarball (AdSense fixes + dictionary 15,015 + daily news + EduPrep
+# feed + Spoken fixes, built 2026-12-30), verifies its SHA-256, deploys a
+# preview, verifies it, then deploys production. Uses Wrangler Direct
+# Upload, so it does not consume
+# Cloudflare Pages build quota.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN   (Account -> Cloudflare Pages -> Edit)
+#   CLOUDFLARE_ACCOUNT_ID  (Cloudflare dashboard -> Workers & Pages -> Account ID)
+
+on:
+  push:
+    branches:
+      - deploy/gh-actions-direct-upload
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-direct-upload
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1qH1sXJgRNueIsPT39fNTTf313KBEsE4w&export=download&confirm=t"
+      DIST_SHA256: "09983d8c49c003c87ddf7539401763e27ae094b2c69fd0aba3d028c0e65c77c4"
+    steps:
+      - name: Check secrets are present
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repository secret."
+            exit 1
+          fi
+
+      - name: Download and verify dist tarball
+        run: |
+          curl -fL --retry 3 -o dist.tar.gz "$DIST_URL"
+          echo "$DIST_SHA256  dist.tar.gz" | sha256sum -c -
+          tar -xzf dist.tar.gz
+          test -f dist/index.html
+          test -f dist/_worker.js
+          test -f dist/_headers
+          test -f dist/_redirects
+          test -f dist/_routes.json
+          test -f dist/sitemap.xml
+          test -f dist/eduprep-feed.json
+          grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" dist/index.html
+          echo "dist files: $(find dist -type f | wc -l)"
+
+      - name: Install Wrangler
+        run: npm install -g wrangler@4
+
+      - name: Deploy preview (adsense-fix-preview)
+        run: wrangler pages deploy dist --project-name eduvelto --branch adsense-fix-preview --commit-dirty=true
+
+      - name: Verify preview
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/" -o preview.html; then break; fi
+            sleep 10
+          done
+          grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" preview.html
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o /dev/null
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/sitemap.xml" -o /dev/null
+          echo "Preview verified."
+
+      - name: Deploy production (main)
+        run: wrangler pages deploy dist --project-name eduvelto --branch main --commit-dirty=true
+
+      - name: Verify production
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsL "https://eduvelto.com/" -o prod.html && grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" prod.html; then
+              echo "Production verified: AdSense script live."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::warning::Production deployed but AdSense script not seen yet (CDN propagation?). Check eduvelto.com manually."
