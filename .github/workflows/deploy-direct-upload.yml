@@ -98,8 +98,12 @@ jobs:
             sleep 10
           done
           grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" preview.html
+          for i in 1 2 3 4 5 6; do
+            if curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json && grep -q '"version": 5' feed.json; then break; fi
+            sleep 10
+          done
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json
-          grep -q '"version": 5' feed.json || grep -q '"version":5' feed.json
+          grep -q '"version": 5' feed.json
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/sitemap.xml" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/eduprep-privacy" -o privacy.html
           grep -q "Privacy Policy — EduPrep App" privacy.html
