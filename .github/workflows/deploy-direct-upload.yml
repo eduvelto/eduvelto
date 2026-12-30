@@ -91,9 +91,11 @@ jobs:
 
       - name: Compile Pages Functions into dist/_worker.js
         run: |
-          wrangler pages functions build functions --outfile dist/_worker.js
+          wrangler pages functions build functions --outdir /tmp/worker-out
+          ls -la /tmp/worker-out
+          cp /tmp/worker-out/_worker.js dist/_worker.js 2>/dev/null || cp /tmp/worker-out/index.js dist/_worker.js
           test -f dist/_worker.js
-          ls -R functions | head -30
+          head -c 200 dist/_worker.js; echo
           grep -c "onRequest" dist/_worker.js
           echo "worker bytes: $(wc -c < dist/_worker.js)"
 
