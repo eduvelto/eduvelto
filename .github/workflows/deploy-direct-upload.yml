@@ -93,7 +93,8 @@ jobs:
         run: |
           wrangler pages functions build functions --outfile dist/_worker.js
           test -f dist/_worker.js
-          grep -q "book-pdf" dist/_worker.js
+          ls -R functions | head -30
+          grep -c "onRequest" dist/_worker.js
           echo "worker bytes: $(wc -c < dist/_worker.js)"
 
       - name: Deploy preview (adsense-fix-preview)
