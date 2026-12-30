@@ -91,7 +91,7 @@ jobs:
 
       - name: Compile Pages Functions into dist/_worker.js
         run: |
-          wrangler pages functions build functions --outdir dist
+          wrangler pages functions build functions --outfile dist/_worker.js
           test -f dist/_worker.js
           grep -q "book-pdf" dist/_worker.js
           echo "worker bytes: $(wc -c < dist/_worker.js)"
