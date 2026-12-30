@@ -516,6 +516,7 @@ const SERVICES_SLUGS = new Set([
   'mygov-guide', 'germany-student-visa', 'flight-ticket',
   'online-shopping', 'utility-bills', 'doctor-hospital',
   'bhata-allowance', 'visa-check', 'mouza-map-deed',
+  'mist-admission-guide', 'photo-signature-size-guide',
 ]);
 // practice-group/<slug> pages (Question SEO Phase B, 4 Dec 2026).
 // MUST match src/lib/practiceGroupSeo.ts slugs per bank — the parity
@@ -1171,9 +1172,11 @@ const DICT_WEBSITE_JSON_LD = {
 // core words have such a neighbour, incl. 41 of the 337 core words
 // whose synonyms record is empty) — then prev/next neighbours in
 // data order, then same-initial words in data (frequency) order,
-// capped at 8, thin (noindex, entry[6] === 1) words never linked,
-// self and duplicates skipped. Derived only from recorded senses;
-// nothing is invented.
+// capped at 8, self and duplicates skipped. Derived only from
+// recorded senses; nothing is invented. (30 Dec 2026: noindex
+// words ARE linked — the indexable core is 0, so excluding
+// entry[6] === 1 emptied every related list and left static word
+// pages at 48-83 words; pages stay noindex, follow.)
 export function dictionaryRelatedSlugs(data, slug, limit = 8) {
   const slugs = Object.keys(data);
   const idx = slugs.indexOf(slug);
@@ -1181,7 +1184,7 @@ export function dictionaryRelatedSlugs(data, slug, limit = 8) {
   const out = [];
   const push = (s) => {
     if (!s || out.length >= limit || s === slug || out.includes(s)) return;
-    if (!data[s] || data[s][6] === 1) return;
+    if (!data[s]) return;
     out.push(s);
   };
   const sensesOf = (entry) =>
@@ -1195,7 +1198,7 @@ export function dictionaryRelatedSlugs(data, slug, limit = 8) {
   if (ownSenses.size) {
     for (const s of slugs) {
       if (out.length >= limit) break;
-      if (s === slug || !data[s] || data[s][6] === 1) continue;
+      if (s === slug || !data[s]) continue;
       for (const sense of sensesOf(data[s])) {
         if (ownSenses.has(sense)) {
           push(s);

@@ -121,7 +121,7 @@ jobs:
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/recipe-scaler" -o tool.html
           grep -q "Recipe Scaler — Scale Ingredients by Servings" tool.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
-          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==26215,len(d);print('dict',len(d))"
+          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==27465,len(d);print('dict',len(d))"
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/pdf-compressor" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o /dev/null
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/this-route-does-not-exist-xyz")
