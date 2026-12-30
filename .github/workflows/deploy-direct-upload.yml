@@ -30,8 +30,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1AV1butNeqCWuWVy8qvRTqtS4nZGnSo3a&export=download&confirm=t"
-      DIST_SHA256: "b79e5149a144c1ed8229e2a5710a6b216af4f227e4c2e00880cf1927b3801f77"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1bFNt_xg0y9BYR4Fidwo4wQivrLcLMzof&export=download&confirm=t"
+      DIST_SHA256: "9509cbf04d2f2cf0fb9d3cc99172b9793e45e40af8b136d39cb0d0b4788e9b52"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
