@@ -89,6 +89,18 @@ const SUPPORTED_LANGS = new Set(['bn', 'en']);
 // only): old /hi, /ar, /es, /pt, /fr, /id URLs (and the never-live
 // /de, /ja) 301 to the English equivalent — see handleRequest.
 const REMOVED_LANGS = new Set(['hi', 'ar', 'es', 'pt', 'fr', 'id', 'de', 'ja']);
+// GSC 29 Dec 2026: removed-locale copies of Bangladesh-only pages
+// (Bijoy converters, VWB, land tax, govt school) earned clicks in
+// ar/pt/es/id — those searchers want the Bangla page, not English,
+// so these rest paths 301 to /bn; everything else stays /en.
+const BD_ONLY_REST = new Set([
+  'tools/unicode-to-bijoy-converter',
+  'tools/bijoy-to-unicode-converter',
+  'guides/vwb-application-guide',
+  'services/land-tax-guide',
+  'services/government-school-admission-2027',
+  'news/government-school-admission-2027',
+]);
 
 /** Canonical pathname form (19 Dec 2026 checklist P2, completed
  *  21 Dec 2026 lane E): collapse duplicate slashes anywhere in the
@@ -145,7 +157,7 @@ const LANG_EXACT = new Set([
   'life', 'life/budget', 'life/calculators', 'life/converters', 'life/planner',
   'life/pdf-tools', 'life/health', 'life/government', 'life/travel', 'life/services',
   'tools', 'about', 'why-eduvelto', 'founder', 'contact', 'support', 'suggestions',
-  'store', 'privacy-policy', 'tools-app-privacy', 'terms', 'editorial-policy', 'content-accuracy',
+  'store', 'privacy-policy', 'eduprep-privacy', 'tools-app-privacy', 'terms', 'editorial-policy', 'content-accuracy',
   'certificate-policy', 'disclaimer',
   // 12 Dec 2026 (SEO audit): these three policy pages are prerendered
   // and in the sitemap, but were missing here — the matcher 404ed
@@ -408,6 +420,40 @@ const NEWS_SLUGS = new Set([
   'university-of-gothenburg-axel-adler-scholarship-2027',
   'chittagong-university-admission-2026-27',
   'bangladesh-education-holiday-list-academic-calendar-2027',
+  'planthealth-erasmus-mundus-scholarship-2027',
+  'gem-erasmus-mundus-scholarship-2027',
+  'emildai-erasmus-mundus-scholarship-2027',
+  'clmce-erasmus-mundus-scholarship-2027',
+  'cuet-admission-circular-applications-31-december-2026',
+  'globe-erasmus-mundus-scholarship-2027',
+  'i-mesc-erasmus-mundus-scholarship-2027',
+  'global-coop-erasmus-mundus-scholarship-2027',
+  'intermaths-erasmus-mundus-scholarship-2027',
+  'biwtc-recruitment-applications-open-29-december-2026',
+  'stipend-inauguration-30-december-2026',
+  'geneva-academy-llm-mas-full-scholarships-2027',
+  'itm-antwerp-dgd-masters-scholarships-2027',
+  'multiphase-erasmus-mundus-scholarship-2027',
+  'epog-erasmus-mundus-scholarship-2027',
+  'glodep-erasmus-mundus-scholarship-2027',
+  'imsiss-erasmus-mundus-security-scholarship-2027',
+  'mundus-journalism-erasmus-mundus-scholarship-2027',
+  'glocal-erasmus-mundus-scholarship-2027',
+  'eesic-erasmus-mundus-environmental-engineering-2027',
+  'islamic-university-d-unit-admission-2026-27',
+  'geological-survey-bangladesh-recruitment-2026',
+  'humanresponse-erasmus-mundus-2027',
+  'ediss-erasmus-mundus-2027',
+  'queen-elizabeth-commonwealth-scholarships-2027-28',
+  'stipendium-hungaricum-2027-28',
+  'bangladesh-bank-assistant-director-deadline-extended-2027',
+  'europubhealth-erasmus-mundus-public-health-2027',
+  'ista-phd-programme-2027-austria',
+  'erasmus-mundus-euroculture-2027',
+  'ceu-doctoral-scholarship-2027-28',
+  'sylhet-dc-office-union-parishad-recruitment-21-posts-2026',
+  'du-business-studies-unit-seat-plan-exam-26-december-2026',
+  'aaub-undergraduate-admission-2026-27',
   'ideal-school-motijheel-admission-result-2027-classes-4-5-6',
   'diploma-engineering-3rd-4th-semester-final-list-2026',
   '50th-bcs-non-cadre-result-2026',
@@ -734,7 +780,7 @@ const TOOL_SLUGS = new Set([
 const BARE_EXACT = new Set([
   'bcs', 'bank', 'primary', 'ntrca', 'admission', 'guides', 'support',
   'suggestions', 'skills', 'search', 'study', 'about', 'why-eduvelto', 'founder',
-  'contact', 'privacy', 'privacy-policy', 'tools-app-privacy', 'terms', 'editorial-policy',
+  'contact', 'privacy', 'privacy-policy', 'eduprep-privacy', 'tools-app-privacy', 'terms', 'editorial-policy',
   'content-accuracy', 'certificate-policy', 'disclaimer', 'install',
   'ai-teacher', 'ai-assistant', 'register', 'register/role', 'login',
   'offline', 'profile', 'profile/guardian-links', 'dashboard', 'student',
@@ -1499,6 +1545,9 @@ export function isNoindexPath(cleanPath) {
     '/dictionary/my-vocabulary', '/dictionary/my-history',
     '/health', '/health/medicines', '/health/diseases',
     '/health/doctors', '/health/hospitals',
+    // AdSense review hide 30 Dec 2026 (owner permission).
+    '/support', '/games',
+    '/sports', '/life', '/creator', '/services',
     '/jobs/circulars', '/jobs/calendar',
   ]).has(`/${rest.join('/')}`)) return true;
   // Login-gated dashboards inside public sections.
@@ -1531,6 +1580,9 @@ export function isNoindexFollowPath(cleanPath) {
   return (
     // Risky tools + measured <150-word pages (20 Dec 2026): same
     // 'noindex, follow' signal as the prerendered robots meta.
+    bare.startsWith('/games/') || bare.startsWith('/sports/') ||
+    bare.startsWith('/life/') || bare.startsWith('/creator/') ||
+    bare.startsWith('/services/') ||
     (toolMatch !== null && RISKY_TOOL_SLUG_SET.has(toolMatch[1])) ||
     UNDER_150_WORD_NOINDEX_PATHS.includes(bare) ||
     /^\/(jobs|admissions)\/practice-drafts(\/[^/]+)?$/.test(bare) ||
@@ -1588,18 +1640,44 @@ export function isNoindexFollowPath(cleanPath) {
     bare === '/answers/ielts-band-needed-uk-university' ||
     bare === '/answers/how-to-make-money-online' ||
     bare === '/answers/get-trade-licence-online-bangladesh' ||
-    // Opportunity details (23 Dec 2026, Worker 6 audit): closed /
+    // Opportunity details (23 Dec 2026, Worker 6 audit; exception
+    // list re-synced 30 Dec 2026, AdSense Low Value fix): closed /
     // unknown-deadline / thin listings are noindex, follow — mirror
-    // of isNoindexOpportunityDetailPath in src/lib/seo.ts. Only the
-    // rolling guide-enriched platforms (kaggle-learn,
-    // google-skillshop, upwork) and the 4 static guide pages stay
-    // indexable; a future guide-enriched open listing must be added
-    // to this exception list in the same change as its guide.
+    // of isNoindexOpportunityDetailPath in src/lib/seo.ts. The
+    // exception list below is EXACTLY indexableOpportunityPaths()
+    // (Published + verified + open/rolling + guide-enriched, the
+    // same set scripts/prerender.mjs puts in the sitemap) plus the
+    // 4 static guide pages. It previously listed only the 3 rolling
+    // platforms, so the other 20 sitemapped listings (40 bn+en
+    // URLs) were served noindex at the edge while sitting in the
+    // sitemap. KEEP IN SYNC: when a listing closes or a new
+    // guide-enriched listing opens, update this list in the same
+    // change (adsenseLowValueFixes.test.ts pins the mirror).
     (/^\/opportunities\/[^/]+$/.test(bare) &&
       !new Set([
         '/opportunities/kaggle-learn',
         '/opportunities/google-skillshop',
         '/opportunities/upwork',
+        '/opportunities/eiffel-excellence-scholarship-2027',
+        '/opportunities/gates-cambridge-2027',
+        '/opportunities/stipendium-hungaricum-2027',
+        '/opportunities/queen-elizabeth-commonwealth-2027',
+        '/opportunities/au-emerging-global-leader-2027',
+        '/opportunities/kth-scholarship-2027',
+        '/opportunities/ku-leuven-inspiring-outstanding-2027',
+        '/opportunities/chinese-government-scholarship-2027',
+        '/opportunities/global-ugrad-2027',
+        '/opportunities/itm-antwerp-dgd-scholarship-2027',
+        '/opportunities/unfccc-remote-internship-2027',
+        '/opportunities/aalto-excellence-scholarship-2027',
+        '/opportunities/minnesota-global-excellence-2027',
+        '/opportunities/paris-cite-smarts-up-2027',
+        '/opportunities/unesco-internship-pool-2026',
+        '/opportunities/kaust-fellowship-fall-2027',
+        '/opportunities/isdb-icf-undergraduate-scholarship-2027',
+        '/opportunities/aspire-leaders-program-2027',
+        '/opportunities/tue-scholarship-for-excellence-2027',
+        '/opportunities/waseda-gsaps-mext-2027',
         '/opportunities/interview-prep',
         '/opportunities/career-guidance',
         '/opportunities/entrepreneurship',
@@ -2197,7 +2275,8 @@ async function handleRequest(context) {
     const segs = cleanPath.split('/').filter(Boolean);
     if (segs.length > 0 && REMOVED_LANGS.has(segs[0])) {
       const rest = segs.slice(1).join('/');
-      let target = rest ? `/en/${rest}` : '/en';
+      const targetLang = BD_ONLY_REST.has(rest) ? 'bn' : 'en';
+      let target = rest ? `/${targetLang}/${rest}` : '/en';
       // Alias resolution (23 Dec 2026 audit): TOOL_REDIRECTS only
       // carries hi/ar/es/pt/fr/id spellings for tool aliases and
       // bn/en/bare spellings for the rest, so /de/tools/pdf-resizer,
@@ -2219,12 +2298,12 @@ async function handleRequest(context) {
       };
       if (alias) {
         target = /^\/(bn|en|hi|ar|es|pt|fr|id)(?=\/|$)/.test(alias)
-          ? alias.replace(/^\/(bn|en|hi|ar|es|pt|fr|id)(?=\/|$)/, '/en')
-          : `/en${alias}`;
+          ? alias.replace(/^\/(bn|en|hi|ar|es|pt|fr|id)(?=\/|$)/, `/${targetLang}`)
+          : `/${targetLang}${alias}`;
       } else if (vaRest) {
         target = `/en/answers${vaRest[1] ?? ''}`;
       } else if (newsDupRest && NEWS_DUP_TARGETS[newsDupRest[1]]) {
-        target = `/en/news/${NEWS_DUP_TARGETS[newsDupRest[1]]}`;
+        target = `/${BD_ONLY_REST.has(`news/${NEWS_DUP_TARGETS[newsDupRest[1]]}`) ? 'bn' : 'en'}/news/${NEWS_DUP_TARGETS[newsDupRest[1]]}`;
       } else if (rest && !isKnownRoute(target)) {
         target = '/en';
       }
@@ -2390,7 +2469,7 @@ async function handleRequest(context) {
     // homepage prerender with 200 and only redirected client-side,
     // so crawlers saw a duplicate home page instead of the policy.
     // 301 to the lang-prefixed canonical like faq above.
-    'about', 'contact', 'privacy-policy', 'tools-app-privacy', 'terms', 'editorial-policy',
+    'about', 'contact', 'privacy-policy', 'tools-app-privacy', 'eduprep-privacy', 'terms', 'editorial-policy',
     'founder', 'content-accuracy', 'disclaimer', 'certificate-policy',
     // AdSense bare-route sweep (19 Dec 2026): the remaining
     // LEGACY_PUBLIC_SEGMENTS single-segment routes (src/lib/
