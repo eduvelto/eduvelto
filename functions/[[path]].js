@@ -1236,7 +1236,10 @@ export function buildDictionaryWordPage(shell, lang, slug, entry, related = []) 
   let title;
   let description;
   if (lang === 'bn') {
-    title = `${slug} meaning — বাংলা অর্থ ও উচ্চারণ | Eduvelto`;
+    // 300-word pilot core (owner 30 Dec 2026): entry[6]=0 only for
+    // core words; their bn title matches '<word> meaning in bengali'.
+    const coreTitle = !thin && bnSense ? `${slug} Meaning in Bengali (${bnSense}) | Eduvelto` : null;
+    title = coreTitle && coreTitle.length <= 60 ? coreTitle : `${slug} meaning — বাংলা অর্থ ও উচ্চারণ | Eduvelto`;
     const withBn = bnSense
       ? `${slug} শব্দের বাংলা অর্থ: ${bnSense}। সংজ্ঞা, উদাহরণ বাক্য ও উচ্চারণ — Eduvelto অভিধান। সম্পূর্ণ বিনামূল্যে।`
       : null;
