@@ -110,18 +110,18 @@ jobs:
           done
           grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" preview.html
           for i in 1 2 3 4 5 6; do
-            if curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json && grep -q '"version": 5' feed.json; then break; fi
+            if curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json && grep -q '"version": 6' feed.json; then break; fi
             sleep 10
           done
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json
-          grep -q '"version": 5' feed.json
+          grep -q '"version": 6' feed.json
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/sitemap.xml" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/eduprep-privacy" -o privacy.html
           grep -q "Privacy Policy — EduPrep App" privacy.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/recipe-scaler" -o tool.html
           grep -q "Recipe Scaler — Scale Ingredients by Servings" tool.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
-          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==15915,len(d);print('dict',len(d))"
+          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==26215,len(d);print('dict',len(d))"
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/pdf-compressor" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o /dev/null
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/this-route-does-not-exist-xyz")
