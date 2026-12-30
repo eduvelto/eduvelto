@@ -30,8 +30,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1bFNt_xg0y9BYR4Fidwo4wQivrLcLMzof&export=download&confirm=t"
-      DIST_SHA256: "9509cbf04d2f2cf0fb9d3cc99172b9793e45e40af8b136d39cb0d0b4788e9b52"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1XFhT_6hKFDqO-NreKUSOwhsNSPekSQ-Q&export=download&confirm=t"
+      DIST_SHA256: "f84d6206681ecebfb7521ca13c553dff695970412fc56b6a603d62660f467b14"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -42,7 +42,7 @@ jobs:
             exit 1
           fi
 
-      - name: Checkout public asset dirs (dist symlinks point here)
+      - name: Checkout public asset dirs (dist symlinks point here) you 
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
@@ -121,7 +121,7 @@ jobs:
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/recipe-scaler" -o tool.html
           grep -q "Recipe Scaler — Scale Ingredients by Servings" tool.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
-          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==27465,len(d);print('dict',len(d))"
+          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==29465,len(d);print('dict',len(d))"
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/pdf-compressor" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o /dev/null
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/this-route-does-not-exist-xyz")
