@@ -15,8 +15,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1XuKvlJOE1bOotdPxZCCp0lfsNXNqD9UK&export=download&confirm=t"
-      DIST_SHA256: "7b9094479fba2514ed410a336dbd013e1a65b4d643a00bbbe06d1fe236f44e96"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1sWFt3JeM-ujYDLZ7iquYCob-emzxpg7F&export=download&confirm=t"
+      DIST_SHA256: "996ea49ddc8a50e8fa145c67ce8b6dcb0246de6c97a36ab2c9c88ee69aad7ab1"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -99,7 +99,7 @@ jobs:
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/recipe-scaler" -o tool.html
           grep -q "Recipe Scaler — Scale Ingredients by Servings" tool.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
-          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==24152,len(d);print('dict',len(d))"
+          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==24252,len(d);print('dict',len(d))"
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/pdf-compressor" -o /dev/null
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/dictionary/above-the-cloud-line")
           echo "preview removed phrase status: $code"
