@@ -778,7 +778,12 @@ const TOOL_SLUGS = new Set([
   'shared-electricity-bill-splitter', 'irregular-plot-area', 'corrugated-tin-sheet-calculator', 'rainwater-harvesting-calculator',
   'septic-tank-size-calculator', 'inventory-eoq-calculator', 'chess-elo-calculator', 'nd-filter-exposure-calculator',
   'resistor-color-code-calculator', 'leave-accrual-calculator', 'child-height-predictor', 'ph-calculator',
-  'qurbani-share-meat-calculator', 'fertilizer-dose-calculator', 'wedding-guest-food-calculator', 'pdf-tools',
+  'qurbani-share-meat-calculator', 'fertilizer-dose-calculator', 'wedding-guest-food-calculator',
+  // Fifteen-tool batch, 31 Dec 2026 (math + utility gaps).
+  'mixed-number-calculator', 'scientific-notation-converter', 'fraction-to-decimal-converter',
+  'decimal-to-fraction-converter', 'slope-calculator', 'distance-calculator', 'midpoint-calculator',
+  'z-score-calculator', 'sample-size-calculator', 'fibonacci-calculator', 'time-calculator',
+  'list-randomizer', 'mac-address-generator', 'reaction-time-test', 'keyboard-tester', 'pdf-tools',
   'image-tools', 'finance-calculators', 'health-calculators', 'education-tools',
   'job-tools', 'teacher-tools', 'text-tools', 'developer-tools',
   'data-conversion-tools', 'design-tools', 'business-tools', 'privacy-security-tools',
