@@ -420,6 +420,12 @@ const NEWS_SLUGS = new Set([
   'university-of-gothenburg-axel-adler-scholarship-2027',
   'chittagong-university-admission-2026-27',
   'bangladesh-education-holiday-list-academic-calendar-2027',
+  'cybersure-erasmus-mundus-scholarship-2027',
+  'grenfin-erasmus-mundus-scholarship-2027',
+  'geotech-erasmus-mundus-scholarship-2027',
+  'tccm-erasmus-mundus-scholarship-2027',
+  'bangladesh-maritime-university-admission-extended-12-january-2027',
+  'dhaka-south-city-corporation-recruitment-172-posts-2026',
   'planthealth-erasmus-mundus-scholarship-2027',
   'gem-erasmus-mundus-scholarship-2027',
   'emildai-erasmus-mundus-scholarship-2027',
@@ -1123,9 +1129,13 @@ export function __resetDictionaryCacheForTests() {
 async function loadDictionaryAssets(context, url) {
   if (!dictionaryCache) {
     dictionaryCache = (async () => {
-      const [dataRes, shellRes] = await Promise.all([
+      const [dataRes, shellRes, removedRes] = await Promise.all([
         context.env.ASSETS.fetch(new URL('/dictionary-words.json', url)),
         context.env.ASSETS.fetch(new URL('/dictionary-shell.html', url)),
+        // Removed phrase slugs (cleaned dictionary deploy 31 Dec 2026):
+        // optional asset — a missing/invalid file means no 410s, never
+        // a failed word page.
+        context.env.ASSETS.fetch(new URL('/dictionary-removed.json', url)).catch(() => null),
       ]);
       if (!dataRes.ok || !shellRes.ok) throw new Error('dictionary assets missing');
       const data = await dataRes.json();
@@ -1133,7 +1143,14 @@ async function loadDictionaryAssets(context, url) {
       if (!shell.includes('<!--DICT_HEAD-->') || !shell.includes('<!--DICT_BODY-->')) {
         throw new Error('dictionary shell markers missing');
       }
-      return { data, shell };
+      let removed = new Set();
+      try {
+        if (removedRes && removedRes.ok) {
+          const list = await removedRes.json();
+          if (Array.isArray(list)) removed = new Set(list.filter((x) => typeof x === 'string'));
+        }
+      } catch { removed = new Set(); }
+      return { data, shell, removed };
     })();
     // A failed load must not poison the isolate for its lifetime.
     dictionaryCache.catch(() => { dictionaryCache = null; });
@@ -1451,6 +1468,33 @@ export async function notFoundResponse(context, url) {
   }
   return new Response(INLINE_NOT_FOUND_HTML, {
     status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Robots-Tag': 'noindex',
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+export async function goneResponse(context, url) {
+  for (const assetPath of ['/not-found-shell.html', '/404.html']) {
+    try {
+      const res = await context.env.ASSETS.fetch(new URL(assetPath, url));
+      if (!res.ok) continue;
+      const body = await res.text();
+      if (!isCleanNotFoundBody(body)) continue;
+      return new Response(body, {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex',
+          'Cache-Control': 'no-store',
+        },
+      });
+    } catch { /* try the next fallback */ }
+  }
+  return new Response(INLINE_NOT_FOUND_HTML, {
+    status: 410,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'X-Robots-Tag': 'noindex',
@@ -2698,10 +2742,13 @@ async function handleRequest(context) {
   const dictMatch = cleanPath.match(/^\/(bn|en)\/dictionary\/([^/]+)$/);
   if (dictMatch && !DICTIONARY_TABS.has(dictMatch[2])) {
     try {
-      const { data, shell } = await loadDictionaryAssets(context, url);
+      const { data, shell, removed } = await loadDictionaryAssets(context, url);
       const entry = data[dictMatch[2]];
       if (!entry) {
-        // Unknown dictionary word: clean not-found shell, 404.
+        // Removed phrase entry (cleaned dictionary 31 Dec 2026): 410
+        // Gone so search engines drop the URL; never-unknown slugs
+        // keep the clean not-found shell, 404.
+        if (removed && removed.has(dictMatch[2])) return goneResponse(context, url);
         return notFoundResponse(context, url);
       }
       const related = dictionaryRelatedSlugs(data, dictMatch[2]).map((s) => ({
