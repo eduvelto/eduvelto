@@ -19,8 +19,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1RXo-a_pnfonoXvvOvLFrYmksADzpSq4a&export=download&confirm=t"
-      DIST_SHA256: "1f11ba3bddfa1a66deb2294df3e679c5d3e54c69c1e71333576d17d316ee8b1a"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1YCaPMDFWCakrve9UtqcaF7rU9bapjZ18&export=download&confirm=t"
+      DIST_SHA256: "6bfe9421f1c834384dce02a5f541d9633d8579842ad325877a43544746ad5f7c"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -110,9 +110,19 @@ jobs:
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/recipe-scaler" -o tool.html
           grep -q "Recipe Scaler — Scale Ingredients by Servings" tool.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
-          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==31565,len(d);print('dict',len(d))"
+          python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==24102,len(d);print('dict',len(d))"
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/pdf-compressor" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o /dev/null
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/dictionary/above-the-cloud-line")
+          echo "preview removed phrase status: $code"
+          test "$code" = "410"
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/dictionary/ability" -o ability.html
+          grep -q "Meaning in Bengali" ability.html
+          if grep -q 'name="robots" content="noindex' ability.html; then echo "ability must be indexable"; exit 1; fi
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/dictionary/ability" -o ability-en.html
+          grep -q "noindex" ability-en.html
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/contact" -o contact.html
+          grep -q "support@eduvelto.com" contact.html
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/this-route-does-not-exist-xyz")
           echo "preview unknown route status: $code"
           test "$code" = "404"
