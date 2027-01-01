@@ -30,8 +30,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=14jsj9bnTWLTpNADoegcPaqdIWfEL_WlX&export=download&confirm=t"
-      DIST_SHA256: "1d4718c0f16ec80bef6875659bd449fc5424d7ffd80f1da4dc4106f33504dd18"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1dk-zcz5xbSMMqgtd9pdmuv03OwAm25oJ&export=download&confirm=t"
+      DIST_SHA256: "8e853002ea5cbc8b0664e463f957f5d59d091e48bbe755d6ec9891e3bc6ff6ee"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -89,7 +89,7 @@ jobs:
       - name: Install Wrangler
         run: npm install -g wrangler@4
 
-      - name: Use bundled Pages Functions (wave3+4+5+RU+store edge update)
+      - name: Use bundled Pages Functions (wave3+4+5+RU+store+CPU-fix edge update)
         run: |
           test -f "dist/_functions_src/functions/[[path]].js"
           rm -rf functions
@@ -136,6 +136,7 @@ jobs:
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/dictionary/above-the-cloud-line")
           echo "preview removed phrase status: $code"
           test "$code" = "410"
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-shards/0.json" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/dictionary/ability" -o ability.html
           grep -q "Meaning in Bengali" ability.html
           if grep -q 'name="robots" content="noindex' ability.html; then echo "ability must be indexable"; exit 1; fi
