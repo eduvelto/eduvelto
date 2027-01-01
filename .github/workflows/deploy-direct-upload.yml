@@ -15,8 +15,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1sWFt3JeM-ujYDLZ7iquYCob-emzxpg7F&export=download&confirm=t"
-      DIST_SHA256: "996ea49ddc8a50e8fa145c67ce8b6dcb0246de6c97a36ab2c9c88ee69aad7ab1"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1SVTbo367kCXNXdPtIfHhlsK_th0YrMlH&export=download&confirm=t"
+      DIST_SHA256: "1ce5221c376eb2b666a90c3bfd3e86905084fd8d1c979ab6fe7acc0ee3354752"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -88,11 +88,11 @@ jobs:
           done
           grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" preview.html
           for i in 1 2 3 4 5 6; do
-            if curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json && grep -q '"version": 6' feed.json; then break; fi
+            if curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json && grep -q '"version": 9' feed.json; then break; fi
             sleep 10
           done
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/eduprep-feed.json" -o feed.json
-          grep -q '"version": 6' feed.json
+          grep -q '"version": 9' feed.json
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/sitemap.xml" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/eduprep-privacy" -o privacy.html
           grep -q "Privacy Policy — EduPrep App" privacy.html
@@ -101,6 +101,7 @@ jobs:
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
           python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==24252,len(d);print('dict',len(d))"
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/pdf-compressor" -o /dev/null
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o /dev/null
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/dictionary/above-the-cloud-line")
           echo "preview removed phrase status: $code"
           test "$code" = "410"
@@ -111,6 +112,13 @@ jobs:
           grep -q "noindex" ability-en.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/contact" -o contact.html
           grep -q "support@eduvelto.com" contact.html
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/contact" -o contact-en.html
+          grep -q "Location: Bangladesh" contact-en.html
+          if grep -qi "coming soon" contact-en.html; then echo "coming soon must not appear"; exit 1; fi
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/store" -o store.html
+          if grep -qi "coming soon" store.html; then echo "store coming soon must not appear"; exit 1; fi
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/news/isdb-scholarship-2027-28-deadline-8-january" -o /dev/null
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/news/hsc-supplementary-result-2026-published" -o /dev/null
           for t in mixed-number-calculator scientific-notation-converter fraction-to-decimal-converter decimal-to-fraction-converter slope-calculator distance-calculator midpoint-calculator z-score-calculator sample-size-calculator fibonacci-calculator time-calculator list-randomizer mac-address-generator reaction-time-test keyboard-tester; do
             curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/$t" -o /dev/null
             curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/$t" -o /dev/null
