@@ -1,13 +1,28 @@
 name: Deploy ready dist (Direct Upload)
+
+# Runs on push to deploy/gh-actions-direct-upload. Downloads the prebuilt
+# dist tarball (660 tools + dictionary 24,252 = batches 504+505 +
+# SEO internal-links patch, built 2026-12-31), verifies SHA-256, deploys a
+# preview, verifies it, then deploys production. Uses Wrangler Direct
+# Upload, so it does not consume
+# Cloudflare Pages build quota.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN   (Account -> Cloudflare Pages -> Edit)
+#   CLOUDFLARE_ACCOUNT_ID  (Cloudflare dashboard -> Workers & Pages -> Account ID)
+
 on:
   push:
     branches:
       - deploy/gh-actions-direct-upload
+
 permissions:
   contents: read
+
 concurrency:
   group: pages-direct-upload
   cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -15,8 +30,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1PjAwrJLjVW7mHwWsMkycb7U6VzyJJ0ku&export=download&confirm=t"
-      DIST_SHA256: "f2d666411d77a3c3b8cd5a10a5d223be4b3a52e22ca3d706c6d65fee416b59d7"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=14jsj9bnTWLTpNADoegcPaqdIWfEL_WlX&export=download&confirm=t"
+      DIST_SHA256: "1d4718c0f16ec80bef6875659bd449fc5424d7ffd80f1da4dc4106f33504dd18"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -26,6 +41,7 @@ jobs:
             echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repository secret."
             exit 1
           fi
+
       - name: Checkout public asset dirs (dist symlinks point here)
         uses: actions/checkout@v4
         with:
@@ -38,6 +54,7 @@ jobs:
             public/qpg-practice
             functions
           sparse-checkout-cone-mode: false
+
       - name: Download and verify dist tarball
         run: |
           curl -fL --retry 3 -o dist.tar.gz "$DIST_URL"
@@ -52,6 +69,7 @@ jobs:
           test -f dist/eduprep-feed.json
           grep -q "adsbygoogle.js?client=ca-pub-6571267788512484" dist/index.html
           echo "dist files: $(find dist -type f | wc -l)"
+
       - name: Restore symlinked dist dirs with real files
         run: |
           for d in products samples models tool-shots qpg-library qpg-practice; do
@@ -67,9 +85,11 @@ jobs:
           test -f dist/models/modnet.onnx
           test -z "$(find dist -xtype l -print -quit)"
           echo "dist files total: $(find dist -type f | wc -l)"
+
       - name: Install Wrangler
         run: npm install -g wrangler@4
-      - name: Use bundled Pages Functions (wave1+2 edge update)
+
+      - name: Use bundled Pages Functions (wave3+4+5+RU+store edge update)
         run: |
           test -f "dist/_functions_src/functions/[[path]].js"
           rm -rf functions
@@ -77,6 +97,7 @@ jobs:
           rm -rf dist/_functions_src
           test -f "functions/[[path]].js"
           echo "bundled functions: $(find functions -type f | wc -l) files"
+
       - name: Compile Pages Functions into dist/_worker.js
         run: |
           wrangler pages functions build functions --outdir /tmp/worker-out
@@ -86,8 +107,10 @@ jobs:
           head -c 200 dist/_worker.js; echo
           grep -c "onRequest" dist/_worker.js
           echo "worker bytes: $(wc -c < dist/_worker.js)"
+
       - name: Deploy preview (adsense-fix-preview)
         run: wrangler pages deploy dist --project-name eduvelto --branch adsense-fix-preview --commit-dirty=true
+
       - name: Verify preview
         run: |
           for i in 1 2 3 4 5 6; do
@@ -127,11 +150,14 @@ jobs:
           if grep -qi "coming soon" store.html; then echo "store coming soon must not appear"; exit 1; fi
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/news/isdb-scholarship-2027-28-deadline-8-january" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/news/hsc-supplementary-result-2026-published" -o /dev/null
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/news/rajshahi-university-supplementary-admission-apply-7-january-2027" -o ru.html
+          grep -q "admission.ru.ac.bd" ru.html
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/news/rajshahi-university-supplementary-admission-apply-7-january-2027" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/dictionary/translator" -o translator.html
           grep -qi "translator" translator.html
           if grep -q 'name="robots" content="noindex' translator.html; then echo "translator tab must be indexable"; exit 1; fi
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/sitemap.xml" -o sitemap.xml
-          test "$(grep -c '<loc>' sitemap.xml)" = "3152"
+          test "$(grep -c '<loc>' sitemap.xml)" = "3154"
           for t in mixed-number-calculator scientific-notation-converter fraction-to-decimal-converter decimal-to-fraction-converter slope-calculator distance-calculator midpoint-calculator z-score-calculator sample-size-calculator fibonacci-calculator time-calculator list-randomizer mac-address-generator reaction-time-test keyboard-tester; do
             curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/$t" -o /dev/null
             curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/$t" -o /dev/null
@@ -141,8 +167,10 @@ jobs:
           echo "preview unknown route status: $code"
           test "$code" = "404"
           echo "Preview verified."
+
       - name: Deploy production (main)
         run: wrangler pages deploy dist --project-name eduvelto --branch main --commit-dirty=true
+
       - name: Verify production
         run: |
           for i in 1 2 3 4 5 6; do
