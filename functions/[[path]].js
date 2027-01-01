@@ -420,6 +420,11 @@ const NEWS_SLUGS = new Set([
   'university-of-gothenburg-axel-adler-scholarship-2027',
   'chittagong-university-admission-2026-27',
   'bangladesh-education-holiday-list-academic-calendar-2027',
+  'isdb-scholarship-2027-28-deadline-8-january',
+  'copenhagen-danish-government-scholarship-2027',
+  'stipendium-hungaricum-deadline-extended-1-february-2027',
+  'hsc-supplementary-result-2026-published',
+  'directorate-government-accommodation-recruitment-66-posts-2026',
   'cybersure-erasmus-mundus-scholarship-2027',
   'grenfin-erasmus-mundus-scholarship-2027',
   'geotech-erasmus-mundus-scholarship-2027',
@@ -779,7 +784,7 @@ const TOOL_SLUGS = new Set([
   'septic-tank-size-calculator', 'inventory-eoq-calculator', 'chess-elo-calculator', 'nd-filter-exposure-calculator',
   'resistor-color-code-calculator', 'leave-accrual-calculator', 'child-height-predictor', 'ph-calculator',
   'qurbani-share-meat-calculator', 'fertilizer-dose-calculator', 'wedding-guest-food-calculator',
-  // Fifteen-tool batch, 31 Dec 2026 (math + utility gaps).
+  // Fifteen-tool batch, 31 Dec 2026 (math + utility gaps); redeploy trigger.
   'mixed-number-calculator', 'scientific-notation-converter', 'fraction-to-decimal-converter',
   'decimal-to-fraction-converter', 'slope-calculator', 'distance-calculator', 'midpoint-calculator',
   'z-score-calculator', 'sample-size-calculator', 'fibonacci-calculator', 'time-calculator',
