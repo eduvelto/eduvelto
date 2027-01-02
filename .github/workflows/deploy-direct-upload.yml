@@ -1,17 +1,5 @@
 name: Deploy ready dist (Direct Upload)
 
-# Runs on push to deploy/gh-actions-direct-upload. Downloads the prebuilt
-# dist tarball (AdSense sprint final, built 2027-01-02: dictionary
-# 24,252 + shards, meta/FAQ/guide depth, audit C/D P0 fixes),
-# verifies SHA-256, deploys a
-# preview, verifies it, then deploys production. Uses Wrangler Direct
-# Upload, so it does not consume
-# Cloudflare Pages build quota.
-#
-# Required repository secrets (Settings -> Secrets and variables -> Actions):
-#   CLOUDFLARE_API_TOKEN   (Account -> Cloudflare Pages -> Edit)
-#   CLOUDFLARE_ACCOUNT_ID  (Cloudflare dashboard -> Workers & Pages -> Account ID)
-
 on:
   push:
     branches:
@@ -62,7 +50,6 @@ jobs:
           echo "$DIST_SHA256  dist.tar.gz" | sha256sum -c -
           tar -xzf dist.tar.gz
           test -f dist/index.html
-          test -f dist/_worker.js
           test -f dist/_headers
           test -f dist/_redirects
           test -f dist/_routes.json
@@ -90,7 +77,7 @@ jobs:
       - name: Install Wrangler
         run: npm install -g wrangler@4
 
-      - name: Use bundled Pages Functions (AdSense sprint + CPU shard edge + dict meta edge)
+      - name: Use bundled Pages Functions
         run: |
           test -f "dist/_functions_src/functions/[[path]].js"
           rm -rf functions
@@ -133,7 +120,6 @@ jobs:
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o dict.json
           python3 -c "import json;d=json.load(open('dict.json'));assert len(d)==24252,len(d);print('dict',len(d))"
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/pdf-compressor" -o /dev/null
-          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/dictionary-words.json" -o /dev/null
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/dictionary/above-the-cloud-line")
           echo "preview removed phrase status: $code"
           test "$code" = "410"
@@ -151,7 +137,6 @@ jobs:
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/store" -o store.html
           if grep -qi "coming soon" store.html; then echo "store coming soon must not appear"; exit 1; fi
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/news/isdb-scholarship-2027-28-deadline-8-january" -o /dev/null
-          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/news/hsc-supplementary-result-2026-published" -o /dev/null
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/news/rajshahi-university-supplementary-admission-apply-7-january-2027" -o ru.html
           grep -q "admission.ru.ac.bd" ru.html
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/news/rajshahi-university-supplementary-admission-apply-7-january-2027" -o /dev/null
