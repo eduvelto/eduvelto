@@ -1,8 +1,9 @@
 name: Deploy ready dist (Direct Upload)
 
 # Runs on push to deploy/gh-actions-direct-upload. Downloads the prebuilt
-# dist tarball (660 tools + dictionary 24,252 = batches 504+505 +
-# SEO internal-links patch, built 2026-12-31), verifies SHA-256, deploys a
+# dist tarball (AdSense sprint final, built 2027-01-02: dictionary
+# 24,252 + shards, meta/FAQ/guide depth, audit C/D P0 fixes),
+# verifies SHA-256, deploys a
 # preview, verifies it, then deploys production. Uses Wrangler Direct
 # Upload, so it does not consume
 # Cloudflare Pages build quota.
@@ -30,8 +31,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DIST_URL: "https://drive.usercontent.google.com/download?id=1dk-zcz5xbSMMqgtd9pdmuv03OwAm25oJ&export=download&confirm=t"
-      DIST_SHA256: "8e853002ea5cbc8b0664e463f957f5d59d091e48bbe755d6ec9891e3bc6ff6ee"
+      DIST_URL: "https://drive.usercontent.google.com/download?id=1KrR7rL2sUmGCpxKK3qMykj6xggth6HVL&export=download&confirm=t"
+      DIST_SHA256: "dfe19ad628538a8402727bb862abf974677158f2208e224907c5511427c3ddd5"
       TESS_URL: "https://drive.usercontent.google.com/download?id=1IIQGRZV4aKjcg0kWqDqUBNVlWtD8s8kW&export=download&confirm=t"
       TESS_SHA256: "1906e8650fe23e799fb383f0c1d433845d6e205d426f03e4a01a4a6e1b0de19a"
     steps:
@@ -89,7 +90,7 @@ jobs:
       - name: Install Wrangler
         run: npm install -g wrangler@4
 
-      - name: Use bundled Pages Functions (wave3+4+5+RU+store+CPU-fix edge update)
+      - name: Use bundled Pages Functions (AdSense sprint + CPU shard edge + dict meta edge)
         run: |
           test -f "dist/_functions_src/functions/[[path]].js"
           rm -rf functions
@@ -158,12 +159,24 @@ jobs:
           grep -qi "translator" translator.html
           if grep -q 'name="robots" content="noindex' translator.html; then echo "translator tab must be indexable"; exit 1; fi
           curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/sitemap.xml" -o sitemap.xml
-          test "$(grep -c '<loc>' sitemap.xml)" = "3154"
+          test "$(grep -c '<loc>' sitemap.xml)" = "3148"
           for t in mixed-number-calculator scientific-notation-converter fraction-to-decimal-converter decimal-to-fraction-converter slope-calculator distance-calculator midpoint-calculator z-score-calculator sample-size-calculator fibonacci-calculator time-calculator list-randomizer mac-address-generator reaction-time-test keyboard-tester; do
             curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/tools/$t" -o /dev/null
             curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/$t" -o /dev/null
           done
           echo "15 new tools bn+en verified on preview."
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/robots.txt" -o robots.txt
+          grep -q "Disallow: /products/" robots.txt
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/tools/testimonial-certificate-maker")
+          echo "preview testimonial status: $code"
+          test "$code" = "302"
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/bn/news/hsc-supplementary-result-2026-published" -o hsc.html
+          grep -q "৬৫.৪৭" hsc.html
+          curl -fsL "https://adsense-fix-preview.eduvelto.pages.dev/en/news/hsc-supplementary-result-2026-published" -o hsc-en.html
+          grep -q "65.47" hsc-en.html
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/api/nctb-book?book=x")
+          echo "preview nctb-book status: $code"
+          test "$code" = "410"
           code=$(curl -s -o /dev/null -w "%{http_code}" "https://adsense-fix-preview.eduvelto.pages.dev/bn/this-route-does-not-exist-xyz")
           echo "preview unknown route status: $code"
           test "$code" = "404"
